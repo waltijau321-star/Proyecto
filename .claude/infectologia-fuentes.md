@@ -1,7 +1,7 @@
 # Infectología: plan de fuentes
 
-Bloque **X del temario, 20 ítems, 0 construidos**. Es, con Reumatología, uno de los dos únicos
-bloques enteros en cero, y el más grande de los dos. Este documento es el paso previo a escribir:
+Bloque **X del temario, 20 ítems**. Cuando se escribió este plan había 0 construidos; hoy van 2
+(121 y 122, ver Estado). Este documento es el paso previo a escribir:
 qué módulos se hacen, qué fuente sostiene cada uno, qué solapa con lo que ya existe y **qué falta
 por conseguir**.
 
@@ -140,6 +140,26 @@ pasa de 1988 a 2021). Tres cosas que conviene saber antes de escribir el siguien
   de vegetación es de 20 mm y las indicaciones quirúrgicas son otras tres. La calculadora del
   momento de la cirugía lo dice en el propio formulario en vez de esconderlo en el resultado.
 
+**122, VIH e infecciones oportunistas: CONSTRUIDO el 29/11/2026.** `topics/vih-oportunistas/`,
+40 entradas de quiz, 32 fichas de memoria, 14 fichas de contenido (5 de la infección y su
+tratamiento, 8 oportunistas y el síndrome de reconstitución inmune), 5 calculadoras y 2 figuras, con
+**cero huecos** en la regla mínima de citas (`ATRIB_TOTAL_MINIMO` pasa de 2168 a 2210) y la suite en
+3108/3108. Antes de tocarlo o de escribir el 133 y el 135:
+
+- las dos guías **no tienen cláusula anti-IA** (comprobado el 29/11);
+- cada capítulo de la guía de oportunistas tiene su propia fecha y por eso lleva su propia
+  referencia: **criptococo se actualizó en julio de 2021** y **LMP en octubre de 2022**, aunque los
+  dos se revisaron en enero de 2024;
+- **ninguna de las dos guías define SIDA** (remiten a la definición de vigilancia de los CDC, que no
+  está en el repo), así que el tema usa "VIH avanzado", definido en una nota del apartado de
+  COVID-19 del capítulo de vacunas;
+- discrepancia dentro de la guía: para reiniciar el fluconazol, el capítulo de criptococo dice CD4
+  <=100 y la Tabla 3 dice <100. Se usa <=100 y la calculadora lo dice en pantalla;
+- fuera a propósito: embarazo (guía perinatal), PrEP (solo se nombran sus cuatro opciones),
+  tratamiento de la hepatitis C y las micosis endémicas;
+- **el 133 y el 135 deben enlazar, no repetir**: la neumocistosis, la criptococosis, la
+  toxoplasmosis encefálica y el CMV del paciente con VIH ya tienen ficha aquí.
+
 ## Por dónde seguir
 
 El 121 ya está. Se eligió **por cuatro razones** que siguen valiendo como criterio para el
@@ -151,16 +171,14 @@ nacer cumpliendo la regla mínima de citas sin depender de ninguna fuente que no
 
 Después, por orden de fuente disponible y de rendimiento:
 
-1. **122, VIH y oportunistas.** Las dos mejores fuentes de la carpeta y el mayor rendimiento
-   clínico: 259 menciones en 34 temas sin destino. Es el módulo más grande del bloque y además
-   alimenta al 133 y al 135, así que conviene hacerlo antes que ellos.
-2. **123 (ITS), 124 (piel y blandos), 134 (candidosis)**: guías completas, de una sola fuente, sin
-   huecos declarados. Son los tres más rápidos después del 121.
-3. **130, 131, 132, 136**: el bloque tropical, que es donde la app está literalmente vacía, y
+1. **123 (ITS), 124 (piel y blandos), 134 (candidosis)**: guías completas, de una sola fuente, sin
+   huecos declarados. Son los tres más rápidos. El 134 debe enlazar la ficha de candidiasis
+   mucocutánea del 122.
+2. **130, 131, 132, 136**: el bloque tropical, que es donde la app está literalmente vacía, y
    donde cada enfermedad del ítem tiene su propia fuente (una por enfermedad, cuatro en el 131).
-4. **125 y 126**, declarando el límite en la cabecera.
-5. **128**, que es sobre todo enlazar las cuatro fichas que ya existen y añadir el trasplantado.
-6. **129**, el calendario del adulto, que es un módulo de tablas más que de fichas.
+3. **125 y 126**, declarando el límite en la cabecera.
+4. **128**, que es sobre todo enlazar las cuatro fichas que ya existen y añadir el trasplantado.
+5. **129**, el calendario del adulto, que es un módulo de tablas más que de fichas.
 
 **Dejar para cuando haya fuente**: el 138 (micosis superficiales), el 139 (uso racional) y el 137
 (diarreas invasivas). Escribirlos hoy obligaría a citar una fuente que no cubre lo que el campo

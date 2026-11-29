@@ -899,6 +899,14 @@ export const registry = [
       import('./fibrilacion-auricular/calculators.js'),
       import('./fibrilacion-auricular/study.js')
     ])
+  },
+  {
+    id: 'vih-oportunistas', titulo: 'VIH e Infecciones Oportunistas', accent: '#8a3d62', preguntas: 40,
+    load: () => Promise.all([
+      import('./vih-oportunistas/content.js'),
+      import('./vih-oportunistas/calculators.js'),
+      import('./vih-oportunistas/study.js')
+    ])
   }
 ];
 

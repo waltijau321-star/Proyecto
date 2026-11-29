@@ -72,21 +72,22 @@ Nunca al revés. Un residente paga por lo que ya no quiere perder, no por una pr
 
 ---
 
-## 3. Estado del tablero (16 nov 2026)
+## 3. Estado del tablero (29 nov 2026)
 
 - **Producto**: en producción en miosler.com (Cloudflare Worker, despliegue por push a `main`).
-  111 temas construidos, que cubren 165 de los 319 ítems del temario holístico (52%); la
-  puerta de Producto abre en 190, faltan 25. Semiología completa (9/9).
+  112 temas construidos, que cubren 166 de los 319 ítems del temario holístico (52%); la
+  puerta de Producto abre en 190, faltan 24. Semiología completa (9/9).
   Dermatología completa (9/9). Cardiovascular va en 11 de 22 desde el 22 nov, con
   `insuficiencia-cardiaca` y `cardiopatia-isquemica` (tres ítems cada uno) y `fibrilacion-auricular`
   (uno); su plan de fuentes está en
   `.claude/cardiovascular-fuentes.md` y cubre 15 de los 18 ítems que faltan con guías del repo.
-  Faltan Reumatología entera (13 módulos) y 18 de los 19 de Infectología.
+  Faltan Reumatología entera (13 módulos) y 17 de los 19 de Infectología, que va en 2 de 20 ítems
+  con `endocarditis-infecciosa` y `vih-oportunistas` (construido el 29 nov).
 - **Secciones**: Inicio (tablero, temario, mazo de fichas, examen simulado), Estudio, Calc,
   Protocolos, VPO (valoración preoperatoria), Pediatría (farmacología, recién nacida), Examen,
   Admin.
 - **Usuarios**: más de 100 cuentas registradas. Ya hay notas de comunidad por tema.
-- **Técnico**: 2994 pruebas en verde, PWA offline, Firebase Auth + Firestore, sin build step.
+- **Técnico**: 3108 pruebas en verde, PWA offline, Firebase Auth + Firestore, sin build step.
   Abrir la app cuesta 58 peticiones y 1.26 MB (eran 250 y 7.5 MB hasta el 11 nov: el indice del
   buscador cargaba los 107 temas en cada apertura).
 - **Inicio ya dirige**: la portada no solo dice cuanto llevas, dice que hacer. Una accion del dia

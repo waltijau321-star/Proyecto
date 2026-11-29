@@ -4332,7 +4332,9 @@ async function run() {
   // ESC 2023 de SCA, la ESC 2024 de SCC, la ACC/AHA 2025 o la AHA 2017 de choque cardiogenico.
   // 22/11/2026: +42 al nacer `fibrilacion-auricular`, a cero huecos: 14 fichas citadas contra la
   // ESC 2024 de FA o la ACC/AHA 2023 de FA.
-  const ATRIB_TOTAL_MINIMO = 2168;
+  // 29/11/2026: +42 al nacer `vih-oportunistas` (modulo 122), a cero huecos: 14 fichas citadas contra
+  // la guia de antirretrovirales de la HHS (27/05/2026) y los capitulos de la guia de oportunistas.
+  const ATRIB_TOTAL_MINIMO = 2210;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -4551,7 +4553,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['fibrilacion-auricular', 'cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['vih-oportunistas', 'fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',
