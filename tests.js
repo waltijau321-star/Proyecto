@@ -951,16 +951,57 @@ async function run() {
     assertEqual(r.risk, '11%');
   });
 
-  test('VPO Detsky: sin factores son 0 puntos, clase I', () => {
-    const r = vpo('detsky').compute({ mi: '0', angina: '0', edema: '0' });
-    assertEqual(r.score, 0);
-    assertEqual(r.cls, 'I');
+  // Detsky se calcula con el método del artículo (Arch Intern Med 1986;146:2131-4): riesgo
+  // promedio de la cirugía (Tabla 2) por la razón de verosimilitud del puntaje (nomograma).
+  // Sus dos casos clínicos son las anclas: si la cuenta se aparta de ellos, está mal.
+  const detskyBase = { mi: '0', angina: '0', edema: '0' };
+
+  test('VPO Detsky: sin tipo de cirugía no hay riesgo que dar', () => {
+    assertEqual(vpo('detsky').compute({ ...detskyBase, cirugia: '' }), null);
+    assertEqual(vpo('detsky').compute({ ...detskyBase, mi: '10' }), null);
   });
 
-  test('VPO Detsky: IAM reciente + angina clase IV + emergencia suman 40 puntos, clase III', () => {
-    const r = vpo('detsky').compute({ mi: '10', angina: '20', edema: '0', emergency: true });
+  test('VPO Detsky: caso 2 del artículo, 10 puntos en cirugía menor dan 1.8 %', () => {
+    // 80 años, más de 5 extrasístoles ventriculares por minuto, RTU de próstata electiva.
+    const r = vpo('detsky').compute({ ...detskyBase, cirugia: 'menor', age70: true, pvcs: true });
+    assertEqual(r.score, 10);
+    assertEqual(r.min, r.max, '10 puntos tienen RV impresa: el riesgo es un número, no un intervalo');
+    assert(Math.abs(r.min - 1.8) < 0.05, `debería dar 1.8 %, dio ${r.min}`);
+    assert(/de 1\.8%/.test(vpo('detsky').fragment(r)), 'la nota debe decir 1.8 %');
+  });
+
+  test('VPO Detsky: caso 1 del artículo, 35 puntos en cirugía intraperitoneal abarcan el 45 %', () => {
+    // IAM hace más de 6 meses (5) + CCS IV (20) + angina inestable (10): las dos anginas se suman.
+    const r = vpo('detsky').compute({ ...detskyBase, cirugia: 'intra', mi: '5', angina: '20', unstable: true });
+    assertEqual(r.score, 35);
+    assertEqual([r.rv.bajo, r.rv.alto], [30, 40], '35 no tiene RV impresa: va entre la de 30 y la de 40');
+    assert(r.min < 45 && r.max > 45, `el intervalo debería abarcar el 45 % del artículo, dio ${r.min}-${r.max}`);
+  });
+
+  test('VPO Detsky: el mismo puntaje cambia de riesgo con la cirugía', () => {
+    const veinte = c => vpo('detsky').compute({ ...detskyBase, cirugia: c, angina: '20' });
+    assert(Math.abs(veinte('menor').min - 6.2) < 0.05, `20 puntos en cirugía menor: ${veinte('menor').min}`);
+    assert(Math.abs(veinte('vascular').min - 38.2) < 0.05, `20 puntos en vascular: ${veinte('vascular').min}`);
+    // Sin factores la RV es 0.0004: el riesgo es prácticamente nulo, no el 5-10 % de antes.
+    assert(vpo('detsky').compute({ ...detskyBase, cirugia: 'vascular' }).min < 0.1);
+  });
+
+  test('VPO Detsky: la nota nombra el desenlace y la cirugía, y no inventa una clase', () => {
+    const d = vpo('detsky');
+    const r = d.compute({ ...detskyBase, cirugia: 'vascular', mi: '10', angina: '20', emergency: true });
     assertEqual(r.score, 40);
-    assertEqual(r.cls, 'III');
+    const frase = d.fragment(r);
+    assert(/muerte cardiaca, IAM no fatal o edema pulmonar alveolar no fatal/.test(frase), 'falta el desenlace');
+    assert(/mayor vascular/.test(frase) && /13\.2%/.test(frase), 'falta la cirugía o su riesgo promedio');
+    assert(!/clase/i.test(frase), 'las clases no están en el artículo: la nota no debe citarlas');
+  });
+
+  test('VPO Detsky: pasado de 50 puntos no afirma una cifra que el nomograma no da', () => {
+    const d = vpo('detsky');
+    const r = d.compute({ ...detskyBase, cirugia: 'intra', mi: '10', angina: '20', unstable: true, as: true });
+    assertEqual(r.score, 60);
+    assertEqual(r.max, null);
+    assert(/fuera del nomograma/.test(d.fragment(r)), 'debería decir que el nomograma no llega');
   });
 
   test('VPO Caprini: sin factores son 0 puntos y la categoría más baja', () => {
