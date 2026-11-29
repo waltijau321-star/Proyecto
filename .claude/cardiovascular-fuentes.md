@@ -1,6 +1,6 @@
 # Cardiovascular: plan de fuentes
 
-Bloque **II del temario, 22 ítems, 4 construidos** (`miocardiopatias`, `hipertension-arterial`,
+Bloque **II del temario, 22 ítems, 4 construidos al empezar (11 el 22 nov 2026)** (`miocardiopatias`, `hipertension-arterial`,
 `sindrome-aortico-agudo`, `enfermedad-arterial-periferica`). Escrito el 19 de noviembre de 2026,
 cuando Walter eligió seguir los temas por este bloque. Mismo patrón que
 `.claude/infectologia-fuentes.md` y `.claude/reumatologia-fuentes.md`: las fuentes antes de
@@ -119,8 +119,8 @@ Los siete primeros módulos cubren **15 de los 18 ítems** con fuentes que ya es
   formas de la enfermedad y el tratamiento común, 6 complicaciones del infarto), 40 preguntas, 32
   fichas de memoria, 5 calculadoras y 2 figuras de tabla, a cero huecos (`ATRIB_TOTAL_MINIMO` de
   2090 a 2126). Cubre angina estable, SCA y reperfusión, y choque cardiogénico: el temario pasa de
-  161 a 164 de 319. Suite 3054/3054, caché `residentemed-156c54f00d`. **Sin commit.** Lo que conviene
-  saber:
+  161 a 164 de 319. Suite 3054/3054, caché `residentemed-156c54f00d`. Publicado el mismo día
+  (commit `33ec02e`, build verde). Lo que conviene saber:
   - las cuatro guías se revisaron buscando cláusulas contra la IA y **ninguna la tiene**;
   - la ESC 2023 deja en su **suplemento**, que no está en el repo, los cortes del algoritmo 0 h/1 h
     de troponina, la tabla de puntos del GRACE, las dosis de los fibrinolíticos y sus
@@ -132,5 +132,25 @@ Los siete primeros módulos cubren **15 de los 18 ítems** con fuentes que ya es
     `.figure-tag.fail` y `.dys` tenían colores fijos sin variante oscura (1,8:1 y 2,1:1). Arreglado
     en `engine/styles.css` (4,7:1 y 5,5:1, sin cambio en claro); afecta a las 23 figuras de otros
     temas que usan esas etiquetas.
-- **Siguiente**: `fibrilacion-auricular` (ESC 2024 y ACC/AHA 2023) y
-  `enfermedad-tromboembolica-venosa` (AHA/ACC 2026 de TEP y CHEST 2021).
+- **22 nov 2026**: **`fibrilacion-auricular` construido**: 14 fichas (10 formas de la enfermedad, su
+  tratamiento y dos situaciones especiales, y 4 complicaciones), 40 preguntas, 32 fichas de memoria,
+  5 calculadoras (CHA₂DS₂-VA, dosis de los anticoagulantes directos, cardioversión, frecuencia y
+  terapia combinada) y 2 figuras de tabla, a cero huecos (`ATRIB_TOTAL_MINIMO` de 2126 a 2168).
+  Cubre "Fibrilación y flutter auricular, anticoagulación": el temario pasa de 164 a 165 de 319.
+  Suite 3079/3079, caché `residentemed-0c2c6012be`. **Sin commit.** Lo que conviene saber:
+  - las dos guías se revisaron buscando cláusulas contra la IA y **ninguna la tiene**;
+  - la ESC 2024 cambió a **CHA₂DS₂-VA** (sin sexo). Los umbrales por sexo de la ACC/AHA 2023
+    (2 y 3 para recomendar, 1 y 2 para considerar) dejan al paciente en el mismo escalón, y la
+    calculadora lo enseña. Al comprobarlo apareció un defecto en `engine/general-calc.js`: la
+    CHA₂DS₂-VASc general decidía sobre el total y le decía "recomendada" a una mujer con un solo
+    factor además del sexo. Ahora decide sobre los puntos sin el sexo, con prueba en `tests.js`;
+  - la Tabla 11 (dosis de los anticoagulantes directos), la 12, la 13 y la Figura 14 salen
+    desordenadas en texto: se leyeron como imagen. La Tabla 11 imprime "creatinina ≥133 mmol/L",
+    errata por µmol/L (1,5 mg/dL);
+  - la Figura 11 (hemorragia en el anticoagulado) pone el "retrasar 1 a 2 dosis" en la hemorragia
+    **menor**, no en la mayor: el primer borrador lo tenía mal y se corrigió leyendo la imagen;
+  - ninguna de las dos guías da la fórmula del aclaramiento: la calculadora usa Cockcroft-Gault, la
+    de las fichas técnicas de las que sale la Tabla 11, igual que la de VPO;
+  - ninguna describe la morfología del electrocardiograma del flutter ni de la FA preexcitada, así que
+    el tema no la escribe.
+- **Siguiente**: `enfermedad-tromboembolica-venosa` (AHA/ACC 2026 de TEP y CHEST 2021).

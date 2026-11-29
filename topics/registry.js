@@ -891,6 +891,14 @@ export const registry = [
       import('./cardiopatia-isquemica/calculators.js'),
       import('./cardiopatia-isquemica/study.js')
     ])
+  },
+  {
+    id: 'fibrilacion-auricular', titulo: 'Fibrilación Auricular', accent: '#6a3f7a', preguntas: 40,
+    load: () => Promise.all([
+      import('./fibrilacion-auricular/content.js'),
+      import('./fibrilacion-auricular/calculators.js'),
+      import('./fibrilacion-auricular/study.js')
+    ])
   }
 ];
 

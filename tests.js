@@ -2093,6 +2093,12 @@ async function run() {
     assertEqual(ch.compute({ icc: true, hta: true, dm: true, vascular: true, edad65: true, sexo: true }).s, 6);
     assert(ch.compute({ sexo: true }).soloSexo, 'un punto solo por sexo femenino no indica anticoagular');
     assert(!ch.compute({ hta: true }).soloSexo);
+    // El escalon lo ponen los factores que no son el sexo (ACC/AHA 2023: 3 o mas en la mujer para
+    // recomendar, 2 para considerar; ESC 2024 lo mismo con el CHA2DS2-VA). Una mujer hipertensa
+    // con 2 puntos salia "recomendada".
+    assert(/considerar/.test(ch.compute({ sexo: true, hta: true }).rec), 'mujer con un solo factor además del sexo: considerar, no recomendar');
+    assert(/recomendada/.test(ch.compute({ sexo: true, hta: true, dm: true }).rec), 'mujer con 3 puntos: recomendada');
+    assert(/recomendada/.test(ch.compute({ hta: true, dm: true }).rec), 'varón con 2 puntos: recomendada');
   });
 
   test('VPO: las escalas que VPO enlaza de otros temas siguen existiendo ahí', () => {
@@ -4324,7 +4330,9 @@ async function run() {
   // campos de la regla minima citados contra la ESC 2021, la AHA 2022 o la Definicion Universal.
   // 21/11/2026: +36 al nacer `cardiopatia-isquemica`, a cero huecos: 12 fichas citadas contra la
   // ESC 2023 de SCA, la ESC 2024 de SCC, la ACC/AHA 2025 o la AHA 2017 de choque cardiogenico.
-  const ATRIB_TOTAL_MINIMO = 2126;
+  // 22/11/2026: +42 al nacer `fibrilacion-auricular`, a cero huecos: 14 fichas citadas contra la
+  // ESC 2024 de FA o la ACC/AHA 2023 de FA.
+  const ATRIB_TOTAL_MINIMO = 2168;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -4543,7 +4551,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['fibrilacion-auricular', 'cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',

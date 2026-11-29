@@ -31,10 +31,18 @@ export const generalCalculators = [
       if (v.acv) s += 2;
       const rates = [0, 1.3, 2.2, 3.2, 4.0, 6.7, 9.8, 9.6, 6.7, 15.2];
       const rate = rates[Math.min(s, 9)];
+      // La decision se toma sobre los puntos SIN el del sexo. Antes se tomaba sobre el total, y una
+      // mujer con hipertension sola (2 puntos) salia con "anticoagulacion recomendada", cuando la
+      // ACC/AHA 2023 (6.3.1) pide 3 o mas en la mujer para recomendarla (1 A) y deja el 2 en
+      // "razonable" (2a A), y la ESC 2024 lo mismo con su CHA2DS2-VA (2 o mas, I C; 1, IIa C). Las
+      // dos guias ponen el escalon en los factores que no son el sexo; ver topics/fibrilacion-auricular.
+      const sinSexo = s - (v.sexo ? 1 : 0);
       let rec;
-      if (s === 0) rec = 'no se anticoagula: el riesgo es bajo';
-      else if (s === 1 && v.sexo) rec = 'en general no se anticoagula, porque el único factor es el sexo femenino, que no cuenta por sí solo';
-      else if (s === 1) rec = 'considerar anticoagulación oral';
+      if (sinSexo === 0 && v.sexo) rec = 'en general no se anticoagula, porque el único factor es el sexo femenino, que no cuenta por sí solo';
+      else if (sinSexo === 0) rec = 'no se anticoagula: el riesgo es bajo';
+      else if (sinSexo === 1) rec = v.sexo
+        ? 'considerar anticoagulación oral: en la mujer, 2 puntos equivalen a un solo factor además del sexo'
+        : 'considerar anticoagulación oral';
       else rec = 'anticoagulación oral recomendada';
       return { s, rate, rec, soloSexo: s === 1 && !!v.sexo };
     },
