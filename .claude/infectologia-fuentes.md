@@ -160,6 +160,15 @@ tratamiento, 8 oportunistas y el síndrome de reconstitución inmune), 5 calcula
 - **el 133 y el 135 deben enlazar, no repetir**: la neumocistosis, la criptococosis, la
   toxoplasmosis encefálica y el CMV del paciente con VIH ya tienen ficha aquí.
 
+**Repaso del 122 (4 dic 2026).** Se cotejaron los 29 apartados que habían quedado sin cita: 19 se
+reescribieron con su pasaje o se citaron, y **10 siguen sin fuente a propósito** porque la guía no
+dice nada de eso (los criterios de UCI de ocho fichas, la neuroimagen de la criptococosis y el
+diferencial del complejo avium). Ninguna de las dos guías fija criterios de ingreso en UCI, y el
+tema ahora lo dice en la sección de seguimiento. El repaso de **grados** contra las guías encontró
+dos mal puestos que la relectura frase por frase había dejado pasar: la claritromicina de más de
+1 g al día es (AI), no (AII); y «centrarse en prevención y comorbilidades» **no tiene grado** (es la
+última viñeta de la caja, justo detrás de una (AII)).
+
 ## Por dónde seguir
 
 El 121 ya está. Se eligió **por cuatro razones** que siguen valiendo como criterio para el

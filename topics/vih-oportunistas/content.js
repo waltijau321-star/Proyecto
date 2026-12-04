@@ -135,7 +135,7 @@ export const content = {
       clinica: 'Desde asintomático hasta enfermedad avanzada con oportunistas. La evaluación incluye historia y exploración completas, consumo de sustancias, salud mental, comorbilidades, situación social y económica y cualquier uso previo de antirretrovirales como prevención.',
       criterios_dx: 'Confirmar la infección antes de tratar. Prueba combinada de antígeno y anticuerpos (AI) si no hay diagnóstico previo documentado o la carga está bajo el límite de detección; si es reactiva, inmunoensayo que diferencie VIH-1 y VIH-2 y, si este es negativo o indeterminado, ARN del VIH. Una carga detectable con anticuerpos negativos o indeterminados es compatible con infección aguda.',
       laboratorio: 'Carga viral (AI) y CD4 (AI); hemograma, bioquímica con glucosa, urea y creatinina, enzimas hepáticas, bilirrubina y orina, y serologías de hepatitis A, B y C (AIII); lípidos; genotipo de resistencias (AII); HLA-B*5701 si se piensa usar abacavir (AI). No se recomienda medir otras subpoblaciones linfocitarias (BIII).',
-      imagen: 'La que pidan los síntomas: el cribado de oportunistas, de infecciones de transmisión sexual y de cáncer sigue las guías de atención primaria del VIH y de oportunistas.',
+      imagen: 'Según los síntomas. La guía de antirretrovirales remite el cribado de oportunistas, de infecciones de transmisión sexual y de cáncer a la guía de atención primaria del VIH y a la de oportunistas.',
       complementarios: 'Antígeno criptocócico con CD4 de 100 o menos (AII), IgG de Toxoplasma con CD4 por debajo de 200 (BIII), estudio de tuberculosis latente y de infecciones de transmisión sexual, y prueba de embarazo si procede. Revisar el historial de vacunación completo.',
       dx_diferencial: 'La infección aguda imita la gripe, la COVID-19 y la mononucleosis. En quien toma o ha tomado profilaxis preexposición los resultados pueden ser ambiguos.',
       tx_medico: 'Educación sobre los beneficios, la necesidad de por vida y la adherencia (AIII); identificar y resolver las barreras a la atención. Explicar que con menos de 200 copias/mL no hay transmisión sexual (AII). Reducción de riesgos y comunicación a las parejas.',
@@ -210,7 +210,7 @@ export const content = {
       tx_farmacologico: 'Para la mayoría sin cabotegravir previo: bictegravir/tenofovir alafenamida/emtricitabina (AI); dolutegravir más tenofovir (alafenamida o disoproxilo) con emtricitabina o lamivudina (AI); o dolutegravir/lamivudina (AI), salvo carga de más de 500 000, hepatitis B o inicio sin el genotipo de transcriptasa inversa o la serología de hepatitis B. Tras cabotegravir como profilaxis y sin genotipo: darunavir potenciado con dos análogos (AIII). Alternativas en escenarios concretos: dolutegravir/abacavir/lamivudina si HLA-B*5701 negativo (BI), evitándolo con alto riesgo cardiovascular y sin usarlo en hepatitis B sin un fármaco activo contra ella; o inhibidor de la proteasa potenciado con dos análogos (BI) para evitar la integrasa. El cobicistat se evita en el embarazo. El tenofovir alafenamida tiene menos toxicidad renal y ósea; el disoproxilo baja más los lípidos.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'No aplica.',
-      criterios_tips: 'Ver la calculadora de inicio con oportunistas. Con las rifamicinas hay interacciones importantes (ver la ficha de tuberculosis).',
+      criterios_tips: 'De inmediato o lo antes posible tras el diagnóstico (AII). Con una oportunista activa, ver la calculadora: las excepciones son las meningitis criptocócica y tuberculosa. Con las rifamicinas hay interacciones importantes (ver la ficha de tuberculosis).',
       criterios_trasplante: 'El tratamiento también es prevención: con menos de 200 copias/mL no se transmite por vía sexual (AII).',
       seguimiento_hospitalario: 'En el paciente crítico, formulaciones que se puedan triturar, absorción imprevisible e interacciones.',
       seguimiento_ambulatorio: 'Carga viral al empezar (AI), a las 4 a 8 semanas (AIII) y cada 4 a 8 semanas hasta indetectable (BIII). Tras un cambio por toxicidad o simplificación, carga a las 4 a 8 semanas (AIII).',
@@ -240,7 +240,7 @@ export const content = {
       laboratorio: 'Genotipo mientras el paciente sigue con el régimen que falla (AI) o en las 4 semanas tras suspender uno no inyectable de acción prolongada (AII); pasado ese plazo puede orientar pero perder mutaciones (CIII). Tras cabotegravir y rilpivirina inyectables, genotipo con integrasa sin importar el tiempo (AIII). Indicado con carga de más de 200 (AI con más de 1000; AIII de 501 a 1000; CIII de 201 a 500). Genotipo preferido; añadir fenotipo ante resistencias complejas (BIII).',
       imagen: 'No aplica.',
       complementarios: 'Tropismo si se va a usar un antagonista de CCR5 (AI) o si se fracasa con uno (BIII). Revisar todos los genotipos previos para el nuevo régimen (AIII).',
-      dx_diferencial: 'Blip por variabilidad del ensayo, viremia de bajo nivel y mala adherencia puntual frente a fallo con resistencia.',
+      dx_diferencial: 'Blip (una cifra detectable aislada que vuelve a suprimirse y no suele predecir fallo) y viremia de bajo nivel (confirmada pero menor de 200) frente al fallo confirmado. En el fallo hay que distinguir la causa (adherencia, resistencia, farmacocinética o interacciones), porque cambia el tratamiento siguiente.',
       tx_medico: 'Apoyo continuo a la adherencia antes y después de cada cambio. La consulta con un experto es a menudo clave.',
       tx_farmacologico: 'Objetivo: volver a suprimir (AI). Nuevo régimen con dos fármacos plenamente activos si al menos uno tiene alta barrera (inhibidor de la integrasa de segunda generación o proteasa potenciada) (AI); vale dolutegravir más darunavir potenciado sin análogos si los dos están activos (AI). Sin un fármaco activo de alta barrera, buscar tres activos (AI). No añadir un solo fármaco a un régimen que falla (BII). En el suprimido que cambia: revisar toda la historia y los genotipos (AI); sin resistencias ni fallos, casi cualquier régimen eficaz de inicio (AI); no usar monoterapia con proteasa potenciada ni con integrasa (AI). Con hepatitis B, mantener un fármaco activo y de alta barrera (AII).',
       tx_intervencionista: 'No aplica.',
@@ -248,7 +248,7 @@ export const content = {
       criterios_tips: 'Si no se puede suprimir, seguir con tratamiento que conserve los CD4 y las opciones futuras (AI); no interrumpirlo.',
       criterios_trasplante: 'Con 200 copias o más, añadir otra medida de prevención de la transmisión sexual hasta volver a suprimir (AIII).',
       seguimiento_hospitalario: 'No aplica.',
-      seguimiento_ambulatorio: 'Carga antes del cambio y a las 4 a 8 semanas (AIII). Tras un cambio en el suprimido, vigilar de cerca los primeros 3 meses (AIII). Mala recuperación de CD4 con carga suprimida: no intensificar (AI), no cambiar fármacos solo por eso (AII), no usar interleucina 2 (AI); centrarse en prevención y comorbilidades (AII).',
+      seguimiento_ambulatorio: 'Carga antes del cambio y a las 4 a 8 semanas (AIII). Tras un cambio en el suprimido, vigilar de cerca los primeros 3 meses (AIII). Mala recuperación de CD4 con carga suprimida: no intensificar (AI), no cambiar fármacos solo por eso (AII), no usar interleucina 2 (AI); centrarse en prevención y comorbilidades.',
       pronostico: 'La mala recuperación de CD4 se asocia a más morbimortalidad, definitoria o no de SIDA, aunque la carga esté suprimida.',
       algoritmo: [
         'Carga ≥200: confirmar y buscar adherencia e interacciones',
@@ -268,12 +268,12 @@ export const content = {
         'HBsAg positivo',
         'Exposición previa (anti-core positivo con HBsAg negativo) al retirar fármacos activos'
       ],
-      clinica: 'La de la hepatitis B crónica; la retirada del tratamiento puede provocar un brote.',
+      clinica: 'La de la hepatitis B crónica, que con VIH progresa más deprisa a cirrosis, enfermedad hepática terminal y carcinoma hepatocelular. Puede haber complicaciones hepáticas por la reconstitución inmune al empezar el tratamiento, o por reactivación al retirar los fármacos activos contra el VHB.',
       criterios_dx: 'Serologías de hepatitis A, B y C en todos (AIII). Con HBsAg positivo, ADN del VHB cuantitativo antes de empezar o cambiar el tratamiento (AIII). Antes de tratar una hepatitis C, buscar siempre el VHB.',
       laboratorio: 'HBsAg, anti-HBc, ADN del VHB y función hepática; vigilancia de reactivación en quien tiene exposición previa y se queda sin fármacos activos (BIII).',
       imagen: 'No aplica.',
       complementarios: 'En la coinfección con hepatitis C y VHB activo, dos fármacos activos contra el VHB antes de tratar la hepatitis C (AIII).',
-      dx_diferencial: 'Toxicidad hepática de los antirretrovirales y otras hepatitis.',
+      dx_diferencial: 'Ante una subida de transaminasas: seroconversión del HBeAg por reconstitución inmune, toxicidad de antirretrovirales (sobre todo antiguos, como nevirapina, tipranavir o ritonavir a dosis altas) o de otros fármacos, hepatitis C o D, alcohol y enfermedad hepática esteatósica metabólica. Investigar la causa antes de retirar fármacos.',
       tx_medico: 'Advertir que no suspenda el tratamiento y vigilar de cerca cualquier interrupción (AII). Aconsejar abstinencia de alcohol.',
       tx_farmacologico: 'El régimen supresor incluye tenofovir (alafenamida o disoproxilo) MÁS emtricitabina o lamivudina como pareja de análogos (AI). No dejar la lamivudina o la emtricitabina como único fármaco activo contra el VHB (AII). Si no se puede usar tenofovir, entecavir (BI), siempre además de un régimen que suprima el VIH: solo, puede seleccionar la mutación M184V (AII). Adefovir (AI) e interferón pegilado (AIII) no se recomiendan. No usar dolutegravir/lamivudina.',
       tx_intervencionista: 'No aplica.',
@@ -282,7 +282,7 @@ export const content = {
       criterios_trasplante: 'Al cambiar a inyectables de acción prolongada o a cualquier otro régimen, mantener un fármaco activo contra el VHB o añadir entecavir (AII).',
       seguimiento_hospitalario: 'No aplica.',
       seguimiento_ambulatorio: 'ADN del VHB cada 3 a 6 meses para confirmar la supresión; vigilar la reactivación y la adherencia (la causa más frecuente de viremia persistente con tenofovir). En el anti-core positivo con riesgo bajo, la vigilancia es una estrategia segura (BIII).',
-      pronostico: 'Lo marcan la enfermedad hepática y el mantenimiento de los fármacos activos.',
+      pronostico: 'La viremia persistente del VHB con ADN alto se asocia a más carcinoma hepatocelular aunque el VIH esté suprimido; mantener el ADN del VHB suprimido un año o más se asoció a un 58% menos de riesgo.',
       algoritmo: [
         'HBsAg en todo paciente; si es positivo, ADN del VHB',
         'Régimen con tenofovir más emtricitabina o lamivudina',
@@ -409,7 +409,7 @@ export const content = {
       dx_diferencial: 'Micobacterias no tuberculosas, como el complejo Mycobacterium avium (sobre todo si la baciloscopia es positiva y la amplificación negativa), otras neumonías oportunistas, linfoma y micosis.',
       tx_medico: 'Tratamiento directamente observado (AII). No usar rifamicinas intermitentes (AI).',
       tx_farmacologico: 'Sensible: isoniazida con piridoxina, rifampicina o rifabutina, pirazinamida y etambutol 8 semanas (AI), con posibilidad de retirar antes el etambutol si hay sensibilidad a isoniazida y rifampicina (AI); continuación con isoniazida y rifamicina (AII). Duración: 6 meses la pulmonar no complicada (BII); 9 si el cultivo sigue positivo a las 8 semanas, hay cavitación grave o enfermedad diseminada (BII); 9 a 12 la meníngea (BII); 6 otras extrapulmonares (BII). Alternativa de 4 meses con rifapentina y moxifloxacino solo con efavirenz y no en extrapulmonar (AI). Afectación del sistema nervioso: añadir corticoide (AII). RIFAMPICINA: no usarla con inhibidores de la proteasa ni bictegravir; subir la dosis de dolutegravir, raltegravir o maraviroc; el efavirenz de 600 mg vale. La rifabutina interacciona menos y es útil con proteasa o integrasa. Las rifamicinas están contraindicadas con cabotegravir y rilpivirina inyectables y con lenacapavir. La ficha técnica no recomienda tenofovir alafenamida con rifamicinas, aunque la HHS admite usarlo con rifampicina con cautela y vigilando la carga viral.',
-      tx_intervencionista: 'Drenaje o cirugía según la localización.',
+      tx_intervencionista: 'En la reconstitución inmune, la aspiración con aguja de derrames, abscesos o linfadenitis supurada que crecen puede aliviar los síntomas (CIII). El resto de drenajes o cirugías se decide según la localización.',
       criterios_uci: 'Forma diseminada con sepsis, meningitis o insuficiencia respiratoria.',
       criterios_tips: 'CD4 <50: lo antes posible, dentro de las 2 primeras semanas del tratamiento antituberculoso (AI). CD4 ≥50: de 2 a 8 semanas (AI). Meningitis tuberculosa: con la meningitis controlada y al menos 2 semanas de tratamiento (AIII).',
       criterios_trasplante: 'Infección latente: tratar con tuberculina de 5 mm o más o IGRA positivo, sin enfermedad activa ni tratamiento previo (AI), y a todo contacto estrecho sea cual sea la prueba y el CD4 (AII). Pautas: 3HP, isoniazida y rifapentina semanales 12 semanas (AI, solo en suprimidos con efavirenz, raltegravir o dolutegravir una vez al día); 3HR (AI); isoniazida 6 a 9 meses (AII), compatible con cualquier antirretroviral; 4R (BI); 1HP (BI, solo con efavirenz según la guía de oportunistas; la HHS admite dolutegravir cada 12 h en el suprimido). No diferir el antirretroviral hasta terminar (AI). Ante exposición a tuberculosis resistente, elegir la profilaxis con expertos y salud pública (AIII). Con menos de 200 CD4, prueba negativa y sin indicación de tratamiento empírico, repetirla cuando suban a 200 o más con el antirretroviral.',
@@ -429,7 +429,7 @@ export const content = {
       color: '#4a6b2e',
       definicion: 'Complicación oportunista del VIH con inmunodepresión muy avanzada (ver la ficha de la infección): enfermedad multiorgánica por el complejo Mycobacterium avium, a veces localizada.',
       fisiopatologia: 'El complejo contamina fuentes ambientales como el agua y los alimentos. Las formas localizadas son más propias de quien ya recupera CD4 en tratamiento y pueden ser manifestación de reconstitución inmune.',
-      epidemiologia: 'Propia de la inmunodepresión avanzada sin tratamiento antirretroviral eficaz.',
+      epidemiologia: 'Aparece de forma típica con CD4 por debajo de 50. Sin antirretroviral eficaz ni profilaxis, la forma diseminada afectaba al 20 a 40% de las personas con inmunodepresión avanzada; hoy, en quienes siguen cuidados, hay menos de 2 casos por 1000 personas-año como primera oportunista.',
       factores_riesgo: [
         'CD4 por debajo de 50 sin tratamiento antirretroviral eficaz o con viremia'
       ],
@@ -440,14 +440,14 @@ export const content = {
       complementarios: 'Baciloscopia y cultivo del foco.',
       dx_diferencial: 'Tuberculosis, linfoma, micosis diseminadas y otras causas de fiebre prolongada con CD4 muy bajos.',
       tx_medico: 'Antiinflamatorios no esteroideos si la reconstitución inmune da síntomas moderados o graves (BIII); si persisten, corticoide 4 a 8 semanas, equivalente a 20 a 40 mg de prednisona al día (BII).',
-      tx_farmacologico: 'Al menos dos fármacos (AI): claritromicina 500 mg cada 12 h más etambutol 15 mg/kg/día (AI), o azitromicina 500 a 600 mg más etambutol si la claritromicina no se puede usar (AII). No superar 1 g al día de claritromicina: se asoció a mayor mortalidad (AII). Algunos añaden rifabutina en formas graves (CI) o un cuarto fármaco (fluoroquinolona o aminoglucósido) (CIII). Duración mínima de 12 meses (AII).',
+      tx_farmacologico: 'Al menos dos fármacos (AI): claritromicina 500 mg cada 12 h más etambutol 15 mg/kg/día (AI), o azitromicina 500 a 600 mg más etambutol si la claritromicina no se puede usar (AII). No superar 1 g al día de claritromicina: se asoció a mayor mortalidad (AI). Algunos añaden rifabutina en formas graves (CI) o un cuarto fármaco (fluoroquinolona o aminoglucósido) (CIII). Duración mínima de 12 meses (AII).',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'Deterioro sistémico grave.',
       criterios_tips: 'Lo antes posible, preferiblemente a la vez que el tratamiento antimicobacteriano si no recibe antirretrovirales eficaces (BIII); si ya los toma, continuarlos.',
       criterios_trasplante: 'Primaria solo con CD4 <50 sin antirretroviral, con viremia o sin régimen supresor posible (AI), con azitromicina 1200 mg semanales o claritromicina (AI), descartando antes la enfermedad diseminada (AI); NO si se inicia el antirretroviral de inmediato (AII). La primaria se suspende si sigue un régimen antirretroviral plenamente supresor (AI). Mantenimiento con el mismo tratamiento hasta 12 meses cumplidos, sin signos y CD4 >100 al menos 6 meses (AI); reiniciar si no hay régimen supresor y el CD4 queda <100 (BIII).',
       seguimiento_hospitalario: 'Vigilar interacciones de rifabutina y macrólidos con los antirretrovirales.',
-      seguimiento_ambulatorio: 'Respuesta clínica y reconstitución inmune; el mantenimiento depende del CD4.',
-      pronostico: 'Mejora con el tratamiento antirretroviral eficaz y la recuperación inmunitaria.',
+      seguimiento_ambulatorio: 'Cabe esperar que la fiebre y los demás síntomas mejoren en 2 a 4 semanas, más tarde en la enfermedad extensa. Sin respuesta clínica, repetir el hemocultivo a las 4 a 8 semanas del inicio. La retirada del mantenimiento depende del CD4.',
+      pronostico: 'Iniciar el antirretroviral lo antes posible mejora la respuesta al tratamiento antimicobacteriano y reduce el riesgo de nuevas oportunistas (BIII).',
       algoritmo: [
         'Fiebre prolongada con CD4 <50: hemocultivo de micobacterias',
         'Claritromicina más etambutol',
@@ -512,7 +512,7 @@ export const content = {
       criterios_trasplante: 'No se recomienda profilaxis primaria de rutina (AIII): la morbimortalidad atribuible es muy baja, el tratamiento muy eficaz y la profilaxis puede seleccionar resistencias. Si se usó supresión, es razonable suspenderla con CD4 >200 (AIII).',
       seguimiento_hospitalario: 'No aplica.',
       seguimiento_ambulatorio: 'La mejoría suele verse en 48 a 72 horas. Si la esofágica no responde en 7 días, endoscopia (AII); en el fracaso, cultivo con sensibilidad. Con azoles previstos más de 21 días, vigilar la función hepática y el QTc (AII).',
-      pronostico: 'Bueno; responde bien al tratamiento y a la recuperación inmune.',
+      pronostico: 'Bueno: la enfermedad mucosa tiene una morbimortalidad atribuible muy baja y el tratamiento del episodio es muy eficaz.',
       algoritmo: [
         'Muguet: clínico; preguntar por disfagia y odinofagia',
         'Síntomas esofágicos: fluconazol sistémico 14 a 21 días',
@@ -541,7 +541,7 @@ export const content = {
       criterios_tips: 'De inmediato (AII).',
       criterios_trasplante: 'No hay profilaxis ni forma de evitar la exposición: la única manera conocida de prevenirla es impedir que la inmunodepresión avance, con antirretrovirales (AII).',
       seguimiento_hospitalario: 'Control clínico, de LCR y resonancia guiado por la evolución (BIII).',
-      seguimiento_ambulatorio: 'Neurología y rehabilitación según secuelas.',
+      seguimiento_ambulatorio: 'Seguimiento clínico y con resonancia. Las secuelas neurológicas suelen persistir, aunque algunos pacientes mejoran: rehabilitación según el déficit.',
       pronostico: 'Con antirretrovirales, más de la mitad de quienes no los tomaban frenan la progresión, aunque suelen quedar secuelas. Peor pronóstico con CD4 por debajo de 100 al diagnóstico, carga viral alta, mala respuesta virológica o lesiones del tronco.',
       algoritmo: [
         'Déficit progresivo sin fiebre ni masa: resonancia',
@@ -565,17 +565,17 @@ export const content = {
       clinica: 'Tuberculosis: fiebre, adenopatías nuevas o mayores, infiltrados o derrames que crecen, tuberculomas; la forma que desenmascara puede ser muy inflamatoria. Criptococo: empeoramiento clínico con cultivo estéril. Citomegalovirus: uveítis de recuperación inmune. LMP: lesiones inflamatorias con realce.',
       criterios_dx: 'Diagnóstico de exclusión: descartar fracaso del tratamiento de la oportunista, resistencia, toxicidad y otra infección. En el criptococo, el fracaso mantiene el cultivo positivo y la reconstitución cursa con cultivo estéril; una PCR negativa en LCR predice cultivo estéril.',
       laboratorio: 'Cultivos de control de la oportunista; en el criptococo, la proteína C reactiva suele estar alta y baja con el corticoide.',
-      imagen: 'La del órgano afectado, comparada con la previa.',
+      imagen: 'La del órgano afectado, comparada con la previa: en la tuberculosis, infiltrados, adenopatías o derrames nuevos o en aumento.',
       complementarios: 'Medir la presión intracraneal si la afectación es del sistema nervioso.',
-      dx_diferencial: 'Fracaso o resistencia del tratamiento, mala adherencia, otra oportunista y toxicidad de fármacos.',
+      dx_diferencial: 'Otra oportunista, resistencia no detectada, mala adherencia u otra causa de fracaso del tratamiento, y toxicidad de fármacos: la forma hepática de la tuberculosa puede confundirse con la hepatotoxicidad.',
       tx_medico: 'En general, NO suspender el antirretroviral (AIII). En el criptococo, seguir antirretroviral y antifúngico y bajar la presión intracraneal (AII).',
       tx_farmacologico: 'Tuberculosis paradójica leve: sintomático (CIII); moderada: prednisona (AI) 1,5 mg/kg/día 2 semanas y 0,75 otras 2 con rifampicina, o 1 y 0,5 con rifabutina y proteasa potenciada, con descenso de al menos 4 semanas. Prevención en alto riesgo (antirretroviral en los 30 días del antituberculoso, CD4 ≤100, buena respuesta y sin resistencia a rifampicina, Kaposi ni hepatitis B activa): prednisona 40 mg 2 semanas y 20 otras 2 (BI). Criptococo grave: algunos usan prednisona desde 1 mg/kg/día (BIII). MAC: AINE (BIII) y corticoide si persiste (BII). LMP: corticoide (BIII). Uveítis por citomegalovirus: corticoide (BIII). Toxoplasma: corticoide si es significativa (CIII).',
-      tx_intervencionista: 'Punciones lumbares terapéuticas en la hipertensión intracraneal.',
-      criterios_uci: 'Compromiso respiratorio, neurológico o de otro órgano vital.',
+      tx_intervencionista: 'En la tuberculosis, aspiración con aguja de derrames, abscesos o linfadenitis que crecen, para aliviar los síntomas (CIII). En la criptococosis, bajar la presión intracraneal si está alta.',
+      criterios_uci: 'Manifestaciones que amenazan la vida, descritas en la tuberculosis: tuberculomas cerebrales que crecen, meningitis, taponamiento cardiaco, insuficiencia respiratoria, obstrucción de la vía aérea o rotura esplénica.',
       criterios_tips: 'Diferir el antirretroviral solo donde la reconstitución es muy peligrosa: meningitis criptocócica y tuberculosa.',
       criterios_trasplante: 'Prevenirlo en la meningitis criptocócica: LCR estéril antes del antirretroviral, fluconazol 800 mg en consolidación y diferirlo 4 a 6 semanas (AII).',
-      seguimiento_hospitalario: 'Vigilar de cerca tras iniciar el antirretroviral con una oportunista activa.',
-      seguimiento_ambulatorio: 'Retirada lenta del corticoide, más aún si reaparecen síntomas.',
+      seguimiento_hospitalario: 'La forma paradójica de la tuberculosis suele empezar de 1 a 4 semanas después de iniciar el antirretroviral (a veces más tarde) y dura de media 2 a 3 meses, en ocasiones varios más: vigilar en ese periodo.',
+      seguimiento_ambulatorio: 'En la tuberculosis, si los síntomas no mejoran o empeoran al bajar el corticoide, hacer el descenso más gradual, en 2 a 3 meses (BIII).',
       pronostico: 'La mortalidad es poco frecuente en la tuberculosis; es mayor cuando afecta un espacio cerrado como el cráneo.',
       algoritmo: [
         'Empeoramiento tras iniciar el antirretroviral',
@@ -595,7 +595,7 @@ export const content = {
       'Función renal y hepática, hemograma y los efectos de cotrimoxazol, anfotericina, flucitosina y ganciclovir',
       'Infecciones de transmisión sexual en las personas sexualmente activas (AIII)'
     ],
-    criterios_uci_general: 'Según la gravedad de la oportunista: insuficiencia respiratoria, hipertensión intracraneal, sepsis o fracaso de órgano.',
+    criterios_uci_general: 'Las guías en que se basa este tema no fijan criterios propios de ingreso en UCI. Se decide por la gravedad de la oportunista: insuficiencia respiratoria, hipertensión intracraneal, sepsis o fracaso de órgano.',
     criterios_tips_general: 'Antirretroviral en el ingreso siempre que sea posible (BIII), respetando las excepciones de las meningitis criptocócica y tuberculosa.',
     criterios_trasplante_general: 'No aplica.',
     prevencion: 'Tratamiento como prevención: con menos de 200 copias/mL no hay transmisión sexual (AII); durante los primeros 6 meses de tratamiento y hasta documentarlo, usar otra medida (AII), y también si la carga vuelve a 200 o más (AIII). La supresión no previene otras infecciones de transmisión sexual (AII). Para la persona sin VIH existen cuatro opciones de profilaxis preexposición: emtricitabina oral con tenofovir (alafenamida o disoproxilo), cabotegravir inyectable de acción prolongada y lenacapavir subcutáneo. Contra las oportunistas: antirretroviral, profilaxis según el CD4 y vacunas.'
@@ -606,7 +606,11 @@ export const compCites = {
   'Infección por VIH: diagnóstico y evaluación inicial': {
     definicion: [1], fisiopatologia: [1], epidemiologia: [1], factores_riesgo: [1], clinica: [1],
     criterios_dx: [1], laboratorio: [1], complementarios: [1, 3, 4], dx_diferencial: [1], tx_medico: [1],
-    tx_farmacologico: [1], criterios_tips: [1], seguimiento_hospitalario: [1], seguimiento_ambulatorio: [1], pronostico: [1]
+    tx_farmacologico: [1], criterios_tips: [1], seguimiento_hospitalario: [1], seguimiento_ambulatorio: [1], pronostico: [1],
+    // imagen: "screening tests for sexually transmitted infections, opportunistic infections, and cancer) should be performed as recommended in" (ARV, p21)
+    imagen: [1],
+    // criterios_trasplante: "[CD4 count] is the key factor in determining the need to initiate OI prophylaxis" (ARV, p35); [11] es el capitulo al que remite
+    criterios_trasplante: [1, 11]
   },
   'Infección aguda y reciente por VIH': {
     definicion: [1], fisiopatologia: [1], epidemiologia: [1], factores_riesgo: [1], clinica: [1], criterios_dx: [1], laboratorio: [1], complementarios: [1],
@@ -616,17 +620,27 @@ export const compCites = {
   'Tratamiento antirretroviral inicial': {
     definicion: [1], fisiopatologia: [1], epidemiologia: [1], factores_riesgo: [1], clinica: [1],
     criterios_dx: [1], laboratorio: [1], complementarios: [1], tx_medico: [1], tx_farmacologico: [1],
-    criterios_trasplante: [1], seguimiento_hospitalario: [2], seguimiento_ambulatorio: [1], pronostico: [1]
+    criterios_trasplante: [1], seguimiento_hospitalario: [2], seguimiento_ambulatorio: [1], pronostico: [1],
+    // criterios_tips: "recommends initiating ART immediately (or as soon as possible) after HIV diagnosis ... (AII)" (ARV, p66)
+    criterios_tips: [1]
   },
   'Fallo virológico y cambio de tratamiento': {
     definicion: [1], fisiopatologia: [1], epidemiologia: [1], factores_riesgo: [1], clinica: [1],
     criterios_dx: [1], laboratorio: [1], complementarios: [1], tx_medico: [1], tx_farmacologico: [1],
-    criterios_tips: [1], criterios_trasplante: [1], seguimiento_ambulatorio: [1], pronostico: [1]
+    criterios_tips: [1], criterios_trasplante: [1], seguimiento_ambulatorio: [1], pronostico: [1],
+    // dx_diferencial: "Distinguishing among the causes of virologic failure is important, because the approaches to subsequent therapy may differ" (ARV, p164)
+    dx_diferencial: [1]
   },
   'Coinfección por hepatitis B': {
     definicion: [1], fisiopatologia: [1], epidemiologia: [1], factores_riesgo: [1], criterios_dx: [1],
     laboratorio: [1], complementarios: [1], tx_medico: [1], tx_farmacologico: [1], criterios_tips: [1], criterios_trasplante: [1],
-    seguimiento_ambulatorio: [1]
+    seguimiento_ambulatorio: [1],
+    // clinica: "progression of chronic HBV to cirrhosis, end-stage liver disease, or hepatocellular carcinoma is more rapid" (ARV, p383)
+    clinica: [1],
+    // dx_diferencial: "Other causes of ALT elevation ... should also be considered" (ARV, p385)
+    dx_diferencial: [1],
+    // pronostico: "sustained HBV DNA suppression for >=1 year was associated with a 58% reduction in HCC risk" (ARV, p383)
+    pronostico: [1]
   },
   'Neumonía por Pneumocystis': {
     definicion: [2], fisiopatologia: [2], epidemiologia: [2], factores_riesgo: [2], clinica: [2],
@@ -650,12 +664,20 @@ export const compCites = {
     definicion: [5], fisiopatologia: [5], epidemiologia: [1, 5], factores_riesgo: [1, 5], clinica: [5],
     criterios_dx: [5], laboratorio: [5], imagen: [5], complementarios: [5], dx_diferencial: [5],
     tx_medico: [5], tx_farmacologico: [5, 1], criterios_tips: [1], criterios_trasplante: [5, 1],
-    seguimiento_hospitalario: [5], seguimiento_ambulatorio: [5], pronostico: [5]
+    seguimiento_hospitalario: [5], seguimiento_ambulatorio: [5], pronostico: [5],
+    // tx_intervencionista: "Needle aspiration of enlarging serous effusions, large tuberculous abscesses, or suppurative lymphadenitis may also provide symptom relief (CIII)" (OI, p444)
+    tx_intervencionista: [5]
   },
   'Enfermedad diseminada por el complejo Mycobacterium avium': {
     definicion: [6], fisiopatologia: [6], factores_riesgo: [6], clinica: [6], criterios_dx: [6],
     laboratorio: [6], imagen: [6], complementarios: [6], tx_medico: [6], tx_farmacologico: [6],
-    criterios_tips: [6], criterios_trasplante: [6, 10], seguimiento_hospitalario: [6]
+    criterios_tips: [6], criterios_trasplante: [6, 10], seguimiento_hospitalario: [6],
+    // epidemiologia: "MAC disease typically occurs in people with HIV with CD4 ... counts <50 cells/mm3" (OI, p395)
+    epidemiologia: [6],
+    // seguimiento_ambulatorio: "decline in quantity of mycobacteria ... can be expected within 2 to 4 weeks" (OI, p401)
+    seguimiento_ambulatorio: [6],
+    // pronostico: "ART is recommended as soon as possible to reduce the risk of further AIDS-defining OIs and to further improve the response" (OI, p401)
+    pronostico: [6]
   },
   'Enfermedad por citomegalovirus': {
     definicion: [7], fisiopatologia: [7], epidemiologia: [7], factores_riesgo: [7], clinica: [7],
@@ -666,17 +688,33 @@ export const compCites = {
   'Candidiasis mucocutánea': {
     definicion: [8], fisiopatologia: [8], epidemiologia: [8], factores_riesgo: [8], clinica: [8],
     criterios_dx: [8], laboratorio: [8], complementarios: [8], dx_diferencial: [8], tx_medico: [8],
-    tx_farmacologico: [8], criterios_tips: [8], criterios_trasplante: [8, 10], seguimiento_ambulatorio: [8]
+    tx_farmacologico: [8], criterios_tips: [8], criterios_trasplante: [8, 10], seguimiento_ambulatorio: [8],
+    // pronostico: "mucosal disease is associated with very low attributable morbidity and mortality and, moreover, acute therapy is highly effective" (OI, p50)
+    pronostico: [8]
   },
   'Leucoencefalopatía multifocal progresiva': {
     definicion: [9], fisiopatologia: [9], epidemiologia: [9], factores_riesgo: [9], clinica: [9], criterios_dx: [9],
     laboratorio: [9], imagen: [9], complementarios: [9], dx_diferencial: [3, 9], tx_medico: [9],
-    tx_farmacologico: [9], criterios_tips: [9], criterios_trasplante: [9], seguimiento_hospitalario: [9], pronostico: [9]
+    tx_farmacologico: [9], criterios_tips: [9], criterios_trasplante: [9], seguimiento_hospitalario: [9], pronostico: [9],
+    // seguimiento_ambulatorio: "Treatment response should be monitored with clinical examination and brain MRI" (OI, p527)
+    seguimiento_ambulatorio: [9]
   },
   'Síndrome inflamatorio de reconstitución inmune': {
     definicion: [1], fisiopatologia: [1], epidemiologia: [1, 4, 2, 3], factores_riesgo: [1], clinica: [1, 4, 7, 9],
     criterios_dx: [4], laboratorio: [4], complementarios: [4], tx_medico: [1, 4], tx_farmacologico: [5, 4, 6, 9, 7, 3],
-    criterios_tips: [1], criterios_trasplante: [4], pronostico: [1]
+    criterios_tips: [1], criterios_trasplante: [4], pronostico: [1],
+    // imagen: "worsening or recurrent clinical and radiologic features of TB" (OI, p444)
+    imagen: [5],
+    // dx_diferencial: "investigations to exclude alternative causes for deterioration, particularly another opportunistic infection, undetected TB drug resistance, or other cause of treatment failure" (OI, p444)
+    dx_diferencial: [5, 4],
+    // tx_intervencionista: "Needle aspiration ... may also provide symptom relief (CIII)" (OI, p444); presion intracraneal, capitulo de criptococo
+    tx_intervencionista: [5, 4],
+    // criterios_uci: "life-threatening manifestations include enlarging cerebral tuberculomas, meningitis, ... cardiac tamponade, ... respiratory failure, ... airway obstruction, and splenic rupture" (OI, p444)
+    criterios_uci: [5],
+    // seguimiento_hospitalario: "The onset of paradoxical TB-IRIS symptoms is typically between 1 to 4 weeks after ART is initiated ... lasts for 2 to 3 months on average" (OI, p444)
+    seguimiento_hospitalario: [5],
+    // seguimiento_ambulatorio: "a more gradual tapering of steroids over 2 to 3 months is recommended (BIII)" (OI, p445)
+    seguimiento_ambulatorio: [5]
   }
 };
 
