@@ -380,8 +380,8 @@ lupus.~~ **Cambiado el 19 nov 2026, decidido por Walter**: primero Cardiovascula
 `.claude/cardiovascular-fuentes.md`. Cada módulo de Infectología o Reumatología cubre algo más de
 un ítem; los de Cardiovascular, dos o tres, y el bloque iba en 4 de 22 con 25 guías en el repo.
 `insuficiencia-cardiaca` (19 nov), `cardiopatia-isquemica` (21 nov), `fibrilacion-auricular`
-(22 nov) y `enfermedad-tromboembolica-venosa` (29 nov) ya están, 168 de 319; sigue
-`pericarditis-miocarditis`. Infectología
+(22 nov), `enfermedad-tromboembolica-venosa` (29 nov) y `pericarditis-miocarditis` (4 dic) ya
+están, 170 de 319 (faltan 20); sigue `arritmias`. Infectología
 y Reumatología siguen su plan cuando Cardiovascular se quede sin fuentes. Un módulo por sesión.
 
 **Qué hacer**: seguir `CLAUDE.md` al pie de la letra (plantilla, registro con `accent` y

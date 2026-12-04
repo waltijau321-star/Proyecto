@@ -178,4 +178,28 @@ Los siete primeros módulos cubren **15 de los 18 ítems** con fuentes que ya es
     desordenadas en texto: se leyeron como imagen;
   - ninguna de las tres fuentes da las **dosis de las heparinas de bajo peso molecular**, el **Wells
     para TVP** ni el algoritmo diagnóstico de la TVP, así que el tema no los escribe.
-- **Siguiente**: `pericarditis-miocarditis` (ESC 2025, una sola guía para los dos ítems).
+  Publicado el 4 dic (`da18ffa`).
+- **4 dic 2026**: **`pericarditis-miocarditis` construido**: 13 fichas (11 de la enfermedad, sus
+  formas, su tratamiento y sus poblaciones, y 2 complicaciones: pericarditis constrictiva y
+  miocardiopatía inflamatoria con las secuelas de la miocarditis), 40 preguntas (36 sueltas y 4
+  cascadas), 32 fichas de memoria, un caso guiado de miopericarditis, 5 calculadoras (criterios
+  diagnósticos del síndrome miopericárdico, riesgo, triaje del derrame con riesgo de taponamiento,
+  dosis y duración del tratamiento, descenso de la prednisona) y 2 figuras de tabla, a cero huecos
+  con una sola fuente (`ATRIB_TOTAL_MINIMO` de 2245 a 2284). Cubre "Pericarditis y taponamiento
+  cardiaco" y "Miocarditis": el temario pasa de 168 a 170 de 319, Cardiovascular a 15 de 22.
+  Suite 3158/3158, caché `residentemed-569c15c67c`. **Sin commit.** Lo que conviene saber:
+  - la guía **se contradice en tres sitios**, y la calculadora no elige por ella, lo dice:
+    la Figura 12 del triaje pone "≥6" y su leyenda y el texto dicen "más de 6 de al menos dos
+    categorías" (6 justos sale ámbar con la nota de los dos cortes); la colchicina una vez al día es
+    "<70 kg" en la Tabla 13 y "≤70 kg" en la prevención del síndrome poslesión (70 kg justos llevan
+    nota); y 25 mg de prednisona cae en dos filas de la Tabla 14 (se usa la del descenso lento);
+  - el "75%" de la guía es de casos **no complicados que remiten solos** entre los no
+    seleccionados, no "75% de bajo riesgo": el primer borrador lo tenía mal;
+  - lo que el borrador afirmaba y la guía no dice se quitó en vez de buscarle fuente (por ejemplo,
+    la pericardiectomía en la pericarditis recurrente);
+  - se enlaza en vez de repetir: el taponamiento por disección va en `sindrome-aortico-agudo`, la
+    comparación entre constricción y miocardiopatía restrictiva en `miocardiopatias`, la
+    tuberculosis extrapulmonar en `tuberculosis` y el choque obstructivo en `estado-de-choque`.
+- **Siguiente**: `arritmias` (ESC 2021 de estimulación y ESC 2022 de arritmias ventriculares,
+  declarando que la TSV no tiene fuente). Las dos dicen "for personal and educational use only" y
+  **no** traen la cláusula de minería ni de IA en sus primeras páginas (comprobado el 4 dic).

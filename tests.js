@@ -4337,7 +4337,9 @@ async function run() {
   // 29/11/2026: +35 al nacer `enfermedad-tromboembolica-venosa`, a cero huecos: 12 fichas citadas
   // contra la AHA/ACC 2026 de TEP, la CHEST 2021 o la SVS 2023 (el laboratorio de la trombosis
   // superficial es "No aplica." y no cuenta).
-  const ATRIB_TOTAL_MINIMO = 2245;
+  // 04/12/2026: +39 al nacer `pericarditis-miocarditis`, a cero huecos: 13 fichas citadas contra la
+  // ESC 2025 de miocarditis y pericarditis, la unica fuente del tema.
+  const ATRIB_TOTAL_MINIMO = 2284;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -4556,7 +4558,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',

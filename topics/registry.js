@@ -915,6 +915,14 @@ export const registry = [
       import('./enfermedad-tromboembolica-venosa/calculators.js'),
       import('./enfermedad-tromboembolica-venosa/study.js')
     ])
+  },
+  {
+    id: 'pericarditis-miocarditis', titulo: 'Pericarditis y Miocarditis', accent: '#7a3b4f', preguntas: 40,
+    load: () => Promise.all([
+      import('./pericarditis-miocarditis/content.js'),
+      import('./pericarditis-miocarditis/calculators.js'),
+      import('./pericarditis-miocarditis/study.js')
+    ])
   }
 ];
 
