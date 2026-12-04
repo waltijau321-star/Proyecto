@@ -907,6 +907,14 @@ export const registry = [
       import('./vih-oportunistas/calculators.js'),
       import('./vih-oportunistas/study.js')
     ])
+  },
+  {
+    id: 'enfermedad-tromboembolica-venosa', titulo: 'Enfermedad Tromboembólica Venosa', accent: '#355c7d', preguntas: 40,
+    load: () => Promise.all([
+      import('./enfermedad-tromboembolica-venosa/content.js'),
+      import('./enfermedad-tromboembolica-venosa/calculators.js'),
+      import('./enfermedad-tromboembolica-venosa/study.js')
+    ])
   }
 ];
 

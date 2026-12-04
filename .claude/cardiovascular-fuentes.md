@@ -137,7 +137,9 @@ Los siete primeros módulos cubren **15 de los 18 ítems** con fuentes que ya es
   5 calculadoras (CHA₂DS₂-VA, dosis de los anticoagulantes directos, cardioversión, frecuencia y
   terapia combinada) y 2 figuras de tabla, a cero huecos (`ATRIB_TOTAL_MINIMO` de 2126 a 2168).
   Cubre "Fibrilación y flutter auricular, anticoagulación": el temario pasa de 164 a 165 de 319.
-  Suite 3079/3079, caché `residentemed-0c2c6012be`. **Sin commit.** Lo que conviene saber:
+  Suite 3079/3079, caché `residentemed-0c2c6012be`. Publicado el 29 nov junto al Detsky rehecho de
+  VPO (commits `943ded8` y `444e401`, build verde, caché `residentemed-b88ee484a5`). Lo que conviene
+  saber:
   - las dos guías se revisaron buscando cláusulas contra la IA y **ninguna la tiene**;
   - la ESC 2024 cambió a **CHA₂DS₂-VA** (sin sexo). Los umbrales por sexo de la ACC/AHA 2023
     (2 y 3 para recomendar, 1 y 2 para considerar) dejan al paciente en el mismo escalón, y la
@@ -153,4 +155,27 @@ Los siete primeros módulos cubren **15 de los 18 ítems** con fuentes que ya es
     de las fichas técnicas de las que sale la Tabla 11, igual que la de VPO;
   - ninguna describe la morfología del electrocardiograma del flutter ni de la FA preexcitada, así que
     el tema no la escribe.
-- **Siguiente**: `enfermedad-tromboembolica-venosa` (AHA/ACC 2026 de TEP y CHEST 2021).
+- **29 nov 2026**: **`enfermedad-tromboembolica-venosa` construido**: 12 fichas (10 de la
+  enfermedad, sus formas y su tratamiento, y 2 complicaciones: TEP recurrente pese a la
+  anticoagulación y enfermedad tromboembólica crónica), 40 preguntas, 32 fichas de memoria, 6
+  calculadoras (sospecha de TEP con Wells, PERC y dímero D por edad o YEARS; PESI y sPESI; categoría
+  clínica A a E; elección del anticoagulante; duración; trombosis superficial) y 2 figuras de tabla,
+  a cero huecos (`ATRIB_TOTAL_MINIMO` de 2210 a 2245). Cubre "Trombosis venosa profunda y
+  tromboembolia pulmonar" y "Tromboflebitis superficial": el temario pasa de 166 a 168 de 319.
+  Suite 3133/3133, caché `residentemed-158bc4d46e` (re-verificado el 4 dic). **Sin commit.** Lo que
+  conviene saber:
+  - la premisa del plan era buena: la **CHEST 2021 sí trata la trombosis superficial**
+    (recomendaciones 18 a 20). Un grep de "superficial" daba cero por la ligadura "ﬁ" del texto
+    extraído; normalizar antes de concluir que una guía no trata algo;
+  - la AHA/ACC 2026 **no tiene cláusula contra la IA en su cuerpo**, pero sí al pie de su Tabla 3,
+    material adaptado de Klok 2008 (JAMA), que es la **escala de Ginebra** revisada simplificada.
+    Por eso el tema no la transcribe; usa Wells y PERC, que no son ese material;
+  - para la trombosis superficial se añadió una fuente **externa** en acceso abierto, la SVS/AVF/AVLS
+    2023 de varices, parte II (PMC11523430), que **no está en `Bibliografia/`**. Se usa solo para lo
+    que la CHEST no precisa (3 cm de la unión safenofemoral, al menos 5 cm de longitud, no usar HBPM
+    ni AINE en los troncos safenos); revisada, sin cláusula contra la IA;
+  - las Figuras 2 y 3 y la Tabla 9 de la AHA (categorías, manejo por categoría, duración) salen
+    desordenadas en texto: se leyeron como imagen;
+  - ninguna de las tres fuentes da las **dosis de las heparinas de bajo peso molecular**, el **Wells
+    para TVP** ni el algoritmo diagnóstico de la TVP, así que el tema no los escribe.
+- **Siguiente**: `pericarditis-miocarditis` (ESC 2025, una sola guía para los dos ítems).

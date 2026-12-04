@@ -72,14 +72,15 @@ Nunca al revés. Un residente paga por lo que ya no quiere perder, no por una pr
 
 ---
 
-## 3. Estado del tablero (29 nov 2026)
+## 3. Estado del tablero (4 dic 2026)
 
 - **Producto**: en producción en miosler.com (Cloudflare Worker, despliegue por push a `main`).
-  112 temas construidos, que cubren 166 de los 319 ítems del temario holístico (52%); la
-  puerta de Producto abre en 190, faltan 24. Semiología completa (9/9).
-  Dermatología completa (9/9). Cardiovascular va en 11 de 22 desde el 22 nov, con
-  `insuficiencia-cardiaca` y `cardiopatia-isquemica` (tres ítems cada uno) y `fibrilacion-auricular`
-  (uno); su plan de fuentes está en
+  113 temas construidos, que cubren 168 de los 319 ítems del temario holístico (53%); la
+  puerta de Producto abre en 190, faltan 22. Semiología completa (9/9).
+  Dermatología completa (9/9). Cardiovascular va en 13 de 22, con
+  `insuficiencia-cardiaca` y `cardiopatia-isquemica` (tres ítems cada uno), `fibrilacion-auricular`
+  (uno) y `enfermedad-tromboembolica-venosa` (dos, construido el 29 nov y sin publicar todavía);
+  su plan de fuentes está en
   `.claude/cardiovascular-fuentes.md` y cubre 15 de los 18 ítems que faltan con guías del repo.
   Faltan Reumatología entera (13 módulos) y 17 de los 19 de Infectología, que va en 2 de 20 ítems
   con `endocarditis-infecciosa` y `vih-oportunistas` (construido el 29 nov).
