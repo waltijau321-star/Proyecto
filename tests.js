@@ -4339,7 +4339,9 @@ async function run() {
   // superficial es "No aplica." y no cuenta).
   // 04/12/2026: +39 al nacer `pericarditis-miocarditis`, a cero huecos: 13 fichas citadas contra la
   // ESC 2025 de miocarditis y pericarditis, la unica fuente del tema.
-  const ATRIB_TOTAL_MINIMO = 2284;
+  // 04/12/2026: +39 al nacer `arritmias`, a cero huecos: 15 fichas citadas contra la ESC 2021 de
+  // estimulacion, la ESC 2022 de arritmias ventriculares o la AHA 2025 de soporte vital avanzado.
+  const ATRIB_TOTAL_MINIMO = 2323;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -4558,7 +4560,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',

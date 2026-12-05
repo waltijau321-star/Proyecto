@@ -200,6 +200,36 @@ Los siete primeros módulos cubren **15 de los 18 ítems** con fuentes que ya es
   - se enlaza en vez de repetir: el taponamiento por disección va en `sindrome-aortico-agudo`, la
     comparación entre constricción y miocardiopatía restrictiva en `miocardiopatias`, la
     tuberculosis extrapulmonar en `tuberculosis` y el choque obstructivo en `estado-de-choque`.
-- **Siguiente**: `arritmias` (ESC 2021 de estimulación y ESC 2022 de arritmias ventriculares,
-  declarando que la TSV no tiene fuente). Las dos dicen "for personal and educational use only" y
-  **no** traen la cláusula de minería ni de IA en sus primeras páginas (comprobado el 4 dic).
+  Publicado el 4 dic (`d4ec1e7`).
+- **4 dic 2026**: **`arritmias` construido**: 15 fichas (12 de arritmias, su manejo urgente y los
+  dispositivos, y 3 complicaciones: tormenta eléctrica, complicaciones de los marcapasos y los DAI,
+  y miocardiopatía inducida por extrasístoles), 40 preguntas (36 sueltas y 4 cascadas), 32 fichas
+  de memoria, un caso guiado de síncope con bloqueo bifascicular, 5 calculadoras (bradicardia con
+  pulso, taquicardia con pulso, indicación de marcapasos, puntuación modificada del QT largo y
+  extrasístoles ventriculares) y 2 figuras de tabla, a cero huecos con tres fuentes
+  (`ATRIB_TOTAL_MINIMO` de 2284 a 2323). Cubre "Taquiarritmias y bradiarritmias sintomáticas" y
+  "Marcapasos y desfibriladores": el temario pasa de 170 a 172 de 319, Cardiovascular a 17 de 22.
+  Suite 3183/3183, caché `residentemed-d8c07dd463`. **Sin commit.** Lo que conviene saber:
+  - la tercera fuente es la **AHA 2025 de soporte vital avanzado** (Wigginton, en
+    `Bibliografia/II. .../Choque, sepsis y soporte vital/`): sus Figuras 6 y 8 son la bradicardia y
+    la taquicardia **con pulso**, y cubren el manejo **agudo** de la taquicardia de QRS estrecho. El
+    hueco de la TSV se queda solo en el tratamiento **crónico** (ablación de la reentrada nodal,
+    fármacos de mantenimiento), y el tema lo dice;
+  - **el magnesio de la torsade tiene dos clases**: I C en la ESC 2022 y 2b C-LD en la AHA 2025. El
+    tema da las dos y no elige;
+  - ninguna fuente trae una **fórmula de corrección del QT**, así que no hay calculadora de QTc: la
+    del QT largo pide el intervalo del QTc ya medido. La Tabla 10 de la ESC 2022 no trae la nota de
+    la puntuación de Schwartz original que impide sumar torsade y síncope, y se suman;
+  - el **hematoma de la bolsa** sale 2,1 a 5,3% en la Tabla 12 de la ESC 2021 y 2,1 a 9,5% en su
+    texto: el tema no da la cifra;
+  - la tabla de **modos de estimulación** y las definiciones de los trastornos de conducción están
+    en el suplemento de la ESC 2021, que no está en el repo;
+  - se enlaza en vez de repetir: la parada y la energía de la descarga en `soporte-vital-avanzado`,
+    la FA en `fibrilacion-auricular`, el DAI de prevención primaria y la resincronización en la IC
+    en `insuficiencia-cardiaca`, las arritmias de cada miocardiopatía en `miocardiopatias` y el
+    portador de un dispositivo ante la cirugía en `valoracion-preoperatoria`.
+- **Siguiente**: Cardiovascular se queda casi sin fuentes. Quedan 5 ítems: `valvulopatias` (con
+  cardiopatía reumática) espera a la ESC/EACTS 2025 o a escribirse con la 2021 declarando el
+  límite; HTA secundaria pide módulo propio; congénitas del adulto no tiene fuente utilizable y cor
+  pulmonale apenas la tiene. Toca decidir con Walter entre valvulopatías con la 2021, HTA
+  secundaria o volver a Infectología y Reumatología, como dice T8.

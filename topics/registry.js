@@ -923,6 +923,14 @@ export const registry = [
       import('./pericarditis-miocarditis/calculators.js'),
       import('./pericarditis-miocarditis/study.js')
     ])
+  },
+  {
+    id: 'arritmias', titulo: 'Arritmias y Dispositivos', accent: '#2f5d62', preguntas: 40,
+    load: () => Promise.all([
+      import('./arritmias/content.js'),
+      import('./arritmias/calculators.js'),
+      import('./arritmias/study.js')
+    ])
   }
 ];
 

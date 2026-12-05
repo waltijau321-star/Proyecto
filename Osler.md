@@ -75,12 +75,12 @@ Nunca al revés. Un residente paga por lo que ya no quiere perder, no por una pr
 ## 3. Estado del tablero (4 dic 2026)
 
 - **Producto**: en producción en miosler.com (Cloudflare Worker, despliegue por push a `main`).
-  114 temas construidos, que cubren 170 de los 319 ítems del temario holístico (53%); la
-  puerta de Producto abre en 190, faltan 20. Semiología completa (9/9).
-  Dermatología completa (9/9). Cardiovascular va en 15 de 22, con
+  115 temas construidos, que cubren 172 de los 319 ítems del temario holístico (54%); la
+  puerta de Producto abre en 190, faltan 18. Semiología completa (9/9).
+  Dermatología completa (9/9). Cardiovascular va en 17 de 22, con
   `insuficiencia-cardiaca` y `cardiopatia-isquemica` (tres ítems cada uno), `fibrilacion-auricular`
-  (uno), `enfermedad-tromboembolica-venosa` (dos, publicado el 4 dic) y
-  `pericarditis-miocarditis` (dos, construido el 4 dic y sin publicar todavía); su plan de
+  (uno), `enfermedad-tromboembolica-venosa` y `pericarditis-miocarditis` (dos cada uno, publicados
+  el 4 dic) y `arritmias` (dos, construido el 4 dic y sin publicar todavía); su plan de
   fuentes está en `.claude/cardiovascular-fuentes.md`, y lo que queda de Cardio son
   valvulopatías y cardiopatía reumática, congénitas del adulto, cor pulmonale y HTA secundaria.
   Faltan Reumatología entera (13 módulos) y 17 de los 19 de Infectología, que va en 2 de 20 ítems
@@ -89,7 +89,7 @@ Nunca al revés. Un residente paga por lo que ya no quiere perder, no por una pr
   Protocolos, VPO (valoración preoperatoria), Pediatría (farmacología, recién nacida), Examen,
   Admin.
 - **Usuarios**: más de 100 cuentas registradas. Ya hay notas de comunidad por tema.
-- **Técnico**: 3158 pruebas en verde, PWA offline, Firebase Auth + Firestore, sin build step.
+- **Técnico**: 3183 pruebas en verde, PWA offline, Firebase Auth + Firestore, sin build step.
   Abrir la app cuesta 58 peticiones y 1.26 MB (eran 250 y 7.5 MB hasta el 11 nov: el indice del
   buscador cargaba los 107 temas en cada apertura).
 - **Inicio ya dirige**: la portada no solo dice cuanto llevas, dice que hacer. Una accion del dia
