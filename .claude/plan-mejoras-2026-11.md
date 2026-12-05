@@ -382,10 +382,12 @@ un ítem; los de Cardiovascular, dos o tres, y el bloque iba en 4 de 22 con 25 g
 `insuficiencia-cardiaca` (19 nov), `cardiopatia-isquemica` (21 nov), `fibrilacion-auricular`
 (22 nov), `enfermedad-tromboembolica-venosa` (29 nov), `pericarditis-miocarditis` (4 dic) y
 `arritmias` (4 dic), `valvulopatias` (4 dic, con la ESC/EACTS 2021) y `hta-secundaria` (5 dic,
-que cubre también "Hiperaldosteronismo primario" de Endocrinología) ya están, 176 de 319 (faltan
-14). Lo que queda de Cardiovascular (congénitas del adulto, cor pulmonale) casi no tiene fuente
-(ver el final de `.claude/cardiovascular-fuentes.md`), así que el siguiente vuelve a Infectología
-y Reumatología según su plan, salvo que Walter consiga esos PDF. Un módulo por sesión.
+que cubre también "Hiperaldosteronismo primario" de Endocrinología) ya están. Lo que queda de
+Cardiovascular (congénitas del adulto, cor pulmonale) casi no tiene fuente (ver el final de
+`.claude/cardiovascular-fuentes.md`), así que el 5 dic se volvió a Reumatología con
+`lupus-eritematoso-sistemico`, que cubre además "Lupus eritematoso y embarazo" del bloque XV:
+178 de 319 (faltan 12). Siguen gota o vasculitis según `.claude/reumatologia-fuentes.md`, o
+Infectología según el suyo. Un módulo por sesión.
 
 **Qué hacer**: seguir `CLAUDE.md` al pie de la letra (plantilla, registro con `accent` y
 `preguntas`, `CONTENT` de `sw.js`, temario, `REVISADOS`, 32 fichas, citas por campo en base 1) y

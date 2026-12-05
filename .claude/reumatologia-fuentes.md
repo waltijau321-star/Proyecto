@@ -27,7 +27,7 @@ de publicación y el título tal como lo escribe la revista, que es lo que permi
 | 108 | Espondiloartritis | Espondiloartritis | Ramiro 2022 ASAS-EULAR axSpA, "2022 update" |
 | 109 | Gota y enfermedad por depósito de cristales | Gota y cristales | FitzGerald 2020 ACR gota (35 pp) |
 | 110 | Osteoartritis y artritis séptica | Osteoartritis y artritis séptica | Bannuru 2019 OARSI (rodilla, cadera y poliarticular) + EBJIS/SANJO 2023 (*J Bone Joint Infect* 2023;8:29-37) |
-| 111 | Lupus eritematoso sistémico | Lupus | Fanouriakis 2024 EULAR, "2023 update" |
+| 111 | Lupus eritematoso sistémico | Lupus + **Lupus y embarazo** (bloque XV) | Fanouriakis 2024 EULAR, "2023 update". **Hecho el 5 dic 2026** |
 | 112 | Esclerosis sistémica, conectivopatías y Raynaud | Esclerosis sistémica y otras conectivopatías + **Raynaud** | Del Galdo 2025 EULAR, "2023 update" + Wigley-Flavahan 2016 (*N Engl J Med* 2016;375:556) |
 | 113 | Vasculitis sistémicas | Vasculitis sistémicas | Chung 2021 ACR/VF ANCA + Maz 2021 ACR/VF arteritis de células gigantes y Takayasu |
 | 114 | Síndrome antifosfolípido y Sjögren | Antifosfolípido y Sjögren | Tektonidou 2019 EULAR (*Ann Rheum Dis* 2019;78:1296-304) + Ramos-Casals 2020 EULAR (*Ann Rheum Dis* 2020;79:3-18) |
@@ -101,6 +101,19 @@ casos que se comprobaron, y la lección fue no dar por cerrada una ausencia.
   Katz 2022 la estenosis, pero no hay una fuente dedicada a la hernia.
 
 ## Por dónde empezar
+
+**Estado (5 dic 2026): el 111 está hecho**, `topics/lupus-eritematoso-sistemico/`, y cubre dos ítems:
+"Lupus eritematoso sistémico" (bloque XI) y "Lupus eritematoso y embarazo" (bloque XV), porque la
+ficha de embarazo sale entera de la EULAR 2017 de salud de la mujer (Andreoli). Cinco fuentes: la
+EULAR 2024, los criterios EULAR/ACR 2019 (Aringer, leídos en PubMed Central; la regla de "al menos un
+criterio clínico" está solo en la figura 2, que es imagen), el capítulo 10 de la KDIGO 2021, la
+EULAR 2017 de salud de la mujer y la EULAR 2019 de SAF (Tektonidou). Existe una KDIGO 2024 de
+nefritis lúpica que **no está en el repo**, y el tema lo dice en pantalla. Nace a cero huecos en la
+regla mínima de citas (14 fichas, 40 campos). El SAF tiene ficha dentro del lupus, pero el ítem
+"Síndrome antifosfolípido y síndrome de Sjögren" sigue esperando al 114: el SAF primario y los
+criterios de Sydney (que viven en `coagulacion-trombofilias`) no se escribieron aquí. Tampoco el
+lupus inducido por fármacos ni el lupus neonatal más allá del ecocardiograma fetal: no hay fuente.
+Sigue el **109 (gota)** o el **113 (vasculitis)**, como dice el párrafo siguiente.
 
 **El 111, lupus**, y por tres razones que se refuerzan: la guía de manejo está en el repo y es
 reciente (2024), **sus criterios de clasificación son los únicos verificados como abiertos y con

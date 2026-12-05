@@ -232,7 +232,7 @@ export const temarioBlocks = [
     intro: 'Enfermedades autoinmunes sistémicas y artropatías, frecuentemente subdiagnosticadas fuera de la subespecialidad.',
     clusters: [
       { name: 'Artropatías inflamatorias', items: ['Artritis reumatoide', 'Espondiloartritis', 'Gota y enfermedad por depósito de cristales', 'Osteoartritis y artritis séptica'] },
-      { name: 'Enfermedades autoinmunes sistémicas', items: ['Lupus eritematoso sistémico', 'Esclerosis sistémica y otras conectivopatías', 'Vasculitis sistémicas', 'Síndrome antifosfolípido y síndrome de Sjögren', 'Miopatías inflamatorias (polimiositis y dermatomiositis)', 'Síndrome de Raynaud'] },
+      { name: 'Enfermedades autoinmunes sistémicas', items: [{ label: 'Lupus eritematoso sistémico', topicId: 'lupus-eritematoso-sistemico' }, 'Esclerosis sistémica y otras conectivopatías', 'Vasculitis sistémicas', 'Síndrome antifosfolípido y síndrome de Sjögren', 'Miopatías inflamatorias (polimiositis y dermatomiositis)', 'Síndrome de Raynaud'] },
       { name: 'Reumatismos de partes blandas y síndromes regionales', items: ['Bursitis y tendinitis', 'Lumbalgia', 'Síndrome de canal estrecho lumbar', 'Hernia de disco', 'Fibromialgia'] },
       { name: 'Enfoque diagnóstico', items: ['Fiebre de origen desconocido'] }
     ]
@@ -263,7 +263,7 @@ export const temarioBlocks = [
     intro: 'Problemas médicos específicos de la salud de la mujer y las complicaciones médicas del embarazo que el internista debe reconocer.',
     clusters: [
       { name: 'Salud de la mujer', items: ['Salud de la mujer (climaterio, anticoncepción, cribado ginecológico)', 'Cáncer de mama'] },
-      { name: 'Complicaciones médicas del embarazo', items: ['Complicaciones médicas del embarazo (preeclampsia-eclampsia, síndrome de HELLP) y cáncer ginecológico', 'Cardiopatía y embarazo', 'Lupus eritematoso y embarazo', 'Convulsiones y embarazo', 'Tiroiditis posparto', 'Sepsis posaborto'] }
+      { name: 'Complicaciones médicas del embarazo', items: ['Complicaciones médicas del embarazo (preeclampsia-eclampsia, síndrome de HELLP) y cáncer ginecológico', 'Cardiopatía y embarazo', { label: 'Lupus eritematoso y embarazo', topicId: 'lupus-eritematoso-sistemico' }, 'Convulsiones y embarazo', 'Tiroiditis posparto', 'Sepsis posaborto'] }
     ]
   },
   {

@@ -274,7 +274,8 @@ Los siete primeros módulos cubren **15 de los 18 ítems** con fuentes que ya es
   hiperaldosteronismo está completa, también "Hiperaldosteronismo primario" del bloque VII
   (Endocrinología): el temario pasa de 174 a 176 de 319, Cardiovascular a 20 de 22. Si Walter
   prefiere que ese ítem espere a un módulo endocrino propio, se revierte una línea de
-  `topics/temario-index.js`. Suite 3233/3233, caché `residentemed-d7d48db14c`. **Sin commit.**
+  `topics/temario-index.js`. Suite 3233/3233, caché `residentemed-d7d48db14c`. Publicado el 5 dic
+  (`e226704`), build verde y el sitio sirve esa caché.
   Lo que conviene saber:
   - fuentes: ESC 2024 y AHA/ACC 2025 de HTA, Endocrine Society 2016 de hiperaldosteronismo
     (existe una de 2025 que no está en el repo, y la definición lo dice en pantalla), ESE 2023 de

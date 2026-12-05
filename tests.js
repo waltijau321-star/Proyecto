@@ -4347,7 +4347,11 @@ async function run() {
   // AHA/ACC 2025 de HTA, la Endocrine Society 2016 de hiperaldosteronismo, la ESE 2023 de
   // incidentaloma, la Pituitary Society 2021 de Cushing o la KDIGO 2021 de PA en la ERC (el
   // laboratorio y el tratamiento de la coartacion y el tratamiento de tiroides son "No aplica.").
-  const ATRIB_TOTAL_MINIMO = 2407;
+  // 05/12/2026: +40 al nacer `lupus-eritematoso-sistemico`, a cero huecos: 14 fichas citadas contra la
+  // EULAR 2024 de LES, los criterios EULAR/ACR 2019, la KDIGO 2021 de nefritis lupica, la EULAR 2017
+  // de salud de la mujer o la EULAR 2019 de SAF (el laboratorio del dano por glucocorticoides y el de
+  // la toxicidad de la ciclofosfamida son "No aplica.").
+  const ATRIB_TOTAL_MINIMO = 2447;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -4566,7 +4570,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['lupus-eritematoso-sistemico', 'hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',

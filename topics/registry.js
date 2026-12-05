@@ -947,6 +947,14 @@ export const registry = [
       import('./hta-secundaria/calculators.js'),
       import('./hta-secundaria/study.js')
     ])
+  },
+  {
+    id: 'lupus-eritematoso-sistemico', titulo: 'Lupus eritematoso sistémico', accent: '#8a3b5c', preguntas: 40,
+    load: () => Promise.all([
+      import('./lupus-eritematoso-sistemico/content.js'),
+      import('./lupus-eritematoso-sistemico/calculators.js'),
+      import('./lupus-eritematoso-sistemico/study.js')
+    ])
   }
 ];
 
