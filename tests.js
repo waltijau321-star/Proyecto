@@ -759,6 +759,126 @@ async function run() {
     assertEqual(focoDelTabulador(true, false, true, true), null);
   });
 
+  /* ---------------- Candado de las fichas, por la interfaz (engine/study-view.js) ----------------
+     El 5 de diciembre de 2026 un residente terminó el banco de Exploración Respiratoria y las
+     fichas siguieron cerradas. El progreso estaba bien guardado: lo que fallaba era que la tarjeta
+     se pintaba una sola vez, al montar el tema, y que el aviso del candado pedía "0 preguntas más"
+     sin volver a mirar el banco. Las pruebas de isQuizCompleted() de arriba pasaban todas, porque
+     el defecto no estaba en la regla sino en cuándo se consultaba. Por eso aquí se monta un tema de
+     prueba con el motor real y se juega el banco pulsando, mirando la tarjeta tras CADA respuesta. */
+  {
+    const sv = await import('./engine/study-view.js');
+    const TC = 'rm-test-candado';
+    const BANCO_C = [
+      { q: 'Primera pregunta del candado', options: ['a', 'b'], correct: 0, explanation: 'x' },
+      { type: 'cascade', vignette: 'Caso del candado', steps: [
+        { q: 'Paso uno del candado', options: ['a', 'b'], correct: 1 },
+        { q: 'Paso dos del candado', options: ['a', 'b'], correct: 0 }
+      ] },
+      { q: 'Tercera pregunta del candado', options: ['a', 'b'], correct: 1, explanation: 'x' }
+    ];
+    const TEMA_C = {
+      meta: { id: TC, titulo: 'Tema de prueba del candado' },
+      content: { complicaciones: [] },
+      study: { quiz: BANCO_C, flashcards: [{ front: 'Frente uno', back: 'Reverso uno' }, { front: 'Frente dos', back: 'Reverso dos' }] }
+    };
+    const tarjetaFichas = () => ([...document.querySelectorAll('#autoeval-cards .comp-card')]
+      .map(c => c.textContent).find(t => /Fichas de repaso/.test(t)) || '(no hay tarjeta de fichas)');
+    const conTemaMontado = (fn) => {
+      const raiz = document.createElement('div'); raiz.id = 'study-root'; raiz.hidden = true;
+      const capa = document.createElement('div'); capa.id = 'overlay'; capa.hidden = true;
+      const modal = document.createElement('div'); modal.id = 'modal';
+      capa.append(modal);
+      document.body.append(raiz, capa);
+      syncSet('rm:quiz-srs:' + TC, {});
+      // La prueba de cierre de sesión de arriba lee esta clave con `null` de respaldo, y syncGet
+      // guarda en su espejo el respaldo de quien lee primero: sin esto, recordProgress() recibe
+      // null en vez de un objeto. En la app nadie la lee así.
+      const habiaProgreso = syncGet('rm:quiz-progress', null);
+      if (!habiaProgreso || typeof habiaProgreso !== 'object') syncSet('rm:quiz-progress', {});
+      try {
+        sv.mountStudy(TEMA_C);
+        fn(modal);
+      } finally {
+        raiz.remove(); capa.remove();
+        document.body.style.overflow = '';
+        syncSet('rm:quiz-srs:' + TC, {});
+        localStorage.removeItem('rm:quiz-srs:' + TC);
+        const prog = syncGet('rm:quiz-progress', {});
+        if (prog && prog[TC]) { delete prog[TC]; syncSet('rm:quiz-progress', prog); }
+        if (!habiaProgreso) localStorage.removeItem('rm:quiz-progress');
+      }
+    };
+    // Juega el banco entero eligiendo siempre la primera opción; `alResponder(n)` corre cuando la
+    // pregunta n ya quedó calificada (en una cascada, tras su último paso) y antes de pasar a la
+    // siguiente, que es justo el momento en que alguien podría cerrar el banco.
+    const jugarBanco = (modal, alResponder) => {
+      let items = 0, vueltas = 0;
+      window.openQuiz();
+      while (!/Resultado final/.test(modal.textContent) && vueltas++ < 30) {
+        window.selectQuizOption(0);
+        window.confirmQuizAnswer();
+        if (/Continuar caso/.test(modal.textContent)) { window.nextCascadeStep(); continue; }
+        items++;
+        if (alResponder) alResponder(items);
+        window.nextQuiz();
+      }
+      return items;
+    };
+
+    test('fichas: la tarjeta se abre en cuanto se responde la última pregunta, sin volver a entrar al tema', () => {
+      conTemaMontado(modal => {
+        assert(/🔒/.test(tarjetaFichas()) && /Responde 3 preguntas más/.test(tarjetaFichas()),
+          'al empezar tiene que estar cerrada y pedir las 3: ' + tarjetaFichas());
+        const jugadas = jugarBanco(modal, n => {
+          const faltan = BANCO_C.length - n;
+          if (faltan > 0) {
+            assert(new RegExp('Responde ' + faltan + ' pregunta').test(tarjetaFichas()),
+              `tras responder ${n}, la tarjeta tiene que pedir ${faltan}: ${tarjetaFichas()}`);
+          } else {
+            assert(!/🔒/.test(tarjetaFichas()) && /2 fichas/.test(tarjetaFichas()),
+              'con la última respondida y el banco aún abierto, la tarjeta ya tiene que estar abierta: ' + tarjetaFichas());
+          }
+        });
+        assertEqual(jugadas, BANCO_C.length, 'preguntas jugadas');
+        assert(isQuizCompleted(TC, BANCO_C), 'el banco quedó completo');
+      });
+    });
+
+    test('fichas: el resultado final anuncia el desbloqueo solo en el intento que lo logró', () => {
+      conTemaMontado(modal => {
+        jugarBanco(modal);
+        assert(/Desbloqueaste las fichas de repaso/.test(modal.textContent), 'el intento que completa el banco lo dice');
+        assert(/Abrir las fichas/.test(modal.textContent), 'y ofrece abrirlas desde ahí');
+        jugarBanco(modal);
+        assert(/Resultado final/.test(modal.textContent), 'el reintento también llega al resultado');
+        assert(!/Desbloqueaste/.test(modal.textContent), 'un reintento con el banco ya completo no lo vuelve a anunciar');
+      });
+    });
+
+    test('fichas: el aviso del candado vuelve a mirar el banco en vez de pedir "0 preguntas más"', () => {
+      conTemaMontado(modal => {
+        // El banco se completa por fuera de la tarjeta (examen simulado, otro dispositivo), así
+        // que la tarjeta pintada sigue cerrada y es la que el residente pulsa.
+        BANCO_C.forEach(q => updateQuizSRS(TC, q, true));
+        assert(/🔒/.test(tarjetaFichas()), 'la tarjeta pintada antes sigue cerrada');
+        window.lockedFlashcardsNotice();
+        assert(!/0 preguntas más/.test(modal.textContent), 'nunca puede pedir cero preguntas');
+        assert(/Ficha 1 \/ 2/.test(modal.textContent), 'con el banco completo abre las fichas: ' + modal.textContent.slice(0, 120));
+        assert(!/🔒/.test(tarjetaFichas()), 'y deja la tarjeta repintada abierta');
+      });
+    });
+
+    test('fichas: con el banco incompleto el aviso sigue cerrado y cuenta lo que falta', () => {
+      conTemaMontado(modal => {
+        updateQuizSRS(TC, BANCO_C[0], false);
+        window.openFlashcards();
+        assert(/Fichas de repaso bloqueadas/.test(modal.textContent), 'abrir las fichas por la puerta de atrás no salta el candado');
+        assert(/Responde 2 preguntas más/.test(modal.textContent), 'y cuenta las que faltan: ' + modal.textContent.slice(0, 160));
+      });
+    });
+  }
+
   /* ---------------- Calculadoras clínicas: Sepsis ---------------- */
   const sepsisCalc = (await import('./topics/sepsis/calculators.js')).calculators;
   const cribado = sepsisCalc.find(c => c.key === 'cribado');

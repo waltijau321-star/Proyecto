@@ -220,13 +220,34 @@ function buildSeguimiento() {
     </div>`);
 }
 
+// Las fichas de repaso quedan bloqueadas hasta que el usuario responda, al menos una vez cada
+// una, todas las preguntas del banco del tema (acumulado entre sesiones). Sin banco de
+// preguntas (tema nuevo sin quiz aún) no hay nada que bloquear. Es la ÚNICA definición del
+// candado: la tarjeta, openFlashcards() y lockedFlashcardsNotice() la consultan en el momento,
+// nunca una copia calculada antes.
+function fichasBloqueadas() {
+  return FLASHCARDS.length > 0 && QUIZ_QUESTIONS.length > 0 && !isQuizCompleted(TOPIC.meta.id, QUIZ_QUESTIONS);
+}
+
 function buildAutoevaluacion() {
-  // Las fichas de repaso quedan bloqueadas hasta que el usuario responda, al menos una vez cada
-  // una, todas las preguntas del banco del tema (acumulado entre sesiones). Sin banco de
-  // preguntas (tema nuevo sin quiz aún) no hay nada que bloquear.
-  const fcLocked = FLASHCARDS.length > 0 && QUIZ_QUESTIONS.length > 0 && !isQuizCompleted(TOPIC.meta.id, QUIZ_QUESTIONS);
+  const autoevalLabel = (CATEGORIES.find(c => c.id === 'autoevaluacion') || {}).label || 'Autoevaluación';
+  return section('autoevaluacion', '06', autoevalLabel, 'Pon a prueba lo aprendido. Se irá ampliando con más preguntas y casos.', `<div class="comp-grid" id="autoeval-cards">${autoevalCardsHTML()}</div>`);
+}
+
+// Repinta solo las tarjetas de Autoevaluación, no la sección entera: el scrollspy observa el
+// <section>, y reemplazarlo dejaría su pastilla sin resaltar. Hasta el 5 de diciembre de 2026 las
+// tarjetas se pintaban una sola vez, al montar el tema, así que quien terminaba el banco seguía
+// viendo "🔒 Responde 33 preguntas más" y, al pulsarla, un aviso que pedía "0 preguntas más". El
+// progreso sí estaba guardado: solo se abría al volver a entrar al tema. Pasaba en todos.
+function refreshAutoevaluacion() {
+  const grid = document.getElementById('autoeval-cards');
+  if (grid) grid.innerHTML = autoevalCardsHTML();
+}
+
+function autoevalCardsHTML() {
+  const fcLocked = fichasBloqueadas();
   const remaining = fcLocked ? remainingToComplete(TOPIC.meta.id, QUIZ_QUESTIONS) : 0;
-  const cards = [
+  return [
     { key: 'quiz', title: 'Banco de preguntas', sub: QUIZ_QUESTIONS.length + ' preguntas de opción múltiple · casos clínicos y teoría', color: '#3d5a73', fn: 'openQuiz()' },
     fcLocked
       ? { key: 'flashcards', title: '🔒 Fichas de repaso', sub: `Responde ${remaining} pregunta${remaining === 1 ? '' : 's'} más del banco para desbloquear`, color: '#5c4a73', fn: 'lockedFlashcardsNotice()', locked: true }
@@ -234,8 +255,6 @@ function buildAutoevaluacion() {
     { key: 'case', title: 'Caso clínico interactivo', sub: 'Un caso completo, paso a paso, con decisiones y retroalimentación', color: '#8c3a34', fn: 'openCase()' }
   ].filter(c => c.key === 'quiz' ? QUIZ_QUESTIONS.length : c.key === 'flashcards' ? FLASHCARDS.length : CASE_STEPS.length)
     .map(c => `<div class="comp-card${c.locked ? ' comp-card-locked' : ''}" style="--c:${c.color}" onclick="${c.fn}"><h4>${c.title}</h4><p>${c.sub}</p><div class="open-hint">${c.locked ? 'Bloqueado' : 'Comenzar →'}</div></div>`).join('');
-  const autoevalLabel = (CATEGORIES.find(c => c.id === 'autoevaluacion') || {}).label || 'Autoevaluación';
-  return section('autoevaluacion', '06', autoevalLabel, 'Pon a prueba lo aprendido. Se irá ampliando con más preguntas y casos.', `<div class="comp-grid">${cards}</div>`);
 }
 
 function buildBibliografia() {
@@ -376,7 +395,9 @@ function openQuiz() {
 function startQuiz() {
   const due = new Set(dueQuestionIndices(TOPIC.meta.id, QUIZ_QUESTIONS));
   const deck = priorityShuffle(QUIZ_QUESTIONS, due);
-  quizState = { deck, qIndex: 0, score: 0, answered: false, subStep: 0, subAnswers: [], selected: null };
+  // Se anota si las fichas estaban cerradas al empezar, para que el resultado final diga que este
+  // intento fue el que las abrió (y no lo repita en cada reintento posterior).
+  quizState = { deck, qIndex: 0, score: 0, answered: false, subStep: 0, subAnswers: [], selected: null, fichasCerradasAlEmpezar: fichasBloqueadas() };
   trackEvent('quizStart');
   renderQuiz();
 }
@@ -387,12 +408,15 @@ function renderQuiz() {
   if (quizState.qIndex >= deck.length) {
     const total = deck.reduce((s, it) => s + itemWeight(it), 0);
     const pct = total ? Math.round((quizState.score / total) * 100) : 0;
+    const recienAbiertas = quizState.fichasCerradasAlEmpezar && !fichasBloqueadas();
     trackEvent('quizComplete');
     m.innerHTML = `
       <button class="modal-close" onclick="closeModal()">✕</button>
       <span class="modal-tag" style="color:#3d5a73;">Resultado final</span>
       <h2>${quizState.score} / ${total} correctas (${pct}%)</h2>
       <p class="fbody" style="color:var(--ink-dim);margin-bottom:20px;">${pct >= 80 ? 'Excelente dominio del tema.' : pct >= 60 ? 'Buen desempeño, repasa los temas fallados.' : 'Conviene repasar las secciones de Complicaciones y Escalas antes de reintentar.'}</p>
+      ${recienAbiertas ? `<div class="quiz-feedback-box correct" style="margin-bottom:6px;"><strong>Desbloqueaste las fichas de repaso.</strong> Ya respondiste cada pregunta del banco al menos una vez, así que las ${FLASHCARDS.length} fichas de este tema quedan abiertas.</div>
+      <button class="calc-copy" style="margin-right:8px;" onclick="openFlashcards()">Abrir las fichas →</button>` : ''}
       <button class="calc-copy" onclick="startQuiz()">Reintentar →</button>`;
     return;
   }
@@ -441,6 +465,9 @@ function answerQuiz(i) {
   if (correct) quizState.score++;
   recordProgress(correct);
   updateQuizSRS(TOPIC.meta.id, item, correct);
+  // Tras cada respuesta, no solo al terminar: quien completa el banco y cierra antes de ver el
+  // resultado también tiene que encontrar las fichas abiertas.
+  refreshAutoevaluacion();
   document.querySelectorAll('#quiz-options .quiz-opt').forEach((btn, idx) => {
     btn.disabled = true;
     btn.classList.remove('selected');
@@ -472,6 +499,7 @@ function answerCascade(item, i) {
   const allCorrect = correctCount === item.steps.length;
   recordProgress(allCorrect);
   updateQuizSRS(TOPIC.meta.id, item, allCorrect);
+  refreshAutoevaluacion();
   const stepsReview = item.steps.map((s, idx) => {
     const chosen = quizState.subAnswers[idx];
     const ok = chosen === s.correct;
@@ -528,7 +556,7 @@ function saveFlashcardProgress(progress) { syncSet(fcKey(), progress); }
 // lockedFlashcardsNotice() en vez de a esta función, openFlashcards queda exportada en window
 // (para onclick inline), así que se revisa el candado también aquí por si se invoca directo.
 function openFlashcards() {
-  if (QUIZ_QUESTIONS.length && !isQuizCompleted(TOPIC.meta.id, QUIZ_QUESTIONS)) { lockedFlashcardsNotice(); return; }
+  if (fichasBloqueadas()) { lockedFlashcardsNotice(); return; }
   const progress = loadFlashcardProgress();
   const now = Date.now();
   let due = FLASHCARDS.map((c, i) => ({ ...c, id: i, prog: progress[i] || { box: 1, next: 0 } })).filter(c => c.prog.next <= now);
@@ -539,7 +567,12 @@ function openFlashcards() {
   renderFlashcard();
   showOverlay();
 }
+// La tarjeta que llama aquí pudo pintarse antes de que el banco quedara completo, así que el
+// candado se vuelve a consultar en vez de fiarse de ella: si ya está abierto, se abren las fichas
+// en vez de pedir "0 preguntas más", que es lo que pasaba.
+// No hay bucle con openFlashcards(): las dos condiciones son exactamente complementarias.
 function lockedFlashcardsNotice() {
+  if (!fichasBloqueadas()) { refreshAutoevaluacion(); openFlashcards(); return; }
   const remaining = remainingToComplete(TOPIC.meta.id, QUIZ_QUESTIONS);
   const m = document.getElementById('modal');
   m.style.setProperty('--modal-accent', '#5c4a73');
