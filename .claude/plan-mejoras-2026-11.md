@@ -381,7 +381,8 @@ lupus.~~ **Cambiado el 19 nov 2026, decidido por Walter**: primero Cardiovascula
 un ítem; los de Cardiovascular, dos o tres, y el bloque iba en 4 de 22 con 25 guías en el repo.
 `insuficiencia-cardiaca` (19 nov), `cardiopatia-isquemica` (21 nov), `fibrilacion-auricular`
 (22 nov), `enfermedad-tromboembolica-venosa` (29 nov), `pericarditis-miocarditis` (4 dic) y
-`arritmias` (4 dic) ya están, 172 de 319 (faltan 18). Lo que queda de Cardiovascular casi no tiene
+`arritmias` (4 dic) y `valvulopatias` (4 dic, con la ESC/EACTS 2021) ya están, 174 de 319 (faltan
+16). Lo que queda de Cardiovascular casi no tiene
 fuente (ver el final de `.claude/cardiovascular-fuentes.md`): hay que decidir el siguiente. Infectología
 y Reumatología siguen su plan cuando Cardiovascular se quede sin fuentes. Un módulo por sesión.
 

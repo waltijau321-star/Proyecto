@@ -931,6 +931,14 @@ export const registry = [
       import('./arritmias/calculators.js'),
       import('./arritmias/study.js')
     ])
+  },
+  {
+    id: 'valvulopatias', titulo: 'Valvulopatías', accent: '#6b4c2e', preguntas: 40,
+    load: () => Promise.all([
+      import('./valvulopatias/content.js'),
+      import('./valvulopatias/calculators.js'),
+      import('./valvulopatias/study.js')
+    ])
   }
 ];
 

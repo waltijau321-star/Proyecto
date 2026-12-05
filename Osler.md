@@ -75,14 +75,15 @@ Nunca al revés. Un residente paga por lo que ya no quiere perder, no por una pr
 ## 3. Estado del tablero (4 dic 2026)
 
 - **Producto**: en producción en miosler.com (Cloudflare Worker, despliegue por push a `main`).
-  115 temas construidos, que cubren 172 de los 319 ítems del temario holístico (54%); la
-  puerta de Producto abre en 190, faltan 18. Semiología completa (9/9).
-  Dermatología completa (9/9). Cardiovascular va en 17 de 22, con
+  116 temas construidos, que cubren 174 de los 319 ítems del temario holístico (55%); la
+  puerta de Producto abre en 190, faltan 16. Semiología completa (9/9).
+  Dermatología completa (9/9). Cardiovascular va en 19 de 22, con
   `insuficiencia-cardiaca` y `cardiopatia-isquemica` (tres ítems cada uno), `fibrilacion-auricular`
-  (uno), `enfermedad-tromboembolica-venosa` y `pericarditis-miocarditis` (dos cada uno, publicados
-  el 4 dic) y `arritmias` (dos, construido el 4 dic y sin publicar todavía); su plan de
+  (uno), y `enfermedad-tromboembolica-venosa`, `pericarditis-miocarditis` y `arritmias` (dos cada
+  uno, publicados el 4 dic) y `valvulopatias` (dos, construido el 4 dic con la ESC/EACTS 2021 y
+  sin publicar todavía); su plan de
   fuentes está en `.claude/cardiovascular-fuentes.md`, y lo que queda de Cardio son
-  valvulopatías y cardiopatía reumática, congénitas del adulto, cor pulmonale y HTA secundaria.
+  congénitas del adulto, cor pulmonale y HTA secundaria.
   Faltan Reumatología entera (13 módulos) y 17 de los 19 de Infectología, que va en 2 de 20 ítems
   con `endocarditis-infecciosa` y `vih-oportunistas` (construido el 29 nov).
 - **Secciones**: Inicio (tablero, temario, mazo de fichas, examen simulado), Estudio, Calc,

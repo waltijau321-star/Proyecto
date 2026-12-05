@@ -209,7 +209,8 @@ Los siete primeros módulos cubren **15 de los 18 ítems** con fuentes que ya es
   extrasístoles ventriculares) y 2 figuras de tabla, a cero huecos con tres fuentes
   (`ATRIB_TOTAL_MINIMO` de 2284 a 2323). Cubre "Taquiarritmias y bradiarritmias sintomáticas" y
   "Marcapasos y desfibriladores": el temario pasa de 170 a 172 de 319, Cardiovascular a 17 de 22.
-  Suite 3183/3183, caché `residentemed-d8c07dd463`. **Sin commit.** Lo que conviene saber:
+  Suite 3183/3183, caché `residentemed-d8c07dd463`. Publicado el 4 dic (`4d489a2`), build verde y
+  el sitio sirve esa caché. Lo que conviene saber:
   - la tercera fuente es la **AHA 2025 de soporte vital avanzado** (Wigginton, en
     `Bibliografia/II. .../Choque, sepsis y soporte vital/`): sus Figuras 6 y 8 son la bradicardia y
     la taquicardia **con pulso**, y cubren el manejo **agudo** de la taquicardia de QRS estrecho. El
@@ -228,8 +229,39 @@ Los siete primeros módulos cubren **15 de los 18 ítems** con fuentes que ya es
     la FA en `fibrilacion-auricular`, el DAI de prevención primaria y la resincronización en la IC
     en `insuficiencia-cardiaca`, las arritmias de cada miocardiopatía en `miocardiopatias` y el
     portador de un dispositivo ante la cirugía en `valoracion-preoperatoria`.
-- **Siguiente**: Cardiovascular se queda casi sin fuentes. Quedan 5 ítems: `valvulopatias` (con
-  cardiopatía reumática) espera a la ESC/EACTS 2025 o a escribirse con la 2021 declarando el
-  límite; HTA secundaria pide módulo propio; congénitas del adulto no tiene fuente utilizable y cor
-  pulmonale apenas la tiene. Toca decidir con Walter entre valvulopatías con la 2021, HTA
-  secundaria o volver a Infectología y Reumatología, como dice T8.
+- **4 dic 2026**: **Walter eligió valvulopatías con la ESC/EACTS 2021**, declarando el límite, en
+  vez de esperar a la 2025. **`valvulopatias` construido**: 15 fichas (6 de valvulopatías nativas,
+  2 de fiebre reumática y cardiopatía reumática, 3 de prótesis y embarazo, y 4 complicaciones de
+  las prótesis: trombosis, disfunción de la bioprótesis, fuga paravalvular con hemólisis, e INR
+  excesivo o sangrado con antivitamina K), 40 preguntas (36 sueltas y 4 cascadas), 32 fichas de
+  memoria, un caso guiado de insuficiencia aórtica grave asintomática con aorta dilatada, 6
+  calculadoras (gravedad de la estenosis aórtica con el calcio por TC, indicación y modo de
+  intervenir, cirugía de la insuficiencia aórtica y de la aorta, cirugía de la insuficiencia mitral
+  primaria, INR objetivo de la prótesis mecánica con el manejo del INR alto, y criterios de Jones)
+  y 2 figuras de tabla, a cero huecos con dos fuentes (`ATRIB_TOTAL_MINIMO` de 2323 a 2362). Cubre
+  "Valvulopatías nativas y protésicas" y "Cardiopatía reumática": el temario pasa de 172 a 174 de
+  319, Cardiovascular a 19 de 22. Suite 3208/3208, caché `residentemed-91afdccfac`. **Sin commit.**
+  Lo que conviene saber:
+  - **el límite va escrito en el tema**: la definición dice en pantalla que existe una ESC/EACTS
+    2025 que no está en la bibliografía; donde la 2025 haya movido un umbral o una clase, el tema
+    no lo sabe. Cuando llegue el PDF, se repasan los umbrales de las calculadoras primero;
+  - la segunda fuente es la **OMS 2024 de fiebre reumática** (CC BY-NC-SA 3.0 IGO, página impresa
+    = página del PDF menos 20). **Su Tabla 1 de Jones se contradice con su texto**: pone
+    "Monoarthritis" entre los menores de riesgo moderado o alto, cuando ya es mayor en esa columna,
+    y el texto de 4.5.1 dice "monoarthralgia". El tema y la calculadora siguen al texto, y la
+    fiebre queda en 38,5 °C, que es lo único que la tabla da con número;
+  - la **duración de la profilaxis secundaria** es de la ESC (10 años, de por vida en el de alto
+    riesgo): la OMS no la fija. La vía oral en la valvulopatía grave (por las reacciones vasovagales
+    a la inyección) es de la OMS, observación 7 de la recomendación 4;
+  - la **On-X no está en la lista de trombogenicidad baja** de la Tabla 10 (sale solo en un ensayo
+    de INR más bajo en posición aórtica), y la Medtronic Hall, que es de disco, sí: "las de disco
+    son de alta" es casi cierto, no del todo;
+  - lo que no se escribe por falta de fuente: la semiología de los soplos (se enlaza a
+    `exploracion-cardiovascular`), la dosis del antibiótico de la faringitis (la OMS remite a AWaRe)
+    y la duración de la profilaxis según la OMS;
+  - se enlaza en vez de repetir: la endocarditis y su profilaxis en `endocarditis-infecciosa`, la
+    anticoagulación de la FA sin valvulopatía en `fibrilacion-auricular`, la insuficiencia
+    cardiaca en `insuficiencia-cardiaca` y la disección en `sindrome-aortico-agudo`.
+- **Siguiente**: Cardiovascular se queda sin fuentes. Quedan 3 ítems: HTA secundaria pide módulo
+  propio; congénitas del adulto no tiene fuente utilizable y cor pulmonale apenas la tiene. Toca
+  decidir con Walter entre HTA secundaria o volver a Infectología y Reumatología, como dice T8.
