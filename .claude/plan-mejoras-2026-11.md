@@ -381,10 +381,11 @@ lupus.~~ **Cambiado el 19 nov 2026, decidido por Walter**: primero Cardiovascula
 un ítem; los de Cardiovascular, dos o tres, y el bloque iba en 4 de 22 con 25 guías en el repo.
 `insuficiencia-cardiaca` (19 nov), `cardiopatia-isquemica` (21 nov), `fibrilacion-auricular`
 (22 nov), `enfermedad-tromboembolica-venosa` (29 nov), `pericarditis-miocarditis` (4 dic) y
-`arritmias` (4 dic) y `valvulopatias` (4 dic, con la ESC/EACTS 2021) ya están, 174 de 319 (faltan
-16). Lo que queda de Cardiovascular casi no tiene
-fuente (ver el final de `.claude/cardiovascular-fuentes.md`): hay que decidir el siguiente. Infectología
-y Reumatología siguen su plan cuando Cardiovascular se quede sin fuentes. Un módulo por sesión.
+`arritmias` (4 dic), `valvulopatias` (4 dic, con la ESC/EACTS 2021) y `hta-secundaria` (5 dic,
+que cubre también "Hiperaldosteronismo primario" de Endocrinología) ya están, 176 de 319 (faltan
+14). Lo que queda de Cardiovascular (congénitas del adulto, cor pulmonale) casi no tiene fuente
+(ver el final de `.claude/cardiovascular-fuentes.md`), así que el siguiente vuelve a Infectología
+y Reumatología según su plan, salvo que Walter consiga esos PDF. Un módulo por sesión.
 
 **Qué hacer**: seguir `CLAUDE.md` al pie de la letra (plantilla, registro con `accent` y
 `preguntas`, `CONTENT` de `sw.js`, temario, `REVISADOS`, 32 fichas, citas por campo en base 1) y

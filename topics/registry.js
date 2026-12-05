@@ -939,6 +939,14 @@ export const registry = [
       import('./valvulopatias/calculators.js'),
       import('./valvulopatias/study.js')
     ])
+  },
+  {
+    id: 'hta-secundaria', titulo: 'HTA secundaria', accent: '#4f3d6b', preguntas: 40,
+    load: () => Promise.all([
+      import('./hta-secundaria/content.js'),
+      import('./hta-secundaria/calculators.js'),
+      import('./hta-secundaria/study.js')
+    ])
   }
 ];
 

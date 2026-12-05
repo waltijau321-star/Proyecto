@@ -240,8 +240,8 @@ Los siete primeros módulos cubren **15 de los 18 ítems** con fuentes que ya es
   primaria, INR objetivo de la prótesis mecánica con el manejo del INR alto, y criterios de Jones)
   y 2 figuras de tabla, a cero huecos con dos fuentes (`ATRIB_TOTAL_MINIMO` de 2323 a 2362). Cubre
   "Valvulopatías nativas y protésicas" y "Cardiopatía reumática": el temario pasa de 172 a 174 de
-  319, Cardiovascular a 19 de 22. Suite 3208/3208, caché `residentemed-91afdccfac`. **Sin commit.**
-  Lo que conviene saber:
+  319, Cardiovascular a 19 de 22. Suite 3208/3208, caché `residentemed-91afdccfac`. Publicado el
+  5 dic (`34cad74`), build verde y el sitio sirve esa caché. Lo que conviene saber:
   - **el límite va escrito en el tema**: la definición dice en pantalla que existe una ESC/EACTS
     2025 que no está en la bibliografía; donde la 2025 haya movido un umbral o una clase, el tema
     no lo sabe. Cuando llegue el PDF, se repasan los umbrales de las calculadoras primero;
@@ -262,6 +262,39 @@ Los siete primeros módulos cubren **15 de los 18 ítems** con fuentes que ya es
   - se enlaza en vez de repetir: la endocarditis y su profilaxis en `endocarditis-infecciosa`, la
     anticoagulación de la FA sin valvulopatía en `fibrilacion-auricular`, la insuficiencia
     cardiaca en `insuficiencia-cardiaca` y la disección en `sindrome-aortico-agudo`.
-- **Siguiente**: Cardiovascular se queda sin fuentes. Quedan 3 ítems: HTA secundaria pide módulo
-  propio; congénitas del adulto no tiene fuente utilizable y cor pulmonale apenas la tiene. Toca
-  decidir con Walter entre HTA secundaria o volver a Infectología y Reumatología, como dice T8.
+- **5 dic 2026**: **Walter eligió HTA secundaria.** **`hta-secundaria` construido**: 16 fichas (11 de
+  abordaje y causas: sospecha y cribado, hiperaldosteronismo primario completo, renovascular, apnea,
+  ERC, feocromocitoma, fármacos, Cushing, coartación, tiroides con paratiroides y acromegalia, y
+  formas monogénicas; y 5 complicaciones: daño de órgano del hiperaldosteronismo, hiperpotasemia
+  tras la suprarrenalectomía, síndrome de Pickering, lesión renal aguda por bloqueo del SRA y crisis
+  adrenérgica), 40 preguntas, 32 fichas de memoria, un caso guiado (hiperaldosteronismo unilateral),
+  4 calculadoras (a quién cribar y con qué, cociente aldosterona/renina, pruebas de confirmación y
+  revascularización renal) y 2 figuras de tabla, a cero huecos con seis fuentes
+  (`ATRIB_TOTAL_MINIMO` de 2362 a 2407). Cubre "HTA secundaria" y, como la ficha del
+  hiperaldosteronismo está completa, también "Hiperaldosteronismo primario" del bloque VII
+  (Endocrinología): el temario pasa de 174 a 176 de 319, Cardiovascular a 20 de 22. Si Walter
+  prefiere que ese ítem espere a un módulo endocrino propio, se revierte una línea de
+  `topics/temario-index.js`. Suite 3233/3233, caché `residentemed-d7d48db14c`. **Sin commit.**
+  Lo que conviene saber:
+  - fuentes: ESC 2024 y AHA/ACC 2025 de HTA, Endocrine Society 2016 de hiperaldosteronismo
+    (existe una de 2025 que no está en el repo, y la definición lo dice en pantalla), ESE 2023 de
+    incidentaloma (CC BY 4.0), Pituitary Society 2021 de Cushing y KDIGO 2021 de PA en la ERC.
+    Ninguna con cláusula anti-IA;
+  - **el texto extraído de la Endocrine Society pierde los signos < y >**: los umbrales de las
+    Tablas 6 y 7 y de la recomendación 2.1 se comprobaron sobre la imagen de la página, no sobre
+    el texto;
+  - la dosis de espironolactona difiere entre fuentes (Endocrine Society, 12,5 a 25 mg hasta 100;
+    ESC, 50 a 100 mg ampliable a 300 a 400) y el tema da las dos. La ESC escribe para el labetalol
+    de la crisis adrenérgica "1–2 mg/kg twice weekly", errata evidente que no se reproduce;
+  - la ESC llama al hiperaldosteronismo "the most common form of secondary hypertension"; que la
+    apnea sea la más frecuente solo aparece en el título de una referencia, así que no se afirma
+    (la Tabla 10 de la AHA/ACC le da 25 a 50%);
+  - lo que no se escribe por falta de fuente: no hay guía de feocromocitoma en el repo (Lenders
+    2014), la coartación queda corta porque la ESC 2020 de congénitas del adulto tiene cláusula
+    anti-IA, y el tratamiento del Cushing y de la acromegalia queda fuera; el STOP-Bang y el índice
+    de apnea viven en `apnea-sueno`;
+  - el campo `shared` de las calculadoras está reservado a VPO: un tema que lo use hace fallar la
+    prueba "ningun otro tema usa campos compartidos".
+- **Siguiente**: Cardiovascular se queda sin fuentes. Quedan 2 ítems: congénitas del adulto no tiene
+  fuente utilizable y cor pulmonale apenas la tiene. Salvo que aparezcan esos PDF, se vuelve a
+  Infectología y Reumatología, como dice T8.
