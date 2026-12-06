@@ -84,6 +84,15 @@ function openEscalaExpand(slug) {
   showOverlay();
 }
 function findComp(nombre) { return D.complicaciones.findIndex(c => c.nombre === nombre); }
+// El número de una ficha sale del orden en que se navega (el de `compGroups`), no de su posición
+// en el array `complicaciones`. Hasta el 6 dic 2026 el rótulo usaba la del array y la navegación la
+// de los grupos, y en 16 temas no coincidían: la ficha decía "Complicación 7 / 7" con la navegación
+// en "5 / 7". Si una ficha no estuviera en ningún grupo se cae a su posición en el array, en vez de
+// pintar "0 / N".
+export function numeroFicha(orden, nombre, i, total) {
+  const pos = orden.indexOf(nombre);
+  return pos >= 0 ? { n: pos + 1, de: orden.length } : { n: i + 1, de: total };
+}
 function jumpTo(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 function section(id, num, title, intro, body) {
   return `<section class="section study-section" id="${id}">
@@ -296,6 +305,7 @@ function openModal(i) {
   const rawCites = COMP_CITES[c.nombre];
   const cites = Array.isArray(rawCites) ? { definicion: rawCites } : (rawCites || {});
   const pos = COMP_ORDER.indexOf(c.nombre);
+  const num = numeroFicha(COMP_ORDER, c.nombre, i, D.complicaciones.length);
   const prevIdx = findComp(COMP_ORDER[(pos - 1 + COMP_ORDER.length) % COMP_ORDER.length]);
   const nextIdx = findComp(COMP_ORDER[(pos + 1) % COMP_ORDER.length]);
   const m = document.getElementById('modal');
@@ -342,10 +352,10 @@ function openModal(i) {
     <button class="modal-close" onclick="closeModal()">✕</button>
     <div class="modal-nav">
       <button class="modal-nav-btn" onclick="openModal(${prevIdx})">← Anterior</button>
-      <span class="modal-nav-pos mono">${pos + 1} / ${COMP_ORDER.length}</span>
+      <span class="modal-nav-pos mono">${num.n} / ${num.de}</span>
       <button class="modal-nav-btn" onclick="openModal(${nextIdx})">Siguiente →</button>
     </div>
-    <span class="modal-tag" style="color:${c.color};">${L.itemName} ${i + 1} / ${D.complicaciones.length}</span>
+    <span class="modal-tag" style="color:${c.color};">${L.itemName} ${num.n} / ${num.de}</span>
     <h2>${c.nombre}</h2>
     ${joinBlocks([blockDefinicion, blockDiagnostico, blockTratamiento, blockSeguimiento, blockAlgoritmo])}
   `;

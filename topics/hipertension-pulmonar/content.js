@@ -15,8 +15,12 @@
 // demas es un `export const` de nivel superior, HERMANO de `content`. `factores_riesgo` y
 // `algoritmo` de cada ficha son ARRAY de strings (ver [[feedback-factores-riesgo-array]]).
 //
-// Estructura: 2 presentaciones (HP estable, fallo derecho agudo) + 6 fichas. 4 calculadoras,
-// 4 figuras. Sin em dash (ver [[feedback-no-em-dash]]). Texto sin acentos.
+// Estructura: 2 presentaciones (HP estable, fallo derecho agudo) + 7 fichas. 4 calculadoras,
+// 4 figuras. Sin em dash (ver [[feedback-no-em-dash]]).
+//
+// La septima ficha, "Cor pulmonale" (6 dic 2026), cubre el item del mismo nombre del bloque II
+// (Cardiovascular) del temario. Sus fuentes propias son GOLD 2027 (19) y Rubin 2018 (20), mas la
+// guia ESC/ERS 2022 (1); la guia europea no usa el termino "cor pulmonale" ni una sola vez.
 
 export const meta = {
   id: 'hipertension-pulmonar',
@@ -191,7 +195,9 @@ export const bibliografia = [
   'Kim NH, Delcroix M, Jais X, et al. Chronic thromboembolic pulmonary hypertension. Eur Respir J. 2019;53(1):1801915.',
   'Vachiery JL, Tedford RJ, Rosenkranz S, et al. Pulmonary hypertension due to left heart disease. Eur Respir J. 2019;53(1):1801897.',
   'Nathan SD, Barbera JA, Gaine SP, et al. Pulmonary hypertension in chronic lung disease and hypoxia. Eur Respir J. 2019;53(1):1801914.',
-  'Benza RL, Gomberg-Maitland M, Elliott CG, et al. Predicting survival in patients with pulmonary arterial hypertension: the REVEAL risk score calculator 2.0. Chest. 2019;156(2):323-337.'
+  'Benza RL, Gomberg-Maitland M, Elliott CG, et al. Predicting survival in patients with pulmonary arterial hypertension: the REVEAL risk score calculator 2.0. Chest. 2019;156(2):323-337.',
+  'Global Initiative for Chronic Obstructive Lung Disease. Global strategy for the diagnosis, management, and prevention of chronic obstructive pulmonary disease: 2027 report. GOLD; 2026.',
+  'Rubin LJ. Cor pulmonale revisited. From Ferrer and Harvey to the present. Ann Am Thorac Soc. 2018;15(Suppl 1):S42-S44.'
 ];
 
 export const content = {
@@ -338,6 +344,30 @@ export const content = {
       algoritmo: ['Gammagrafía de ventilación y perfusión en TODA hipertensión pulmonar sin explicar', 'Recordar que una angiotomografia normal NO descarta el diagnóstico', 'Anticoagular de forma eficaz al menos 3 meses antes de confirmarlo', 'Confirmar con cateterismo derecho el perfil precapilar', 'Angiotomografia y angiografía para definir la anatomía', 'Remitir SIEMPRE a un equipo multidisciplinar de centro experto', 'Endarterectomía pulmonar si es operable: puede ser curativa', 'Angioplastia con balón en la enfermedad distal o residual', 'Riociguat si es inoperable o si persiste tras la cirugía', 'Anticoagulación indefinida y seguimiento hemodinámico a largo plazo']
     },
     {
+      nombre: 'Cor pulmonale',
+      color: '#4a5f7a',
+      definicion: 'Agrandamiento del ventrículo derecho, por hipertrofia, dilatación o ambas, causado por una hipertensión pulmonar que nace de los pulmones: de su parénquima, de sus vasos, del fuelle torácico o del control de la ventilación. Por definición quedan fuera la cardiopatía izquierda y la congénita. En la clasificación actual abarca parte de los grupos 1, 3, 4 y 5, pero en la práctica el término se usa sobre todo para el fallo derecho CRÓNICO de la EPOC y de las demás neumopatías con hipoxemia, que es lo que trata esta ficha. La descompensación aguda tiene ficha propia (Fallo agudo del ventrículo derecho).',
+      fisiopatologia: 'En la EPOC la presión pulmonar sube por dos vías que se suman a un remodelado de la pared vascular: la pérdida del lecho capilar que destruye el enfisema y la vasoconstricción hipóxica de las arterias pequeñas. El ventrículo derecho responde primero con hipertrofia y, si la poscarga sigue creciendo, se dilata y claudica. Durante años el gasto cardiaco se mantiene normal o incluso alto, porque el volumen intravascular aumentado estira la fibra; el fallo con gasto bajo llega tarde. Dos matices con consecuencias prácticas: los edemas de la EPOC descompensada se deben a menudo a la retención de sal por activación del sistema renina-angiotensina-aldosterona, con el ventrículo derecho todavía conservado; y un ventrículo derecho que falla puede recuperarse si se normaliza la poscarga, como ocurre tras el trasplante pulmonar.',
+      epidemiologia: 'Entre el 25 y el 30% de los pacientes con EPOC tiene una presión pulmonar media algo elevada, pero la hipertensión pulmonar GRAVE (resistencia vascular mayor de 5 unidades Wood) es rara: del 1 al 5% en la EPOC y menos del 10% en la enfermedad intersticial avanzada. El cor pulmonale franco se ve hoy menos que antes gracias a la oxigenoterapia domiciliaria y al mejor control de la ventilación y del intercambio gaseoso.',
+      factores_riesgo: ['Hipoxemia crónica en reposo no corregida', 'EPOC con enfisema extenso, por la pérdida del lecho capilar', 'Enfermedad pulmonar intersticial y fibrosis combinada con enfisema', 'Síndromes de hipoventilación, como el de obesidad e hipoventilación', 'Apnea obstructiva del sueño cuando se suma EPOC o hipoventilación diurna', 'Fallo del fuelle torácico o del impulso ventilatorio central', 'Residencia por encima de 2500 metros', 'Poliglobulia secundaria', 'Exacerbaciones, que elevan la presión pulmonar mientras duran'],
+      clinica: 'Al principio domina la neumopatía: la disnea de esfuerzo de la hipertensión pulmonar se confunde con la de la enfermedad de base. Después aparecen los signos de hipertensión pulmonar (componente pulmonar del segundo ruido reforzado, tercer ruido derecho, soplo de insuficiencia tricuspídea) y los de fallo derecho retrógrado: ingurgitación yugular pulsátil, hepatomegalia, distensión abdominal, ascitis y edemas periféricos. En fases tardías se suman los de bajo gasto: cianosis periférica, palidez, extremidades frías, relleno capilar lento y mareo. Los edemas maleolares en un paciente con EPOC obligan a pensar en cor pulmonale, pero NO lo demuestran: en la exacerbación con insuficiencia ventilatoria son frecuentes con un ventrículo derecho conservado.',
+      criterios_dx: 'La guía europea de hipertensión pulmonar de 2022 no usa el término ni le da criterios propios. En la práctica se establece al demostrar hipertensión pulmonar (presión media mayor de 20 mmHg en el cateterismo) con hipertrofia, dilatación o disfunción del ventrículo derecho, en un paciente con enfermedad pulmonar o hipoxemia que la explique y sin cardiopatía izquierda ni congénita que la origine. Ante la sospecha se hace un ecocardiograma y se interpreta JUNTO con la gasometría, la función pulmonar con DLCO y la tomografía. El cateterismo derecho solo se indica si su resultado va a cambiar la conducta: valoración de trasplante o de reducción de volumen, sospecha de hipertensión arterial pulmonar o tromboembólica, o duda sobre el fenotipo. La gravedad la da la resistencia vascular pulmonar: más de 5 unidades Wood es hipertensión pulmonar grave. Todo se valora con el paciente ESTABLE, porque la exacerbación eleva la presión pulmonar.',
+      laboratorio: 'Pulsioximetría en todo paciente con signos de insuficiencia respiratoria o de fallo derecho, y gasometría arterial si la saturación es de 92% o menos: la oximetría se correlaciona de forma imperfecta con la PaO2 y no informa del CO2 ni del pH. Hematocrito: más de 55% es poliglobulia, uno de los hallazgos que adelantan la indicación de oxígeno, y obliga a buscar una hipoxemia no corregida. Péptido natriurético (BNP o NT-proBNP), cuya elevación apoya la hipertensión pulmonar en la neumopatía. Función renal y electrolitos si se usan diuréticos, vigilando la alcalosis metabólica en el hipercápnico.',
+      imagen: 'Ecocardiograma como prueba inicial, sabiendo que en la neumopatía avanzada es poco preciso: en algunas series la velocidad de la insuficiencia tricuspídea no se puede medir en más de la mitad de los pacientes, y tiende a sobrestimar la presión. Ayudan los signos indirectos: área de la aurícula derecha, cociente entre ventrículo derecho e izquierdo e índice de excentricidad del izquierdo. La tomografía con contraste muestra la arteria pulmonar dilatada (cociente entre arteria pulmonar y aorta aumentado), la hipertrofia del tracto de salida del ventrículo derecho y el cociente entre ventrículos aumentado, además del parénquima.',
+      complementarios: 'Electrocardiograma en todo paciente con EPOC al diagnóstico y ante un cambio de síntomas sin explicar: puede mostrar P pulmonale, eje desviado a la derecha, hipertrofia del ventrículo derecho, bloqueo de rama derecha y, en fases avanzadas, sobrecarga en V1 a V4 y en cara inferior; además detecta la fibrilación auricular, frecuente en la EPOC. Gammagrafía de ventilación y perfusión para no pasar por alto una hipertensión tromboembólica. Estudio del sueño si se sospecha apnea o hipoventilación, que se tratan. Prueba de esfuerzo cardiopulmonar en casos seleccionados para separar la limitación ventilatoria de la circulatoria. Remisión a un centro de hipertensión pulmonar si se sospecha la forma grave.',
+      dx_diferencial: 'Edema por retención de sal en la exacerbación de la EPOC, con ventrículo derecho conservado. Insuficiencia cardiaca izquierda y valvulopatía mitral o aórtica, frecuentes en estos pacientes y causa de hipertensión pulmonar poscapilar (grupo 2), que por definición no es cor pulmonale. Hipertensión arterial pulmonar o tromboembólica crónica no diagnosticadas, que pueden presentarse en un paciente con neumopatía.',
+      tx_medico: '<strong>TRATAR LA NEUMOPATÍA Y CORREGIR LA HIPOXEMIA</strong>. Oxigenoterapia domiciliaria más de 15 horas al día si, en fase estable y confirmado dos veces en tres semanas, la PaO2 es de 55 mmHg o menos (o la saturación de 88% o menos), o si está entre 55 y 60 mmHg (saturación de 88%) y hay hipertensión pulmonar, edemas por insuficiencia cardiaca o poliglobulia con hematocrito mayor de 55%: el cor pulmonale ADELANTA la indicación de oxígeno. Llevarlo las 24 horas no redujo ingresos ni muertes frente a 15 horas en un ensayo. Ventilación no invasiva domiciliaria en la hipercapnia diurna marcada, sobre todo tras un ingreso reciente, y tratamiento de la apnea del sueño y de la hipoventilación. Rehabilitación respiratoria. Si hay edemas, restringir líquidos y vigilar el peso con regularidad.',
+      tx_farmacologico: '<strong>EL OXÍGENO PROLONGA LA VIDA</strong>: los dos ensayos clásicos en EPOC con PaO2 de 55 mmHg o menos, o menor de 60 con cor pulmonale o poliglobulia, mostraron beneficio en la supervivencia, que no se ve con la desaturación moderada. Diuréticos (de asa, tiazidas o antagonistas de la aldosterona, solos o combinados) cuando hay edemas, evitando la depleción de volumen y la alcalosis metabólica en el hipercápnico. Los fármacos de la hipertensión arterial pulmonar NO se recomiendan en la hipertensión pulmonar no grave asociada a neumopatía, por falta de beneficio y posible daño; la excepción es el treprostinil inhalado en la enfermedad intersticial. El ambrisentan en la fibrosis pulmonar idiopática y el riociguat en las neumonías intersticiales idiopáticas no se recomiendan porque empeoraron la evolución. En la forma grave el tratamiento se decide caso por caso en un centro de hipertensión pulmonar.',
+      tx_intervencionista: 'Trasplante pulmonar en el candidato adecuado, que puede devolver la función a un ventrículo derecho que fallaba. En el enfisema avanzado que no responde al tratamiento óptimo, cirugía o técnicas broncoscópicas de reducción de volumen en pacientes seleccionados; su valoración es una de las indicaciones del cateterismo.',
+      criterios_uci: 'La descompensación con hipotensión, bajo gasto u oliguria ya es un fallo agudo del ventrículo derecho y se maneja como indica esa ficha. La exacerbación con insuficiencia respiratoria hipercápnica sigue los criterios de ventilación de la EPOC.',
+      criterios_tips: 'No aplica.',
+      criterios_trasplante: 'Remitir a valoración de trasplante a todo candidato con neumopatía e hipertensión pulmonar, aunque no sea grave, porque ya empeora la supervivencia. En la EPOC, la hipertensión pulmonar moderada o grave es uno de los criterios para entrar en lista.',
+      seguimiento_hospitalario: 'En la exacerbación: oxígeno ajustado a la gasometría, peso y balance diarios si se usan diuréticos, y control de la función renal y los electrolitos. No etiquetar el cor pulmonale ni medir la presión pulmonar durante la exacerbación, que la eleva de forma transitoria: el ecocardiograma de referencia se hace en fase estable.',
+      seguimiento_ambulatorio: 'Reevaluar la oxigenoterapia a los 60 a 90 días con gasometría o saturación respirando aire ambiente y con el flujo prescrito, para confirmar que sigue indicada y que es eficaz. Vigilar las horas reales de uso, el hematocrito, los edemas y el peso. Repetir ecocardiograma y péptido natriurético ante un deterioro sin explicar, y electrocardiograma si cambian los síntomas.',
+      pronostico: 'Incluso la hipertensión pulmonar no grave empeora los síntomas y la supervivencia y aumenta los ingresos; la grave tiene peor pronóstico. En la EPOC la gravedad de la hipertensión pulmonar es un predictor independiente del pronóstico, y la disfunción del ventrículo derecho también pesa en él. A favor: la oxigenoterapia prolonga la vida del paciente hipoxémico con cor pulmonale, y un ventrículo derecho que falla puede recuperarse si se normaliza la poscarga.',
+      algoritmo: ['Sospechar ante edemas, ingurgitación o hipoxemia en un paciente con neumopatía crónica', 'Recordar que en la exacerbación los edemas pueden ser retención de sal con el ventrículo derecho sano', 'Pulsioximetría y, si la saturación es de 92% o menos, gasometría arterial', 'Ecocardiograma en fase estable, leído junto con gasometría, función pulmonar con DLCO y tomografía', 'Electrocardiograma y péptido natriurético como apoyo', 'Descartar cardiopatía izquierda e hipertensión arterial pulmonar o tromboembólica', 'Oxígeno más de 15 horas al día con PaO2 de 55 mmHg o menos, o de 55 a 60 si hay cor pulmonale o poliglobulia', 'Tratar la neumopatía, la apnea del sueño y la hipoventilación', 'NO usar fármacos de hipertensión arterial pulmonar en la forma no grave', 'Remitir a centro experto si es grave y a trasplante si es candidato']
+    },
+    {
       nombre: 'Fallo agudo del ventrículo derecho',
       color: '#8c1f3d',
       definicion: 'Descompensación aguda de la función del ventrículo derecho en un paciente con hipertensión pulmonar, con congestión sistémica y bajo gasto. Es la forma en que mata esta enfermedad y una de las situaciones de mayor mortalidad de la medicina interna.',
@@ -409,7 +439,40 @@ export const compCites = {
   'HP por enfermedad pulmonar e hipoxia (grupo 3)': { definicion: [1, 7, 17], criterios_dx: [1, 7, 17], laboratorio: [1, 7, 17], tx_farmacologico: [1, 7, 17] },
   'HP tromboembólica crónica (grupo 4)': { definicion: [6, 9, 10, 15], criterios_dx: [6, 9, 10, 15], laboratorio: [6, 9, 10, 15], tx_farmacologico: [6, 9, 10, 15] },
   'Fallo agudo del ventrículo derecho': { definicion: [13, 14], criterios_dx: [13, 14], laboratorio: [13, 14], tx_farmacologico: [13, 14] },
-  'Grupo 5 y situaciones especiales': { definicion: [1, 2, 12], criterios_dx: [1, 2, 12], laboratorio: [1, 2, 12], tx_farmacologico: [1, 2, 12] }
+  'Grupo 5 y situaciones especiales': { definicion: [1, 2, 12], criterios_dx: [1, 2, 12], laboratorio: [1, 2, 12], tx_farmacologico: [1, 2, 12] },
+  // Cor pulmonale (6 dic 2026): citada CAMPO POR CAMPO, leyendo el pasaje. Paginas del PDF.
+  // Rubin (20) p. S42: Fishman lo define como "right ventricular enlargement from disorders that
+  //   affect either the structure or function of the lungs", con "dilatation, hypertrophy, or both",
+  //   y excluye "congenital heart disease" y "acquired disease of the left side of the heart"; p. S43:
+  //   "cor pulmonale is characterized by normal or even increased cardiac output" y un ventriculo
+  //   que falla "can return to normal function if afterload is normalized".
+  // GOLD 2027 (19) p. 31: "Progressive pulmonary hypertension may lead to right ventricular
+  //   hypertrophy and eventually to right-sided heart failure ('cor pulmonale')"; p. 37: "Ankle
+  //   swelling may indicate the presence of cor pulmonale"; p. 60: oximetria en signos de fallo
+  //   derecho y gasometria "If peripheral oxygen saturation is <= 92%"; p. 98: LTOT con PaO2 de 55
+  //   a 60 "if there is evidence of pulmonary hypertension, peripheral edema suggesting congestive
+  //   cardiac failure, or polycythemia (hematocrit > 55%)", y 24 h frente a 15 h sin menos ingresos
+  //   ni muertes; p. 99: reevaluar "after 60 to 90 days"; p. 101: NOTT y MRC "showed a survival
+  //   benefit"; p. 112: listar para trasplante con "moderate to severe pulmonary hypertension";
+  //   p. 140: diureticos de asa "caution is required to avoid metabolic alkalosis in hypercapnic
+  //   patients"; p. 143: 25-30% con mPAP algo elevada, NT-proBNP y cociente AP/aorta; p. 144: "the
+  //   use of drugs approved for PAH is not recommended" en la HP no grave de la EPOC.
+  // ESC/ERS 2022 (1) p. 25: signos de fallo derecho retrogrado y anterogrado; p. 26: tabla 8 del
+  //   ECG; p. 44: "restricting fluid intake and using diuretics is recommended", vigilar peso,
+  //   funcion renal y electrolitos; p. 73-74: grupos de riesgo, PVR > 5 WU = grave, 1-5% en EPOC y
+  //   < 10% en EPID avanzada; p. 75: edema por renina-angiotensina-aldosterona "in the setting of
+  //   preserved RV function", limites del eco, signos en la TC, cateterismo si cambia la conducta y
+  //   remitir a trasplante incluso con HP no grave; p. 76: tabla 23A (eco con gasometria, PFR con
+  //   DLCO y TC; PAH no recomendada en la no grave; treprostinil inhalado IIb; ambrisentan y
+  //   riociguat clase III). La guia no usa el termino "cor pulmonale".
+  'Cor pulmonale': {
+    definicion: [19, 20], fisiopatologia: [1, 19, 20], epidemiologia: [1, 19, 20],
+    clinica: [1, 19], criterios_dx: [1, 20], laboratorio: [1, 19], imagen: [1, 19],
+    complementarios: [1, 19], dx_diferencial: [1, 19, 20],
+    tx_medico: [1, 19], tx_farmacologico: [1, 19], tx_intervencionista: [1, 19, 20],
+    criterios_trasplante: [1, 19], seguimiento_hospitalario: [1], seguimiento_ambulatorio: [19],
+    pronostico: [1, 19, 20]
+  }
 };
 export const estigmasTitulo = 'Signos de la hipertensión pulmonar y del fallo derecho, del más precoz al de peor pronóstico';
 export const estigmas = [
@@ -445,9 +508,9 @@ export const escalaCalc = {
 export const compGroups = [
   { name: 'El grupo con tratamiento propio', items: ['Hipertensión arterial pulmonar (grupo 1)'] },
   { name: 'Los grupos frecuentes y el curable', items: ['HP por cardiopatía izquierda (grupo 2)', 'HP por enfermedad pulmonar e hipoxia (grupo 3)', 'HP tromboembólica crónica (grupo 4)'] },
-  { name: 'La urgencia y lo demás', items: ['Fallo agudo del ventrículo derecho', 'Grupo 5 y situaciones especiales'] }
+  { name: 'El ventrículo derecho y lo demás', items: ['Cor pulmonale', 'Fallo agudo del ventrículo derecho', 'Grupo 5 y situaciones especiales'] }
 ];
-export const complicacionesIntro = 'La primera ficha es el grupo 1, el único con tratamiento vasodilatador propio y el que organiza todo el vocabulario del tema. Las tres siguientes son los grupos que hay que descartar antes: el 2 y el 3, que son los frecuentes y en los que ese mismo tratamiento hace daño, y el 4, que es raro pero es el único que se puede curar con cirugía y por eso justifica que la gammagrafía sea obligatoria. La quinta ficha es la forma en que esta enfermedad mata, el fallo agudo del ventrículo derecho, donde casi todas las decisiones son contraintuitivas. Y la última recoge el grupo 5 junto con las situaciones que cambian el manejo de cualquier paciente: embarazo, cirugía y altitud.';
+export const complicacionesIntro = 'La primera ficha es el grupo 1, el único con tratamiento vasodilatador propio y el que organiza todo el vocabulario del tema. Las tres siguientes son los grupos que hay que descartar antes: el 2 y el 3, que son los frecuentes y en los que ese mismo tratamiento hace daño, y el 4, que es raro pero es el único que se puede curar con cirugía y por eso justifica que la gammagrafía sea obligatoria. Luego viene el corazón derecho: el cor pulmonale, que es el fallo derecho CRÓNICO de la neumopatía y adelanta la indicación de oxígeno, y el fallo agudo del ventrículo derecho, la forma en que esta enfermedad mata y donde casi todas las decisiones son contraintuitivas. Y la última recoge el grupo 5 junto con las situaciones que cambian el manejo de cualquier paciente: embarazo, cirugía y altitud.';
 export const categories = [
   { id: 'definicion', label: 'Definicion' },
   { id: 'diagnostico', label: 'Diagnostico' },

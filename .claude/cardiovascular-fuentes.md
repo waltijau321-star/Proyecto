@@ -72,7 +72,7 @@ Comprobado con `find Bibliografia -iname`:
 | `pericarditis-miocarditis` | pericarditis y taponamiento; miocarditis (**2**) | ESC 2025 de miocarditis y pericarditis, una sola guía para los dos |
 | `valvulopatias` | valvulopatías nativas y protésicas; cardiopatía reumática (**2**) | ESC/EACTS 2021 (falta la 2025) + OMS 2024 de fiebre reumática |
 | cardiopatías congénitas del adulto | **1** | ninguna utilizable (ver la tabla de licencias) |
-| cor pulmonale | **1** | Rubin 2018 (tres páginas de revisión histórica); el contenido clínico ya vive en `hipertension-pulmonar` (grupo 3), que no tiene ficha con ese nombre |
+| cor pulmonale | **1** | **Hecho el 6 dic 2026**: ficha "Cor pulmonale" en `hipertension-pulmonar`, citada campo por campo contra la ESC/ERS 2022 de HP, GOLD 2027 (criterios de oxígeno con cor pulmonale, ensayos NOTT y MRC) y Rubin 2018 (la definición de Fishman). La guía europea no usa el término. `epoc` tiene además su ficha "Hipertensión pulmonar y cor pulmonale", que no la contradice |
 | HTA secundaria | **1** | **no se enlaza** a `hipertension-arterial`: su propia ficha dice "Este tema no la desarrolla a fondo (es objeto de un tema propio)". Pide módulo, y comparte terreno con el hiperaldosteronismo del bloque VII |
 
 Los siete primeros módulos cubren **15 de los 18 ítems** con fuentes que ya están en el repo.
@@ -296,6 +296,7 @@ Los siete primeros módulos cubren **15 de los 18 ítems** con fuentes que ya es
     de apnea viven en `apnea-sueno`;
   - el campo `shared` de las calculadoras está reservado a VPO: un tema que lo use hace fallar la
     prueba "ningun otro tema usa campos compartidos".
-- **Siguiente**: Cardiovascular se queda sin fuentes. Quedan 2 ítems: congénitas del adulto no tiene
-  fuente utilizable y cor pulmonale apenas la tiene. Salvo que aparezcan esos PDF, se vuelve a
-  Infectología y Reumatología, como dice T8.
+- **Siguiente**: cor pulmonale quedó cubierto el 6 dic con una ficha en `hipertension-pulmonar`.
+  Queda 1 ítem, congénitas del adulto, sin fuente utilizable (la ESC 2020 tiene cláusula anti-IA;
+  Walter iba a revisar la licencia de Stiller 2023). Mientras tanto la cola sigue con Ambulatoria,
+  según el orden de la bitácora de `Osler.md`.

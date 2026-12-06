@@ -969,6 +969,50 @@ async function run() {
     assert(/no son opcionales/.test(seccion5), 'no existe ningun ajuste para desactivarla, asi que no se insinua que lo haya');
   });
 
+  /* ---------------- Número de la ficha abierta (engine/study-view.js) ----------------
+     Hasta el 6 dic 2026 el rótulo "Complicación X / N" contaba la posición en el array y la
+     navegación contaba el orden de `compGroups`; en 16 temas no coincidían. */
+  const { numeroFicha } = await import('./engine/study-view.js');
+
+  test('ficha: el número sale del orden de navegación, no del array', () => {
+    // El caso de hipertension-pulmonar antes de reordenar: la ficha era la séptima del array y la
+    // quinta de los grupos. El rótulo tiene que decir lo mismo que la navegación.
+    const orden = ['G1', 'G2', 'G3', 'G4', 'Cor pulmonale', 'Fallo VD', 'G5'];
+    const r = numeroFicha(orden, 'Cor pulmonale', 6, 7);
+    assertEqual(r.n, 5);
+    assertEqual(r.de, 7);
+  });
+
+  test('ficha: una ficha que no está en ningún grupo no pinta "0 / N"', () => {
+    const r = numeroFicha(['A', 'B'], 'C', 2, 3);
+    assertEqual(r.n, 3, 'cae a su posición en el array');
+    assertEqual(r.de, 3, 'y al total del array, que sí la cuenta');
+  });
+
+  // La navegación y el número de la ficha recorren `compGroups`: una ficha que falte ahí no se
+  // alcanza con Anterior y Siguiente, y un nombre de grupo mal escrito apunta a nada. Los temas se
+  // cargan antes de la prueba porque `test()` es síncrono: un cuerpo async pasaría siempre.
+  const { registry: registroGrupos, loadTopic: cargarGrupos } = await import('./topics/registry.js');
+  const fallosGrupos = [];
+  let temasConGrupos = 0;
+  for (const e of registroGrupos) {
+    const t = await cargarGrupos(e.id);
+    const grupos = (t && t.compGroups) || [];
+    if (!grupos.length) continue;
+    temasConGrupos++;
+    const orden = grupos.flatMap(g => g.items);
+    const nombres = ((t.content && t.content.complicaciones) || []).map(c => c.nombre);
+    nombres.forEach(n => {
+      const veces = orden.filter(x => x === n).length;
+      if (veces !== 1) fallosGrupos.push(`${e.id} / ${n}: ${veces} veces en compGroups`);
+    });
+    orden.filter(n => !nombres.includes(n)).forEach(n => fallosGrupos.push(`${e.id} / ${n}: en compGroups sin ficha`));
+  }
+  test('ficha: cada ficha de cada tema está en un grupo, una sola vez, y cada grupo nombra fichas que existen', () => {
+    assert(temasConGrupos > 0, 'la prueba recorrió algún tema con grupos');
+    assert(!fallosGrupos.length, fallosGrupos.join('; '));
+  });
+
   /* ---------------- Trampa de foco de las capas modales (engine/study-view.js) ---------------- */
   const { capaModalSuperior, focoDelTabulador } = await import('./engine/study-view.js');
 
@@ -4835,7 +4879,9 @@ async function run() {
   // 06/12/2026: +45 al nacer `equilibrio-acido-base`, a cero huecos: 15 fichas citadas contra Berend
   // 2018, la guia francesa de acidosis metabolica (Jung 2019), Do 2022, Palmer 2021, Kraut y Mullins
   // 2018, Palmer y Clegg 2020, la ADA/EASD 2024, la SSC 2026, la ERS/ATS 2017 de VNI o la KDIGO 2024.
-  const ATRIB_TOTAL_MINIMO = 2492;
+  // 06/12/2026: +3 por la ficha "Cor pulmonale" de `hipertension-pulmonar`, citada campo por campo
+  // contra la ESC/ERS 2022 de HP, GOLD 2027 y Rubin 2018.
+  const ATRIB_TOTAL_MINIMO = 2495;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;

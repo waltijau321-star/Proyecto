@@ -386,8 +386,14 @@ que cubre también "Hiperaldosteronismo primario" de Endocrinología) ya están.
 Cardiovascular (congénitas del adulto, cor pulmonale) casi no tiene fuente (ver el final de
 `.claude/cardiovascular-fuentes.md`), así que el 5 dic se volvió a Reumatología con
 `lupus-eritematoso-sistemico`, que cubre además "Lupus eritematoso y embarazo" del bloque XV:
-178 de 319 (faltan 12). Siguen gota o vasculitis según `.claude/reumatologia-fuentes.md`, o
-Infectología según el suyo. Un módulo por sesión.
+178 de 319 (faltan 12). El 6 dic `equilibrio-acido-base` cubrió "Gasometría arterial": 179 de
+319, faltan 11. **Cambiado otra vez el 6 dic 2026, decidido por Walter**: se construye de la
+sección con menos ítems pendientes a la de más (Cardiovascular 2, Ambulatoria 4, Oncología y
+Geriatría 5, Psiquiatría y Oftalmología/ORL 6, Salud de la mujer 7, Nefrología y Endocrinología
+8, Paliativos 10, Farmacología 11, Habilidades 14, Reumatología 15, Infectología 18,
+Gastroenterología 21); el detalle y lo que la revertiría están en la bitácora de `Osler.md`. Un
+módulo por sesión. Primer paso, el 6 dic: ficha "Cor pulmonale" en `hipertension-pulmonar`,
+180 de 319, faltan 10; de Cardiovascular solo quedan las congénitas del adulto.
 
 **Qué hacer**: seguir `CLAUDE.md` al pie de la letra (plantilla, registro con `accent` y
 `preguntas`, `CONTENT` de `sw.js`, temario, `REVISADOS`, 32 fichas, citas por campo en base 1) y
