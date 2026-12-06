@@ -15,7 +15,10 @@ export const calculators = [
       { type: 'note', text: 'Rangos de referencia de sTfR varían por ensayo; verifica el rango normal de tu laboratorio antes de interpretar.' }
     ],
     compute(v) {
-      if (v.stfr === null || v.stfr === undefined || v.ferritina === null || v.ferritina === undefined || v.ferritina <= 0) return null;
+      if (v.stfr === null || v.stfr === undefined || v.ferritina === null || v.ferritina === undefined || v.ferritina < 0) return null;
+      // Con ferritina de 1 ng/mL el logaritmo es 0 y el índice sale infinito; por debajo de 1 es
+      // negativo y caía en la banda "<1", que lee AEC pura justo cuando los depósitos están vacíos.
+      if (v.ferritina <= 1) return { sinIndice: true, ferritina: v.ferritina };
       const index = Math.round((v.stfr / Math.log10(v.ferritina)) * 100) / 100;
       let banda, interp;
       if (index < 1) { banda = 'bajo (&lt;1)'; interp = 'sugestivo de AEC pura, sin ferropenia verdadera'; }
@@ -23,7 +26,9 @@ export const calculators = [
       else { banda = 'indeterminado (1-2)'; interp = 'zona indeterminada, sugestiva de anemia combinada (AEC + componente carencial de hierro); correlacionar con el contexto clínico'; }
       return { index, banda, interp };
     },
-    format: r => `<strong>Índice sTfR/log ferritina: ${r.index}</strong> (${r.banda}): ${r.interp}.`,
-    fragment: r => `Índice: ${r.index} (${r.banda})`
+    format: r => r.sinIndice
+      ? `<strong>El índice no se calcula con una ferritina de ${r.ferritina} ng/mL</strong>: con 1 ng/mL o menos su logaritmo es cero o negativo. Una ferritina tan baja ya indica ferropenia verdadera por sí sola.`
+      : `<strong>Índice sTfR/log ferritina: ${r.index}</strong> (${r.banda}): ${r.interp}.`,
+    fragment: r => r.sinIndice ? `Índice: no calculable (ferritina ${r.ferritina} ng/mL, ferropenia)` : `Índice: ${r.index} (${r.banda})`
   }
 ];

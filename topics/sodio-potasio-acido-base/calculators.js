@@ -206,14 +206,23 @@ export const calculators = [
       }
       const metabolico = primario.includes('metabólica');
       const observado = metabolico ? v.pco2 : v.hco3;
+      // Hay acidosis metabólica si es el trastorno primario, o si con un primario respiratorio el
+      // bicarbonato quedó por debajo de la respuesta esperada (la misma regla que pinta "hay además
+      // una acidosis metabólica" más abajo).
+      const acidosisMetabolica = primario === 'Acidosis metabólica' || (!metabolico && rango != null && v.hco3 < rango[0]);
 
       let ag = null, agCorr = null, delta = null;
       if (v.na != null && v.cl != null) {
         ag = v.na - v.cl - v.hco3;
         agCorr = v.alb != null ? ag + 2.5 * (4 - v.alb) : ag;
-        if (agCorr > 12) delta = (agCorr - 12) / (24 - v.hco3);
+        // El cociente delta mide cuánto bajó el bicarbonato desde 24 por cada punto que subió el
+        // anión gap, así que solo se lee con una acidosis metabólica primaria. Antes se sacaba
+        // siempre que el anión gap pasara de 12: en una alcalosis metabólica (bicarbonato mayor de
+        // 24) salía negativo y se leía como "acidosis de anión gap normal", y con un primario
+        // respiratorio contradecía la respuesta esperada, que ya había movido el bicarbonato.
+        if (primario === 'Acidosis metabólica' && agCorr > 12) delta = (agCorr - 12) / (24 - v.hco3);
       }
-      return { ph: v.ph, pco2: v.pco2, hco3: v.hco3, primario, esperado, rango, metabolico, observado, ag, agCorr, alb: v.alb, delta, cronico: !!v.cronico };
+      return { ph: v.ph, pco2: v.pco2, hco3: v.hco3, primario, esperado, rango, metabolico, observado, acidosisMetabolica, ag, agCorr, alb: v.alb, delta, cronico: !!v.cronico };
     },
     format(r) {
       if (r.invalido) return '<span class="cr-warn">Revisa los valores: pH 6.5 a 8, PaCO2 5 a 150 y bicarbonato 1 a 60.</span>';
@@ -236,7 +245,15 @@ export const calculators = [
       if (r.ag != null) {
         html += `<div style="margin-top:10px;"><strong>Anión gap</strong> ${r.ag.toFixed(1)}`;
         if (r.alb != null && r.alb !== 4) html += `, corregido por albúmina de ${r.alb} g/dL: <strong>${r.agCorr.toFixed(2)}</strong> (se suman 2.5 por cada g/dL que falte)`;
-        html += r.agCorr > 12 ? '. <strong>Elevado</strong>: buscar lactato, cetonas, uremia y alcoholes tóxicos.' : '. Normal: orientar a pérdidas digestivas o tubulares de bicarbonato.';
+        if (r.acidosisMetabolica) {
+          html += r.agCorr > 12 ? '. <strong>Elevado</strong>: buscar lactato, cetonas, uremia y alcoholes tóxicos.' : '. Normal: orientar a pérdidas digestivas o tubulares de bicarbonato.';
+        } else if (r.agCorr > 15) {
+          html += '. <strong>Elevado sin acidosis metabólica a la vista</strong>: hay una acidosis de anión gap alto que otro trastorno contrarresta (Berend: más de 15 a 20 en la alcalemia). Buscar lactato, cetonas, uremia y alcoholes tóxicos.';
+        } else if (r.agCorr > 12) {
+          html += '. Algo por encima de 12 sin acidosis metabólica: interpretarlo con el anión gap basal del paciente y repetirlo si sube.';
+        } else {
+          html += '. Normal.';
+        }
         html += '</div>';
         if (r.delta != null && isFinite(r.delta)) {
           const d = r.delta;
@@ -244,6 +261,8 @@ export const calculators = [
             : d <= 2 ? 'entre 0.4 y 2: <strong>acidosis con anión gap elevado pura</strong>'
               : 'por encima de 2: hay además una <strong>alcalosis metabólica</strong> o una acidosis respiratoria crónica previa';
           html += `<div style="margin-top:10px;"><strong>Cociente delta</strong> ${d.toFixed(2)}, ${lectura}.</div>`;
+        } else if (r.acidosisMetabolica && r.agCorr > 12) {
+          html += '<div style="margin-top:10px;">El <strong>cociente delta</strong> no se calcula aquí: el trastorno primario es respiratorio y su compensación ya movió el bicarbonato.</div>';
         }
       }
       return html;

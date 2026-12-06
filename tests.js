@@ -1226,6 +1226,74 @@ async function run() {
     assertEqual(aclf({ bili: 7, inr: 1.8, resp: 2 }).grado, 2, 'la falla respiratoria cuenta siempre');
   });
 
+  /* ---------------- Calculadoras clínicas: gasometría del tema Sodio, Potasio y Ácido-Base ----------------
+     Hallado en la revisión general del 6 dic 2026: el cociente delta se sacaba con cualquier anión
+     gap mayor de 12, haya o no acidosis metabólica. En una alcalosis metabólica salía negativo y se
+     leía como "acidosis de anión gap normal", y con un primario respiratorio contradecía la
+     respuesta esperada. Los casos dan la misma lectura que la calculadora de equilibrio-acido-base. */
+  const gasoVieja = (await import('./topics/sodio-potasio-acido-base/calculators.js')).calculators.find(c => c.key === 'acido-base');
+  const gasoTexto = v => {
+    const r = gasoVieja.compute(Object.assign({ cronico: false, na: null, cl: null, alb: null }, v));
+    return { r, t: gasoVieja.format(r).replace(/<[^>]+>/g, '') };
+  };
+
+  test('gasometría (sodio-potasio): la alcalosis metabólica con anión gap alto no se lee como acidosis de anión gap normal', () => {
+    const { r, t } = gasoTexto({ ph: 7.50, pco2: 48, hco3: 36, na: 140, cl: 88 });
+    assertEqual(r.delta, null, 'sin acidosis metabólica primaria no hay cociente delta');
+    assert(!/anión gap normal/.test(t), 'no anuncia una acidosis de anión gap normal');
+    assert(/otro trastorno contrarresta/.test(t), 'un anión gap de 16 en la alcalemia destapa la acidosis escondida');
+  });
+
+  test('gasometría (sodio-potasio): con un primario respiratorio el cociente delta no contradice la respuesta esperada', () => {
+    const { r, t } = gasoTexto({ ph: 7.20, pco2: 60, hco3: 23, na: 140, cl: 100 });
+    assert(r.acidosisMetabolica, 'el bicarbonato por debajo de lo esperado es una acidosis metabólica añadida');
+    assertEqual(r.delta, null);
+    assert(!/alcalosis metabólica/.test(t), 'no dice a la vez acidosis y alcalosis metabólica');
+    assert(/Elevado/.test(t) && /no se calcula aquí/.test(t), t);
+  });
+
+  test('gasometría (sodio-potasio): la alcalosis respiratoria pura no se rotula como acidosis', () => {
+    const { t } = gasoTexto({ ph: 7.55, pco2: 25, hco3: 21, na: 140, cl: 104 });
+    assert(!/acidosis con anión gap elevado/.test(t), t);
+    assert(/Algo por encima de 12/.test(t), t);
+  });
+
+  test('gasometría (sodio-potasio): la acidosis metabólica conserva su cociente delta y su lectura', () => {
+    const { r, t } = gasoTexto({ ph: 7.30, pco2: 30, hco3: 14, na: 140, cl: 100 });
+    assertEqual(Math.round(r.delta * 100) / 100, 1.4);
+    assert(/acidosis con anión gap elevado pura/.test(t), t);
+    const normal = gasoTexto({ ph: 7.30, pco2: 30, hco3: 14, na: 140, cl: 114 });
+    assert(/pérdidas digestivas o tubulares/.test(normal.t), 'la de anión gap normal sigue orientando a pérdidas');
+  });
+
+  test('gasometría (sodio-potasio): el pH normal con anión gap de 26 destapa la acidosis escondida', () => {
+    const { t } = gasoTexto({ ph: 7.40, pco2: 40, hco3: 24, na: 140, cl: 90 });
+    assert(/otro trastorno contrarresta/.test(t), t);
+  });
+
+  /* Índice sTfR/log ferritina (anemia de enfermedad crónica), hallado en la misma revisión: con
+     ferritina de 1 el logaritmo es 0 y el índice salía "Infinity"; por debajo de 1 salía negativo y
+     caía en la banda que lee "AEC pura", justo con los depósitos vacíos. */
+  const stfrCalc = (await import('./topics/anemia-enfermedad-cronica/calculators.js')).calculators.find(c => c.key === 'stfrferritina');
+
+  test('sTfR/log ferritina: con ferritina de 1 ng/mL o menos no da índice y dice ferropenia', () => {
+    for (const ferritina of [1, 0.5, 0]) {
+      const r = stfrCalc.compute({ stfr: 3, ferritina });
+      assert(r && r.sinIndice, `ferritina ${ferritina}: sin índice`);
+      const t = stfrCalc.format(r) + ' ' + stfrCalc.fragment(r);
+      assert(!/Infinity|NaN|AEC pura/.test(t), `ferritina ${ferritina}: ${t}`);
+      assert(/ferropenia/.test(t), t);
+    }
+    assertEqual(stfrCalc.compute({ stfr: 3, ferritina: -2 }), null, 'una ferritina negativa no calcula');
+  });
+
+  test('sTfR/log ferritina: las tres bandas siguen igual por encima de 1', () => {
+    assertEqual(stfrCalc.compute({ stfr: 1.8, ferritina: 100 }).index, 0.9);
+    assert(/AEC pura/.test(stfrCalc.compute({ stfr: 1.8, ferritina: 100 }).interp));
+    assert(/indeterminada/.test(stfrCalc.compute({ stfr: 3, ferritina: 100 }).interp));
+    assert(/ferropenia verdadera/.test(stfrCalc.compute({ stfr: 3, ferritina: 10 }).interp));
+  });
+
   /* ---------------- Calculadoras clínicas: Espirometría y pruebas de función respiratoria ----------------
      Los casos son los mismos números que afirman el banco de preguntas y la ficha de la prueba
      broncodilatadora: si alguien toca un umbral, el tema dejaría de concordar consigo mismo. */
