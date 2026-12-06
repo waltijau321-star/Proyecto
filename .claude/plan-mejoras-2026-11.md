@@ -393,7 +393,11 @@ Geriatría 5, Psiquiatría y Oftalmología/ORL 6, Salud de la mujer 7, Nefrolog�
 8, Paliativos 10, Farmacología 11, Habilidades 14, Reumatología 15, Infectología 18,
 Gastroenterología 21); el detalle y lo que la revertiría están en la bitácora de `Osler.md`. Un
 módulo por sesión. Primer paso, el 6 dic: ficha "Cor pulmonale" en `hipertension-pulmonar`,
-180 de 319, faltan 10; de Cardiovascular solo quedan las congénitas del adulto.
+180 de 319, faltan 10; de Cardiovascular solo quedan las congénitas del adulto. Segundo paso,
+el mismo día: `vacunacion-adulto` (esquema CDC/ACIP 2025), que cubre el ítem de vacunación de
+Ambulatoria y el de Infectología: 182 de 319, faltan 8. De Ambulatoria quedan tres: riesgo
+cardiovascular (repartido hoy en otros temas), tamizaje oncológico (solo hay fuente de mama) y
+desnutrición (hay GLIM).
 
 **Qué hacer**: seguir `CLAUDE.md` al pie de la letra (plantilla, registro con `accent` y
 `preguntas`, `CONTENT` de `sw.js`, temario, `REVISADOS`, 32 fichas, citas por campo en base 1) y

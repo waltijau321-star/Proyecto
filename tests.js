@@ -1412,6 +1412,73 @@ async function run() {
     assert(pfrMod.cambioFeno(80, 64).significativo, 'una reducción de 20% exacta ya cuenta');
   });
 
+  /* ---------------- Calculadoras clínicas: Vacunación del Adulto ----------------
+     Cada caso es una regla de las notas del esquema de los CDC/ACIP 2025 (p. 4, 9-11), con sus
+     bordes: "más de 10 años" no incluye el 10, la ventana del embarazo va de 32 a 36 semanas
+     completas y la dosis adelantada 4 días cuenta pero la de 5 no. */
+  const vacMod = await import('./topics/vacunacion-adulto/calculators.js');
+  const vac = key => vacMod.calculators.find(c => c.key === key);
+
+  test('vacunación: neumococo según edad, condición y vacunas previas', () => {
+    const p = vacMod.planNeumococo;
+    assertEqual(p(67, 'ninguno', 'ninguna').decision, 'aplicar');
+    assert(/1 año después/.test(p(67, 'ninguno', 'ninguna').plan), 'sin inmunodepresión, PPSV23 al año de la PCV15');
+    assert(/8 semanas/.test(p(40, 'inmuno', 'ninguna').plan), 'inmunodepresión: intervalo corto de 8 semanas');
+    assertEqual(p(40, 'ninguno', 'ninguna').decision, 'no-indicada', 'de 19 a 49 sin riesgo no toca');
+    assertEqual(p(49, 'cronica', 'ninguna').decision, 'aplicar', 'de 19 a 49 con enfermedad crónica sí');
+    assertEqual(p(50, 'ninguno', 'ninguna').decision, 'aplicar', 'a los 50 cumplidos ya toca por edad');
+    assertEqual(p(30, 'ninguno', 'pcv2021').decision, 'completa', 'tras PCV20 o PCV21, ninguna más');
+    assert(/PCV20 o una PCV21 al menos 1 año/.test(p(60, 'ninguno', 'pcv13').plan), 'solo PCV13: conjugada nueva al año');
+    assert(/no se añade otra PPSV23/.test(p(60, 'ninguno', 'ppsv23').plan));
+    assertEqual(p(45, 'cronica', 'pcv13ppsv').decision, 'esperar', 'PCV13+PPSV23 con enfermedad crónica antes de los 50: revisar a los 50');
+    assertEqual(p(45, 'inmuno', 'pcv13ppsv').decision, 'aplicar', 'PCV13+PPSV23 con inmunodepresión antes de los 50: PCV20 o PCV21');
+    assert(/5 años/.test(p(55, 'ninguno', 'pcv13ppsv').plan));
+    assertEqual(p(72, 'ninguno', 'pcv13ppsv65').decision, 'compartida', 'PPSV23 a los 65 o más: decisión compartida');
+    assert(p(60, 'ninguno', 'pcv13ppsv65').invalido, 'PPSV23 a los 65 con 60 años de edad es incoherente');
+    assert(p(17, 'ninguno', 'ninguna').invalido, 'el esquema es de 19 años o más');
+    assertEqual(vac('vac-neumococo').compute({ edad: 67, riesgo: '', previas: 'ninguna' }), null, 'sin condición elegida no calcula');
+  });
+
+  test('vacunación: tétanos en la herida, umbrales de 10 y 5 años', () => {
+    const t = vacMod.tetanosHerida;
+    assert(!t('tres', 10, 'limpia', 'si', false).toca, 'herida limpia con 10 años exactos: "más de 10" no se cumple');
+    assert(t('tres', 11, 'limpia', 'si', false).toca);
+    assert(!t('tres', 5, 'otra', 'si', false).toca, 'otra herida con 5 años exactos: no toca');
+    assertEqual(t('tres', 6, 'otra', 'si', false).producto, 'Td o Tdap');
+    assertEqual(t('tres', 6, 'otra', 'no', false).producto, 'Tdap', 'sin Tdap previa se prefiere Tdap');
+    assertEqual(t('tres', 6, 'otra', 'si', true).producto, 'Tdap', 'en la embarazada, siempre Tdap');
+    assert(t('menos', null, '', '', false).toca, 'menos de 3 dosis: completar la serie');
+    assert(t('desc', null, '', '', false).toca, 'sin registro: completar la serie');
+    assertEqual(t('tres', null, 'otra', 'si', false), null, 'con 3 dosis hacen falta los años');
+    assertEqual(t('tres', 6, 'otra', '', false), null, 'si toca y no hay embarazo, hace falta saber la Tdap previa');
+  });
+
+  test('vacunación: VSR por edad, riesgo, vacuna previa y embarazo', () => {
+    const v = vacMod.planVSR;
+    assertEqual(v({ edad: 75, previa: 'no', riesgo: false }).decision, 'aplicar', '75 o más: sin factor de riesgo');
+    assertEqual(v({ edad: 74, previa: 'no', riesgo: false }).decision, 'no-indicada', '74 sin riesgo: no');
+    assertEqual(v({ edad: 52, previa: 'no', riesgo: true }).decision, 'aplicar', '50 a 59 con riesgo: enmienda de 2026');
+    assertEqual(v({ edad: 45, previa: 'no', riesgo: true }).decision, 'no-indicada', 'antes de los 50, fuera del embarazo, no');
+    assertEqual(v({ edad: 80, previa: 'si', riesgo: true }).decision, 'completa', 'dosis única');
+    assertEqual(v({ edad: 30, previa: 'no', embarazo: true, semanas: 32, temporada: true }).decision, 'aplicar');
+    assertEqual(v({ edad: 30, previa: 'no', embarazo: true, semanas: 36, temporada: true }).decision, 'aplicar', '36 semanas 6 días sigue en la ventana');
+    assertEqual(v({ edad: 30, previa: 'no', embarazo: true, semanas: 31, temporada: true }).decision, 'no-indicada');
+    assertEqual(v({ edad: 30, previa: 'no', embarazo: true, semanas: 37, temporada: true }).decision, 'no-indicada');
+    assertEqual(v({ edad: 30, previa: 'no', embarazo: true, semanas: 34, temporada: false }).decision, 'no-indicada', 'fuera de temporada');
+    assertEqual(v({ edad: 30, previa: 'si', embarazo: true, semanas: 34, temporada: true }).decision, 'completa', 'no se repite en embarazos siguientes');
+  });
+
+  test('vacunación: la regla de los 4 días para una dosis adelantada', () => {
+    const d = vacMod.dosisValida;
+    assert(d(28, 28).valida && d(28, 40).valida, 'a tiempo o tarde, cuenta');
+    assert(d(28, 24).valida, '4 días antes: cuenta');
+    assert(!d(28, 23).valida, '5 días antes: no cuenta');
+    assertEqual(d(28, 23).adelanto, 5);
+    assert(vac('vac-dosis-valida').compute({ minimo: 4, unidad: 'sem', real: 24 }).valida, '4 semanas son 28 días');
+    assert(!vac('vac-dosis-valida').compute({ minimo: 4, unidad: 'sem', real: 23 }).valida);
+    assert(d(0, 10).invalido && d(28, -1).invalido);
+  });
+
   /* ---------------- Calculadoras clínicas: VPO (protocols/vpo-calc.js) ----------------
      Son las de fórmula más compleja del proyecto (dos regresiones logísticas). Los coeficientes
      están verificados contra la Tabla de Gupta PK, et al. Circulation 2011;124(4):381-387, y los
@@ -4881,7 +4948,9 @@ async function run() {
   // 2018, Palmer y Clegg 2020, la ADA/EASD 2024, la SSC 2026, la ERS/ATS 2017 de VNI o la KDIGO 2024.
   // 06/12/2026: +3 por la ficha "Cor pulmonale" de `hipertension-pulmonar`, citada campo por campo
   // contra la ESC/ERS 2022 de HP, GOLD 2027 y Rubin 2018.
-  const ATRIB_TOTAL_MINIMO = 2495;
+  // 06/12/2026: +38 al nacer `vacunacion-adulto`, a cero huecos: 16 fichas citadas contra el esquema
+  // de los CDC/ACIP 2025 para adultos (enmendado en abril de 2026), con la pagina de cada regla.
+  const ATRIB_TOTAL_MINIMO = 2533;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -5105,7 +5174,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',

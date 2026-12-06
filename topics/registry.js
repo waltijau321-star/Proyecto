@@ -963,6 +963,14 @@ export const registry = [
       import('./equilibrio-acido-base/calculators.js'),
       import('./equilibrio-acido-base/study.js')
     ])
+  },
+  {
+    id: 'vacunacion-adulto', titulo: 'Vacunación del Adulto', accent: '#5a4f8c', preguntas: 36,
+    load: () => Promise.all([
+      import('./vacunacion-adulto/content.js'),
+      import('./vacunacion-adulto/calculators.js'),
+      import('./vacunacion-adulto/study.js')
+    ])
   }
 ];
 

@@ -1,7 +1,7 @@
 # Infectología: plan de fuentes
 
-Bloque **X del temario, 20 ítems**. Cuando se escribió este plan había 0 construidos; hoy van 2
-(121 y 122, ver Estado). Este documento es el paso previo a escribir:
+Bloque **X del temario, 20 ítems**. Cuando se escribió este plan había 0 construidos; hoy van 3
+(121, 122 y 129, ver Estado). Este documento es el paso previo a escribir:
 qué módulos se hacen, qué fuente sostiene cada uno, qué solapa con lo que ya existe y **qué falta
 por conseguir**.
 
@@ -169,6 +169,16 @@ dos mal puestos que la relectura frase por frase había dejado pasar: la claritr
 1 g al día es (AI), no (AII); y «centrarse en prevención y comorbilidades» **no tiene grado** (es la
 última viñeta de la caja, justo detrás de una (AII)).
 
+**129, vacunación en el adulto: CONSTRUIDO el 6/12/2026.** `topics/vacunacion-adulto/`, 36
+entradas de quiz (4 en cascada), 32 fichas de memoria, 16 fichas de contenido, 8 escalas y 4
+calculadoras (neumococo según lo recibido, tétanos en heridas, VSR, validez de una dosis), con el
+**esquema CDC/ACIP 2025** como fuente única salvo la inmunoglobulina antitetánica (Sudarshan 2025,
+*Lancet Infect Dis*). Cubre además "Vacunación y medicina preventiva del adulto" de Ambulatoria.
+**Límite declarado en la definición del tema**: es el esquema de Estados Unidos; las marcas y la
+disponibilidad cambian en México y el resto de Latinoamérica. Fuera porque el esquema no las
+trae: las vacunas propias del viajero (fiebre amarilla, tifoidea, rabia, encefalitis japonesa); del
+viajero sí están las indicaciones que el esquema da para hepatitis A, triple viral y meningococo.
+
 ## Por dónde seguir
 
 El 121 ya está. Se eligió **por cuatro razones** que siguen valiendo como criterio para el
@@ -187,7 +197,7 @@ Después, por orden de fuente disponible y de rendimiento:
    donde cada enfermedad del ítem tiene su propia fuente (una por enfermedad, cuatro en el 131).
 3. **125 y 126**, declarando el límite en la cabecera.
 4. **128**, que es sobre todo enlazar las cuatro fichas que ya existen y añadir el trasplantado.
-5. **129**, el calendario del adulto, que es un módulo de tablas más que de fichas.
+5. ~~**129**~~ (hecho el 6/12/2026), el calendario del adulto, que es un módulo de tablas más que de fichas.
 
 **Dejar para cuando haya fuente**: el 138 (micosis superficiales), el 139 (uso racional) y el 137
 (diarreas invasivas). Escribirlos hoy obligaría a citar una fuente que no cubre lo que el campo

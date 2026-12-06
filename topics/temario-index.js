@@ -213,7 +213,7 @@ export const temarioBlocks = [
     clusters: [
       { name: 'Infecciones frecuentes por sistema', items: ['Infecciones del tracto urinario', 'Infecciones de piel y tejidos blandos', 'Micosis superficiales (tiña, pitiriasis versicolor, onicomicosis)', 'Infecciones osteoarticulares', { label: 'Endocarditis infecciosa', topicId: 'endocarditis-infecciosa' }, 'Infecciones de transmisión sexual (sífilis, uretritis)', 'Infecciones por herpesvirus (herpes simple, herpes zóster, mononucleosis infecciosa)'] },
       { name: 'Huésped inmunocomprometido', items: [{ label: 'VIH/SIDA e infecciones oportunistas', topicId: 'vih-oportunistas' }, 'Infecciones en el paciente neutropénico y trasplantado'] },
-      { name: 'Principios generales', items: ['Uso racional de antimicrobianos y resistencia antimicrobiana', 'Vacunación en el adulto'] },
+      { name: 'Principios generales', items: ['Uso racional de antimicrobianos y resistencia antimicrobiana', { label: 'Vacunación en el adulto', topicId: 'vacunacion-adulto' }] },
       { name: 'Infecciones tropicales, zoonosis y parasitosis', items: [
         'Enfermedades transmitidas por vectores (dengue, paludismo, leishmaniasis)',
         'Zoonosis y enfermedades bacterianas clásicas (brucelosis, fiebre tifoidea, leptospirosis, tétanos)',
@@ -254,7 +254,7 @@ export const temarioBlocks = [
     title: 'XIV. Medicina Interna Ambulatoria y Preventiva',
     intro: 'El internista como médico de cabecera del adulto: prevención, cribado y problemas frecuentes en consulta externa.',
     clusters: [
-      { name: 'Prevención y cribado', items: ['Control de factores de riesgo cardiovascular', 'Tamizaje oncológico', 'Vacunación y medicina preventiva del adulto'] },
+      { name: 'Prevención y cribado', items: ['Control de factores de riesgo cardiovascular', 'Tamizaje oncológico', { label: 'Vacunación y medicina preventiva del adulto', topicId: 'vacunacion-adulto' }] },
       { name: 'Otros problemas frecuentes', items: ['Desnutrición y evaluación del estado nutricional'] }
     ]
   },
