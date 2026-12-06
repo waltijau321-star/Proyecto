@@ -72,7 +72,7 @@ export const calculators = [
 
   {
     key: 'adrenalina-momento', title: 'Adrenalina: cuando y por donde', accent: '#5a4a8c',
-    subtitle: 'El momento cambia según el ritmo, y la via cambio en 2025',
+    subtitle: 'El momento cambia según el ritmo, y la vía cambió en 2025',
     incompleteMsg: 'Elige el tipo de ritmo.',
     fields: [
       { name: 'tipo', id: 'sva-a1', type: 'select', label: 'Tipo de ritmo', options: [
@@ -114,7 +114,7 @@ export const calculators = [
       }
       const urgente = procede && toca;
       let via;
-      if (v.acceso === 'iv') via = 'Por la via intravenosa, que es la de primera elección.';
+      if (v.acceso === 'iv') via = 'Por la vía intravenosa, que es la de primera elección.';
       else if (v.acceso === 'io') via = 'Por la intraósea, que es la alternativa razonable cuando la intravenosa no es viable o se retrasa.';
       else via = 'Intentar primero un acceso INTRAVENOSO; si no es viable o se retrasa, el intraoseo es una alternativa razonable.';
       return { desfib, descargas, momento, procede, toca, urgente, intervalo, via, sinAcceso: v.acceso === 'ninguno' };
@@ -125,11 +125,11 @@ export const calculators = [
         : (r.procede ? 'Adrenalina: la siguiente dosis aun no toca.' : 'Adrenalina: todavía no.');
       let s = `<strong>${titular}</strong><br>${r.momento}`;
       if (r.intervalo) s += `<br><strong>${r.intervalo}</strong>`;
-      s += `<br><br><strong>Via:</strong> ${r.via}`;
+      s += `<br><br><strong>Vía:</strong> ${r.via}`;
       if (r.sinAcceso) {
         s += '<br><span style="opacity:.85;">Es el orden inverso al que mucha gente ha interiorizado: la guía de 2025 mantiene el <strong>intravenoso como primera elección</strong> y el intraoseo como alternativa, no al revés.</span>';
       }
-      s += '<br><span style="opacity:.75;">La administración de fármacos por un <strong>tubo endotraqueal</strong> ya colocado es uno de los procedimientos obsoletos cuyas recomendaciones se han retirado en 2025. No es una via de rescate.</span>';
+      s += '<br><span style="opacity:.75;">La administración de fármacos por un <strong>tubo endotraqueal</strong> ya colocado es uno de los procedimientos obsoletos cuyas recomendaciones se han retirado en 2025. No es una vía de rescate.</span>';
       return s;
     },
     fragment: r => (r.urgente

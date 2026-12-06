@@ -153,7 +153,7 @@ export const calculators = [
   },
 
   {
-    key: 'via-nutricion', title: 'Que via de nutrición', accent: '#3f6b52',
+    key: 'via-nutricion', title: 'Qué vía de nutrición', accent: '#3f6b52',
     subtitle: 'Oral, enteral o parenteral, y cuando empezar',
     incompleteMsg: 'Responde sobre la deglución, el estado del tubo digestivo y la situación hemodinámica.',
     fields: [
@@ -173,7 +173,7 @@ export const calculators = [
       { name: 'dias', id: 'nu-vi-di', type: 'number', step: '1', label: 'Días que lleva sin cubrir sus requerimientos', placeholder: 'ej. 4', row: 'r2' },
       { name: 'ingesta', id: 'nu-vi-i', type: 'checkbox', label: 'Come por boca pero claramente por debajo de lo necesario', row: 'r3' },
       { name: 'ruidos', id: 'nu-vi-r', type: 'checkbox', label: 'No se auscultan ruidos intestinales', row: 'r3' },
-      { type: 'note', text: 'La regla es sencilla: si el intestino funciona, se usa; y si funciona a medias, se usa a medias y se complementa. Las contraindicaciones REALES de la via enteral son pocas: obstrucción, isquemia mesentérica, perforación, hemorragia digestiva activa y choque no controlado con vasoactivos en aumento. La ausencia de ruidos intestinales NO es una de ellas, y esperar a que aparezcan retrasa la nutrición sin ningún fundamento.' }
+      { type: 'note', text: 'La regla es sencilla: si el intestino funciona, se usa; y si funciona a medias, se usa a medias y se complementa. Las contraindicaciones REALES de la vía enteral son pocas: obstrucción, isquemia mesentérica, perforación, hemorragia digestiva activa y choque no controlado con vasoactivos en aumento. La ausencia de ruidos intestinales NO es una de ellas, y esperar a que aparezcan retrasa la nutrición sin ningún fundamento.' }
     ],
     compute(v) {
       if (!v.deglucion || !v.digestivo || !v.hemodinamica || v.dias == null) return null;
@@ -181,7 +181,7 @@ export const calculators = [
       let via, cuando;
       if (v.digestivo === 'noUtilizable') {
         via = 'PARENTERAL';
-        cuando = 'ahora, porque la via digestiva no es utilizable';
+        cuando = 'ahora, porque la vía digestiva no es utilizable';
       } else if (v.hemodinamica === 'inestable') {
         via = 'DIFERIR Y ESTABILIZAR';
         cuando = 'primero la reanimación; la nutrición enteral se inicia cuando el choque este controlado';
@@ -206,15 +206,15 @@ export const calculators = [
     },
     format: r => {
       if (r.invalido) return 'Revisa los días: se admite de 0 a 200.';
-      let s = `<strong>Via recomendada: ${r.via}.</strong> Cuando: ${r.cuando}.`;
+      let s = `<strong>Vía recomendada: ${r.via}.</strong> Cuando: ${r.cuando}.`;
       if (r.via === 'ENTERAL' || r.parcial) s += '<br><span style="opacity:.8;">Elevar el cabecero entre 30 y 45 grados, confirmar la posición de la sonda antes de usarla si el nivel de conciencia esta bajo, y progresar según tolerancia CLÍNICA. No hay que medir el residuo gástrico de rutina para decidir si se sigue: interrumpe la nutrición sin mejorar los resultados.</span>';
-      if (r.noUtilizable) s += '<br><span style="opacity:.8;">Aun con via parenteral, conviene mantener un aporte enteral MÍNIMO en cuanto sea posible, para preservar el trofismo de la mucosa. Y revisar cada dia si el catéter central sigue haciendo falta, porque es una puerta de entrada de infección.</span>';
+      if (r.noUtilizable) s += '<br><span style="opacity:.8;">Aun con vía parenteral, conviene mantener un aporte enteral MÍNIMO en cuanto sea posible, para preservar el trofismo de la mucosa. Y revisar cada dia si el catéter central sigue haciendo falta, porque es una puerta de entrada de infección.</span>';
       if (r.inestable) s += '<br><strong style="color:#8c3a34;">Con el choque no controlado, la prioridad es la reanimación.</strong> Iniciar nutrición enteral a pleno ritmo en un paciente con vasoactivos en aumento se asocia a complicaciones digestivas graves, incluida la isquemia intestinal. Estabilizar primero, y después empezar.';
       if (r.ruidos) s += '<br><strong style="color:#8a6a1f;">La ausencia de ruidos intestinales NO contraindica la nutrición enteral.</strong> Es uno de los mitos más persistentes del tema y esperar a que aparezcan retrasa el inicio sin ningún fundamento.';
       if (r.prolongado) s += `<br><strong style="color:#8c3a5c;">Lleva ${r.dias} días sin cubrir sus requerimientos:</strong> antes de iniciar el aporte hay que valorar el riesgo de SÍNDROME DE REALIMENTACIÓN, mirar fósforo, potasio y magnesio, y dar tiamina antes que glucosa.`;
-      s += '<br><span style="opacity:.75;">Y antes de escalar de via, conviene comprobar lo obvio: si el paciente esta en ayunas por pruebas que se van cancelando, si la dieta le llega y le gusta, y si alguien le ayuda a comer.</span>';
+      s += '<br><span style="opacity:.75;">Y antes de escalar de vía, conviene comprobar lo obvio: si el paciente esta en ayunas por pruebas que se van cancelando, si la dieta le llega y le gusta, y si alguien le ayuda a comer.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `via ${r.via.toLowerCase()}`
+    fragment: r => r.invalido ? 'valores no válidos' : `vía ${r.via.toLowerCase()}`
   }
 ];

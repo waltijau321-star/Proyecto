@@ -1,6 +1,8 @@
 // topics/cirrosis-hepatica/calculators.js
 // 10 calculadoras de Cirrosis en el contrato declarativo del motor (engine/calculators.js).
 // Lógica de cálculo migrada SIN cambios desde el prototipo validado — no alterar fórmulas.
+// La excepción es `aclfconsenso`, añadida el 5/12/2026: el grado de ACLF del consenso multisociedad
+// de 2026, que no existía en el prototipo. `clifaclf` sigue intacta y da el grado EASL-CLIF.
 
 /* ===== Helpers de fragmento/nota (compartidos por descriptores y nota combinada) ===== */
 const fragChildPugh = r => `<strong>Child-Pugh ${r.cls}</strong> (${r.sum} puntos, esperanza de vida aproximada ${r.esperanza})`;
@@ -12,12 +14,59 @@ const fmtMeldNa  = r => `Insuficiencia hepática crónica descompensada, ${fragM
 const fragFibrosis = r => `<strong>FIB-4 ${r.fib4.toFixed(2)}</strong> / <strong>APRI ${r.apri.toFixed(2)}</strong> puntos — ${r.stage}`;
 const fmtFibrosis  = r => `${fragFibrosis(r)}.`;
 
-const fragClifAclfShort = r => r.grade > 0 ? `CLIF-C ACLF ${r.score} puntos` : `CLIF-OF ${r.clifof} puntos (sin criterios de ACLF)`;
+const fragClifAclfShort = r => r.grade > 0 ? `CLIF-C ACLF ${r.score} puntos` : `CLIF-OF ${r.clifof} puntos (sin criterios de ACLF por EASL-CLIF)`;
 const fmtClifAclf = r => {
   if (r.grade === 0) {
-    return `Sin criterios de ACLF por falla orgánica definida (Moreau 2013). CLIF-OF ${r.clifof} puntos. Considerar CLIF-C AD para descompensación aguda simple.`;
+    return `Sin criterios de ACLF por falla orgánica definida (EASL-CLIF, Moreau 2013). CLIF-OF ${r.clifof} puntos. Considerar CLIF-C AD para descompensación aguda simple.`;
   }
-  return `Insuficiencia hepática aguda sobre crónica <strong>grado ${r.grade}</strong> (${r.failCount} ${r.failCount === 1 ? 'sistema afectado' : 'sistemas afectados'}), <strong>CLIF-C ACLF ${r.score} puntos</strong> (mortalidad aproximada ${r.mort} a 28 días).`;
+  return `Insuficiencia hepática aguda sobre crónica <strong>grado ${r.grade} por EASL-CLIF</strong> (${r.failCount} ${r.failCount === 1 ? 'sistema afectado' : 'sistemas afectados'}), <strong>CLIF-C ACLF ${r.score} puntos</strong> (mortalidad aproximada ${r.mort} a 28 días).`;
+};
+
+/* Grado de ACLF por el consenso multisociedad de 2026 (EASL, AASLD, APASL, ALEH, SOLDA; J Hepatol
+   2026, fuente 25 del tema). Tablas 2 y 3 y declaraciones 9 a 15, p. 3-4:
+   - la falla hepatica (bilirrubina >=5 mg/dL E INR >=1.5) es requisito: sin ella no hay ACLF, aunque
+     haya fallas extrahepaticas (en el marco EASL-CLIF, la calculadora de abajo, si lo habria);
+   - grado 1 = falla hepatica + una disfuncion extrahepatica; grado 2 = + una falla extrahepatica;
+     grado 3 = + dos o mas fallas extrahepaticas. La tabla 3 dice "one EHOD" para el grado 1 y no
+     contempla dos disfunciones sin ninguna falla: el grado lo deciden las fallas, asi que eso sigue
+     siendo grado 1;
+   - la disfuncion circulatoria (PAM <65) y la respiratoria solo cuentan en area monitorizada ("To be
+     monitored only in high-dependency or intensive care settings", asterisco de la tabla 2). Las
+     FALLAS cuentan siempre; lo que pide la declaracion 15 es vigilarlas en ese mismo tipo de area. */
+const ORGANOS_ACLF = [
+  { k: 'renal', n: 'renal' },
+  { k: 'ence', n: 'cerebral (encefalopatía)' },
+  { k: 'circ', n: 'circulatoria', soloMonit: true },
+  { k: 'resp', n: 'respiratoria', soloMonit: true }
+];
+const lista = xs => xs.length <= 1 ? (xs[0] || '') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`;
+const fragAclfConsenso = r => r.grado > 0
+  ? `<strong>ACLF grado ${r.grado}</strong> por el consenso multisociedad 2026`
+  : 'sin criterios de ACLF por el consenso multisociedad 2026';
+const fmtAclfConsenso = r => {
+  const lab = `bilirrubina ${r.bili} mg/dL, INR ${r.inr}`;
+  const avisoMonit = r.disfNoContadas.length
+    ? ` <span style="color:var(--ink-faint);font-size:12px;">La disfunción ${lista(r.disfNoContadas)} no se cuenta fuera de cuidados intermedios o UCI.</span>`
+    : '';
+  if (!r.hepatica) {
+    const extra = r.fallas.length + r.disf.length
+      ? ` Hay ${r.fallas.length ? `falla ${lista(r.fallas)}` : ''}${r.fallas.length && r.disf.length ? ' y ' : ''}${r.disf.length ? `disfunción ${lista(r.disf)}` : ''}, que se trata igual, pero sin falla hepática el consenso no llama ACLF a este cuadro. En el marco EASL-CLIF anterior (calculadora CLIF-C ACLF) sí puede serlo, por ejemplo con falla renal aislada; los dos marcos no son intercambiables.`
+      : '';
+    return `<strong>No cumple la definición de ACLF del consenso multisociedad 2026</strong>: la falla hepática (bilirrubina ≥5 mg/dL e INR ≥1.5) es requisito, y aquí hay ${lab}.${extra}${avisoMonit}`;
+  }
+  if (r.grado === 0) {
+    return `Falla hepática (${lab}) <strong>sin disfunción extrahepática</strong>: todavía no es ACLF por el consenso, que exige además al menos una disfunción de riñón, cerebro, circulación o respiración. Reevaluar a diario.${avisoMonit}`;
+  }
+  const partes = [];
+  if (r.fallas.length) partes.push(`falla ${lista(r.fallas)}`);
+  if (r.disf.length) partes.push(`disfunción ${lista(r.disf)}`);
+  let conducta = '';
+  if (r.grado === 3) conducta = ' En la hepatitis alcohólica grave, los corticoides no están indicados en este grado (respuesta por Lille muy baja). Evaluación urgente de trasplante si la supervivencia esperada al año supera 75-80%.';
+  else if (r.grado === 2) conducta = ' En la hepatitis alcohólica grave, la probabilidad de respuesta al corticoide es del 40%: decisión caso por caso, con Lille en los días 4 y 7.';
+  const vigilar = r.fallasFueraMonit.length
+    ? ` La falla ${lista(r.fallasFueraMonit)} debe vigilarse en cuidados intermedios o UCI.`
+    : '';
+  return `${fragAclfConsenso(r)}: falla hepática (${lab}) más ${lista(partes)}.${conducta}${vigilar} Recalcular a diario: la trayectoria de los días 3 a 7 pronostica mejor que el ingreso; para estimar la mortalidad, CLIF-C ACLF.${avisoMonit}`;
 };
 
 const fmtMaddrey = r => {
@@ -96,6 +145,38 @@ export const calculators = [
     format: fmtMeldNa, fragment: fragMeldNa
   },
   {
+    key: 'aclfconsenso', title: 'Grado de ACLF (consenso 2026)', accent: '#8c3a34',
+    subtitle: 'Definición y grado del consenso multisociedad (EASL, AASLD, APASL, ALEH, SOLDA)',
+    incompleteMsg: 'Escribe la bilirrubina y el INR.',
+    fields: [
+      { type: 'note', text: 'Requisito previo: hepatopatía crónica avanzada (fibrosis F3 o cirrosis). Sin ella, pensar en falla hepática aguda.' },
+      { name: 'bili', id: 'acg-bili', type: 'number', step: '0.1', label: 'Bilirrubina total (mg/dL)', placeholder: 'ej. 6.4', row: 'a' },
+      { name: 'inr', id: 'acg-inr', type: 'number', step: '0.1', label: 'INR', placeholder: 'ej. 1.7', row: 'a' },
+      { name: 'renal', id: 'acg-renal', type: 'select', numeric: true, label: 'Riñón (AKI por KDIGO)', options: [
+        { value: '0', label: 'Sin AKI' }, { value: '1', label: 'AKI estadio 1' }, { value: '2', label: 'AKI estadio 2-3, o TRR nueva' }] },
+      { name: 'ence', id: 'acg-ence', type: 'select', numeric: true, label: 'Encefalopatía (West Haven)', options: [
+        { value: '0', label: 'Grado 0-1' }, { value: '1', label: 'Grado 2' }, { value: '2', label: 'Grado 3-4, o ventilación mecánica por la encefalopatía' }] },
+      { name: 'circ', id: 'acg-circ', type: 'select', numeric: true, label: 'Circulación', options: [
+        { value: '0', label: 'PAM ≥65 mmHg' }, { value: '1', label: 'PAM <65 mmHg sin vasopresor' }, { value: '2', label: 'Vasopresor por falla circulatoria (no solo para el SHR-AKI)' }] },
+      { name: 'resp', id: 'acg-resp', type: 'select', numeric: true, label: 'Respiración', options: [
+        { value: '0', label: 'Sin oxígeno, o PaO₂/FiO₂ >300 (SpO₂/FiO₂ >333)' }, { value: '1', label: 'PaO₂/FiO₂ >225 y ≤300 (SpO₂/FiO₂ >244 y ≤333)' }, { value: '2', label: 'Ventilación mecánica por falla respiratoria, o PaO₂/FiO₂ ≤225 (SpO₂/FiO₂ ≤244)' }] },
+      { name: 'monit', id: 'acg-monit', type: 'checkbox', label: 'Paciente en cuidados intermedios o UCI (monitoreo continuo)' },
+      { type: 'note', text: 'AKI por KDIGO adaptado a la cirrosis: estadio 1, aumento de creatinina ≥0.3 mg/dL en 48 h o de 1.5 a 2 veces la basal; estadio 2, de 2 a 3 veces; estadio 3, más de 3 veces, o ≥4 mg/dL con aumento agudo ≥0.3 mg/dL, o TRR.' }
+    ],
+    compute(v) {
+      if (v.bili === null || v.inr === null) return null;
+      const hepatica = v.bili >= 5 && v.inr >= 1.5;
+      const fallas = ORGANOS_ACLF.filter(o => v[o.k] === 2).map(o => o.n);
+      const disf = ORGANOS_ACLF.filter(o => v[o.k] === 1 && (!o.soloMonit || v.monit)).map(o => o.n);
+      const disfNoContadas = ORGANOS_ACLF.filter(o => v[o.k] === 1 && o.soloMonit && !v.monit).map(o => o.n);
+      const fallasFueraMonit = v.monit ? [] : ORGANOS_ACLF.filter(o => v[o.k] === 2 && o.soloMonit).map(o => o.n);
+      let grado = 0;
+      if (hepatica) grado = fallas.length >= 2 ? 3 : fallas.length === 1 ? 2 : disf.length ? 1 : 0;
+      return { hepatica, grado, fallas, disf, disfNoContadas, fallasFueraMonit, bili: v.bili, inr: v.inr };
+    },
+    format: fmtAclfConsenso, fragment: fragAclfConsenso
+  },
+  {
     key: 'clifaclf', title: 'CLIF-C ACLF', accent: '#8c3a34',
     subtitle: 'Falla multiorgánica · mortalidad a 28 días',
     incompleteMsg: 'Completa todos los campos numéricos.',
@@ -112,7 +193,7 @@ export const calculators = [
         { value: '1', label: 'PAM ≥70 mmHg, sin vasopresores' }, { value: '2', label: 'PAM <70 mmHg, sin vasopresores' }, { value: '3', label: 'Requiere vasopresores' }] },
       { name: 'resp', id: 'ac-resp', type: 'select', numeric: true, label: 'Respiración', options: [
         { value: '1', label: 'PaO₂/FiO₂ >300 (SpO₂/FiO₂ >357)' }, { value: '2', label: 'PaO₂/FiO₂ 201-300 (SpO₂/FiO₂ 215-357)' }, { value: '3', label: 'PaO₂/FiO₂ ≤200 (SpO₂/FiO₂ ≤214)' }] },
-      { type: 'note', text: 'Implementación simplificada de los criterios CLIF-OF/Moreau 2013 — sección en afinamiento continuo.' }
+      { type: 'note', text: 'Implementación simplificada de los criterios CLIF-OF/Moreau 2013 (marco EASL-CLIF). El grado que da es el de ese marco: el consenso multisociedad 2026 exige falla hepática y gradúa distinto (ver la calculadora Grado de ACLF). La puntuación CLIF-C ACLF sigue siendo la escala pronóstica más validada.' }
     ],
     compute(v) {
       const creat = v.rrt ? 4.0 : v.creat;
@@ -274,7 +355,7 @@ export const calculators = [
 export const combinedNote = {
   title: 'Nota combinada', accent: '#3d6b6b',
   subtitle: 'Combina varias escalas en un solo párrafo clínico',
-  items: ['clifaclf', 'clifad', 'childpugh', 'meldna', 'fibrosis', 'westhaven', 'maddrey', 'baveno5', 'rucam'],
+  items: ['aclfconsenso', 'clifaclf', 'clifad', 'childpugh', 'meldna', 'fibrosis', 'westhaven', 'maddrey', 'baveno5', 'rucam'],
   build(results, missing) {
     const sentences = [];
     const hasFamily = ['childpugh', 'meldna', 'fibrosis', 'clifaclf', 'clifad'].some(k => results[k]);
@@ -283,7 +364,7 @@ export const combinedNote = {
       let lead;
       if (results.clifaclf && results.clifaclf.grade > 0) {
         const r = results.clifaclf;
-        lead = `Insuficiencia hepática aguda sobre crónica grado ${r.grade} (${r.failCount} ${r.failCount === 1 ? 'sistema afectado' : 'sistemas afectados'}), <strong>CLIF-C ACLF ${r.score} puntos</strong> (mortalidad aproximada ${r.mort} a 28 días)`;
+        lead = `Insuficiencia hepática aguda sobre crónica grado ${r.grade} por EASL-CLIF (${r.failCount} ${r.failCount === 1 ? 'sistema afectado' : 'sistemas afectados'}), <strong>CLIF-C ACLF ${r.score} puntos</strong> (mortalidad aproximada ${r.mort} a 28 días)`;
       } else if (results.clifad) {
         lead = `Insuficiencia hepática crónica descompensada, ${fragClifAd(results.clifad)}`;
       } else {
@@ -295,6 +376,10 @@ export const combinedNote = {
       if (results.fibrosis) parts.push(fragFibrosis(results.fibrosis));
       if (results.clifaclf && !(results.clifaclf.grade > 0)) parts.push(fragClifAclfShort(results.clifaclf));
       sentences.push(parts.join(', ') + '.');
+    }
+    if (results.aclfconsenso) {
+      const f = fragAclfConsenso(results.aclfconsenso);
+      sentences.push(f.charAt(0).toUpperCase() + f.slice(1) + '.');
     }
     if (results.westhaven) sentences.push(fmtWestHaven(results.westhaven));
     if (results.maddrey) sentences.push(fmtMaddrey(results.maddrey));

@@ -14,7 +14,7 @@ export const meta = {
   accentDim: '#8a784a'
 };
 
-export const definicionText = `<p style="margin:0 0 14px;">La aspiración es la <strong>inhalacion de contenido orofaringeo o gástrico</strong> hacia la laringe y la via aérea inferior. De ella salen varios síndromes según la cantidad y la naturaleza del material, la frecuencia y la respuesta del paciente, pero dos dominan la práctica y se confunden todo el tiempo: la <strong>neumonitis por aspiración</strong>, una lesión QUÍMICA por contenido gástrico estéril, y la <strong>neumonía por aspiración</strong>, una INFECCIÓN por secreciones orofaringeas colonizadas. Se solapan, pero son entidades distintas y se tratan distinto.</p>
+export const definicionText = `<p style="margin:0 0 14px;">La aspiración es la <strong>inhalacion de contenido orofaringeo o gástrico</strong> hacia la laringe y la vía aérea inferior. De ella salen varios síndromes según la cantidad y la naturaleza del material, la frecuencia y la respuesta del paciente, pero dos dominan la práctica y se confunden todo el tiempo: la <strong>neumonitis por aspiración</strong>, una lesión QUÍMICA por contenido gástrico estéril, y la <strong>neumonía por aspiración</strong>, una INFECCIÓN por secreciones orofaringeas colonizadas. Se solapan, pero son entidades distintas y se tratan distinto.</p>
 <p style="margin:0 0 14px;">Marik señalaba cuatro errores frecuentes: no distinguir la neumonitis de la neumonía, considerar infecciosa toda complicación de la aspiración, no reconocer el espectro real de gérmenes, y creer que la aspiración tiene que ser <strong>presenciada</strong> para diagnosticarla. La consecuencia práctica de los dos primeros es la más visible: antibióticos a pacientes con una quemadura química que no los necesitan, y que seleccionan gérmenes resistentes.</p>
 <p style="margin:0 0 14px;">Para dimensionarla: entre el <strong>5% y el 15%</strong> de las neumonías comunitarias son por aspiración, y es la causa de muerte más frecuente en los pacientes con disfagia neurológica. La neumonitis aparece en alrededor del <strong>10%</strong> de los ingresados por sobredosis y en 1 de cada 3.000 anestesias, donde explica entre el 10% y el 30% de las muertes atribuibles a la anestesia. Este tema se centra en el paciente agudo y crítico; la neumonía comunitaria y nosocomial en general se tratan en el tema de Neumonía.</p>`;
 
@@ -35,7 +35,7 @@ export const content = {
     laboratorio: [
       { prueba: 'Gasometría arterial', utilidad: 'Cuantifica la hipoxemia, que en la neumonitis aparece de forma brusca y puede ser grave. Guía el soporte respiratorio.' },
       { prueba: 'Hemograma', utilidad: 'La leucocitosis y la fiebre pueden aparecer en la neumonitis química sin infección: por si solas NO justifican el antibiótico en las primeras horas.' },
-      { prueba: 'Cultivo cuantitativo de via aérea inferior', utilidad: 'En el paciente intubado, el cepillo protegido o el lavado broncoalveolar con cultivo cuantitativo permiten dirigir el antibiótico y suspenderlo si es negativo.' },
+      { prueba: 'Cultivo cuantitativo de vía aérea inferior', utilidad: 'En el paciente intubado, el cepillo protegido o el lavado broncoalveolar con cultivo cuantitativo permiten dirigir el antibiótico y suspenderlo si es negativo.' },
       { prueba: 'Hemocultivos', utilidad: 'En la neumonía por aspiración con criterios de gravedad, como en cualquier neumonía.' },
       { prueba: 'Tóxicos y nivel de conciencia', utilidad: 'La causa de la aspiración: sobredosis, intoxicación. El riesgo aumenta conforme baja la escala de Glasgow.' },
       { prueba: 'Valoración de la deglución', utilidad: 'Exploración formal por logopedia, completada con videofluoroscopia o endoscopia de la deglución. Los reflejos tusígeno y nauseoso NO son fiables para identificar el riesgo.' }
@@ -56,12 +56,12 @@ export const content = {
     ]
   },
   clasificacion: {
-    compensada_descompensada: `La distinción que decide el tratamiento es <strong>neumonitis frente a neumonía</strong>. La neumonitis es una lesión química por contenido gástrico estéril, en el paciente con la conciencia muy alterada, a menudo presenciada, de cualquier edad pero más en jóvenes, que se manifiesta en horas. La neumonía es una infección por secreción orofaringea colonizada, en el paciente con disfagia o dismotilidad gástrica, habitualmente anciano, casi nunca presenciada, que se manifiesta en días. Otros síndromes de aspiración son la obstrucción de la via aérea, el absceso pulmonar, la neumonía lipoidea exogena, la fibrosis intersticial crónica y la neumonía por Mycobacterium fortuitum.`,
+    compensada_descompensada: `La distinción que decide el tratamiento es <strong>neumonitis frente a neumonía</strong>. La neumonitis es una lesión química por contenido gástrico estéril, en el paciente con la conciencia muy alterada, a menudo presenciada, de cualquier edad pero más en jóvenes, que se manifiesta en horas. La neumonía es una infección por secreción orofaringea colonizada, en el paciente con disfagia o dismotilidad gástrica, habitualmente anciano, casi nunca presenciada, que se manifiesta en días. Otros síndromes de aspiración son la obstrucción de la vía aérea, el absceso pulmonar, la neumonía lipoidea exogena, la fibrosis intersticial crónica y la neumonía por Mycobacterium fortuitum.`,
     escalas: [
       { nombre: 'Neumonitis o neumonía (calculadora disponible)', componentes: 'Mecanismo, material, factor predisponente, edad, si fue presenciada, tiempo de evolución y clínica.', formula: 'Comparación de rasgos de la tabla de Marik.', interpretacion: 'La neumonitis no lleva antibiótico de entrada; la neumonía si. Hay solapamiento, y la neumonitis puede sobreinfectarse más tarde.' },
       { nombre: 'Antibiótico según el escenario (calculadora disponible)', componentes: 'Neumonitis de menos o más de 48 horas, colonizacion gástrica, neumonía comunitaria o de residencia, y datos de anaerobios.', formula: 'Indicaciones de la revisión, con la cobertura anaerobia según la guía ATS/IDSA de 2019.', interpretacion: 'La penicilina y la clindamicina, consideradas clásicamente el estándar, son insuficientes para la mayoría. Lo que suele hacer falta es cobertura frente a gramnegativos.' },
       { nombre: 'Riesgo de aspiración en el crítico (calculadora disponible)', componentes: 'Decúbito supino, gastroparesia, sonda nasogástrica, nutrición enteral, sedación, nivel de conciencia y extubación reciente.', formula: 'Recuento de factores.', interpretacion: 'Hasta un 30% de los pacientes en decúbito supino tienen reflujo gastroesofágico incluso sin sonda. La sonda pospilorica puede tener ventajas si hay gastroparesia.' },
-      { nombre: 'Dieta tras la extubación (calculadora disponible)', componentes: 'Horas desde la extubación, intubación traumática y alteraciones de la via aérea superior.', formula: 'Pauta escalonada.', interpretacion: 'La disfunción de la deglución aparece incluso tras 24 horas de intubación y suele resolverse en 48. Valoración formal si la intubación fue traumática o hay alteraciones anatómicas o funcionales.' },
+      { nombre: 'Dieta tras la extubación (calculadora disponible)', componentes: 'Horas desde la extubación, intubación traumática y alteraciones de la vía aérea superior.', formula: 'Pauta escalonada.', interpretacion: 'La disfunción de la deglución aparece incluso tras 24 horas de intubación y suele resolverse en 48. Valoración formal si la intubación fue traumática o hay alteraciones anatómicas o funcionales.' },
       { nombre: 'Condiciones de la neumonitis grave', componentes: 'pH del aspirado y volumen.', formula: 'pH menor de 2.5 y volumen mayor de 0.3 mL/kg (20 a 25 mL en el adulto).', interpretacion: 'Son los umbrales que la mayoría de los autores aceptan. Pero el material particulado puede causar lesión grave aunque el pH sea mayor de 2.5.' },
       { nombre: 'Localización del infiltrado', componentes: 'Posición en el momento de la aspiración.', formula: 'Decúbito: posteriores superiores y apicales inferiores. Sentado: basales inferiores.', interpretacion: 'Un infiltrado en un segmento declive en un paciente de riesgo es lo que permite inferir la aspiración no presenciada.' }
     ]
@@ -71,25 +71,25 @@ export const content = {
       nombre: 'Neumonitis química: no es una infección',
       color: '#6b5a2e',
       definicion: 'Lesión pulmonar aguda tras inhalar contenido gástrico regurgitado, en un paciente con la conciencia marcadamente alterada. Su forma histórica es el síndrome de Mendelson, descrito en 1946 en la anestesia obstétrica.',
-      fisiopatologia: 'Es una quemadura química de la via aérea y el parénquima. La lesión es bifásica: un primer pico a las 1 a 2 horas por el efecto caustico del ácido sobre la interfase alveolocapilar, y un segundo a las 4 a 6 horas por la infiltración de neutrófilos y la inflamación aguda, con citocinas, complemento y especies reactivas de oxígeno. El contenido gástrico es normalmente estéril porque el ácido impide el crecimiento bacteriano, de modo que la infección no tiene papel al principio.',
+      fisiopatologia: 'Es una quemadura química de la vía aérea y el parénquima. La lesión es bifásica: un primer pico a las 1 a 2 horas por el efecto caustico del ácido sobre la interfase alveolocapilar, y un segundo a las 4 a 6 horas por la infiltración de neutrófilos y la inflamación aguda, con citocinas, complemento y especies reactivas de oxígeno. El contenido gástrico es normalmente estéril porque el ácido impide el crecimiento bacteriano, de modo que la infección no tiene papel al principio.',
       epidemiologia: 'Alrededor del 10% de los ingresados por sobredosis, y 1 de cada 3.000 anestesias, con un 10% a 30% de las muertes atribuibles a la anestesia.',
       factores_riesgo: ['Sobredosis de fármacos', 'Convulsiones', 'Ictus extenso', 'Anestesia general', 'Escala de Glasgow baja: el riesgo aumenta con la profundidad de la inconsciencia'],
       clinica: 'De nada a tos seca, taquipnea, broncoespasmo, esputo espumoso o sanguinolento, cianosis, edema pulmonar, hipotensión e hipoxemia, entre 2 y 5 horas después. Puede progresar rápido a SDRA.',
       criterios_dx: 'Aspiración presenciada o alteración marcada de la conciencia más infiltrado y síntomas respiratorios en horas.',
       laboratorio: 'Gasometría. La fiebre y la leucocitosis pueden ser solo inflamatorias.',
       imagen: 'Infiltrado en segmento declive, que aparece y puede resolverse rápido.',
-      complementarios: 'En el intubado, cultivo cuantitativo de via aérea inferior si se plantea antibiótico.',
+      complementarios: 'En el intubado, cultivo cuantitativo de vía aérea inferior si se plantea antibiótico.',
       dx_diferencial: 'Neumonía por aspiración, edema pulmonar cardiogénico, SDRA de otra causa, embolia pulmonar.',
-      tx_medico: 'Aspirar la via aérea superior tras una aspiración presenciada. Considerar la intubación si el paciente no puede proteger la via aérea. Soporte respiratorio como en el SDRA.',
+      tx_medico: 'Aspirar la vía aérea superior tras una aspiración presenciada. Considerar la intubación si el paciente no puede proteger la vía aérea. Soporte respiratorio como en el SDRA.',
       tx_farmacologico: 'Antibiótico profiláctico NO recomendado, aunque sea práctica habitual. Tampoco se aconseja empezarlo poco después de la aspiración porque aparezcan fiebre, leucocitosis o infiltrado: selecciona gérmenes resistentes en una neumonitis no complicada. SI es apropiado de entrada si hay obstrucción intestinal u otra condición que coloniza el estómago, y debe considerarse si la neumonitis no se resuelve en 48 horas. Corticoides: no pueden recomendarse; un ensayo mejoro antes la radiografía pero alargo la estancia en críticos, y otro estudio asoció más neumonías por gramnegativos.',
-      tx_intervencionista: 'Intubación si el paciente no protege la via aérea.',
+      tx_intervencionista: 'Intubación si el paciente no protege la vía aérea.',
       criterios_uci: 'Hipoxemia que requiere ventilación o evolución a SDRA.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Reevaluar a las 48 horas: si no se resuelve, considerar la sobreinfección y el antibiótico.',
       seguimiento_ambulatorio: 'No aplica.',
       pronostico: 'En una serie de 67 aspiraciones durante la anestesia, el 63% no tuvo síntomas; de los 25 sintomáticos, 13 necesitaron ventilación más de 6 horas y 4 murieron.',
-      algoritmo: ['Aspirar la via aérea superior', 'Intubar si no protege la via aérea', 'Sin antibiótico profiláctico', 'Sin corticoides', 'Antibiótico de entrada si hay obstrucción intestinal o antiácidos', 'Antibiótico si no se resuelve en 48 h']
+      algoritmo: ['Aspirar la vía aérea superior', 'Intubar si no protege la vía aérea', 'Sin antibiótico profiláctico', 'Sin corticoides', 'Antibiótico de entrada si hay obstrucción intestinal o antiácidos', 'Antibiótico si no se resuelve en 48 h']
     },
     {
       nombre: 'Neumonía por aspiración: una infección',
@@ -97,10 +97,10 @@ export const content = {
       definicion: 'Infiltrado radiológico en un paciente con riesgo de aspiración orofaringea, por inhalacion de secreciones colonizadas por bacterias patogenas.',
       fisiopatologia: 'Aproximadamente la mitad de los adultos sanos aspira pequeñas cantidades de secreción orofaringea durante el sueño, y la baja carga bacteriana, la tos, el aclaramiento ciliar y la inmunidad lo resuelven. Si esos mecanismos fallan o el volumen es grande, aparece la neumonía. Cualquier condición que aumente el volumen o la carga bacteriana de las secreciones en un paciente con defensas alteradas la favorece.',
       epidemiologia: 'Entre el 5% y el 15% de las neumonías comunitarias. En un estudio, el 18% de las neumonías de residencia frente al 5% de las comunitarias. En el ictus, la disfagia afecta al 40% a 70% y la neumonía es 7 veces más probable si se confirma la aspiración.',
-      factores_riesgo: ['Disfagia neurológica (ictus, enfermedad neurodegenerativa)', 'Alteración de la unión gastroesofágica', 'Anomalías de la via aerodigestiva superior', 'Edad avanzada y reflujo', 'Mala higiene oral y colonizacion', 'Institucionalizacion'],
+      factores_riesgo: ['Disfagia neurológica (ictus, enfermedad neurodegenerativa)', 'Alteración de la unión gastroesofágica', 'Anomalías de la vía aerodigestiva superior', 'Edad avanzada y reflujo', 'Mala higiene oral y colonizacion', 'Institucionalizacion'],
       clinica: 'La de una neumonía aguda: taquipnea, tos, fiebre y signos de consolidación, en un paciente de riesgo. La aspiración casi nunca se presencia.',
       criterios_dx: 'Se infiere: paciente con riesgo de aspiración e infiltrado en un segmento declive característico.',
-      laboratorio: 'Hemograma, hemocultivos en la grave, y cultivo de via aérea inferior en el intubado.',
+      laboratorio: 'Hemograma, hemocultivos en la grave, y cultivo de vía aérea inferior en el intubado.',
       imagen: 'Infiltrado declive; tomografía si se sospecha cavitación, absceso o empiema.',
       complementarios: 'Valoración de la deglución.',
       dx_diferencial: 'Neumonía comunitaria sin aspiración (aunque se solapan: los ancianos sanos con neumonía tienen más aspiración silente que los controles), neumonitis química, neoplasia con obstrucción.',
@@ -124,7 +124,7 @@ export const content = {
       factores_riesgo: ['Antiácidos, antagonistas H2 o inhibidores de la bomba de protones', 'Nutrición enteral', 'Gastroparesia u obstrucción de intestino delgado', 'Mala higiene oral en el anciano', 'Origen hospitalario'],
       clinica: 'No aplica.',
       criterios_dx: 'No aplica.',
-      laboratorio: 'Cultivo cuantitativo de via aérea inferior en el intubado, que permite dirigir y suspender el antibiótico.',
+      laboratorio: 'Cultivo cuantitativo de vía aérea inferior en el intubado, que permite dirigir y suspender el antibiótico.',
       imagen: 'No aplica.',
       complementarios: 'No aplica.',
       dx_diferencial: 'No aplica.',
@@ -145,12 +145,12 @@ export const content = {
       definicion: 'Riesgo aumentado de aspiración y de neumonía por aspiración en el paciente crítico, máximo tras la retirada del tubo endotraqueal.',
       fisiopatologia: 'El decúbito supino, la gastroparesia, la sonda nasogástrica y la sedación favorecen el reflujo y la aspiración. La dismotilidad, desde un vaciamiento lento hasta una gastroparesia marcada, aparece en quemados, sepsis, trauma, cirugía y choque; el residuo gástrico alto distiende el estómago y favorece la regurgitación. Tras la extubación se suman los sedantes residuales, la sonda y la disfunción de la deglución por la alteración de la sensibilidad, la lesión glotica y la disfunción laringea.',
       epidemiologia: 'Hasta un 30% de los pacientes en decúbito supino tienen reflujo gastroesofágico incluso sin sonda ni nutrición enteral. La alteración del reflejo deglutorio se detecta incluso tras 24 horas de intubación, y suele resolverse en 48.',
-      factores_riesgo: ['Decúbito supino', 'Gastroparesia y residuo gástrico alto', 'Sonda nasogástrica', 'Sedacion', 'Extubación reciente', 'Intubación traumática o alteraciones de la via aérea superior'],
+      factores_riesgo: ['Decúbito supino', 'Gastroparesia y residuo gástrico alto', 'Sonda nasogástrica', 'Sedacion', 'Extubación reciente', 'Intubación traumática o alteraciones de la vía aérea superior'],
       clinica: 'Desaturación, tos con la ingesta o infiltrado nuevo en un paciente de riesgo.',
       criterios_dx: 'No aplica.',
       laboratorio: 'No aplica.',
       imagen: 'Radiografía ante un empeoramiento respiratorio.',
-      complementarios: 'Valoración formal de la deglución si la intubación fue traumática o hay alteraciones anatómicas o funcionales de la via aérea superior.',
+      complementarios: 'Valoración formal de la deglución si la intubación fue traumática o hay alteraciones anatómicas o funcionales de la vía aérea superior.',
       dx_diferencial: 'Neumonía asociada a la ventilación, atelectasia, edema.',
       tx_medico: 'Marik recomienda suspender la alimentación oral al menos 6 horas tras la extubación, por si hay que reintubar, y después dieta de pure y luego blanda durante al menos 48 horas.',
       tx_farmacologico: 'No aplica.',
@@ -218,7 +218,7 @@ export const content = {
       'Distinguir neumonitis de neumonía antes de decidir el antibiótico.',
       'Neumonitis: sin antibiótico profiláctico; reevaluar a las 48 horas.',
       'Neumonía: antibiótico con cobertura de gramnegativos, sin anaerobios de rutina.',
-      'Cultivo cuantitativo de via aérea inferior en el intubado para dirigir o suspender.',
+      'Cultivo cuantitativo de vía aérea inferior en el intubado para dirigir o suspender.',
       'Sin corticoides en la neumonitis.',
       'Evitar el decúbito supino estricto y vigilar la gastroparesia.',
       'Tras extubar: nada por boca 6 horas, luego pure y blanda 48 horas.',
@@ -349,7 +349,7 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">La guía ATS/IDSA de 2019 recomienda <strong>no añadir de rutina cobertura anaerobia</strong> en la sospecha de neumonía por aspiración salvo que se sospeche absceso o empiema, en línea con lo que ya señalaba Marik: la <strong>penicilina y la clindamicina</strong>, consideradas clásicamente el estándar, son insuficientes para la mayoría, porque lo que suele hacer falta es actividad frente a gramnegativos. En el intubado, el cultivo cuantitativo de la via aérea inferior permite dirigir el tratamiento y suspenderlo si es negativo.</div>`
+      <div class="figure-grade-box">La guía ATS/IDSA de 2019 recomienda <strong>no añadir de rutina cobertura anaerobia</strong> en la sospecha de neumonía por aspiración salvo que se sospeche absceso o empiema, en línea con lo que ya señalaba Marik: la <strong>penicilina y la clindamicina</strong>, consideradas clásicamente el estándar, son insuficientes para la mayoría, porque lo que suele hacer falta es actividad frente a gramnegativos. En el intubado, el cultivo cuantitativo de la vía aérea inferior permite dirigir el tratamiento y suspenderlo si es negativo.</div>`
   },
   'aspiracion-mitos': {
     titulo: 'Lo que se hace por costumbre y lo que dice la evidencia',

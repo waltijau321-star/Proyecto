@@ -180,7 +180,7 @@ export const calculators = [
       s += `<br>${txt}${r.grado ? ` <span style="opacity:.75;">(${r.grado})</span>` : ''}`;
       if (r.centinela === 'discutir') s += '<br><span style="opacity:.85;">El riesgo de centinela positivo entre 0,8 y 1,0 mm es del 5 al 12%, frente a menos del 5% por debajo de 0,8 mm: ese salto es el motivo de la conversación.</span>';
       if (r.acral) s += '<br><span style="color:#8a5a1a;">Localización acral o facial: se aceptan márgenes reducidos o cirugía micrografica para preservar la función. En el lentigo maligna, el consenso prefiere técnicas con control de margen y no fija un margen de seguridad definitivo.</span>';
-      if (r.ganglioClinico) s += '<br><span style="color:#8a5a2e;">Con ganglios clínica o radiologicamente positivos el centinela ya no es la pregunta: el caso es un estadio III y entra en la via de neoadyuvancia o de linfadenectomia discutida en comite.</span>';
+      if (r.ganglioClinico) s += '<br><span style="color:#8a5a2e;">Con ganglios clínica o radiologicamente positivos el centinela ya no es la pregunta: el caso es un estadio III y entra en la vía de neoadyuvancia o de linfadenectomia discutida en comite.</span>';
       if (r.omitible) s += '<br><span style="opacity:.85;">En un primario grueso que ya va a recibir adyuvancia se puede DISCUTIR omitir el centinela, explicando lo que se pierde: información de estadio y control locorregional.</span>';
       s += '<br><span style="opacity:.75;font-size:12.5px;">Si el centinela sale positivo: NO linfadenectomia completa y NO radioterapia ganglionar. Antes de añadir cualquier tratamiento, estadificación con TC, PET-TC y resonancia cerebral.</span>';
       return s;

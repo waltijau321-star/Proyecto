@@ -73,7 +73,7 @@ export const calculators = [
         return s;
       }
       if (r.obstruccion && !r.restriccion) {
-        s += 'Hay obstrucción sin restricción: el estudio corresponde a EPOC, asma u otra enfermedad de la via aérea, no a este tema. Recordar que la hiperinsuflación puede elevar la capacidad pulmonar total y enmascarar una restricción coexistente.';
+        s += 'Hay obstrucción sin restricción: el estudio corresponde a EPOC, asma u otra enfermedad de la vía aérea, no a este tema. Recordar que la hiperinsuflación puede elevar la capacidad pulmonar total y enmascarar una restricción coexistente.';
         return s;
       }
       s += `<strong>Restricción ${r.tipo}.</strong> `;

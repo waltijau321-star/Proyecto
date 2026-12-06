@@ -199,7 +199,7 @@ export const calculators = [
       else s += '<strong style="color:#8c3a34;">RECOGER CULTIVO DE ESPUTO AHORA, antes del antibiótico.</strong> Es el paso que más se omite. Sin el, el paciente se queda sin mapa microbiológico para la próxima exacerbación.';
       s += '<br><strong>2.</strong> Antibiótico dirigido al ÚLTIMO AISLAMIENTO del propio paciente mientras llega el cultivo actual';
       s += r.pseudo ? ', y en este caso <strong style="color:#8c3a34;">cubriendo Pseudomonas desde el inicio</strong> por sus aislamientos previos.' : '. Revisar el histórico de cultivos antes de elegir.';
-      s += '<br><strong>3. DURACIÓN: 14 DÍAS</strong>, no 5 ni 7. La biopelicula y la carga bacteriana alta de una via aérea dañada no se resuelven con pautas cortas, y acortarlas deja al paciente recayendo a las pocas semanas.';
+      s += '<br><strong>3. DURACIÓN: 14 DÍAS</strong>, no 5 ni 7. La biopelicula y la carga bacteriana alta de una vía aérea dañada no se resuelven con pautas cortas, y acortarlas deja al paciente recayendo a las pocas semanas.';
       s += '<br><strong>4.</strong> INTENSIFICAR la fisioterapia respiratoria, que en la exacerbación se hace más veces al dia, no menos. Y radiografía de tórax para descartar neumonía u otra complicación.';
       if (r.hemoptisis) s += '<br><strong style="color:#8c3a34;">Con hemoptisis</strong>: valorar su magnitud y, si es amenazante, contactar con radiología intervencionista para embolización de arterias bronquiales.';
       s += '<br><span style="opacity:.75;">Y después: contar esta exacerbación. Si es la tercera del año, cambia el plan crónico y hay que valorar macrolido a largo plazo, siempre tras descartar micobacterias.</span>';

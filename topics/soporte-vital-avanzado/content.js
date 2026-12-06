@@ -11,7 +11,7 @@ export const meta = {
   accentDim: '#a85252'
 };
 
-export const definicionText = `<p style="margin:0 0 14px;">El soporte vital avanzado es lo que se añade a la reanimación básica cuando hay un equipo y material: monitorización del ritmo, desfibrilacion, acceso vascular, fármacos, via aérea avanzada y búsqueda de causas reversibles. Pero la edicion de <strong>2025</strong> de las guías de la American Heart Association empieza por otra cosa: insiste en que lo primero no es el algoritmo sino <strong>valorar la estabilidad clínica</strong>, y dedica más espacio que nunca a describir como se manifiesta la mala perfusión de órgano.</p>
+export const definicionText = `<p style="margin:0 0 14px;">El soporte vital avanzado es lo que se añade a la reanimación básica cuando hay un equipo y material: monitorización del ritmo, desfibrilacion, acceso vascular, fármacos, vía aérea avanzada y búsqueda de causas reversibles. Pero la edicion de <strong>2025</strong> de las guías de la American Heart Association empieza por otra cosa: insiste en que lo primero no es el algoritmo sino <strong>valorar la estabilidad clínica</strong>, y dedica más espacio que nunca a describir como se manifiesta la mala perfusión de órgano.</p>
 <p style="margin:0 0 14px;">Esa edicion trae además varias cosas que <strong>contradicen lo que mucha gente aprendió</strong>: el acceso <strong>intravenoso sigue siendo el de primera elección</strong> y el intraoseo es la alternativa razonable, no al revés; se han <strong>retirado</strong> procedimientos obsoletos como administrar fármacos por el tubo endotraqueal; la <strong>RCP con la cabeza elevada se desaconseja</strong> fuera de ensayos; el cambio de vector y la desfibrilacion secuencial doble <strong>no tienen utilidad establecida</strong> en la fibrilación refractaria; y el <strong>dióxido de carbono espirado no debe usarse de forma aislada</strong> para decidir el fin de la reanimación.</p>
 <p style="margin:0 0 14px;">Dos cifras para dimensionar el problema. Fuera del hospital la incidencia atendida por los servicios de emergencia es de <strong>83.4 casos por cada 100.000 habitantes y año</strong>, y la supervivencia al alta ronda el <strong>10%</strong>. Dentro del hospital la parada ocurre en aproximadamente <strong>1 de cada 100 ingresados</strong>, se recupera circulación en el 72.2%, sobrevive al alta el 24.2%, y de los que sobreviven alrededor del <strong>85% lo hace con buen resultado neurológico</strong>. Es decir: dentro del hospital el pronóstico es mucho mejor, y quien sobrevive suele hacerlo bien.</p>`;
 
@@ -144,7 +144,7 @@ export const content = {
       definicion: 'Conjunto de recomendaciones sobre por donde y con que se trata la parada, donde la edicion de 2025 introduce cambios que contradicen prácticas extendidas.',
       fisiopatologia: 'La adrenalina act&uacute;a sobre los receptores alfa produciendo vasoconstricción, lo que aumenta la presión de perfusión coronaria y cerebral durante las compresiones. Ese es su mecanismo, y explica por que importa el momento: en el ritmo desfibrilable lo que reinicia el corazón es la descarga, de modo que la adrenalina no debe retrasarla; en el no desfibrilable no hay descarga que dar, y por eso se administra cuanto antes.',
       epidemiologia: 'El acceso vascular es uno de los puntos donde más ha cambiado la práctica en los últimos años, con una tendencia creciente al intraoseo que la guía de 2025 matiza de forma explícita.',
-      factores_riesgo: ['Acceso venoso difícil', 'Retraso en conseguir acceso', 'Interrupción de compresiones para colocar accesos o via aérea', 'Uso de rutas de administración obsoletas'],
+      factores_riesgo: ['Acceso venoso difícil', 'Retraso en conseguir acceso', 'Interrupción de compresiones para colocar accesos o vía aérea', 'Uso de rutas de administración obsoletas'],
       clinica: 'La decisión práctica en la cabecera es doble: por donde administro, y cuando doy la adrenalina.',
       criterios_dx: 'No aplica.',
       laboratorio: 'Los dirigidos a las causas reversibles.',
@@ -160,22 +160,22 @@ export const content = {
       seguimiento_hospitalario: 'Revisión del caso con el equipo, que es donde se detectan los retrasos evitables.',
       seguimiento_ambulatorio: 'No aplica.',
       pronostico: 'Ningún fármaco de la parada ha demostrado mejorar el resultado neurológico a largo plazo de forma clara. Lo que si lo mejora son las compresiones de calidad y la desfibrilacion precoz.',
-      algoritmo: ['Intentar acceso INTRAVENOSO primero', 'Intraoseo si el intravenoso no es viable o se retrasa', 'No usar el tubo endotraqueal como via de fármacos', 'Adrenalina 1 mg cada 3 a 5 min', 'Ritmo no desfibrilable: adrenalina cuanto antes', 'Ritmo desfibrilable: adrenalina tras los primeros intentos de descarga', 'Valorar amiodarona o lidocaina si no responde a la descarga', 'No dar calcio, bicarbonato ni magnesio de rutina']
+      algoritmo: ['Intentar acceso INTRAVENOSO primero', 'Intraoseo si el intravenoso no es viable o se retrasa', 'No usar el tubo endotraqueal como vía de fármacos', 'Adrenalina 1 mg cada 3 a 5 min', 'Ritmo no desfibrilable: adrenalina cuanto antes', 'Ritmo desfibrilable: adrenalina tras los primeros intentos de descarga', 'Valorar amiodarona o lidocaina si no responde a la descarga', 'No dar calcio, bicarbonato ni magnesio de rutina']
     },
     {
-      nombre: 'Via aérea, monitorización y causas reversibles',
+      nombre: 'Vía aérea, monitorización y causas reversibles',
       color: '#3f6b52',
       definicion: 'Conjunto de decisiones sobre como se ventila, que se monitoriza y como se busca lo que ha provocado la parada.',
-      fisiopatologia: 'Cada interrupción de las compresiones hace caer la presión de perfusión coronaria, que tarda varios segundos en recuperarse al reanudarlas. Ese hecho explica por que la guía condiciona tanto la via aérea como la ecografía a que no interrumpan la reanimación: el beneficio potencial de ambas no compensa el coste de parar.',
+      fisiopatologia: 'Cada interrupción de las compresiones hace caer la presión de perfusión coronaria, que tarda varios segundos en recuperarse al reanudarlas. Ese hecho explica por que la guía condiciona tanto la vía aérea como la ecografía a que no interrumpan la reanimación: el beneficio potencial de ambas no compensa el coste de parar.',
       epidemiologia: 'La intubación durante la parada tiene una tasa de éxito muy dependiente de la experiencia de quien la hace, y ese es el motivo de que la guía lo señale de forma expresa.',
       factores_riesgo: ['Escasa experiencia o falta de entrenamiento reciente en intubación', 'Intentos repetidos que interrumpen las compresiones', 'Ecografía realizada por personal sin experiencia', 'No repasar las causas reversibles de forma sistemática'],
-      clinica: 'La via aérea avanzada no es una prioridad inmediata: la guía indica que si su colocación va a interrumpir las compresiones, se DIFIERA hasta que el paciente no responda a la reanimación inicial y a la desfibrilacion.',
+      clinica: 'La vía aérea avanzada no es una prioridad inmediata: la guía indica que si su colocación va a interrumpir las compresiones, se DIFIERA hasta que el paciente no responda a la reanimación inicial y a la desfibrilacion.',
       criterios_dx: 'No aplica.',
       laboratorio: 'Gasometría, potasio, glucemia y tóxicos, dirigidos a las causas.',
       imagen: 'Ecografía a pie de cama en manos expertas y sin interrumpir. Radiografía de tórax tras recuperar circulación.',
-      complementarios: 'Dióxido de carbono espirado de forma continua. La guía señala que sus valores durante la ventilación con bolsa y mascarilla son tan fiables como con otros dispositivos, lo que amplia su utilidad a situaciones sin via aérea avanzada.',
+      complementarios: 'Dióxido de carbono espirado de forma continua. La guía señala que sus valores durante la ventilación con bolsa y mascarilla son tan fiables como con otros dispositivos, lo que amplia su utilidad a situaciones sin vía aérea avanzada.',
       dx_diferencial: 'Las causas reversibles: hipoxia, hipovolemia, acidosis, alteraciones del potasio, hipotermia, neumotórax a tensión, taponamiento, tóxicos, trombosis coronaria y trombosis pulmonar.',
-      tx_medico: 'Ventilación con bolsa y mascarilla bien hecha mientras no haya indicación clara de via aérea avanzada. Evitar la hiperventilación, que aumenta la presión intratorácica y reduce el retorno venoso.',
+      tx_medico: 'Ventilación con bolsa y mascarilla bien hecha mientras no haya indicación clara de vía aérea avanzada. Evitar la hiperventilación, que aumenta la presión intratorácica y reduce el retorno venoso.',
       tx_farmacologico: 'El correspondiente a la causa que se identifique.',
       tx_intervencionista: 'La guía recomienda que los profesionales que intuban en la parada tengan EXPERIENCIA FRECUENTE o entrenamiento frecuente. La elección entre dispositivo supraglotico y tubo endotraqueal depende de la experiencia disponible. Y las intervenciones dirigidas a la causa: descompresión del neumotórax, pericardiocentesis, transfusión o fibrinólisis.',
       criterios_uci: 'Todo paciente que recupera circulación.',
@@ -184,7 +184,7 @@ export const content = {
       seguimiento_hospitalario: 'Comprobacion de la posición del tubo, ajuste de la ventilación y control de la oxigenación tras recuperar circulación.',
       seguimiento_ambulatorio: 'No aplica.',
       pronostico: 'Depende sobre todo de la calidad de las compresiones y de que se encuentre una causa tratable.',
-      algoritmo: ['Ventilar con bolsa y mascarilla, sin hiperventilar', 'Diferir la via aérea avanzada si va a interrumpir compresiones', 'Que intube quien tenga experiencia frecuente', 'Carbonico espirado continuo desde el principio', 'Repasar las causas reversibles de forma sistemática', 'Ecografía solo si es experta y no interrumpe', 'Tratar la causa encontrada']
+      algoritmo: ['Ventilar con bolsa y mascarilla, sin hiperventilar', 'Diferir la vía aérea avanzada si va a interrumpir compresiones', 'Que intube quien tenga experiencia frecuente', 'Carbonico espirado continuo desde el principio', 'Repasar las causas reversibles de forma sistemática', 'Ecografía solo si es experta y no interrumpe', 'Tratar la causa encontrada']
     },
     {
       nombre: 'Cuando parar: terminar la reanimación',
@@ -215,7 +215,7 @@ export const content = {
     intro: 'La parada intrahospitalaria ocurre en aproximadamente 1 de cada 100 ingresados, y casi siempre hay deterioro en las horas previas. Lo que el internista hace antes y después pesa tanto como lo que ocurre durante.',
     parametros: [
       'Antes: reconocer la inestabilidad por la PERFUSIÓN de órgano y no por un número aislado, y avisar pronto. Es la intervención más eficaz de todo el tema.',
-      'Durante: minimizar las interrupciones de las compresiones. Ni la via aérea avanzada ni la ecografía justifican parar.',
+      'Durante: minimizar las interrupciones de las compresiones. Ni la vía aérea avanzada ni la ecografía justifican parar.',
       'Acceso INTRAVENOSO primero; el intraoseo es la alternativa si el intravenoso no es viable o se retrasa.',
       'Adrenalina cuanto antes si el ritmo NO es desfibrilable; después de los primeros intentos de descarga si lo es.',
       'No administrar calcio, bicarbonato ni magnesio de rutina; si por indicación concreta, como el calcio en una hiperpotasemia conocida.',
@@ -235,7 +235,7 @@ export const compCites = {
   'Ritmos desfibrilables: lo que salva es la descarga': { clinica: [1], criterios_dx: [1], tx_farmacologico: [1], tx_intervencionista: [1], laboratorio: [1] },
   'Ritmos no desfibrilables: la causa es el tratamiento': { tx_farmacologico: [1], criterios_dx: [1], laboratorio: [1] },
   'Fármacos y accesos: lo que cambio en 2025': { tx_medico: [1], tx_farmacologico: [1], tx_intervencionista: [1], laboratorio: [1] },
-  'Via aérea, monitorización y causas reversibles': { clinica: [1], complementarios: [1], tx_intervencionista: [1], laboratorio: [1], tx_farmacologico: [1] },
+  'Vía aérea, monitorización y causas reversibles': { clinica: [1], complementarios: [1], tx_intervencionista: [1], laboratorio: [1], tx_farmacologico: [1] },
   'Cuando parar: terminar la reanimación': { clinica: [1], epidemiologia: [1], complementarios: [1], criterios_dx: [1], laboratorio: [1] }
 };
 
@@ -263,7 +263,7 @@ export const escalaCalc = {
 export const compGroups = [
   { title: 'Antes', items: ['Reconocer la inestabilidad antes de la parada'] },
   { title: 'Durante, por ritmo', items: ['Ritmos desfibrilables: lo que salva es la descarga', 'Ritmos no desfibrilables: la causa es el tratamiento'] },
-  { title: 'Como se hace', items: ['Fármacos y accesos: lo que cambio en 2025', 'Via aérea, monitorización y causas reversibles'] },
+  { title: 'Como se hace', items: ['Fármacos y accesos: lo que cambio en 2025', 'Vía aérea, monitorización y causas reversibles'] },
   { title: 'Cuando parar', items: ['Cuando parar: terminar la reanimación'] }
 ];
 

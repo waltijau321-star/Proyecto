@@ -73,7 +73,7 @@ const tiposHtml = `
     </div>
   </div>
   <div style="padding:5px 9px;border:1px solid #8a6a1f;border-radius:8px;background:#8a6a1f10;color:var(--ink-dim);">
-    <strong style="color:#8a6a1f;">El mecanismo común.</strong> La inflamación sistémica altera la microcirculación del nervio y del músculo, produce disfunción mitocondrial y activa la via de degradación proteica: el músculo se consume a una velocidad llamativa, sobre todo en la primera semana. A eso se suman la INMOVILIDAD, que por si sola produce atrofia rápida, la hiperglucemia, los corticoides y los bloqueantes neuromusculares. Ninguno de esos cuatro es inevitable, y esa es toda la base de la prevención.
+    <strong style="color:#8a6a1f;">El mecanismo común.</strong> La inflamación sistémica altera la microcirculación del nervio y del músculo, produce disfunción mitocondrial y activa la vía de degradación proteica: el músculo se consume a una velocidad llamativa, sobre todo en la primera semana. A eso se suman la INMOVILIDAD, que por si sola produce atrofia rápida, la hiperglucemia, los corticoides y los bloqueantes neuromusculares. Ninguno de esos cuatro es inevitable, y esa es toda la base de la prevención.
   </div>
 </div>`;
 

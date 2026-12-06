@@ -7,7 +7,7 @@
 // Sin em dash (ver [[feedback-no-em-dash]]). Texto sin acentos.
 
 export const quiz = [
-  { q: 'Que es el síndrome de disfunción orgánica múltiple?', options: ['La via final común del paciente crítico', 'Una complicación exclusiva de la sepsis', 'Un sinónimo de choque refractario', 'Una forma de fallo cardiaco terminal'], correct: 0, explanation: 'No es una enfermedad concreta sino el punto al que convergen la sepsis, el traumatismo, la pancreatitis, la quemadura y la isquemia. Es la principal causa de muerte en las unidades de críticos.', dificultad: 'facil' },
+  { q: 'Que es el síndrome de disfunción orgánica múltiple?', options: ['La vía final común del paciente crítico', 'Una complicación exclusiva de la sepsis', 'Un sinónimo de choque refractario', 'Una forma de fallo cardiaco terminal'], correct: 0, explanation: 'No es una enfermedad concreta sino el punto al que convergen la sepsis, el traumatismo, la pancreatitis, la quemadura y la isquemia. Es la principal causa de muerte en las unidades de críticos.', dificultad: 'facil' },
   { q: 'Que característica define el pronóstico de la disfunción orgánica del paciente crítico?', options: ['Deja fibrosis en todos los órganos', 'Progresa siempre de forma lineal', 'Es potencialmente reversible', 'Afecta a los órganos en orden fijo'], correct: 2, explanation: 'Los órganos de quienes sobreviven se recuperan casi sin cicatriz, lo que apoya que buena parte de la disfunción sea una adaptación metabólica y no una destrucción celular.', dificultad: 'intermedio' },
   { q: 'De donde procede con más frecuencia el segundo golpe que empeora al paciente crítico?', options: ['De una infección comunitaria', 'De la iatrogenia', 'De la enfermedad de base', 'De la desnutrición previa'], correct: 1, explanation: 'Ventilación con volúmenes altos, sobrecarga de fluidos, sedación profunda, transfusión innecesaria, nefrotóxicos e infecciones asociadas a dispositivos. Casi todo lo que funciona consiste en evitarlos.', dificultad: 'intermedio' },
   { q: 'Que caracteriza al síndrome de disfunción orgánica secundario?', options: ['Aparece en las primeras horas', 'Se limita al órgano lesionado', 'Responde bien a corticoides', 'Aparece días después del insulto'], correct: 3, explanation: 'Es consecuencia de la respuesta del huésped y no del daño directo, de modo que afecta con frecuencia a órganos lejanos al lesionado. El primario, en cambio, es precoz y local.', dificultad: 'dificil' },
@@ -100,7 +100,7 @@ export const quiz = [
 ];
 
 export const flashcards = [
-  { front: 'Que es el síndrome de disfunción orgánica múltiple', back: 'La via final común del paciente crítico. Principal causa de muerte en críticos.' },
+  { front: 'Que es el síndrome de disfunción orgánica múltiple', back: 'La vía final común del paciente crítico. Principal causa de muerte en críticos.' },
   { front: 'Su rasgo más importante', back: 'Es potencialmente REVERSIBLE: los órganos se recuperan casi sin cicatriz.' },
   { front: 'El segundo golpe', back: 'Casi siempre IATROGÉNICO: volumen, sedación, transfusión, nefrotóxicos, dispositivos.' },
   { front: 'Primario frente a secundario', back: 'Primario: daño directo y precoz. Secundario: respuesta del huésped, días después.' },

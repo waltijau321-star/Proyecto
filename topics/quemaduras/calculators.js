@@ -161,7 +161,7 @@ export const calculators = [
       if (r.traumaPrimero) s += '<br><strong>El trauma manda:</strong> estabilizar primero en un centro de trauma y trasladar después.';
       if (r.inhal && r.largo) s += '<br><strong style="color:#8c3a34;">Inhalacion y traslado largo: intubar antes de salir.</strong> El estridor puede ser tardío.';
       if (r.largo) s += '<br><span style="opacity:.85;">Por encima de 2 horas o 100 km por tierra, se recomienda el transporte aéreo.</span>';
-      if (r.lista.length) s += '<br><span style="opacity:.75;">Antes de salir: via aérea, vías venosas largas por el edema, líquidos calculados, sonda vesical, analgesia, profilaxis antitetanica y toda la información con el paciente. Como los criterios son amplios, puede acordarse otro plan con el centro de quemados.</span>';
+      if (r.lista.length) s += '<br><span style="opacity:.75;">Antes de salir: vía aérea, vías venosas largas por el edema, líquidos calculados, sonda vesical, analgesia, profilaxis antitetanica y toda la información con el paciente. Como los criterios son amplios, puede acordarse otro plan con el centro de quemados.</span>';
       return s;
     },
     fragment: r => (r.lista.length ? `criterio de traslado: ${r.lista.join(', ')}` : 'sin criterios de traslado')

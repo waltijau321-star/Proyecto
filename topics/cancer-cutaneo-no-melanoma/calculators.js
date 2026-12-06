@@ -104,7 +104,7 @@ export const calculators = [
         ? 'Márgenes positivos: REEXERESIS por delante de la radioterapia (condicional EN CONTRA de la radioterapia, calidad muy baja)'
         : 'Márgenes positivos: replantear la cirugía; la quimiorradioterapia concomitante NO es primera opción tras la exeresis (condicional en contra)');
       if (v.noOperable) notas.push(bcc
-        ? 'Si no es abordable con cirugía ni radioterapia, es un basocelular LOCALMENTE AVANZADO: inhibidores de la via Hedgehog (FUERTE a favor, aunque la calidad de la evidencia sea MUY BAJA, por ausencia de alternativa)'
+        ? 'Si no es abordable con cirugía ni radioterapia, es un basocelular LOCALMENTE AVANZADO: inhibidores de la vía Hedgehog (FUERTE a favor, aunque la calidad de la evidencia sea MUY BAJA, por ausencia de alternativa)'
         : 'Si es irresecable, puede considerarse quimiorradioterapia concomitante (condicional a favor, calidad muy baja); si es recurrente o metastásico y no candidato a tratamiento curativo, CEMIPLIMAB de primera opción (FUERTE a favor)');
       const alternativas = bcc
         ? [

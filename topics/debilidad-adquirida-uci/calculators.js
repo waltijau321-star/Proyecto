@@ -118,7 +118,7 @@ export const calculators = [
       if (v.bloqueo) modificables.push('bloqueo neuromuscular: revisar si sigue indicado');
       if (v.corticoides) modificables.push('corticoides: reducir a la dosis mínima necesaria');
       if (v.hiperglucemia) modificables.push('hiperglucemia: corregirla sin perseguir un control estricto');
-      if (v.nutricion) modificables.push('nutrición insuficiente: revisar aporte y via');
+      if (v.nutricion) modificables.push('nutrición insuficiente: revisar aporte y vía');
 
       const total = noModificables.length + modificables.length;
       let banda;

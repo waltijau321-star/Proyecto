@@ -36,7 +36,7 @@ export const quiz = [
   { q: 'Que hallazgo obliga a estudiar el corazón en un paciente con sarcoidosis?', options: ['Una linfopenia mantenida', 'Un aumento de la enzima convertidora', 'Una adenopatía hiliar de gran tamaño', 'Un bloqueo auriculoventricular'], correct: 3, explanation: 'Cualquier trastorno de la conducción, arritmia ventricular o síncope sin explicación obliga a pasar a resonancia cardiaca o a tomografía por emision de positrones. Un síncope en estos pacientes nunca se atribuye a causa vasovagal sin estudio.', dificultad: 'intermedio' },
   { q: 'Que patrón de realce muestra la sarcoidosis cardiaca en la resonancia?', options: ['Subendocárdico en territorio coronario', 'Parcheado sin territorio coronario', 'Difuso y homogéneo en todo el miocardio', 'Transmural en la cara inferior'], correct: 1, explanation: 'El realce tardío aparece de forma parcheada, típicamente en el tabique basal y la pared lateral, sin respetar el reparto de las arterias coronarias. Esa distribución es la que lo distingue de una cicatriz isquémica.', dificultad: 'dificil' },
   { q: 'Cual es la manifestación neurológica más frecuente de la sarcoidosis?', options: ['La mielopatía cervical', 'La meningitis linfocitaria', 'La parálisis facial periférica', 'La neuropatía de fibra fina'], correct: 2, explanation: 'Los granulomas afectan sobre todo a las leptomeninges de la base del cráneo, lo que explica la predilección por los pares craneales. Suele recuperarse bien, a diferencia de las formas parenquimatosas y medulares.', dificultad: 'intermedio' },
-  { q: 'Que significa la presencia de lupus pernio?', options: ['Enfermedad crónica y peor respuesta', 'Remisión espontánea muy probable', 'Afectación cardiaca ya establecida', 'Buen pronóstico a largo plazo'], correct: 0, explanation: 'Las placas violáceas induradas en nariz, mejillas y orejas no son una lesión cutánea más: se asocian a enfermedad crónica y a afectación de la via aérea superior, y suelen obligar a escalar más allá del corticoide.', dificultad: 'dificil' },
+  { q: 'Que significa la presencia de lupus pernio?', options: ['Enfermedad crónica y peor respuesta', 'Remisión espontánea muy probable', 'Afectación cardiaca ya establecida', 'Buen pronóstico a largo plazo'], correct: 0, explanation: 'Las placas violáceas induradas en nariz, mejillas y orejas no son una lesión cutánea más: se asocian a enfermedad crónica y a afectación de la vía aérea superior, y suelen obligar a escalar más allá del corticoide.', dificultad: 'dificil' },
 
   { type: 'cascade', dificultad: 'facil',
     vignette: 'Mujer de 34 años, asintomática, a la que se hace una radiografía de tórax en un preoperatorio. Muestra adenopatías hiliares bilaterales y simétricas con el parénquima limpio. No fuma y no refiere exposiciones ocupacionales.',
@@ -61,7 +61,7 @@ export const quiz = [
     steps: [
       { q: 'Que hay que sospechar?', options: ['Un síncope vasovagal típico', 'Afectación cardiaca por la sarcoidosis', 'Una hipercalcemia sintomática', 'Un efecto adverso del tratamiento'], correct: 1 },
       { q: 'Que prueba de imagen corresponde?', options: ['Coronariografía urgente', 'Tomografía torácica de alta resolución', 'Ecografía de troncos supraorticos', 'Resonancia cardiaca con contraste'], correct: 3 },
-      { q: 'Además de iniciar corticoides, que hay que valorar?', options: ['Ablación de la via lenta', 'Anticoagulación indefinida', 'Marcapasos y desfibrilador', 'Cierre de la orejuela izquierda'], correct: 2 }
+      { q: 'Además de iniciar corticoides, que hay que valorar?', options: ['Ablación de la vía lenta', 'Anticoagulación indefinida', 'Marcapasos y desfibrilador', 'Cierre de la orejuela izquierda'], correct: 2 }
     ],
     explanation: 'Un síncope sin pródromo, estando sentado, junto con un bloqueo Mobitz II en un adulto joven con sarcoidosis, es afectación cardiaca hasta que se demuestre lo contrario: nunca se atribuye a causa vasovagal sin estudio. La prueba de elección es la resonancia cardiaca con realce tardío, que busca un patrón parcheado en tabique basal y pared lateral sin territorio coronario; la tomografía por emision de positrones añade información sobre inflamación activa. Es indicación clara de corticoides, y además hay que valorar marcapasos por el bloqueo y desfibrilador, cuya indicación aquí es más amplia que en otras miocardiopatías porque el riesgo arrítmico es alto incluso con función sistólica conservada.' },
 
@@ -90,7 +90,7 @@ export const quiz = [
       { q: 'Que prueba la distingue de la sarcoidosis?', options: ['La proliferación linfocitaria al berilio', 'La tomografía de alta resolución', 'La enzima convertidora de angiotensina', 'El lavado broncoalveolar con cociente CD4'], correct: 0 },
       { q: 'Por que importa distinguirlas?', options: ['Porque cambia el estadio radiológico', 'Porque la biopsia sería distinta', 'Porque el corticoide esta contraindicado', 'Porque hay implicaciones laborales'], correct: 3 }
     ],
-    explanation: 'La beriliosis crónica reproduce la clínica, la radiología y la histología de la sarcoidosis: son indistinguibles con las pruebas habituales, y por eso la anamnesis ocupacional dirigida forma parte del diagnóstico y no es un extra. El berilio se usa en aeroespacial, electrónica, odontologia y reciclaje de metales. Lo único que las separa es la prueba de proliferación linfocitaria frente al berilio en sangre o en lavado broncoalveolar. Importa porque el tratamiento inmunosupresor es parecido pero el manejo no: hay que retirar al paciente de la exposición, estudiar a los compañeros expuestos y activar la via de enfermedad profesional.' }
+    explanation: 'La beriliosis crónica reproduce la clínica, la radiología y la histología de la sarcoidosis: son indistinguibles con las pruebas habituales, y por eso la anamnesis ocupacional dirigida forma parte del diagnóstico y no es un extra. El berilio se usa en aeroespacial, electrónica, odontologia y reciclaje de metales. Lo único que las separa es la prueba de proliferación linfocitaria frente al berilio en sangre o en lavado broncoalveolar. Importa porque el tratamiento inmunosupresor es parecido pero el manejo no: hay que retirar al paciente de la exposición, estudiar a los compañeros expuestos y activar la vía de enfermedad profesional.' }
 ];
 
 export const flashcards = [
@@ -125,7 +125,7 @@ export const flashcards = [
   { front: 'Realce en la resonancia cardiaca', back: 'Parcheado en tabique basal y pared lateral, SIN territorio coronario.' },
   { front: 'Dispositivos en la sarcoidosis cardiaca', back: 'Indicación de desfibrilador MÁS amplia, incluso con función sistólica conservada.' },
   { front: 'Neurosarcoidosis más frecuente', back: 'La parálisis facial periférica, que suele recuperarse bien.' },
-  { front: 'Que significa el lupus pernio', back: 'Enfermedad crónica, afectación de via aérea superior y peor respuesta.' }
+  { front: 'Que significa el lupus pernio', back: 'Enfermedad crónica, afectación de vía aérea superior y peor respuesta.' }
 ];
 
 export default { quiz, flashcards };

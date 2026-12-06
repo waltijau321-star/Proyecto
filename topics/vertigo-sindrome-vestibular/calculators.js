@@ -128,7 +128,7 @@ export const calculators = [
         s = '<strong style="color:#8c3a34;">Patrón CENTRAL: hay que manejarlo como un ictus de fosa posterior.</strong> ';
         if (r.n) s += `Hallazgos centrales: ${r.centrales.join('; ')}. Basta UNO solo para que el patrón sea central. `;
         if (r.marcha) s += '<strong>Y no puede sentarse ni caminar sin ayuda</strong>, que es la bandera roja más útil a pie de cama. ';
-        s += '<br>Toca activar la via de ICTUS: resonancia con difusión, estudio de vasos buscando estenosis y DISECCIÓN, y valoración de reperfusión si esta en ventana.';
+        s += '<br>Toca activar la vía de ICTUS: resonancia con difusión, estudio de vasos buscando estenosis y DISECCIÓN, y valoración de reperfusión si esta en ventana.';
         s += '<br><span style="opacity:.75;">Dos advertencias sobre la imagen: una tomografía normal no descarta nada, porque apenas ve la fosa posterior; y una resonancia PRECOZ normal tampoco, porque en las primeras 24 a 48 horas deja escapar una parte de los infartos pequeños de esa región. Con exploración central y resonancia precoz normal, hay que repetirla y no dar el alta.</span>';
         s += '<br><span style="opacity:.75;">Vigilar el EDEMA cerebeloso durante las primeras 48 a 72 horas: un deterioro brusco del nivel de conciencia obliga a repetir la imagen, y la craniectomía o el drenaje ventricular pueden salvar la vida.</span>';
       } else {

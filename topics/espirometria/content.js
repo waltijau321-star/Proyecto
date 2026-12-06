@@ -26,7 +26,8 @@
 // Dos desacuerdos entre fuentes que el tema enseña en lugar de esconder:
 //   - Respuesta al broncodilatador: > 10% del PREDICHO (ERS/ATS 2022) frente a >= 12% y >= 200 mL
 //     del BASAL (2005, que GINA 2026 y GOLD 2026 conservan; GINA explica por qué, p. 32).
-//   - Cociente FEV1/FVC: LIN (ERS/ATS, ARTP, INER) frente al 0.7 fijo de GOLD (p. 29-30).
+//   - Cociente FEV1/FVC: LIN (ERS/ATS, ARTP, INER) frente al 0.7 fijo de GOLD (edición 2027,
+//     p. 32-34, con la declaración conjunta GOLD-GLI de 2026).
 // La guía de 2016 es anterior a la estandarización de 2019: donde la de 2019 la cambió (tiempo
 // espiratorio mínimo de 6 s, volumen extrapolado, repetibilidad), el texto lo dice.
 //
@@ -79,8 +80,10 @@ export const bibliografia = [
   'Cid-Juárez S, Miguel-Reyes JL, Cortés-Télles A, Gochicoa-Rangel L, Mora-Romero UJ, Silva-Cerón M, et al. Prueba cardiopulmonar de ejercicio. Recomendaciones y procedimiento. Neumol Cir Torax. 2019;78(Supl 2):S173-S186. doi:10.35366/NTS192K',
   // 14. Bibliografia/ (repo). Recuadro 1-2 (p. 28) y criterios de broncodilatador (p. 32).
   'Global Initiative for Asthma. Global strategy for asthma management and prevention: 2026 report. GINA; 2025.',
-  // 15. Bibliografia/ (repo). Espirometría (p. 28-31), PRISm (p. 14), grados (figura 2.10, p. 38).
-  'Global Initiative for Chronic Obstructive Lung Disease. Global strategy for the prevention, diagnosis and management of COPD: 2026 report. GOLD; 2025.',
+  // 15. Bibliografia/ (repo). Edición 2027, que sustituye a la de 2026 en esta posición el 5 dic
+  // 2026. Espirometría y declaración GOLD-GLI (p. 29-34), pre-EPOC (p. 14), PRISm (p. 15),
+  // grados (figura 2.10, p. 37).
+  'Global Initiative for Chronic Obstructive Lung Disease. Global strategy for the diagnosis, management, and prevention of chronic obstructive pulmonary disease: 2027 report. GOLD; 2026.',
   // 16. Bibliografia/ (repo). PFR y DLCO (p. 24 del PDF), caminata de 6 minutos (p. 40 del PDF).
   'Humbert M, Kovacs G, Hoeper MM, et al. 2022 ESC/ERS guidelines for the diagnosis and treatment of pulmonary hypertension. Eur Heart J. 2022;43(38):3618-3731.',
   // 17. Bibliografia/ (repo). Fibrosis pulmonar progresiva (tabla 4) y seguimiento (figura 11).
@@ -299,7 +302,7 @@ export const content = {
       definicion: 'Un resultado solo se interpreta frente a lo esperado en una persona sana de la misma edad, sexo y talla. El límite inferior de la normalidad (LIN) es el percentil 5 de esa población; la puntuación z indica a cuántas desviaciones estándar de la media está el resultado, y una z de −1.645 coincide con el LIN.',
       fisiopatologia: 'La dispersión de los valores sanos no es proporcional a la media: en el anciano el LIN del FEV1 cae por debajo del 80% del predicho y el de la capacidad pulmonar total queda por encima. Por eso la regla del 80% clasifica mal a cerca de uno de cada cinco sujetos. El cociente FEV1/FVC desciende normalmente con la edad, de modo que un corte fijo de 0.7 sobrediagnostica obstrucción en ancianos (sobre todo varones) y la infradiagnostica en jóvenes (sobre todo mujeres).',
       epidemiologia: 'GLI 2012 (más de 97 000 personas de 3 a 95 años) es la recomendada para espirometría; hay ecuaciones GLI para la DLCO (2017) y para los volúmenes estáticos (2021). En 2022 apareció GLI-Global, sin raza, que es la única respaldada oficialmente por ATS y ERS y la que GOLD recomienda para la EPOC pese a sus limitaciones. Desde 2019, la estandarización pide que GLI sea la ecuación por defecto de los espirómetros.',
-      criterios_dx: 'Anormal es menor que el LIN, es decir, z menor de −1.645. Para el cociente FEV1/FVC, GOLD mantiene el corte fijo de 0.7 posbroncodilatador por simplicidad y porque con él se hicieron los ensayos; reconoce que sobrediagnostica en ancianos y propone usar el LIN o la z en menores de 50 años con cociente repetidamente de 0.7 o más.',
+      criterios_dx: 'Anormal es menor que el LIN, es decir, z menor de −1.645. Para el cociente FEV1/FVC, GOLD mantiene el corte fijo de 0.7 posbroncodilatador por simplicidad y porque con él se hicieron los ensayos. En su declaración conjunta de 2026, GOLD y la GLI acordaron que ningún umbral es correcto o incorrecto en sí mismo (el 0.7 señala más ancianos y menos jóvenes; el LIN, al revés) y recomiendan el 0.7 en el paciente con síntomas y exposición compatibles. Si el cociente posbroncodilatador cae entre 0.6 y 0.8, se repite la espirometría en otra ocasión; en menores de 50 años con un 0.7 o más repetido, compararlo con el LIN o la z ayuda a decidir.',
       laboratorio: 'LIN aproximado del FEV1/FVC (guía mexicana de 2016), en las décadas de los 40, 50, 60, 70 y 80 años: mujeres 72, 70, 67, 65 y 63%; varones 70, 68, 66, 64 y 62%. El valor exacto lo da la ecuación de referencia del equipo.',
       complementarios: 'Pasar a GLI-Global cambia la clasificación de algunos pacientes, con efectos en la elegibilidad laboral y la compensación por discapacidad.',
       dx_diferencial: 'Un mismo anciano puede tener obstrucción con el 0.7 y no tenerla con el LIN. Frente a paneles de expertos, el corte fijo sobrediagnostica la EPOC y el LIN la infradiagnostica en el anciano; en menores de 44 años el LIN es más exacto. La decisión final es clínica.',
@@ -324,7 +327,7 @@ export const content = {
       laboratorio: 'Una FVC normal hace poco probable una capacidad pulmonar total baja, pero no la excluye: si se sospecha enfermedad intersticial, se miden los volúmenes de todos modos. La guía mexicana de 2016, anterior a la z, usaba FVC del 80% del predicho para separar normal de sugerente de restricción y graduaba la obstrucción en cinco niveles por porcentaje del FEV1 (mayor de 70 leve hasta menor de 35 muy grave).',
       dx_diferencial: 'La espirometría no diagnostica el patrón mixto: una obstrucción con FVC baja puede ser atrapamiento aéreo, y el broncodilatador suele normalizar la FVC en la pseudorrestricción. Tampoco distingue el patrón no específico de la restricción. Y nombra patrones, no enfermedades: la causa la pone el clínico.',
       tx_medico: 'Obstructivo: graduar y valorar la respuesta al broncodilatador. Posible restrictivo o PRISm: medir volúmenes pulmonares y hacer prueba broncodilatadora (con capacidad pulmonar total normal, una respuesta positiva lo convierte en obstructivo). Posible mixto: medir la capacidad pulmonar total.',
-      pronostico: 'El PRISm se asocia a más síntomas, enfermedad cardiopulmonar, hospitalizaciones y mortalidad por todas las causas y cardiovascular. No es estable: puede volver a la normalidad o progresar a obstrucción.',
+      pronostico: 'El PRISm se asocia a más síntomas, enfermedad cardiopulmonar, hospitalizaciones y mortalidad por todas las causas y cardiovascular. No es estable: puede volver a la normalidad o progresar a obstrucción. GOLD 2027 lo cuenta entre las seis formas de pre-EPOC, junto a otra que también sale de la espirometría, la obstrucción limítrofe: cociente de 0.7 o más pero bajo el LIN, o menor de 0.7 antes del broncodilatador y de 0.7 o más después. Ambas se vigilan con revisión clínica y espirometrías de seguimiento; fuera de dejar de fumar, ningún tratamiento ha demostrado cambiar su evolución.',
       algoritmo: [
         'Mirar primero el FEV1/FVC frente al LIN.',
         'Después la FVC frente al LIN.',
@@ -571,10 +574,19 @@ export const compCites = {
   // EOFE; "FIVC - FVC must be <=0.100 L or 5% of FVC"); [2] p. 183 (2005: 6 s, 0.15 L, 200 mL).
   'Aceptabilidad, repetibilidad y grado de calidad': { definicion: [1], fisiopatologia: [1, 6], clinica: [2], criterios_dx: [1], laboratorio: [1, 2], dx_diferencial: [2, 1], tx_medico: [1], pronostico: [1] },
   // [4] "Using a fixed ratio is incorrect practice and overdiagnoses obstruction in the elderly";
-  // [15] p. 29-30 ("GOLD favors using the fixed ratio over LLN"); [2] tabla 6 (LIN por década).
+  // [15] p. 32-34, la declaración conjunta GOLD-GLI de 2026 que en la edición 2027 sustituye al
+  // "GOLD favors using the fixed ratio over LLN" de la 2026: "Both groups agreed that neither
+  // threshold is intrinsically right or wrong"; "should be confirmed by repeat spirometry on a
+  // separate occasion if the value is between 0.6 and 0.8"; "If COPD is suspected in younger adults
+  // (age < 50 years) who have a repeated fixed ratio ≥ 0.7, comparing the ratio to a predicted LLN
+  // or using z-scores (see below) may help"; [2] tabla 6 (LIN por década).
   'Valores de referencia, LIN y puntuación z': { definicion: [4, 3], fisiopatologia: [4], epidemiologia: [5, 15, 1], criterios_dx: [4, 15], laboratorio: [2], complementarios: [15], dx_diferencial: [15, 5], tx_medico: [4], pronostico: [4, 3] },
   // [3] p. 36-39 (patrones y "Puntuación Z: > -1.65 normal; -1.65 a -2.50 leve; -2.51 a -4
-  // moderado; < -4.1 grave"); [5] sobre la FVC normal y la TLC; [2] p. 187 (criterio 2016).
+  // moderado; < -4.1 grave"); [5] sobre la FVC normal y la TLC; [2] p. 187 (criterio 2016);
+  // [15] p. 14 (pre-EPOC, edición 2027: "Borderline airflow limitation o Post-bronchodilator
+  // FEV1/FVC ≥ 0.70 but below the lower limit of normal (LLN) or o Pre- bronchodilator FEV1/FVC
+  // < 0.70, but post-bronchodilator FEV1/FVC ≥ 0.70"; "no validated treatment, other than smoking
+  // cessation, has been shown to alter the trajectory from pre-COPD to COPD").
   'Patrones espirométricos y gravedad': { definicion: [3], fisiopatologia: [3, 6], epidemiologia: [15], clinica: [3], criterios_dx: [3, 6], laboratorio: [5, 2], dx_diferencial: [3, 6], tx_medico: [5], pronostico: [15, 5] },
   // [3] p. 40 ("incremento mayor a 10% en FVC o FEV1 con respecto al predicho"); [14] recuadro
   // 1-2 (p. 28: ">=12% and >=200 mL, with greater confidence if >=15% and >=400 mL") y p. 32.

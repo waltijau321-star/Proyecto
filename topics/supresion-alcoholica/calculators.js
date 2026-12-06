@@ -179,7 +179,7 @@ export const calculators = [
     },
     format(r) {
       let s = `<strong>Tiamina ${r.parenteral ? '100 mg intravenosa o intramuscular al dia durante 3 a 5 días' : 'oral, o 100 mg intravenosa o intramuscular al dia durante 3 a 5 días'}.</strong>`;
-      if (r.parenteral) s += '<br><span style="opacity:.85;">Se prefiere la via parenteral por mala nutrición, malabsorción, abstinencia complicada o ingreso en críticos.</span>';
+      if (r.parenteral) s += '<br><span style="opacity:.85;">Se prefiere la vía parenteral por mala nutrición, malabsorción, abstinencia complicada o ingreso en críticos.</span>';
       if (r.wernicke) s += '<br><strong style="color:#8c3a34;">Hay signos que imitan o enmascaran una encefalopatía de Wernicke: tiamina sin esperar.</strong>';
       s += '<br><span style="opacity:.85;">La glucosa y la tiamina pueden darse en cualquier orden o a la vez.</span>';
       s += r.darMg

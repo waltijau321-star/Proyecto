@@ -46,13 +46,13 @@ export const content = {
       { metodo: 'Perfusión de adrenalina en la refractaria (calculadora disponible)', interpretacion: 'Convierte la dosis deseada en mL/h con la preparación que describe la guía para entornos sin bomba de precisión.', cutoff: 'De 2 a 10 mcg/min, titulando por tensión, frecuencia y oxigenación' },
       { metodo: 'Tiempo de observación (calculadora disponible)', interpretacion: 'Aplica los factores de riesgo de reacción bifásica y de anafilaxia mortal que recoge la guía.', cutoff: 'Sin factores de riesgo: 1 h asintomático puede ser razonable; con ellos, hasta 6 h o ingreso' },
       { metodo: 'Tensión arterial y presión de pulso', interpretacion: 'La hipotensión define el criterio 3 y una presión de pulso amplia es factor de riesgo de reacción bifásica (odds ratio 2.11). Se vigilan de forma seriada.', cutoff: 'La presión de pulso amplia se considera marcador de gravedad' },
-      { metodo: 'Pulsioximetría y auscultación', interpretacion: 'El compromiso respiratorio es uno de los dominios de los criterios. El estridor y la disfonia avisan de edema de la via aérea superior.', cutoff: 'Cualquier compromiso respiratorio con afectación cutánea cumple el criterio 1' }
+      { metodo: 'Pulsioximetría y auscultación', interpretacion: 'El compromiso respiratorio es uno de los dominios de los criterios. El estridor y la disfonia avisan de edema de la vía aérea superior.', cutoff: 'Cualquier compromiso respiratorio con afectación cutánea cumple el criterio 1' }
     ],
     imagen: [
       { modalidad: 'Ninguna en la fase aguda', hallazgos: 'La anafilaxia es un diagnóstico clínico y el tratamiento no espera a ninguna prueba de imagen. Pedirla en ese momento solo retrasa la adrenalina.' },
       { modalidad: 'Radiografía de tórax', hallazgos: 'Si persiste la hipoxemia tras el tratamiento, para descartar edema pulmonar, broncoaspiración o neumotórax, sobre todo si hubo reanimación.' },
       { modalidad: 'Ecografía a pie de cama', hallazgos: 'En el choque que no responde, para valorar la volemia, la función ventricular y descartar otras causas de choque. Ayuda a orientar los sueros y el soporte vasoactivo.' },
-      { modalidad: 'Laringoscopia', hallazgos: 'En el angioedema de la via aérea con estridor o disfonia, en manos expertas y con todo preparado para asegurar la via aérea.' }
+      { modalidad: 'Laringoscopia', hallazgos: 'En el angioedema de la vía aérea con estridor o disfonia, en manos expertas y con todo preparado para asegurar la vía aérea.' }
     ]
   },
   clasificacion: {
@@ -82,8 +82,8 @@ export const content = {
       dx_diferencial: 'La urticaria aislada tras un alérgeno, que puede responder a antihistamínicos y no requiere adrenalina. El angioedema mediado por bradicinina, que no responde a adrenalina ni antihistamínicos. El síncope vasovagal, la crisis asmática, el ataque de panico, la intoxicación escombroide por histamina y otras causas de choque.',
       tx_medico: 'Retirar el desencadenante si es posible, pedir ayuda y colocar al paciente según su situación. La adrenalina intramuscular no espera a confirmar el diagnóstico.',
       tx_farmacologico: 'Adrenalina intramuscular en la cara anterolateral del muslo. Es la primera línea.',
-      tx_intervencionista: 'Asegurar la via aérea si hay edema progresivo de la via aérea superior.',
-      criterios_uci: 'Choque que no responde, compromiso de la via aérea o necesidad de perfusión de adrenalina.',
+      tx_intervencionista: 'Asegurar la vía aérea si hay edema progresivo de la vía aérea superior.',
+      criterios_uci: 'Choque que no responde, compromiso de la vía aérea o necesidad de perfusión de adrenalina.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Observación hasta la resolución completa y más allá si hay factores de riesgo de reacción bifásica.',
@@ -95,16 +95,16 @@ export const content = {
       nombre: 'Adrenalina intramuscular: la primera línea',
       color: '#8c2e2e',
       definicion: 'Tratamiento de primera línea de la anafilaxia, tanto de la reacción inicial como de la bifásica, cuya administración no debe retrasarse.',
-      fisiopatologia: 'Es un agonista no selectivo de todos los receptores adrenérgicos. Por los alfa-1 aumenta la resistencia periférica y revierte la hipotensión, la urticaria, el angioedema y el edema de la mucosa de la via aérea superior; por los beta-1 aumenta el gasto cardiaco; por los beta-2 revierte el broncoespasmo y, además, estabiliza mastocitos y basófilos, frenando la liberación de más mediadores. Trata todos los síntomas y puede evitar la escalada.',
+      fisiopatologia: 'Es un agonista no selectivo de todos los receptores adrenérgicos. Por los alfa-1 aumenta la resistencia periférica y revierte la hipotensión, la urticaria, el angioedema y el edema de la mucosa de la vía aérea superior; por los beta-1 aumenta el gasto cardiaco; por los beta-2 revierte el broncoespasmo y, además, estabiliza mastocitos y basófilos, frenando la liberación de más mediadores. Trata todos los síntomas y puede evitar la escalada.',
       epidemiologia: 'Sigue infrautilizada pese al consenso internacional. El retraso de la adrenalina se asocia a mayor riesgo de muerte y de deterioro tardío.',
-      factores_riesgo: ['Usar antihistamínicos o corticoides como primer tratamiento', 'Esperar a cumplir todos los criterios', 'Miedo infundado a los efectos adversos', 'Via subcutánea o deltoidea en lugar del muslo', 'No repetir la dosis cuando no hay respuesta'],
+      factores_riesgo: ['Usar antihistamínicos o corticoides como primer tratamiento', 'Esperar a cumplir todos los criterios', 'Miedo infundado a los efectos adversos', 'Vía subcutánea o deltoidea en lugar del muslo', 'No repetir la dosis cuando no hay respuesta'],
       clinica: 'Indicada ante la anafilaxia y, a juicio clínico, ante una anafilaxia inminente: por ejemplo, la urticaria generalizada inmediata tras una inyección de inmunoterapia, aunque todavía no se cumplan los criterios.',
       criterios_dx: 'No aplica.',
       laboratorio: 'No aplica.',
       imagen: 'No aplica.',
       complementarios: 'Monitorización tras cada dosis.',
       dx_diferencial: 'No aplica.',
-      tx_medico: 'Via INTRAMUSCULAR en la cara anterolateral del MUSLO, preferida a la subcutánea y al deltoides. En voluntarios sanos alcanza su efecto máximo en unos 10 minutos y concentraciones máximas más altas que en el deltoides; en niños el muslo reduce además el riesgo de inyección intraósea inadvertida.',
+      tx_medico: 'Vía INTRAMUSCULAR en la cara anterolateral del MUSLO, preferida a la subcutánea y al deltoides. En voluntarios sanos alcanza su efecto máximo en unos 10 minutos y concentraciones máximas más altas que en el deltoides; en niños el muslo reduce además el riesgo de inyección intraósea inadvertida.',
       tx_farmacologico: '0.01 mg/kg de la solución de 1 mg/mL (1:1000), con un máximo de 0.5 mg en el adulto y 0.3 mg en el niño, repetible cada 5 a 15 minutos según la respuesta. Los autoinyectores incluyen formulaciones de 0.1 mg para lactantes, y la de 0.15 mg es una alternativa razonable si no se dispone de esa.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'Falta de respuesta a dosis repetidas.',
@@ -128,22 +128,22 @@ export const content = {
       imagen: 'Ecografía a pie de cama para orientar volumen y función cardiaca.',
       complementarios: 'Monitorización continua de tensión, frecuencia y saturación.',
       dx_diferencial: 'Otras causas de choque, síndrome coronario agudo inducido por la anafilaxia o por la propia adrenalina, y la reacción persistente frente a la bifásica.',
-      tx_medico: 'Suero intravenoso y monitorización en un entorno hospitalario. Si la anafilaxia evoluciona a parada cardiaca, se aplica el soporte vital avanzado habitual, y en ese contexto la via intravenosa sigue siendo la de primera elección para los fármacos.',
+      tx_medico: 'Suero intravenoso y monitorización en un entorno hospitalario. Si la anafilaxia evoluciona a parada cardiaca, se aplica el soporte vital avanzado habitual, y en ese contexto la vía intravenosa sigue siendo la de primera elección para los fármacos.',
       tx_farmacologico: 'Adrenalina intravenosa en PERFUSIÓN continua por microgoteo, preferiblemente con bomba en un entorno monitorizado. En lugares remotos sin bomba, la guía describe añadir 1 mg (1 mL de 1:1000) a 1000 mL de suero salino e iniciar a 2 mcg/min (2 mL/min, 120 mL/h), subiendo hasta 10 mcg/min (10 mL/min, 600 mL/h), titulando de forma continua por tensión, frecuencia y oxigenación. La adrenalina intravenosa en bolo NO es la primera línea, ni siquiera en el hospital, por el riesgo de arritmias e infarto.',
-      tx_intervencionista: 'Asegurar la via aérea si el edema progresa. Soporte vasoactivo y ventilatorio en la unidad de críticos.',
-      criterios_uci: 'Toda anafilaxia que requiera perfusión de adrenalina, soporte de la via aérea o tenga choque persistente.',
+      tx_intervencionista: 'Asegurar la vía aérea si el edema progresa. Soporte vasoactivo y ventilatorio en la unidad de críticos.',
+      criterios_uci: 'Toda anafilaxia que requiera perfusión de adrenalina, soporte de la vía aérea o tenga choque persistente.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Monitorización estrecha y observación prolongada tras la estabilización.',
       seguimiento_ambulatorio: 'Estudio del desencadenante con alergologia y revisión de los fármacos que agravan, como los betabloqueantes.',
       pronostico: 'Es la forma con mayor riesgo de muerte, y el retraso del tratamiento la favorece.',
-      algoritmo: ['Repetir la adrenalina intramuscular cada 5 a 15 min', 'Suero intravenoso para la fuga capilar', 'Si no responde: adrenalina en perfusión, no en bolo', 'Iniciar a 2 mcg/min y titular hasta 10 mcg/min', 'Monitorizar ritmo, tensión y oxigenación', 'Asegurar la via aérea si el edema progresa', 'Si hay parada: soporte vital avanzado habitual']
+      algoritmo: ['Repetir la adrenalina intramuscular cada 5 a 15 min', 'Suero intravenoso para la fuga capilar', 'Si no responde: adrenalina en perfusión, no en bolo', 'Iniciar a 2 mcg/min y titular hasta 10 mcg/min', 'Monitorizar ritmo, tensión y oxigenación', 'Asegurar la vía aérea si el edema progresa', 'Si hay parada: soporte vital avanzado habitual']
     },
     {
       nombre: 'Antihistamínicos y corticoides: segunda línea',
       color: '#5a4a8c',
       definicion: 'Tratamientos coadyuvantes que se siguen usando de forma rutinaria pero que no tratan la hipotensión ni el broncoespasmo y no previenen la reacción bifásica.',
-      fisiopatologia: 'Los antihistamínicos son agonistas inversos de los receptores de histamina. Tratan bien el prurito, el rubor y la urticaria, pero carecen del efecto vasoconstrictor, broncodilatador, inotrópico y estabilizador de mastocitos de la adrenalina, y la histamina es solo uno de muchos mediadores. Por via oral empiezan a actuar en unos 30 minutos, alcanzan su pico a los 60 a 120 y pueden tardar otros 60 a 90 en difundir a los tejidos. Los corticoides actuan sobre la expresión génica y pueden tardar de 4 a 6 horas en producir mejoría, sea cual sea la via.',
+      fisiopatologia: 'Los antihistamínicos son agonistas inversos de los receptores de histamina. Tratan bien el prurito, el rubor y la urticaria, pero carecen del efecto vasoconstrictor, broncodilatador, inotrópico y estabilizador de mastocitos de la adrenalina, y la histamina es solo uno de muchos mediadores. Por vía oral empiezan a actuar en unos 30 minutos, alcanzan su pico a los 60 a 120 y pueden tardar otros 60 a 90 en difundir a los tejidos. Los corticoides actuan sobre la expresión génica y pueden tardar de 4 a 6 horas en producir mejoría, sea cual sea la vía.',
       epidemiologia: 'Se administran de forma rutinaria en la mayoría de las anafilaxias pese a la falta de evidencia de beneficio clínico, y su uso antes de la adrenalina retrasa el tratamiento de primera línea.',
       factores_riesgo: ['Administrarlos antes que la adrenalina', 'Usarlos en lugar de la adrenalina', 'Atribuirles la prevención de la reacción bifásica', 'Dar el alta antes por haberlos administrado'],
       clinica: 'Útiles para la comodidad del paciente: prurito, urticaria y rubor. No resuelven la hipotensión ni el broncoespasmo.',
@@ -224,7 +224,7 @@ export const content = {
       'Hasta 6 horas o ingreso si el riesgo es alto o hay factores de riesgo de anafilaxia mortal.',
       'Antes del alta: educación, autoinyector y derivación al alergologo.'
     ],
-    criterios_uci_general: 'Choque que no responde a adrenalina intramuscular y suero, necesidad de perfusión de adrenalina o compromiso de la via aérea.',
+    criterios_uci_general: 'Choque que no responde a adrenalina intramuscular y suero, necesidad de perfusión de adrenalina o compromiso de la vía aérea.',
     criterios_tips_general: 'No aplica.',
     criterios_trasplante_general: 'No aplica.',
     prevencion: 'Identificar y evitar el desencadenante con ayuda del alergologo, disponer siempre de adrenalina autoinyectable y saber usarla, y premedicar solo en las situaciones con evidencia: protocolos concretos de quimioterapia e inmunoterapia rápida con aeroalergenos.'
@@ -243,7 +243,7 @@ export const compCites = {
 export const estigmasTitulo = 'Lo que hay que buscar en el primer minuto';
 export const estigmas = [
   { nombre: 'Urticaria generalizada y edema de labios o lengua', descripcion: 'La afectación de piel y mucosas es lo más visible, pero puede faltar. Su ausencia NO descarta la anafilaxia.' },
-  { nombre: 'Estridor o disfonia', descripcion: 'Avisan de edema de la via aérea superior. Es el síntoma que más rápido puede convertir una anafilaxia en una emergencia de via aérea.' },
+  { nombre: 'Estridor o disfonia', descripcion: 'Avisan de edema de la vía aérea superior. Es el síntoma que más rápido puede convertir una anafilaxia en una emergencia de vía aérea.' },
   { nombre: 'Sibilancias y disnea', descripcion: 'Compromiso respiratorio bajo. Junto a la afectación cutánea basta para cumplir el criterio 1. Los antihistamínicos no lo resuelven.' },
   { nombre: 'Hipotensión, síncope o incontinencia', descripcion: 'Signos de disfunción de órgano. La hipotensión aislada tras un alérgeno CONOCIDO para ese paciente basta por si sola para el diagnóstico.' },
   { nombre: 'Presión de pulso amplia', descripcion: 'Marcador de gravedad y factor de riesgo de reacción bifásica. Conviene anotarla porque influye en el tiempo de observación.' },
@@ -339,7 +339,7 @@ export const figuras = {
             <tr><td class="figure-org">Hipotensión y broncoespasmo</td><td>Los revierte</td><td>Poco eficaces</td><td>No actuan en la fase aguda</td></tr>
             <tr><td class="figure-org">Piel</td><td>La trata</td><td>Prurito, rubor y urticaria</td><td>No en la fase aguda</td></tr>
             <tr><td class="figure-org">Mastocitos</td><td>Los estabiliza (beta-2)</td><td>No los estabilizan</td><td>Efecto lento</td></tr>
-            <tr><td class="figure-org">Rapidez</td><td>Efecto máximo en unos 10 min por via intramuscular</td><td>Pico oral a los 60 a 120 min</td><td>Mejoría a las 4 a 6 h</td></tr>
+            <tr><td class="figure-org">Rapidez</td><td>Efecto máximo en unos 10 min por vía intramuscular</td><td>Pico oral a los 60 a 120 min</td><td>Mejoría a las 4 a 6 h</td></tr>
             <tr><td class="figure-org">Previene la bifásica</td><td>Tratarla pronto y bien parece reducirla</td><td><span class="figure-tag dys">No fiable</span></td><td><span class="figure-tag dys">No fiable</span></td></tr>
           </tbody>
         </table>

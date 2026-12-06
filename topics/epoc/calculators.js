@@ -1,7 +1,10 @@
 // topics/epoc/calculators.js
 // 4 herramientas:
-// - gold-abe: grado espirometrico GOLD 1 a 4 y grupo A, B o E del informe GOLD 2026, con el
-//   tratamiento inicial que se deriva de cada grupo y el papel de los eosinofilos.
+// - gold-abe: grado espirometrico GOLD 1 a 4 y grupo A, B o E del informe GOLD 2027, con el
+//   tratamiento inicial que se deriva de cada grupo y el papel de los eosinofilos. Desde 2027 el
+//   grupo A empieza con un LAMA (p. 68), un cociente entre 0.60 y 0.80 se repite (declaracion
+//   GOLD-GLI, p. 33) y el cociente preservado con FEV1 menor del 80% es PRISm, una forma de
+//   pre-EPOC (p. 14).
 // - bode: indice BODE (Celli 2004), que predice mortalidad mejor que el FEV1 aislado.
 // - anthonisen: sintomas cardinales de la exacerbacion y decision de antibiotico.
 // - decaf: mortalidad intrahospitalaria de la exacerbacion ingresada (Steer 2012).
@@ -50,7 +53,7 @@ export const calculators = [
         { value: '2', label: '2: anda más despacio que otros de su edad o tiene que parar' },
         { value: '3', label: '3: para a los 100 metros o a los pocos minutos en llano' },
         { value: '4', label: '4: no sale de casa o se ahoga al vestirse' } ] },
-      { name: 'cat', id: 'epoc-g-cat', type: 'number', step: '1', required: false, label: 'CAT (0 a 40, opcional)', placeholder: 'ej. 18', row: 'r2' },
+      { name: 'cat', id: 'epoc-g-cat', type: 'number', step: '1', required: false, label: 'CAT o CAAT (0 a 40, opcional)', placeholder: 'ej. 18', row: 'r2' },
       { name: 'eos', id: 'epoc-g-eos', type: 'number', step: '10', required: false, label: 'Eosinófilos en sangre (células/microlitro, opcional)', placeholder: 'ej. 340', row: 'r2' },
       { name: 'exMod', id: 'epoc-g-exmod', type: 'number', step: '1', label: 'Exacerbaciones moderadas en el último año (tratadas sin ingreso)', placeholder: 'ej. 1', row: 'r3' },
       { name: 'exIng', id: 'epoc-g-exing', type: 'number', step: '1', label: 'Exacerbaciones que requirieron INGRESO en el último año', placeholder: 'ej. 0', row: 'r3' },
@@ -61,7 +64,7 @@ export const calculators = [
       if (v.mmrc === '' || v.mmrc == null) return null;
       if (!(v.ratio > 0 && v.ratio < 1.2) || !(v.fev1 > 0 && v.fev1 <= 150)) return { invalido: true };
       if (v.exMod < 0 || v.exIng < 0) return { invalido: true };
-      if (v.ratio >= 0.70) return { noObstruccion: true, ratio: v.ratio };
+      if (v.ratio >= 0.70) return { noObstruccion: true, ratio: v.ratio, fev1: v.fev1 };
       const grado = gradoGold(v.fev1);
       const mmrc = +v.mmrc;
       const catDado = v.cat != null && v.cat >= 0 && v.cat <= 40;
@@ -73,8 +76,14 @@ export const calculators = [
     },
     format: r => {
       if (r.invalido) return 'Revisa los valores: el cociente FEV1/FVC se expresa como decimal (por ejemplo 0.58), el FEV1 en porcentaje del predicho y las exacerbaciones como numeros no negativos.';
-      if (r.noObstruccion) return `<strong>Cociente FEV1/FVC de ${r.ratio.toFixed(2)}: NO hay obstrucción.</strong> Con un cociente posbroncodilatador de 0.70 o más <strong>no se puede diagnosticar EPOC</strong>, por muchos síntomas y por mucho tabaco que haya. Buscar otra causa de la disnea: asma, insuficiencia cardiaca, enfermedad intersticial, obesidad, anemia o desacondicionamiento. Si el valor esta muy cerca de 0.70, repetir la espirometría en otra ocasión y comparar con el limite inferior de la normalidad para la edad.`;
+      if (r.noObstruccion) {
+        let n = `<strong>Cociente FEV1/FVC de ${r.ratio.toFixed(2)}: NO hay obstrucción.</strong> Con un cociente posbroncodilatador de 0.70 o más <strong>no se puede diagnosticar EPOC</strong>, por muchos síntomas y por mucho tabaco que haya. Buscar otra causa de la disnea: asma, insuficiencia cardiaca, enfermedad intersticial, obesidad, anemia o desacondicionamiento.`;
+        if (r.ratio <= 0.80) n += ' El cociente está entre 0.60 y 0.80: repetir la espirometría en otra ocasión antes de descartar, porque la variación biológica puede cruzar el corte (GOLD y GLI, 2026).';
+        if (r.fev1 < 80) n += ` Con un FEV1 del ${r.fev1}% (menos del 80%) y el cociente preservado es una <strong>espirometría PRISm</strong>, una de las formas de <strong>pre-EPOC</strong> de GOLD 2027: puede evolucionar o no a EPOC, así que se vigila con revisión clínica y espirometrías de seguimiento. Fuera de dejar de fumar, ningún tratamiento ha demostrado cambiar esa evolución.`;
+        return n;
+      }
       let s = `<strong>${r.grado} con FEV1 del ${r.fev1}% del predicho. Grupo GOLD ${r.grupo}.</strong> `;
+      if (r.ratio >= 0.60) s += 'El cociente está entre 0.60 y 0.70: GOLD y la GLI piden confirmarlo con una segunda espirometría en otra ocasión antes de dar el diagnóstico por cerrado. ';
       s += `Síntomas: mMRC ${r.mmrc}${r.cat !== null ? ` y CAT ${r.cat}` : ''}, paciente ${r.sintomatico ? 'SINTOMATICO' : 'poco sintomático'}. Exacerbaciones del último año: ${r.exMod} moderadas y ${r.exIng} con ingreso. `;
       if (r.grupo === 'E') {
         s += '<strong>Tratamiento inicial: LABA + LAMA.</strong> ';
@@ -86,7 +95,7 @@ export const calculators = [
       } else if (r.grupo === 'B') {
         s += '<strong>Tratamiento inicial: LABA + LAMA.</strong> La doble broncodilatación es superior a cualquier monoterapia en síntomas y función pulmonar. El corticoide inhalado <strong>no esta indicado de entrada</strong> en el grupo B.';
       } else {
-        s += '<strong>Tratamiento inicial: un broncodilatador</strong>, de acción corta o larga según la frecuencia del síntoma. Es el único grupo en el que la monoterapia sigue siendo aceptable.';
+        s += '<strong>Tratamiento inicial: un LAMA</strong> (GOLD 2027), por su efecto sobre la disnea en la obstrucción GOLD 1 y 2. Si el LAMA no está disponible o no es asequible, un broncodilatador de acción corta. Se mantiene si se documenta beneficio.';
       }
       s += ' <strong>En todos los grupos</strong>: abandono del tabaco (lo único que frena la caída del FEV1), vacunación, rehabilitación respiratoria (especialmente en las 4 semanas siguientes a un ingreso), actividad física y revisión de la técnica del inhalador en cada consulta.';
       if (r.gradoN >= 3) s += ' Con obstrucción grave o muy grave, valorar gasometría, DLCO y cribado de hipoxemia para oxigenoterapia domiciliaria.';
@@ -175,7 +184,7 @@ export const calculators = [
           ? 'La necesidad de ventilación mecánica, invasiva o no invasiva, es indicación de antibiótico por si sola. '
           : 'Hay purulencia del esputo junto con aumento de la disnea o del volumen, que es la combinación que mejor identifica el origen bacteriano. ';
         s += r.pseudomonas
-          ? 'Con factores de riesgo de <strong>Pseudomonas aeruginosa</strong>, cubrirla: piperacilina-tazobactam, cefepima, ceftazidima o meropenem por via intravenosa, o ciprofloxacino oral si el estado del paciente lo permite, y enviar cultivo de esputo antes de la primera dosis. '
+          ? 'Con factores de riesgo de <strong>Pseudomonas aeruginosa</strong>, cubrirla: piperacilina-tazobactam, cefepima, ceftazidima o meropenem por vía intravenosa, o ciprofloxacino oral si el estado del paciente lo permite, y enviar cultivo de esputo antes de la primera dosis. '
           : 'Sin factores de riesgo de Pseudomonas: amoxicilina-clavulanico, un macrolido o una tetraciclina, ajustado al patrón local de resistencias. ';
         s += 'Duración de 5 a 7 días.';
       } else {

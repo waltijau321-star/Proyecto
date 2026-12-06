@@ -42,8 +42,8 @@ export const quiz = [
     steps:[
     { q:'¿Cuál es el diagnóstico más probable?', options:['Neumonía por aspiración', 'Neumonía comunitaria', 'Edema cardiogénico', 'Neumonitis química'], correct:3 },
     { q:'¿Qué hacer con el antibiótico ahora?', options:['Iniciarlo por la fiebre', 'Iniciarlo con anaerobios', 'No darlo de entrada', 'Darlo con corticoide'], correct:2 },
-    { q:'¿Qué medida de la via aérea procede?', options:['Intubar si no la protege', 'Solo oxígeno con gafas', 'Maniobra de Heimlich', 'Sonda y esperar'], correct:0 }
-  ], explanation:'Conciencia muy disminuida, aspiración de contenido gástrico y clínica en horas: neumonitis química. La fiebre y el infiltrado precoces pueden ser solo inflamatorios, y no se recomienda el antibiótico de entrada. Se aspira la via aérea y se intuba si el paciente no puede protegerla.', dificultad:'facil' },
+    { q:'¿Qué medida de la vía aérea procede?', options:['Intubar si no la protege', 'Solo oxígeno con gafas', 'Maniobra de Heimlich', 'Sonda y esperar'], correct:0 }
+  ], explanation:'Conciencia muy disminuida, aspiración de contenido gástrico y clínica en horas: neumonitis química. La fiebre y el infiltrado precoces pueden ser solo inflamatorios, y no se recomienda el antibiótico de entrada. Se aspira la vía aérea y se intuba si el paciente no puede protegerla.', dificultad:'facil' },
 
   { type:'cascade', vignette:'Mujer de 84 años en una residencia, con disfagia tras un ictus hace un año. Desde hace 3 días tiene fiebre, tos y taquipnea. La radiografía muestra una consolidación en el segmento basal del lóbulo inferior derecho. Nadie la vio atragantarse. Buena dentadura y sin esputo putrido.', steps:[
     { q:'¿Cuál es el diagnóstico?', options:['Neumonitis química', 'Neumonía por aspiración', 'Tromboembolia pulmonar aguda', 'Absceso pulmonar'], correct:1 },

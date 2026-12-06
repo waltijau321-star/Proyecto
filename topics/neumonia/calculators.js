@@ -47,7 +47,7 @@ export const calculators = [
     format: r => {
       if (r.invalido) return 'Revisa los valores: edad de 0 a 120 años, frecuencia respiratoria de 5 a 80, presión sistólica de 30 a 300 y diastólica de 10 a 200 mmHg.';
       let s = `<strong>CURB-65 de ${r.total} puntos: ${r.destino}.</strong> Desglose: confusión ${r.c}, urea ${r.u}, frecuencia respiratoria ${r.r}, presión arterial ${r.b}, edad ${r.e}. `;
-      if (r.total <= 1) s += 'Mortalidad baja. Puede tratarse en casa si tolera la via oral, tiene soporte social y no hay comorbilidad descompensada ni hipoxemia, tres cosas que la escala no mide.';
+      if (r.total <= 1) s += 'Mortalidad baja. Puede tratarse en casa si tolera la vía oral, tiene soporte social y no hay comorbilidad descompensada ni hipoxemia, tres cosas que la escala no mide.';
       else if (r.total === 2) s += 'Mortalidad intermedia. Valorar ingreso u observación, integrando la comorbilidad, la saturación y la situación social.';
       else s += 'Mortalidad alta. Ingreso y aplicación de los criterios ATS/IDSA de neumonía grave para decidir cuidados intensivos, cultivos completos y corticoide sistémico.';
       if (r.e === 1 && r.total === 1) s += ' <strong>Atención:</strong> el único punto procede de la edad, que por si sola no obliga a ingresar. Al revés de lo que ocurre en el joven, donde la escala puede infravalorar un cuadro grave.';
@@ -194,8 +194,8 @@ export const calculators = [
         { value: 'nac', label: 'Neumonía adquirida en la comunidad' },
         { value: 'nosocomial', label: 'Neumonía nosocomial o asociada a la ventilación' } ] },
       { type: 'note', text: 'Factores de riesgo. Lo que cuenta es el dato individual del paciente y la epidemiología de la propia unidad, NO su procedencia: la categoría de neumonía asociada a cuidados sanitarios se abandono precisamente porque etiquetaba como resistente a todo el que venía de una residencia o de diálisis.' },
-      { name: 'aislSarm', id: 'nm-rr-sarm', type: 'checkbox', label: 'Aislamiento previo de SARM en via respiratoria' },
-      { name: 'aislPseudo', id: 'nm-rr-pseu', type: 'checkbox', label: 'Aislamiento previo de Pseudomonas aeruginosa en via respiratoria' },
+      { name: 'aislSarm', id: 'nm-rr-sarm', type: 'checkbox', label: 'Aislamiento previo de SARM en vía respiratoria' },
+      { name: 'aislPseudo', id: 'nm-rr-pseu', type: 'checkbox', label: 'Aislamiento previo de Pseudomonas aeruginosa en vía respiratoria' },
       { name: 'atb90', id: 'nm-rr-atb', type: 'checkbox', label: 'Antibiótico intravenoso en los últimos 90 días' },
       { name: 'prevSarm', id: 'nm-rr-prev', type: 'checkbox', label: 'Prevalencia local de SARM mayor del 20% o desconocida' },
       { name: 'resPseudo', id: 'nm-rr-res', type: 'checkbox', label: 'Más del 10% de resistencia local al antipseudomónico elegido' },

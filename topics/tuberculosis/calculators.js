@@ -36,7 +36,7 @@ export const calculators = [
       { name: 'dialisis', id: 'tb-do-dial', type: 'checkbox', label: 'En hemodiálisis', row: 'r2' },
       { name: 'piridoxina', id: 'tb-do-b6', type: 'checkbox', label: 'Riesgo de neuropatía: VIH, diabetes, alcoholismo, embarazo, insuficiencia renal o desnutrición', row: 'r2' },
       { name: 'hepatopatia', id: 'tb-do-hep', type: 'checkbox', label: 'Hepatopatía crónica conocida' },
-      { type: 'note', text: 'La isoniazida y la rifampicina se dosifican por peso con un tope diario; la pirazinamida y el etambutol, por franjas de peso. Ninguno de los dos primeros requiere ajuste renal. La infradosificacion es un error frecuente que favorece el fracaso terapéutico y la aparición de resistencias, y la sobredosificación del etambutol es la via directa a la neuritis óptica.' }
+      { type: 'note', text: 'La isoniazida y la rifampicina se dosifican por peso con un tope diario; la pirazinamida y el etambutol, por franjas de peso. Ninguno de los dos primeros requiere ajuste renal. La infradosificacion es un error frecuente que favorece el fracaso terapéutico y la aparición de resistencias, y la sobredosificación del etambutol es la vía directa a la neuritis óptica.' }
     ],
     compute(v) {
       if (v.peso == null) return null;
@@ -97,7 +97,7 @@ export const calculators = [
       ] },
       { name: 'grupo', id: 'tb-pi-gr', type: 'select', label: 'Grupo de riesgo del paciente', options: [
         { v: 'g5', t: 'VIH, contacto reciente, lesiones fibróticas, trasplante o inmunosupresión' },
-        { v: 'g10', t: 'Zona de alta incidencia, drogas por via parenteral, institución cerrada, silicosis, diabetes, insuficiencia renal, neoplasia hematológica o bajo peso' },
+        { v: 'g10', t: 'Zona de alta incidencia, drogas por vía parenteral, institución cerrada, silicosis, diabetes, insuficiencia renal, neoplasia hematológica o bajo peso' },
         { v: 'g15', t: 'Sin ningún factor de riesgo' }
       ] },
       { name: 'sintomas', id: 'tb-pi-si', type: 'checkbox', label: 'Tiene síntomas o alteración radiológica compatibles con enfermedad activa' },
@@ -206,7 +206,7 @@ export const calculators = [
       { name: 'mejoria', id: 'tb-ai-me', type: 'checkbox', label: 'Mejoría clínica clara: baja la fiebre, disminuye la tos, gana peso', row: 'r2' },
       { name: 'resistencia', id: 'tb-ai-re', type: 'checkbox', label: 'Resistencia demostrada o sospechada (multirresistencia, fracaso previo, contacto con caso resistente)', row: 'r2' },
       { name: 'cultivoNeg', id: 'tb-ai-cn', type: 'checkbox', label: 'Cultivo ya negativizado' },
-      { type: 'note', text: 'Estos criterios se aplican al paciente con tuberculosis pulmonar o laringea confirmada y en tratamiento. La tuberculosis EXTRAPULMONAR aislada no se transmite por via aérea y no requiere aislamiento, salvo maniobras que generen aerosoles sobre la lesión. La decisión se toma junto con medicina preventiva y teniendo en cuenta a donde va el paciente al alta: no es lo mismo un domicilio con adultos sanos que una residencia o una casa con niños o inmunodeprimidos.' }
+      { type: 'note', text: 'Estos criterios se aplican al paciente con tuberculosis pulmonar o laringea confirmada y en tratamiento. La tuberculosis EXTRAPULMONAR aislada no se transmite por vía aérea y no requiere aislamiento, salvo maniobras que generen aerosoles sobre la lesión. La decisión se toma junto con medicina preventiva y teniendo en cuenta a donde va el paciente al alta: no es lo mismo un domicilio con adultos sanos que una residencia o una casa con niños o inmunodeprimidos.' }
     ],
     compute(v) {
       if (v.dias == null || v.bk == null) return null;

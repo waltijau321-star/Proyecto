@@ -943,6 +943,34 @@ async function run() {
     assertEqual(r.cls, 'C');
   });
 
+  /* Grado de ACLF del consenso multisociedad 2026 (tablas 2 y 3, J Hepatol 2026). El primer caso es
+     la pregunta del banco: si alguien toca un umbral, el tema dejaria de concordar consigo mismo. */
+  const aclfConsenso = cirrosisCalc.find(c => c.key === 'aclfconsenso');
+  const aclf = v => aclfConsenso.compute(Object.assign({ bili: null, inr: null, renal: 0, ence: 0, circ: 0, resp: 0, monit: false }, v));
+
+  test('ACLF consenso 2026: la falla hepática es requisito, con los bordes en 5 mg/dL e INR 1.5', () => {
+    assertEqual(aclf({ bili: 6.4, inr: 1.7, renal: 1 }).grado, 1, 'la pregunta del banco: AKI estadio 1 es disfunción, grado 1');
+    assertEqual(aclf({ bili: 5, inr: 1.5, ence: 1 }).grado, 1, 'los dos umbrales son inclusivos');
+    const sinHepatica = aclf({ bili: 4.9, inr: 2.0, renal: 2, ence: 2 });
+    assert(!sinHepatica.hepatica && sinHepatica.grado === 0, 'sin falla hepática no hay ACLF, aunque haya dos fallas extrahepáticas');
+    assertEqual(aclf({ bili: 8, inr: 1.4, renal: 2 }).grado, 0, 'el INR también es requisito');
+    assertEqual(aclf({ bili: 8, inr: 2 }).grado, 0, 'falla hepática sola todavía no es ACLF');
+    assertEqual(aclf({ bili: 7 }), null, 'sin INR no calcula');
+  });
+
+  test('ACLF consenso 2026: el grado lo dan las fallas extrahepáticas', () => {
+    assertEqual(aclf({ bili: 9, inr: 2.1, renal: 2, ence: 1 }).grado, 2, 'una falla extrahepática es grado 2');
+    assertEqual(aclf({ bili: 9, inr: 2.1, renal: 1, ence: 1, circ: 1, resp: 1, monit: true }).grado, 1, 'cuatro disfunciones sin falla no pasan del grado 1');
+    assertEqual(aclf({ bili: 12, inr: 2.5, renal: 2, circ: 2, monit: true }).grado, 3, 'dos fallas extrahepáticas es grado 3');
+  });
+
+  test('ACLF consenso 2026: la disfunción circulatoria y la respiratoria solo cuentan en área monitorizada', () => {
+    assertEqual(aclf({ bili: 7, inr: 1.8, circ: 1 }).grado, 0, 'PAM <65 en sala general no cuenta');
+    assertEqual(aclf({ bili: 7, inr: 1.8, circ: 1, monit: true }).grado, 1, 'la misma PAM en UCI es disfunción');
+    assertEqual(aclf({ bili: 7, inr: 1.8, resp: 1 }).grado, 0, 'PaO2/FiO2 de 225 a 300 en sala general no cuenta');
+    assertEqual(aclf({ bili: 7, inr: 1.8, resp: 2 }).grado, 2, 'la falla respiratoria cuenta siempre');
+  });
+
   /* ---------------- Calculadoras clínicas: Espirometría y pruebas de función respiratoria ----------------
      Los casos son los mismos números que afirman el banco de preguntas y la ficha de la prueba
      broncodilatadora: si alguien toca un umbral, el tema dejaría de concordar consigo mismo. */
@@ -4586,7 +4614,12 @@ async function run() {
     'indice', 'oxigeno', 'musculo', 'celula', 'celulas', 'estan', 'mas',
     'definicion', 'clasificacion', 'valoracion', 'exploracion', 'evolucion', 'puncion', 'nodulo',
     'ventriculo', 'glandula', 'dificil', 'facil', 'util', 'torax', 'pulmon', 'cancer', 'deficit',
-    'patron', 'varon', 'comun', 'ningun', 'algun', 'numero', 'estimulo', 'deposito', 'titulo'
+    'patron', 'varon', 'comun', 'ningun', 'algun', 'numero', 'estimulo', 'deposito', 'titulo',
+    // 5/12/2026: `via` se escapo a la limpieza de noviembre (717 en 119 archivos, casi todas "via
+    // aerea" y "via oral"). Sin tilde no es palabra española: el sustantivo y la preposicion
+    // ("vía pars plana") la llevan. Los identificadores (`via-nutricion`, la clave `via` de las
+    // lineas de Pediatria) no los ve esta prueba, que solo mira cadenas con espacios.
+    'via', 'vias'
   ];
   const LETRA = 'A-Za-zÁÉÍÓÚÜÑáéíóúüñ';
   const RX_TILDE = new RegExp(

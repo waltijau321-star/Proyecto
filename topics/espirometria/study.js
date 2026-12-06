@@ -1,7 +1,7 @@
 // topics/espirometria/study.js: autoevaluación de Espirometría y Pruebas de Función Respiratoria.
 // Fuentes: las mismas de content.js (Graham 2019, guía mexicana de 2016, manual de Gochicoa y
 // Torre, ARTP 2020, Ora 2024, serie de procedimientos del INER en Neumol Cir Torax, ATS 2011 de
-// FeNO, Agarwala 2020, GINA 2026, GOLD 2026, ESC/ERS 2022 de hipertensión pulmonar y la guía de FPI).
+// FeNO, Agarwala 2020, GINA 2026, GOLD 2027, ESC/ERS 2022 de hipertensión pulmonar y la guía de FPI).
 // Escrito contra .claude/skills/reglas-preguntas/SKILL.md: misma categoría lógica en las cuatro
 // opciones, longitud comparable, distractores plausibles y posición de `correct` repartida.
 // 36 entradas: 32 preguntas sueltas y 4 casos en cascada de 3 pasos (44 preguntas en total).
@@ -36,7 +36,7 @@ export const quiz = [
 
   { q: 'EPOC con FEV1 posbroncodilatador de 42% del predicho. ¿Qué grado GOLD de obstrucción tiene?', options: ['GOLD 1', 'GOLD 2', 'GOLD 4', 'GOLD 3'], correct: 3, dificultad: 'facil', explanation: 'Con FEV1/FVC menor de 0.7, GOLD gradúa la obstrucción por el FEV1 posbroncodilatador en porcentaje del predicho: GOLD 1 de 80% o más, GOLD 2 de 50 a menos de 80%, GOLD 3 de 30 a menos de 50% y GOLD 4 menos de 30%. Con 42% es GOLD 3, grave. GOLD sigue usando el porcentaje, y no la z, porque con él se reclutaron los ensayos de tratamiento.' },
 
-  { q: '¿Cómo define GOLD el patrón PRISm?', options: ['FEV1/FVC < 0.7 con FEV1 ≥ 80%', 'FEV1/FVC < 0.7 con FVC < 80%', 'FEV1/FVC ≥ 0.7 con FEV1 < 80%', 'FEV1/FVC ≥ 0.7 con FVC ≥ 80%'], correct: 2, dificultad: 'intermedio', explanation: 'PRISm (preserved ratio impaired spirometry) es un cociente preservado, de 0.7 o más tras el broncodilatador, con FEV1 menor del 80% del predicho. Aparece en 7.1 a 11% de la población general, se asocia a síntomas, enfermedad cardiopulmonar y mortalidad, y 20 a 30% de los casos evoluciona a obstrucción. En la norma ERS/ATS se describe como cociente normal con FVC bajo el LIN, y se aclara midiendo la TLC.' },
+  { q: '¿Cómo define GOLD el patrón PRISm?', options: ['FEV1/FVC < 0.7 con FEV1 ≥ 80%', 'FEV1/FVC < 0.7 con FVC < 80%', 'FEV1/FVC ≥ 0.7 con FEV1 < 80%', 'FEV1/FVC ≥ 0.7 con FVC ≥ 80%'], correct: 2, dificultad: 'intermedio', explanation: 'PRISm (preserved ratio impaired spirometry) es un cociente preservado, de 0.7 o más tras el broncodilatador, con FEV1 menor del 80% del predicho. Aparece en 7.1 a 11% de la población general, se asocia a síntomas, enfermedad cardiopulmonar y mortalidad, y 20 a 30% de los casos evoluciona a obstrucción. GOLD 2027 lo incluye entre las seis formas de pre-EPOC. En la norma ERS/ATS se describe como cociente normal con FVC bajo el LIN, y se aclara midiendo la TLC.' },
 
   { q: 'El FEV1/FVC y la FVC están bajo el LIN; la pletismografía muestra TLC normal y RV/TLC alto. ¿Qué patrón es?', options: ['Trastorno mixto verdadero', 'Obstrucción con atrapamiento', 'Restricción de tipo compleja', 'Patrón no específico (PRISm)'], correct: 1, dificultad: 'dificil', explanation: 'Una FVC baja con obstrucción tiene dos explicaciones: restricción añadida (TLC baja, mixto verdadero) o aire atrapado que reduce la FVC con TLC normal o alta (pseudorrestricción). Con TLC normal y RV/TLC alto es obstrucción con atrapamiento aéreo; el broncodilatador suele normalizar la FVC. La restricción compleja exige TLC baja, y el patrón no específico, cociente normal.' },
 

@@ -45,11 +45,11 @@ const fisiopatoHtml = `
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
     <div style="flex:1;min-width:220px;border:1px solid #3d5a73;background:#3d5a7312;border-radius:8px;padding:6px 10px;">
-      <strong style="color:#3d5a73;">Via de la glucosa (común a las dos)</strong>
+      <strong style="color:#3d5a73;">Vía de la glucosa (común a las dos)</strong>
       <div style="color:var(--ink-dim);margin-top:3px;">Gluconeogénesis y glucogenólisis aumentadas, captación periférica reducida &rarr; <strong>hiperglucemia</strong> &rarr; al superar el umbral renal, <strong>diuresis osmótica</strong> &rarr; deshidratación, pérdida de sodio, potasio, fosfato y magnesio, e hiperosmolalidad.</div>
     </div>
     <div style="flex:1;min-width:220px;border:1px solid #8a6a1f;background:#8a6a1f12;border-radius:8px;padding:6px 10px;">
-      <strong style="color:#8a6a1f;">Via de las cetonas (solo si falta insulina de verdad)</strong>
+      <strong style="color:#8a6a1f;">Vía de las cetonas (solo si falta insulina de verdad)</strong>
       <div style="color:var(--ink-dim);margin-top:3px;">Lipolisis no frenada &rarr; ácidos grasos libres al hígado &rarr; beta-oxidación y <strong>cetogenesis</strong> &rarr; beta-hidroxibutirato y acetoacetato &rarr; <strong>acidosis metabólica con anión gap elevado</strong>.</div>
     </div>
   </div>
@@ -60,7 +60,7 @@ const fisiopatoHtml = `
     </div>
     <div style="flex:1;min-width:220px;border:1px solid #6b3a5a;background:#6b3a5a18;border-radius:8px;padding:6px 10px;">
       <strong style="color:#6b3a5a;">Estado hiperosmolar hiperglucemico</strong>
-      <div style="color:var(--ink-dim);margin-top:3px;">Queda <strong>insulina residual suficiente para frenar la lipolisis</strong> (hace falta muy poca) pero no para controlar la glucemia: la via de las cetonas esta cerrada. Se instaura en <strong>días o semanas</strong>, y la deshidratación y la hiperosmolalidad llegan a ser extremas.</div>
+      <div style="color:var(--ink-dim);margin-top:3px;">Queda <strong>insulina residual suficiente para frenar la lipolisis</strong> (hace falta muy poca) pero no para controlar la glucemia: la vía de las cetonas esta cerrada. Se instaura en <strong>días o semanas</strong>, y la deshidratación y la hiperosmolalidad llegan a ser extremas.</div>
     </div>
   </div>
   <div style="color:var(--ink-dim);margin-top:5px;">Esa es toda la diferencia: <strong>cuanta insulina queda</strong>. Por eso hasta un tercio de los pacientes tiene una forma mixta, con hiperosmolalidad y cetoacidosis a la vez, y por eso un paciente con DM2 puede hacer una cetoacidosis si el estímulo catabólico es intenso.</div>
@@ -284,7 +284,7 @@ export const content = {
       nombre: 'Estado hiperosmolar hiperglucemico',
       color: '#6b3a5a',
       definicion: 'Hiperglucemia intensa (600 mg/dL o mayor) con hiperosmolalidad efectiva (mayor de 300 mOsm/kg según el consenso ADA/EASD 2024, mayor de 320 con el criterio clásico) y alteración del estado mental, en ausencia de cetoacidosis significativa (pH mayor de 7.30, bicarbonato mayor de 18). Es la descompensación característica del anciano con DM2.',
-      fisiopatologia: 'Comparte el tronco de la CAD (déficit de insulina más hormonas contrarreguladoras) pero, como queda insulina residual suficiente para frenar la lipolisis, la via de las cetonas permanece cerrada (ver la Figura 1 de Definición). Sin la alarma de la acidosis, el cuadro progresa durante días: la diuresis osmótica mantenida vacia el agua corporal hasta un déficit de 100 a 200 mL/kg y eleva la osmolalidad, que es lo que deprime el sensorio.',
+      fisiopatologia: 'Comparte el tronco de la CAD (déficit de insulina más hormonas contrarreguladoras) pero, como queda insulina residual suficiente para frenar la lipolisis, la vía de las cetonas permanece cerrada (ver la Figura 1 de Definición). Sin la alarma de la acidosis, el cuadro progresa durante días: la diuresis osmótica mantenida vacia el agua corporal hasta un déficit de 100 a 200 mL/kg y eleva la osmolalidad, que es lo que deprime el sensorio.',
       epidemiologia: 'Bastante menos frecuente que la CAD (menos del 1% de los ingresos relacionados con la diabetes), pero con una mortalidad muy superior, del 5 al 20%, sobre todo por la edad, la comorbilidad y el precipitante. Puede ser la forma de debut de una DM2 no conocida.',
       factores_riesgo: ['Edad avanzada y DM2 de larga evolución', 'Acceso limitado al agua: dependencia funcional, demencia, institucionalización, encamamiento', 'Infección aguda, la causa más frecuente', 'Infarto de miocardio, ictus, embolia pulmonar y otros eventos agudos', 'Fármacos: glucocorticoides, diuréticos, antipsicóticos de segunda generación, nutrición parenteral', 'Enfermedad renal crónica e insuficiencia cardiaca', 'Diabetes no diagnosticada o mal controlada'],
       clinica: 'Deterioro progresivo durante días o semanas con poliuria, polidipsia, astenia y pérdida de peso, hasta la deshidratación profunda con hipotensión, taquicardia y oliguria. Domina la <strong>alteración del sensorio proporcional a la osmolalidad</strong>, desde la confusión al coma; el coma es raro por debajo de 320 a 330 mOsm/kg y su presencia con osmolalidad menor obliga a buscar otra causa. Puede haber focalidad neurológica o convulsiones focales que revierten al corregir la osmolalidad. No hay Kussmaul ni aliento cetosico.',
@@ -339,15 +339,15 @@ export const content = {
       imagen: 'Tomografía craneal tras iniciar el tratamiento: puede ser normal en fases precoces, por lo que un estudio normal no descarta el cuadro. Descarta las alternativas (trombosis de senos venosos, hemorragia, infarto).',
       complementarios: 'Valoración por cuidados intensivos y neurología; monitorización neurológica estrecha durante toda la fase de corrección en los pacientes de riesgo.',
       dx_diferencial: 'Hipoglucemia, ictus isquémico o hemorrágico, trombosis de senos venosos (favorecida por la deshidratación), infección del sistema nervioso central, hiponatremia por corrección inadecuada, y encefalopatía del propio estado hiperosmolar aun no corregido.',
-      tx_medico: 'Elevar la cabecera a 30 grados, reducir la velocidad de infusión de fluidos, asegurar la via aérea y evitar la hiperventilación agresiva. Tratar de inmediato con agente osmótico sin esperar a la imagen.',
-      tx_farmacologico: 'Manitol al 20% a 0.5 a 1 g/kg por via intravenosa en 20 minutos, repetible; como alternativa o si no hay respuesta, suero salino hipertónico al 3% a 5 a 10 mL/kg en 30 minutos. Evitar nuevas cargas rápidas de fluidos hipotónicos.',
+      tx_medico: 'Elevar la cabecera a 30 grados, reducir la velocidad de infusión de fluidos, asegurar la vía aérea y evitar la hiperventilación agresiva. Tratar de inmediato con agente osmótico sin esperar a la imagen.',
+      tx_farmacologico: 'Manitol al 20% a 0.5 a 1 g/kg por vía intravenosa en 20 minutos, repetible; como alternativa o si no hay respuesta, suero salino hipertónico al 3% a 5 a 10 mL/kg en 30 minutos. Evitar nuevas cargas rápidas de fluidos hipotónicos.',
       tx_intervencionista: 'Intubación y ventilación mecánica si hay deterioro del nivel de conciencia; monitorización de la presión intracraneal o craniectomía descompresiva en casos refractarios seleccionados.',
       criterios_uci: 'Siempre: todo edema cerebral sospechado o confirmado se maneja en cuidados intensivos.',
       criterios_tips: 'No aplica.',
       seguimiento_hospitalario: 'Vigilancia neurológica horaria, control estricto de la velocidad de corrección de la osmolalidad y del sodio, y revisión del protocolo de fluidos empleado para corregir el error que lo favorecio.',
       seguimiento_ambulatorio: 'Valoración neurológica y neuropsicológica de las secuelas, y rehabilitación si procede.',
       pronostico: 'Grave: mortalidad del 20 al 40% y secuelas neurológicas permanentes en una proporción importante de los supervivientes. El tratamiento precoz, antes de la herniación, es lo que cambia el desenlace.',
-      algoritmo: ['Deterioro neurológico entre 4 y 12 h de iniciado el tratamiento de una crisis hiperglucemica: sospechar edema cerebral', 'Tratar de inmediato, sin esperar a la imagen: manitol 0.5 a 1 g/kg en 20 min, o salino hipertónico al 3% a 5 a 10 mL/kg en 30 min', 'Elevar la cabecera, reducir la velocidad de fluidos y asegurar la via aérea', 'Tomografía craneal después, para descartar ictus, hemorragia o trombosis de senos', 'Prevenirlo: corregir la osmolalidad despacio (no más de 3 mOsm/kg/h), evitar cargas excesivas en las primeras 4 h y no usar bicarbonato salvo pH menor de 6.9 a 7.0']
+      algoritmo: ['Deterioro neurológico entre 4 y 12 h de iniciado el tratamiento de una crisis hiperglucemica: sospechar edema cerebral', 'Tratar de inmediato, sin esperar a la imagen: manitol 0.5 a 1 g/kg en 20 min, o salino hipertónico al 3% a 5 a 10 mL/kg en 30 min', 'Elevar la cabecera, reducir la velocidad de fluidos y asegurar la vía aérea', 'Tomografía craneal después, para descartar ictus, hemorragia o trombosis de senos', 'Prevenirlo: corregir la osmolalidad despacio (no más de 3 mOsm/kg/h), evitar cargas excesivas en las primeras 4 h y no usar bicarbonato salvo pH menor de 6.9 a 7.0']
     },
     {
       nombre: 'Hipopotasemia y trastornos electrolíticos del tratamiento',
@@ -409,7 +409,7 @@ export const content = {
       complementarios: 'Valoración urgente por otorrinolaringología, oftalmologia, enfermedad infecciosa y cirugía ante la sospecha de mucormicosis; consulta de hematología si la trombosis es de localización atípica o recurrente.',
       dx_diferencial: 'Trombosis: otras causas de disnea o dolor torácico en la crisis (acidosis, neumonía, infarto). Mucormicosis: sinusitis bacteriana aguda, aspergilosis invasiva (hifas septadas en angulo agudo, marcadores fúngicos positivos), celulitis orbitaria y granulomatosis con poliangeítis.',
       tx_medico: 'Profilaxis de tromboembolia con heparina de bajo peso molecular en todo paciente ingresado por una crisis hiperglucemica, salvo contraindicación; la anticoagulación plena solo si hay trombosis confirmada. En la mucormicosis, corrección agresiva de la acidosis y de la hiperglucemia y retirada de la inmunosupresión y de la deferoxamina cuando sea posible.',
-      tx_farmacologico: 'Trombosis confirmada: anticoagulación a dosis terapéutica según la indicación. Mucormicosis: <strong>anfotericina B liposomal</strong> a dosis alta por via intravenosa de forma inmediata ante la sospecha, sin esperar a la confirmación; isavuconazol o posaconazol como alternativa o como tratamiento de continuación.',
+      tx_farmacologico: 'Trombosis confirmada: anticoagulación a dosis terapéutica según la indicación. Mucormicosis: <strong>anfotericina B liposomal</strong> a dosis alta por vía intravenosa de forma inmediata ante la sospecha, sin esperar a la confirmación; isavuconazol o posaconazol como alternativa o como tratamiento de continuación.',
       tx_intervencionista: 'La mucormicosis exige <strong>desbridamiento quirúrgico urgente y repetido</strong> del tejido necrótico: el antifúngico solo no basta, porque la trombosis vascular impide que llegue al tejido invadido. Puede requerir exenteracion orbitaria en casos extensos.',
       criterios_uci: 'Embolia pulmonar de alto riesgo, trombosis de senos venosos con hipertensión intracraneal, o mucormicosis con afectación orbitaria o intracraneal y sepsis.',
       criterios_tips: 'No aplica.',

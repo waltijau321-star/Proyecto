@@ -158,7 +158,7 @@ export const calculators = [
       if (r.positiva) {
         s += '<strong style="color:#3f6b52;">Prueba broncodilatadora POSITIVA</strong> (más del 12% Y más de 200 mL): documenta limitación variable al flujo aéreo y, con una historia compatible, confirma el asma. Conviene dejar constancia del valor en la historia, porque después de meses de corticoide inhalado ya no se podra repetir con el mismo resultado.';
       } else {
-        s += '<strong>Prueba broncodilatadora negativa</strong> con los criterios actuales (hacen falta más del 12% Y más de 200 mL). <strong>No descarta el asma</strong>: se repite en un dia sintomático, tras retirar el broncodilatador de larga duración, o se busca la variabilidad por otra via (flujo pico durante 2 semanas, respuesta a 4 semanas de corticoide inhalado, prueba de ejercicio o provocación bronquial).';
+        s += '<strong>Prueba broncodilatadora negativa</strong> con los criterios actuales (hacen falta más del 12% Y más de 200 mL). <strong>No descarta el asma</strong>: se repite en un dia sintomático, tras retirar el broncodilatador de larga duración, o se busca la variabilidad por otra vía (flujo pico durante 2 semanas, respuesta a 4 semanas de corticoide inhalado, prueba de ejercicio o provocación bronquial).';
       }
       if (r.pefAmp !== null) {
         s += ` <strong>Amplitud diurna del flujo pico: ${r.pefAmp.toFixed(1)}%.</strong> `;

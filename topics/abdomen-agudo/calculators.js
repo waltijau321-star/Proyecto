@@ -76,7 +76,7 @@ export const calculators = [
       { name: 'ictericia', id: 'abd-k3', type: 'checkbox', label: 'Ictericia' },
       { name: 'phep', id: 'abd-k4', type: 'checkbox', label: 'Pruebas hepáticas alteradas (fosfatasa alcalina, GGT, transaminasas)' },
       { type: 'note', text: '<strong>C. Imagen</strong>' },
-      { name: 'dilat', id: 'abd-k5', type: 'checkbox', label: 'Dilatación de la via biliar' },
+      { name: 'dilat', id: 'abd-k5', type: 'checkbox', label: 'Dilatación de la vía biliar' },
       { name: 'causa', id: 'abd-k6', type: 'checkbox', label: 'Causa visible: litiasis, estenosis, prótesis' },
       { type: 'note', text: '<strong>Gravedad</strong>' },
       ...CAMPOS_GRADO3('abd-k'),

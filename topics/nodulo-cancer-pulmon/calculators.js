@@ -88,7 +88,7 @@ export const calculators = [
           matiz = 'El vidrio deslustrado puro menor de 6 mm rara vez progresa a algo relevante.';
         } else {
           plan = 'Tomografía a los 6 a 12 meses para confirmar que persiste y después cada 2 años HASTA LOS 5.';
-          matiz = 'Se sigue 5 años y no 2 porque las lesiones de la via adenocarcinomatosa crecen muy despacio. Lo que marca el cambio de comportamiento es la aparición de un componente SÓLIDO.';
+          matiz = 'Se sigue 5 años y no 2 porque las lesiones de la vía adenocarcinomatosa crecen muy despacio. Lo que marca el cambio de comportamiento es la aparición de un componente SÓLIDO.';
         }
       } else {
         if (v.tam < 6) {

@@ -14,7 +14,7 @@ export const meta = {
 
 export const definicionText = `<p style="margin:0 0 14px;">La quemadura es una destrucción tisular por transferencia de energía: calor de líquidos, sólidos o llama, que son la mayoría, pero también fricción, frío, radiación, químicos o electricidad. Cada causa se comporta distinto: la llama produce una quemadura profunda inmediata, la escaldadura parece más superficial al principio, los alcalis producen necrosis colicuativa y los ácidos necrosis por coagulación, y la <strong>electricidad</strong> puede destruir tejido profundo bajo una piel casi intacta. La OMS estima <strong>11 millones de quemaduras al año y 180.000 muertes</strong>, el 90% en países de ingresos bajos y medios.</p>
 <p style="margin:0 0 14px;">Lo que hace única a la quemadura grave es la <strong>respuesta del organismo</strong>: un choque distributivo por fuga capilar masiva en las primeras 48 horas y, después, un estado <strong>hipermetabólico</strong> que puede durar hasta <strong>36 meses</strong>, con catabolismo, resistencia a la insulina, infecciones y fallo de órganos. Por eso los objetivos han cambiado: ya no basta con sobrevivir, y la comunidad del trauma ha adoptado el lema de <strong>ninguna muerte, ninguna cicatriz, ningún dolor</strong>.</p>
-<p style="margin:0 0 14px;">Para el clínico que recibe al paciente hay tres decisiones que no pueden esperar: la <strong>via aérea</strong> (inhalacion de humo y monóxido de carbono), el <strong>volumen</strong> de líquidos, que se calcula por el peso y la superficie quemada y se ajusta a la diuresis, y el <strong>traslado</strong> a un centro de quemados. Las tres dependen de estimar bien la extensión y la profundidad, algo en lo que, según el Primer, fallan con frecuencia incluso los expertos.</p>`;
+<p style="margin:0 0 14px;">Para el clínico que recibe al paciente hay tres decisiones que no pueden esperar: la <strong>vía aérea</strong> (inhalacion de humo y monóxido de carbono), el <strong>volumen</strong> de líquidos, que se calcula por el peso y la superficie quemada y se ajusta a la diuresis, y el <strong>traslado</strong> a un centro de quemados. Las tres dependen de estimar bien la extensión y la profundidad, algo en lo que, según el Primer, fallan con frecuencia incluso los expertos.</p>`;
 
 export const bibliografia = [
   'Jeschke MG, van Baar ME, Choudhry MA, Chung KK, Gibran NS, Logsetty S. Burn injury. Nat Rev Dis Primers. 2020;6(1):11. doi:10.1038/s41572-020-0145-5.',
@@ -48,7 +48,7 @@ export const content = {
     imagen: [
       { modalidad: 'Radiografía de tórax', hallazgos: 'Basal en la sospecha de inhalacion. Una radiografía normal al ingreso no la descarta: puede deteriorarse con el tiempo.' },
       { modalidad: 'Broncoscopia', hallazgos: 'La American Burn Association exige para el diagnóstico de lesión por inhalacion la exposición a un agente combustible y signos de humo por debajo de las cuerdas vocales en la broncoscopia. También sirve para retirar secreciones y restos necróticos.' },
-      { modalidad: 'Tomografía de tórax', hallazgos: 'Puede mostrar la inflamación y obstrucción de la via aérea pequeña en la lesión de la via aérea inferior.' },
+      { modalidad: 'Tomografía de tórax', hallazgos: 'Puede mostrar la inflamación y obstrucción de la vía aérea pequeña en la lesión de la vía aérea inferior.' },
       { modalidad: 'Electrocardiograma', hallazgos: 'En la quemadura eléctrica: la corriente puede causar arritmias y parada. Monitorización prolongada si hay lesión por la quemadura, pérdida de conciencia, alto voltaje (más de 1000 V) o arritmias en la valoración inicial.' }
     ]
   },
@@ -86,13 +86,13 @@ export const content = {
       seguimiento_hospitalario: 'Reevaluar la profundidad: puede progresar en los primeros días.',
       seguimiento_ambulatorio: 'Las quemaduras menores se manejan con primeros auxilios y cuidado de la herida.',
       pronostico: 'Las estimaciones de extensión y profundidad hechas antes del traslado, incluso por expertos, son a menudo inexactas, y la telemedicina con fotografias se propone para mejorar el triaje.',
-      algoritmo: ['Detener la quemadura y retirar ropa y joyas', 'Enfriar con agua y abrigar después', 'Revisión primaria: via aérea, ventilación, circulación', 'Estimar la extensión: nueves o Lund y Browder', 'No contar las superficiales', 'Revisión secundaria y profilaxis antitetanica']
+      algoritmo: ['Detener la quemadura y retirar ropa y joyas', 'Enfriar con agua y abrigar después', 'Revisión primaria: vía aérea, ventilación, circulación', 'Estimar la extensión: nueves o Lund y Browder', 'No contar las superficiales', 'Revisión secundaria y profilaxis antitetanica']
     },
     {
       nombre: 'Inhalacion de humo y monóxido de carbono',
       color: '#3d5a73',
-      definicion: 'Lesión respiratoria por calor o por los productos de la combustion, con tres componentes: toxicidad sistémica (monóxido de carbono y cianuro), lesión térmica de la via aérea superior y lesión química de la via aérea inferior.',
-      fisiopatologia: 'La orofaringe enfria la mayoría de los gases antes de que lleguen al pulmón, pero el vapor se enfria peor y puede quemar la via aérea inferior. Los productos de la combustion producen una neumonitis química, aumentan la permeabilidad capilar y los requerimientos de líquidos, y las células necróticas se desprenden y obstruyen la via aérea. El monóxido de carbono tiene una afinidad por la hemoglobina 240 veces mayor que el oxígeno.',
+      definicion: 'Lesión respiratoria por calor o por los productos de la combustion, con tres componentes: toxicidad sistémica (monóxido de carbono y cianuro), lesión térmica de la vía aérea superior y lesión química de la vía aérea inferior.',
+      fisiopatologia: 'La orofaringe enfria la mayoría de los gases antes de que lleguen al pulmón, pero el vapor se enfria peor y puede quemar la vía aérea inferior. Los productos de la combustion producen una neumonitis química, aumentan la permeabilidad capilar y los requerimientos de líquidos, y las células necróticas se desprenden y obstruyen la vía aérea. El monóxido de carbono tiene una afinidad por la hemoglobina 240 veces mayor que el oxígeno.',
       epidemiologia: 'La lesión por inhalacion aumenta el riesgo de neumonía asociada a la ventilación, los requerimientos de líquidos y la mortalidad, que en el ATLS se describe como el doble que en otros quemados.',
       factores_riesgo: ['Incendio en un espacio cerrado', 'Exposición prolongada', 'Quemaduras faciales', 'Hollin en la boca', 'Disminución del nivel de conciencia'],
       clinica: 'Ronquera, estridor, esputo carbonaceo, disnea, hollin en la orofaringe o en las cuerdas. El monóxido de carbono por debajo del 20% suele ser asintomático; por encima, cefalea y náuseas (20% a 30%), confusión (30% a 40%), coma (40% a 60%) y muerte (más del 60%). El color rojo cereza es raro.',
@@ -110,7 +110,7 @@ export const content = {
       seguimiento_hospitalario: 'Riesgo de síndrome de dificultad respiratoria aguda: ventilación con volumen corriente bajo y presión meseta reducida. La intubación innecesaria también tiene coste: neumonía y lesión de cuerdas y tráquea.',
       seguimiento_ambulatorio: 'Vigilancia neurológica tras la intoxicación por monóxido de carbono.',
       pronostico: 'La inhalacion es uno de los tres componentes de la puntuación de Baux modificada y empeora claramente el pronóstico.',
-      algoritmo: ['Sospechar en todo incendio en espacio cerrado', 'Oxígeno al 100% con reservorio a todos', 'Carboxihemoglobina: no fiarse del pulsioximetro', 'Explorar faringe posterior y cuerdas', 'Intubar pronto si hay riesgo de perder la via aérea', 'Tubo de 7.5 mm o más, sin recortar', 'Acidosis persistente: pensar en cianuro']
+      algoritmo: ['Sospechar en todo incendio en espacio cerrado', 'Oxígeno al 100% con reservorio a todos', 'Carboxihemoglobina: no fiarse del pulsioximetro', 'Explorar faringe posterior y cuerdas', 'Intubar pronto si hay riesgo de perder la vía aérea', 'Tubo de 7.5 mm o más, sin recortar', 'Acidosis persistente: pensar en cianuro']
     },
     {
       nombre: 'Reanimación con líquidos y choque por quemadura',
@@ -149,7 +149,7 @@ export const content = {
       imagen: 'Electrocardiograma en la eléctrica.',
       complementarios: 'Monitorización del ritmo prolongada en la eléctrica si hay lesión, pérdida de conciencia, alto voltaje o arritmias iniciales.',
       dx_diferencial: 'Lesiones esqueléticas o musculares por la contracción forzada en la eléctrica, incluida la fractura vertebral.',
-      tx_medico: 'Circunferencial: retirar joyas y pulseras, comprobar la circulación distal. Química: lavado con abundante agua tibia al menos 20 a 30 minutos; sin neutralizantes. Eléctrica: via aérea y ventilación, via venosa en la extremidad no afectada, monitorización y sonda vesical.',
+      tx_medico: 'Circunferencial: retirar joyas y pulseras, comprobar la circulación distal. Química: lavado con abundante agua tibia al menos 20 a 30 minutos; sin neutralizantes. Eléctrica: vía aérea y ventilación, vía venosa en la extremidad no afectada, monitorización y sonda vesical.',
       tx_farmacologico: 'Mioglobinuria: no esperar al laboratorio; aumentar los líquidos a 4 mL/kg por % para una diuresis de 100 mL/h en el adulto (1 a 1.5 mL/kg/h en el niño de menos de 30 kg) hasta que la orina se aclare, y después volver a 0.5 mL/kg/h. Consultar con la unidad de quemados antes de usar bicarbonato o manitol.',
       tx_intervencionista: 'Escarotomia para liberar la circulación de una extremidad o la ventilación del tórax, siempre con interconsulta quirúrgica; rara vez es necesaria en las primeras 6 horas. En el tórax y el abdomen, incisiones por debajo de la línea axilar anterior. Fasciotomia en lesiones musculoesqueleticas, aplastamiento o eléctricas, frecuente en las eléctricas graves.',
       criterios_uci: 'Eléctrica de alto voltaje, rabdomiólisis o síndrome compartimental.',
@@ -197,7 +197,7 @@ export const content = {
       imagen: 'No aplica.',
       complementarios: 'Telemedicina con fotografias para ayudar al triaje antes del traslado.',
       dx_diferencial: 'No aplica.',
-      tx_medico: 'Estabilizar antes del traslado: via aérea (intubar si el trayecto es largo y hay sospecha de inhalacion), vías venosas largas por el edema, líquidos calculados y sonda vesical. Si el trauma es el riesgo inmediato mayor, estabilizar en un centro de trauma y después trasladar. El transporte aéreo se recomienda si el terrestre supera las 2 horas o los 100 km.',
+      tx_medico: 'Estabilizar antes del traslado: vía aérea (intubar si el trayecto es largo y hay sospecha de inhalacion), vías venosas largas por el edema, líquidos calculados y sonda vesical. Si el trauma es el riesgo inmediato mayor, estabilizar en un centro de trauma y después trasladar. El transporte aéreo se recomienda si el terrestre supera las 2 horas o los 100 km.',
       tx_farmacologico: 'Analgesia y profilaxis antitetanica antes de salir.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'Quemadura mayor e inhalacion.',
@@ -206,7 +206,7 @@ export const content = {
       seguimiento_hospitalario: 'Cribado precoz de depresión, estrés agudo y consumo de sustancias.',
       seguimiento_ambulatorio: 'El paciente no esta recuperado cuando cierran las heridas: salud mental, cicatrices, dolor, retorno al trabajo y calidad de vida.',
       pronostico: 'La puntuación de Baux suma la edad y la superficie, que contribuyen por igual a la mortalidad prevista; la versión modificada añade la inhalacion y es el predictor más aceptado. Las preferencias del paciente sobre su calidad de vida deben entrar en las decisiones.',
-      algoritmo: ['Comprobar los criterios de traslado', 'Consultar con el centro de quemados', 'Asegurar la via aérea antes de un traslado largo', 'Líquidos calculados y sonda vesical', 'Trauma inmediato: estabilizar primero', 'Estimar el pronóstico con Baux modificado']
+      algoritmo: ['Comprobar los criterios de traslado', 'Consultar con el centro de quemados', 'Asegurar la vía aérea antes de un traslado largo', 'Líquidos calculados y sonda vesical', 'Trauma inmediato: estabilizar primero', 'Estimar el pronóstico con Baux modificado']
     }
   ],
   seguimiento_intrahospitalario: {
@@ -240,10 +240,10 @@ export const compCites = {
 export const estigmasTitulo = 'Lo que hay que buscar al recibir al paciente';
 export const estigmas = [
   { nombre: 'Hollin en la boca o quemaduras faciales', descripcion: 'No indican por si solos inhalacion, pero obligan a explorar la faringe posterior: eritema, edema, esfacelos u hollin en las cuerdas.' },
-  { nombre: 'Ronquera y estridor', descripcion: 'Signos de obstrucción de la via aérea. El estridor puede ser tardío e indica intubación inmediata.' },
+  { nombre: 'Ronquera y estridor', descripcion: 'Signos de obstrucción de la vía aérea. El estridor puede ser tardío e indica intubación inmediata.' },
   { nombre: 'Pulsioximetría normal tras un incendio', descripcion: 'No descarta el monóxido de carbono: el pulsioximetro no distingue la carboxihemoglobina. Hace falta la gasometría.' },
   { nombre: 'Quemadura seca, blanca e insensible', descripcion: 'Espesor total: paradójicamente casi sin dolor porque destruye las terminaciones nerviosas. Necesita cirugía salvo que sea muy pequeña.' },
-  { nombre: 'Quemadura circunferencial', descripcion: 'En una extremidad puede comprometer la circulación distal; en el tórax, la ventilación; en el cuello, la via aérea. Puede necesitar escarotomia.' },
+  { nombre: 'Quemadura circunferencial', descripcion: 'En una extremidad puede comprometer la circulación distal; en el tórax, la ventilación; en el cuello, la vía aérea. Puede necesitar escarotomia.' },
   { nombre: 'Orina rojo oscura', descripcion: 'En la quemadura eléctrica, mioglobinuria. Se trata sin esperar al laboratorio: más líquidos y diuresis de 100 mL/h.' }
 ];
 
@@ -271,7 +271,7 @@ export const compGroups = [
   { title: 'Despues', items: ['Respuesta hipermetabolica, herida e infección', 'Triaje, traslado y pronóstico'] }
 ];
 
-export const complicacionesIntro = 'Las dos primeras fichas son lo que se hace al recibir al quemado: estimar la extensión y la profundidad, de las que depende todo lo demás, y no perder la via aérea por una inhalacion que al principio puede no dar nada. Las dos siguientes son las primeras 48 horas: los líquidos, que se calculan con una fórmula pero se titulan por la diuresis, y las quemaduras que comprometen la circulación o esconden un daño mayor del que se ve. Las dos últimas son lo que viene después: el hipermetabolismo, la herida y la infección, y la decisión de trasladar.';
+export const complicacionesIntro = 'Las dos primeras fichas son lo que se hace al recibir al quemado: estimar la extensión y la profundidad, de las que depende todo lo demás, y no perder la vía aérea por una inhalacion que al principio puede no dar nada. Las dos siguientes son las primeras 48 horas: los líquidos, que se calculan con una fórmula pero se titulan por la diuresis, y las quemaduras que comprometen la circulación o esconden un daño mayor del que se ve. Las dos últimas son lo que viene después: el hipermetabolismo, la herida y la infección, y la decisión de trasladar.';
 
 export const categories = [
   { id: 'definicion', label: 'Definicion' },
@@ -286,7 +286,7 @@ export const categories = [
 export const arbol = {
   root: { title: 'QUEMADURAS', color: '#a0522d', target: 'definicion' },
   branches: [
-    { title: 'Al recibirlo', sub: 'Extensión y via aérea', color: '#a0522d', target: 'complicaciones', leaves: [
+    { title: 'Al recibirlo', sub: 'Extensión y vía aérea', color: '#a0522d', target: 'complicaciones', leaves: [
       { title: 'Regla de los nueves', sub: 'Sin las superficiales', color: '#a0522d', target: 'complicaciones' },
       { title: 'Inhalacion y CO', sub: 'Oxígeno al 100%', color: '#3d5a73', target: 'complicaciones' }
     ] },

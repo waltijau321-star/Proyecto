@@ -80,7 +80,7 @@ export const calculators = [
       { name: 'fr', id: 'ir-es-fr', type: 'number', step: '1', label: 'Frecuencia respiratoria (por minuto)', placeholder: 'ej. 32', row: 'r2' },
       { name: 'ph', id: 'ir-es-ph', type: 'number', step: '0.01', required: false, label: 'pH arterial (opcional)', placeholder: 'ej. 7.28', row: 'r2' },
       { name: 'trabajo', id: 'ir-es-tra', type: 'checkbox', label: 'Trabajo respiratorio importante: musculatura accesoria, tiraje o habla entrecortada' },
-      { name: 'conciencia', id: 'ir-es-con', type: 'checkbox', label: 'Descenso del nivel de conciencia o incapacidad para proteger la via aérea' },
+      { name: 'conciencia', id: 'ir-es-con', type: 'checkbox', label: 'Descenso del nivel de conciencia o incapacidad para proteger la vía aérea' },
       { name: 'inestable', id: 'ir-es-ine', type: 'checkbox', label: 'Inestabilidad hemodinámica o arritmia mal tolerada' },
       { type: 'note', text: 'El índice ROX se calcula como la saturación dividida entre la fracción inspirada expresada en FRACCIÓN (una fracción inspirada del 80% son 0.80), y ese cociente dividido entre la frecuencia respiratoria. Aquí se introduce en porcentaje y la conversión es automática. Un valor de 4.88 o más a las 2, 6 y 12 horas de cánula de alto flujo predice éxito; por debajo, y sobre todo si desciende entre mediciones, anuncia fracaso y permite intubar antes del agotamiento. Esta herramienta orienta: la decisión de intubar es clínica y no espera a ningún número.' }
     ],

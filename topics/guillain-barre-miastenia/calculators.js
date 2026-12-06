@@ -108,7 +108,7 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: capacidad vital de 50 a 8000 mL, peso de 20 a 250 kg y presiones de 0 a 200 cmH2O.';
       let s = `<strong>Capacidad vital de ${r.cvKg.toFixed(1)} mL/kg.</strong> `;
       if (r.bulbar) {
-        s += '<strong style="color:#8c3a34;">Hay DEBILIDAD BULBAR: indicación de intubación aunque los numeros no la cumplan.</strong> El riesgo aquí no es la fatiga respiratoria sino la ASPIRACIÓN, y por eso este criterio adelanta la decisión. La ventilación no invasiva no protege la via aérea y no es la respuesta en este escenario. ';
+        s += '<strong style="color:#8c3a34;">Hay DEBILIDAD BULBAR: indicación de intubación aunque los numeros no la cumplan.</strong> El riesgo aquí no es la fatiga respiratoria sino la ASPIRACIÓN, y por eso este criterio adelanta la decisión. La ventilación no invasiva no protege la vía aérea y no es la respuesta en este escenario. ';
       }
       if (r.criterios.length) {
         s += `<strong style="color:#8c3a34;">Se cumple${r.criterios.length > 1 ? 'n' : ''} ${r.criterios.length} criterio${r.criterios.length > 1 ? 's' : ''} de la regla de 20, 30 y 40</strong>: ${r.criterios.join('; ')}. Corresponde ingreso en unidad de críticos y valorar intubación electiva, que siempre es mejor que la urgente en un paciente que claudica. `;
@@ -223,7 +223,7 @@ export const calculators = [
 
       let s = '';
       if (r.respiratorio) {
-        s += '<strong style="color:#8c3a34;">ANTES DE NADA: hay compromiso respiratorio o debilidad bulbar.</strong> Medir capacidad vital y presiones máximas de inmediato, aplicar la regla de 20, 30 y 40 y trasladar a una unidad de críticos. Con debilidad bulbar que impide manejar las secreciones, la indicación de intubar no espera a los numeros. Distinguir el tipo de crisis viene DESPUÉS de asegurar la via aérea.<br>';
+        s += '<strong style="color:#8c3a34;">ANTES DE NADA: hay compromiso respiratorio o debilidad bulbar.</strong> Medir capacidad vital y presiones máximas de inmediato, aplicar la regla de 20, 30 y 40 y trasladar a una unidad de críticos. Con debilidad bulbar que impide manejar las secreciones, la indicación de intubar no espera a los numeros. Distinguir el tipo de crisis viene DESPUÉS de asegurar la vía aérea.<br>';
       }
       if (r.tipo === 'colinergica') {
         s += `<strong style="color:#5a6b2e;">El perfil apunta a CRISIS COLINÉRGICA</strong> (${r.colinergicos.join(', ')}). Es hoy una situación rara, porque las dosis de anticolinesterasico son menores que hace décadas. Conducta: SUSPENDER la piridostigmina y observar. Si el paciente mejora, se confirma; si empeora, era miastenica. En ambos casos el soporte respiratorio es la prioridad y no cambia.`;

@@ -225,7 +225,7 @@ export const calculators = [
         if (r.pegAhora) s += `<br><strong style="color:#8a6a1f;">Momento adecuado para colocar la GASTROSTOMÍA</strong>: hay ${r.motivoPeg.join(' y ')} con una capacidad vital forzada del ${r.cvf}%, todavía por encima del 50%. Esta es la ventana, y esperar la estrecha.`;
         else s += `<br><span style="opacity:.75;">La ventana para la gastrostomía sigue ABIERTA (capacidad vital forzada del ${r.cvf}%). Aun no hay indicación nutricional clara, pero conviene plantear el tema en consulta antes de que haga falta, no cuando el paciente ya no pueda comer.</span>`;
       } else if (r.ventana === 'estrecha') {
-        s += `<br><strong style="color:#8c3a34;">La ventana se ha estrechado</strong>: con una capacidad vital forzada del ${r.cvf}%, por debajo del 50%, el riesgo del procedimiento aumenta de forma marcada. Si la nutrición lo exige, hay que hacerlo en un centro con experiencia, valorando la via radiológica y el soporte con ventilación no invasiva durante el procedimiento.`;
+        s += `<br><strong style="color:#8c3a34;">La ventana se ha estrechado</strong>: con una capacidad vital forzada del ${r.cvf}%, por debajo del 50%, el riesgo del procedimiento aumenta de forma marcada. Si la nutrición lo exige, hay que hacerlo en un centro con experiencia, valorando la vía radiológica y el soporte con ventilación no invasiva durante el procedimiento.`;
       } else {
         s += `<br><strong style="color:#8c3a34;">Capacidad vital forzada del ${r.cvf}%: la ventana esta prácticamente cerrada.</strong> Aquí la decisión se toma dentro de un plan paliativo y con el paciente informado del riesgo real, no como un trámite nutricional.`;
       }

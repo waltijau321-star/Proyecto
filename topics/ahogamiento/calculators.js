@@ -14,7 +14,7 @@ export const calculators = [
         { value: '', label: 'Elegir...' },
         { value: 'normal', label: 'Auscultación normal, sin tos' },
         { value: 'tos', label: 'Auscultación normal, con tos' },
-        { value: 'estertores', label: 'Estertores, poca espuma en la via aérea' },
+        { value: 'estertores', label: 'Estertores, poca espuma en la vía aérea' },
         { value: 'edema', label: 'Edema agudo de pulmón' },
         { value: 'paradaResp', label: 'Parada respiratoria' },
         { value: 'pcr', label: 'Parada cardiorrespiratoria' }
@@ -39,7 +39,7 @@ export const calculators = [
       if (r.grado <= 1) s += '<br>Asintomático salvo tos leve, con auscultación normal: puede liberarse en el lugar; en urgencias, alta tras 4 a 6 horas si no se deteriora.';
       else if (r.grado === 2) s += '<br>Estertores: evacuar a atención avanzada u observar en el hospital. Oxígeno.';
       else if (r.grado <= 4) s += '<br>Edema agudo de pulmón: oxígeno a la máxima concentración, soporte ventilatorio y unidad de críticos.';
-      else s += '<br><strong style="color:#8c3a34;">Reanimación con la via aérea por delante:</strong> modelo A-B-C, ventilaciones con presión positiva además de compresiones, y desfibrilador si esta disponible sin retrasar la ventilación.';
+      else s += '<br><strong style="color:#8c3a34;">Reanimación con la vía aérea por delante:</strong> modelo A-B-C, ventilaciones con presión positiva además de compresiones, y desfibrilador si esta disponible sin retrasar la ventilación.';
       if (r.hipoSinEdema) s += '<br><span style="opacity:.85;">La tabla solo considera la hipotensión junto al edema pulmonar; si la hay con este cuadro, trata al paciente como al menos un grado 4 y busca otra causa (hipovolemia, trauma, cardiopatía).</span>';
       s += '<br><span style="opacity:.75;">Datos de casi 42.000 rescates de socorristas en el oceano, recogidos por la guía de la Wilderness Medical Society.</span>';
       return s;
@@ -99,7 +99,7 @@ export const calculators = [
       ] },
       { name: 'auscNormal', id: 'aho-a2', type: 'checkbox', label: 'Auscultación pulmonar normal' },
       { name: 'tosLeve', id: 'aho-a3', type: 'checkbox', label: 'Asintomático o solo tos leve' },
-      { name: 'graves', id: 'aho-a4', type: 'checkbox', label: 'Tos intensa, espuma o material espumoso en la via aérea' },
+      { name: 'graves', id: 'aho-a4', type: 'checkbox', label: 'Tos intensa, espuma o material espumoso en la vía aérea' },
       { name: 'mental', id: 'aho-a5', type: 'checkbox', label: 'Estado mental normal' },
       { name: 'hipo', id: 'aho-a6', type: 'checkbox', label: 'Hipotension' },
       { name: 'horas', id: 'aho-a7', required: false, type: 'number', step: '0.5', label: 'Horas de observación sin deterioro', placeholder: 'ej. 4' }

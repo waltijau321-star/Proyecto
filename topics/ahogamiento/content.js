@@ -13,8 +13,8 @@ export const meta = {
   accentDim: '#4f7f9a'
 };
 
-export const definicionText = `<p style="margin:0 0 14px;">El Congreso Mundial sobre Ahogamiento de 2002 lo definio como <strong>el proceso de sufrir un deterioro respiratorio por sumersion o inmersion en un líquido</strong>, y admite solo tres desenlaces: con morbilidad, sin morbilidad o muerte. Los términos antiguos (casi ahogamiento, ahogamiento húmedo o seco, activo o pasivo, en agua dulce o salada, secundario) <strong>no deben usarse</strong>: los datos de décadas muestran que no tienen relevancia fisiológica, porque la via final común es siempre la misma, la <strong>hipoxemia</strong> que acaba en parada cardiorrespiratoria.</p>
-<p style="margin:0 0 14px;">Esa idea lo ordena todo. Como la lesión primaria es la <strong>hipoxia cerebral</strong>, la reanimación del ahogado no sigue el orden de la parada cardiaca habitual: aquí se recupera el modelo <strong>A-B-C</strong>, con la via aérea y las ventilaciones por delante, porque la RCP solo con compresiones no sirve para un problema que empezo en el pulmón. La fibrilación ventricular es rara (menos del 10%), y el ritmo típico es taquicardia, luego bradicardia, actividad eléctrica sin pulso y asistolia.</p>
+export const definicionText = `<p style="margin:0 0 14px;">El Congreso Mundial sobre Ahogamiento de 2002 lo definio como <strong>el proceso de sufrir un deterioro respiratorio por sumersion o inmersion en un líquido</strong>, y admite solo tres desenlaces: con morbilidad, sin morbilidad o muerte. Los términos antiguos (casi ahogamiento, ahogamiento húmedo o seco, activo o pasivo, en agua dulce o salada, secundario) <strong>no deben usarse</strong>: los datos de décadas muestran que no tienen relevancia fisiológica, porque la vía final común es siempre la misma, la <strong>hipoxemia</strong> que acaba en parada cardiorrespiratoria.</p>
+<p style="margin:0 0 14px;">Esa idea lo ordena todo. Como la lesión primaria es la <strong>hipoxia cerebral</strong>, la reanimación del ahogado no sigue el orden de la parada cardiaca habitual: aquí se recupera el modelo <strong>A-B-C</strong>, con la vía aérea y las ventilaciones por delante, porque la RCP solo con compresiones no sirve para un problema que empezo en el pulmón. La fibrilación ventricular es rara (menos del 10%), y el ritmo típico es taquicardia, luego bradicardia, actividad eléctrica sin pulso y asistolia.</p>
 <p style="margin:0 0 14px;">Se estiman unas <strong>372.000 muertes al año</strong> en el mundo. El grupo de mayor riesgo son los niños de 1 a 4 años en piscinas domésticas, seguidos de adolescentes y adultos jóvenes en aguas naturales. Hasta un 10% de los ahogamientos pueden deberse a quedar atrapado en un vehiculo sumergido, y el alcohol aparece en el 30% al 70% de las muertes. La prevención salva más vidas que cualquier rescate o tratamiento.</p>`;
 
 export const bibliografia = [
@@ -28,7 +28,7 @@ export const content = {
       tituloA: 'El ahogado que llega bien',
       tituloB: 'El ahogado que empeora',
       compensada: 'Paciente rescatado con tos leve como único síntoma y auscultación normal. En el gran estudio de casi 42.000 rescates de socorristas en el oceano, este grupo tuvo una mortalidad del 0%. Puede liberarse en el lugar o, en urgencias, darse de alta tras un periodo de observación si la función respiratoria es normal y no se deteriora.',
-      descompensada: 'Estertores con espuma en la via aérea, edema agudo de pulmón, hipotensión, parada respiratoria o cardiorrespiratoria, con una mortalidad que sube del 0.6% al 93% según el grado. Y el paciente inicialmente leve que se deteriora: en series pediátricas, todo deterioro ocurrió en las primeras 4 a 4.5 horas, con un caso a las 7. La radiografía inicial puede ser normal y alterarse en las primeras horas.'
+      descompensada: 'Estertores con espuma en la vía aérea, edema agudo de pulmón, hipotensión, parada respiratoria o cardiorrespiratoria, con una mortalidad que sube del 0.6% al 93% según el grado. Y el paciente inicialmente leve que se deteriora: en series pediátricas, todo deterioro ocurrió en las primeras 4 a 4.5 horas, con un caso a las 7. La radiografía inicial puede ser normal y alterarse en las primeras horas.'
     },
     laboratorio: [
       { prueba: 'Gasometría arterial', utilidad: 'Indicada si hay hipoxemia o dificultad respiratoria (cianosis, saturación baja, taquipnea, taquicardia persistente) para guiar el soporte respiratorio.' },
@@ -56,12 +56,12 @@ export const content = {
   clasificacion: {
     compensada_descompensada: `La clasificación útil es la de <strong>gravedad clínica</strong> de Szpilman, que la guía reproduce: del <strong>grado 0</strong> (auscultación normal sin tos, mortalidad 0%) al <strong>grado 6</strong> (parada cardiorrespiratoria, mortalidad 93%), pasando por la tos con auscultación normal (grado 1), los estertores con poca espuma (grado 2, 0.6%), el edema agudo de pulmón con pulso radial (grado 3, 5.2%) o con hipotensión (grado 4, 19%) y la parada respiratoria (grado 5, 44%). Lo que la guía descarta son las clasificaciones antiguas: <strong>agua dulce o salada, húmedo o seco, casi ahogamiento o ahogamiento secundario</strong> no cambian ni el tratamiento ni el pronóstico.`,
     escalas: [
-      { nombre: 'Grado de Szpilman (calculadora disponible)', componentes: 'Auscultación, tos, espuma en la via aérea, edema agudo de pulmón, pulso radial o hipotensión, y parada respiratoria o cardiorrespiratoria.', formula: 'Grados 0 a 6.', interpretacion: 'Mortalidad de 0%, 0%, 0.6%, 5.2%, 19%, 44% y 93%. El mayor salto llega con la aparición de estertores y, después, con la caída de la tensión (sistólica menor de 90 o media menor de 60).' },
+      { nombre: 'Grado de Szpilman (calculadora disponible)', componentes: 'Auscultación, tos, espuma en la vía aérea, edema agudo de pulmón, pulso radial o hipotensión, y parada respiratoria o cardiorrespiratoria.', formula: 'Grados 0 a 6.', interpretacion: 'Mortalidad de 0%, 0%, 0.6%, 5.2%, 19%, 44% y 93%. El mayor salto llega con la aparición de estertores y, después, con la caída de la tensión (sistólica menor de 90 o media menor de 60).' },
       { nombre: 'Cuando cesar el rescate (calculadora disponible)', componentes: 'Tiempo de sumersion conocido, temperatura del agua, duración de la RCP continua y seguridad del equipo.', formula: 'Umbrales de la guía.', interpretacion: 'Puede ser razonable cesar con una sumersion de más de 30 minutos en agua de más de 6 grados, de más de 90 minutos en agua de menos de 6, o tras 25 minutos de RCP continua. Si peligra la seguridad del equipo, se cesa siempre.' },
       { nombre: 'Alta tras observación (calculadora disponible)', componentes: 'Síntomas, auscultación, estado mental, tensión y horas de observación.', formula: 'Criterios de la guía para el lugar y para urgencias.', interpretacion: 'Asintomático salvo tos leve y auscultación normal: puede liberarse en el lugar. En urgencias, alta tras 4 a 6 horas con estado mental normal, función respiratoria normalizada y sin deterioro.' },
       { nombre: 'Ventilación protectora (calculadora disponible)', componentes: 'Sexo y talla para el peso predicho.', formula: 'Volumen corriente de 6 a 8 mL/kg de peso predicho.', interpretacion: 'Protocolo de SDRA: meseta menor de 30 cmH2O, y PEEP y FiO2 ajustadas para una PaO2 de 55 a 80 mmHg.' },
       { nombre: 'Tiempo de sumersion', componentes: 'Minutos bajo el agua.', formula: 'Factor pronóstico principal.', interpretacion: 'Es el predictor más importante del resultado. Más de 10 minutos se asocian a mayor mortalidad o supervivencia con daño neurológico grave; el pronóstico es malo por encima de 30 minutos sea cual sea la temperatura del agua.' },
-      { nombre: 'Criterios de inmovilización cervical', componentes: 'Mecanismo significativo, estado mental alterado (Glasgow menor de 15 o intoxicación), déficit focal y lesión que distraiga.', formula: 'Considerar si hay traumatismo cerrado y alguno de ellos.', interpretacion: 'La inmovilización de rutina es innecesaria sin signos de trauma ni zambullida, y nunca debe retrasar la via aérea en el paciente con dificultad respiratoria grave.' }
+      { nombre: 'Criterios de inmovilización cervical', componentes: 'Mecanismo significativo, estado mental alterado (Glasgow menor de 15 o intoxicación), déficit focal y lesión que distraiga.', formula: 'Considerar si hay traumatismo cerrado y alguno de ellos.', interpretacion: 'La inmovilización de rutina es innecesaria sin signos de trauma ni zambullida, y nunca debe retrasar la vía aérea en el paciente con dificultad respiratoria grave.' }
     ]
   },
   complicaciones: [
@@ -90,28 +90,28 @@ export const content = {
       algoritmo: ['Seguridad del rescatador ante todo', 'Sin formación: alcanzar, lanzar, remar, no entrar', 'Vehiculo: salir en los primeros segundos de flotación', 'En el agua: solo ventilaciones y solo si hay pulso', 'Sin pulso: sacar del agua cuanto antes', 'Nunca compresiones dentro del agua']
     },
     {
-      nombre: 'Reanimación inicial: la via aérea primero',
+      nombre: 'Reanimación inicial: la vía aérea primero',
       color: '#8c2e2e',
       definicion: 'Reanimación del ahogado en parada o con dificultad respiratoria, en la que la oxigenación y la ventilación tienen prioridad sobre las compresiones.',
-      fisiopatologia: 'El ahogamiento obstruye la via aérea con agua y produce hipoxia cerebral; pequeñas cantidades llegan al pulmón y causan atelectasias, lesión celular y edema. El corazón se para por hipoxia: taquicardia por la lucha, después bradicardia, actividad eléctrica sin pulso y asistolia. Si la hipoxia miocárdica persiste, la desfibrilacion puede fallar sin oxigenar y ventilar a la vez.',
+      fisiopatologia: 'El ahogamiento obstruye la vía aérea con agua y produce hipoxia cerebral; pequeñas cantidades llegan al pulmón y causan atelectasias, lesión celular y edema. El corazón se para por hipoxia: taquicardia por la lucha, después bradicardia, actividad eléctrica sin pulso y asistolia. Si la hipoxia miocárdica persiste, la desfibrilacion puede fallar sin oxigenar y ventilar a la vez.',
       epidemiologia: 'La fibrilación ventricular aparece en menos del 10% de los ahogados.',
-      factores_riesgo: ['Iniciar con compresiones sin ventilar', 'Retrasar las ventilaciones por la maniobra de Heimlich', 'Inmovilización cervical que retrasa la via aérea', 'Hipotermia no tratada'],
+      factores_riesgo: ['Iniciar con compresiones sin ventilar', 'Retrasar las ventilaciones por la maniobra de Heimlich', 'Inmovilización cervical que retrasa la vía aérea', 'Hipotermia no tratada'],
       clinica: 'Paciente en parada o con respiración ineficaz tras la sumersion.',
       criterios_dx: 'No aplica.',
       laboratorio: 'No aplica.',
       imagen: 'No aplica.',
       complementarios: 'Desfibrilador externo automático: debe usarse si esta disponible, y su uso en un entorno mojado no esta contraindicado si los parches están bien pegados y nadie toca al paciente.',
       dx_diferencial: 'Causa previa del ahogamiento: síndrome coronario, arritmia por QT largo, convulsión, hipoglucemia o intoxicación.',
-      tx_medico: 'Modelo A-B-C tradicional: abrir la via aérea y dar ventilaciones con presión positiva además de las compresiones. Los cambios hacia la RCP solo con compresiones NO se aplican al ahogado. Con via aérea avanzada, una ventilación cada 6 a 8 segundos con compresiones continuas. Tratar la hipotermia de forma activa.',
+      tx_medico: 'Modelo A-B-C tradicional: abrir la vía aérea y dar ventilaciones con presión positiva además de las compresiones. Los cambios hacia la RCP solo con compresiones NO se aplican al ahogado. Con vía aérea avanzada, una ventilación cada 6 a 8 segundos con compresiones continuas. Tratar la hipotermia de forma activa.',
       tx_farmacologico: 'Oxígeno a la concentración más alta disponible. Cualquier oxígeno, incluso boca a boca o bolsa con aire ambiente, es mejor que ninguno.',
-      tx_intervencionista: 'La bolsa y mascarilla, si consigue que el tórax se eleve, puede ser preferible a algunos dispositivos supragloticos, que pueden fugar por la lesión pulmonar y el edema. La maniobra de Heimlich NO se recomienda: retrasa las ventilaciones y prolonga la hipoxemia. La inmovilización cervical solo si hay signos de lesión, déficit focal, mecanismo de riesgo o alteración mental, y nunca antes que la via aérea.',
+      tx_intervencionista: 'La bolsa y mascarilla, si consigue que el tórax se eleve, puede ser preferible a algunos dispositivos supragloticos, que pueden fugar por la lesión pulmonar y el edema. La maniobra de Heimlich NO se recomienda: retrasa las ventilaciones y prolonga la hipoxemia. La inmovilización cervical solo si hay signos de lesión, déficit focal, mecanismo de riesgo o alteración mental, y nunca antes que la vía aérea.',
       criterios_uci: 'Todo paciente que requiera reanimación.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Cuidados posparada y búsqueda de la causa del ahogamiento.',
       seguimiento_ambulatorio: 'No aplica.',
       pronostico: 'Interrumpir el proceso de ahogamiento llevando oxígeno al cerebro lo antes posible es lo que decide el resultado.',
-      algoritmo: ['A-B-C: via aérea y ventilaciones primero', 'Oxígeno a la máxima concentración', 'Compresiones con ventilaciones, no solo compresiones', 'Desfibrilador si hay, sin retrasar las ventilaciones', 'Sin Heimlich', 'Cuello solo si hay sospecha de lesión', 'Tratar la hipotermia']
+      algoritmo: ['A-B-C: vía aérea y ventilaciones primero', 'Oxígeno a la máxima concentración', 'Compresiones con ventilaciones, no solo compresiones', 'Desfibrilador si hay, sin retrasar las ventilaciones', 'Sin Heimlich', 'Cuello solo si hay sospecha de lesión', 'Tratar la hipotermia']
     },
     {
       nombre: 'Soporte respiratorio en el hospital',
@@ -120,7 +120,7 @@ export const content = {
       fisiopatologia: 'El agua aspirada lava el surfactante y lesiona el epitelio y el endotelio alveolar, con atelectasias y edema por aumento de permeabilidad, un patrón similar al del SDRA.',
       epidemiologia: 'En 2010 hubo 12.900 visitas a urgencias por ahogamiento en Estados Unidos, y el 20% de los pacientes ingreso.',
       factores_riesgo: ['Edema pulmonar en la valoración inicial', 'Sumersion prolongada', 'Alteración del estado mental', 'Vómitos y aspiración'],
-      clinica: 'Hipoxemia, taquipnea, estertores y espuma en la via aérea.',
+      clinica: 'Hipoxemia, taquipnea, estertores y espuma en la vía aérea.',
       criterios_dx: 'No aplica.',
       laboratorio: 'Gasometría arterial si hay hipoxemia o dificultad respiratoria.',
       imagen: 'Radiografía para seguir la evolución, no para pronosticar.',
@@ -231,7 +231,7 @@ export const content = {
 
 export const compCites = {
   'Rescate seguro y reanimación en el agua': { tx_medico: [1], tx_intervencionista: [1], epidemiologia: [1] },
-  'Reanimación inicial: la via aérea primero': { tx_medico: [1], tx_intervencionista: [1], epidemiologia: [1], complementarios: [1], tx_farmacologico: [1] },
+  'Reanimación inicial: la vía aérea primero': { tx_medico: [1], tx_intervencionista: [1], epidemiologia: [1], complementarios: [1], tx_farmacologico: [1] },
   'Soporte respiratorio en el hospital': { tx_medico: [1, 2], tx_farmacologico: [1], laboratorio: [1] },
   'Lo que no hace falta: pruebas y tratamientos de rutina': { laboratorio: [1], imagen: [1], tx_farmacologico: [1] },
   'Gravedad, pronóstico y cuando parar': { tx_medico: [1], pronostico: [1], epidemiologia: [1] },
@@ -245,7 +245,7 @@ export const estigmas = [
   { nombre: 'Edema agudo de pulmón', descripcion: 'Grado 3 con pulso radial (5.2%) o grado 4 con hipotensión (19%). Oxígeno, soporte ventilatorio y críticos.' },
   { nombre: 'Hipotension', descripcion: 'Sistólica menor de 90 o media menor de 60: el segundo gran salto de mortalidad tras la aparición de estertores.' },
   { nombre: 'Alteración del estado mental', descripcion: 'Contraindica relativamente la ventilación no invasiva por el riesgo de vómito y aspiración, y obliga a buscar la causa de la sumersion.' },
-  { nombre: 'Signos de trauma o zambullida', descripcion: 'Solo entonces se considera la inmovilización cervical, y nunca por delante de la via aérea. La lesión cervical en ahogados es rara (0.5% a 5%).' }
+  { nombre: 'Signos de trauma o zambullida', descripcion: 'Solo entonces se considera la inmovilización cervical, y nunca por delante de la vía aérea. La lesión cervical en ahogados es rara (0.5% a 5%).' }
 ];
 
 export const biopsia = null;
@@ -267,12 +267,12 @@ export const escalaCalc = {
 };
 
 export const compGroups = [
-  { title: 'En el agua y en la orilla', items: ['Rescate seguro y reanimación en el agua', 'Reanimación inicial: la via aérea primero'] },
+  { title: 'En el agua y en la orilla', items: ['Rescate seguro y reanimación en el agua', 'Reanimación inicial: la vía aérea primero'] },
   { title: 'En el hospital', items: ['Soporte respiratorio en el hospital', 'Lo que no hace falta: pruebas y tratamientos de rutina'] },
   { title: 'Decidir', items: ['Gravedad, pronóstico y cuando parar', 'Alta, observación y prevención'] }
 ];
 
-export const complicacionesIntro = 'Las dos primeras fichas son el agua y la orilla: rescatar sin añadir victimas y reanimar con la via aérea por delante, que es lo que distingue al ahogado de la parada cardiaca habitual. Las dos siguientes son el hospital: el pulmón se ventila como un SDRA, y buena parte de lo que se hacia por costumbre (analítica completa, corticoides, antibiótico empírico, Heimlich) no tiene respaldo. Las dos últimas son las decisiones: el pronóstico y cuando parar, y cuando puede irse a casa.';
+export const complicacionesIntro = 'Las dos primeras fichas son el agua y la orilla: rescatar sin añadir victimas y reanimar con la vía aérea por delante, que es lo que distingue al ahogado de la parada cardiaca habitual. Las dos siguientes son el hospital: el pulmón se ventila como un SDRA, y buena parte de lo que se hacia por costumbre (analítica completa, corticoides, antibiótico empírico, Heimlich) no tiene respaldo. Las dos últimas son las decisiones: el pronóstico y cuando parar, y cuando puede irse a casa.';
 
 export const categories = [
   { id: 'definicion', label: 'Definicion' },
@@ -287,7 +287,7 @@ export const categories = [
 export const arbol = {
   root: { title: 'AHOGAMIENTO', color: '#2f5f7a', target: 'definicion' },
   branches: [
-    { title: 'En el agua', sub: 'Rescate y via aérea', color: '#2f5f7a', target: 'complicaciones', leaves: [
+    { title: 'En el agua', sub: 'Rescate y vía aérea', color: '#2f5f7a', target: 'complicaciones', leaves: [
       { title: 'No entrar sin formación', sub: 'Alcanzar, lanzar, remar', color: '#2f5f7a', target: 'complicaciones' },
       { title: 'A-B-C', sub: 'Ventilar primero', color: '#8c2e2e', target: 'complicaciones' }
     ] },
@@ -324,7 +324,7 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">Las distinciones antiguas se creian relevantes para la fisiología, pero los datos de décadas muestran que <strong>no lo son</strong>: la via final común es la <strong>hipoxemia</strong> y la parada cardiorrespiratoria. Usar la definición estándar, inspirada en el estilo Utstein de la parada cardiaca, hace comparables los datos de clínicos, registros, investigadores y responsables de salud publica. Y su consecuencia práctica: no hay un tratamiento distinto para el agua dulce y para la salada.</div>`
+      <div class="figure-grade-box">Las distinciones antiguas se creian relevantes para la fisiología, pero los datos de décadas muestran que <strong>no lo son</strong>: la vía final común es la <strong>hipoxemia</strong> y la parada cardiorrespiratoria. Usar la definición estándar, inspirada en el estilo Utstein de la parada cardiaca, hace comparables los datos de clínicos, registros, investigadores y responsables de salud publica. Y su consecuencia práctica: no hay un tratamiento distinto para el agua dulce y para la salada.</div>`
   },
   'ahogamiento-szpilman': {
     titulo: 'Grados de gravedad y mortalidad',
@@ -336,7 +336,7 @@ export const figuras = {
           <tbody>
             <tr><td class="figure-org">0</td><td>Auscultación normal, sin tos</td><td>Pulso radial</td><td>0%</td></tr>
             <tr><td class="figure-org">1</td><td>Auscultación normal, con tos</td><td>Pulso radial</td><td>0%</td></tr>
-            <tr><td class="figure-org">2</td><td>Estertores, poca espuma en la via aérea</td><td>Pulso radial</td><td>0.6%</td></tr>
+            <tr><td class="figure-org">2</td><td>Estertores, poca espuma en la vía aérea</td><td>Pulso radial</td><td>0.6%</td></tr>
             <tr><td class="figure-org">3</td><td>Edema agudo de pulmón</td><td>Pulso radial</td><td>5.2%</td></tr>
             <tr><td class="figure-org">4</td><td>Edema agudo de pulmón</td><td><span class="figure-tag fail">Hipotensión</span></td><td>19%</td></tr>
             <tr><td class="figure-org">5</td><td>Parada respiratoria</td><td>Hipotensión</td><td>44%</td></tr>
@@ -357,7 +357,7 @@ export const figuras = {
             <tr><td class="figure-org">Usar el desfibrilador si esta disponible; no esta contraindicado en un entorno mojado</td><td>1A</td></tr>
             <tr><td class="figure-org">Sin antibiótico empírico; tratar la neumonía guiandose por cultivos</td><td>1A</td></tr>
             <tr><td class="figure-org"><span class="figure-tag fail">No</span> maniobra de Heimlich</td><td>1B</td></tr>
-            <tr><td class="figure-org">Via aérea y oxígeno como prioridad; modelo A-B-C</td><td>1C</td></tr>
+            <tr><td class="figure-org">Vía aérea y oxígeno como prioridad; modelo A-B-C</td><td>1C</td></tr>
             <tr><td class="figure-org">Ventilación mecánica según protocolos de SDRA</td><td>1C</td></tr>
             <tr><td class="figure-org">Sin corticoides de rutina</td><td>1C</td></tr>
             <tr><td class="figure-org">Ventilación no invasiva en el paciente alerta leve o moderado</td><td>2C</td></tr>

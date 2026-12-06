@@ -150,7 +150,7 @@ export const calculators = [
       if (r.prueba === 'vpp') s += '<br><span style="opacity:.75;">La variación de la presión de pulso solo es valida en el paciente ventilado, sin esfuerzos respiratorios, en ritmo sinusal y con volumen corriente suficiente. Fuera de esas condiciones no sirve.</span>';
       if (r.pvc) s += '<br><strong style="color:#8c3a34;">No se debe usar la presión venosa central para decidir si dar volumen:</strong> no predice la respuesta, como han mostrado de forma consistente los metaanálisis. Puede aportar información sobre congestión, pero no responde a esta pregunta.';
       if (r.sobrecarga) s += '<br><strong style="color:#8c3a34;">Hay signos de SOBRECARGA.</strong> Es una señal de parar el volumen con independencia de las pruebas dinámicas, y de plantear el paso a balance negativo en cuanto la perfusión lo permita.';
-      if (!r.vasopresor && r.noRespondedor) s += '<br><span style="opacity:.75;">Si persiste la hipotensión y el paciente no responde a volumen, corresponde iniciar NORADRENALINA sin esperar, incluso por via periférica con vigilancia mientras se canaliza una central.</span>';
+      if (!r.vasopresor && r.noRespondedor) s += '<br><span style="opacity:.75;">Si persiste la hipotensión y el paciente no responde a volumen, corresponde iniciar NORADRENALINA sin esperar, incluso por vía periférica con vigilancia mientras se canaliza una central.</span>';
       return s;
     },
     fragment: r => r.invalido ? 'valores no validos' : `índice de choque ${r.indice.toFixed(2)}${r.respondedor ? ', respondedor' : r.noRespondedor ? ', no respondedor' : ''}`

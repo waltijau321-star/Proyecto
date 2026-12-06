@@ -190,16 +190,16 @@ export const content = {
       algoritmo: ['Desconfiar del diagnóstico heredado', 'No cerrar el caso con un único dato', 'Buscar activamente lo que contradice la hipótesis', 'Descartar lo peor antes que lo probable', 'Si no se avanza, parar y reevaluar']
     },
     {
-      nombre: 'Via biliar y páncreas: los cuadros con criterios',
+      nombre: 'Vía biliar y páncreas: los cuadros con criterios',
       color: '#3f6b52',
       definicion: 'Colecistitis, colangitis y pancreatitis agudas, tres causas frecuentes de abdomen agudo que cuentan con criterios diagnósticos o recomendaciones de manejo propios.',
-      fisiopatologia: 'La obstrucción del cístico produce la colecistitis; la obstrucción de la via biliar con infección produce la colangitis, que puede progresar a sepsis; la pancreatitis es una inflamación que puede ser leve o necrotizante.',
+      fisiopatologia: 'La obstrucción del cístico produce la colecistitis; la obstrucción de la vía biliar con infección produce la colangitis, que puede progresar a sepsis; la pancreatitis es una inflamación que puede ser leve o necrotizante.',
       epidemiologia: 'La triada de Charcot, clásica para la colangitis, solo aparecio en el 21% al 26% de los pacientes en series multicentricas recientes. El signo de Murphy tuvo una sensibilidad del 20.5% en la validación de los criterios de colecistitis.',
       factores_riesgo: ['Litiasis biliar', 'Procedimientos biliares previos', 'Prótesis biliar', 'Consumo de alcohol en la pancreatitis', 'Edad avanzada en la colangitis grave'],
       clinica: 'Colecistitis: dolor en hipocondrio derecho, Murphy, fiebre. Colangitis: fiebre o escalofríos, ictericia, dolor. Pancreatitis: dolor epigástrico con elevación de enzimas pancreáticas.',
       criterios_dx: 'Colecistitis (Tokio 2018): sospecha con un signo local y uno sistémico; definitiva si además hay imagen característica. Colangitis (Tokio 2018): sospecha con inflamación sistémica más colestasis o imagen; definitiva con los tres.',
       laboratorio: 'Leucocitos, proteína C reactiva, bilirrubina, enzimas hepáticas, lipasa, creatinina, INR y plaquetas.',
-      imagen: 'Ecografía para la via biliar. Tomografía si hay dudas o complicaciones.',
+      imagen: 'Ecografía para la vía biliar. Tomografía si hay dudas o complicaciones.',
       complementarios: 'Graduar la gravedad con los criterios de Tokio, que comparten la definición de grado III por disfunción de órgano.',
       dx_diferencial: 'La colecistitis da falsos positivos en los criterios de colangitis cuando se incluye el dolor abdominal: por eso Tokio excluyo el dolor de los criterios.',
       tx_medico: 'Pancreatitis (AGA 2018): fluidoterapia guiada por objetivos, sin hidroxietil almidón; nutrición oral precoz, en las primeras 24 horas, según tolerancia, mejor que el ayuno; nutrición enteral mejor que parenteral si no puede comer.',
@@ -239,7 +239,7 @@ export const compCites = {
   'El paciente mayor y el inmunodeprimido': { clinica: [1, 3], imagen: [1], epidemiologia: [1], laboratorio: [1], tx_farmacologico: [1] },
   'Consulta quirúrgica precoz y control del foco': { epidemiologia: [1], tx_medico: [1], pronostico: [1], laboratorio: [1], tx_farmacologico: [1] },
   'Sesgos cognitivos: frenar a tiempo': { clinica: [1], laboratorio: [1], tx_medico: [1] },
-  'Via biliar y páncreas: los cuadros con criterios': { criterios_dx: [2, 3], epidemiologia: [2, 3], tx_medico: [4], tx_farmacologico: [3, 4], tx_intervencionista: [3, 4], laboratorio: [2, 3, 4] }
+  'Vía biliar y páncreas: los cuadros con criterios': { criterios_dx: [2, 3], epidemiologia: [2, 3], tx_medico: [4], tx_farmacologico: [3, 4], tx_intervencionista: [3, 4], laboratorio: [2, 3, 4] }
 };
 
 export const estigmasTitulo = 'Lo que hay que buscar en la exploración';
@@ -273,7 +273,7 @@ export const escalaCalc = {
 export const compGroups = [
   { title: 'Lo que se hace al llegar', items: ['Analgesia precoz: no enmascara el diagnóstico', 'Imagen: tomografía con contraste y sin esperas'] },
   { title: 'A quien y cuando', items: ['El paciente mayor y el inmunodeprimido', 'Consulta quirúrgica precoz y control del foco'] },
-  { title: 'Como se razona', items: ['Sesgos cognitivos: frenar a tiempo', 'Via biliar y páncreas: los cuadros con criterios'] }
+  { title: 'Como se razona', items: ['Sesgos cognitivos: frenar a tiempo', 'Vía biliar y páncreas: los cuadros con criterios'] }
 ];
 
 export const complicacionesIntro = 'Las dos primeras fichas son lo que se hace al llegar el paciente, y las dos contradicen hábitos arraigados: la analgesia no enmascara el diagnóstico, y la tomografía sin contraste o esperando el informe cuesta caro. Las dos siguientes son a quien hay que mirar con más cuidado y cuando hay que llamar al cirujano. La quinta es el error que no depende de ninguna prueba: los sesgos. Y la última reúne los cuadros biliares y pancreáticos que tienen criterios propios.';

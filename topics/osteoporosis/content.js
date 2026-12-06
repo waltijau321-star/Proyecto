@@ -48,7 +48,7 @@ const remodeladoHtml = `
     </div>
     <div style="flex:1;min-width:250px;border:1px solid #3f6b52;border-radius:8px;padding:7px 10px;background:#3f6b5210;">
       <div style="font-weight:700;color:#3f6b52;margin-bottom:3px;">Osteoblasto: forma hueso</div>
-      <div style="color:var(--ink-dim);">La via <strong>Wnt</strong> impulsa la diferenciación y la actividad del osteoblasto. El osteocito, atrapado en la matriz, la frena secretando <strong>esclerostina</strong>: es el freno fisiológico de la formación ósea. La <strong>parathormona</strong> administrada de forma intermitente, al contrario que la elevada de forma continua, estimula la formación.</div>
+      <div style="color:var(--ink-dim);">La vía <strong>Wnt</strong> impulsa la diferenciación y la actividad del osteoblasto. El osteocito, atrapado en la matriz, la frena secretando <strong>esclerostina</strong>: es el freno fisiológico de la formación ósea. La <strong>parathormona</strong> administrada de forma intermitente, al contrario que la elevada de forma continua, estimula la formación.</div>
       <div style="margin-top:5px;padding:4px 7px;border:1px solid #3f6b52;border-radius:6px;background:var(--panel2);"><strong style="color:#3f6b52;">Aquí actuan los anabólicos:</strong> la <strong>teriparatida</strong> y la <strong>abaloparatida</strong> imitan el pulso de parathormona, y el <strong>romosozumab</strong> bloquea la esclerostina (quita el freno) y además reduce algo la resorción.</div>
     </div>
   </div>

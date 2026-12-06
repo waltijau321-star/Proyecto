@@ -82,7 +82,7 @@ export const calculators = [
       if (r.previas >= 2) {
         s += '<br><span style="opacity:.85;">Si no hay respuesta pese a dosis repetidas y suero intravenoso, el siguiente paso es la adrenalina en <strong>perfusión</strong> en un entorno monitorizado, no un bolo intravenoso.</span>';
       }
-      s += '<br><span style="opacity:.75;">Muslo antes que deltoides y que via subcutánea: en voluntarios alcanza concentraciones más altas y su efecto máximo en unos 10 minutos. No existe contraindicación absoluta para la adrenalina en la anafilaxia.</span>';
+      s += '<br><span style="opacity:.75;">Muslo antes que deltoides y que vía subcutánea: en voluntarios alcanza concentraciones más altas y su efecto máximo en unos 10 minutos. No existe contraindicación absoluta para la adrenalina en la anafilaxia.</span>';
       return s;
     },
     fragment: r => `adrenalina ${r.mg} mg intramuscular en el muslo, repetible cada 5 a 15 min`

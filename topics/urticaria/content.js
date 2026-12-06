@@ -69,9 +69,9 @@ export const content = {
       nombre: 'Urticaria aguda: reconocerla y no sobreestudiarla',
       color: '#b05a2e',
       definicion: 'Habones, angioedema o ambos de menos de seis semanas de evolución. Es la forma más frecuente y la que más pruebas innecesarias genera.',
-      fisiopatologia: 'El mastocito cutáneo se degranula y libera histamina y otros mediadores, que producen vasodilatación, aumento de la permeabilidad capilar (el habón) y estimulación de terminaciones nerviosas (el picor). El desencadenante más frecuente en el adulto es una INFECCIÓN, normalmente virica de via respiratoria alta; después los fármacos. La alergia alimentaria verdadera es una causa mucho menos frecuente de lo que el paciente y el médico suponen.',
+      fisiopatologia: 'El mastocito cutáneo se degranula y libera histamina y otros mediadores, que producen vasodilatación, aumento de la permeabilidad capilar (el habón) y estimulación de terminaciones nerviosas (el picor). El desencadenante más frecuente en el adulto es una INFECCIÓN, normalmente virica de vía respiratoria alta; después los fármacos. La alergia alimentaria verdadera es una causa mucho menos frecuente de lo que el paciente y el médico suponen.',
       epidemiologia: 'La prevalencia a lo largo de la vida de la urticaria aguda se estima en torno al 20%, es decir, uno de cada cinco la tendra alguna vez. La mayoría se resuelve en días o pocas semanas.',
-      factores_riesgo: ['Infección virica reciente de via respiratoria alta', 'Antibióticos, sobre todo betalactámicos', 'Antiinflamatorios no esteroideos', 'Contrastes yodados', 'Picaduras de himenopteros', 'Alimentos, con menos frecuencia de la que se cree', 'Atopia previa'],
+      factores_riesgo: ['Infección virica reciente de vía respiratoria alta', 'Antibióticos, sobre todo betalactámicos', 'Antiinflamatorios no esteroideos', 'Contrastes yodados', 'Picaduras de himenopteros', 'Alimentos, con menos frecuencia de la que se cree', 'Atopia previa'],
       clinica: 'Habones fugaces y migratorios que pican, con o sin angioedema. El paciente suele identificar un desencadenante en los días previos. Sin fiebre alta, sin artralgias y sin afectación del estado general salvo por el propio picor.',
       criterios_dx: 'CLÍNICO, por la historia y la exploración. Menos de seis semanas de evolución. No hace falta ninguna prueba de rutina.',
       laboratorio: 'Ninguno de rutina. Solo lo que la historia sugiera de forma concreta.',
@@ -81,19 +81,19 @@ export const content = {
       tx_medico: 'Antihistamínico de SEGUNDA generación a dosis estándar durante unas semanas, retirada del desencadenante si se identifica, y explicación de que suele resolverse. Evitar antiinflamatorios no esteroideos mientras dure el brote, porque agravan la urticaria por un mecanismo distinto del alérgico.',
       tx_farmacologico: 'Bilastina, cetirizina, desloratadina, ebastina, fexofenadina, levocetirizina, loratadina, mizolastina o rupatadina. Un ciclo CORTO de corticoide oral puede plantearse en un brote intenso, pero no es parte del tratamiento de fondo ni se debe prolongar. Los antihistamínicos de PRIMERA generación se desaconsejan.',
       tx_intervencionista: 'No aplica. Si hay anafilaxia, adrenalina intramuscular en el muslo, que es otro cuadro y otro tema.',
-      criterios_uci: 'Solo si evoluciona a anafilaxia con compromiso de via aérea o inestabilidad hemodinámica.',
+      criterios_uci: 'Solo si evoluciona a anafilaxia con compromiso de vía aérea o inestabilidad hemodinámica.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'No suele requerir ingreso. Si el paciente esta ingresado, revisar la medicación como primera sospecha.',
       seguimiento_ambulatorio: 'Reevaluar a las seis semanas: si persiste, ya es crónica y cambia el planteamiento. Explicar las banderas rojas por escrito.',
       pronostico: 'Excelente. La mayoría se resuelve sola. Una minoría pasa a crónica.',
-      algoritmo: ['Confirmar que son habones fugaces de menos de 24 horas', 'Descartar anafilaxia: via aérea, digestivo, tensión', 'Buscar desencadenante en la historia, sobre todo infección y fármacos', 'NO pedir bateria de pruebas', 'Antihistamínico de segunda generación a dosis estándar', 'Reevaluar a las seis semanas']
+      algoritmo: ['Confirmar que son habones fugaces de menos de 24 horas', 'Descartar anafilaxia: vía aérea, digestivo, tensión', 'Buscar desencadenante en la historia, sobre todo infección y fármacos', 'NO pedir bateria de pruebas', 'Antihistamínico de segunda generación a dosis estándar', 'Reevaluar a las seis semanas']
     },
     {
       nombre: 'Urticaria crónica espontánea',
       color: '#8c3a34',
       definicion: 'Habones, angioedema o ambos durante seis semanas o más, sin desencadenante externo identificable que los reproduzca.',
-      fisiopatologia: 'El mastocito se activa sin estímulo externo. En una parte importante de los pacientes hay un mecanismo AUTOINMUNITARIO: autoanticuerpos que activan al mastocito directamente (contra el receptor de la inmunoglobulina E) o autoanticuerpos de tipo inmunoglobulina E dirigidos contra autoantigenos. Esa doble via explica por que el omalizumab, que baja la inmunoglobulina E libre y desensibiliza al mastocito, funciona en muchos de ellos, y por que en otros hace falta un inmunosupresor.',
+      fisiopatologia: 'El mastocito se activa sin estímulo externo. En una parte importante de los pacientes hay un mecanismo AUTOINMUNITARIO: autoanticuerpos que activan al mastocito directamente (contra el receptor de la inmunoglobulina E) o autoanticuerpos de tipo inmunoglobulina E dirigidos contra autoantigenos. Esa doble vía explica por que el omalizumab, que baja la inmunoglobulina E libre y desensibiliza al mastocito, funciona en muchos de ellos, y por que en otros hace falta un inmunosupresor.',
       epidemiologia: 'Mucho menos frecuente que la aguda, pero mucho más incapacitante: dura años, altera el sueño y el rendimiento, y tiene un impacto en la calidad de vida comparable al de una cardiopatía isquémica. Predomina en mujeres de edad media.',
       factores_riesgo: ['Sexo femenino', 'Enfermedad tiroidea autoinmune', 'Otras enfermedades autoinmunes', 'Estrés psicológico, que la agrava aunque no la cause', 'Antiinflamatorios no esteroideos, que agravan hasta un tercio de los casos'],
       clinica: 'Brotes de habones casi diarios, con o sin angioedema, que empeoran por la tarde y por la noche y alteran el sueño. El paciente suele llegar convencido de que es alergia a algo y con una lista larga de alimentos retirados sin beneficio.',
@@ -141,25 +141,25 @@ export const content = {
       nombre: 'Angioedema: con habones y sin habones',
       color: '#5a4a8c',
       definicion: 'Edema súbito, profundo y bien delimitado de dermis profunda, tejido subcutáneo o mucosas. La pregunta que lo ordena todo es si se acompaña de habones o no.',
-      fisiopatologia: 'Hay dos mecanismos y distinguirlos cambia el tratamiento por completo. El angioedema HISTAMINERGICO acompaña a la urticaria, responde a antihistamínicos y adrenalina, y suele cursar con habones. El angioedema por BRADICININA (hereditario por déficit o disfunción del inhibidor de C1, o adquirido por inhibidores de la enzima convertidora de angiotensina) NO responde a antihistamínicos, corticoides ni adrenalina, y necesita fármacos dirigidos contra la via de la bradicinina.',
+      fisiopatologia: 'Hay dos mecanismos y distinguirlos cambia el tratamiento por completo. El angioedema HISTAMINERGICO acompaña a la urticaria, responde a antihistamínicos y adrenalina, y suele cursar con habones. El angioedema por BRADICININA (hereditario por déficit o disfunción del inhibidor de C1, o adquirido por inhibidores de la enzima convertidora de angiotensina) NO responde a antihistamínicos, corticoides ni adrenalina, y necesita fármacos dirigidos contra la vía de la bradicinina.',
       epidemiologia: 'El angioedema acompaña a los habones en una proporción importante de las urticarias crónicas. El inducido por inhibidores de la enzima convertidora puede aparecer tras años de tratamiento sin incidencias, lo que hace que se pase por alto con frecuencia.',
       factores_riesgo: ['Tratamiento con inhibidores de la enzima convertidora de angiotensina', 'Antecedente familiar de angioedema', 'Antiinflamatorios no esteroideos', 'Traumatismo o cirugía, sobre todo dental, en el hereditario', 'Estrés y cambios hormonales'],
-      clinica: 'Tumefacción asimétrica de párpados, labios, lengua, manos, pies o genitales, que TENSA o duele más de lo que pica, y que tarda hasta 72 horas en resolverse. El compromiso de lengua, suelo de boca o laringe es una urgencia de via aérea. En el hereditario son frecuentes las crisis de dolor abdominal por edema de la pared intestinal, que simulan un abdomen agudo y llevan a laparotomías innecesarias.',
+      clinica: 'Tumefacción asimétrica de párpados, labios, lengua, manos, pies o genitales, que TENSA o duele más de lo que pica, y que tarda hasta 72 horas en resolverse. El compromiso de lengua, suelo de boca o laringe es una urgencia de vía aérea. En el hereditario son frecuentes las crisis de dolor abdominal por edema de la pared intestinal, que simulan un abdomen agudo y llevan a laparotomías innecesarias.',
       criterios_dx: 'Clínico. La clave esta en la anamnesis: presencia o no de habones, respuesta o no a antihistamínicos, medicación actual y antecedentes familiares.',
       laboratorio: 'Si hay angioedema SIN habones que no responde a antihistamínicos: C4 y cuantificación y función del inhibidor de C1. Un C4 bajo es la primera pista del hereditario.',
       imagen: 'Ecografía o tomografía abdominal solo si hay dolor abdominal en el que se sospecha edema de pared intestinal.',
       complementarios: 'Escala de actividad del angioedema, porque el UAS7 no lo mide. Revisión estructurada de la medicación.',
       dx_diferencial: 'Celulitis facial, dermatitis de contacto, síndrome de la vena cava superior, edema por hipoalbuminemia, linfedema y anafilaxia.',
-      tx_medico: 'Lo primero es asegurar la VIA AÉREA si hay afectación de lengua o laringe. Después, separar los dos mecanismos: histaminergico o por bradicinina. Y RETIRAR el inhibidor de la enzima convertidora si lo toma, sin reintroducirlo nunca.',
+      tx_medico: 'Lo primero es asegurar la VÍA AÉREA si hay afectación de lengua o laringe. Después, separar los dos mecanismos: histaminergico o por bradicinina. Y RETIRAR el inhibidor de la enzima convertidora si lo toma, sin reintroducirlo nunca.',
       tx_farmacologico: 'Histaminergico: el mismo algoritmo de la urticaria, y adrenalina intramuscular si hay anafilaxia. Por bradicinina: NO responde a antihistamínicos, corticoides ni adrenalina; se emplean el concentrado de inhibidor de C1, el antagonista del receptor de bradicinina y los inhibidores de calicreina, según disponibilidad.',
-      tx_intervencionista: 'Intubación o via aérea quirúrgica si hay compromiso laríngeo. Conviene anticiparse: la via aérea se asegura ANTES de que el edema la haga imposible.',
+      tx_intervencionista: 'Intubación o vía aérea quirúrgica si hay compromiso laríngeo. Conviene anticiparse: la vía aérea se asegura ANTES de que el edema la haga imposible.',
       criterios_uci: 'Afectación de lengua, suelo de boca o laringe, estridor, disfonia o dificultad para tragar saliva.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
-      seguimiento_hospitalario: 'Observación prolongada tras un episodio con afectación de via aérea. Revisión de toda la medicación antes del alta.',
+      seguimiento_hospitalario: 'Observación prolongada tras un episodio con afectación de vía aérea. Revisión de toda la medicación antes del alta.',
       seguimiento_ambulatorio: 'Plan escrito de actuacion. En el hereditario, profilaxis a largo plazo y cobertura antes de procedimientos dentales o cirugía.',
       pronostico: 'Bueno si se identifica el mecanismo. El riesgo vital esta en el episodio laríngeo y en confundir el mecanismo por bradicinina con una alergia.',
-      algoritmo: ['Asegurar la via aérea si hay afectación laringea', '¿Hay habones? Si los hay, es via histaminergica', 'Revisar si toma un inhibidor de la enzima convertidora y retirarlo', 'Sin habones y sin respuesta a antihistamínico: pedir C4', 'Tratar según el mecanismo, no según el aspecto', 'Plan escrito y profilaxis si es hereditario']
+      algoritmo: ['Asegurar la vía aérea si hay afectación laringea', '¿Hay habones? Si los hay, es vía histaminergica', 'Revisar si toma un inhibidor de la enzima convertidora y retirarlo', 'Sin habones y sin respuesta a antihistamínico: pedir C4', 'Tratar según el mecanismo, no según el aspecto', 'Plan escrito y profilaxis si es hereditario']
     },
     {
       nombre: 'Lo que parece urticaria y no lo es',
@@ -211,16 +211,16 @@ export const content = {
     }
   ],
   seguimiento_intrahospitalario: {
-    intro: 'La urticaria rara vez ingresa por sí misma. El internista se la encuentra de tres formas: como reacción a un fármaco del propio ingreso, como angioedema con riesgo de via aérea, o como pista de otra enfermedad.',
+    intro: 'La urticaria rara vez ingresa por sí misma. El internista se la encuentra de tres formas: como reacción a un fármaco del propio ingreso, como angioedema con riesgo de vía aérea, o como pista de otra enfermedad.',
     parametros: [
       'Ante habones en un paciente ingresado, lo primero es la hoja de medicación: betalactámicos, antiinflamatorios no esteroideos y contrastes yodados encabezan la lista.',
-      'Separar urticaria de ANAFILAXIA en cada episodio: via aérea, broncoespasmo, síntomas digestivos e hipotensión. La anafilaxia se trata con adrenalina intramuscular, no con antihistamínico.',
-      'Angioedema de lengua o laringe: asegurar la via aérea antes de que el edema la haga imposible, y comprobar si toma un inhibidor de la enzima convertidora.',
+      'Separar urticaria de ANAFILAXIA en cada episodio: vía aérea, broncoespasmo, síntomas digestivos e hipotensión. La anafilaxia se trata con adrenalina intramuscular, no con antihistamínico.',
+      'Angioedema de lengua o laringe: asegurar la vía aérea antes de que el edema la haga imposible, y comprobar si toma un inhibidor de la enzima convertidora.',
       'No prolongar el corticoide sistémico: no es tratamiento de fondo de la urticaria y su retirada puede producir rebote.',
       'Si hay fiebre, artralgias o reactantes altos de forma mantenida, no es una urticaria común: buscar otra cosa.',
       'Antes del alta, dejar por escrito las banderas rojas y el plan de tratamiento, porque el seguimiento de esta enfermedad es ambulatorio y prolongado.'
     ],
-    criterios_uci_general: 'Angioedema con compromiso de via aérea, anafilaxia con inestabilidad o reacción sistémica grave tras exposición masiva al frío.',
+    criterios_uci_general: 'Angioedema con compromiso de vía aérea, anafilaxia con inestabilidad o reacción sistémica grave tras exposición masiva al frío.',
     criterios_tips_general: 'No aplica en urticaria.',
     criterios_trasplante_general: 'No aplica en urticaria.',
     prevencion: 'Evitar los antiinflamatorios no esteroideos mientras la enfermedad este activa, retirar de forma definitiva el inhibidor de la enzima convertidora en quien ha tenido angioedema, evitar dietas restrictivas sin fundamento, y en la urticaria por frío advertir del riesgo de la inmersion en agua fría.'
@@ -313,7 +313,7 @@ export const arbol = {
     ] },
     { title: 'Angioedema', sub: '¿Hay habones?', color: '#5a4a8c', target: 'complicaciones', leaves: [
       { title: 'Con habones', sub: 'Histaminergico &middot; antihistamínico', color: '#5a4a8c', target: 'complicaciones' },
-      { title: 'Sin habones', sub: 'Bradicinina &middot; C4 y via propia', color: '#7a4363', target: 'complicaciones' }
+      { title: 'Sin habones', sub: 'Bradicinina &middot; C4 y vía propia', color: '#7a4363', target: 'complicaciones' }
     ] }
   ]
 };

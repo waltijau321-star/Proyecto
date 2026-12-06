@@ -30,7 +30,7 @@ export const calculators = [
     },
     format(r) {
       if (r.cuadro === 'neumonitis') {
-        return `<strong>Orienta a NEUMONITIS química</strong> (${r.a} rasgos frente a ${r.b}).<br>Aspirar la via aérea, intubar si no la protege, soporte respiratorio. <strong>Sin antibiótico profiláctico</strong> ni corticoides; reevaluar a las 48 horas.<br><span style="opacity:.75;">La fiebre, la leucocitosis y el infiltrado de las primeras horas pueden ser solo inflamatorios.</span>`;
+        return `<strong>Orienta a NEUMONITIS química</strong> (${r.a} rasgos frente a ${r.b}).<br>Aspirar la vía aérea, intubar si no la protege, soporte respiratorio. <strong>Sin antibiótico profiláctico</strong> ni corticoides; reevaluar a las 48 horas.<br><span style="opacity:.75;">La fiebre, la leucocitosis y el infiltrado de las primeras horas pueden ser solo inflamatorios.</span>`;
       }
       if (r.cuadro === 'neumonia') {
         return `<strong>Orienta a NEUMONÍA por aspiración</strong> (${r.b} rasgos frente a ${r.a}).<br><strong>Antibiótico indicado</strong>, con cobertura de gramnegativos según el lugar de adquisición; sin anaerobios de rutina salvo absceso, empiema, periodontitis grave o esputo putrido. Valorar la deglución.<br><span style="opacity:.75;">El diagnóstico se infiere: la aspiración casi nunca se presencia.</span>`;
@@ -129,7 +129,7 @@ export const calculators = [
       { name: 'horas', id: 'asp-d1', type: 'number', step: '0.5', label: 'Horas desde la extubación', placeholder: 'ej. 4', row: true },
       { name: 'duracion', id: 'asp-d2', required: false, type: 'number', step: '1', label: 'Horas que estuvo intubado', placeholder: 'ej. 72', row: true },
       { name: 'traumatica', id: 'asp-d3', type: 'checkbox', label: 'Intubación traumática' },
-      { name: 'anatomia', id: 'asp-d4', type: 'checkbox', label: 'Alteraciones anatómicas o funcionales de la via aérea superior' },
+      { name: 'anatomia', id: 'asp-d4', type: 'checkbox', label: 'Alteraciones anatómicas o funcionales de la vía aérea superior' },
       { name: 'tos', id: 'asp-d5', type: 'checkbox', label: 'Tos o voz húmeda con la ingesta' }
     ],
     compute(v) {
@@ -146,7 +146,7 @@ export const calculators = [
       if (r.fase === 'ayuno') s = `<strong>Nada por boca todavía</strong>: faltan ${Math.ceil(6 - r.h)} horas para cumplir las 6 que propone Marik, por si hubiera que reintubar.`;
       else if (r.fase === 'pure-blanda') s = '<strong>Dieta de pure y después blanda</strong>, durante al menos 48 horas.';
       else s = '<strong>Puede avanzarse la dieta</strong> si tolera: la disfunción de la deglución tras la intubación suele resolverse en 48 horas.';
-      if (r.formal) s += '<br><strong style="color:#8c3a34;">Valoración formal de la deglución</strong> antes de avanzar: intubación traumática, alteraciones de la via aérea superior o signos de aspiración con la ingesta.';
+      if (r.formal) s += '<br><strong style="color:#8c3a34;">Valoración formal de la deglución</strong> antes de avanzar: intubación traumática, alteraciones de la vía aérea superior o signos de aspiración con la ingesta.';
       if (r.dur !== null && r.dur >= 24) s += '<br><span style="opacity:.85;">La alteración del reflejo deglutorio se detecta incluso tras 24 horas de intubación.</span>';
       s += '<br><span style="opacity:.75;">Tras la extubación se suman los sedantes residuales, la sonda y la disfunción laringea: es el momento de mayor riesgo de aspiración.</span>';
       return s;
