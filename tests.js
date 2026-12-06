@@ -4764,7 +4764,10 @@ async function run() {
   // EULAR 2024 de LES, los criterios EULAR/ACR 2019, la KDIGO 2021 de nefritis lupica, la EULAR 2017
   // de salud de la mujer o la EULAR 2019 de SAF (el laboratorio del dano por glucocorticoides y el de
   // la toxicidad de la ciclofosfamida son "No aplica.").
-  const ATRIB_TOTAL_MINIMO = 2447;
+  // 06/12/2026: +45 al nacer `equilibrio-acido-base`, a cero huecos: 15 fichas citadas contra Berend
+  // 2018, la guia francesa de acidosis metabolica (Jung 2019), Do 2022, Palmer 2021, Kraut y Mullins
+  // 2018, Palmer y Clegg 2020, la ADA/EASD 2024, la SSC 2026, la ERS/ATS 2017 de VNI o la KDIGO 2024.
+  const ATRIB_TOTAL_MINIMO = 2492;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -4988,7 +4991,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['lupus-eritematoso-sistemico', 'hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',

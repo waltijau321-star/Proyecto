@@ -955,6 +955,14 @@ export const registry = [
       import('./lupus-eritematoso-sistemico/calculators.js'),
       import('./lupus-eritematoso-sistemico/study.js')
     ])
+  },
+  {
+    id: 'equilibrio-acido-base', titulo: 'Equilibrio ácido-base y gasometría', accent: '#2d6b5c', preguntas: 40,
+    load: () => Promise.all([
+      import('./equilibrio-acido-base/content.js'),
+      import('./equilibrio-acido-base/calculators.js'),
+      import('./equilibrio-acido-base/study.js')
+    ])
   }
 ];
 
