@@ -6,6 +6,7 @@ import { farmacos, grupos as farmacoGrupos, CONDUCTAS } from '../protocols/vpo-f
 import { openModalShell } from './calculators.js';
 import { ACCENT, FARMACOS_KEY } from './vpo-estado.js';
 import { listaMarcable, bloqueHTML } from './vpo-listas.js';
+import { registrarUsoDe } from './herramientas.js';
 
 const byId = id => farmacos.find(f => f.id === id);
 export const conducta = f => CONDUCTAS[f.conducta] || CONDUCTAS.individualizar;
@@ -44,6 +45,7 @@ function evidenciaHTML(nivel) {
 export function abrirFarmaco(id) {
   const f = byId(id);
   if (!f) return;
+  registrarUsoDe('vpo:farmaco:' + id, f.farmaco);
   const g = farmacoGrupos.find(x => x.id === f.grupo) || { accent: ACCENT, label: '' };
   const c = conducta(f);
   const riesgos = [

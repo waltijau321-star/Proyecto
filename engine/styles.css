@@ -806,6 +806,64 @@ footer{text-align:center; padding:50px 20px 70px; color:var(--ink-faint); font-s
   .home-study-col + .home-study-col{border-left:none; border-top:1px solid var(--line); padding-left:0; padding-top:16px;}
 }
 
+/* "Tus herramientas" (engine/herramientas-vista.js): al final de "Repasa y practica", que en
+   computadora es el hueco que deja la tarjeta de progreso, mas alta. */
+.home-tools{border-top:1px solid var(--line); padding-top:16px;}
+.ht-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;}
+.ht-head .home-study-col-title{margin:0;}
+.ht-btn{
+  font-family:'Source Sans 3',sans-serif; font-size:12px; font-weight:600; padding:6px 12px; min-height:30px;
+  border-radius:var(--radius); border:1px solid var(--line); background:transparent; color:var(--ink-dim); cursor:pointer;
+}
+.ht-btn:hover{border-color:var(--shell); color:var(--shell);}
+.ht-btn-fuerte{background:var(--shell-soft); border-color:transparent; color:var(--shell);}
+.ht-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
+.ht-tile{
+  display:flex; flex-direction:column; justify-content:center; gap:3px; min-height:60px; padding:10px 12px;
+  text-align:left; font-family:'Source Sans 3',sans-serif; color:var(--ink);
+  background:var(--panel); border:1px solid var(--line); border-radius:10px;
+}
+button.ht-tile{cursor:pointer;}
+button.ht-tile:hover{border-color:var(--shell);}
+/* La etiqueta cabe en dos lineas: en un telefono, "Calculadora · Enfermedad tromboembolica" en
+   una sola se cortaba justo en el nombre del tema, que es lo que distingue dos MELD o dos Wells. */
+.ht-tag{
+  font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-label);
+  line-height:1.3; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+}
+.ht-nombre{font-size:14.5px; font-weight:600; line-height:1.25; overflow-wrap:anywhere;}
+.ht-agregar{flex-direction:row; align-items:center; justify-content:center; gap:6px; background:transparent; border-style:dashed; color:var(--ink-dim); font-size:13px; font-weight:600;}
+.ht-agregar:hover{color:var(--shell);}
+.ht-ctl{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
+.ht-ctl button{
+  min-width:32px; height:32px; padding:0; border:1px solid var(--line); border-radius:8px; background:transparent;
+  color:var(--ink-dim); font-size:14px; cursor:pointer;
+}
+.ht-ctl button:hover{border-color:var(--shell); color:var(--shell);}
+.ht-nota{font-size:13px; color:var(--ink-faint); margin:10px 0 0;}
+.ht-sug{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; margin-top:12px;
+  padding:10px 12px; border-radius:10px; background:var(--shell-soft); color:var(--ink-dim); font-size:13.5px;
+}
+.ht-sug strong{color:var(--ink);}
+.ht-sug-botones{display:flex; gap:8px;}
+.ht-sug .ht-btn{background:var(--panel);}
+/* El buscador de "Agregar herramienta", dentro del modal compartido */
+.ht-buscar{
+  width:100%; margin:6px 0 0; padding:10px 12px; font-size:15px; font-family:'Source Sans 3',sans-serif;
+  color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+}
+.ht-estado:empty{display:none;}
+.ht-estado{color:var(--shell);}
+.ht-res-lista{list-style:none; margin:8px 0 0; padding:0;}
+.ht-res{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--line);}
+.ht-res-texto{min-width:0;}
+.ht-res-nombre{display:block; font-weight:600; color:var(--ink);}
+.ht-res-donde{display:block; font-size:12.5px; color:var(--ink-faint);}
+.ht-ya{flex:none; font-size:12px; font-weight:600; color:var(--prog-ok); white-space:nowrap;}
+.ht-res .ht-btn{flex:none;}
+.ht-aviso{color:var(--ink-dim);}
+
 .exam-summary-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
 
 /* Resumen de lo fallado al cerrar el examen simulado, agrupado por tema. */

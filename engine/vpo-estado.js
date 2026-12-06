@@ -23,8 +23,10 @@ export const ESTUDIOS_KEY = 'rm:vpo:estudios';
 export const ESCALAS_KEY = 'rm:vpo:escalas';
 
 // El motor de calculadoras consume la forma { meta, calculators, combinedNote } de un tema.
-// VPO no es un tema, así que se le pasa este objeto sintético con el acento del área.
-export const calcTopic = { meta: { accent: ACCENT }, calculators, combinedNote };
+// VPO no es un tema, así que se le pasa este objeto sintético con el acento del área. El `id`
+// no es de ningún tema del registro: solo le dice al motor que una escala abierta con este
+// contexto se cuenta como herramienta de VPO (ver contarUso en engine/calculators.js).
+export const calcTopic = { meta: { accent: ACCENT, id: 'vpo' }, calculators, combinedNote };
 
 /* ---------- Pestaña activa y repintado cruzado ---------- */
 

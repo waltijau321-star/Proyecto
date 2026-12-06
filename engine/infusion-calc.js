@@ -7,6 +7,8 @@
 // Vasopresina es la excepción: se dosifica en U/min de forma FIJA, sin ajustar por peso; el peso
 // es opcional y solo se usa para mostrar, como dato informativo, el equivalente en U/kg/min.
 
+import { registrarUsoDe } from './herramientas.js';
+
 const DRUGS = {
   norepinefrina: {
     label: 'Norepinefrina (Noradrenalina)', unit: 'mcg/kg/min', weightBased: true, perMin: true,
@@ -82,6 +84,8 @@ const DRUGS = {
 let ROOT = null;
 
 export function openInfusionCalc() {
+  // Se apunta en "Tus herramientas" de Inicio, de donde salen sus sugerencias.
+  registrarUsoDe('goteo', 'Velocidad de infusión');
   const modal = document.getElementById('modal');
   modal.style.setProperty('--modal-accent', '#3d5a73');
   ROOT = modal;

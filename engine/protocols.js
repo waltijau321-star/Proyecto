@@ -4,6 +4,7 @@
 
 import { protocols } from '../protocols/protocols.js';
 import { syncGet, syncSet } from './cloud-sync.js';
+import { registrarUsoDe } from './herramientas.js';
 
 let ROOT = null;
 function key(id) { return 'rm:proto:' + id; }
@@ -48,9 +49,12 @@ function theoryHTML(theory, accent) {
   return `<div class="proto-theory">${caveat}${intro}${points}${drugs}</div><hr class="proto-divider">`;
 }
 
-export function openProtocol(id) {
+// `contar: false` es para repintar el mismo protocolo (al reiniciar el checklist), que no es
+// volver a abrirlo: solo la apertura cuenta para las sugerencias de "Tus herramientas".
+export function openProtocol(id, { contar = true } = {}) {
   const p = protocols.find(x => x.id === id);
   if (!p) return;
+  if (contar) registrarUsoDe('proto:' + id, p.title);
   const st = loadState(id);
   let lastPhase = null;
   const rows = p.steps.map((s, i) => {
@@ -83,9 +87,10 @@ export function toggleStep(id, i, el) {
   saveState(id, st);
   el.classList.toggle('checked', !!st[i]);
 }
-function resetProtocol(id) { saveState(id, {}); openProtocol(id); }
+function resetProtocol(id) { saveState(id, {}); openProtocol(id, { contar: false }); }
 
-window.rmProtoOpen = openProtocol;
+// Se envuelve para que nadie pase un segundo argumento por accidente (un onclick, un forEach).
+window.rmProtoOpen = (id) => openProtocol(id);
 window.rmProtoToggle = toggleStep;
 window.rmProtoReset = resetProtocol;
 window.rmProtoBack = renderList;

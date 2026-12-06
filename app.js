@@ -4,7 +4,12 @@
 import { registry, loadTopic } from './topics/registry.js';
 import { temarioBlocks } from './topics/temario-index.js';
 import { mountStudy, setGlobalSearch, setGlobalSearchLoader, resetGlobalSearch, slugify } from './engine/study-view.js';
-import { setGeneralCalcs, mountAllCalculators } from './engine/calculators.js';
+import { setGeneralCalcs, mountAllCalculators, setCalcTopic, openCalc } from './engine/calculators.js';
+import { infoDeCalculadora, infoHerramienta, parseRef } from './engine/herramientas.js';
+import { calculators as vpoCalcs, combinedNote as vpoNota } from './protocols/vpo-calc.js';
+import { farmacos as vpoFarmacos } from './protocols/vpo-farmacos.js';
+import { estudios as vpoEstudios } from './protocols/vpo-estudios.js';
+import { farmacos as pediaFarmacos, indicaciones as pediaCuadros } from './protocols/pediatria-farmacos.js';
 import { generalCalculators } from './engine/general-calc.js';
 import { mountProtocols } from './engine/protocols.js';
 import { mountHome } from './engine/home.js';
@@ -76,6 +81,12 @@ function showSection(sec) {
   setChatSection(sec);
 
   if (sec === 'estudio' && currentTopic) {
+    // El boton "Calcular" de las escalas del tema abre contra el contexto activo del motor de
+    // calculadoras, y Calc, VPO y los atajos de Inicio lo reapuntan a otro sitio. mountStudy lo
+    // fija al cargar el tema, pero volver a Estudio sin recargarlo (el buscador, cuando el
+    // resultado es del mismo tema) no pasa por ahi: sin esto, el boton buscaba la escala en el
+    // ultimo contexto usado y no hacia nada.
+    setCalcTopic(currentTopic);
     document.getElementById('app-title').textContent = currentTopic.meta.titulo;
     document.getElementById('app-subtitle').textContent = currentTopic.meta.subtitulo || 'Medicina Interna';
   } else {
@@ -179,8 +190,132 @@ function mountHomeSection() {
       // delante y, si sigue cerrado, pinta cuantas preguntas faltan en vez de abrir el mazo.
       if (opciones.fichas && typeof window.openFlashcards === 'function') window.openFlashcards();
     },
-    navigateToSection: (sec) => showSection(sec)
+    navigateToSection: (sec) => showSection(sec),
+    herramientas: { abrir: abrirHerramienta, catalogo: catalogoHerramientas, disponible: herramientaDisponible }
   });
+}
+
+/* ---------- "Tus herramientas" de Inicio ----------
+   engine/herramientas.js guarda la lista y el conteo, y engine/herramientas-vista.js la pinta;
+   aqui vive lo que necesita conocer el registro, VPO, los protocolos y Pediatria: como se abre
+   cada referencia y que herramientas existen. */
+
+// Pediatria solo para quien ve la seccion: un atajo a una pestaña oculta no lleva a ningun sitio.
+function herramientaDisponible(ref) {
+  const p = parseRef(ref);
+  return !!p && (p.clase !== 'pedia' || esPediatra());
+}
+
+// Devuelve true si la abrio. false quiere decir que la referencia ya no existe (una calculadora
+// renombrada, un farmaco retirado) o que no esta disponible para esta persona, y Inicio ofrece
+// quitarla de la lista en vez de no hacer nada.
+async function abrirHerramienta(ref) {
+  const p = parseRef(ref);
+  if (!p || !herramientaDisponible(ref)) return false;
+  if (p.clase === 'goteo') { window.openInfusionCalc(); return true; }
+  if (p.clase === 'calc') {
+    // Las de VPO se abren en VPO, para que su resultado siga entrando en la nota del paciente.
+    if (p.ctx === 'vpo') {
+      const existe = p.key === 'notacombinada' ? !!vpoNota : vpoCalcs.some(c => c.key === p.key);
+      if (!existe) return false;
+      showSection('vpo');
+      window.rmVpoOpenCalc(p.key);
+      return true;
+    }
+    // Las demas se abren encima de Inicio, sin cambiar de seccion. El motor busca la key en el
+    // contexto activo y luego en las generales; para una general se le da un contexto vacio, o
+    // un tema con una escala de la misma key la taparia.
+    let topic;
+    if (p.ctx === 'general') {
+      if (!generalCalculators.some(c => c.key === p.key)) return false;
+      topic = { calculators: [], meta: {} };
+    } else {
+      if (!registry.some(t => t.id === p.ctx)) return false;
+      topic = await loadTopic(p.ctx);
+      const existe = topic && (p.key === 'notacombinada'
+        ? !!topic.combinedNote : (topic.calculators || []).some(c => c.key === p.key));
+      if (!existe) return false;
+    }
+    setCalcTopic(topic);
+    openCalc(p.key);
+    // Una calculadora suelta ya no consulta el contexto una vez abierta (mismo criterio que
+    // abrirEscalaDeTema en vpo-escalas.js), asi que se devuelve al tema activo enseguida. La nota
+    // combinada si lo consulta en cada recalculo: se deja, y showSection('estudio') lo repone.
+    if (p.key !== 'notacombinada' && currentTopic) setCalcTopic(currentTopic);
+    return true;
+  }
+  if (p.clase === 'vpo') {
+    if (p.que === 'farmaco' && !vpoFarmacos.some(f => f.id === p.id)) return false;
+    if (p.que === 'estudio' && !vpoEstudios.some(e => e.id === p.id)) return false;
+    if (p.que === 'tab' && p.id !== 'ruta' && p.id !== 'nota') return false;
+    showSection('vpo');
+    if (p.que === 'farmaco') window.rmVpoOpenFarmaco(p.id);
+    else if (p.que === 'estudio') window.rmVpoOpenEstudio(p.id);
+    else window.rmVpoTab(p.id);
+    return true;
+  }
+  if (p.clase === 'proto') {
+    if (!protocols.some(x => x.id === p.id)) return false;
+    showSection('protocolos');
+    window.rmProtoOpen(p.id);
+    return true;
+  }
+  if (p.clase === 'pedia') {
+    const lista = p.que === 'farmaco' ? pediaFarmacos : pediaCuadros;
+    if (!lista.some(x => x.id === p.id)) return false;
+    showSection('pediatria');
+    if (p.que === 'farmaco') window.rmPediaOpenFarmaco(p.id);
+    else window.rmPediaOpenCuadro(p.id);
+    return true;
+  }
+  return false;
+}
+
+// Todo lo que se puede fijar. Lo que no es de un tema se arma al momento (es barato, y Pediatria
+// depende de quien tenga la sesion); las calculadoras de los temas obligan a cargar los 118, igual
+// que el buscador, asi que se arman solo cuando alguien pulsa "Agregar herramienta" y una vez por
+// sesion. Si la carga falla se olvida la promesa, para que el siguiente intento vuelva a probar.
+// `basica` marca lo que se ofrece con la caja de busqueda vacia: pocas cosas y de uso general.
+let catalogoTemasPromesa = null;
+function catalogoDeTemas() {
+  if (!catalogoTemasPromesa) {
+    catalogoTemasPromesa = (async () => {
+      const out = [];
+      for (const t of registry) {
+        // Sus escalas son las de VPO (las reexporta para la seccion Calc): ya estan arriba.
+        if (t.id === 'valoracion-preoperatoria') continue;
+        const topic = await loadTopic(t.id);
+        if (!topic) continue;
+        if (topic.combinedNote) {
+          out.push(infoDeCalculadora(t.id, t.titulo, 'notacombinada', topic.combinedNote.title || 'Nota combinada'));
+        }
+        (topic.calculators || []).forEach(c => out.push(infoDeCalculadora(t.id, t.titulo, c.key, c.title)));
+      }
+      return out;
+    })().catch(e => { catalogoTemasPromesa = null; throw e; });
+  }
+  return catalogoTemasPromesa;
+}
+
+async function catalogoHerramientas() {
+  const basica = h => h && { ...h, basica: true };
+  const fijas = [
+    basica(infoHerramienta('goteo', 'Velocidad de infusión')),
+    ...generalCalculators.map(c => basica(infoDeCalculadora('general', '', c.key, c.title))),
+    ...(vpoNota ? [basica(infoDeCalculadora('vpo', '', 'notacombinada', vpoNota.title))] : []),
+    ...vpoCalcs.map(c => basica(infoDeCalculadora('vpo', '', c.key, c.title))),
+    basica(infoHerramienta('vpo:tab:ruta', 'Ruta perioperatoria')),
+    basica(infoHerramienta('vpo:tab:nota', 'Nota de VPO')),
+    ...protocols.map(x => basica(infoHerramienta('proto:' + x.id, x.title))),
+    ...vpoFarmacos.map(f => infoHerramienta('vpo:farmaco:' + f.id, f.farmaco)),
+    ...vpoEstudios.map(e => infoHerramienta('vpo:estudio:' + e.id, e.estudio))
+  ];
+  const pedia = esPediatra() ? [
+    ...pediaFarmacos.map(f => infoHerramienta('pedia:farmaco:' + f.id, f.farmaco)),
+    ...pediaCuadros.map(i => infoHerramienta('pedia:cuadro:' + i.id, i.nombre))
+  ] : [];
+  const temas = await catalogoDeTemas();
+  return [...fijas, ...temas, ...pedia].filter(h => h && h.titulo);
 }
 
 /* ---------- Visibilidad de la pestaña Pediatría ----------

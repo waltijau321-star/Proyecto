@@ -3,6 +3,8 @@
 // consume descriptores declarativos { key, title, accent, subtitle, fields[], compute, format, fragment }.
 // Ver el contrato en README y ejemplos en topics/*/calculators.js.
 
+import { registrarUso, infoDeCalculadora } from './herramientas.js';
+
 let CALC_TOPIC = null; // { calculators:[...], combinedNote:{...}, accent }
 let GENERAL = [];      // calculadoras generales (todas las secciones)
 let ALL_TOPICS = {};   // id -> topic completo, poblado por mountAllCalculators (vista agrupada de Calc)
@@ -27,8 +29,21 @@ export function setCalcTopic(topic) {
   CALC_TOPIC = {
     calculators: topic.calculators || [],
     combinedNote: topic.combinedNote || null,
-    accent: (topic.meta && topic.meta.accent) || '#3d6b6b'
+    accent: (topic.meta && topic.meta.accent) || '#3d6b6b',
+    // De quien es el contexto (el id del tema, o 'vpo'), solo para contar que herramienta se
+    // abrio: ver contarUso() abajo. Un contexto sin id no se cuenta.
+    id: (topic.meta && topic.meta.id) || null,
+    titulo: (topic.meta && topic.meta.titulo) || ''
   };
+}
+
+// Cada calculadora que se abre se apunta en "Tus herramientas" (engine/herramientas.js), venga
+// de donde venga: la seccion Calc, un tema, VPO, el buscador o el propio Inicio. De ahi salen las
+// sugerencias de Inicio. Una general se cuenta como general aunque se abra desde un tema.
+function contarUso(key, titulo, deTema) {
+  const ctx = deTema ? CALC_TOPIC.id : 'general';
+  if (!ctx) return;
+  registrarUso(infoDeCalculadora(ctx, CALC_TOPIC.titulo, key, titulo));
 }
 
 function lookupCalc(key) {
@@ -164,6 +179,7 @@ export function openCalc(key, { pedida = false } = {}) {
   if (key === 'notacombinada') return openCombined();
   const calc = lookupCalc(key);
   if (!calc) return;
+  contarUso(key, calc.title, (CALC_TOPIC.calculators || []).includes(calc));
   const accent = calc.accent || CALC_TOPIC.accent;
   openModalShell(accent, calcShell(calc.title, accent, fieldsHTML(calc.fields)));
   bindSharedFields();
@@ -209,6 +225,7 @@ let NC_TOCADAS = new Set();
 function openCombined() {
   const cn = CALC_TOPIC.combinedNote;
   if (!cn) return;
+  contarUso('notacombinada', cn.title || 'Nota combinada', true);
   NC_TOCADAS = new Set();
   const accent = cn.accent || CALC_TOPIC.accent;
   const byKey = k => (CALC_TOPIC.calculators || []).find(c => c.key === k);

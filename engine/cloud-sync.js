@@ -106,6 +106,14 @@ export function strategyFor(key) {
   // la foto más reciente. No vale 'bool-map', que convertiría cada foto en un `true`, ni la
   // escalar, con la que la nube pisaría la semana recién guardada en este dispositivo.
   if (key === 'rm:admin-fotos') return 'mapa-reciente';
+  // "Tus herramientas" de Inicio (engine/herramientas.js). El conteo de uso es un registro por
+  // herramienta con la marca `t` de su ultima apertura: se unen las herramientas de los dos lados
+  // y, de una misma, gana el registro de quien la abrio despues. Las sugerencias rechazadas son
+  // acumulativas: decir que no en el telefono vale tambien en la computadora. La lista fijada
+  // ('rm:herramientas') es escalar a proposito: es un orden elegido, y mezclar dos ordenes daria
+  // uno que nadie eligio.
+  if (key === 'rm:herramientas-uso') return 'mapa-reciente';
+  if (key === 'rm:herramientas-descartadas') return 'bool-map';
   return 'scalar';
 }
 

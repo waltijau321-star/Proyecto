@@ -7,6 +7,7 @@ import { estudios, gruposEstudio, DISPARADORES } from '../protocols/vpo-estudios
 import { openModalShell } from './calculators.js';
 import { ACCENT, ESTUDIOS_KEY } from './vpo-estado.js';
 import { listaMarcable, bloqueHTML } from './vpo-listas.js';
+import { registrarUsoDe } from './herramientas.js';
 
 const estudioPorId = id => estudios.find(e => e.id === id);
 // El chip dice qué dispara cada estudio, no si es "de rutina": ninguno lo es, así que esa
@@ -48,6 +49,7 @@ export function mountEstudios(pane) {
 export function abrirEstudio(id) {
   const e = estudioPorId(id);
   if (!e) return;
+  registrarUsoDe('vpo:estudio:' + id, e.estudio);
   const g = gruposEstudio.find(x => x.id === e.grupo) || { accent: ACCENT, label: '' };
   const lista = arr => `<ul class="proto-keypoints">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   openModalShell(g.accent, `

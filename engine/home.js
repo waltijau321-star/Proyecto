@@ -6,6 +6,7 @@ import { syncGet, syncSet } from './cloud-sync.js';
 import { leerDiasDeEstudio, resumenRacha } from './racha.js';
 import { mountExamSummary } from './exam-mode.js';
 import { mountFlashcardDeck, resumenVencidas } from './flashcard-deck.js';
+import { montarHerramientas } from './herramientas-vista.js';
 
 let LAST_ROOT = null, LAST_OPTS = null;
 let examEditMode = false;
@@ -492,6 +493,14 @@ const HELP_CONTENT = {
     tag: 'Cómo funciona',
     title: 'Exámenes simulados',
     body: `<p class="fbody" style="color:var(--ink-dim);">Mezcla preguntas de los temas que elijas (a diferencia del banco de preguntas, que vive dentro de un solo tema) en un examen cronometrado. Puedes fijar cuántas preguntas y la dificultad: por nivel (Fácil/Intermedio/Difícil), Mixta (de todo un poco) o Repaso inteligente (prioriza lo que ya respondiste antes y está vencido para repaso; si no hay nada vencido, arma un examen mixto). Cada examen queda guardado en tu historial con fecha, puntaje y dificultad.</p>`
+  },
+  herramientas: {
+    color: '#2f6f5e',
+    tag: 'Cómo funciona',
+    title: 'Tus herramientas',
+    body: `<p class="fbody" style="color:var(--ink-dim);">Atajos a lo que más usas: calculadoras, escalas y notas de VPO, protocolos y, si la tienes activa, Pediatría. Las calculadoras se abren aquí mismo; lo de VPO, Protocolos y Pediatría te lleva a su sección con esa herramienta abierta.</p>
+    <p class="fbody" style="color:var(--ink-dim);">Al principio salen la velocidad de infusión y la nota combinada de VPO. Con <strong>Editar</strong> las quitas o las cambias de lugar, y con <strong>Agregar herramienta</strong> eliges cualquiera de la app; caben 6. Tu lista se guarda en tu cuenta, así que es la misma en todos tus dispositivos.</p>
+    <p class="fbody" style="color:var(--ink-dim);">La app cuenta cuántas veces abres cada herramienta, desde cualquier sección. Si una que no tienes fijada se repite 3 veces en dos semanas, te propone agregarla; si dices que no, no vuelve a proponer esa. El orden de tus atajos nunca cambia solo: cada uno se queda donde lo pusiste. Ese conteo se guarda con tu cuenta, como el resto de los datos de uso que describen los términos.</p>`
   }
 };
 function openHelp(key) {
@@ -615,6 +624,7 @@ export function mountHome(root, opts = {}) {
               <div id="exam-root">${loadingSkeleton()}</div>
             </div>
           </div>
+          <div class="home-tools" id="home-tools-root"></div>
         </div>
       </div>
 
@@ -632,5 +642,7 @@ export function mountHome(root, opts = {}) {
   });
   mountFlashcardDeck(document.getElementById('fc-deck-root'));
   mountExamSummary(document.getElementById('exam-root'));
+  // Los atajos se pintan con lo guardado (cada uno lleva su titulo), sin cargar ningun tema.
+  montarHerramientas(document.getElementById('home-tools-root'), opts.herramientas);
   window.rmRefreshHome = () => { if (LAST_ROOT) mountHome(LAST_ROOT, LAST_OPTS); };
 }

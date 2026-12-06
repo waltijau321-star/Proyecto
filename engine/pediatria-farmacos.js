@@ -10,6 +10,7 @@ import { ACCENT, registrarPintor } from './pediatria-estado.js';
 import { VIAS } from './pediatria-dosis.js';
 import { pacientePedia } from './pediatria-ficha.js';
 import { elegirPresentacion, lineaHTML, repartirPorFranja, selectorPresentacionHTML } from './pediatria-vista.js';
+import { registrarUsoDe } from './herramientas.js';
 
 const byId = id => farmacos.find(f => f.id === id);
 const NOMBRES_CUADROS = {};
@@ -81,7 +82,16 @@ function bloqueLista(titulo, items) {
   return bloqueHTML(titulo, `<ul class="proto-keypoints">${items.map(i => `<li>${i}</li>`).join('')}</ul>`);
 }
 
+// Abrir la ficha cuenta para las sugerencias de "Tus herramientas"; repintarla (al cambiar la
+// presentación, ver rmPediaPresentacion) no, porque es la misma consulta.
 export function abrirFarmacoPedia(id) {
+  const f = byId(id);
+  if (!f) return;
+  registrarUsoDe('pedia:farmaco:' + id, f.farmaco);
+  pintarFarmacoPedia(id);
+}
+
+function pintarFarmacoPedia(id) {
   const f = byId(id);
   if (!f) return;
   const g = grupos.find(x => x.id === f.grupo) || { accent: ACCENT, label: '' };
@@ -117,7 +127,7 @@ export function abrirFarmacoPedia(id) {
 // con ella, así que ninguna puede quedarse con la anterior.
 window.rmPediaPresentacion = (farmacoId, presId) => {
   elegirPresentacion(farmacoId, presId);
-  abrirFarmacoPedia(farmacoId);
+  pintarFarmacoPedia(farmacoId);
 };
 
 // Exportada solo para tests.js: la búsqueda se resuelve al pintar la lista (el pajar incluye los

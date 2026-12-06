@@ -8,6 +8,14 @@
 // pura para poder probarla no cambia su comportamiento en la app real.
 
 const results = [];
+// tests.html comparte origen (y localStorage) con la app en localhost, y las pruebas que abren
+// calculadoras o protocolos cuentan usos de "Tus herramientas". Lo que habia se guarda antes de
+// correr y se repone al terminar, para no dejarle a quien prueba sugerencias inventadas.
+const HERR_CLAVES = ['rm:herramientas', 'rm:herramientas-uso', 'rm:herramientas-descartadas'];
+const HERR_PREVIAS = HERR_CLAVES.map(k => [k, localStorage.getItem(k)]);
+function reponerHerramientas() {
+  HERR_PREVIAS.forEach(([k, v]) => { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); });
+}
 
 function test(name, fn) {
   try {
@@ -496,6 +504,209 @@ async function run() {
     // "acertadas", no "acierto": el aro de Inicio mide intentos y esto mide preguntas, y dos
     // porcentajes con el mismo nombre en la misma pantalla se leen como el mismo numero.
     assertEqual(homeMod.blockChip({ preguntas: 50, contestadas: 20, acertadas: 15 }), '20/50 contestadas · 75% acertadas');
+  });
+
+  /* ---------------- Tus herramientas (engine/herramientas.js y herramientas-vista.js) ----------------
+     Los atajos de Inicio. Se prueba la lista (lo que se guarda, agregar, quitar, mover), el conteo
+     y la sugerencia que sale de el, y que el motor de calculadoras cuente una escala con el mismo
+     nombre venga de donde venga. Las claves de estas pruebas se reponen al terminar (render()). */
+  const herr = await import('./engine/herramientas.js');
+  const herrVista = await import('./engine/herramientas-vista.js');
+  const herrCalc = await import('./engine/calculators.js');
+  const herrVpoCalc = await import('./protocols/vpo-calc.js');
+  const { calcTopic: herrVpoCtx } = await import('./engine/vpo-estado.js');
+  const herrTemaVpo = await (await import('./topics/registry.js')).loadTopic('valoracion-preoperatoria');
+  // La app registra las calculadoras generales al arrancar (app.js); aqui hace falta para que
+  // openCalc las encuentre, igual que en la app.
+  herrCalc.setGeneralCalcs((await import('./engine/general-calc.js')).generalCalculators);
+  const DIA_MS = 86400000;
+  const herramienta = (ref, titulo = 'X') => ({ ref, titulo, tipo: 'Calculadora', ambito: '' });
+
+  test('herramientas: sin lista guardada salen la de goteo y la nota combinada de VPO', () => {
+    const l = herr.listaDesdeGuardado(null);
+    assertEqual(l.map(h => h.ref), ['goteo', 'calc:vpo:notacombinada']);
+    // El titulo por defecto esta escrito a mano, porque Inicio no carga vpo-calc.js para pintar:
+    // si la nota cambia de nombre, el atajo tiene que cambiar con ella.
+    assertEqual(l[1].titulo, herrVpoCalc.combinedNote.title);
+    // Una lista vacia guardada es una decision (las quito todas), no la falta de una.
+    assertEqual(herr.listaDesdeGuardado([]), []);
+  });
+
+  test('herramientas: lo guardado se limpia: sin repetidas, sin referencias rotas, como mucho 6', () => {
+    const l = herr.listaDesdeGuardado([
+      herramienta('goteo'), herramienta('goteo'), herramienta('basura'), { ref: 'proto:sepsis-1h' },
+      herramienta('calc:valoracion-preoperatoria:asa', '<b>ASA</b> &gt; II'), herramienta('proto:x', '<img src=x>'),
+      herramienta('proto:a'), herramienta('proto:b'), herramienta('proto:c'), herramienta('proto:d'), herramienta('proto:e')
+    ]);
+    assertEqual(l.map(h => h.ref), ['goteo', 'calc:vpo:asa', 'proto:a', 'proto:b', 'proto:c', 'proto:d']);
+    // Texto plano: las etiquetas se quitan y las entidades se leen. Se escapa al pintar.
+    assertEqual(l[1].titulo, 'ASA > II');
+  });
+
+  test('herramientas: agregar no repite ni pasa de 6, y quitar y mover no se salen de la lista', () => {
+    const base = herr.listaDesdeGuardado(null);
+    const curb = { ref: 'calc:general:curb65', titulo: 'CURB-65', tipo: 'Calculadora', ambito: 'General' };
+    const r = herr.agregarALista(base, curb);
+    assertEqual(r.motivo, null);
+    assertEqual(r.lista.map(h => h.ref), ['goteo', 'calc:vpo:notacombinada', 'calc:general:curb65']);
+    assertEqual(herr.agregarALista(r.lista, curb).motivo, 'repetida');
+    assertEqual(herr.agregarALista(r.lista, { ref: 'nada', titulo: 'x' }).motivo, 'invalida');
+    let llena = r.lista;
+    ['a', 'b', 'c'].forEach(id => { llena = herr.agregarALista(llena, herramienta('proto:' + id)).lista; });
+    assertEqual(llena.length, herr.MAX_HERRAMIENTAS);
+    assertEqual(herr.agregarALista(llena, herramienta('proto:d')).motivo, 'llena');
+    assertEqual(herr.moverEnLista(base, 0, 1).map(h => h.ref), ['calc:vpo:notacombinada', 'goteo']);
+    assertEqual(herr.moverEnLista(base, 0, -1), base);
+    assertEqual(herr.moverEnLista(base, 1, 1), base);
+    assertEqual(herr.quitarDeLista(base, 0).map(h => h.ref), ['calc:vpo:notacombinada']);
+  });
+
+  test('herramientas: las referencias se entienden, y lo que no se entiende no se abre', () => {
+    assertEqual(herr.parseRef('goteo'), { clase: 'goteo' });
+    assertEqual(herr.parseRef('calc:cirrosis-hepatica:meldna'), { clase: 'calc', ctx: 'cirrosis-hepatica', key: 'meldna' });
+    // La escala de VPO que el tema 'valoracion-preoperatoria' reexporta para Calc es la de VPO.
+    assertEqual(herr.parseRef('calc:valoracion-preoperatoria:detsky'), { clase: 'calc', ctx: 'vpo', key: 'detsky' });
+    assertEqual(herr.parseRef('vpo:tab:nota'), { clase: 'vpo', que: 'tab', id: 'nota' });
+    assertEqual(herr.parseRef('pedia:cuadro:otitis-media'), { clase: 'pedia', que: 'cuadro', id: 'otitis-media' });
+    [null, '', 'calc:x', 'calc::k', 'proto:', 'vpo:otra:x', 'javascript:alert(1)', "proto:a'b"].forEach(r =>
+      assertEqual(herr.parseRef(r), null, `"${r}" no deberia entenderse`));
+  });
+
+  const herrVpoFarm = await import('./protocols/vpo-farmacos.js');
+  const herrVpoEst = await import('./protocols/vpo-estudios.js');
+  const herrProtos = await import('./protocols/protocols.js');
+  const herrPedia = await import('./protocols/pediatria-farmacos.js');
+  test('herramientas: todo lo que no es de un tema forma una referencia valida', () => {
+    // Fuera de las calculadoras de los temas (que se prueban tema por tema, abajo), esto es todo
+    // lo que app.js ofrece en "Agregar herramienta". Un id con un caracter fuera de la forma de
+    // las referencias se ofreceria y no se podria abrir.
+    const refs = [
+      ...herrVpoCalc.calculators.map(c => `calc:vpo:${c.key}`),
+      ...herrVpoFarm.farmacos.map(f => `vpo:farmaco:${f.id}`),
+      ...herrVpoEst.estudios.map(e => `vpo:estudio:${e.id}`),
+      ...herrProtos.protocols.map(p => `proto:${p.id}`),
+      ...herrPedia.farmacos.map(f => `pedia:farmaco:${f.id}`),
+      ...herrPedia.indicaciones.map(i => `pedia:cuadro:${i.id}`)
+    ];
+    const malas = refs.filter(r => !herr.parseRef(r));
+    assertEqual(malas, []);
+  });
+
+  test('herramientas: cada clase de herramienta lleva su etiqueta', () => {
+    const et = h => herr.etiquetaHerramienta(h);
+    assertEqual(et(herr.infoHerramienta('goteo', 'Velocidad de infusión')), 'Dosificación');
+    assertEqual(et(herr.infoHerramienta('vpo:farmaco:apixaban', 'Apixabán')), 'VPO · Fármacos');
+    assertEqual(et(herr.infoHerramienta('proto:sepsis-1h', 'Bundle')), 'Protocolo');
+    assertEqual(et(herr.infoDeCalculadora('cirrosis-hepatica', 'Cirrosis hepática', 'meldna', 'MELD-Na')), 'Calculadora · Cirrosis hepática');
+    assertEqual(et(herr.infoDeCalculadora('general', '', 'curb65', 'CURB-65')), 'Calculadora · General');
+    assertEqual(et(herr.infoDeCalculadora('valoracion-preoperatoria', 'Valoración preoperatoria', 'asa', 'ASA')), 'VPO');
+    assertEqual(herr.infoHerramienta('nada', 'x'), null);
+  });
+
+  test('herramientas: se sugiere lo abierto 3 veces en dos semanas que no esta fijado', () => {
+    const ahora = Date.UTC(2026, 11, 6, 12);
+    const curb = { ref: 'calc:general:curb65', titulo: 'CURB-65', tipo: 'Calculadora', ambito: 'General' };
+    const lista = herr.listaDesdeGuardado(null);
+    let uso = {};
+    uso = herr.sumarUso(uso, curb, ahora - 20 * DIA_MS); // fuera de la ventana: no cuenta
+    uso = herr.sumarUso(uso, curb, ahora - 3 * DIA_MS);
+    uso = herr.sumarUso(uso, curb, ahora - 1 * DIA_MS);
+    assertEqual(uso[curb.ref].n, 3, 'el total historico cuenta las tres');
+    assertEqual(herr.sugerencia(lista, uso, {}, ahora), null, 'dos recientes no bastan');
+    uso = herr.sumarUso(uso, curb, ahora);
+    const s = herr.sugerencia(lista, uso, {}, ahora);
+    assertEqual([s.ref, s.n, s.titulo], [curb.ref, 3, 'CURB-65']);
+    // Fijada, rechazada, sin sitio o no disponible para esta persona: no se sugiere.
+    assertEqual(herr.sugerencia([...lista, curb], uso, {}, ahora), null);
+    assertEqual(herr.sugerencia(lista, uso, { [curb.ref]: true }, ahora), null);
+    const llena = ['a', 'b', 'c', 'd', 'e', 'f'].map(id => herramienta('proto:' + id));
+    assertEqual(herr.sugerencia(llena, uso, {}, ahora), null);
+    assertEqual(herr.sugerencia(lista, uso, {}, ahora, () => false), null);
+    // Dos semanas despues, esas aperturas ya no cuentan.
+    assertEqual(herr.sugerencia(lista, uso, {}, ahora + 13 * DIA_MS), null);
+    // Entre dos candidatas, la mas usada.
+    const wells = { ref: 'calc:general:wells-tvp', titulo: 'Wells (TVP)', tipo: 'Calculadora', ambito: 'General' };
+    for (let i = 0; i < 5; i++) uso = herr.sumarUso(uso, wells, ahora - i * 1000);
+    assertEqual(herr.sugerencia(lista, uso, {}, ahora).ref, wells.ref);
+  });
+
+  test('herramientas: el conteo guarda pocas aperturas recientes aunque el total siga subiendo', () => {
+    const ahora = Date.UTC(2026, 11, 6, 12);
+    let uso = {};
+    for (let i = 0; i < 25; i++) uso = herr.sumarUso(uso, herramienta('proto:a', 'A'), ahora + i);
+    assertEqual(uso['proto:a'].n, 25);
+    assert(uso['proto:a'].recientes.length <= 20, 'la lista de aperturas no puede crecer sin tope en el documento del usuario');
+    assertEqual(uso['proto:a'].t, ahora + 24);
+    // Lo que no es una herramienta no se cuenta.
+    assertEqual(herr.sumarUso({}, herramienta('basura')), {});
+  });
+
+  test('herramientas: el conteo se fusiona por herramienta entre dispositivos; la lista, no', () => {
+    assertEqual(strategyFor('rm:herramientas-uso'), 'mapa-reciente');
+    assertEqual(strategyFor('rm:herramientas-descartadas'), 'bool-map');
+    // La lista es un orden elegido: mezclar el del telefono con el de la computadora daria uno
+    // que nadie eligio, asi que gana el ultimo.
+    assertEqual(strategyFor('rm:herramientas'), 'scalar');
+    const local = { goteo: { n: 5, t: 200 }, 'proto:a': { n: 1, t: 50 } };
+    const nube = { goteo: { n: 4, t: 300 }, 'proto:b': { n: 2, t: 10 } };
+    assertEqual(mergeValue('rm:herramientas-uso', local, nube),
+      { goteo: { n: 4, t: 300 }, 'proto:a': { n: 1, t: 50 }, 'proto:b': { n: 2, t: 10 } });
+  });
+
+  test('herramientas: el buscador no distingue acentos ni subindices, y vacio ofrece solo las basicas', () => {
+    const cat = [
+      { ref: 'calc:general:chadsvasc', titulo: 'CHA₂DS₂-VASc', tipo: 'Calculadora', ambito: 'General', basica: true },
+      { ref: 'calc:cirrosis-hepatica:meldna', titulo: 'MELD-Na', tipo: 'Calculadora', ambito: 'Cirrosis hepática' }
+    ];
+    assertEqual(herr.filtrarCatalogo(cat, '  ').map(h => h.ref), ['calc:general:chadsvasc']);
+    assertEqual(herr.filtrarCatalogo(cat, 'cha2ds2').map(h => h.ref), ['calc:general:chadsvasc']);
+    assertEqual(herr.filtrarCatalogo(cat, 'meld hepatica').map(h => h.ref), ['calc:cirrosis-hepatica:meldna']);
+    assertEqual(herr.filtrarCatalogo(cat, 'meld renal'), []);
+  });
+
+  test('herramientas: una escala de VPO se cuenta igual abierta en VPO que en la sección Calc', () => {
+    const caja = document.createElement('div');
+    caja.innerHTML = '<div id="overlay"><div id="modal"></div></div>';
+    document.body.appendChild(caja);
+    try {
+      syncSet(herr.USO_KEY, {});
+      herrCalc.setCalcTopic(herrVpoCtx); herrCalc.openCalc('asa');
+      herrCalc.setCalcTopic(herrTemaVpo); herrCalc.openCalc('asa');
+      // La unica general que queda: CURB-65 y las demas viven ya en su tema.
+      herrCalc.openCalc('chadsvasc');
+      herrCalc.setCalcTopic(herrVpoCtx); herrCalc.openCalc('notacombinada');
+      herrCalc.closeModal();
+      const uso = herr.leerUso();
+      assertEqual(uso['calc:vpo:asa'].n, 2, 'las dos puertas de la misma escala son una sola herramienta');
+      assertEqual(uso['calc:vpo:asa'].tipo, 'VPO');
+      assertEqual(herr.etiquetaHerramienta(uso['calc:general:chadsvasc']), 'Calculadora · General');
+      assertEqual(uso['calc:vpo:notacombinada'].titulo, herrVpoCalc.combinedNote.title);
+      assert(!Object.keys(uso).some(k => k.includes('valoracion-preoperatoria')), 'quedo una referencia con el tema de Calc');
+    } finally {
+      caja.remove();
+    }
+  });
+
+  test('herramientas: el bloque pinta los atajos como botones, y Editar pone quitar y mover', () => {
+    syncSet(herr.LISTA_KEY, null);
+    const raiz = document.createElement('div');
+    herrVista.montarHerramientas(raiz, { disponible: () => true });
+    assertEqual(raiz.querySelectorAll('button.ht-tile:not(.ht-agregar)').length, 2);
+    assert(raiz.querySelector('button.ht-agregar'), 'falta el boton de agregar');
+    window.rmHerrEditar();
+    assertEqual(raiz.querySelectorAll('[data-ctl^="quitar-"]').length, 2);
+    assert(!raiz.querySelector('[data-ctl="antes-0"]') && raiz.querySelector('[data-ctl="despues-0"]'),
+      'el primero solo se puede mover hacia despues');
+    assert(!raiz.querySelector('button.ht-tile:not(.ht-agregar)'), 'editando, un atajo no debe abrir su herramienta');
+    window.rmHerrMover(0, 1);
+    assertEqual(herr.leerLista().map(h => h.ref), ['calc:vpo:notacombinada', 'goteo']);
+    window.rmHerrQuitar(0);
+    assertEqual(herr.leerLista().map(h => h.ref), ['goteo']);
+    // Un titulo guardado con HTML se pinta como texto (cualquiera puede escribir su documento).
+    syncSet(herr.LISTA_KEY, [herramienta('proto:a', 'A &lt;img src=x onerror=alert(1)&gt;')]);
+    herrVista.montarHerramientas(raiz, { disponible: () => true });
+    assert(!raiz.querySelector('img'), 'el titulo guardado se pinto como HTML');
+    assert(raiz.textContent.includes('A <img src=x onerror=alert(1)>'), 'el titulo tiene que verse tal cual');
   });
 
   /* ---------------- La semana y la racha (engine/racha.js) ----------------
@@ -4282,6 +4493,16 @@ async function run() {
       assertEqual(entry.preguntas, real);
     });
 
+    // "Tus herramientas" guarda cada calculadora como 'calc:<tema>:<key>' y la vuelve a abrir
+    // por esa referencia. Una key con caracteres raros no se puede fijar, y dos calculadoras con
+    // la misma key en un tema harian que el atajo de la segunda abriera la primera.
+    test(`esquema[${entry.id}]: sus calculadoras se pueden fijar en Tus herramientas`, () => {
+      const keys = (topic.calculators || []).map(c => c.key);
+      keys.forEach(k => assert(herr.parseRef(`calc:${entry.id}:${k}`), `la key '${k}' no forma una referencia valida`));
+      assertEqual(keys.filter((k, i) => keys.indexOf(k) !== i), [], 'keys repetidas en el tema');
+      assert(!keys.includes('notacombinada'), "'notacombinada' esta reservada para la nota combinada del tema");
+    });
+
     // El progreso de repaso se guarda bajo un id derivado del enunciado (ver engine/quiz-srs.js).
     // Dos preguntas de un mismo tema con el mismo id compartirian caja y fecha sin que nada lo
     // delate: responder una marcaria la otra como respondida.
@@ -4945,6 +5166,7 @@ async function run() {
 }
 
 function render() {
+  reponerHerramientas();
   const pass = results.filter(r => r.pass).length;
   const fail = results.length - pass;
   const root = document.getElementById('test-results');
@@ -4964,5 +5186,6 @@ function render() {
 }
 
 run().catch(e => {
+  reponerHerramientas();
   document.getElementById('test-results').innerHTML = `<div class="auth-error">Error fatal al correr las pruebas: ${e.message}</div>`;
 });

@@ -14,7 +14,7 @@
      es atómico, bastaba que una sola petición fallara (red móvil, cuota de almacenamiento en
      iOS) para que el install entero se rechazara y el usuario se quedara SIN offline, en
      silencio y sin forma de notarlo. */
-const CACHE_VERSION = 'residentemed-5acf99a90e';
+const CACHE_VERSION = 'residentemed-21957889dc';
 const SHELL = [
   './',
   './index.html',
@@ -44,6 +44,8 @@ const SHELL = [
   './engine/vpo-estudios.js',
   './engine/vpo-nota.js',
   './engine/home.js',
+  './engine/herramientas.js',
+  './engine/herramientas-vista.js',
   './engine/infusion-calc.js',
   './engine/firebase-config.js',
   './engine/auth.js',

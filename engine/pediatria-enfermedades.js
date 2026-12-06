@@ -21,6 +21,7 @@ import { listaMarcable } from './listas-marcables.js';
 import { ACCENT, registrarPintor } from './pediatria-estado.js';
 import { pacientePedia } from './pediatria-ficha.js';
 import { lineaHTML, repartirPorFranja } from './pediatria-vista.js';
+import { registrarUsoDe } from './herramientas.js';
 
 const porId = id => indicaciones.find(i => i.id === id);
 
@@ -133,7 +134,10 @@ export function cuadroHTML(id) {
 
 export function abrirCuadroPedia(id) {
   const r = cuadroHTML(id);
-  if (r) openModalShell(r.accent, r.html);
+  if (!r) return;
+  const cuadro = indicaciones.find(i => i.id === id);
+  if (cuadro) registrarUsoDe('pedia:cuadro:' + id, cuadro.nombre);
+  openModalShell(r.accent, r.html);
 }
 
 // Exportada solo para tests.js, igual que la de la otra pestaña.
