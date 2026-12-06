@@ -996,14 +996,13 @@ footer{text-align:center; padding:50px 20px 70px; color:var(--ink-faint); font-s
   font:inherit; color:inherit; text-align:left;
 }
 /* `anywhere` porque los rotulos del temario traen cadenas sin espacios
-   ("Murphy/McBurney/Rovsing/Blumberg") que en un telefono empujaban el boton "Repasar" fuera
-   de la pantalla: sin poder partirlas, el ancho minimo de la fila superaba el de la ventana. */
+   ("Murphy/McBurney/Rovsing/Blumberg") que en un telefono empujaban los botones fuera de la
+   pantalla: sin poder partirlas, el ancho minimo de la fila superaba el de la ventana. */
 .ti-label{min-width:0; overflow-wrap:anywhere;}
 .temario-item .ti-tag{
   flex:none; font-family:'Source Sans 3',sans-serif; font-size:10px; font-weight:700; text-transform:uppercase;
   letter-spacing:.03em; padding:3px 9px; border-radius:20px; white-space:nowrap;
 }
-.temario-item.available .ti-tag{background:var(--tc,var(--shell-soft)); color:var(--tc-dark,var(--shell));}
 .temario-item.wip .ti-tag{background:var(--panel2); color:var(--ink-faint);}
 .temario-item.wip{color:var(--ink-faint);}
 
@@ -1441,14 +1440,37 @@ footer{text-align:center; padding:50px 20px 70px; color:var(--ink-faint); font-s
 .fc-deck-summary{display:flex; align-items:center; gap:28px; flex-wrap:wrap;}
 .fc-deck-uptodate{font-size:13px; font-weight:600; color:#2f6f5e;}
 
-/* ---------------- Tema repasado (temario) ---------------- */
-.ti-review{
-  flex:none; font-family:'Source Sans 3',sans-serif; font-size:10px; font-weight:700; text-transform:uppercase;
+/* ---------------- Estudiar, Examen y Fichas (temario) ----------------
+   Tres botones por tema (ver temarioItemRow() en home.js). En escritorio van a la derecha del
+   rotulo, como iban "Abrir" y "Repasar"; en el telefono bajan a una linea propia y se reparten
+   el ancho a partes iguales, porque tres pastillas al lado de un rotulo largo lo dejaban en una
+   columna de dos palabras. */
+.ti-acciones{flex:none; display:flex; align-items:center; gap:6px;}
+.ti-btn{
+  font-family:'Source Sans 3',sans-serif; font-size:10px; font-weight:700; text-transform:uppercase;
   letter-spacing:.03em; padding:6px 10px; min-height:24px; border-radius:20px; white-space:nowrap;
-  border:1px solid var(--line); background:transparent; color:var(--ink-label); cursor:pointer; margin-left:6px;
+  border:1px solid var(--line); background:transparent; color:var(--ink-label); cursor:pointer;
 }
-.ti-review.checked{background:#3f6b5214; border-color:#3f6b52; color:#3f6b52;}
-.ti-review:hover{border-color:var(--shell); color:var(--shell);}
+.ti-btn:hover{border-color:var(--shell); color:var(--shell);}
+.ti-estudiar{background:var(--tc,var(--shell-soft)); color:var(--tc-dark,var(--shell)); border-color:transparent;}
+.ti-estudiar:hover{border-color:var(--tc-dark,var(--shell)); color:var(--tc-dark,var(--shell));}
+/* El color de cada tema es oscuro y sobre el fondo del tema oscuro el rotulo no se leia (ya le
+   pasaba al "Abrir" de antes). Se aclara mezclandolo con blanco, como los chips de VPO. */
+:root[data-theme="dark"] .ti-estudiar,
+:root[data-theme="dark"] .ti-estudiar:hover{color:color-mix(in srgb, var(--tc-dark,var(--shell)) 55%, white);}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .ti-estudiar,
+  :root:not([data-theme="light"]) .ti-estudiar:hover{color:color-mix(in srgb, var(--tc-dark,var(--shell)) 55%, white);}
+}
+.ti-examen-hecho{border-color:var(--prog-ok); color:var(--prog-ok);}
+.ti-fichas.ti-pendientes{border-color:var(--shell); color:var(--shell); background:var(--shell-soft);}
+.ti-fichas.ti-bloqueado{border-style:dashed; color:var(--ink-faint);}
+@media (max-width:640px){
+  .temario-item.available{flex-wrap:wrap; row-gap:2px; padding:0 10px 9px 0;}
+  .temario-item.available .ti-open{flex:1 1 100%;}
+  .ti-acciones{flex:1 1 100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding-left:10px;}
+  .ti-btn{white-space:normal; text-align:center; min-height:34px; padding:6px 4px;}
+}
 
 /* ==========================================================================
    SPLASH de bienvenida (engine/logo-splash.js) — piezas del logo entrando y

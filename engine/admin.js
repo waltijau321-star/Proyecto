@@ -59,9 +59,10 @@ window.rmDescartarReporte = async (id) => {
   mountAdmin(document.getElementById('admin-root'));
 };
 
+// La columna "% que lo repasó" se quito el 5 dic 2026: leia la palomita manual de "tema
+// repasado" del temario, que desaparecio con sus botones y habria dejado la cifra congelada.
 function cohortStatsHTML(users) {
   const perTopic = {};
-  const reviewedCount = {};
   let totalAnswered = 0;
   users.forEach(u => {
     const progress = u['rm:quiz-progress'] || {};
@@ -72,8 +73,6 @@ function cohortStatsHTML(users) {
       perTopic[topicId].incorrect += incorrect;
       totalAnswered += correct + incorrect;
     });
-    const reviewed = u['rm:topics-reviewed'] || {};
-    Object.keys(reviewed).forEach(topicId => { if (reviewed[topicId]) reviewedCount[topicId] = (reviewedCount[topicId] || 0) + 1; });
   });
 
   const topicIds = Object.keys(perTopic);
@@ -85,7 +84,7 @@ function cohortStatsHTML(users) {
       const t = perTopic[id];
       const answered = t.correct + t.incorrect;
       const acc = answered ? Math.round((t.correct / answered) * 100) : 0;
-      return { id, acc, answered, reviewedPct: users.length ? Math.round(((reviewedCount[id] || 0) / users.length) * 100) : 0 };
+      return { id, acc, answered };
     })
     .sort((a, b) => a.acc - b.acc)
     .map(r => `
@@ -93,7 +92,6 @@ function cohortStatsHTML(users) {
         <td>${esc(topicTitle(r.id))}</td>
         <td class="mono" style="color:${r.acc >= 70 ? '#2f6f5e' : '#8c3a34'};font-weight:600;">${r.acc}%</td>
         <td>${r.answered}</td>
-        <td>${r.reviewedPct}%</td>
       </tr>`).join('');
 
   return `
@@ -104,7 +102,7 @@ function cohortStatsHTML(users) {
     <p class="home-subhead-note">Ordenado del tema con menor precisión al de mayor, para ver dónde reforzar en el grupo.</p>
     <div class="admin-table-wrap">
       <table class="admin-table">
-        <thead><tr><th>Tema</th><th>Precisión del grupo</th><th>Preguntas respondidas</th><th>% que lo repasó</th></tr></thead>
+        <thead><tr><th>Tema</th><th>Precisión del grupo</th><th>Preguntas respondidas</th></tr></thead>
         <tbody>${accuracyRows}</tbody>
       </table>
     </div>`;

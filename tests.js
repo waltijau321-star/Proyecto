@@ -436,8 +436,52 @@ async function run() {
       { alfa: { id: 'alfa', accent: '#123456', quizCount: 10 } });
     assert(/<button[^>]*class="ti-open"/.test(fila), 'el texto del tema tiene que ser un <button>');
     assert(!/<div class="temario-item[^>]*onclick/.test(fila), 'la fila no puede volver a llevar onclick');
-    assert(/data-topic="alfa"/.test(fila), 'el boton de repasar necesita data-topic');
-    assert(/aria-pressed="false"/.test(fila), 'el boton de repasar necesita aria-pressed');
+  });
+
+  // 5/12/2026: "Abrir" y "Repasar" (una palomita manual que no repasaba nada) pasan a ser tres
+  // botones: Estudiar, Examen y Fichas. Cada uno lleva a su sitio y los tres son <button>.
+  test('temario: un tema construido lleva Estudiar, Examen y Fichas, y ya no Repasar', () => {
+    const fila = homeMod.temarioItemRow({ label: 'Prueba', topicId: 'alfa' }, 'Bloque', 'Grupo',
+      { alfa: { id: 'alfa', accent: '#123456', quizCount: 10, acertadas: 0, contestadas: 0 } });
+    assert(/<button[^>]*class="ti-btn ti-estudiar"[^>]*onclick="rmGoTopic\('alfa'\)"/.test(fila), 'Estudiar abre el tema');
+    assert(/<button[^>]*class="ti-btn ti-examen[^"]*"[^>]*onclick="rmAbrirExamen\('alfa'\)"/.test(fila), 'Examen abre el banco');
+    assert(/<button[^>]*class="ti-btn ti-fichas[^"]*"[^>]*onclick="rmAbrirFichas\('alfa'\)"/.test(fila), 'Fichas abre el mazo');
+    assert(!/Repasar|ti-review|rmToggleReviewed/.test(fila), 'el boton Repasar no vuelve');
+    assert(/class="ti-open" tabindex="-1"/.test(fila), 'el rotulo sale del tabulador: Estudiar ya lleva al tema');
+    const wip = homeMod.temarioItemRow('Todavia sin construir', 'Bloque', 'Grupo', {});
+    assert(!/ti-acciones/.test(wip), 'un subtema en desarrollo no tiene examen ni fichas');
+  });
+
+  test('temario: el boton de examen dice el avance y solo da nota con el banco terminado', () => {
+    const a = (t, v) => homeMod.accionesTema({ quizCount: 40, acertadas: 0, contestadas: 0, ...t }, v);
+    assertEqual(a({}).examen.texto, 'Hacer examen');
+    assertEqual(a({}).examen.estado, 'nuevo');
+    // A medias no hay nota: 3 de 3 bien se leeria como un 100%.
+    assertEqual(a({ contestadas: 12, acertadas: 12 }).examen.texto, 'Examen 12/40');
+    assertEqual(a({ contestadas: 39, acertadas: 30 }).examen.estado, 'empezado');
+    // Terminado: aciertos sobre el banco entero, redondeado.
+    assertEqual(a({ contestadas: 40, acertadas: 34 }).examen.texto, 'Examen 85%');
+    assertEqual(a({ contestadas: 40, acertadas: 34 }).examen.nota, 85);
+    assertEqual(a({ contestadas: 40, acertadas: 40 }).examen.texto, 'Examen 100%');
+    assertEqual(a({ contestadas: 40, acertadas: 0 }).examen.texto, 'Examen 0%');
+    // El almacen puede guardar mas ids que preguntas tiene el banco (una pregunta reescrita deja
+    // el suyo): nunca "41/40".
+    assertEqual(a({ contestadas: 45, acertadas: 34 }).examen.estado, 'hecho');
+    assertEqual(a({ quizCount: 0 }).examen, null, 'sin banco no hay boton de examen');
+  });
+
+  test('temario: el boton de fichas lleva candado hasta terminar el banco y cuenta las vencidas', () => {
+    const a = (t, v) => homeMod.accionesTema({ quizCount: 40, acertadas: 0, contestadas: 0, ...t }, v);
+    assertEqual(a({}).fichas.bloqueado, true);
+    assert(/faltan 40 preguntas/.test(a({}).fichas.aria), 'el candado dice cuantas faltan');
+    assert(/faltan 1 pregunta$/.test(a({ contestadas: 39 }).fichas.aria), 'singular con una');
+    assertEqual(a({ contestadas: 40, acertadas: 20 }).fichas.bloqueado, false);
+    assertEqual(a({ contestadas: 40, acertadas: 20 }).fichas.texto, 'Fichas');
+    assertEqual(a({ contestadas: 40, acertadas: 20 }, 3).fichas.texto, 'Fichas · 3');
+    // Con candado no se anuncian vencidas, aunque las hubiera de antes de reescribir el banco.
+    assertEqual(a({ contestadas: 10 }, 3).fichas.texto, '🔒 Fichas');
+    // Sin banco no hay nada que bloquear, igual que dentro del tema (fichasBloqueadas()).
+    assertEqual(a({ quizCount: 0 }).fichas.bloqueado, false);
   });
 
   test('temario: la fila de un subtema en desarrollo tambien es un boton', () => {

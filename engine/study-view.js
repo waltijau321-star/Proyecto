@@ -538,14 +538,9 @@ export function getAnsweredSummary() {
   return { correct, incorrect, answered: correct + incorrect };
 }
 
-/* ---------------- Temas repasados (persistencia sincronizada) ---------------- */
-const REVIEWED_KEY = 'rm:topics-reviewed';
-export function isTopicReviewed(topicId) { return !!syncGet(REVIEWED_KEY, {})[topicId]; }
-export function setTopicReviewed(topicId, val) {
-  const store = syncGet(REVIEWED_KEY, {});
-  if (val) store[topicId] = true; else delete store[topicId];
-  syncSet(REVIEWED_KEY, store);
-}
+/* La marca manual de "tema repasado" (`rm:topics-reviewed`) se quito el 5 dic 2026, junto con su
+   boton del temario: no repasaba nada. Los documentos que ya la tienen la conservan sin dano, y
+   cloud-sync.js sigue sabiendo fusionarla. */
 
 /* ---------------- Fichas (repetición espaciada, persistencia sincronizada) ---------------- */
 let fcState = { deck: [], index: 0, showBack: false };

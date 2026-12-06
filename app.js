@@ -175,6 +175,9 @@ function mountHomeSection() {
         });
       }
       if (opciones.quiz && typeof window.openQuiz === 'function') window.openQuiz();
+      // El boton "Fichas" del temario. openFlashcards() mira el candado con el banco del tema
+      // delante y, si sigue cerrado, pinta cuantas preguntas faltan en vez de abrir el mazo.
+      if (opciones.fichas && typeof window.openFlashcards === 'function') window.openFlashcards();
     },
     navigateToSection: (sec) => showSection(sec)
   });

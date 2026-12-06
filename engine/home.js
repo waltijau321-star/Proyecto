@@ -1,7 +1,7 @@
 // engine/home.js
 // Página de Inicio: portada de la app. No conoce el contenido de cada tema en detalle,
 // solo consume un resumen que le pasa app.js (que sí conoce todos los temas y secciones).
-import { getAnsweredSummary, resetAnsweredSummary, isTopicReviewed, setTopicReviewed } from './study-view.js';
+import { getAnsweredSummary, resetAnsweredSummary } from './study-view.js';
 import { syncGet, syncSet } from './cloud-sync.js';
 import { leerDiasDeEstudio, resumenRacha } from './racha.js';
 import { mountExamSummary } from './exam-mode.js';
@@ -259,24 +259,70 @@ function openWip(idx) {
   document.body.style.overflow = 'hidden';
 }
 
+// Que dicen los botones de examen y de fichas de un tema, sin cargar el tema: todo sale del
+// resumen que Inicio ya tiene (`quizCount` del registro, `acertadas`/`contestadas` del almacen
+// del repaso espaciado) y de las fichas vencidas de resumenVencidas(). Pura, para las pruebas.
+//
+// Examen: sin empezar dice "Hacer examen"; a medias, cuanto lleva ("12/40") y NO una nota,
+// porque 3 de 3 bien se leeria como un 100%; terminado, la nota sobre el banco entero, con la
+// ultima respuesta de cada pregunta (la caja de Leitner), asi que repetir lo fallado la sube.
+//
+// Fichas: el candado usa el mismo criterio que "Temas terminados" de Inicio. Es una
+// aproximacion y se sabe: el almacen conserva el id de una pregunta reescrita (ver migrate() en
+// quiz-srs.js), asi que puede dar el banco por terminado cuando al tema le falta alguna. No hace
+// dano, porque el boton no decide nada: abre el tema y openFlashcards() vuelve a mirar el
+// candado con el banco delante, y si sigue cerrado pinta cuantas preguntas faltan.
+export function accionesTema(t, vencidas = 0) {
+  const total = t.quizCount || 0;
+  const hechas = Math.min(t.contestadas || 0, total);
+  const faltan = total - hechas;
+  let examen = null;
+  if (total) {
+    if (!hechas) {
+      examen = { texto: 'Hacer examen', estado: 'nuevo', aria: `Hacer examen: ${total} preguntas` };
+    } else if (faltan > 0) {
+      examen = { texto: `Examen ${hechas}/${total}`, estado: 'empezado', aria: `Examen: llevas ${hechas} de ${total} preguntas contestadas` };
+    } else {
+      const nota = Math.round(((t.acertadas || 0) / total) * 100);
+      examen = { texto: `Examen ${nota}%`, estado: 'hecho', nota, aria: `Examen terminado: ${nota}% de aciertos, ${t.acertadas || 0} de ${total}` };
+    }
+  }
+  const bloqueado = total > 0 && faltan > 0;
+  const fichas = bloqueado
+    ? { texto: '🔒 Fichas', bloqueado, aria: `Fichas de repaso bloqueadas: termina el examen, faltan ${faltan} pregunta${faltan === 1 ? '' : 's'}` }
+    : vencidas > 0
+      ? { texto: `Fichas · ${vencidas}`, bloqueado, vencidas, aria: `Fichas de repaso: ${vencidas} por repasar hoy` }
+      : { texto: 'Fichas', bloqueado, aria: 'Fichas de repaso' };
+  return { examen, fichas };
+}
+
 // La fila era un <div onclick>: se abria con el raton y con nada mas. Ni el tabulador la
-// alcanzaba ni un lector de pantalla la anunciaba como algo que se pueda abrir, y como el boton
-// "Repasar" de dentro si era un <button>, quien navega con teclado podia marcar un tema como
-// repasado pero no abrirlo. Ahora el texto clicable es un <button> de verdad, hermano del de
-// repasar (y no su contenedor: un boton dentro de otro boton no es HTML valido), asi que el
-// teclado, el foco y el lector de pantalla funcionan sin codigo propio.
+// alcanzaba ni un lector de pantalla la anunciaba como algo que se pueda abrir. Ahora todo lo
+// clicable es un <button> de verdad, y los botones son hermanos y no se anidan (un boton dentro
+// de otro boton no es HTML valido), asi que el teclado y el lector de pantalla funcionan sin
+// codigo propio.
+//
+// Desde el 5 dic 2026 un tema construido lleva tres botones: Estudiar (abre el tema), Examen
+// (abre el banco del tema) y Fichas. Sustituyen a "Abrir" y a "Repasar", que no repasaba nada:
+// era una palomita manual de "tema repasado". El rotulo sigue siendo un boton que abre el tema,
+// porque es el blanco grande que se toca en el telefono, pero sale del orden del tabulador
+// (tabindex -1): con teclado se llega al mismo sitio por "Estudiar" y no hace falta pasar dos
+// veces por el mismo destino en cada uno de los mas de 300 subtemas.
 export function temarioItemRow(item, blockTitle, clusterName, topicsById) {
   const label = typeof item === 'string' ? item : item.label;
   const topicId = typeof item === 'string' ? null : item.topicId;
   const topic = topicId ? topicsById[topicId] : null;
   if (topic) {
-    const reviewed = isTopicReviewed(topicId);
+    const { examen, fichas } = accionesTema(topic, topic.fichasVencidas || 0);
     return `<div class="temario-item available" style="--tc:${(topic.accent || '#2f6f5e') + '22'};--tc-dark:${topic.accent || '#2f6f5e'}">
-      <button type="button" class="ti-open" onclick="rmGoTopic('${topicId}')">
+      <button type="button" class="ti-open" tabindex="-1" onclick="rmGoTopic('${topicId}')">
         <span class="ti-label">${label}</span>
-        <span class="ti-tag">Abrir</span>
       </button>
-      <button type="button" class="ti-review${reviewed ? ' checked' : ''}" data-topic="${topicId}" aria-pressed="${reviewed}" title="Marcar como repasado" onclick="rmToggleReviewed('${topicId}')">${reviewed ? '✓ Repasado' : 'Repasar'}</button>
+      <div class="ti-acciones">
+        <button type="button" class="ti-btn ti-estudiar" onclick="rmGoTopic('${topicId}')" aria-label="Estudiar el tema">Estudiar</button>
+        ${examen ? `<button type="button" class="ti-btn ti-examen ti-examen-${examen.estado}" onclick="rmAbrirExamen('${topicId}')" aria-label="${examen.aria}" title="${examen.aria}">${examen.texto}</button>` : ''}
+        <button type="button" class="ti-btn ti-fichas${fichas.bloqueado ? ' ti-bloqueado' : fichas.vencidas ? ' ti-pendientes' : ''}" onclick="rmAbrirFichas('${topicId}')" aria-label="${fichas.aria}" title="${fichas.aria}">${fichas.texto}</button>
+      </div>
     </div>`;
   }
   const idx = wipIndex.length;
@@ -475,31 +521,28 @@ export function mountHome(root, opts = {}) {
   LAST_ROOT = root;
   LAST_OPTS = opts;
   const { topics = [], totalQuestions = 0, answeredQuestions = 0, navigateToTopic, temarioBlocks = [] } = opts;
+  // Las fichas vencidas tambien salen del progreso guardado, sin cargar ningun tema (ver
+  // resumenVencidas en flashcard-deck.js): las usa la accion del dia y el boton "Fichas · 3" de
+  // cada tema del temario.
+  const mazo = resumenVencidas();
+  const vencidasPorTema = {};
+  mazo.temas.forEach(t => { vencidasPorTema[t.id] = t.vencidas; });
   const topicsById = {};
-  topics.forEach(t => { topicsById[t.id] = t; });
+  topics.forEach(t => { topicsById[t.id] = { ...t, fichasVencidas: vencidasPorTema[t.id] || 0 }; });
   window.rmGoTopic = (id, opciones) => navigateToTopic && navigateToTopic(id, opciones);
   // La accion del dia no deja al residente en la portada del tema: lo lleva a Autoevaluacion y le
   // abre el banco. Son los dos clics que separaban "abrir la app" de "responder una pregunta".
   window.rmEstudiarHoy = (id) => navigateToTopic && navigateToTopic(id, { ancla: 'autoevaluacion', quiz: true });
+  // Los botones Examen y Fichas del temario hacen lo mismo con el banco y con el mazo del tema.
+  // Fichas no comprueba el candado aqui: lo hace openFlashcards() con el banco delante.
+  window.rmAbrirExamen = (id) => navigateToTopic && navigateToTopic(id, { ancla: 'autoevaluacion', quiz: true });
+  window.rmAbrirFichas = (id) => navigateToTopic && navigateToTopic(id, { ancla: 'autoevaluacion', fichas: true });
   window.rmOpenResetConfirm = openResetConfirm;
   window.rmResetProgress = resetProgressNow;
   window.rmEditExamDate = editExamDate;
   window.rmSaveExamDate = saveExamDateNow;
   window.rmOpenWip = openWip;
   window.rmOpenHelp = openHelp;
-  // Marcar un tema como repasado solo cambia ese boton, no vuelve a montar Inicio: el remonte
-  // cerraba todos los bloques del temario y dejaba al usuario perdido en la lista cada vez que
-  // marcaba algo. Son varios botones por tema, porque un mismo tema cuelga de varios subtemas
-  // del temario, asi que se actualizan todos los que lleven su id.
-  window.rmToggleReviewed = (id) => {
-    const marcado = !isTopicReviewed(id);
-    setTopicReviewed(id, marcado);
-    document.querySelectorAll(`.ti-review[data-topic="${id}"]`).forEach(b => {
-      b.classList.toggle('checked', marcado);
-      b.setAttribute('aria-pressed', String(marcado));
-      b.textContent = marcado ? '✓ Repasado' : 'Repasar';
-    });
-  };
 
   const { correct, incorrect, answered } = getAnsweredSummary();
   const pct = answered ? Math.round((correct / answered) * 100) : null;
@@ -522,9 +565,8 @@ export function mountHome(root, opts = {}) {
   // La semana sale de un mapa de dias en memoria (`rm:dias-estudio`), asi que no carga ningun
   // tema: la regla de Inicio sigue en pie.
   const racha = resumenRacha(leerDiasDeEstudio());
-  // Las fichas vencidas tambien salen del progreso guardado, sin cargar ningun tema (ver
-  // resumenVencidas en flashcard-deck.js), asi que la accion del dia se decide sincrona.
-  const mazo = resumenVencidas();
+  // `mazo` (las fichas vencidas) se calculo arriba, al armar `topicsById`: la accion del dia se
+  // decide sincrona con el mismo recuento que pinta los botones del temario.
 
   root.innerHTML = `
     <div class="home-hero">
@@ -577,7 +619,7 @@ export function mountHome(root, opts = {}) {
       </div>
 
       <h2 class="home-subhead" style="margin-top:26px;">Temario</h2>
-      <p class="home-subhead-note">Programa completo de Medicina Interna en ${bloquesNumerados} bloques. Los subtemas marcados "Abrir" ya tienen contenido construido; el resto se irá agregando en próximas actualizaciones.</p>
+      <p class="home-subhead-note">Programa completo de Medicina Interna en ${bloquesNumerados} bloques. Los subtemas con los botones Estudiar, Examen y Fichas ya tienen contenido construido; el resto se irá agregando en próximas actualizaciones.</p>
       ${temarioTreeHTML(temarioBlocks, topicsById)}
     </div>`;
 
