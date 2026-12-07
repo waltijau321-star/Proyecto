@@ -979,6 +979,14 @@ export const registry = [
       import('./factores-riesgo-cardiovascular/calculators.js'),
       import('./factores-riesgo-cardiovascular/study.js')
     ])
+  },
+  {
+    id: 'caidas-fragilidad-sarcopenia', titulo: 'Caídas, Fragilidad y Sarcopenia', accent: '#4f6b3a', preguntas: 36,
+    load: () => Promise.all([
+      import('./caidas-fragilidad-sarcopenia/content.js'),
+      import('./caidas-fragilidad-sarcopenia/calculators.js'),
+      import('./caidas-fragilidad-sarcopenia/study.js')
+    ])
   }
 ];
 

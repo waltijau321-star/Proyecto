@@ -410,6 +410,17 @@ de biomarcadores de pre-insuficiencia cardiaca, 4b solo con filtrado menor de 15
 sustitutivo), el cribado por estadio y los umbrales de fármacos. Dos respuestas del quiz eran
 falsas con la guía nueva (una G3a A3 dada como estadio 2 y un filtrado de 26 dado como 4b) y tres
 cascadas se rehicieron; también se pusieron unas 200 tildes que faltaban. No cuenta como ítem nuevo.
+Quinto paso, el mismo día, ya en Geriatría: `caidas-fragilidad-sarcopenia`, con las World Falls
+Guidelines 2022, el EWGSOP2 2019, las guías ICFSR de fragilidad (2019) y de sarcopenia (2018), las
+dos en PMC y no en `Bibliografia/`, y los criterios de Beers 2023 para los fármacos que hacen caer:
+184 de 319, faltan 6; Geriatría queda en 5 de 9. Tres calculadoras (estratificación de caídas de la
+WFG, fenotipo de Fried, algoritmo F-A-C-S del EWGSOP2). Sus límites, dichos en el tema: la guía de
+caídas manda el síncope y la hipotensión ortostática a la ESC 2018, que no está en el repo, así que
+no se dan sus cortes; no se dan los de SARC-F ni FRAIL, que las fuentes nombran sin tabularlos; y la
+marcha lenta es 0.8 m/s o menos en la figura de la WFG y menor de 0.8 en su texto, y la calculadora
+sigue la figura y lo avisa en el borde. El tratamiento de la osteoporosis vive en `osteoporosis`. De
+Geriatría quedan la valoración geriátrica integral, la biología del envejecimiento, la polifarmacia
+y deprescripción y la depresión del adulto mayor.
 
 **Qué hacer**: seguir `CLAUDE.md` al pie de la letra (plantilla, registro con `accent` y
 `preguntas`, `CONTENT` de `sw.js`, temario, `REVISADOS`, 32 fichas, citas por campo en base 1) y

@@ -1593,6 +1593,72 @@ async function run() {
     }
   });
 
+  /* ---------------- Caídas, fragilidad y sarcopenia ----------------
+     Tres algoritmos con bordes que el quiz y los casos usan: el estrato de caídas de la figura 1 de
+     las World Falls Guidelines 2022 (la marcha alterada es 0.8 m/s o menos en la figura y menos de
+     0.8 en el texto: se sigue la figura y se avisa), el fenotipo de Fried y EWGSOP2, donde la
+     gravedad solo existe con la sarcopenia confirmada. */
+  const cfsMod = await import('./topics/caidas-fragilidad-sarcopenia/calculators.js');
+  const cfs = key => cfsMod.calculators.find(c => c.key === key);
+
+  test('caídas WFG: la gravedad manda, luego la marcha, y el 0.8 exacto sigue a la figura', () => {
+    const e = cfsMod.estratificarCaidas;
+    assertEqual(e({}), null, 'sin la pregunta de caída no hay estrato');
+    assertEqual(e({ cayo: 'no' }).estrato, 'bajo', 'cribado negativo: riesgo bajo');
+    assert(e({ cayo: 'no', lesion: true }).invalido, 'lesión sin caída es incoherente');
+    assertEqual(e({ cayo: 'si', suelo: true, velocidad: 1.2 }).estrato, 'alto', 'un criterio de gravedad basta, aunque la marcha sea normal');
+    assertEqual(e({ cayo: 'no', preocupa: true, fragil: true }).estrato, 'alto', 'la fragilidad cuenta con cualquier pregunta clave positiva');
+    assert(e({ cayo: 'si', conciencia: true }).sincope, 'la sospecha de síncope se señala');
+    assertEqual(e({ cayo: 'si' }).estrato, null, 'cribado positivo sin gravedad ni marcha: falta la marcha');
+    assertEqual(e({ cayo: 'si', velocidad: 0.65 }).estrato, 'intermedio', 'pregunta 3 del quiz');
+    assertEqual(e({ cayo: 'si', inestable: true, velocidad: 0.7 }).estrato, 'intermedio', 'cascada 4 del quiz');
+    const borde = e({ cayo: 'si', velocidad: 0.8 });
+    assert(borde.estrato === 'intermedio' && /figura/.test(borde.nota), '0.8 exacto: intermedio por la figura, con aviso');
+    assertEqual(e({ cayo: 'si', velocidad: 0.81 }).estrato, 'bajo');
+    assertEqual(e({ cayo: 'si', tug: 15 }).estrato, 'bajo', 'TUG de 15 no está alterado: el corte es más de 15');
+    assertEqual(e({ cayo: 'si', tug: 15.5 }).estrato, 'intermedio');
+    assert(/no coinciden/.test(e({ cayo: 'si', velocidad: 1.1, tug: 17 }).nota), 'marcha y TUG discordantes se avisan');
+    assert(e({ cayo: 'si', velocidad: 5 }).invalido && e({ cayo: 'si', tug: 1 }).invalido, 'rangos');
+    for (const v of [{ cayo: 'no' }, { cayo: 'si' }, { cayo: 'si', velocidad: 0.7 }, { cayo: 'si', lesion: true, conciencia: true }]) {
+      const html = cfs('caidas-wfg').format(e(v));
+      assert(!/undefined|null/.test(html), 'el estrato se pinta completo: ' + JSON.stringify(v));
+    }
+  });
+
+  test('Fried: 3 o más frágil, 1 o 2 prefrágil, ninguno no frágil', () => {
+    const f = cfsMod.fenotipoFried;
+    assertEqual(f({}).categoria, 'robusto');
+    assertEqual(f({ marcha: true, debilidad: true }).categoria, 'prefragil');
+    assertEqual(f({ marcha: true, debilidad: true, agotamiento: true }).categoria, 'fragil', 'pregunta de Fried y paso 4 del caso');
+    assertEqual(f({ marcha: true, actividad: true, peso: true, agotamiento: true }).n, 4, 'cascada 2 del quiz');
+    assert(/último criterio/.test(cfs('fragilidad-fried').format(f({ peso: true }))), 'la pérdida de peso lleva su advertencia');
+  });
+
+  test('EWGSOP2: fuerza, masa y desempeño, y la gravedad solo con la masa baja', () => {
+    const s = cfsMod.sarcopeniaEWGSOP2;
+    assertEqual(s({ sexo: 'm' }), null, 'sin fuerza medida no hay algoritmo');
+    assertEqual(s({ prension: 10 }), null, 'sin sexo no hay cortes');
+    assertEqual(s({ sexo: 'h', prension: 27 }).categoria, 'sin', '27 kg en el hombre no es bajo: el corte es menos de 27');
+    assertEqual(s({ sexo: 'h', prension: 26.9 }).categoria, 'probable');
+    assertEqual(s({ sexo: 'm', prension: 15 }).categoria, 'probable');
+    assertEqual(s({ sexo: 'm', silla: 15 }).categoria, 'sin', 'silla de 15 s no es baja: el corte es más de 15');
+    assertEqual(s({ sexo: 'm', prension: 14, silla: 17 }).categoria, 'probable', 'cascada 3 del quiz, paso 1');
+    assertEqual(s({ sexo: 'm', prension: 14, asmTalla: 5.2, marcha: 0.7 }).categoria, 'grave', 'cascada 3, paso 3');
+    assertEqual(s({ sexo: 'm', prension: 13, asmTalla: 5.1, marcha: 1.0, sppb: 10 }).categoria, 'confirmada', 'pregunta 32 del quiz');
+    assertEqual(s({ sexo: 'm', prension: 12, asmTalla: 5.0, marcha: 0.6 }).categoria, 'grave', 'paso 5 del caso');
+    assertEqual(s({ sexo: 'h', prension: 20, asm: 19.9, marcha: 0.8 }).categoria, 'grave', 'marcha de 0.8 exacta es baja (0.8 o menos)');
+    assertEqual(s({ sexo: 'h', prension: 20, asm: 20, marcha: 0.5 }).categoria, 'probable', 'sin masa baja no hay grave aunque el desempeño sea bajo');
+    assertEqual(s({ sexo: 'h', prension: 20, asmTalla: 6.9, sppb: 8 }).categoria, 'grave', 'SPPB de 8 es bajo');
+    assertEqual(s({ sexo: 'h', prension: 20, asmTalla: 6.9, tug: 19.9 }).categoria, 'confirmada', 'TUG menor de 20 no es bajo');
+    assertEqual(s({ sexo: 'h', prension: 20, asmTalla: 6.9, c400: true }).categoria, 'grave');
+    assert(/medir la masa/.test(s({ sexo: 'm', prension: 10 }).falta), 'probable sin masa pide medirla');
+    assert(s({ sexo: 'h', prension: 20, sppb: 8.5 }).invalido, 'el SPPB es entero');
+    for (const v of [{ sexo: 'h', prension: 30 }, { sexo: 'm', prension: 10 }, { sexo: 'm', prension: 10, asm: 12 }, { sexo: 'm', prension: 10, asm: 12, tug: 25 }]) {
+      const html = cfs('sarcopenia-ewgsop2').format(s(v));
+      assert(!/undefined|null/.test(html), 'el diagnóstico se pinta completo: ' + JSON.stringify(v));
+    }
+  });
+
   /* ---------------- Calculadoras clínicas: VPO (protocols/vpo-calc.js) ----------------
      Son las de fórmula más compleja del proyecto (dos regresiones logísticas). Los coeficientes
      están verificados contra la Tabla de Gupta PK, et al. Circulation 2011;124(4):381-387, y los
@@ -5067,7 +5133,11 @@ async function run() {
   // 06/12/2026: +34 al nacer `factores-riesgo-cardiovascular`, a cero huecos: 13 fichas citadas
   // contra la guia AHA/ACC/ADA/ASN 2026 del sindrome CKM y la USPSTF 2022 de estatinas, con la
   // pagina y la frase de cada umbral (la ficha de estilo de vida no tiene los tres campos).
-  const ATRIB_TOTAL_MINIMO = 2567;
+  // 06/12/2026: +19 al nacer `caidas-fragilidad-sarcopenia`, a cero huecos: 12 fichas citadas contra
+  // las World Falls Guidelines 2022, EWGSOP2 2019, la ICFSR de fragilidad 2019 y de sarcopenia 2018
+  // y Beers 2023, con la pagina y la frase de cada recomendacion (las fichas que no tienen alguno de
+  // los tres campos lo omiten en lugar de rellenarlo).
+  const ATRIB_TOTAL_MINIMO = 2586;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -5291,7 +5361,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',
