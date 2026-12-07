@@ -1479,6 +1479,120 @@ async function run() {
     assert(d(0, 10).invalido && d(28, -1).invalido);
   });
 
+  /* ---------------- Calculadoras clínicas: Control de Factores de Riesgo Cardiovascular ----------------
+     No calculan PREVENT (sus coeficientes no están en la fuente abierta): leen el resultado de la
+     herramienta oficial y aplican los umbrales de la tabla 8 de la guía AHA/ACC/ADA/ASN 2026, con
+     sus bordes, más la USPSTF 2022 de estatinas, que usa otra herramienta y no se mezcla. */
+  const frcvMod = await import('./topics/factores-riesgo-cardiovascular/calculators.js');
+  const frcv = key => frcvMod.calculators.find(c => c.key === key);
+  const ejes = r => r.acciones.map(a => a.eje);
+  const accion = (r, eje) => r.acciones.filter(a => a.eje === eje).map(a => a.texto).join(' | ');
+
+  test('riesgo CV: PREVENT, un umbral por desenlace y sus bordes', () => {
+    const p = frcvMod.accionesPrevent;
+    assertEqual(p({ edad: 55 }), null, 'sin ninguna cifra de PREVENT no calcula');
+    assert(p({ edad: 29, cvd10: 2 }).invalido && p({ edad: 80, cvd10: 2 }).invalido, 'PREVENT a 10 años va de 30 a 79');
+    assert(p({ edad: 50, cvd10: 120 }).invalido, 'un riesgo no pasa de 100%');
+    // Caso 1 del quiz: 138/86, PREVENT-CVD 8.4, ASCVD 5.6, HF 3.2, sin diabetes ni ERC.
+    const c1 = p({ edad: 55, cvd10: 8.4, ascvd10: 5.6, hf10: 3.2, pas: 138, pad: 86 });
+    assert(/fármaco/.test(accion(c1, 'Presión')) && /7\.5%/.test(accion(c1, 'Presión')), 'el umbral de 7.5% lleva a fármaco');
+    assert(/iniciar/.test(accion(c1, 'Lípidos')), 'ASCVD de 5% o más: iniciar');
+    assert(!ejes(c1).includes('Insuficiencia cardiaca') && !ejes(c1).includes('Estadio'));
+    assert(/estilo de vida/.test(accion(p({ edad: 58, cvd10: 7.4, pas: 132, pad: 84 }), 'Presión'))
+      && !/fármaco y estilo/.test(accion(p({ edad: 58, cvd10: 7.4, pas: 132, pad: 84 }), 'Presión')), '7.4% sin diabetes ni ERC: estilo de vida');
+    assert(/fármaco y estilo/.test(accion(p({ edad: 58, cvd10: 7.5, pas: 132, pad: 84 }), 'Presión')), '7.5% exacto ya cuenta');
+    assert(/diabetes/.test(accion(p({ edad: 52, cvd10: 6, pas: 134, pad: 82, dm2: true }), 'Presión')), 'la diabetes basta con 130/80');
+    assert(/falta PREVENT-CVD/.test(accion(p({ edad: 52, ascvd10: 2, pas: 134, pad: 82 }), 'Presión')), 'sin PREVENT-CVD no decide');
+    assert(/140\/90 o más/.test(accion(p({ edad: 45, cvd10: 2, pas: 142, pad: 78 }), 'Presión')));
+    assertEqual(accion(p({ edad: 45, cvd10: 2, pas: 128, pad: 79 }), 'Presión'), '', '128/79 no es hipertensión');
+    assert(ejes(p({ edad: 68, cvd10: 20 })).includes('Estadio'), '20% exacto: estadio 3');
+    assert(!ejes(p({ edad: 68, cvd10: 19.9 })).includes('Estadio'));
+    assert(/iSGLT2/.test(accion(p({ edad: 61, cvd10: 11, dm2: true }), 'Diabetes')));
+    assertEqual(accion(p({ edad: 61, cvd10: 7, dm2: true }), 'Diabetes'), '', 'diabetes con CVD menor de 7.5: sin el umbral');
+    assert(/por sí misma/.test(accion(p({ edad: 44, ascvd10: 2.5, dm2: true }), 'Lípidos')), 'diabetes a los 40 o más apoya la estatina');
+    assertEqual(accion(p({ edad: 39, ascvd10: 2.5, dm2: true }), 'Lípidos'), '', 'antes de los 40, no por sí misma');
+    assert(/considerar/.test(accion(p({ edad: 50, ascvd10: 3 }), 'Lípidos')), '3% exacto: zona limítrofe');
+    assert(/iniciar/.test(accion(p({ edad: 50, ascvd10: 5 }), 'Lípidos')), '5% exacto: iniciar');
+    assert(ejes(p({ edad: 50, ascvd10: 9.9 })).includes('Calcio coronario') && !ejes(p({ edad: 50, ascvd10: 10 })).includes('Calcio coronario'), 'calcio coronario de 3 a menos de 10');
+    assert(!ejes(p({ edad: 50, ascvd10: 2.9 })).includes('Calcio coronario'));
+    assert(/30 años/.test(accion(p({ edad: 38, ascvd10: 1.5, ascvd30: 14 }), 'Lípidos')), 'riesgo a 30 años de 10% o más');
+    const mayor = p({ edad: 65, ascvd10: 2, ascvd30: 14 });
+    assert(mayor.nota && !/30 años/.test(accion(mayor, 'Lípidos')), 'a los 60 o más el riesgo a 30 años no se usa');
+    assert(ejes(p({ edad: 70, hf10: 5 })).includes('Insuficiencia cardiaca') && !ejes(p({ edad: 70, hf10: 4.9 })).includes('Insuficiencia cardiaca'));
+    assertEqual(ejes(p({ edad: 40, cvd10: 1, ascvd10: 0.5 })), ['Sin umbral']);
+  });
+
+  test('riesgo CV: qué medir y cada cuánto según el estadio', () => {
+    const c = frcvMod.calendarioMediciones;
+    assertEqual(c({ estadio: '' }), null);
+    assert(c({ estadio: '0', obesidad: true }).invalido, 'con obesidad ya no es estadio 0');
+    assert(c({ estadio: '0' }).items.some(i => /cada 5 años/.test(i)));
+    const e1 = c({ estadio: '1', prediabetes: true }).items;
+    assert(e1.some(i => /cada 2 a 3 años/.test(i) && /Lípidos/.test(i)) && e1.some(i => /FIB-4.*2 a 3 años/.test(i)), 'estadio 1 con prediabetes');
+    const e2 = c({ estadio: '2', dmOFactores: true, obesidad: true }).items;
+    assert(e2.some(i => /albúmina/.test(i) && /cada año/.test(i)), 'estadio 2: cociente albúmina/creatinina cada año');
+    assert(e2.some(i => /FIB-4.*1 a 2 años/.test(i)) && e2.some(i => /apnea/.test(i)));
+    assert(!c({ estadio: '2', prediabetes: true }).items.some(i => /FIB-4/.test(i)), 'el FIB-4 de 2 a 3 años es solo del estadio 1 con prediabetes');
+  });
+
+  test('riesgo CV: estatina según la USPSTF 2022 (B, C, I)', () => {
+    const u = frcvMod.estatinaUSPSTF;
+    assertEqual(u({ edad: 62, factores: 1, riesgo: 8.5 }).grado, 'C');
+    assertEqual(u({ edad: 62, factores: 1, riesgo: 7.5 }).grado, 'C', '7.5% exacto ya es C');
+    assertEqual(u({ edad: 62, factores: 1, riesgo: 7.4 }).grado, null);
+    assertEqual(u({ edad: 62, factores: 1, riesgo: 10 }).grado, 'B', '10% exacto ya es B');
+    assertEqual(u({ edad: 75, factores: 2, riesgo: 12 }).grado, 'B', 'a los 75 sigue en B y C');
+    assertEqual(u({ edad: 76, factores: 2, riesgo: 12 }).grado, 'I', 'a los 76 o más: evidencia insuficiente');
+    assertEqual(u({ edad: 39, factores: 2, riesgo: 12 }).grado, null, 'antes de los 40 no aplica');
+    assertEqual(u({ edad: 60, factores: 0, riesgo: 12 }).grado, null, 'sin factores no entra en B ni C');
+    assertEqual(u({ edad: 60, factores: 1, riesgo: null }), null, 'con un factor hace falta el riesgo');
+    assertEqual(u({ edad: 60, factores: 2, riesgo: 15, ldl190: true }).grado, null, 'cLDL de más de 190: otra guía');
+    assertEqual(u({ edad: 60, factores: 2, riesgo: 15, ecv: true }).grado, null, 'prevención secundaria: no aplica');
+    assertEqual(frcv('frcv-uspstf').compute({ edad: 62, riesgo: 8.5, dislip: false, diabetes: false, hta: true, tabaco: false, ldl190: false, ecv: false }).grado, 'C', 'el descriptor cuenta los factores marcados');
+  });
+
+  test('riesgo CV: respuesta a la pérdida de peso y al GLP-1', () => {
+    const w = frcvMod.respuestaPeso;
+    assertEqual(w({ inicial: 100, actual: 97, meses: 4, glp1: true }).insuficiente, true, '3% a los 4 meses: insuficiente');
+    assertEqual(w({ inicial: 100, actual: 95, meses: 4, glp1: true }).insuficiente, false, '5% exacto ya es respuesta');
+    assertEqual(w({ inicial: 100, actual: 97, meses: 2, glp1: true }).insuficiente, null, 'antes de 3 meses es pronto');
+    assertEqual(w({ inicial: 100, actual: 97, meses: 4, glp1: false }).insuficiente, null, 'sin fármaco no se juzga la respuesta');
+    assertEqual(w({ inicial: 96, actual: 92 }).pct, 4.2);
+    assert(/Subió/.test(w({ inicial: 100, actual: 103 }).plan));
+    assert(w({ inicial: 10, actual: 9 }).invalido);
+    assertEqual(w({ inicial: 100, actual: null }), null);
+  });
+
+  /* ---------------- Calculadora clínica: estadio del síndrome CKM ----------------
+     Guía AHA/ACC/ADA/ASN 2026, tabla 4. Lo que cambió en 2026 vive en las etiquetas (triglicéridos
+     de 150, ERC de riesgo moderado a alto en el estadio 2, la de muy alto riesgo como equivalente
+     del 3, y el 4b solo con fallo renal); estas pruebas fijan que el estadio sea siempre el del
+     criterio más avanzado y que las etiquetas digan los cortes de 2026. */
+  const ckmMod = await import('./topics/sindrome-cardiovascular-renal-metabolico/calculators.js');
+  const ckm = ckmMod.calculators.find(c => c.key === 'estadio-ckm');
+
+  test('estadio CKM: manda el criterio más avanzado y el 4b es solo fallo renal', () => {
+    const e = v => ckm.compute(v).clave;
+    assertEqual(ckm.compute({}), null, 'sin la pregunta de enfermedad clínica no hay estadio');
+    assertEqual(e({ clinica: 'no' }), '0');
+    assertEqual(e({ clinica: 'no', prediabetes: true }), '1');
+    assertEqual(e({ clinica: 'no', adiposidad: true, renal: true }), '2');
+    assertEqual(e({ clinica: 'no', metabolico: true, subclinica: true }), '3');
+    assertEqual(e({ clinica: 'si', subclinica: true, renal: true }), '4a');
+    assertEqual(e({ clinica: 'si-renal' }), '4b');
+    const etiqueta = name => ckm.fields.find(f => f.name === name).label;
+    assert(/150 mg\/dL/.test(etiqueta('metabolico')) && !/135/.test(etiqueta('metabolico')), 'triglicéridos de 2026');
+    assert(/menor de 15/.test(ckm.fields.find(f => f.name === 'clinica').options.find(o => o.value === 'si-renal').label), '4b = filtrado menor de 15 o TRS');
+    assert(/muy alto riesgo/.test(etiqueta('subclinica')) && /20%/.test(etiqueta('subclinica')), 'equivalentes del estadio 3');
+    assert(/moderado o alto/.test(etiqueta('renal')), 'el estadio 2 pide ERC de riesgo moderado o alto');
+    for (const k of ['0', '1', '2', '3', '4a', '4b']) {
+      const v = { 0: { clinica: 'no' }, 1: { clinica: 'no', adiposidad: true }, 2: { clinica: 'no', metabolico: true },
+        3: { clinica: 'no', subclinica: true }, '4a': { clinica: 'si' }, '4b': { clinica: 'si-renal' } }[k];
+      const html = ckm.format(ckm.compute(v));
+      assert(!/undefined/.test(html) && html.includes('Cribado'), `estadio ${k} se pinta completo`);
+    }
+  });
+
   /* ---------------- Calculadoras clínicas: VPO (protocols/vpo-calc.js) ----------------
      Son las de fórmula más compleja del proyecto (dos regresiones logísticas). Los coeficientes
      están verificados contra la Tabla de Gupta PK, et al. Circulation 2011;124(4):381-387, y los
@@ -4950,7 +5064,10 @@ async function run() {
   // contra la ESC/ERS 2022 de HP, GOLD 2027 y Rubin 2018.
   // 06/12/2026: +38 al nacer `vacunacion-adulto`, a cero huecos: 16 fichas citadas contra el esquema
   // de los CDC/ACIP 2025 para adultos (enmendado en abril de 2026), con la pagina de cada regla.
-  const ATRIB_TOTAL_MINIMO = 2533;
+  // 06/12/2026: +34 al nacer `factores-riesgo-cardiovascular`, a cero huecos: 13 fichas citadas
+  // contra la guia AHA/ACC/ADA/ASN 2026 del sindrome CKM y la USPSTF 2022 de estatinas, con la
+  // pagina y la frase de cada umbral (la ficha de estilo de vida no tiene los tres campos).
+  const ATRIB_TOTAL_MINIMO = 2567;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -5174,7 +5291,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',

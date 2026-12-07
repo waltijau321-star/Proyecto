@@ -971,6 +971,14 @@ export const registry = [
       import('./vacunacion-adulto/calculators.js'),
       import('./vacunacion-adulto/study.js')
     ])
+  },
+  {
+    id: 'factores-riesgo-cardiovascular', titulo: 'Control de Factores de Riesgo Cardiovascular', accent: '#7a3b2e', preguntas: 36,
+    load: () => Promise.all([
+      import('./factores-riesgo-cardiovascular/content.js'),
+      import('./factores-riesgo-cardiovascular/calculators.js'),
+      import('./factores-riesgo-cardiovascular/study.js')
+    ])
   }
 ];
 

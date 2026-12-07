@@ -395,9 +395,21 @@ Gastroenterología 21); el detalle y lo que la revertiría están en la bitácor
 módulo por sesión. Primer paso, el 6 dic: ficha "Cor pulmonale" en `hipertension-pulmonar`,
 180 de 319, faltan 10; de Cardiovascular solo quedan las congénitas del adulto. Segundo paso,
 el mismo día: `vacunacion-adulto` (esquema CDC/ACIP 2025), que cubre el ítem de vacunación de
-Ambulatoria y el de Infectología: 182 de 319, faltan 8. De Ambulatoria quedan tres: riesgo
-cardiovascular (repartido hoy en otros temas), tamizaje oncológico (solo hay fuente de mama) y
-desnutrición (hay GLIM).
+Ambulatoria y el de Infectología: 182 de 319, faltan 8. Tercer paso, el mismo día:
+`factores-riesgo-cardiovascular`, la consulta de prevención con la guía AHA/ACC/ADA/ASN 2026 del
+síndrome CKM y la USPSTF 2022 de estatinas: 183 de 319, faltan 7. Sus límites, dichos en el
+tema: no reproduce las ecuaciones PREVENT (los coeficientes no están en la fuente abierta; las
+calculadoras leen el resultado de la herramienta oficial), y no trata los fármacos para dejar de
+fumar ni la aspirina, que la guía CKM no cubre (la guía de la OMS de tabaco no está en
+`Bibliografia/`). De Ambulatoria quedan dos: tamizaje oncológico (solo hay fuente de mama) y
+desnutrición (GLIM da el diagnóstico, no el tratamiento). Cuarto paso, el mismo día: el tema
+`sindrome-cardiovascular-renal-metabolico` pasó del aviso presidencial de 2023 a la guía de 2026
+(bibliografía [20], al final). Cambian los criterios de estadio (triglicéridos de 150, ERC de riesgo
+moderado a alto en el 2, la de muy alto riesgo como equivalente del 3, cortes de calcio coronario y
+de biomarcadores de pre-insuficiencia cardiaca, 4b solo con filtrado menor de 15 o tratamiento
+sustitutivo), el cribado por estadio y los umbrales de fármacos. Dos respuestas del quiz eran
+falsas con la guía nueva (una G3a A3 dada como estadio 2 y un filtrado de 26 dado como 4b) y tres
+cascadas se rehicieron; también se pusieron unas 200 tildes que faltaban. No cuenta como ítem nuevo.
 
 **Qué hacer**: seguir `CLAUDE.md` al pie de la letra (plantilla, registro con `accent` y
 `preguntas`, `CONTENT` de `sw.js`, temario, `REVISADOS`, 32 fichas, citas por campo en base 1) y
