@@ -65,7 +65,7 @@ function logit100(L) { const e = Math.exp(L); return (100 * e / (1 + e)); }
 const puntos = n => `${n} punto${n === 1 ? '' : 's'}`;
 // Deriva el rango/umbral de edad de otras escalas a partir de la edad exacta (compartida vía
 // shared:'age'). Estos campos solo RECIBEN la edad (sharedOut:null): un rango de Caprini o un
-// checkbox de Detsky no representan una edad exacta, así que no deben sobrescribirla.
+// selector de edad de Detsky no representan una edad exacta, así que no deben sobrescribirla.
 function ageToCapriniPts(v) {
   const age = parseFloat(v);
   if (isNaN(age)) return null;
@@ -74,9 +74,10 @@ function ageToCapriniPts(v) {
   if (age <= 74) return '2';
   return '3';
 }
-function ageAtLeast70(v) {
+// Detsky como MDApp: suma la edad "mayor de 70", así que 70 cumplidos no suman.
+function ageToDetsky(v) {
   const age = parseFloat(v);
-  return isNaN(age) ? null : age >= 70;
+  return isNaN(age) ? null : (age > 70 ? 'mayor70' : 'hasta70');
 }
 // Lo mismo con la creatinina: la ficha del paciente guarda la cifra exacta y cada escala tiene
 // su propio umbral (1.5 en Gupta-MICA, mas de 2.0 en el indice de Lee). Estos campos solo la
@@ -119,64 +120,49 @@ const fragGuptaMica = r => `<strong>Gupta-MICA ${r.pct.toFixed(2)}%</strong> de 
 const fmtGuptaMica = r => `${fragGuptaMica(r)} (cirugía ${surgeryLabel(r.surg)}, ASA ${r.asa}, ${r.age} años, ${r.creat ? 'creatinina ≥1.5 mg/dL' : 'creatinina normal'}, estado funcional ${r.funcLabel}). Incidencia promedio en la cohorte NSQIP: 0.65%.`;
 
 /* ===== Detsky (índice multifactorial modificado) =====
-   El artículo no da un riesgo por clase: da el método en cuatro pasos (Arch Intern Med
-   1986;146:2131-4, p. 2132-2133). Paso 1, el riesgo promedio del tipo de cirugía (Tabla 2).
-   Paso 2, el puntaje (Tabla 1). Paso 3, el nomograma convierte ese riesgo promedio en el del
-   paciente con la razón de verosimilitud (RV) del puntaje. Paso 4, el juicio clínico.
+   Decisión del autor (7 dic 2026): la escala sigue a la calculadora de MDApp
+   (mdapp.co/detsky-cardiac-risk-index-calculator-271). Son los mismos 8 grupos, con una sola
+   opción cada uno, "mayor de 70" y "5 o más extrasístoles ventriculares por minuto", y su tabla
+   de interpretación. La única diferencia es la clase IV: MDApp la da como 100 % y aquí es 99 %,
+   porque ningún riesgo perioperatorio es seguro.
 
-   Hasta nov 2026 la escala imprimía una clase I-III con un riesgo fijo (≈5-10 %, ≈10-15 %,
-   >15 %) que no salía de ninguna fuente del repo, y los dos casos del propio artículo lo
-   desmentían: 10 puntos en cirugía menor son 1.8 % (no 5-10 %), y 35 puntos en una
-   colecistectomía son 45 %. Las clases tampoco están en este artículo (vendrían del de
-   J Gen Intern Med 1986 o de la guía del ACP de 1997, que no están en Bibliografia/), así
-   que se quitaron hasta tener la fuente. La tabla de MDApp tampoco sirve: aplica los cortes
-   del índice de Goldman (0-5, 6-12, 13-25, ≥26) a los puntos de Detsky y llega a dar 100 %. */
+   Lo que esa tabla NO es, para quien venga a revisarla. Los cortes 0-5, 6-12, 13-25 y ≥26 son
+   los del índice de Goldman (1977), no los de Detsky, y ninguno de los dos artículos de Detsky
+   da porcentajes por clase. El de Arch Intern Med 1986 (Bibliografia/XV. VPO/detsky1986.pdf)
+   convierte el riesgo promedio de cada cirugía con la razón de verosimilitud de cada puntaje. El
+   de J Gen Intern Med 1986 (detsky1986-jgim.pdf, Tabla 5, p. 217) define las clases I 0-15,
+   II 15-30 y III >30 con razón de verosimilitud (en cirugía mayor 0.42, 3.58 y 14.93). Con ese
+   método, el caso 2 del artículo (10 puntos, RTU de próstata) es 1.8 %, y aquí sale 7 %. Entre el
+   24 nov y el 7 dic la escala usó el método del artículo (commit 943ded8); el autor eligió volver
+   a una tabla de clases como la de MDApp. La tarjeta llevó unos minutos una nota que decía de
+   dónde sale la tabla y que el artículo no da porcentajes; el autor pidió quitarla, así que esa
+   advertencia vive solo aquí.
 
-// Tabla 2: complicación cardiaca grave (muerte cardiaca, IAM no fatal o edema pulmonar
-// alveolar no fatal) por tipo de cirugía, en el servicio de interconsulta de medicina general
-// del Toronto General Hospital. Se usan los porcentajes impresos, que son los que el artículo
-// usa en sus dos casos (8 % y 1.6 %).
-const DETSKY_PRETEST = {
-  vascular: { label: 'Mayor vascular', p: 13.2, n: '10/76' },
-  ortopedica: { label: 'Mayor ortopédica', p: 13.6, n: '9/66' },
-  intra: { label: 'Mayor intratorácica o intraperitoneal', p: 8.0, n: '7/88' },
-  cabeza: { label: 'Mayor de cabeza y cuello', p: 2.6, n: '1/38' },
-  menor: { label: 'Menor', ej: 'p. ej. resección transuretral de próstata, catarata', p: 1.6, n: '3/187' }
+   MDApp tampoco deja sumar la angina clase IV con la inestable ni las dos arritmias (el artículo
+   sí: su caso 1 suma 20 + 10), así que aquí el máximo es 85 puntos, igual que en MDApp. */
+
+// Puntos de cada opción. Los valores son palabras y no los puntos, porque dos opciones de un
+// mismo grupo valen lo mismo (angina clase III e inestable, las dos arritmias) y un valor
+// repetido en un <select> no dice cuál se eligió.
+const DETSKY_PTS = {
+  mi: { no: 0, reciente: 10, antiguo: 5 },
+  angina: { no: 0, c3: 10, c4: 20, inestable: 10 },
+  edema: { no: 0, semana: 10, alguna: 5 },
+  valvula: { no: 0, eao: 20 },
+  arritmia: { no: 0, ritmo: 5, ev: 5 },
+  general: { normal: 0, malo: 5 },
+  cirugia: { emergencia: 10, electiva: 0 },
+  edad: { mayor70: 5, hasta70: 0 }
 };
-// Las RV se escriben como las imprime el nomograma (1.10, no 1.1).
-const rvTxt = x => x < 0.01 ? String(x) : x.toFixed(2);
-// Las RV que el nomograma imprime (figura, p. 2133). 15, 25, 35 y 45 tienen marca en la
-// escala pero no número: para ellos se da el intervalo entre sus vecinos, no un valor
-// interpolado que el artículo no da. El nomograma termina en 50 puntos.
-const DETSKY_LR = { 0: 0.0004, 5: 0.23, 10: 1.10, 20: 4.06, 30: 7.54, 40: 10.85, 50: 13.51 };
-const DETSKY_LR_PUNTOS = Object.keys(DETSKY_LR).map(Number);
-
-export function detskyRV(score) {
-  const bajo = Math.max(...DETSKY_LR_PUNTOS.filter(s => s <= score));
-  const altos = DETSKY_LR_PUNTOS.filter(s => s >= score);
-  const alto = altos.length ? Math.min(...altos) : null;
-  return { bajo, alto, min: DETSKY_LR[bajo], max: alto === null ? null : DETSKY_LR[alto] };
-}
-export function probPosterior(pretestPct, rv) {
-  const odds = pretestPct / (100 - pretestPct) * rv;
-  return 100 * odds / (1 + odds);
-}
-const pctDetsky = p => p < 0.1 ? '&lt;0.1%' : p < 10 ? `${p.toFixed(1)}%` : `${Math.round(p)}%`;
-// Pasado de 50 puntos no se afirma ninguna cifra: se dice que el nomograma no llega y cuánto
-// es ya en 50, que es lo único que el artículo imprime.
-function riesgoDetskyTxt(r) {
-  if (r.max === null) return `fuera del nomograma, que termina en 50 puntos (con 50 ya es ${pctDetsky(r.min)})`;
-  if (r.min === r.max) return `de ${pctDetsky(r.min)}`;
-  return `entre ${pctDetsky(r.min)} y ${pctDetsky(r.max)}`;
-}
-const fragDetsky = r => `<strong>Detsky ${puntos(r.score)}</strong> en cirugía ${r.cirugiaLabel.toLowerCase()} (riesgo promedio del procedimiento ${r.pretest}%): riesgo de muerte cardiaca, IAM no fatal o edema pulmonar alveolar no fatal ${riesgoDetskyTxt(r)}`;
-function fmtDetsky(r) {
-  let rv;
-  if (r.rv.max === null) rv = `Razón de verosimilitud de 50 puntos, la última que imprime el nomograma: ${rvTxt(r.rv.min)}.`;
-  else if (r.rv.bajo === r.rv.alto) rv = `Razón de verosimilitud del puntaje: ${rvTxt(r.rv.min)}.`;
-  else rv = `${r.score} puntos no tienen número propio en el nomograma: el intervalo va de la RV de ${r.rv.bajo} puntos (${rvTxt(r.rv.min)}) a la de ${r.rv.alto} (${rvTxt(r.rv.max)}).`;
-  return `${fragDetsky(r)}. <span style="color:var(--ink-faint);font-size:12px;">${rv} En la serie del artículo, cerca de un tercio de estas complicaciones fueron mortales (9 de 30). El riesgo promedio de cada cirugía es el de pacientes enviados a interconsulta en un hospital de tercer nivel (Toronto, 1986), más alto que el de una serie consecutiva de pacientes quirúrgicos; el artículo pide no citar la cifra a ciegas si la clínica dice otra cosa.</span>`;
-}
+// Tabla de MDApp, con la clase IV en 99 % en vez de 100 %.
+const DETSKY_CLASES = [
+  { max: 5, cls: 'I', risk: '6%' },
+  { max: 12, cls: 'II', risk: '7%' },
+  { max: 25, cls: 'III', risk: '20%' },
+  { max: Infinity, cls: 'IV', risk: '99%' }
+];
+const fragDetsky = r => `<strong>Detsky ${puntos(r.score)}</strong>, clase ${r.cls} (riesgo de complicación cardiaca ${r.risk})`;
+const fmtDetsky = r => `${fragDetsky(r)}.`;
 
 /* ===== Índice de Lee (Revised Cardiac Risk Index) ===== */
 const LEE_RISK = ['0.4%', '0.9%', '7%', '11%'];
@@ -1097,51 +1083,54 @@ export const calculators = [
     key: 'detsky', title: 'Detsky (índice modificado)', accent: '#3d5a73',
     subtitle: 'Índice multifactorial de riesgo cardiaco',
     dominio: 'cardiaco', bloqueNota: 'riesgo',
-    incompleteMsg: 'Elige el tipo de cirugía: sin ella, el puntaje de Detsky no se traduce en un riesgo.',
+    // Los 8 grupos de MDApp, en su orden y con su numeración, una sola opción cada uno.
     fields: [
-      // Paso 1 del artículo. Sin valor por defecto a propósito: el mismo puntaje es 1.8 % en
-      // cirugía menor y 14 % en vascular, así que no hay una elección neutra.
-      { name: 'cirugia', id: 'vd-cirugia', type: 'select', label: 'Tipo de cirugía (Tabla 2 del artículo)', options: [
-        { value: '', label: 'Elige el tipo de cirugía', selected: true },
-        ...Object.entries(DETSKY_PRETEST).map(([value, c]) => ({ value, label: `${c.label}${c.ej ? ` (${c.ej})` : ''}: ${c.p}%` }))
+      { name: 'mi', id: 'vd-mi', type: 'select', label: '1. Infarto de miocardio', options: [
+        { value: 'no', label: 'Sin antecedente (0 pt)', selected: true },
+        { value: 'reciente', label: 'En los últimos 6 meses (10 pt)' },
+        { value: 'antiguo', label: 'Hace más de 6 meses (5 pt)' }
       ] },
-      { name: 'mi', id: 'vd-mi', type: 'select', label: 'Infarto de miocardio', options: [
-        { value: '0', label: 'Ninguno', selected: true }, { value: '10', label: 'En los últimos 6 meses (10 pt)' }, { value: '5', label: 'Hace más de 6 meses (5 pt)' }
+      { name: 'angina', id: 'vd-angina', type: 'select', label: '2. Angina (Canadian Cardiovascular Society)', options: [
+        { value: 'no', label: 'Clase I-II (0 pt)', selected: true },
+        { value: 'c3', label: 'Clase III (10 pt)' },
+        { value: 'c4', label: 'Clase IV (20 pt)' },
+        { value: 'inestable', label: 'Angina inestable en los últimos 3 meses (10 pt)' }
       ] },
-      // "CCS angina class 3 or 4 in the two weeks prior to the planned surgery" (p. 2131).
-      { name: 'angina', id: 'vd-angina', type: 'select', label: 'Angina en las 2 semanas previas (Canadian Cardiovascular Society)', options: [
-        { value: '0', label: 'Ninguna / clase I-II', selected: true }, { value: '10', label: 'Clase III: al caminar 1-2 cuadras o subir un piso (10 pt)' }, { value: '20', label: 'Clase IV: con cualquier actividad física (20 pt)' }
+      { name: 'edema', id: 'vd-edema', type: 'select', label: '3. Edema pulmonar', options: [
+        { value: 'no', label: 'Nunca (0 pt)', selected: true },
+        { value: 'semana', label: 'En la última semana (10 pt)' },
+        { value: 'alguna', label: 'Alguna vez (5 pt)' }
       ] },
-      { name: 'unstable', id: 'vd-unstable', type: 'checkbox', label: 'Angina inestable en los últimos 3 meses (10 pt, se suma a la clase CCS)' },
-      { type: 'note', text: 'Angina inestable según el artículo: en crescendo sobre un patrón estable, síndrome de insuficiencia coronaria, de reciente inicio (último mes) con esfuerzo mínimo, o en reposo y también con esfuerzo mínimo. La angina variante (Prinzmetal) no cuenta.' },
-      // Reciente: con radiografía. Remoto: basta una historia convincente (p. 2131-2132).
-      { name: 'edema', id: 'vd-edema', type: 'select', label: 'Edema pulmonar alveolar', options: [
-        { value: '0', label: 'Nunca', selected: true }, { value: '10', label: 'En la última semana, documentado en radiografía (10 pt)' }, { value: '5', label: 'Alguna vez antes, aunque sea por historia clínica (5 pt)' }
+      { name: 'valvula', id: 'vd-valvula', type: 'select', label: '4. Valvulopatía', options: [
+        { value: 'no', label: 'Ausente (0 pt)', selected: true },
+        { value: 'eao', label: 'Sospecha de estenosis aórtica crítica (20 pt)' }
       ] },
-      { name: 'as', id: 'vd-as', type: 'checkbox', label: 'Sospecha de estenosis aórtica crítica, al grado de enviar a cateterismo por ella (20 pt)' },
-      { name: 'arrhythmia', id: 'vd-arrhythmia', type: 'checkbox', label: 'Ritmo distinto al sinusal, o sinusal con extrasístoles auriculares, en el último ECG preoperatorio (5 pt)' },
-      // La Tabla 1 dice "more than 5 ventricular premature beats at any time prior to surgery"
-      // sin "por minuto", pero el caso 2 del artículo cita la variable como "more than five VPBs
-      // per minute at any time prior to surgery", que es la definición de Goldman de la que
-      // viene. El texto añade que cuenta el antecedente de TV o FV (p. 2132).
-      { name: 'pvcs', id: 'vd-pvcs', type: 'checkbox', label: 'Más de 5 extrasístoles ventriculares por minuto en cualquier momento antes de la cirugía, o antecedente de TV o FV (5 pt)' },
-      { name: 'poorstatus', id: 'vd-poorstatus', type: 'checkbox', label: 'Mal estado médico general (5 pt)' },
-      { type: 'note', text: 'Mal estado general (criterios de Goldman): PaO₂ &lt;60 mmHg, PaCO₂ &gt;50 mmHg, K⁺ &lt;3.0 mEq/L, HCO₃⁻ &lt;20 mEq/L, BUN &gt;50 mg/dL, creatinina &gt;3 mg/dL, AST anormal, signos de hepatopatía crónica, o postrado en cama por causas no cardiacas.' },
-      // El texto dice "70 years old or older" y la Tabla 1 "Age over 70": manda el texto.
-      { name: 'age70', id: 'vd-age70', type: 'checkbox', label: 'Edad de 70 años o más (5 pt)', shared: 'age', sharedOut: () => null, sharedIn: ageAtLeast70 },
-      { name: 'emergency', id: 'vd-emergency', type: 'checkbox', label: 'Cirugía de emergencia: no da tiempo de optimizar el manejo médico (10 pt)' }
+      // MDApp escribe "Abnormal heart rhythm, other than sinus with premature atrial beats", que
+      // puede leerse al revés. La variable del artículo es ritmo distinto al sinusal, o sinusal
+      // con extrasístoles auriculares, en el último ECG (Tabla 1, p. 2132).
+      { name: 'arritmia', id: 'vd-arritmia', type: 'select', label: '5. Arritmias', options: [
+        { value: 'no', label: 'Ausentes (0 pt)', selected: true },
+        { value: 'ritmo', label: 'Ritmo distinto al sinusal, o sinusal con extrasístoles auriculares (5 pt)' },
+        { value: 'ev', label: '5 o más extrasístoles ventriculares por minuto (5 pt)' }
+      ] },
+      { name: 'general', id: 'vd-general', type: 'select', label: '6. Condiciones médicas generales', options: [
+        { value: 'normal', label: 'Normal (0 pt)', selected: true },
+        { value: 'malo', label: 'Alguna de las alteraciones de abajo (5 pt)' }
+      ] },
+      { type: 'note', text: 'PaO₂ &lt;60 mmHg, PaCO₂ &gt;50 mmHg, K⁺ &lt;3 mEq/L, HCO₃⁻ &lt;20 mEq/L, BUN &gt;50 mg/dL, creatinina &gt;3 mg/dL, TGO (AST) elevada, hepatopatía crónica, o postrado en cama.' },
+      { name: 'cirugia', id: 'vd-cirugia', type: 'select', label: '7. Cirugía', options: [
+        { value: 'emergencia', label: 'Emergencia (10 pt)' },
+        { value: 'electiva', label: 'Electiva (0 pt)', selected: true }
+      ] },
+      { name: 'edad', id: 'vd-edad', type: 'select', label: '8. Edad', shared: 'age', sharedOut: () => null, sharedIn: ageToDetsky, options: [
+        { value: 'mayor70', label: 'Mayor de 70 años (5 pt)' },
+        { value: 'hasta70', label: '70 años o menos (0 pt)', selected: true }
+      ] }
     ],
     compute(v) {
-      const cirugia = DETSKY_PRETEST[v.cirugia];
-      if (!cirugia) return null;
-      const score = (+v.mi) + (+v.angina) + (v.unstable ? 10 : 0) + (+v.edema) + (v.as ? 20 : 0) +
-        (v.arrhythmia ? 5 : 0) + (v.pvcs ? 5 : 0) + (v.poorstatus ? 5 : 0) + (v.age70 ? 5 : 0) + (v.emergency ? 10 : 0);
-      const rv = detskyRV(score);
-      return {
-        score, cirugia: v.cirugia, cirugiaLabel: cirugia.label, pretest: cirugia.p, rv,
-        min: probPosterior(cirugia.p, rv.min),
-        max: rv.max === null ? null : probPosterior(cirugia.p, rv.max)
-      };
+      const score = Object.keys(DETSKY_PTS).reduce((s, g) => s + (DETSKY_PTS[g][v[g]] || 0), 0);
+      const { cls, risk } = DETSKY_CLASES.find(c => score <= c.max);
+      return { score, cls, risk };
     },
     format: fmtDetsky, fragment: fragDetsky
   },
