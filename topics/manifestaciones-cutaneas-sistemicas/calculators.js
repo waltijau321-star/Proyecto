@@ -217,7 +217,7 @@ export const calculators = [
       } else {
         const mapaDest = {
           renal: ['función renal alterada', 'Lesión renal aguda, y la ficha del enfermo renal de este módulo', 'En la enfermedad renal el prurito aparece en el 50 al 90% de los casos, y la xerosis en el 50 al 80% de los que están en hemodiálisis.'],
-          hepatico: ['función hepática alterada', 'Cirrosis hepática', 'Mirar también los estigmas hepáticos, que el tema de Cirrosis desarrolla enteros.'],
+          hepatico: ['función hepática alterada', 'Cirrosis', 'Mirar también los estigmas hepáticos, que el tema de Cirrosis desarrolla enteros.'],
           tiroideo: ['función tiroidea alterada', 'Hipotiroidismo, o Hipertiroidismo y tiroiditis', 'En el hipotiroidismo se asocian además dermatitis herpetiforme, alopecia areata, vitíligo y urticaria autoinmune.'],
           ferropenia: ['ferropenia', 'Anemia ferropénica', 'Buscar la causa de la ferropenia, que es lo que de verdad hay que diagnosticar.']
         }[basico];

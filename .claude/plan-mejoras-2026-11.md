@@ -422,6 +422,19 @@ sigue la figura y lo avisa en el borde. El tratamiento de la osteoporosis vive e
 Geriatría quedan la valoración geriátrica integral, la biología del envejecimiento, la polifarmacia
 y deprescripción y la depresión del adulto mayor.
 
+Sexto paso, el mismo día: `valoracion-geriatrica-integral`, con la guía S3 alemana de VGI en el
+hospital (Kumlehn, Dtsch Arztebl Int 2025, en `Bibliografia/`) como columna, la guía ASCO 2023 de
+valoración geriátrica en el mayor con cáncer y el estudio ONCODAGE (las dos en PMC) para los
+umbrales, y la Escala Clínica de Fragilidad 2.0: 185 de 319, faltan 5; Geriatría queda en 6 de 9.
+14 fichas en cuatro grupos (qué es y a quién, las seis dimensiones esenciales, las opcionales y los
+cinco escenarios del hospital) y tres calculadoras (indicación por escenario, G8, Valoración
+Geriátrica Práctica de ASCO). Sus límites, dichos en el tema: la guía S3 no fija instrumentos y
+remite a una guía de nivel 2 que no está, así que no se dan los ítems del Barthel, del MNA corto ni
+del ISAR; los umbrales vienen de ASCO y de ONCODAGE, las dos en mayores con cáncer; y el texto de la
+guía S3 dice "14 o más" para el G8 cuando su tabla, su figura, ONCODAGE y ASCO dicen 14 o menos, y
+se sigue lo segundo. De Geriatría quedan la biología del envejecimiento, la polifarmacia y
+deprescripción y la depresión del adulto mayor.
+
 **Qué hacer**: seguir `CLAUDE.md` al pie de la letra (plantilla, registro con `accent` y
 `preguntas`, `CONTENT` de `sw.js`, temario, `REVISADOS`, 32 fichas, citas por campo en base 1) y
 la skill `reglas-preguntas` para todo `study.js`.

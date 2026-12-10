@@ -157,7 +157,9 @@ export const content = {"definicion":{"histologica":"Sustitución difusa del par
 //
 // CONSENSO MULTISOCIEDAD DE ACLF (fuente 25, anadida AL FINAL el 5/12/2026). EASL, AASLD, APASL,
 // ALEH y SOLDA, J Hepatol 2026, doi 10.1016/j.jhep.2026.09.005, acceso abierto CC BY-NC-ND. El PDF
-// llego a la raiz del repo como PIIS0168827826028989.pdf. Cambia la DEFINICION: la falla hepatica
+// esta en Bibliografia/III. Gastroenterologia y Hepatologia/Hepatologia/ como
+// EASL-AASLD-APASL-2026-ACLF-multisociety-consensus.pdf (llego a la raiz del repo como
+// PIIS0168827826028989.pdf). Cambia la DEFINICION: la falla hepatica
 // pasa a ser requisito, cosa que el marco EASL-CLIF (fuentes 20 y 22) no exigia, asi que la ficha
 // se reescribio y la gradacion EASL-CLIF queda como "marco anterior", del que siguen viniendo el
 // CLIF-C ACLF y el CLIF-C AD. Lo que sostiene cada campo, leido en la pagina (numeracion impresa,
@@ -329,7 +331,7 @@ export const arbol = {
     ] }
   ]
 };
-export const definicionText = "La cirrosis hepática es el estadio final común de cualquier hepatopatía crónica progresiva. Histológicamente se define por la sustitución difusa del parénquima normal por nódulos de regeneración rodeados de bandas de fibrosis, con pérdida de la arquitectura lobulillar; clínicamente constituye un síndrome en el que coexisten, en grado variable, insuficiencia hepatocelular e hipertensión portal, generando un espectro que va desde la cirrosis compensada asintomática hasta la descompensada con ascitis, hemorragia variceal, encefalopatía o ictericia; y fisiopatológicamente es un proceso dinámico —potencialmente reversible en etapas tempranas— resultante de la activación mantenida de las células estrelladas hepáticas en respuesta al daño crónico, con depósito excesivo de matriz extracelular, capilarización sinusoidal y remodelación vascular que perpetúan la lesión incluso al cesar el agente causal.";
+export const definicionText = "La cirrosis es el estadio final común de cualquier hepatopatía crónica progresiva. Histológicamente se define por la sustitución difusa del parénquima normal por nódulos de regeneración rodeados de bandas de fibrosis, con pérdida de la arquitectura lobulillar; clínicamente constituye un síndrome en el que coexisten, en grado variable, insuficiencia hepatocelular e hipertensión portal, generando un espectro que va desde la cirrosis compensada asintomática hasta la descompensada con ascitis, hemorragia variceal, encefalopatía o ictericia; y fisiopatológicamente es un proceso dinámico —potencialmente reversible en etapas tempranas— resultante de la activación mantenida de las células estrelladas hepáticas en respuesta al daño crónico, con depósito excesivo de matriz extracelular, capilarización sinusoidal y remodelación vascular que perpetúan la lesión incluso al cesar el agente causal.";
 
 
 export const diagCites = { laboratorio: [2], etiologicos: [1], no_invasivos: [1, 3, 4], imagen: [1], biopsia: [1] };

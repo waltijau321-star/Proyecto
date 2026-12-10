@@ -137,6 +137,75 @@ async function run() {
   localStorage.removeItem('rm:test-scalar');
   localStorage.removeItem('rm:test-obj');
 
+  /* ---------------- Examen a medias (engine/en-curso.js) ---------------- */
+  // Cerrar el banco en la pregunta 10 de 35 y volver lo mandaba a la 1 (10 dic 2026).
+  const enCurso = await import('./engine/en-curso.js');
+  const bancoEC = [
+    { q: 'Uno', options: ['a', 'b'], correct: 0 },
+    { type: 'cascade', vignette: 'Caso', steps: [{ q: 'Paso 1', options: ['a', 'b'], correct: 1 }] },
+    { q: 'Tres', options: ['a', 'b'], correct: 1 },
+    { q: 'Cuatro', options: ['a', 'b'], correct: 0 }
+  ];
+  const mazoEC = [bancoEC[2], bancoEC[0], bancoEC[3], bancoEC[1]];
+
+  test('en curso: una sesion guardada se reanuda en la misma pregunta y con el mismo orden', () => {
+    const s = enCurso.sesionDeQuiz(mazoEC, bancoEC, 2, 1, { fichasCerradasAlEmpezar: true });
+    const r = enCurso.restaurarQuiz(JSON.parse(JSON.stringify(s)), bancoEC);
+    assert(r, 'no se pudo reanudar');
+    assertEqual(r.qIndex, 2);
+    assertEqual(r.score, 1);
+    assert(r.deck.every((it, i) => it === mazoEC[i]), 'el orden del mazo cambio');
+    assertEqual(r.fichasCerradasAlEmpezar, true);
+  });
+
+  test('en curso: si el banco cambio desde que se empezo, la sesion se descarta', () => {
+    const s = enCurso.sesionDeQuiz(mazoEC, bancoEC, 2, 1);
+    const reescrito = bancoEC.map((it, i) => (i === 2 ? { ...it, q: 'Tres, reescrita' } : it));
+    assertEqual(enCurso.restaurarQuiz(s, reescrito), null);
+    assertEqual(enCurso.restaurarQuiz(s, bancoEC.concat([{ q: 'Nueva', options: ['a'], correct: 0 }])), null);
+  });
+
+  test('en curso: no se reanuda una sesion sin contestar, terminada o con indices malos', () => {
+    assertEqual(enCurso.restaurarQuiz(enCurso.sesionDeQuiz(mazoEC, bancoEC, 0, 0), bancoEC), null);
+    assertEqual(enCurso.restaurarQuiz(enCurso.sesionDeQuiz(mazoEC, bancoEC, 4, 3), bancoEC), null);
+    const s = enCurso.sesionDeQuiz(mazoEC, bancoEC, 2, 1);
+    assertEqual(enCurso.restaurarQuiz({ ...s, orden: [0, 0, 1, 2] }, bancoEC), null);
+    assertEqual(enCurso.restaurarQuiz(null, bancoEC), null);
+  });
+
+  test('en curso: el examen simulado rehace su mazo y rechaza una pregunta que cambio', () => {
+    const cand = bancoEC.map((q, i) => ({ ...q, topicId: 'tema', srsIndex: i }));
+    const deck = [cand[3], cand[1]];
+    const items = enCurso.itemsDeExamen(deck);
+    const rehecho = enCurso.reconstruirMazo(JSON.parse(JSON.stringify(items)), cand);
+    assert(rehecho && rehecho[0] === cand[3] && rehecho[1] === cand[1], 'no rehizo el mazo');
+    const cambiada = cand.map((q, i) => (i === 3 ? { ...q, q: 'Otra' } : q));
+    assertEqual(enCurso.reconstruirMazo(items, cambiada), null);
+    assertEqual(enCurso.reconstruirMazo(items, cand.slice(0, 2)), null);
+  });
+
+  test('en curso: guardar y borrar pasan por la sincronizacion, y lo terminado no se lee', () => {
+    enCurso.guardarExamenEnCurso({ items: [['t', 0, 'x']], qIndex: 0, score: 0 });
+    assert(enCurso.leerExamenEnCurso(), 'no se leyo lo guardado');
+    enCurso.guardarExamenEnCurso({ items: [['t', 0, 'x']], qIndex: 1, score: 1 });
+    assertEqual(enCurso.leerExamenEnCurso(), null);
+    enCurso.borrarExamenEnCurso();
+    assertEqual(syncGet(enCurso.EXAMEN_KEY, null), null);
+    enCurso.guardarQuizEnCurso('tema-prueba', { qIndex: 1 });
+    enCurso.borrarQuizEnCurso('tema-prueba');
+    assertEqual(enCurso.leerQuizEnCurso('tema-prueba'), null);
+    assertEqual(strategyFor(enCurso.EXAMEN_KEY), 'scalar');
+    assertEqual(strategyFor('rm:quiz-en-curso:tema'), 'scalar');
+  });
+  localStorage.removeItem(enCurso.EXAMEN_KEY);
+  localStorage.removeItem('rm:quiz-en-curso:tema-prueba');
+
+  /* ---------------- Inicio sin contadores de cobertura (10 dic 2026) ---------------- */
+  const { temarioBlocks: bloquesSinR1 } = await import('./topics/temario-index.js');
+  test('temario: ya no hay bloque R1 de acceso rapido', () => {
+    assert(!bloquesSinR1.some(b => b.quickAccess || b.title === 'R1'), 'el bloque R1 volvio');
+  });
+
   /* ---------------- Repetición espaciada de preguntas (engine/quiz-srs.js) ---------------- */
   const { updateQuizSRS, dueQuestionIndices, loadQuizSRS, isQuizCompleted, remainingToComplete, questionId, answeredCount, answeredBreakdown } = await import('./engine/quiz-srs.js');
   const T = 'rm-test-topic';
@@ -1656,6 +1725,100 @@ async function run() {
     for (const v of [{ sexo: 'h', prension: 30 }, { sexo: 'm', prension: 10 }, { sexo: 'm', prension: 10, asm: 12 }, { sexo: 'm', prension: 10, asm: 12, tug: 25 }]) {
       const html = cfs('sarcopenia-ewgsop2').format(s(v));
       assert(!/undefined|null/.test(html), 'el diagnóstico se pinta completo: ' + JSON.stringify(v));
+    }
+  });
+
+  /* ---------------- Valoración geriátrica integral ----------------
+     Tres herramientas con bordes que el quiz usa: la indicación por escenario de la guía S3 alemana
+     (Kumlehn 2025: ISAR 2 o más, CFS de 4 a 7, en oncología 70 o más o G8 de 14 o menos; su texto
+     dice "14 or more" y se sigue la tabla y la figura), el G8 con la puntuación del apéndice de
+     ONCODAGE y los umbrales de la Valoración Geriátrica Práctica de ASCO 2023. */
+  const vgiMod = await import('./topics/valoracion-geriatrica-integral/calculators.js');
+  const vgi = key => vgiMod.calculators.find(c => c.key === key);
+
+  test('VGI por escenario: geriatría sin cribado, oncología por edad o G8, el resto por cribado', () => {
+    const ind = vgiMod.indicacionVGI;
+    assertEqual(ind({ escenario: '', edad: 80 }), null, 'sin escenario no hay regla');
+    assertEqual(ind({ escenario: 'urgencias', edad: null }), null, 'sin edad no hay regla');
+    assert(ind({ escenario: 'urgencias', edad: 150 }).invalido, 'edad fuera de rango');
+    assert(ind({ escenario: 'urgencias', edad: 80, isar: 2.5 }).invalido, 'el ISAR es entero');
+    assert(ind({ escenario: 'oncologia', edad: 67, g8: 14.3 }).invalido, 'el G8 va en medios puntos');
+    assertEqual(ind({ escenario: 'geriatria', edad: 82 }).estado, 'indicada', 'geriatría aguda: sin cribado');
+    assertEqual(ind({ escenario: 'urgencias', edad: 60 }).estado, 'fuera', 'menos de 65 sin criterios geriátricos');
+    assertEqual(ind({ escenario: 'urgencias', edad: 60, geriatrico: true }).estado, 'indicada', 'el paciente geriátrico por definición no necesita cribado');
+    // Oncología: 70 o más siempre; 65 a 69 con G8 de 14 o menos.
+    const onc70 = ind({ escenario: 'oncologia', edad: 72, g8: 16 });
+    assert(onc70.estado === 'indicada' && /aunque el G8/.test(onc70.nota), '70 o más: indicada aunque el G8 sea normal, con aviso');
+    assertEqual(ind({ escenario: 'oncologia', edad: 68, g8: 14 }).estado, 'indicada', 'G8 de 14 exacto es alterado');
+    assertEqual(ind({ escenario: 'oncologia', edad: 68, g8: 14.5 }).estado, 'no-indicada', 'G8 de 14.5 ya es normal');
+    assertEqual(ind({ escenario: 'oncologia', edad: 66 }).estado, 'falta-cribado', 'de 65 a 69 sin G8: falta el cribado');
+    // Urgencias, cadera y cirugía.
+    assertEqual(ind({ escenario: 'urgencias', edad: 79 }).estado, 'falta-cribado');
+    const isar2 = ind({ escenario: 'urgencias', edad: 79, isar: 2 });
+    assert(isar2.estado === 'indicada' && /3 o más/.test(isar2.nota), 'ISAR de 2: positivo, con el aviso del corte regional');
+    assertEqual(ind({ escenario: 'urgencias', edad: 79, isar: 1 }).estado, 'no-indicada', 'ISAR de 1 es negativo');
+    assertEqual(ind({ escenario: 'cirugia', edad: 75, cfs: '3' }).estado, 'no-indicada', 'CFS 3 es negativo');
+    assertEqual(ind({ escenario: 'cirugia', edad: 75, cfs: '4' }).estado, 'indicada', 'CFS 4 abre el positivo');
+    assertEqual(ind({ escenario: 'cirugia', edad: 75, cfs: '7' }).estado, 'indicada', 'CFS 7 cierra el positivo');
+    const cfs8 = ind({ escenario: 'cirugia', edad: 75, cfs: '8' });
+    assert(cfs8.estado === 'no-indicada' && /8 ni 9/.test(cfs8.nota), 'CFS 8 queda fuera de la figura y se avisa');
+    assertEqual(ind({ escenario: 'urgencias', edad: 79, isar: 0, otro: true }).estado, 'indicada', 'otro instrumento positivo basta');
+    assertEqual(ind({ escenario: 'urgencias', edad: 82, isar: 3, cfs: '5' }).estado, 'indicada', 'cascada 1 del quiz');
+    assertEqual(ind({ escenario: 'oncologia', edad: 74, g8: 16 }).estado, 'indicada', 'pregunta 14 del quiz');
+    assertEqual(ind({ escenario: 'oncologia', edad: 67, g8: 15 }).estado, 'no-indicada', 'pregunta 15 del quiz');
+    assertEqual(ind({ escenario: 'cadera', edad: 79, cfs: '6' }).estado, 'indicada', 'cascada 3 del quiz');
+    const cad = ind({ escenario: 'cadera', edad: 67, isar: 3 });
+    assert(cad.estado === 'indicada' && /70 años o más/.test(cad.nota), 'cadera con menos de 70: indicada con aviso');
+    for (const v of [{ escenario: 'geriatria', edad: 82 }, { escenario: 'urgencias', edad: 60 }, { escenario: 'oncologia', edad: 66 },
+      { escenario: 'oncologia', edad: 68, g8: 16 }, { escenario: 'urgencias', edad: 79, isar: 2 }, { escenario: 'cirugia', edad: 75, cfs: '8' }]) {
+      const html = vgi('vgi-indicacion').format(ind(v));
+      assert(!/undefined|null/.test(html), 'la indicación se pinta completa: ' + JSON.stringify(v));
+    }
+  });
+
+  test('G8: suma del apéndice de ONCODAGE y alterado con 14 o menos', () => {
+    const g = vgiMod.cuestionarioG8;
+    const sano = { ingesta: '2', peso: '3', movilidad: '2', neuro: '2', imc: '3', farmacos: '1', salud: '2', edad: '2' };
+    assertEqual(g({ ...sano, edad: '' }), null, 'una respuesta vacía deja el G8 sin total');
+    assertEqual(g(sano).total, 17, 'el máximo es 17');
+    assertEqual(g(sano).alterado, false);
+    assert(g({ ...sano, peso: '4' }).invalido, 'el peso puntúa hasta 3');
+    assert(g({ ...sano, farmacos: '0.5' }).invalido, 'los fármacos no tienen medio punto');
+    const c14 = g({ ...sano, farmacos: '0', salud: '0.5' });
+    assert(c14.total === 14.5 && !c14.alterado, '14.5 es normal');
+    const c14b = g({ ...sano, farmacos: '0', salud: '1', edad: '1' });
+    assert(c14b.total === 14 && c14b.alterado, '14 exacto es alterado');
+    assert(/Puntuaron 0: más de 3 fármacos/.test(vgi('g8').format(c14b)), 'el formato nombra lo que puntuó 0');
+    const cascada2 = g({ ingesta: '2', peso: '2', movilidad: '2', neuro: '2', imc: '2', farmacos: '0', salud: '1', edad: '2' });
+    assert(cascada2.total === 13 && cascada2.alterado, 'cascada 2 del quiz: G8 de 13');
+    assertEqual(vgiMod.indicacionVGI({ escenario: 'oncologia', edad: 67, g8: cascada2.total }).estado, 'indicada', 'cascada 2: con 67 años el G8 decide');
+    for (const r of [g(sano), c14b]) assert(!/undefined|null/.test(vgi('g8').format(r)), 'el G8 se pinta completo');
+  });
+
+  test('PGA de ASCO: cada dominio con su umbral, y lo no respondido sale sin dato', () => {
+    const p = vgiMod.pgaASCO;
+    assertEqual(p({ peso: '' }), null, 'nada respondido: sin resultado');
+    const dom = v => p(v).alterados.map(a => a.dominio);
+    assert(dom({ caidas: 1 }).includes('Función física y caídas'), 'una caída en 6 meses basta');
+    assert(/ortostática/.test(p({ caidas: 1 }).alterados[0].plan), 'con caídas se mide la presión ortostática');
+    assert(!dom({ caidas: 0 }).length, 'cero caídas no altera');
+    assert(dom({ marcha4m: 4 }).includes('Función física y caídas'), '4 m en 4 s es lento (1 m/s)');
+    assert(!dom({ marcha4m: 3.9 }).length, '4 m en 3.9 s no es lento');
+    assert(dom({ gds5: 2 }).includes('Psicológico') && !dom({ gds5: 1 }).length, 'GDS-5 de 2 o más');
+    assert(dom({ promis: 11 }).includes('Psicológico') && !dom({ promis: 10 }).length, 'PROMIS de ansiedad de 11 o más');
+    assert(dom({ comorb: 3 }).includes('Comorbilidad') && !dom({ comorb: 2 }).length, 'tres comorbilidades o más');
+    assert(dom({ minicog: 2 }).includes('Cognición') && !dom({ minicog: 3 }).length, 'Mini-Cog de 0 a 2');
+    assert(dom({ peso: '0' }).includes('Nutrición') && !dom({ peso: '2' }).length, 'solo la pérdida de más de 3 kg altera la nutrición');
+    const solo = p({ minicog: 4 });
+    assert(['función física y caídas', 'nutrición', 'psicológico', 'comorbilidad'].every(d => solo.sinDato.includes(d)) && !solo.sinDato.includes('cognición'),
+      'lo no respondido se nombra como sin dato');
+    assert(p({ diabetes: true }).extra.some(x => /neurotóxicos/.test(x)), 'la diabetes trae su ajuste');
+    const c4 = dom({ caidas: 1, marcha4m: 3.5, gds5: 1, promis: 12, minicog: 4, peso: '2', comorb: 2, audicion: true });
+    assertEqual(c4.join(' | '), 'Función física y caídas | Psicológico | Audición', 'cascada 4 del quiz: tres dominios');
+    assert(p({ promis: 3 }).invalido && p({ minicog: 6 }).invalido && p({ peso: '5' }).invalido, 'rangos');
+    for (const v of [{ minicog: 4 }, { caidas: 2, marcha4m: 6, aivd: true, peso: '0', apoyo: true, gds5: 3, comorb: 4, audicion: true, vision: true, minicog: 1, corazon: true }]) {
+      const html = vgi('pga-asco').format(p(v));
+      assert(!/undefined|null/.test(html), 'la PGA se pinta completa: ' + JSON.stringify(v));
     }
   });
 
@@ -3225,7 +3388,7 @@ async function run() {
     });
 
     test('metas: el panel cuenta el mismo temario que la puerta de acceso', () => {
-      // Contado aquí como lo cuenta `auth.js` para su "N de M temas", que es la cifra pública.
+      // Contado a mano, ítem por ítem, sin bloques de acceso rápido.
       const clustersOf = b => (b.groups ? b.groups.flatMap(g => g.clusters) : b.clusters) || [];
       const items = bs => bs.flatMap(b => clustersOf(b)).flatMap(c => c.items || []);
       const propios = items(bloquesTemario.filter(b => !b.quickAccess));
@@ -3233,9 +3396,10 @@ async function run() {
       const c = coberturaTemario(bloquesTemario);
       assertEqual(c.totales, propios.length, 'ítems del temario');
       assertEqual(c.construidos, construidos, 'ítems con tema construido');
-      // Sin un bloque de acceso rápido en el temario real, esta prueba pasaría sin vigilar nada.
-      assert(items(bloquesTemario).length > propios.length,
-        'el temario ya no trae bloque de acceso rápido: esta prueba dejó de vigilar el doble conteo');
+      // El temario real ya no trae bloque de acceso rápido (el "R1" se quitó el 10 dic 2026), así
+      // que el doble conteo se vigila con uno de ejemplo: si vuelve un atajo, no debe sumar.
+      const conAtajo = [{ quickAccess: true, clusters: clustersOf(bloquesTemario[0]) }].concat(bloquesTemario);
+      assertEqual(coberturaTemario(conAtajo).totales, c.totales, 'un atajo no suma ítems');
     });
 
     test('metas: el panel se pinta sin huecos ni NaN', () => {
@@ -5141,7 +5305,10 @@ async function run() {
   // las World Falls Guidelines 2022, EWGSOP2 2019, la ICFSR de fragilidad 2019 y de sarcopenia 2018
   // y Beers 2023, con la pagina y la frase de cada recomendacion (las fichas que no tienen alguno de
   // los tres campos lo omiten en lugar de rellenarlo).
-  const ATRIB_TOTAL_MINIMO = 2586;
+  // 06/12/2026: +21 al nacer `valoracion-geriatrica-integral`, a cero huecos: 14 fichas citadas
+  // contra la guia S3 alemana de VGI (Kumlehn 2025), ASCO 2023, ONCODAGE y la CFS 2.0, con la
+  // pagina, la tabla o la recomendacion y la frase de cada umbral.
+  const ATRIB_TOTAL_MINIMO = 2607;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -5365,7 +5532,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['valoracion-geriatrica-integral', 'caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',

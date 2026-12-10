@@ -987,6 +987,14 @@ export const registry = [
       import('./caidas-fragilidad-sarcopenia/calculators.js'),
       import('./caidas-fragilidad-sarcopenia/study.js')
     ])
+  },
+  {
+    id: 'valoracion-geriatrica-integral', titulo: 'Valoración Geriátrica Integral', accent: '#5a4e7c', preguntas: 36,
+    load: () => Promise.all([
+      import('./valoracion-geriatrica-integral/content.js'),
+      import('./valoracion-geriatrica-integral/calculators.js'),
+      import('./valoracion-geriatrica-integral/study.js')
+    ])
   }
 ];
 

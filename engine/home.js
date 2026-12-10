@@ -404,10 +404,6 @@ function temarioTreeHTML(blocks, topicsById) {
         </div>
         ${progressBar(cov.acertadas, cov.falladas, cov.preguntas, 'Tu progreso en ' + b.title)}
       </summary>
-      <div class="temario-block-cobertura">
-        <span>${cov.built}/${cov.total} subtemas construidos · ${cov.pct}%</span>
-        <div class="temario-block-bar" role="progressbar" aria-valuenow="${cov.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Contenido construido de ${b.title}"><span style="width:${cov.pct}%"></span></div>
-      </div>
       <p class="temario-block-intro">${b.intro}</p>
       ${body}
     </details>`;
@@ -473,34 +469,32 @@ function examSectionHTML() {
   </div>`;
 }
 /* ---------------- Modales de ayuda ("?" junto a cada bloque de Inicio) ---------------- */
+// Textos cortos a proposito (10 dic 2026, aprobados por el autor): los largos no se leian.
+// Una ayuda dice que hace el bloque en dos o tres frases; el detalle vive en el codigo.
 const HELP_CONTENT = {
   progreso: {
     color: '#3d5a73',
     tag: 'Cómo funciona',
     title: 'Tu progreso',
-    body: `<p class="fbody" style="color:var(--ink-dim);">"Preguntas en el banco" es el total de preguntas de opción múltiple de todos los temas construidos. "Contestadas" cuenta cuántas de esas ya respondiste al menos una vez (sin importar si acertaste); ese mismo conteo, por tema, es el que desbloquea las fichas de repaso de cada tema. "Temas empezados" son los temas con al menos una pregunta contestada, y "terminados" aquellos cuyo banco ya respondiste completo. "Respuestas correctas"/"Respuestas incorrectas" acumulan todos tus intentos históricos, incluyendo reintentos, y el aro central es su porcentaje: mide cómo respondes, no cuánto llevas.</p>
-    <p class="fbody" style="color:var(--ink-dim);">La barra de abajo, y la de cada bloque del Temario, miden otra cosa: cuentan <strong>preguntas</strong>, una sola vez cada una, según cómo te fue la última vez que la respondiste. Verde es la que acertaste, rojo la que fallaste y gris la que todavía no contestas, así que los tres trozos suman el banco entero. Por eso el porcentaje de la barra y el del aro no tienen por qué coincidir: el aro dice cómo respondes, la barra dice cuánto llevas y qué te falta repasar. Una pregunta pasa de rojo a verde en cuanto la aciertas de nuevo.</p>
-    <p class="fbody" style="color:var(--ink-dim);">Arriba, <strong>"Tu semana"</strong> marca los días en que respondiste una pregunta o calificaste una ficha. Con <strong>3 días cualesquiera</strong> la semana cuenta como cumplida, y la racha suma <strong>semanas</strong> cumplidas seguidas, no días: una cadena diaria se rompe en la primera guardia de 24 horas, y lo que importa es que vuelvas cada semana, no que no faltes nunca. La semana en curso no rompe la racha mientras no termine, así que un lunes sin estudiar todavía no te quita nada.</p>`
+    body: `<p class="fbody" style="color:var(--ink-dim);">El aro es tu porcentaje de aciertos en todos tus intentos. La barra cuenta cada pregunta una sola vez, según tu último intento: verde acertada, rojo fallada, gris sin contestar. "Tu semana" se cumple con 3 días de estudio, y la racha cuenta semanas seguidas, no días.</p>`
   },
   fichas: {
     color: '#5c4a73',
     tag: 'Cómo funciona',
     title: 'Fichas de repaso',
-    body: `<p class="fbody" style="color:var(--ink-dim);">Cada tema tiene su propio mazo de fichas, pero permanece bloqueado hasta que respondas, al menos una vez, todas las preguntas del banco de ese tema. Una vez desbloqueado, las fichas usan repetición espaciada (sistema Leitner de 9 cajas, con intervalos de 0, 1, 3, 7, 14, 30, 60, 120 y 240 días): "Bien" sube la ficha una caja y "Fácil" la sube dos, así que tarda más en volver a aparecer; "Difícil" la deja en la caja en la que está y "Otra vez" la devuelve a la primera. Cada sesión prioriza las fichas vencidas, y cuando tienes alguna vencida la acción del día de la portada te manda a ellas antes que al banco: una pregunta sin contestar sigue ahí mañana, una ficha vencida se está olvidando.</p>`
+    body: `<p class="fbody" style="color:var(--ink-dim);">Las fichas de cada tema se desbloquean cuando contestas todo su banco de preguntas. Después vuelven según cómo las califiques: "Otra vez" pronto, "Fácil" mucho después. Repasa primero las vencidas.</p>`
   },
   examen: {
     color: '#8c3a34',
     tag: 'Cómo funciona',
     title: 'Exámenes simulados',
-    body: `<p class="fbody" style="color:var(--ink-dim);">Mezcla preguntas de los temas que elijas (a diferencia del banco de preguntas, que vive dentro de un solo tema) en un examen cronometrado. Puedes fijar cuántas preguntas y la dificultad: por nivel (Fácil/Intermedio/Difícil), Mixta (de todo un poco) o Repaso inteligente (prioriza lo que ya respondiste antes y está vencido para repaso; si no hay nada vencido, arma un examen mixto). Cada examen queda guardado en tu historial con fecha, puntaje y dificultad.</p>`
+    body: `<p class="fbody" style="color:var(--ink-dim);">Mezcla preguntas de los temas que elijas, con cronómetro. Eliges cuántas y la dificultad; "Priorizar lo que te cuesta" saca primero lo que te toca repasar. Cada examen queda en tu historial.</p>`
   },
   herramientas: {
     color: '#2f6f5e',
     tag: 'Cómo funciona',
     title: 'Tus herramientas',
-    body: `<p class="fbody" style="color:var(--ink-dim);">Atajos a lo que más usas: calculadoras, escalas y notas de VPO, protocolos y, si la tienes activa, Pediatría. Las calculadoras se abren aquí mismo; lo de VPO, Protocolos y Pediatría te lleva a su sección con esa herramienta abierta.</p>
-    <p class="fbody" style="color:var(--ink-dim);">Al principio salen la velocidad de infusión y la nota combinada de VPO. Con <strong>Editar</strong> las quitas o las cambias de lugar, y con <strong>Agregar herramienta</strong> eliges cualquiera de la app; caben 6. Tu lista se guarda en tu cuenta, así que es la misma en todos tus dispositivos.</p>
-    <p class="fbody" style="color:var(--ink-dim);">La app cuenta cuántas veces abres cada herramienta, desde cualquier sección. Si una que no tienes fijada se repite 3 veces en dos semanas, te propone agregarla; si dices que no, no vuelve a proponer esa. El orden de tus atajos nunca cambia solo: cada uno se queda donde lo pusiste. Ese conteo se guarda con tu cuenta, como el resto de los datos de uso que describen los términos.</p>`
+    body: `<p class="fbody" style="color:var(--ink-dim);">Atajos a lo que más usas. Con Editar los quitas o reordenas, y con Agregar herramienta sumas cualquiera (hasta 6). Se guardan en tu cuenta. Si abres seguido una que no tienes, la app te propone agregarla.</p>`
   }
 };
 function openHelp(key) {

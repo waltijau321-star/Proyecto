@@ -9,6 +9,7 @@ import { updateQuizSRS, dueQuestionIndices, isQuizCompleted, remainingToComplete
 import { registrarDiaDeEstudio } from './racha.js';
 import { trackEvent } from './usage-tracking.js';
 import { setCalcTopic } from './calculators.js';
+import { sesionDeQuiz, restaurarQuiz, leerQuizEnCurso, guardarQuizEnCurso, borrarQuizEnCurso } from './en-curso.js';
 
 // Datos del tema activo (poblados por mountStudy)
 let TOPIC, D, BIB, COMP_CITES, ESTIGMAS_FREQ, BIOPSIA_LISTS, ESCALA_REFS, ESCALA_CALC,
@@ -398,11 +399,41 @@ function priorityShuffle(arr, dueSet) {
     .sort((a, b) => a[0] - b[0]).map(([, v]) => v);
 }
 
+// Si hay un intento a medias de este tema (engine/en-curso.js), se pregunta antes de tirarlo:
+// cerrar el banco en la pregunta 10 de 35 y volver lo mandaba de nuevo a la 1.
 function openQuiz() {
-  startQuiz();
+  const previa = restaurarQuiz(leerQuizEnCurso(TOPIC.meta.id), QUIZ_QUESTIONS);
+  if (previa) renderReanudarQuiz(previa);
+  else startQuiz();
   showOverlay();
 }
+function renderReanudarQuiz(previa) {
+  const m = document.getElementById('modal');
+  m.style.setProperty('--modal-accent', '#3d5a73');
+  m.innerHTML = `
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <span class="modal-tag" style="color:#3d5a73;">Banco de preguntas</span>
+    <h2>Tienes un examen a medias</h2>
+    <p class="fbody" style="color:var(--ink-dim);margin-bottom:20px;">Ibas en la pregunta ${previa.qIndex + 1} de ${previa.deck.length}, con ${previa.score} ${previa.score === 1 ? 'acierto' : 'aciertos'}.</p>
+    <button class="calc-copy" style="margin-right:8px;" onclick="resumeQuiz()">Continuar →</button>
+    <button class="calc-copy" onclick="startQuiz()">Empezar de nuevo</button>`;
+}
+function resumeQuiz() {
+  const previa = restaurarQuiz(leerQuizEnCurso(TOPIC.meta.id), QUIZ_QUESTIONS);
+  if (!previa) { startQuiz(); return; }
+  quizState = { ...previa, answered: false, subStep: 0, subAnswers: [], selected: null };
+  renderQuiz();
+}
+// Se llama al calificar, con la posicion de la PROXIMA pregunta: quien contesta y cierra sin
+// pulsar "Siguiente" no vuelve a la misma pregunta (contaria dos veces en su progreso).
+function guardarAvanceQuiz() {
+  const siguiente = quizState.qIndex + 1;
+  if (siguiente >= quizState.deck.length) { borrarQuizEnCurso(TOPIC.meta.id); return; }
+  guardarQuizEnCurso(TOPIC.meta.id, sesionDeQuiz(quizState.deck, QUIZ_QUESTIONS, siguiente, quizState.score,
+    { fichasCerradasAlEmpezar: !!quizState.fichasCerradasAlEmpezar }));
+}
 function startQuiz() {
+  borrarQuizEnCurso(TOPIC.meta.id);
   const due = new Set(dueQuestionIndices(TOPIC.meta.id, QUIZ_QUESTIONS));
   const deck = priorityShuffle(QUIZ_QUESTIONS, due);
   // Se anota si las fichas estaban cerradas al empezar, para que el resultado final diga que este
@@ -475,6 +506,7 @@ function answerQuiz(i) {
   if (correct) quizState.score++;
   recordProgress(correct);
   updateQuizSRS(TOPIC.meta.id, item, correct);
+  guardarAvanceQuiz();
   // Tras cada respuesta, no solo al terminar: quien completa el banco y cierra antes de ver el
   // resultado también tiene que encontrar las fichas abiertas.
   refreshAutoevaluacion();
@@ -509,6 +541,7 @@ function answerCascade(item, i) {
   const allCorrect = correctCount === item.steps.length;
   recordProgress(allCorrect);
   updateQuizSRS(TOPIC.meta.id, item, allCorrect);
+  guardarAvanceQuiz();
   refreshAutoevaluacion();
   const stepsReview = item.steps.map((s, idx) => {
     const chosen = quizState.subAnswers[idx];
@@ -727,13 +760,16 @@ function openStigma(i) {
         <span class="stigma-photo-source">Fuente: ${e.photo.source}</span>
       </div>`;
   } else {
-    visual = '<div class="stigma-noimg"><span>Sin representación visual disponible.</span></div>';
+    // Sin imagen no se pinta nada: el recuadro "Sin representación visual disponible" anunciaba
+    // un hueco en 569 de 578 estigmas (conteo del 10 dic 2026) y se quitó. La etiqueta Foto/Info
+    // de la lista ya dice cuál trae imagen.
+    visual = '';
   }
   m.innerHTML = `
     <button class="modal-close" onclick="closeModal()">✕</button>
     <span class="modal-tag" style="color:#3d5a73;">Estigma clásico${e.p ? ` · ${e.p}` : ''}</span>
     <h2>${e.s}</h2>
-    <div class="stigma-illustration">${visual}</div>
+    ${visual ? `<div class="stigma-illustration">${visual}</div>` : ''}
     <div class="modal-field"><div class="fbody">${e.desc}</div></div>`;
   showOverlay();
 }
@@ -902,7 +938,7 @@ function closeImgLightbox() {
 /* ---------------- Handlers globales (para onclick inline) ---------------- */
 Object.assign(window, {
   jumpTo, jumpToEscala, highlightBib, openModal, closeModal,
-  openQuiz, startQuiz, selectQuizOption, confirmQuizAnswer, answerQuiz, nextQuiz, nextCascadeStep,
+  openQuiz, startQuiz, resumeQuiz, selectQuizOption, confirmQuizAnswer, answerQuiz, nextQuiz, nextCascadeStep,
   openFlashcards, lockedFlashcardsNotice, flipFlashcard, rateFlashcard,
   openCase, selectCaseOption, confirmCaseAnswer, answerCase, nextCase,
   openStigma, runSearch, clearSearch, rmPrepararBuscador: prepararBuscador,

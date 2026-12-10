@@ -1,14 +1,14 @@
 // topics/temario-index.js
-// Temario holístico completo de Medicina Interna (21 bloques numerados + un bloque de
-// acceso rápido "R1" al inicio), usado por la sección "Temario" de Inicio para mostrar el
+// Temario holístico completo de Medicina Interna (21 bloques numerados), usado por la
+// sección "Temario" de Inicio para mostrar el
 // desglose completo del programa. Cada ítem que ya tiene un tema construido en el motor
 // (ver topics/registry.js) trae `topicId`; el resto se muestra como "en desarrollo" hasta
 // que se construya su contenido.
 //
 // Los clusters de los 5 temas evaluados en el kardex de R1 (Semiología, Fallas orgánicas,
-// Neurología, Neumología, Dermatología) se definen una sola vez como constantes y se
-// reutilizan tanto en su bloque temático de siempre como en el bloque "R1" de acceso
-// rápido — así no hay dos copias del mismo dato que se puedan desincronizar.
+// Neurología, Neumología, Dermatología) se definen como constantes porque antes los usaba
+// también un bloque "R1" de acceso rápido al inicio, que se quitó el 10 dic 2026 a petición
+// del autor. Siguen viviendo en su bloque temático de siempre.
 //
 // Nota de reorganización (petición explícita del usuario): Neumología y Medicina Crítica,
 // y Hematología y Oncología, eran cada una 1 solo bloque combinado y se separaron en 2
@@ -107,18 +107,6 @@ const DERMATOLOGIA_ITEMS = [
 
 export const temarioBlocks = [
   {
-    title: 'R1',
-    quickAccess: true,
-    intro: 'Acceso rápido a los 5 temas evaluados en el kardex de primer año (Semiología y Exploración Física, Fallas orgánicas, Neurología, Neumología, Dermatología). Son los mismos subtemas que ya están en su bloque de siempre más abajo: esto es solo un atajo, no un temario aparte. Cada uno se abre por separado.',
-    groups: [
-      { name: 'Semiología y Exploración Física', clusters: SEMIOLOGIA_CLUSTERS },
-      { name: 'Fallas orgánicas', clusters: [{ name: 'Fallas orgánicas', items: FALLAS_ORGANICAS_ITEMS }] },
-      { name: 'Neurología', clusters: NEUROLOGIA_CLUSTERS },
-      { name: 'Neumología', clusters: NEUMOLOGIA_R1_CLUSTERS },
-      { name: 'Dermatología', clusters: [{ name: 'Dermatología', items: DERMATOLOGIA_ITEMS }] }
-    ]
-  },
-  {
     title: 'I. Semiología y Exploración Física',
     intro: 'Base propedéutica sobre la que se apoya todo el resto del temario: obtención sistemática de la información clínica mediante el interrogatorio y la exploración física (inspección, palpación, percusión, auscultación).',
     clusters: SEMIOLOGIA_CLUSTERS
@@ -164,7 +152,7 @@ export const temarioBlocks = [
         'Hepatitis virales',
         'Enfermedad hepática por alcohol y MASLD',
         'Hepatitis tóxica y lesión hepática inducida por fármacos (DILI)',
-        { label: 'Cirrosis hepática y sus complicaciones (ascitis, PBE, encefalopatía, síndrome hepatorrenal, hemorragia variceal)', topicId: 'cirrosis-hepatica' },
+        { label: 'Cirrosis y sus complicaciones (ascitis, PBE, encefalopatía, síndrome hepatorrenal, hemorragia variceal)', topicId: 'cirrosis-hepatica' },
         'Tumores hepáticos y carcinoma hepatocelular',
         'Enfermedades hepáticas por depósito (hemocromatosis, enfermedad de Wilson) y amiloidosis',
         'Síndrome ictérico (enfoque diagnóstico)'
@@ -246,7 +234,7 @@ export const temarioBlocks = [
     title: 'XIII. Geriatría',
     intro: 'Particularidades fisiológicas y síndromes propios del adulto mayor hospitalizado.',
     clusters: [
-      { name: 'Valoración y síndromes geriátricos', items: ['Valoración geriátrica integral', 'Biología del envejecimiento', { label: 'Caídas, fragilidad y sarcopenia', topicId: 'caidas-fragilidad-sarcopenia' }, 'Polifarmacia y deprescripción', { label: 'Abdomen agudo en el adulto mayor', topicId: 'abdomen-agudo' }] },
+      { name: 'Valoración y síndromes geriátricos', items: [{ label: 'Valoración geriátrica integral', topicId: 'valoracion-geriatrica-integral' }, 'Biología del envejecimiento', { label: 'Caídas, fragilidad y sarcopenia', topicId: 'caidas-fragilidad-sarcopenia' }, 'Polifarmacia y deprescripción', { label: 'Abdomen agudo en el adulto mayor', topicId: 'abdomen-agudo' }] },
       { name: 'Cognición', items: [{ label: 'Delirium en el adulto mayor', topicId: 'delirium-coma-encefalopatias' }, { label: 'Demencias', topicId: 'deterioro-cognitivo-demencias' }, { label: 'Enfermedad de Alzheimer', topicId: 'deterioro-cognitivo-demencias' }, 'Depresión en el adulto mayor'] }
     ]
   },

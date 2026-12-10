@@ -257,7 +257,7 @@ export const calculators = [
       { name: 'imcOk', id: 'ei-po-im', type: 'checkbox', label: 'Índice de masa corporal de 40 o menos y absorción digestiva normal', row: true },
       { name: 'toeOk', id: 'ei-po-to', type: 'checkbox', label: 'Ecocardiograma transesofágico hecho y SIN indicación quirúrgica nueva' },
       { type: 'note', text: 'Contraindicaciones del OPAT (III C): márcalas si están presentes.' },
-      { name: 'cirrosis', id: 'ei-po-ci', type: 'checkbox', label: 'Cirrosis hepática Child-Pugh B o C' },
+      { name: 'cirrosis', id: 'ei-po-ci', type: 'checkbox', label: 'Cirrosis Child-Pugh B o C' },
       { name: 'emboliaSnc', id: 'ei-po-es', type: 'checkbox', label: 'Embolia grave del sistema nervioso central', row: true },
       { name: 'abscesoGrande', id: 'ei-po-ag', type: 'checkbox', label: 'Absceso extracardiaco grande no tratado, complicación valvular u otra situación grave que requiera cirugía' },
       { name: 'udi', id: 'ei-po-ud', type: 'checkbox', label: 'Endocarditis relacionada con el uso de drogas inyectadas', row: true },

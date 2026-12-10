@@ -75,14 +75,16 @@ Nunca al revés. Un residente paga por lo que ya no quiere perder, no por una pr
 ## 3. Estado del tablero (6 dic 2026)
 
 - **Producto**: en producción en miosler.com (Cloudflare Worker, despliegue por push a `main`).
-  122 temas construidos, que cubren 184 de los 319 ítems del temario holístico (58%); la
-  puerta de Producto abre en 190, faltan 6. El 6 dic se sumaron `equilibrio-acido-base`, que
+  123 temas construidos, que cubren 185 de los 319 ítems del temario holístico (58%); la
+  puerta de Producto abre en 190, faltan 5. El 6 dic se sumaron `equilibrio-acido-base`, que
   cubre "Gasometría arterial", la ficha "Cor pulmonale" dentro de `hipertension-pulmonar`,
   `vacunacion-adulto` (esquema CDC/ACIP 2025), que cubre dos ítems: "Vacunación y medicina
   preventiva del adulto" de Ambulatoria y "Vacunación en el adulto" de Infectología (3 de 20),
   y `factores-riesgo-cardiovascular` (guía AHA/ACC/ADA/ASN 2026 del síndrome CKM y USPSTF 2022
   de estatinas), que deja Ambulatoria en 2 de 4, y `caidas-fragilidad-sarcopenia` (World Falls
-  Guidelines 2022, EWGSOP2 2019, ICFSR 2018 y 2019, Beers 2023), que deja Geriatría en 5 de 9; el mismo día el tema del síndrome CKM pasó del
+  Guidelines 2022, EWGSOP2 2019, ICFSR 2018 y 2019, Beers 2023), que dejó Geriatría en 5 de 9, y
+  `valoracion-geriatrica-integral` (guía S3 alemana de VGI en el hospital, ASCO 2023, ONCODAGE),
+  que la deja en 6 de 9; el mismo día el tema del síndrome CKM pasó del
   aviso de 2023 a esa misma guía de 2026. Semiología completa (9/9).
   Dermatología completa (9/9). Cardiovascular va en 21 de 22, con
   `insuficiencia-cardiaca` y `cardiopatia-isquemica` (tres ítems cada uno), `fibrilacion-auricular`

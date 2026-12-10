@@ -8,6 +8,7 @@ import { registry, loadTopic } from '../topics/registry.js';
 import { syncGet, syncSet } from './cloud-sync.js';
 import { updateQuizSRS, dueQuestionIndices } from './quiz-srs.js';
 import { trackEvent } from './usage-tracking.js';
+import { itemsDeExamen, reconstruirMazo, leerExamenEnCurso, guardarExamenEnCurso, borrarExamenEnCurso } from './en-curso.js';
 
 const DIFF_LABEL = { facil: 'Fácil', intermedio: 'Intermedio', dificil: 'Difícil', inteligente: 'Repaso inteligente' };
 const PROGRESS_KEY = 'rm:quiz-progress';
@@ -15,7 +16,10 @@ const HISTORY_KEY = 'rm:exam-history';
 const HISTORY_MAX = 50;
 
 let TOPIC_POOL = null; // [{id, titulo, accent, quiz:[...]}]
-let examState = { deck: [], qIndex: 0, score: 0, answered: false, startedAt: 0, selected: null, falladas: [] };
+// `elapsedMs` es el tiempo con el examen A LA VISTA: el cronometro se pausa mientras el residente
+// esta en otra seccion o con la app en segundo plano, y asi se puede reanudar otro dia sin que
+// cuente la noche entera.
+let examState = { deck: [], qIndex: 0, score: 0, answered: false, elapsedMs: 0, selected: null, falladas: [] };
 let timerInterval = null;
 let EXAM_ROOT = null;
 
@@ -95,15 +99,52 @@ function formatElapsed(ms) {
 function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
 function startTimer() {
   stopTimer();
+  let ultimo = Date.now();
   timerInterval = setInterval(() => {
+    const ahora = Date.now();
+    const visible = !document.hidden && EXAM_ROOT && EXAM_ROOT.offsetParent !== null;
+    // Tope de 2 s por tic: al despertar de una suspension el intervalo trae un salto enorme.
+    if (visible) examState.elapsedMs += Math.min(ahora - ultimo, 2000);
+    ultimo = ahora;
     const el = document.getElementById('exam-timer');
     if (!el) { stopTimer(); return; }
-    el.textContent = formatElapsed(Date.now() - examState.startedAt);
+    el.textContent = formatElapsed(examState.elapsedMs);
   }, 1000);
+}
+
+function enCurso() { return examState.deck.length > 0 && examState.qIndex < examState.deck.length; }
+
+// Se guarda al empezar, al calificar cada pregunta (con la posicion ya avanzada, ver
+// engine/en-curso.js) y al pulsar Salir, que es cuando se actualiza el tiempo.
+function guardarAvanceExamen(siguiente) {
+  if (siguiente >= examState.deck.length) { borrarExamenEnCurso(); return; }
+  guardarExamenEnCurso({
+    items: itemsDeExamen(examState.deck), qIndex: siguiente, score: examState.score,
+    difficulty: examState.difficulty, elapsedMs: examState.elapsedMs, falladas: examState.falladas, t: Date.now()
+  });
+}
+
+// Retoma el examen a medias: el de la memoria si sigue ahi, o el guardado en la cuenta (otra
+// sesion u otro dispositivo), que obliga a cargar el banco para rehacer el mazo.
+async function continuarExamen() {
+  if (enCurso()) { if (window.rmGoToExam) window.rmGoToExam(); return; }
+  const s = leerExamenEnCurso();
+  if (!s) { openExamConfigModal(); return; }
+  const pool = await loadTopicPool();
+  const ids = [...new Set(s.items.map(it => it[0]))];
+  const deck = reconstruirMazo(s.items, buildPool(pool, 'mixta', ids));
+  // Si el banco cambio desde que se empezo, los indices ya no apuntan a la misma pregunta.
+  if (!deck) { borrarExamenEnCurso(); openExamConfigModal(); return; }
+  examState = {
+    deck, qIndex: s.qIndex, score: s.score || 0, answered: false, difficulty: s.difficulty,
+    elapsedMs: s.elapsedMs || 0, selected: null, falladas: Array.isArray(s.falladas) ? s.falladas : []
+  };
+  if (window.rmGoToExam) window.rmGoToExam();
 }
 
 function exitExam() {
   stopTimer();
+  if (enCurso()) guardarAvanceExamen(examState.qIndex + (examState.answered ? 1 : 0));
   const navInicio = document.getElementById('nav-inicio');
   if (navInicio) navInicio.click();
 }
@@ -189,7 +230,8 @@ async function openExamConfigModal() {
 function startExam(numQuestions, difficulty, topicIds) {
   const bag = shuffle(buildPool(TOPIC_POOL, difficulty, topicIds));
   const deck = bag.slice(0, numQuestions);
-  examState = { deck, qIndex: 0, score: 0, answered: false, difficulty, startedAt: Date.now(), selected: null, falladas: [] };
+  examState = { deck, qIndex: 0, score: 0, answered: false, difficulty, elapsedMs: 0, selected: null, falladas: [] };
+  guardarAvanceExamen(0);
   trackEvent('examStart');
   if (window.rmGoToExam) window.rmGoToExam();
 }
@@ -198,7 +240,7 @@ function startExam(numQuestions, difficulty, topicIds) {
 function pageShellHTML(inner) {
   return `<div class="sec-body">
     <div class="exam-page-header">
-      <span class="exam-page-timer mono" id="exam-timer">${formatElapsed(Date.now() - examState.startedAt)}</span>
+      <span class="exam-page-timer mono" id="exam-timer">${formatElapsed(examState.elapsedMs)}</span>
       <button class="home-reset" onclick="rmExitExam()">Salir</button>
     </div>
     ${inner}
@@ -240,19 +282,21 @@ function renderExamPage() {
     stopTimer();
     EXAM_ROOT.innerHTML = pageShellHTML(`
       <span class="modal-tag" style="color:#3d5a73;">Examen simulado</span>
-      <h2>No hay ningún examen en curso</h2>
-      <p class="fbody" style="color:var(--ink-dim);">Vuelve a Inicio y usa "Comenzar examen simulado" para configurar uno.</p>`);
+      ${leerExamenEnCurso() ? `<h2>Tienes un examen a medias</h2>
+      <button class="calc-copy" onclick="rmContinuarExamen()">Continuar examen →</button>` : `<h2>No hay ningún examen en curso</h2>
+      <p class="fbody" style="color:var(--ink-dim);">Vuelve a Inicio y usa "Comenzar examen simulado" para configurar uno.</p>`}`);
     return;
   }
 
   if (examState.qIndex >= deck.length) {
     stopTimer();
     const pct = Math.round((examState.score / deck.length) * 100);
-    const elapsed = formatElapsed(Date.now() - examState.startedAt);
+    const elapsed = formatElapsed(examState.elapsedMs);
     if (!examState.saved) {
       examState.saved = true;
+      borrarExamenEnCurso();
       trackEvent('examComplete');
-      pushExamHistory({ date: Date.now(), numQuestions: deck.length, difficulty: examState.difficulty, score: examState.score, pct, elapsedMs: Date.now() - examState.startedAt });
+      pushExamHistory({ date: Date.now(), numQuestions: deck.length, difficulty: examState.difficulty, score: examState.score, pct, elapsedMs: examState.elapsedMs });
     }
     EXAM_ROOT.innerHTML = pageShellHTML(`
       <span class="modal-tag" style="color:#3d5a73;">Resultado del examen</span>
@@ -301,6 +345,7 @@ function answerExam(i) {
   });
   recordExamProgress(q.topicId, correct);
   updateQuizSRS(q.topicId, q, correct);
+  guardarAvanceExamen(examState.qIndex + 1);
   document.querySelectorAll('#exam-options .quiz-opt').forEach((btn, idx) => {
     btn.disabled = true;
     btn.classList.remove('selected');
@@ -317,6 +362,9 @@ function nextExam() { examState.qIndex++; examState.answered = false; examState.
 
 export function mountExamPage(root) {
   EXAM_ROOT = root;
+  // Volver a la pagina con una pregunta ya calificada la dejaba inerte (los botones no responden
+  // a una pregunta contestada y el "Siguiente" se habia perdido): se pasa a la siguiente.
+  if (examState.answered) { examState.qIndex++; examState.answered = false; examState.selected = null; }
   renderExamPage();
   if (examState.qIndex < examState.deck.length) startTimer();
 }
@@ -371,6 +419,13 @@ export async function mountExamSummary(root) {
   }
   const list = syncGet(HISTORY_KEY, []);
   const hasHistory = list.length > 0;
+  // Examen a medias: el de la memoria, o el guardado en la cuenta. Solo se leen numeros; el
+  // mazo se rehace (cargando el banco) cuando el usuario pulsa Continuar.
+  const guardado = leerExamenEnCurso();
+  const pendiente = enCurso()
+    ? { va: examState.qIndex + (examState.answered ? 1 : 0) + 1, de: examState.deck.length }
+    : guardado ? { va: guardado.qIndex + 1, de: guardado.items.length } : null;
+  if (pendiente && pendiente.va > pendiente.de) pendiente.va = pendiente.de;
   const avg = hasHistory ? Math.round(list.reduce((a, r) => a + r.pct, 0) / list.length) : null;
   const best = hasHistory ? Math.max(...list.map(r => r.pct)) : null;
 
@@ -383,14 +438,21 @@ export async function mountExamSummary(root) {
           <div class="home-stat"><span class="home-stat-n">${best}%</span><span class="home-stat-l">Mejor resultado</span></div>
         </div>` : `<p class="home-subhead-note">Aún no has hecho ningún examen simulado.</p>`}
       <div class="exam-summary-actions">
-        <button class="home-quick" id="exam-start-btn">Comenzar examen simulado</button>
+        ${pendiente ? `<button class="home-quick" id="exam-continue-btn">Continuar examen (${pendiente.va} de ${pendiente.de})</button>` : ''}
+        <button class="home-quick" id="exam-start-btn">${pendiente ? 'Nuevo examen' : 'Comenzar examen simulado'}</button>
         ${hasHistory ? '<button class="home-quick" id="exam-history-btn">Ver historial</button>' : ''}
       </div>
     </div>`;
 
   root.querySelector('#exam-start-btn').addEventListener('click', openExamConfigModal);
+  const continueBtn = root.querySelector('#exam-continue-btn');
+  if (continueBtn) continueBtn.addEventListener('click', () => {
+    continueBtn.disabled = true;
+    continueBtn.textContent = 'Cargando…';
+    continuarExamen();
+  });
   const historyBtn = root.querySelector('#exam-history-btn');
   if (historyBtn) historyBtn.addEventListener('click', openHistoryModal);
 }
 
-Object.assign(window, { rmSelectExamOption: selectExamOption, rmConfirmExamAnswer: confirmExamAnswer, rmAnswerExam: answerExam, rmNextExam: nextExam, rmExitExam: exitExam, rmAbrirConfigExamen: openExamConfigModal });
+Object.assign(window, { rmSelectExamOption: selectExamOption, rmConfirmExamAnswer: confirmExamAnswer, rmAnswerExam: answerExam, rmNextExam: nextExam, rmExitExam: exitExam, rmContinuarExamen: continuarExamen, rmAbrirConfigExamen: openExamConfigModal });

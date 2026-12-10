@@ -295,8 +295,6 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible{
 .stigma-embed img{max-width:100%; max-height:320px; border-radius:var(--radius); border:1px solid var(--line);}
 .stigma-photo-link.secondary{background:transparent; border:1px solid var(--line); color:var(--ink-dim); padding:7px 14px;}
 .stigma-photo-link.secondary:hover{border-color:var(--accent-fg); color:var(--accent-fg);}
-.stigma-noimg{text-align:center; font-size:13px; color:var(--ink-faint); padding:20px 20px;}
-.stigma-noimg span{display:block; font-size:12.5px; margin-top:8px; color:var(--ink-dim); max-width:280px;}
 .tag{
   background:var(--panel2); border:1px solid var(--line); border-radius:var(--radius); padding:7px 12px; font-size:13.5px; color:var(--ink-dim);
 }
@@ -969,22 +967,6 @@ button.ht-tile:hover{border-color:var(--shell);}
   flex:none; font-family:'Source Sans 3',sans-serif; font-size:10.5px; font-weight:600; color:var(--ink-label);
   background:var(--bg); border:1px solid var(--line); border-radius:20px; padding:3px 10px; white-space:nowrap;
 }
-/* Barra de cobertura del bloque (built/total, ya calculado en blockCoverage() de home.js).
-   Mide CONTENIDO CONSTRUIDO, no el avance del usuario — que es lo que miden la etiqueta de la
-   fila y la barra verde/rojo —, y por eso vive dentro del bloque abierto y con su propio
-   rótulo: dos barras sin etiqueta en la misma tarjeta se leen como la misma cosa. */
-.temario-block-cobertura{margin:0 16px; display:flex; flex-direction:column; gap:5px;}
-.temario-block-cobertura > span{
-  font-family:'Source Sans 3',sans-serif; font-size:10.5px; color:var(--ink-label);
-  text-transform:uppercase; letter-spacing:.03em;
-}
-.temario-block-bar{height:4px; margin:0 16px; background:var(--line); border-radius:4px; overflow:hidden;}
-.temario-block-cobertura .temario-block-bar{margin:0;}
-.temario-block-bar span{
-  display:block; height:100%; background:var(--shell); border-radius:4px;
-  transition:width var(--dur-slow) var(--ease);
-}
-
 /* Barra apilada de progreso (progressBar() en engine/home.js): verde lo acertado, rojo lo
    fallado, gris lo que falta. Los tres trozos se miden sobre el mismo total, así que la barra
    siempre representa el banco completo del bloque (o de la app, en "Tu progreso").
