@@ -965,6 +965,14 @@ export const registry = [
     ])
   },
   {
+    id: 'vasculitis-sistemicas', titulo: 'Vasculitis sistémicas', accent: '#7a3b5c', preguntas: 40,
+    load: () => Promise.all([
+      import('./vasculitis-sistemicas/content.js'),
+      import('./vasculitis-sistemicas/calculators.js'),
+      import('./vasculitis-sistemicas/study.js')
+    ])
+  },
+  {
     id: 'gota-cristales', titulo: 'Gota y enfermedad por depósito de cristales', accent: '#7d4e24', preguntas: 40,
     load: () => Promise.all([
       import('./gota-cristales/content.js'),

@@ -220,7 +220,7 @@ export const temarioBlocks = [
     intro: 'Enfermedades autoinmunes sistémicas y artropatías, frecuentemente subdiagnosticadas fuera de la subespecialidad.',
     clusters: [
       { name: 'Artropatías inflamatorias', items: ['Artritis reumatoide', 'Espondiloartritis', { label: 'Gota y enfermedad por depósito de cristales', topicId: 'gota-cristales' }, 'Osteoartritis y artritis séptica'] },
-      { name: 'Enfermedades autoinmunes sistémicas', items: [{ label: 'Lupus eritematoso sistémico', topicId: 'lupus-eritematoso-sistemico' }, 'Esclerosis sistémica y otras conectivopatías', 'Vasculitis sistémicas', 'Síndrome antifosfolípido y síndrome de Sjögren', 'Miopatías inflamatorias (polimiositis y dermatomiositis)', 'Síndrome de Raynaud'] },
+      { name: 'Enfermedades autoinmunes sistémicas', items: [{ label: 'Lupus eritematoso sistémico', topicId: 'lupus-eritematoso-sistemico' }, 'Esclerosis sistémica y otras conectivopatías', { label: 'Vasculitis sistémicas', topicId: 'vasculitis-sistemicas' }, 'Síndrome antifosfolípido y síndrome de Sjögren', 'Miopatías inflamatorias (polimiositis y dermatomiositis)', 'Síndrome de Raynaud'] },
       { name: 'Reumatismos de partes blandas y síndromes regionales', items: ['Bursitis y tendinitis', 'Lumbalgia', 'Síndrome de canal estrecho lumbar', 'Hernia de disco', 'Fibromialgia'] },
       { name: 'Enfoque diagnóstico', items: ['Fiebre de origen desconocido'] }
     ]

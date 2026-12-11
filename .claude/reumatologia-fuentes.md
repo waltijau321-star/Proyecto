@@ -29,7 +29,7 @@ de publicación y el título tal como lo escribe la revista, que es lo que permi
 | 110 | Osteoartritis y artritis séptica | Osteoartritis y artritis séptica | Bannuru 2019 OARSI (rodilla, cadera y poliarticular) + EBJIS/SANJO 2023 (*J Bone Joint Infect* 2023;8:29-37) |
 | 111 | Lupus eritematoso sistémico | Lupus + **Lupus y embarazo** (bloque XV) | Fanouriakis 2024 EULAR, "2023 update". **Hecho el 5 dic 2026** |
 | 112 | Esclerosis sistémica, conectivopatías y Raynaud | Esclerosis sistémica y otras conectivopatías + **Raynaud** | Del Galdo 2025 EULAR, "2023 update" + Wigley-Flavahan 2016 (*N Engl J Med* 2016;375:556) |
-| 113 | Vasculitis sistémicas | Vasculitis sistémicas | Chung 2021 ACR/VF ANCA + Maz 2021 ACR/VF arteritis de células gigantes y Takayasu |
+| 113 | Vasculitis sistémicas | Vasculitis sistémicas | Chung 2021 ACR/VF ANCA + Maz 2021 ACR/VF arteritis de células gigantes y Takayasu + KDIGO 2021 glomerulares (cap. 9 ANCA y 2.5-2.8 IgA). **Hecho el 10 dic 2026** (`vasculitis-sistemicas`, 11 fichas, 33 campos citados) |
 | 114 | Síndrome antifosfolípido y Sjögren | Antifosfolípido y Sjögren | Tektonidou 2019 EULAR (*Ann Rheum Dis* 2019;78:1296-304) + Ramos-Casals 2020 EULAR (*Ann Rheum Dis* 2020;79:3-18) |
 | 115 | Miopatías inflamatorias | Polimiositis y dermatomiositis | Lundberg 2017 EULAR/ACR, criterios de clasificación |
 | 116 | Lumbalgia, hernia de disco y canal estrecho | Lumbalgia + Hernia de disco + Canal estrecho lumbar | Qaseem 2017 ACP lumbalgia + Katz 2022 *JAMA* (estenosis de canal) |
@@ -87,7 +87,7 @@ Sondeado en PubMed con el filtro `"pubmed pmc"[sb]` (el filtro `"open access"` n
 | Esclerosis sistémica ACR/EULAR 2013 | sin sondear |
 | Sjögren ACR/EULAR 2016 | sin sondear |
 | Antifosfolípido ACR/EULAR 2023 | sin sondear a fondo; la búsqueda por autor devuelve 3 con PMC, todas anteriores a 2023 |
-| Vasculitis ACR/EULAR 2022 (las cinco) | sin sondear |
+| Vasculitis ACR/EULAR 2022 (las cinco) | **NO abiertas** (sondeado el 10 dic 2026): los 11 artículos de Robson, Suppiah, Grayson y Ponte no tienen PMCID. El tema 113 no los reproduce y lo dice en pantalla; el diagnóstico descansa en KDIGO 9.1 y en la guía de Maz |
 | axSpA ASAS (Rudwaleit) | sin sondear; puede estar referenciado en Ramiro 2022 |
 | Fibromialgia ACR 2016 (Wolfe) | sin sondear; puede estar en Macfarlane 2017 |
 
@@ -113,7 +113,7 @@ regla mínima de citas (14 fichas, 40 campos). El SAF tiene ficha dentro del lup
 "Síndrome antifosfolípido y síndrome de Sjögren" sigue esperando al 114: el SAF primario y los
 criterios de Sydney (que viven en `coagulacion-trombofilias`) no se escribieron aquí. Tampoco el
 lupus inducido por fármacos ni el lupus neonatal más allá del ecocardiograma fetal: no hay fuente.
-El **109 (gota)** se hizo el 10 dic 2026. Sigue el **113 (vasculitis)**, que tiene dos guías ACR completas. La EULAR 2011 de CPPD (Zhang, partes I y II) y la EULAR 2018 de diagnóstico de gota (Richette) no son abiertas: si Walter las consigue, van a `Bibliografia/` y se completan las fichas de CPPD.
+El **109 (gota)** y el **113 (vasculitis)** se hicieron el 10 dic 2026. En el 113 no hay fuente para la poliarteritis nodosa, Behçet, la crioglobulinemia ni las vasculitis de vaso único: si Walter consigue la guía ACR/VF 2021 de PAN u otra, va a `Bibliografia/` y se añade la ficha. El recambio plasmático se presenta con la ACR y la KDIGO lado a lado porque discrepan. La EULAR 2011 de CPPD (Zhang, partes I y II) y la EULAR 2018 de diagnóstico de gota (Richette) no son abiertas: si Walter las consigue, van a `Bibliografia/` y se completan las fichas de CPPD.
 
 **El 111, lupus**, y por tres razones que se refuerzan: la guía de manejo está en el repo y es
 reciente (2024), **sus criterios de clasificación son los únicos verificados como abiertos y con
