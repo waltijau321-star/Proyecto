@@ -270,13 +270,13 @@ export const compGroups = [
 export const complicacionesIntro = 'La primera ficha es la que más vidas salva y la que menos se estudia: reconocer la inestabilidad ANTES de la parada, que la edicion de 2025 pone por delante del algoritmo. Las dos siguientes son las dos ramas del algoritmo, separadas por la única pregunta que importa al principio: si el ritmo se desfibrila o no. Las dos que vienen después son el como, y ahi están casi todos los cambios de 2025, varios de los cuales contradicen lo que mucha gente aprendió. Y la última es la decisión que nadie enseña a tomar: cuando parar.';
 
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Fichas' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

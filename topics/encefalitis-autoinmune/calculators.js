@@ -164,7 +164,7 @@ export const calculators = [
       ] },
       { name: 'sexo', id: 'ea-ct-s', type: 'select', label: 'Sexo', row: 'r2', options: [
         { v: 'mujer', t: 'Mujer' },
-        { v: 'varon', t: 'Varon' }
+        { v: 'varon', t: 'Varón' }
       ] },
       { name: 'edad', id: 'ea-ct-e', type: 'number', step: '1', label: 'Edad (años)', placeholder: 'ej. 27', row: 'r2' },
       { name: 'fumador', id: 'ea-ct-f', type: 'checkbox', label: 'Fumador o exfumador' },

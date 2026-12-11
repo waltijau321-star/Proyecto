@@ -465,13 +465,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'La primera ficha es la enfermedad y la segunda su descompensación, que es donde se juegan las muertes evitables del tema. Las dos siguientes recogen los dos motivos por los que un asma no se controla: que sea de verdad grave, con su algoritmo de fenotipo y biológico, o que el paciente siga expuesto en su trabajo a lo que se la causo. Las dos últimas son fenotipos y situaciones que cambian decisiones concretas: la enfermedad exacerbada por antiinflamatorios, que se diagnostica preguntando y no con pruebas de alergia, y el trio de embarazo, ejercicio y coexistencia con EPOC.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'ASMA', color: '#3f7a4a', target: 'definicion' },

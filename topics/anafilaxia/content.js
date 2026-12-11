@@ -277,13 +277,13 @@ export const compGroups = [
 export const complicacionesIntro = 'La primera ficha es el diagnóstico, que es clínico y más amplio de lo que se cree: puede faltar la piel y puede faltar la hipotensión. Las tres siguientes son el tratamiento, ordenado como debería administrarse: adrenalina intramuscular primero, perfusión si no responde, y antihistamínicos y corticoides solo después y sin atribuirles lo que no hacen. Las dos últimas son lo que la guía de 2020 analiza con más detalle: cuanto tiempo observar y que se lleva el paciente al alta.';
 
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Fichas' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

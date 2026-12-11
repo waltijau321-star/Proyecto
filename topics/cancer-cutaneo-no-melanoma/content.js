@@ -316,13 +316,13 @@ export const compGroups = [
 export const complicacionesIntro = 'Las fichas van por tumor, y dentro de cada uno separan lo que se opera de lo que ya no. El basocelular tiene dos: la enfermedad común, que se cura con cirugía, y la localmente avanzada, que es donde aparece la leccion metodologica del tema sobre como leer una recomendación fuerte apoyada en evidencia muy mala. El epidermoide tiene cuatro, empezando por la queratosis actínica y el campo de cancerizacion, porque es de donde sale buena parte de ellos, y siguiendo por la pregunta que lo ordena todo: si es de alto riesgo. En medio hay una ficha que no es de ningún tumor y es la que más importa a un internista, la del paciente inmunodeprimido y trasplantado, que es el hilo que une los tres. Y el Kaposi cierra con dos: reconocer la forma, y un tratamiento que en dos de las cinco formas consiste en arreglar la inmunidad y no en atacar el tumor.';
 
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Riesgo' },
   { id: 'complicaciones', label: 'Fichas' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

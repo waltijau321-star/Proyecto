@@ -402,13 +402,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'La primera ficha es el método, y es la que sostiene todo lo demás: preguntar cuanto dura y que lo provoca en lugar de como es. Las dos siguientes son el síndrome vestibular agudo, separadas a propósito porque reconocer el cuadro es un problema distinto de no dejar escapar el ictus que se esconde dentro de el. Las dos siguientes son los síndromes episódicos: el posicional, que se cura en la misma consulta con las manos, y el espontáneo, donde conviven una enfermedad benigna muy infradiagnosticada y un accidente isquémico transitorio que hay que estudiar con urgencia. Y la última es lo que ocurre cuando nada de esto se hace bien: un mareo crónico, multifactorial, que se perpetua con reposo y con sedantes.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'PACIENTE CON MAREO', color: '#4a7a5c', target: 'definicion' },

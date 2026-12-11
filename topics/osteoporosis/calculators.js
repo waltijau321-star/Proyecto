@@ -105,7 +105,7 @@ export const calculators = [
       { name: 'sexo', id: 'os-cv-sexo', type: 'select', label: 'Sexo', options: [
         { value: '', label: 'Selecciona' },
         { value: 'mujer', label: 'Mujer' },
-        { value: 'varon', label: 'Varon' } ], row: 'r1' },
+        { value: 'varon', label: 'Varón' } ], row: 'r1' },
       { name: 'ingesta', id: 'os-cv-ing', type: 'number', label: 'Ingesta estimada de calcio con la dieta (mg/dia)', placeholder: 'ej. 600' },
       { name: 'situacion', id: 'os-cv-sit', type: 'select', required: false, label: 'Situacion', options: [
         { value: 'ninguna', label: 'Ninguna en particular' },

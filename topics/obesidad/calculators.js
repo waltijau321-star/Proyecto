@@ -49,7 +49,7 @@ export const calculators = [
       { name: 'cintura', id: 'ob-imc-cint', type: 'number', step: '0.5', required: false, label: 'Opcional: perímetro de cintura (cm)', placeholder: 'ej. 104', row: 'r2' },
       { name: 'sexo', id: 'ob-imc-sexo', type: 'select', label: 'Sexo', options: [
         { value: '', label: 'Selecciona' },
-        { value: 'varon', label: 'Varon' },
+        { value: 'varon', label: 'Varón' },
         { value: 'mujer', label: 'Mujer' } ], row: 'r2' },
       { name: 'poblacion', id: 'ob-imc-pob', type: 'select', required: false, label: 'Umbrales de IMC', options: [
         { value: 'general', label: 'Generales (sobrepeso 25, obesidad 30)' },

@@ -401,13 +401,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'La primera ficha es la detección, que es donde empieza todo y donde más se falla, porque el cribado al ingreso debería ser universal y es la excepción. Las dos siguientes son las vías, con una regla que casi siempre se cumple y varias prácticas que han dejado de recomendarse. Las dos siguientes son las dos caras de la dosis: cuanto dar, donde el error habitual es dar de más en la fase aguda, y el síndrome de realimentación, donde el error es dar demasiado deprisa a quien lleva mucho tiempo sin comer. Y la última es el dia a dia, que es lo que decide si el paciente recibe de verdad lo que se le ha prescrito.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'PACIENTE QUE NO COME O COME MAL', color: '#7a6b2e', target: 'definicion' },

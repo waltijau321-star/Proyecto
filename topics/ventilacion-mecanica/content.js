@@ -610,13 +610,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las primeras 6 fichas son modalidades y escenarios de ventilación, escritas como monografía: vía aérea artificial e inicio de la ventilación invasiva, ventilación no invasiva, cánula nasal de alto flujo, modos controlados y ventilación protectora (SDRA y obstructivo), modos asistidos y espontáneos con la sedoanalgesia y el bloqueo neuromuscular, y el destete. Las 4 últimas son las complicaciones de la ventilación: lesión pulmonar inducida por el ventilador, neumonía asociada a la ventilación, asincronías paciente-ventilador, y la debilidad y la disfunción diafragmática con la repercusión hemodinámica.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
+  { id: 'definicion', label: 'Definición' },
   { id: 'diagnostico', label: 'Indicaciones y evaluación' },
   { id: 'clasificacion', label: 'Modos y escalas' },
   { id: 'complicaciones', label: 'Modalidades y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const modalLabels = {
   itemName: 'Modalidad o escenario',

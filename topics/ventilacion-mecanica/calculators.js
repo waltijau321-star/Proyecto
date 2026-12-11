@@ -24,7 +24,7 @@ export const calculators = [
     incompleteMsg: 'Selecciona el sexo e introduce la talla en centimetros.',
     fields: [
       { name: 'sexo', id: 'vm-pbw-sexo', type: 'select', label: 'Sexo', options: [
-        { value: '', label: 'Selecciona' }, { value: 'varon', label: 'Varon' }, { value: 'mujer', label: 'Mujer' } ], row: 'r1' },
+        { value: '', label: 'Selecciona' }, { value: 'varon', label: 'Varón' }, { value: 'mujer', label: 'Mujer' } ], row: 'r1' },
       { name: 'altura', id: 'vm-pbw-alt', type: 'number', label: 'Talla (cm)', placeholder: 'ej. 170', row: 'r1' },
       { type: 'note', text: 'Peso corporal predicho: varón 50 + 0.91 x (talla en cm menos 152.4); mujer 45.5 + 0.91 x (talla en cm menos 152.4). El volumen corriente se calcula sobre el peso predicho, no sobre el real. Objetivo protector 6 mL/kg (reducir a 4 si la presión meseta pasa de 30 o la presión de distensión de 15).' }
     ],

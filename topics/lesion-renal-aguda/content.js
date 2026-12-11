@@ -413,13 +413,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las dos primeras fichas son el reconocimiento: los criterios y el estadio, con la advertencia de que la creatinina llega tarde, y la localización del mecanismo, que es lo que orienta el tratamiento y donde están las dos cosas que se resuelven en minutos y se olvidan a diario. Las dos siguientes son las causas que de verdad se ven en el hospital: la necrosis tubular del paciente crítico y la nefrotoxicidad, que es la más prevenible de todas. Y las dos últimas son lo que viene después: las complicaciones que pueden matar en horas junto con la decisión de depurar, y el seguimiento tras el alta, que es la omisión más repetida de todo el tema.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'SUBE LA CREATININA O BAJA LA DIURESIS', color: '#3a6b7a', target: 'definicion' },

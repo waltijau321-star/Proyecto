@@ -421,13 +421,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las dos primeras fichas son la apnea obstructiva, separada en el momento de sospecharla y diagnosticarla y el de tratarla, porque son dos problemas distintos: el primero es de indicación de la prueba correcta y el segundo, casi entero, de adherencia. Las dos siguientes son las entidades que comparten el estudio pero no la causa: la apnea central, que es un signo de otra cosa, y el síndrome de hipoventilación-obesidad, que se define por un dato que solo se ve estando despierto. Las dos últimas recogen lo que la enfermedad hace a largo plazo y los contextos en los que se vuelve un riesgo inmediato.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'APNEA DEL SUEÑO', color: '#2f6b5f', target: 'definicion' },

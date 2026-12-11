@@ -5428,7 +5428,11 @@ async function run() {
     // aerea" y "via oral"). Sin tilde no es palabra española: el sustantivo y la preposicion
     // ("vía pars plana") la llevan. Los identificadores (`via-nutricion`, la clave `via` de las
     // lineas de Pediatria) no los ve esta prueba, que solo mira cadenas con espacios.
-    'via', 'vias'
+    'via', 'vias',
+    // 10/12/2026: los titulos de seccion (`categories[].label`) eran una sola palabra y esta prueba
+    // solo miraba cadenas con espacios, asi que 57 temas pintaban "Definicion", "Autoevaluacion"
+    // y "Bibliografia" en el menu y en los encabezados. Ahora `label` se mira aunque sea una palabra.
+    'autoevaluacion', 'bibliografia', 'evaluacion', 'estadificacion'
   ];
   const LETRA = 'A-Za-zÁÉÍÓÚÜÑáéíóúüñ';
   const RX_TILDE = new RegExp(
@@ -5439,7 +5443,7 @@ async function run() {
     if (typeof valor === 'string') {
       if (CAMPOS_DE_CITA.has(clave)) return;
       const limpio = valor.replace(/<[^>]*>/g, ' ');
-      if (/\s/.test(limpio.trim())) salida.push(limpio);
+      if (/\s/.test(limpio.trim()) || clave === 'label') salida.push(limpio);
       return;
     }
     if (Array.isArray(valor)) { valor.forEach(v => textosVisiblesDe(v, clave, salida)); return; }

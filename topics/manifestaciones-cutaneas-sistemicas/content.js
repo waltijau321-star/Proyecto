@@ -304,13 +304,13 @@ export const compGroups = [
 export const complicacionesIntro = 'Las fichas de este módulo son SIGNOS, no enfermedades, y cada una termina en la misma línea: a donde lleva. Las dos primeras son los dos signos que más veces aparecen delante sin diagnóstico, la púrpura y el prurito, y las dos se resuelven con un método más que con un dato: la morfología en una y el escalonado en la otra. Las cinco del medio van por aparato, y son las que convierten una exploración de rutina en una sospecha concreta. Las dos últimas son las que no se pueden pasar por alto: los signos paraneoplásicos, donde la piel puede ganar meses, y los reumatológicos, que están aquí porque ese bloque del temario todavía no se ha construido.';
 
 export const categories = [
-  { id: 'definicion', label: 'Como se usa' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Cómo se usa' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Marcos' },
   { id: 'complicaciones', label: 'Signos' },
   { id: 'seguimiento', label: 'Reglas de uso' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

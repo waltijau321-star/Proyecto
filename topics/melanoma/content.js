@@ -307,13 +307,13 @@ export const compGroups = [
 export const complicacionesIntro = 'Las fichas siguen el camino real de un paciente. Las dos primeras son el diagnóstico, y están separadas a propósito: una es como se toma la biopsia y la otra es como se lee el informe, porque son dos errores distintos y los dos cuestan el estadio. Las tres siguientes recorren la enfermedad localizada y regional, de la cirugía al estadio III, donde la neoadyuvancia ha cambiado el orden de las cosas. Las tres de enfermedad avanzada incluyen una que no es del melanoma sino del tratamiento: la toxicidad, que es lo que de verdad llega a una planta de medicina interna. Y la última recoge las formas que no siguen la regla general, con el lentigo maligna por delante, porque es la que más se confunde con algo banal en la cara de un paciente mayor.';
 
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
-  { id: 'clasificacion', label: 'Estadificacion' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
+  { id: 'clasificacion', label: 'Estadificación' },
   { id: 'complicaciones', label: 'Fichas' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

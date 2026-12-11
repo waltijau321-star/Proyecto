@@ -442,13 +442,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las dos primeras fichas son el eje del tema: la fibrosis pulmonar idiopática, que se diagnostica excluyendo, y la fibrosis pulmonar progresiva, que es un fenotipo de comportamiento y no una enfermedad. Las tres siguientes son precisamente lo que hay que excluir antes de decir idiopática, y las tres tienen tratamiento propio: retirar el antígeno, inmunosuprimir la autoinmunidad o suspender el fármaco, y apartar al trabajador de la exposición. La última queda un poco aparte pero pertenece al mismo capítulo de fisiología: la restricción que no viene del pulmón sino de la bomba que lo mueve, y que se reconoce porque la DLCO es normal.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'EPID Y RESTRICCIÓN', color: '#6b4a7a', target: 'definicion' },

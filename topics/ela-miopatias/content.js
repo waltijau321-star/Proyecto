@@ -432,13 +432,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las dos primeras fichas son la esclerosis lateral amiotrófica, separada en diagnóstico y manejo porque son dos problemas distintos: el primero consiste en no confundirla con las dos enfermedades tratables que la imitan, y el segundo en aplicar las medidas de soporte que si modifican la supervivencia. Las tres siguientes son el músculo: el método para localizar la debilidad, las distrofias, cuyo pronóstico depende del cribado cardiaco más que de la fuerza, y las miopatías adquiridas, que son las que más se tratan y las que más se etiquetan mal. La última es la urgencia del tema, donde lo que mata en las primeras horas no es el músculo sino el potasio.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'DEBILIDAD PROGRESIVA', color: '#5c5a2e', target: 'definicion' },

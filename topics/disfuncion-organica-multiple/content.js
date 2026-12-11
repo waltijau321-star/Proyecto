@@ -447,13 +447,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'La primera ficha es el concepto: que es la disfunción orgánica múltiple, como se llega hasta ella y por que es reversible. Las dos siguientes son las escalas que la miden: SOFA-2, actualizada en 2025 tras treinta años, y la versión clásica, que sigue siendo la que sostiene la definición de sepsis y con la que hay que saber convivir. Las dos siguientes responden a preguntas distintas de la anterior: cribar al que se esta deteriorando en planta, y estimar la gravedad al ingreso, con la advertencia de que esa última escala predice poblaciones y no personas. Y la última es el manejo, donde casi todo lo que ha demostrado funcionar consiste, en el fondo, en hacer menos daño.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'PACIENTE CRÍTICO CON DISFUNCIÓN DE ÓRGANOS', color: '#5a4a8c', target: 'definicion' },

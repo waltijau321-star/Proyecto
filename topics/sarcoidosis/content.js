@@ -432,13 +432,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las dos primeras fichas son el nucleo del tema: como se llega al diagnóstico y, sobre todo, a quien se trata, que es la decisión que más se equivoca en las dos direcciones. Las tres siguientes son los órganos que deciden el pronóstico y que hay que buscar de forma activa porque suelen ser silentes: el corazón, el sistema nervioso y el ojo, y el riñón a través del metabolismo del calcio. La última recoge las formas que se resuelven solas y, sobre todo, las enfermedades que producen los mismos granulomas y que hay que haber descartado antes de poner esta etiqueta.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'SARCOIDOSIS', color: '#8a4a7a', target: 'definicion' },

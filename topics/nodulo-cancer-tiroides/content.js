@@ -469,13 +469,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las cinco primeras fichas van de lo más frecuente a lo más grave: el nódulo y el bocio no tóxico, que son casi todo lo que se ve y donde más dano hace intervenir de más; los tres canceres del epitelio folicular; el medular, que no viene del epitelio folicular y por eso no capta yodo, no responde a la TSH y obliga a estudiar el gen RET; y el anaplasico junto al linfoma, las dos masas de crecimiento rápido cuya distinción es urgente porque una es de las neoplasias más letales y la otra es curable. Las tres últimas son las complicaciones: las compresivas del bocio, las de la cirugía (que son el argumento principal para no operar de más) y la recurrencia, que es donde vive la mayor parte de la práctica clínica.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Clasificaciones' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'NÓDULO TIROIDEO', color: '#5b4a86', target: 'definicion' },

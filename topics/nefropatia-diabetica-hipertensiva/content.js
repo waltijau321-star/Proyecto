@@ -266,12 +266,12 @@ export const complicacionesIntro = 'Las fichas van en el orden en que se toman l
 
 export const categories = [
   { id: 'definicion', label: 'Los cuatro pilares' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Decisiones' },
   { id: 'seguimiento', label: 'Vigilancia' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

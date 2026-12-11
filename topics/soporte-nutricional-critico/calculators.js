@@ -85,7 +85,7 @@ export const calculators = [
       { name: 'peso', id: 'nu-rq-p', type: 'number', step: '0.5', label: 'Peso real (kg)', placeholder: 'ej. 96', row: 'r1' },
       { name: 'talla', id: 'nu-rq-t', type: 'number', step: '1', label: 'Talla (cm)', placeholder: 'ej. 170', row: 'r1' },
       { name: 'sexo', id: 'nu-rq-s', type: 'select', label: 'Sexo', row: 'r2', options: [
-        { v: 'v', t: 'Varon' },
+        { v: 'v', t: 'Varón' },
         { v: 'm', t: 'Mujer' }
       ] },
       { name: 'fase', id: 'nu-rq-f', type: 'select', label: 'Fase de la enfermedad', row: 'r2', options: [

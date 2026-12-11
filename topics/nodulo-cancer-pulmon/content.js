@@ -440,13 +440,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'La primera ficha es el nódulo, que casi siempre es benigno y donde el reto es no hacer daño. Las dos siguientes son el cáncer no microcitico, separado en diagnóstico y estadificación por un lado y tratamiento por otro, porque son dos momentos con lógicas distintas. La cuarta es el microcitico, que se maneja aparte porque se comporta de otra manera. La quinta recoge lo que el tumor hace a distancia y en su vecindad, que a menudo es lo que lleva al paciente a consultar. Y la última son las dos decisiones de selección del tema: a quien se criba y quien puede operarse.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'NÓDULO Y CÁNCER DE PULMÓN', color: '#8c5a2e', target: 'definicion' },

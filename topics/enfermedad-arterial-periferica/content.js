@@ -436,13 +436,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las primeras 4 fichas recorren el espectro clínico de la EAP en orden de gravedad: asintomática (la forma más frecuente y el principal marcador de riesgo sistémico), claudicación intermitente (la EAP crónica sintomática), isquemia crónica que amenaza la extremidad (dolor de reposo o pérdida tisular) e isquemia arterial aguda (oclusión súbita, una emergencia). Las 4 siguientes son las complicaciones que determinan la morbimortalidad: amputación mayor, lesión por reperfusión y síndrome compartimental tras revascularizar, eventos cardiovasculares mayores (la principal causa de muerte) e infección de la úlcera isquémica.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
-  { id: 'clasificacion', label: 'Clasificacion' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
+  { id: 'clasificacion', label: 'Clasificación' },
   { id: 'complicaciones', label: 'Complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'ENFERMEDAD ARTERIAL PERIFÉRICA', color: '#6e3b2e', target: 'definicion' },

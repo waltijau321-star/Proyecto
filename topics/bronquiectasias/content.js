@@ -431,13 +431,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las tres primeras fichas recorren el tema completo: como se diagnostican y por que hay que buscar la causa, como se manejan en fase estable (donde lo que más rinde es lo que menos se prescribe) y como se trata una exacerbación, que tiene definición, orden y duración propios. Las dos siguientes son los dos microorganismos que cambian el pronóstico y el tratamiento: Pseudomonas, cuyo primer aislamiento es una oportunidad que no se repite, y las micobacterias no tuberculosas, que hay que descartar antes de dar un macrolido. La última recoge las dos causas genéticas que se pueden diagnosticar en el adulto y que tienen manejo propio.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'BRONQUIECTASIAS', color: '#2e6b8a', target: 'definicion' },

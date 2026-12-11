@@ -294,13 +294,13 @@ export const compGroups = [
 export const complicacionesIntro = 'Las tres primeras fichas siguen el reloj, que es lo que de verdad ordena este tema: la aguda, que no hay que estudiar; la crónica espontánea, cuyo estudio es mucho más corto de lo que se suele pedir; y las inducibles, que se confirman en la consulta con una prueba sencilla. La cuarta es el angioedema, donde una sola pregunta (si hay habones o no) separa dos mecanismos con tratamientos que no se parecen en nada. La quinta reúne lo que se disfraza de urticaria y lleva meses con la etiqueta equivocada. Y la última es el algoritmo, que funciona si se respeta y se mide.';
 
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Fichas' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

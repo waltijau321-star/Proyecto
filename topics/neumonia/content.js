@@ -425,13 +425,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las dos primeras fichas son la neumonía comunitaria y su forma grave, con las complicaciones sistémicas que la siguen mucho después del alta. Las dos siguientes se organizan por el lugar y el mecanismo: la nosocomial con la regla de las 48 horas y la aspiración con sus dos caras, la neumonitis química que no lleva antibiótico y la neumonía que si. Las dos últimas cambian el abanico etiológico: la viral, donde la trampa es la coinfección bacteriana, y la del inmunodeprimido, donde el tipo de defecto inmunitario predice el germen mejor que cualquier otro dato.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'NEUMONIA', color: '#a8562e', target: 'definicion' },

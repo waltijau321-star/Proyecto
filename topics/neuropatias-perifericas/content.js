@@ -429,13 +429,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las dos primeras fichas son el método y el patrón más frecuente: definir la distribución antes de pedir nada, y el estudio corto de la polineuropatía distal simétrica. Las dos siguientes son lo focal: los atrapamientos, que son banales, y la mononeuritis múltiple, que es la única presentación urgente del tema, junto con la parálisis facial, donde dos gestos de segundos evitan confundirla con un ictus y evitan la única secuela grave. Las dos últimas son las entidades que se diagnostican peor: la desmielinizante crónica, que es tratable y se sobrediagnostica a la vez, y la disautonomía, donde el dato esta en el pulso.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'NEUROPATÍA PERIFÉRICA', color: '#2e6b6b', target: 'definicion' },

@@ -415,13 +415,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las cuatro primeras fichas son los trastornos del calcio ordenados por el mapa de la Figura 1: las dos hipercalcemias que suman más del 90% de los casos (hiperparatiroidismo primario y malignidad, que separa la PTH), el hipoparatiroidismo, y el hiperparatiroidismo secundario y terciario, que es la respuesta de la paratiroides a un problema de fuera. Las dos siguientes son las enfermedades óseas metabólicas que se confunden entre si y con la osteoporosis, y que se separan con cuatro analíticas. Las dos últimas son las complicaciones agudas: la crisis hipercalcemica, que se trata antes de saber la causa, y el síndrome de hueso hambriento, que se distingue del hipoparatiroidismo posquirúrgico por el fósforo.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Clasificaciones' },
   { id: 'complicaciones', label: 'Trastornos y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'CALCIO Y PTH', color: '#2f7a6b', target: 'definicion' },

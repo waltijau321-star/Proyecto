@@ -478,13 +478,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las tres primeras fichas son las presentaciones de la crisis hiperglucemica: la cetoacidosis diabética, el estado hiperosmolar hiperglucemico y la cetoacidosis euglucémica, cada una con su tratamiento completo. Las cuatro últimas son complicaciones: el edema cerebral, la hipopotasemia y los trastornos electrolíticos, el trio de complicaciones yatrogénicas (hipoglucemia, sobrecarga de volumen y acidosis hiperclorémica), y las complicaciones trombóticas e infecciosas de la propia crisis, incluida la mucormicosis rinocerebral.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Criterios y gravedad' },
   { id: 'complicaciones', label: 'Presentaciones y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'CRISIS HIPERGLUCEMICAS', color: '#9c3d2e', target: 'definicion' },

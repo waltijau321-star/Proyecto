@@ -275,13 +275,13 @@ export const compGroups = [
 export const complicacionesIntro = 'Las dos primeras fichas son el agua y la orilla: rescatar sin añadir victimas y reanimar con la vía aérea por delante, que es lo que distingue al ahogado de la parada cardiaca habitual. Las dos siguientes son el hospital: el pulmón se ventila como un SDRA, y buena parte de lo que se hacia por costumbre (analítica completa, corticoides, antibiótico empírico, Heimlich) no tiene respaldo. Las dos últimas son las decisiones: el pronóstico y cuando parar, y cuando puede irse a casa.';
 
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Fichas' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

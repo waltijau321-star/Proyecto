@@ -277,13 +277,13 @@ export const compGroups = [
 export const complicacionesIntro = 'Las tres primeras fichas son la distinción que lo decide todo: la neumonitis es una quemadura química que no lleva antibiótico de entrada, la neumonía es una infección que si lo lleva, y los gérmenes reales no son los anaerobios que se enseñaban. Las dos siguientes son los escenarios donde ocurre: el paciente crítico, sobre todo tras la extubación, y el paciente con disfagia, donde las sondas no protegen tanto como se cree. La última es la complicación que si obliga a cubrir anaerobios: el absceso.';
 
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Fichas' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

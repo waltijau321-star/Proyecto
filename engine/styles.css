@@ -277,8 +277,11 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible{
 .rank-item.rank-clickable:hover{background:var(--panel2);}
 .rank-icon{flex:none; font-size:11px; color:var(--ink-faint); font-family:'Source Sans 3',sans-serif; text-transform:uppercase; letter-spacing:.04em;}
 .rank-num{color:var(--accent-fg); font-size:13px; width:24px; flex:none; font-family:'Newsreader',serif; font-style:italic;}
-.rank-text{color:var(--ink-dim); flex:1;}
-.rank-pct{color:var(--ink); font-size:13px; flex:none; font-weight:600;}
+.rank-text{color:var(--ink-dim); flex:1; min-width:0;}
+/* La columna `p` de un estigma no siempre es un porcentaje: a veces es una frase ("Miocardiopatia
+   por la arritmia"). Con flex:none no se partia y ensanchaba la pagina entera en el telefono
+   (37 de 123 temas, medido el 10 dic 2026), y con ella todas las fichas del tema. */
+.rank-pct{color:var(--ink); font-size:13px; flex:0 1 auto; max-width:42%; text-align:right; overflow-wrap:anywhere; font-weight:600;}
 .stigma-illustration{
   display:flex; justify-content:center; align-items:center; background:var(--panel2); border:1px solid var(--line);
   border-radius:var(--radius); padding:26px 16px; margin-bottom:16px;
@@ -393,7 +396,7 @@ tr.flash td{background:var(--panel2);}
    Ver .claude/skills/figura-didactica/SKILL.md para la receta completa de cada camino.
    ========================================================================== */
 .modal-figure{background:var(--panel2); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px 16px;}
-.figure-body{margin-top:2px;}
+.figure-body{margin-top:2px; overflow-wrap:anywhere;} /* rejillas de 1fr con palabras largas (hipertiroidismo) ensanchaban la pagina en el telefono */
 .figure-body table{font-size:12.5px;}
 .figure-body th{background:transparent;}
 .figure-body img{max-width:100%; height:auto; display:block; margin:0 auto; border-radius:var(--radius); border:1px solid var(--line); background:#fff; cursor:zoom-in;}
@@ -451,7 +454,6 @@ tr.flash td{background:var(--panel2);}
   .modal{padding:24px 18px 28px; border-radius:0; max-width:100%;}
   .modal h2{font-size:1.4rem; padding-right:34px;}
   .overlay{padding:0;}
-  .calc-row2{grid-template-columns:1fr;}
   .section{padding:26px 16px;}
   .hero{padding:44px 16px 28px;}
   .comp-grid{grid-template-columns:1fr 1fr;}
@@ -464,7 +466,9 @@ tr.flash td{background:var(--panel2);}
 /* ---------- FOOTER / BIBLIOGRAFIA ---------- */
 footer{text-align:center; padding:50px 20px 70px; color:var(--ink-faint); font-size:12.5px; font-family:'Source Sans 3',sans-serif;}
 .bib-list{list-style:none; margin:0; padding:0; counter-reset:bib;}
-.bib-list li{font-size:13.5px; color:var(--ink-dim); padding:11px 0 11px 38px; position:relative; border-bottom:1px solid var(--line); scroll-margin-top:80px; transition:background .6s;}
+.bib-list li{font-size:13.5px; color:var(--ink-dim); padding:11px 0 11px 38px; position:relative; border-bottom:1px solid var(--line); scroll-margin-top:80px; transition:background .6s; overflow-wrap:anywhere;}
+/* Siglas encadenadas ("AHA/ACC/AANP/...") y URLs no tienen donde partirse: sin overflow-wrap
+   ensanchaban la pagina en el telefono (HTA, dislipidemias, EAP). */
 .bib-list li .bnum{position:absolute; left:0; top:11px; color:var(--accent-fg); font-family:'Newsreader',serif; font-style:italic; font-size:13px;}
 .bib-list li.flash{background:var(--panel2);}
 
@@ -494,7 +498,13 @@ footer{text-align:center; padding:50px 20px 70px; color:var(--ink-faint); font-s
   font-family:'Source Sans 3',sans-serif;
 }
 .calc-field input:focus, .calc-field select:focus{outline:none; border-color:var(--modal-accent-fg);}
-.calc-row2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+/* minmax(0,1fr): con 1fr a secas la columna no baja del ancho de su opcion mas larga. La regla
+   del telefono (una sola columna) va DESPUES de esta: estaba antes, en el bloque de 640px, y esta
+   la pisaba, asi que 92 calculadoras se salian de la pantalla. */
+.calc-row2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px;}
+@media (max-width:640px){ .calc-row2{grid-template-columns:minmax(0,1fr);} }
+.calc-field{min-width:0;}
+.calc-field select, .calc-field input{max-width:100%; min-width:0;}
 .calc-check{display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--ink-dim);}
 .calc-result{
   margin-top:8px; padding:16px 18px; border-radius:var(--radius); background:var(--panel2); border:1px solid var(--modal-accent-fg);
@@ -1323,6 +1333,14 @@ button.ht-tile:hover{border-color:var(--shell);}
 @media (max-width:640px){
   .app-header{padding:10px 14px;}
   .app-header .topic-switch .home-quick{max-width:30vw; padding:9px 10px; font-size:11.5px;}
+  /* En el telefono los dos botones del tema se quedaban en "←V..." y "Siguie..." y el titulo en
+     "HTA sec...": ahora son solo flechas (el nombre va en aria-label y title) y el titulo usa
+     hasta dos lineas en lugar del subtitulo "Modulo N", que ahi no dice nada. */
+  .app-header .topic-switch .hq-largo{display:none;}
+  .app-header .topic-switch{gap:6px;}
+  .app-header .topic-switch .home-quick{min-width:38px; padding:8px 10px; font-size:15px; line-height:1; text-align:center;}
+  .app-header:has(#topic-switch-slot:not(:empty)) #app-subtitle{display:none;}
+  .app-header:has(#topic-switch-slot:not(:empty)) .brand-txt h1{white-space:normal; font-size:15.5px; line-height:1.15; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;}
   .sec-header, .sec-body{padding-left:16px; padding-right:16px;}
   #study-root .hero{padding:24px 14px 22px;}
   #study-root .pillbar{top:52px;}

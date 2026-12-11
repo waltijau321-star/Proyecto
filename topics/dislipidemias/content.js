@@ -423,13 +423,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las primeras 5 fichas son los fenotipos de dislipidemia: hipercolesterolemia (cLDL alto, la forma común), hipercolesterolemia familiar (monogenica), hipertrigliceridemia, lipoproteina(a) elevada y dislipidemia secundaria. Las 3 últimas son las complicaciones que determinan la morbimortalidad: la enfermedad cardiovascular ateroesclerótica (la complicación común a casi todos los fenotipos), la pancreatitis por hipertrigliceridemia grave, y la intolerancia a las estatinas como complicación del tratamiento.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
-  { id: 'clasificacion', label: 'Clasificacion' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
+  { id: 'clasificacion', label: 'Clasificación' },
   { id: 'complicaciones', label: 'Complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'DISLIPIDEMIAS', color: '#9a6a2e', target: 'definicion' },

@@ -490,13 +490,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las cinco primeras fichas son las formas de tirotoxicosis, ordenadas por el mecanismo que decide el tratamiento: las tres primeras fabrican hormona (Graves, nodular tóxica) o la vierten (tiroiditis), la cuarta puede hacer ambas cosas según el tipo, y la quinta es la versión bioquímica leve de cualquiera de ellas. Las tres últimas son las complicaciones que de verdad importan: la orbitopatia, que sigue su propio curso al margen del control hormonal; la toxicidad de los antitiroideos, que se previene con una instrucción y no con analíticas; y el dano cardiaco y óseo, que es la razón por la que se trata incluso lo subclínico.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
-  { id: 'clasificacion', label: 'Clasificacion' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
+  { id: 'clasificacion', label: 'Clasificación' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'TIROTOXICOSIS', color: '#b4552f', target: 'definicion' },

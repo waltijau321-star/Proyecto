@@ -58,8 +58,8 @@ function renderTopicSwitchSlot(sec) {
   const idx = registry.findIndex(t => t.id === currentTopic.meta.id);
   const next = idx >= 0 && registry.length > 1 ? registry[(idx + 1) % registry.length] : null;
   slot.innerHTML = `
-    <button id="btn-volver-temario" class="home-quick">← Volver al temario</button>
-    ${next ? `<button id="btn-siguiente-tema" class="home-quick" title="${next.titulo}">Siguiente: ${next.titulo} →</button>` : ''}`;
+    <button id="btn-volver-temario" class="home-quick" aria-label="Volver al temario" title="Volver al temario">←<span class="hq-largo"> Volver al temario</span></button>
+    ${next ? `<button id="btn-siguiente-tema" class="home-quick" aria-label="Siguiente tema: ${next.titulo}" title="Siguiente: ${next.titulo}"><span class="hq-largo">Siguiente: ${next.titulo} </span>→</button>` : ''}`;
   const btn = document.getElementById('btn-volver-temario');
   if (btn) btn.addEventListener('click', () => showSection('inicio'));
   const btnNext = document.getElementById('btn-siguiente-tema');

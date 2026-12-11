@@ -427,13 +427,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'La primera ficha es el síndrome y el enfoque inicial: donde esta la línea entre deterioro cognitivo leve y demencia, y que estudio se hace a todos. Las tres siguientes son las causas degenerativas que hay que saber distinguir, cada una con una consecuencia práctica propia: el Alzheimer por su tratamiento, los cuerpos de Lewy por la sensibilidad a los antipsicóticos y la frontotemporal porque se confunde con enfermedad psiquiátrica y no lleva anticolinesterasicos. Las dos últimas son la vascular, que es la más prevenible, y la rápidamente progresiva, que es la única que se maneja con urgencia.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'DETERIORO COGNITIVO', color: '#4a3f7a', target: 'definicion' },

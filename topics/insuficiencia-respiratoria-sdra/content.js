@@ -461,13 +461,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las dos primeras fichas son los dos tipos de fallo, el del intercambio y el de la bomba, que se distinguen con la gasometría y exigen soportes distintos. Las dos siguientes son la SDRA y su forma grave, donde entran el decúbito prono y la oxigenación extracorpórea. Las dos últimas recogen lo que ocurre cuando algo se hace tarde: el fracaso del soporte no invasivo con la lesión que el propio paciente se produce al respirar, y las secuelas físicas y neuropsicológicas que arrastran los supervivientes durante años.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'INSUFICIENCIA RESPIRATORIA', color: '#8a3f5c', target: 'definicion' },

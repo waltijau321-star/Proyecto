@@ -292,13 +292,13 @@ export const compGroups = [
 export const complicacionesIntro = 'Las dos primeras fichas son la dermatitis atópica: reconocerla y medirla, y después el tratamiento sistémico, donde lo nuevo no es solo el fármaco sino la obligacion de pactar metas y criterios de cambio con el paciente ANTES de empezar. Las tres siguientes son la dermatitis de contacto, separada en alérgica e irritativa porque el mecanismo, la clínica y el estudio son distintos, con una ficha propia para las pruebas epicutaneas y para el paso que más se olvida al leerlas. La última reúne los demás eccemas y, sobre todo, lo que se disfraza de eccema: ahi están casi todos los casos que llevan meses sin responder.';
 
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Fichas' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

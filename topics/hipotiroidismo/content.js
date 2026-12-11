@@ -409,13 +409,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las tres primeras fichas son las formas de la enfermedad según donde este el fallo y cuanto haya progresado: el primario, que es más del 95% de los casos; el central, raro pero con la trampa de que la TSH engana; y el subclínico, que es donde se toman casi todas las decisiones equivocadas del tema. Las tres últimas son las situaciones que más problemas dan en la práctica: el embarazo, que cambia todas las reglas; el paciente cuya TSH no baja, que casi nunca necesita más dosis sino tomarla mejor; y el sobretratamiento, la complicación que producimos nosotros.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
-  { id: 'clasificacion', label: 'Clasificacion' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
+  { id: 'clasificacion', label: 'Clasificación' },
   { id: 'complicaciones', label: 'Formas y situaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'HIPOTIROIDISMO', color: '#4a6fa5', target: 'definicion' },

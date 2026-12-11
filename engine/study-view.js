@@ -129,6 +129,26 @@ function buildTree() {
   </ul></div>`;
 }
 
+// En el telefono el arbol (500 a 1500 px) es mas ancho que su caja, y el scroll empezaba en el
+// borde izquierdo: la raiz, que esta en el centro, quedaba fuera de la pantalla y lo primero que
+// se veia eran ramas sueltas (los 123 temas, medido el 10 dic 2026). Se centra en la raiz en
+// cuanto la caja tiene tamano: al montar el tema la seccion puede estar oculta y medir 0.
+function centrarArbol(caja) {
+  if (!caja) return;
+  const centrar = () => {
+    const raiz = caja.querySelector('.root');
+    if (!caja.clientWidth || !raiz) return false;
+    if (caja.scrollWidth > caja.clientWidth) {
+      const c = caja.getBoundingClientRect(), r = raiz.getBoundingClientRect();
+      caja.scrollLeft += (r.left + r.width / 2) - (c.left + c.width / 2);
+    }
+    return true;
+  };
+  if (centrar() || typeof ResizeObserver === 'undefined') return;
+  const ro = new ResizeObserver(() => { if (centrar()) ro.disconnect(); });
+  ro.observe(caja);
+}
+
 /* ---------------- Secciones ---------------- */
 function buildDefinicion() {
   const txt = TOPIC.definicionText || (typeof D.definicion === 'string' ? D.definicion : '');
@@ -908,6 +928,7 @@ export function mountStudy(topic) {
     ${buildAutoevaluacion()}
     ${buildBibliografia()}
   `;
+  centrarArbol(root.querySelector('.tree-scroll'));
   initScrollspy();
 
   // overlay: click fuera cierra

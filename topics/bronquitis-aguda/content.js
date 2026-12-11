@@ -427,13 +427,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las tres primeras fichas son la tos aguda: el diagnóstico más frecuente, los diagnósticos que no pueden fallarse detrás de ese mismo síntoma, y la decisión sobre el antibiótico, que es donde se juega el tema en la práctica diaria. Las dos siguientes son lo que ocurre cuando la tos se alarga: la franja subaguda, donde vive la tos ferina del adulto, y la tos crónica, que si tiene un algoritmo ordenado. La última recoge a los pacientes en los que la regla del adulto sano no se aplica.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'BRONQUITIS AGUDA Y TOS', color: '#7a5a3a', target: 'definicion' },

@@ -453,13 +453,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las tres primeras fichas son las tres formas del derrame que hay que saber separar: el derrame en general, con los criterios de Light y la trampa del diurético; el de la neumonía, donde la decisión es drenar o no drenar; y el maligno, donde la decisión es pleurodesis o catéter permanente. Las dos siguientes son el aire y la sangre: el neumotórax espontáneo con el algoritmo nuevo por síntomas, y el neumotórax a tensión con el traumatismo, donde el gesto que salva es inmediato y no espera a ninguna imagen. La última es la hemoptisis amenazante, que no es pleural pero comparte lo esencial: el orden de las maniobras decide el desenlace.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'PATOLOGÍA PLEURAL', color: '#4a5f8c', target: 'definicion' },

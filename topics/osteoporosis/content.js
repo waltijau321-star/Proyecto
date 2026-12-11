@@ -381,13 +381,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las tres primeras fichas son las formas de la enfermedad: la posmenopáusica, que es la más frecuente; la del varón, infradiagnosticada y con causa secundaria en la mitad de los casos; y la secundaria, cuya causa más frecuente con diferencia es el tratamiento con glucocorticoides. Las tres últimas son complicaciones: la fractura por fragilidad, que es la manifestación misma de la enfermedad; las complicaciones raras del antirresortivo prolongado, mucho más temidas de lo que su frecuencia justifica; y el rebote tras suspender el denosumab, infrecuente pero grave y por completo evitable.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Clasificación y riesgo' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'OSTEOPOROSIS', color: '#7a6a55', target: 'definicion' },

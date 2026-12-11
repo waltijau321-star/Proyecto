@@ -395,13 +395,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'La hipoglucemia es la complicación aguda del tratamiento; las crisis hiperglucemicas (cetoacidosis diabética y estado hiperosmolar hiperglucemico) tienen tema propio. Las complicaciones crónicas microvasculares son la retinopatía, la enfermedad renal diabética y la neuropatía; las macrovasculares son la enfermedad coronaria, cerebrovascular y arterial periférica, con el pie diabético como síndrome que combina neuropatía, isquemia e infección. La diabetes gestacional es una situación especial con criterios y objetivos propios.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
+  { id: 'definicion', label: 'Definición' },
   { id: 'diagnostico', label: 'Diagnóstico y metas' },
   { id: 'clasificacion', label: 'Clasificación y tratamiento' },
   { id: 'complicaciones', label: 'Complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'DIABETES MELLITUS', color: '#1f6f6b', target: 'definicion' },

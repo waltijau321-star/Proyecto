@@ -277,13 +277,13 @@ export const compGroups = [
 export const complicacionesIntro = 'La primera ficha es la que la guía pone por delante de todo: estimar el riesgo antes de medir los síntomas, y no usar la escala de gravedad para diagnosticar. Las dos siguientes son el tratamiento de cualquier abstinencia: benzodiacepinas guiadas por síntomas y tiamina. Las dos que vienen después son las formas complicadas, las convulsiones y el delirium, con sus propias reglas. Y la última es donde se trata y lo que no debe quedar sin hacer: empezar el tratamiento del trastorno por consumo.';
 
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Fichas' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

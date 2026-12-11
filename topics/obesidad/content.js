@@ -386,13 +386,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las tres primeras fichas son las formas de obesidad: la común poligenica, que explica la inmensa mayoría de los casos; las monogenicas y sindrómicas, raras pero con tratamiento dirigido en algunos casos; y la secundaria a una enfermedad endocrina, a una lesión hipotalámica o a un fármaco. Las cuatro últimas son las complicaciones propias de la obesidad: respiratorias, hepáticas, mecánicas y reproductivas y oncológicas, más las del propio tratamiento. Las complicaciones cardiometabolicas se desarrollan en el tema del síndrome cardiovascular-renal-metabólico.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Evaluacion' },
-  { id: 'clasificacion', label: 'Clasificacion' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Evaluación' },
+  { id: 'clasificacion', label: 'Clasificación' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'OBESIDAD', color: '#5f7a4a', target: 'definicion' },

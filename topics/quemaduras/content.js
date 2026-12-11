@@ -274,13 +274,13 @@ export const compGroups = [
 export const complicacionesIntro = 'Las dos primeras fichas son lo que se hace al recibir al quemado: estimar la extensión y la profundidad, de las que depende todo lo demás, y no perder la vía aérea por una inhalacion que al principio puede no dar nada. Las dos siguientes son las primeras 48 horas: los líquidos, que se calculan con una fórmula pero se titulan por la diuresis, y las quemaduras que comprometen la circulación o esconden un daño mayor del que se ve. Las dos últimas son lo que viene después: el hipermetabolismo, la herida y la infección, y la decisión de trasladar.';
 
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Fichas' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

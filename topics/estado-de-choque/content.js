@@ -425,13 +425,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'La primera ficha es el reconocimiento, que es donde se pierde más tiempo: el choque se define por la perfusión y no por la tensión, y una parte de los pacientes llega normotensa. Las cuatro siguientes son los perfiles, cada uno con su mecanismo y su tratamiento: el que ha perdido volumen, el que ha perdido el tono, el que ha perdido la bomba y el que tiene algo que obstruye, este último el menos frecuente, el que más se pasa por alto y el que mejor responde cuando se piensa en el. Y la última es la reanimación, cuya pregunta central no es cuanto volumen dar sino cuando dejar de darlo.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'PACIENTE CON SIGNOS DE HIPOPERFUSIÓN', color: '#8c2e3a', target: 'definicion' },

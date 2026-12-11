@@ -297,13 +297,13 @@ export const compGroups = [
 export const complicacionesIntro = 'La primera ficha es lo que se ve casi siempre y no pasa nada, y sirve sobre todo para saber reconocer que NO es. Las tres siguientes son las farmacodermias graves, ordenadas por lo que de verdad las separa en la cabecera del paciente: la latencia y el órgano afectado. La quinta es la eritrodermia, que no es una enfermedad sino un estado en el que la piel deja de funcionar como órgano y en el que el soporte importa más que el diagnóstico las primeras horas. Y la última es la parte que casi nunca se hace bien y que decide si el paciente vuelve a pasar por lo mismo: identificar al culpable y dejarlo escrito.';
 
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Fichas' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

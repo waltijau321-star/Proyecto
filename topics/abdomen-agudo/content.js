@@ -279,13 +279,13 @@ export const compGroups = [
 export const complicacionesIntro = 'Las dos primeras fichas son lo que se hace al llegar el paciente, y las dos contradicen hábitos arraigados: la analgesia no enmascara el diagnóstico, y la tomografía sin contraste o esperando el informe cuesta caro. Las dos siguientes son a quien hay que mirar con más cuidado y cuando hay que llamar al cirujano. La quinta es el error que no depende de ninguna prueba: los sesgos. Y la última reúne los cuadros biliares y pancreáticos que tienen criterios propios.';
 
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Fichas' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

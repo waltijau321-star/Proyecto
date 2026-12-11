@@ -411,13 +411,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las dos primeras fichas son la urgencia del tema, separadas a propósito: reconocer la meningitis bacteriana es un problema distinto de tratarla, y en el tratamiento lo que más pesa no es la elección del fármaco sino el orden y la hora. La tercera es la encefalitis herpetica, que se separa de todo lo demás por un dato de la exploración y se trata sin esperar a la confirmación. Las dos siguientes comparten un líquido linfocitario y se distinguen por un solo número, la glucosa: con glucosa normal casi siempre es virica y benigna, con glucosa baja es tuberculosa o fúngica y el retraso se paga caro. La última reúne el absceso y las complicaciones que hay que buscar cuando una infección del sistema nervioso no evoluciona como debería.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'SOSPECHA DE INFECCIÓN DEL SISTEMA NERVIOSO', color: '#7a3f2e', target: 'definicion' },

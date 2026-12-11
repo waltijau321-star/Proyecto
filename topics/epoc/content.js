@@ -480,13 +480,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las dos primeras fichas son la enfermedad misma en sus dos estados: estable y exacerbada. Las dos siguientes son a lo que conduce cuando avanza: la insuficiencia respiratoria crónica, donde se decide la oxigenoterapia domiciliaria, y la hipertensión pulmonar con cor pulmonale. La quinta es la forma que no hay que dejar de buscar, porque cambia el consejo genético y añade un tratamiento propio. La última recoge lo que mata a la mayoría de los pacientes con EPOC leve y moderada, que no es la EPOC: la comorbilidad cardiovascular y el cáncer de pulmón, junto con los efectos adversos del propio tratamiento.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'EPOC', color: '#2f5d6e', target: 'definicion' },

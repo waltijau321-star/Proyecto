@@ -355,13 +355,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las dos primeras fichas son las urgencias mismas, en los dos extremos del eje: la tormenta tiroidea y el coma mixedematoso. Las dos siguientes recogen lo que mata en cada una: el fallo cardiaco en la tormenta y la hipoventilación con hipercapnia, la hiponatremia y la insuficiencia suprarrenal no reconocida en el coma mixedematoso. La última es una ficha atípica pero deliberada: la lista de los errores de tratamiento, porque en dos cuadros tan raros la mayoría de las muertes evitables se debe a un número pequeno y repetido de fallos.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Urgencias y errores' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'URGENCIAS TIROIDEAS', color: '#8c2f39', target: 'definicion' },

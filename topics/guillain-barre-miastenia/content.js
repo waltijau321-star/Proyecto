@@ -439,13 +439,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las dos primeras fichas son el síndrome de Guillain-Barré, separado en diagnóstico y manejo porque son dos problemas distintos: el primero es de reconocer un cuadro cuyas pruebas pueden salir normales al principio, y el segundo es casi entero de vigilancia respiratoria. Las tres siguientes son la miastenia: como se diagnostica, como se trata en escalones y que hacer cuando se descompensa. Y la última recoge los dos trastornos presinápticos que comparten síntomas con la miastenia y no comparten nada más, junto con el resto del diferencial de la debilidad aguda.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'DEBILIDAD NEUROMUSCULAR AGUDA', color: '#8c3a5c', target: 'definicion' },

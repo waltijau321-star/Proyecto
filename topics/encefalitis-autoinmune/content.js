@@ -418,13 +418,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'La primera ficha es el marco: los criterios clínicos que permiten reconocer el cuadro y, sobre todo, tratarlo sin esperar a unos anticuerpos que tardan semanas. Las dos siguientes son los anticuerpos de SUPERFICIE, que son patogénicos, reversibles y responden bien: la encefalitis anti-NMDA, con su curso por fases muy reconocible, y la encefalitis límbica, con dos pistas casi diagnosticas que se pasan por alto a diario. La cuarta es el grupo INTRACELULAR, donde el anticuerpo es solo un marcador y lo que de verdad cambia el curso es encontrar el tumor. Y las dos últimas son el tratamiento y la vigilancia, que es donde se juegan la mayoría de los desenlaces evitables de esta enfermedad.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'CUADRO SUBAGUDO DE MEMORIA, CONDUCTA O PSIQUIÁTRICO', color: '#2e5c7a', target: 'definicion' },

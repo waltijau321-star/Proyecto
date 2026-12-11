@@ -298,13 +298,13 @@ export const compGroups = [
 export const complicacionesIntro = 'Las fichas siguen la pregunta que ordena el tema: a que altura se forma la ampolla. Las tres primeras son intraepidérmicas, es decir, pénfigo: reconocerlo, tratarlo, y la forma paraneoplásica, que es rara pero cuya señal (una mucositis que no responde a nada) hay que tener en la cabeza. Las dos siguientes son subepidérmicas: el penfigoide, que es la más frecuente del grupo y cuya fase inicial SIN ampollas explica meses de retraso, y la dermatitis herpetiforme, que en realidad es celiaquía. La última es la parte técnica que decide si todo lo anterior sirve de algo: como se toma y como se lee la inmunofluorescencia.';
 
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Fichas' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

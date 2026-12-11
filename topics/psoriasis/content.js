@@ -297,13 +297,13 @@ export const compGroups = [
 export const complicacionesIntro = 'Las dos primeras fichas son el reconocimiento: la placa clásica con su medida, y las formas que cambian la decisión porque están en un sitio que incapacita. La tercera son las dos urgencias, que es donde el internista tiene que actuar y donde no se escalona nada. Las dos siguientes sacan el problema de la piel: la artritis, cuyo daño es irreversible y cuyo cribado depende de quien mira la piel, y la comorbilidad cardiometabolica, que es la que decide el pronóstico vital. La última ordena el tratamiento sistémico alrededor de una meta numérica, con las situaciones especiales que en la práctica son la mayoría: embarazo, tuberculosis latente, hepatitis, VIH y cáncer.';
 
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Fichas' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

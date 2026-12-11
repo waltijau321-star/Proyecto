@@ -407,13 +407,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las dos primeras fichas son el reconocimiento: como se explora y como se mide, y cuales son las dos formas que hay detrás, que importan sobre todo por el pronóstico. La tercera es la más importante en la práctica, porque reúne todo lo que imita a este cuadro y SI tiene tratamiento, empezando por unas alteraciones iónicas que se corrigen en horas. Las dos siguientes son la prevención, que es lo único que funciona, y el diafragma, que es la parte de este problema que explica muchos destetes fallidos y que casi nadie explora. Y la última es lo que viene después del alta, que es donde el paciente se queda solo.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'PACIENTE CRÍTICO QUE DESPIERTA DÉBIL', color: '#6b2e6b', target: 'definicion' },

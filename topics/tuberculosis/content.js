@@ -428,13 +428,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las dos primeras fichas son la enfermedad pulmonar, separada en sospechar y diagnosticar por un lado y tratar por otro, porque el primer problema es de elección de prueba y el segundo, de duración y toxicidad. Las dos siguientes son las dos caras que no encajan en ese molde: la infección latente, que no es enfermedad y se trata para que no llegue a serlo, y la afectación de otros órganos, donde el diagnóstico depende de conseguir una muestra. Las dos últimas recogen lo que más complica el manejo: la resistencia y los pacientes en los que las reglas cambian.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'TUBERCULOSIS', color: '#5a6b2e', target: 'definicion' },

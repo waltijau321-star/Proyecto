@@ -512,13 +512,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'La primera ficha es el grupo 1, el único con tratamiento vasodilatador propio y el que organiza todo el vocabulario del tema. Las tres siguientes son los grupos que hay que descartar antes: el 2 y el 3, que son los frecuentes y en los que ese mismo tratamiento hace daño, y el 4, que es raro pero es el único que se puede curar con cirugía y por eso justifica que la gammagrafía sea obligatoria. Luego viene el corazón derecho: el cor pulmonale, que es el fallo derecho CRÓNICO de la neumopatía y adelanta la indicación de oxígeno, y el fallo agudo del ventrículo derecho, la forma en que esta enfermedad mata y donde casi todas las decisiones son contraintuitivas. Y la última recoge el grupo 5 junto con las situaciones que cambian el manejo de cualquier paciente: embarazo, cirugía y altitud.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Grupos y complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'HIPERTENSIÓN PULMONAR', color: '#7a2f5c', target: 'definicion' },

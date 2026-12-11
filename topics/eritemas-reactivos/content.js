@@ -327,13 +327,13 @@ export const compGroups = [
 export const complicacionesIntro = 'Las fichas van por profundidad y, dentro de cada familia, separan reconocer de buscar. Las dos primeras son la grasa: el eritema nodoso y después el diferencial de cuando el nódulo no se comporta como un eritema nodoso. Las tres siguientes son el eritema multiforme: reconocerlo, prevenirlo cuando recurre, y la frontera con el Stevens-Johnson, que es la que más se falla y la que tiene consecuencias de tratamiento. Las cuatro últimas son las dermatosis neutrofílicas, y en el Sweet y en el pioderma la ficha de reconocer y la de buscar están deliberadamente separadas: reconocerlos es fácil comparado con averiguar que los ha provocado, y lo segundo es el trabajo del internista.';
 
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Criterios' },
   { id: 'complicaciones', label: 'Fichas' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

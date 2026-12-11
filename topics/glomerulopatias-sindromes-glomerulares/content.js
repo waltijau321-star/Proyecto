@@ -297,12 +297,12 @@ export const complicacionesIntro = 'Las fichas siguen el orden en que se piensa 
 
 export const categories = [
   { id: 'definicion', label: 'Los dos síndromes' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Escalas' },
   { id: 'complicaciones', label: 'Problemas' },
   { id: 'seguimiento', label: 'Vigilancia' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

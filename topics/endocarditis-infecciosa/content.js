@@ -658,12 +658,12 @@ export const diagnosticoIntro = 'El diagnóstico de la endocarditis tiene un ord
 
 export const categories = [
   { id: 'definicion', label: 'Las tres razones' },
-  { id: 'diagnostico', label: 'Diagnostico' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
   { id: 'clasificacion', label: 'Criterios y plazos' },
   { id: 'complicaciones', label: 'Formas y complicaciones' },
   { id: 'seguimiento', label: 'Vigilancia' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 
 export const arbol = {

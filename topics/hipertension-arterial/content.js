@@ -446,13 +446,13 @@ export const compGroups = [
 ];
 export const complicacionesIntro = 'Las primeras 5 fichas son las entidades del tema: HTA esencial (la forma primaria, cerca del 90%), HTA secundaria (sospecha y cribado; se desarrolla como tema propio), HTA resistente, y las dos formas de crisis hipertensiva (urgencia, sin dano agudo de órgano; emergencia, con dano agudo en curso). Las 3 últimas son el dano de órgano mediado por la HTA que determina el pronóstico: cardiopatía hipertensiva, enfermedad renal crónica y nefroangioesclerosis, y enfermedad cerebrovascular con retinopatía y deterioro cognitivo.';
 export const categories = [
-  { id: 'definicion', label: 'Definicion' },
-  { id: 'diagnostico', label: 'Diagnostico' },
-  { id: 'clasificacion', label: 'Clasificacion' },
+  { id: 'definicion', label: 'Definición' },
+  { id: 'diagnostico', label: 'Diagnóstico' },
+  { id: 'clasificacion', label: 'Clasificación' },
   { id: 'complicaciones', label: 'Complicaciones' },
   { id: 'seguimiento', label: 'Seguimiento' },
-  { id: 'autoevaluacion', label: 'Autoevaluacion' },
-  { id: 'bibliografia', label: 'Bibliografia' }
+  { id: 'autoevaluacion', label: 'Autoevaluación' },
+  { id: 'bibliografia', label: 'Bibliografía' }
 ];
 export const arbol = {
   root: { title: 'HIPERTENSIÓN ARTERIAL', color: '#8a2f43', target: 'definicion' },
