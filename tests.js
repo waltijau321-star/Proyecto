@@ -5308,7 +5308,11 @@ async function run() {
   // 06/12/2026: +21 al nacer `valoracion-geriatrica-integral`, a cero huecos: 14 fichas citadas
   // contra la guia S3 alemana de VGI (Kumlehn 2025), ASCO 2023, ONCODAGE y la CFS 2.0, con la
   // pagina, la tabla o la recomendacion y la frase de cada umbral.
-  const ATRIB_TOTAL_MINIMO = 2607;
+  // 10/12/2026: +24 al nacer `gota-cristales`, a cero huecos: 9 fichas citadas contra la ACR 2020
+  // de gota, los criterios ACR/EULAR 2015 de gota y 2023 de CPPD, y el resumen de la EULAR 2011 de
+  // CPPD (la ficha de hipersensibilidad al alopurinol no tiene criterios_dx y la de brotes al iniciar
+  // solo tiene tx_farmacologico: la guia no da mas, y las fichas omiten el campo en lugar de rellenarlo).
+  const ATRIB_TOTAL_MINIMO = 2631;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -5536,7 +5540,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['valoracion-geriatrica-integral', 'caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['gota-cristales', 'valoracion-geriatrica-integral', 'caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',

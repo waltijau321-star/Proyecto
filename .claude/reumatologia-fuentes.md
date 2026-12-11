@@ -25,7 +25,7 @@ de publicación y el título tal como lo escribe la revista, que es lo que permi
 |---|---|---|---|
 | 107 | Artritis reumatoide | Artritis reumatoide | Smolen 2023 EULAR (*Ann Rheum Dis* 2023;82:3-18) + Fraenkel 2021 ACR (*Arthritis Care Res*) |
 | 108 | Espondiloartritis | Espondiloartritis | Ramiro 2022 ASAS-EULAR axSpA, "2022 update" |
-| 109 | Gota y enfermedad por depósito de cristales | Gota y cristales | FitzGerald 2020 ACR gota (35 pp) |
+| 109 | Gota y enfermedad por depósito de cristales | Gota y cristales | FitzGerald 2020 ACR gota (35 pp) + criterios ACR/EULAR 2015 de gota (PMC4602275) y 2023 de CPPD (PMC10529191); tratamiento de la CPPD solo con el resumen de la EULAR 2011. **Hecho el 10 dic 2026** (`gota-cristales`) |
 | 110 | Osteoartritis y artritis séptica | Osteoartritis y artritis séptica | Bannuru 2019 OARSI (rodilla, cadera y poliarticular) + EBJIS/SANJO 2023 (*J Bone Joint Infect* 2023;8:29-37) |
 | 111 | Lupus eritematoso sistémico | Lupus + **Lupus y embarazo** (bloque XV) | Fanouriakis 2024 EULAR, "2023 update". **Hecho el 5 dic 2026** |
 | 112 | Esclerosis sistémica, conectivopatías y Raynaud | Esclerosis sistémica y otras conectivopatías + **Raynaud** | Del Galdo 2025 EULAR, "2023 update" + Wigley-Flavahan 2016 (*N Engl J Med* 2016;375:556) |
@@ -113,7 +113,7 @@ regla mínima de citas (14 fichas, 40 campos). El SAF tiene ficha dentro del lup
 "Síndrome antifosfolípido y síndrome de Sjögren" sigue esperando al 114: el SAF primario y los
 criterios de Sydney (que viven en `coagulacion-trombofilias`) no se escribieron aquí. Tampoco el
 lupus inducido por fármacos ni el lupus neonatal más allá del ecocardiograma fetal: no hay fuente.
-Sigue el **109 (gota)** o el **113 (vasculitis)**, como dice el párrafo siguiente.
+El **109 (gota)** se hizo el 10 dic 2026. Sigue el **113 (vasculitis)**, que tiene dos guías ACR completas. La EULAR 2011 de CPPD (Zhang, partes I y II) y la EULAR 2018 de diagnóstico de gota (Richette) no son abiertas: si Walter las consigue, van a `Bibliografia/` y se completan las fichas de CPPD.
 
 **El 111, lupus**, y por tres razones que se refuerzan: la guía de manejo está en el repo y es
 reciente (2024), **sus criterios de clasificación son los únicos verificados como abiertos y con
