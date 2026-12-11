@@ -949,6 +949,14 @@ export const registry = [
     ])
   },
   {
+    id: 'cardiopatias-congenitas-adulto', titulo: 'Cardiopatías congénitas en el adulto', accent: '#2f5d7c', preguntas: 40,
+    load: () => Promise.all([
+      import('./cardiopatias-congenitas-adulto/content.js'),
+      import('./cardiopatias-congenitas-adulto/calculators.js'),
+      import('./cardiopatias-congenitas-adulto/study.js')
+    ])
+  },
+  {
     id: 'lupus-eritematoso-sistemico', titulo: 'Lupus eritematoso sistémico', accent: '#8a3b5c', preguntas: 40,
     load: () => Promise.all([
       import('./lupus-eritematoso-sistemico/content.js'),

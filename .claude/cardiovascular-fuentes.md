@@ -71,7 +71,7 @@ Comprobado con `find Bibliografia -iname`:
 | `enfermedad-tromboembolica-venosa` | TVP y TEP; tromboflebitis superficial (**2**) | AHA/ACC 2026 de TEP (Creager) + CHEST 2021 (Stevens), que es la que trata la trombosis venosa superficial |
 | `pericarditis-miocarditis` | pericarditis y taponamiento; miocarditis (**2**) | ESC 2025 de miocarditis y pericarditis, una sola guía para los dos |
 | `valvulopatias` | valvulopatías nativas y protésicas; cardiopatía reumática (**2**) | ESC/EACTS 2021 (falta la 2025) + OMS 2024 de fiebre reumática |
-| cardiopatías congénitas del adulto | **1** | ninguna utilizable (ver la tabla de licencias) |
+| `cardiopatias-congenitas-adulto` | cardiopatías congénitas del adulto (**1**) | **Hecho el 10 dic 2026**: guía ACC/AHA/HRS/ISACHD/SCAI 2025 (Gurvitz, Circulation 2026), que Walter descargó y está en Bibliografia/ sin cláusula anti-IA |
 | cor pulmonale | **1** | **Hecho el 6 dic 2026**: ficha "Cor pulmonale" en `hipertension-pulmonar`, citada campo por campo contra la ESC/ERS 2022 de HP, GOLD 2027 (criterios de oxígeno con cor pulmonale, ensayos NOTT y MRC) y Rubin 2018 (la definición de Fishman). La guía europea no usa el término. `epoc` tiene además su ficha "Hipertensión pulmonar y cor pulmonale", que no la contradice |
 | HTA secundaria | **1** | **no se enlaza** a `hipertension-arterial`: su propia ficha dice "Este tema no la desarrolla a fondo (es objeto de un tema propio)". Pide módulo, y comparte terreno con el hiperaldosteronismo del bloque VII |
 
@@ -300,3 +300,15 @@ Los siete primeros módulos cubren **15 de los 18 ítems** con fuentes que ya es
   Queda 1 ítem, congénitas del adulto, sin fuente utilizable (la ESC 2020 tiene cláusula anti-IA;
   Walter iba a revisar la licencia de Stiller 2023). Mientras tanto la cola sigue con Ambulatoria,
   según el orden de la bitácora de `Osler.md`.
+- **10 dic 2026: Cardiovascular completo (22/22).** `cardiopatias-congenitas-adulto` construido con
+  la ACC/AHA/HRS/ISACHD/SCAI 2025 (Gurvitz; Circulation 2026;153(8):e115-e251), que Walter bajó a mano
+  (la web pide verificación anti-bot y no se esquivó). PDF en
+  `Bibliografia/I. Sistema Cardiovascular/Enfermedad valvular, pericárdica y miocárdica/`, texto en
+  `txt/` (página del PDF = página e − 114). Licencia: solo los permisos estándar de la AHA, sin
+  cláusula de minería ni de IA. Alcance para Medicina Interna: clasificación AP, principios generales
+  (cirugía no cardíaca, cianosis, insuficiencia cardíaca, embarazo, genética) y nueve lesiones (CIA,
+  CIV, conducto, coartación, Fallot, Ebstein, switch auricular, Fontan, Eisenmenger). 12 fichas, 8
+  escalas, 3 calculadoras (`clasificacionAp`, `cierreCortocircuito`, `reemplazoPulmonarFallot`),
+  40 entradas de quiz (36 + 4 cascadas), 32 tarjetas, caso de 5 pasos. ATRIB 2631 -> 2665, cero
+  huecos. No se escribe: soplos, indicaciones de profilaxis de endocarditis ni prevalencia mundial,
+  y Fallot y Ebstein no llevan tx_farmacologico porque la guía no lo da.
