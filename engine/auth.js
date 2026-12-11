@@ -287,12 +287,8 @@ function renderSignupPage(errorMsg) {
         </div>
       </div>
 
-      <div class="auth-donate">
-        <svg class="auth-donate-icon" viewBox="0 0 24 24"><path d="M4 10h13a3 3 0 0 1 0 6h-1"/><path d="M4 10v6a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-6"/><path d="M8 3c-.6.8-.6 1.4 0 2.2M12 3c-.6.8-.6 1.4 0 2.2"/></svg>
-        <h3>Apoya este proyecto</h3>
-        <p>Si MIOsler te ha sido útil en tu formación, puedes invitarme un café. Este proyecto lo hago en mis tiempos libres, sin fines de lucro, y cualquier apoyo ayuda a mantenerlo actualizado y en crecimiento. ¡Gracias por acompañarme en este camino!</p>
-        <p class="auth-donate-account"><!-- TODO: agregar número de cuenta para donaciones --></p>
-      </div>
+      <!-- 10 dic 2026: se quito el bloque "Apoya este proyecto": invitaba a donar sin dar ninguna
+           cuenta. Si vuelve, que vuelva con el dato para donar. -->
 
       ${footerHTML()}
     </div>`;

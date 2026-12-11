@@ -112,7 +112,20 @@ function startTimer() {
   }, 1000);
 }
 
-function enCurso() { return examState.deck.length > 0 && examState.qIndex < examState.deck.length; }
+// El examen entra al historial en cuanto se califica la ultima pregunta, no al pulsar "Ver
+// resultado": quien contestaba la ultima y salia sin pulsarlo perdia el examen entero del
+// historial (y sus aciertos ya contaban en el progreso). `saved` evita registrarlo dos veces.
+function registrarExamenTerminado() {
+  if (examState.saved || !examState.deck.length) return;
+  examState.saved = true;
+  borrarExamenEnCurso();
+  trackEvent('examComplete');
+  const n = examState.deck.length;
+  pushExamHistory({ date: Date.now(), numQuestions: n, difficulty: examState.difficulty, score: examState.score, pct: Math.round((examState.score / n) * 100), elapsedMs: examState.elapsedMs });
+}
+
+// Un examen ya registrado (ultima pregunta calificada) no esta "en curso" aunque no se haya visto el resultado.
+function enCurso() { return !examState.saved && examState.deck.length > 0 && examState.qIndex < examState.deck.length; }
 
 // Se guarda al empezar, al calificar cada pregunta (con la posicion ya avanzada, ver
 // engine/en-curso.js) y al pulsar Salir, que es cuando se actualiza el tiempo.
@@ -292,12 +305,7 @@ function renderExamPage() {
     stopTimer();
     const pct = Math.round((examState.score / deck.length) * 100);
     const elapsed = formatElapsed(examState.elapsedMs);
-    if (!examState.saved) {
-      examState.saved = true;
-      borrarExamenEnCurso();
-      trackEvent('examComplete');
-      pushExamHistory({ date: Date.now(), numQuestions: deck.length, difficulty: examState.difficulty, score: examState.score, pct, elapsedMs: examState.elapsedMs });
-    }
+    registrarExamenTerminado();
     EXAM_ROOT.innerHTML = pageShellHTML(`
       <span class="modal-tag" style="color:#3d5a73;">Resultado del examen</span>
       <h2>${examState.score} / ${deck.length} correctas (${pct}%)</h2>
@@ -346,6 +354,7 @@ function answerExam(i) {
   recordExamProgress(q.topicId, correct);
   updateQuizSRS(q.topicId, q, correct);
   guardarAvanceExamen(examState.qIndex + 1);
+  if (examState.qIndex + 1 >= examState.deck.length) { stopTimer(); registrarExamenTerminado(); }
   document.querySelectorAll('#exam-options .quiz-opt').forEach((btn, idx) => {
     btn.disabled = true;
     btn.classList.remove('selected');
