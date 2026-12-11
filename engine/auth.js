@@ -382,9 +382,9 @@ export function termsAndConditionsHTML() {
       <p>MIOsler se ofrece "tal cual", sin garantía de exactitud absoluta ni disponibilidad continua. El autor no se hace responsable por decisiones clínicas tomadas con base en el contenido de la app, ni por el contenido que publiquen otros usuarios en las notas de un tema.</p>
 
       <h3>9. Cambios a estos términos</h3>
-      <p>Estos términos pueden actualizarse conforme evolucione la plataforma. Los cambios relevantes se notificarán dentro de la app.</p>
+      <p>Estos términos pueden actualizarse conforme evolucione la plataforma. Cada cambio se publica en esta misma página, con su fecha de actualización al final.</p>
 
-      <p class="terms-updated">Última actualización: noviembre de 2026.</p>
+      <p class="terms-updated">Última actualización: diciembre de 2026.</p>
     </div>`;
 }
 
