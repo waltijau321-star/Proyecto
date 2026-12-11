@@ -24,6 +24,7 @@
 #   style-src  fonts.googleapis  la hoja de Google Fonts que carga index.html.
 #   font-src   fonts.gstatic     los .woff2 de Newsreader, Source Sans 3 e IBM Plex Mono.
 #   img-src    upload.wikimedia  las 34 imagenes clinicas de Wikimedia de las fichas.
+#              www.wikidoc.org   las 2 fotos de estigmas de Cirrosis (aranas vasculares, ictericia).
 #   frame-src  www.youtube.com   los videos de Stanford Medicine 25 incrustados en Semiologia.
 #   static.cloudflareinsights.com y cloudflareinsights.com: el beacon de Cloudflare Web Analytics.
 #                                NO esta en el repositorio: lo inyecta Cloudflare en la respuesta,
@@ -58,4 +59,4 @@
   Strict-Transport-Security: max-age=31536000
   Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://upload.wikimedia.org; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://cloudflareinsights.com; frame-src https://www.youtube.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://upload.wikimedia.org https://www.wikidoc.org; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://cloudflareinsights.com; frame-src https://www.youtube.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
