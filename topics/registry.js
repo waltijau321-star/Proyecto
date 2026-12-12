@@ -965,6 +965,14 @@ export const registry = [
     ])
   },
   {
+    id: 'antifosfolipido-sjogren', titulo: 'Síndrome antifosfolípido y síndrome de Sjögren', accent: '#3d6470', preguntas: 40,
+    load: () => Promise.all([
+      import('./antifosfolipido-sjogren/content.js'),
+      import('./antifosfolipido-sjogren/calculators.js'),
+      import('./antifosfolipido-sjogren/study.js')
+    ])
+  },
+  {
     id: 'vasculitis-sistemicas', titulo: 'Vasculitis sistémicas', accent: '#7a3b5c', preguntas: 40,
     load: () => Promise.all([
       import('./vasculitis-sistemicas/content.js'),
