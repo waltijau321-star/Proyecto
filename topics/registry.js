@@ -973,6 +973,14 @@ export const registry = [
     ])
   },
   {
+    id: 'fiebre-origen-desconocido', titulo: 'Fiebre de origen desconocido', accent: '#8a4b2e', preguntas: 40,
+    load: () => Promise.all([
+      import('./fiebre-origen-desconocido/content.js'),
+      import('./fiebre-origen-desconocido/calculators.js'),
+      import('./fiebre-origen-desconocido/study.js')
+    ])
+  },
+  {
     id: 'antifosfolipido-sjogren', titulo: 'Síndrome antifosfolípido y síndrome de Sjögren', accent: '#3d6470', preguntas: 40,
     load: () => Promise.all([
       import('./antifosfolipido-sjogren/content.js'),

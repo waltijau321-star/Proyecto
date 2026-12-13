@@ -31,10 +31,10 @@ de publicación y el título tal como lo escribe la revista, que es lo que permi
 | 112 | Esclerosis sistémica, conectivopatías y Raynaud | Esclerosis sistémica y otras conectivopatías + **Raynaud** | Del Galdo 2025 EULAR, "2023 update" + Wigley-Flavahan 2016 (*N Engl J Med* 2016;375:556) + criterios ACR/EULAR 2013 (van den Hoogen, PMC3930146). **Hecho el 12 dic 2026** (`esclerosis-sistemica`, 10 fichas, 21 campos citados; mapea los dos ítems del temario). Sin fuente para la enfermedad mixta ni la conectivopatía indiferenciada |
 | 113 | Vasculitis sistémicas | Vasculitis sistémicas | Chung 2021 ACR/VF ANCA + Maz 2021 ACR/VF arteritis de células gigantes y Takayasu + KDIGO 2021 glomerulares (cap. 9 ANCA y 2.5-2.8 IgA). **Hecho el 10 dic 2026** (`vasculitis-sistemicas`, 11 fichas, 33 campos citados) |
 | 114 | Síndrome antifosfolípido y Sjögren | Antifosfolípido y Sjögren | Tektonidou 2019 EULAR (*Ann Rheum Dis* 2019;78:1296-304) + Ramos-Casals 2020 EULAR (*Ann Rheum Dis* 2020;79:3-18) + criterios ACR/EULAR 2016 del Sjögren (Shiboski, PMC5650478). **Hecho el 12 dic 2026** (`antifosfolipido-sjogren`, 11 fichas, 32 campos citados; una ficha se llama "Síndrome antifosfolípido", lo que arregla el buscador) |
-| 115 | Miopatías inflamatorias | Polimiositis y dermatomiositis | Lundberg 2017 EULAR/ACR, criterios de clasificación |
-| 116 | Lumbalgia, hernia de disco y canal estrecho | Lumbalgia + Hernia de disco + Canal estrecho lumbar | Qaseem 2017 ACP lumbalgia + Katz 2022 *JAMA* (estenosis de canal) |
+| 115 | Miopatías inflamatorias | Polimiositis y dermatomiositis | Lundberg 2017 EULAR/ACR, criterios de clasificación (abiertos: PMC5736307 y PMC5846474). **Falta una guía de tratamiento**: los criterios no la traen |
+| 116 | Lumbalgia, hernia de disco y canal estrecho | Lumbalgia + Hernia de disco + Canal estrecho lumbar | Qaseem 2017 ACP lumbalgia + Katz 2022 *JAMA* (estenosis de canal). **Ojo** (12 dic 2026): Qaseem es solo de tratamiento, excluye el diagnóstico y se declara caducado 5 años después de publicado |
 | 117 | Fibromialgia y reumatismos de partes blandas | Fibromialgia + **Bursitis y tendinitis** | Macfarlane 2017 EULAR fibromialgia. **Bursitis y tendinitis sin fuente** |
-| 118 | Fiebre de origen desconocido | Fiebre de origen desconocido | Haidar-Singh 2022 |
+| 118 | Fiebre de origen desconocido | Fiebre de origen desconocido | Haidar-Singh 2022 + Wright-Auwaerter 2020 (*Open Forum Infect Dis*, PMC7237822, leída entera) + tres metaanálisis de Wright 2022 (PMC9017373, PMC9394765, PMC9164007; solo los resúmenes). **Hecho el 12 dic 2026** (`fiebre-origen-desconocido`, 11 fichas, 23 campos citados, calculadoras de Durack y Street y de la figura 1 de Haidar) |
 
 **Raynaud va dentro del 112 y no suelto**, porque clínicamente es la puerta de entrada a la
 conectivopatía (capilaroscopia, anticuerpos, cribado de hipertensión pulmonar) y su única fuente es
@@ -88,7 +88,8 @@ Sondeado en PubMed con el filtro `"pubmed pmc"[sb]` (el filtro `"open access"` n
 | Sjögren ACR/EULAR 2016 | **ABIERTO** (sondeado el 12 dic 2026): Shiboski, *Arthritis Rheumatol* 2017;69(1):35-45, PMC5650478, tabla 3 completa con entrada y exclusiones |
 | Antifosfolípido ACR/EULAR 2023 | **NO abierto** (comprobado el 12 dic 2026 con el conversor de PMC: los PMID 37635643 y 37640450 no están). Tampoco Sapporo/Sydney (Miyakis 2006). El tema 114 solo usa la regla que resume la EULAR 2019: "al menos un criterio clínico y uno de laboratorio" |
 | Vasculitis ACR/EULAR 2022 (las cinco) | **NO abiertas** (sondeado el 10 dic 2026): los 11 artículos de Robson, Suppiah, Grayson y Ponte no tienen PMCID. El tema 113 no los reproduce y lo dice en pantalla; el diagnóstico descansa en KDIGO 9.1 y en la guía de Maz |
-| axSpA ASAS (Rudwaleit) | sin sondear; puede estar referenciado en Ramiro 2022 |
+| axSpA ASAS (Rudwaleit) | **NO abierto** (sondeado el 12 dic 2026): PMID 19297344 sin PMCID; tampoco los de espondiloartritis periférica (PMID 20855279) |
+| Miopatías inflamatorias EULAR/ACR 2017 (Lundberg) | **ABIERTO** (sondeado el 12 dic 2026): PMC5736307 y PMC5846474 |
 | Fibromialgia ACR 2016 (Wolfe) | sin sondear; puede estar en Macfarlane 2017 |
 
 Lo marcado "sin sondear" es eso y no "no existe": el sondeo de Dermatología falló en los cuatro

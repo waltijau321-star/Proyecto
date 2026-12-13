@@ -222,7 +222,7 @@ export const temarioBlocks = [
       { name: 'Artropatías inflamatorias', items: ['Artritis reumatoide', 'Espondiloartritis', { label: 'Gota y enfermedad por depósito de cristales', topicId: 'gota-cristales' }, 'Osteoartritis y artritis séptica'] },
       { name: 'Enfermedades autoinmunes sistémicas', items: [{ label: 'Lupus eritematoso sistémico', topicId: 'lupus-eritematoso-sistemico' }, { label: 'Esclerosis sistémica y otras conectivopatías', topicId: 'esclerosis-sistemica' }, { label: 'Vasculitis sistémicas', topicId: 'vasculitis-sistemicas' }, { label: 'Síndrome antifosfolípido y síndrome de Sjögren', topicId: 'antifosfolipido-sjogren' }, 'Miopatías inflamatorias (polimiositis y dermatomiositis)', { label: 'Síndrome de Raynaud', topicId: 'esclerosis-sistemica' }] },
       { name: 'Reumatismos de partes blandas y síndromes regionales', items: ['Bursitis y tendinitis', 'Lumbalgia', 'Síndrome de canal estrecho lumbar', 'Hernia de disco', 'Fibromialgia'] },
-      { name: 'Enfoque diagnóstico', items: ['Fiebre de origen desconocido'] }
+      { name: 'Enfoque diagnóstico', items: [{ label: 'Fiebre de origen desconocido', topicId: 'fiebre-origen-desconocido' }] }
     ]
   },
   {
