@@ -5321,7 +5321,11 @@ async function run() {
   // 12/12/2026: +32 al nacer `antifosfolipido-sjogren`, a cero huecos: 11 fichas citadas contra la
   // EULAR 2019 de SAF, la EULAR 2020 del Sjogren y los criterios ACR/EULAR 2016 del Sjogren. La ficha
   // de sequedad tiene laboratorio "No aplica.": la guia no pide ninguna prueba de laboratorio para ella.
-  const ATRIB_TOTAL_MINIMO = 2730;
+  // 12/12/2026: +21 al nacer `esclerosis-sistemica`, a cero huecos: 10 fichas citadas contra la EULAR
+  // 2023 de esclerosis sistemica (Del Galdo 2025), la revision del Raynaud (Wigley 2016) y los criterios
+  // ACR/EULAR 2013. Varias fichas de organo no llevan laboratorio ni criterios_dx: la guia es de
+  // tratamiento y no los da, y las fichas omiten el campo en lugar de rellenarlo.
+  const ATRIB_TOTAL_MINIMO = 2751;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -5549,7 +5553,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['antifosfolipido-sjogren', 'vasculitis-sistemicas', 'cardiopatias-congenitas-adulto', 'gota-cristales', 'valoracion-geriatrica-integral', 'caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['esclerosis-sistemica', 'antifosfolipido-sjogren', 'vasculitis-sistemicas', 'cardiopatias-congenitas-adulto', 'gota-cristales', 'valoracion-geriatrica-integral', 'caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',

@@ -965,6 +965,14 @@ export const registry = [
     ])
   },
   {
+    id: 'esclerosis-sistemica', titulo: 'Esclerosis sistémica y fenómeno de Raynaud', accent: '#5a5e7a', preguntas: 40,
+    load: () => Promise.all([
+      import('./esclerosis-sistemica/content.js'),
+      import('./esclerosis-sistemica/calculators.js'),
+      import('./esclerosis-sistemica/study.js')
+    ])
+  },
+  {
     id: 'antifosfolipido-sjogren', titulo: 'Síndrome antifosfolípido y síndrome de Sjögren', accent: '#3d6470', preguntas: 40,
     load: () => Promise.all([
       import('./antifosfolipido-sjogren/content.js'),
