@@ -989,6 +989,14 @@ export const registry = [
     ])
   },
   {
+    id: 'lumbalgia-hernia-canal-estrecho', titulo: 'Lumbalgia, hernia de disco y canal estrecho', accent: '#4f5d73', preguntas: 40,
+    load: () => Promise.all([
+      import('./lumbalgia-hernia-canal-estrecho/content.js'),
+      import('./lumbalgia-hernia-canal-estrecho/calculators.js'),
+      import('./lumbalgia-hernia-canal-estrecho/study.js')
+    ])
+  },
+  {
     id: 'antifosfolipido-sjogren', titulo: 'Síndrome antifosfolípido y síndrome de Sjögren', accent: '#3d6470', preguntas: 40,
     load: () => Promise.all([
       import('./antifosfolipido-sjogren/content.js'),

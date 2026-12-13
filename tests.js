@@ -5331,7 +5331,10 @@ async function run() {
   // 12/12/2026: +21 al nacer `osteoartritis-artritis-septica`, a cero huecos: 12 fichas citadas contra
   // la OARSI 2019, la revision de Katz 2021 (JAMA), la guia SANJO 2023 y Thomsen 2006 (NEJM). No hay
   // criterios de clasificacion de la osteoartritis en fuente abierta: el diagnostico se cita a Katz.
-  const ATRIB_TOTAL_MINIMO = 2795;
+  // 12/12/2026: +12 al nacer `lumbalgia-hernia-canal-estrecho`, a cero huecos: 12 fichas citadas contra
+  // la guia del ACP 2017, Katz 2022 (JAMA), Downie 2013 (BMJ), Kogl 2024 (Dtsch Arztebl) y Liu 2023 (BMJ).
+  // Ninguna ficha tiene `laboratorio`: las fuentes no piden estudios de rutina en la lumbalgia.
+  const ATRIB_TOTAL_MINIMO = 2807;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -5559,7 +5562,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['osteoartritis-artritis-septica', 'fiebre-origen-desconocido', 'esclerosis-sistemica', 'antifosfolipido-sjogren', 'vasculitis-sistemicas', 'cardiopatias-congenitas-adulto', 'gota-cristales', 'valoracion-geriatrica-integral', 'caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['lumbalgia-hernia-canal-estrecho', 'osteoartritis-artritis-septica', 'fiebre-origen-desconocido', 'esclerosis-sistemica', 'antifosfolipido-sjogren', 'vasculitis-sistemicas', 'cardiopatias-congenitas-adulto', 'gota-cristales', 'valoracion-geriatrica-integral', 'caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',
