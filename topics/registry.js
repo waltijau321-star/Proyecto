@@ -1016,6 +1016,17 @@ export const registry = [
     ])
   },
   {
+    id: 'fibromialgia-partes-blandas',
+    titulo: 'Fibromialgia, bursitis y tendinitis',
+    accent: '#6b5a7a',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./fibromialgia-partes-blandas/content.js'),
+      import('./fibromialgia-partes-blandas/calculators.js'),
+      import('./fibromialgia-partes-blandas/study.js')
+    ])
+  },
+  {
     id: 'antifosfolipido-sjogren', titulo: 'Síndrome antifosfolípido y síndrome de Sjögren', accent: '#3d6470', preguntas: 40,
     load: () => Promise.all([
       import('./antifosfolipido-sjogren/content.js'),
