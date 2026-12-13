@@ -1027,6 +1027,17 @@ export const registry = [
     ])
   },
   {
+    id: 'miopatias-inflamatorias',
+    titulo: 'Miopatías inflamatorias',
+    accent: '#6a4a63',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./miopatias-inflamatorias/content.js'),
+      import('./miopatias-inflamatorias/calculators.js'),
+      import('./miopatias-inflamatorias/study.js')
+    ])
+  },
+  {
     id: 'antifosfolipido-sjogren', titulo: 'Síndrome antifosfolípido y síndrome de Sjögren', accent: '#3d6470', preguntas: 40,
     load: () => Promise.all([
       import('./antifosfolipido-sjogren/content.js'),

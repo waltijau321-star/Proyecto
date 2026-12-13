@@ -5344,7 +5344,10 @@ async function run() {
   // 2017 de fibromialgia (Macfarlane), los criterios de 2016 (Wolfe 2019, Wolfe y Rasker 2021, Fitzcharles
   // 2012), el trocánter mayor (Pianka 2021), la tendinopatía (Challoumas 2020) y la bursitis olecraniana
   // séptica (Beyde 2022).
-  const ATRIB_TOTAL_MINIMO = 2846;
+  // 13/12/2026: +21 al nacer `miopatias-inflamatorias`, a cero huecos: 13 fichas citadas contra los criterios
+  // EULAR/ACR 2017 (Lundberg), la guía de la BSR 2022 (Oldroyd), la guía IMACS 2023 de cribado de cáncer, la guía
+  // de la BSR 2026 de enfermedad intersticial (Rodziewicz) y la revisión de anticuerpos de Halilu 2022.
+  const ATRIB_TOTAL_MINIMO = 2867;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -5572,7 +5575,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['fibromialgia-partes-blandas', 'espondiloartritis', 'artritis-reumatoide', 'lumbalgia-hernia-canal-estrecho', 'osteoartritis-artritis-septica', 'fiebre-origen-desconocido', 'esclerosis-sistemica', 'antifosfolipido-sjogren', 'vasculitis-sistemicas', 'cardiopatias-congenitas-adulto', 'gota-cristales', 'valoracion-geriatrica-integral', 'caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['miopatias-inflamatorias', 'fibromialgia-partes-blandas', 'espondiloartritis', 'artritis-reumatoide', 'lumbalgia-hernia-canal-estrecho', 'osteoartritis-artritis-septica', 'fiebre-origen-desconocido', 'esclerosis-sistemica', 'antifosfolipido-sjogren', 'vasculitis-sistemicas', 'cardiopatias-congenitas-adulto', 'gota-cristales', 'valoracion-geriatrica-integral', 'caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',
