@@ -997,6 +997,14 @@ export const registry = [
     ])
   },
   {
+    id: 'artritis-reumatoide', titulo: 'Artritis reumatoide', accent: '#7a3b4f', preguntas: 40,
+    load: () => Promise.all([
+      import('./artritis-reumatoide/content.js'),
+      import('./artritis-reumatoide/calculators.js'),
+      import('./artritis-reumatoide/study.js')
+    ])
+  },
+  {
     id: 'antifosfolipido-sjogren', titulo: 'Síndrome antifosfolípido y síndrome de Sjögren', accent: '#3d6470', preguntas: 40,
     load: () => Promise.all([
       import('./antifosfolipido-sjogren/content.js'),
