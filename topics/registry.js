@@ -1005,6 +1005,17 @@ export const registry = [
     ])
   },
   {
+    id: 'espondiloartritis',
+    titulo: 'Espondiloartritis axial',
+    accent: '#4a5a7a',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./espondiloartritis/content.js'),
+      import('./espondiloartritis/calculators.js'),
+      import('./espondiloartritis/study.js')
+    ])
+  },
+  {
     id: 'antifosfolipido-sjogren', titulo: 'Síndrome antifosfolípido y síndrome de Sjögren', accent: '#3d6470', preguntas: 40,
     load: () => Promise.all([
       import('./antifosfolipido-sjogren/content.js'),
