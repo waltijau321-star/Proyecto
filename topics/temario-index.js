@@ -219,7 +219,7 @@ export const temarioBlocks = [
     title: 'XI. Reumatología e Inmunología Clínica',
     intro: 'Enfermedades autoinmunes sistémicas y artropatías, frecuentemente subdiagnosticadas fuera de la subespecialidad.',
     clusters: [
-      { name: 'Artropatías inflamatorias', items: ['Artritis reumatoide', 'Espondiloartritis', { label: 'Gota y enfermedad por depósito de cristales', topicId: 'gota-cristales' }, 'Osteoartritis y artritis séptica'] },
+      { name: 'Artropatías inflamatorias', items: ['Artritis reumatoide', 'Espondiloartritis', { label: 'Gota y enfermedad por depósito de cristales', topicId: 'gota-cristales' }, { label: 'Osteoartritis y artritis séptica', topicId: 'osteoartritis-artritis-septica' }] },
       { name: 'Enfermedades autoinmunes sistémicas', items: [{ label: 'Lupus eritematoso sistémico', topicId: 'lupus-eritematoso-sistemico' }, { label: 'Esclerosis sistémica y otras conectivopatías', topicId: 'esclerosis-sistemica' }, { label: 'Vasculitis sistémicas', topicId: 'vasculitis-sistemicas' }, { label: 'Síndrome antifosfolípido y síndrome de Sjögren', topicId: 'antifosfolipido-sjogren' }, 'Miopatías inflamatorias (polimiositis y dermatomiositis)', { label: 'Síndrome de Raynaud', topicId: 'esclerosis-sistemica' }] },
       { name: 'Reumatismos de partes blandas y síndromes regionales', items: ['Bursitis y tendinitis', 'Lumbalgia', 'Síndrome de canal estrecho lumbar', 'Hernia de disco', 'Fibromialgia'] },
       { name: 'Enfoque diagnóstico', items: [{ label: 'Fiebre de origen desconocido', topicId: 'fiebre-origen-desconocido' }] }
@@ -304,7 +304,7 @@ export const temarioBlocks = [
     title: 'XXI. Habilidades Transversales y Procedimientos',
     intro: 'Competencias prácticas e interpretativas que atraviesan todas las subespecialidades.',
     clusters: [
-      { name: 'Procedimientos', items: ['Paracentesis, toracocentesis y punción lumbar', 'Colocación de accesos venosos centrales', 'Artrocentesis (aspiración articular)'] },
+      { name: 'Procedimientos', items: ['Paracentesis, toracocentesis y punción lumbar', 'Colocación de accesos venosos centrales', { label: 'Artrocentesis (aspiración articular)', topicId: 'osteoartritis-artritis-septica' }] },
       { name: 'Interpretación diagnóstica', items: ['Electrocardiograma', { label: 'Gasometría arterial', topicId: 'equilibrio-acido-base' },'Radiografía de tórax', 'Radiografía de abdomen', 'Tomografía computada básica (tórax y abdomen)', 'Ecografía clínica a pie de cama (POCUS)', { label: 'Espirometría y otras pruebas de función respiratoria', topicId: 'espirometria' }] },
       { name: 'Valoración perioperatoria', items: [{ label: 'Valoración preoperatoria (estimación de riesgo, estudios indicados, manejo perioperatorio de fármacos y poblaciones especiales)', topicId: 'valoracion-preoperatoria' }] },
       { name: 'Práctica profesional', items: ['Seguridad del paciente y calidad de la atención', 'Metodología de la investigación y lectura crítica de la literatura', 'Bioestadística clínica y epidemiología (sensibilidad, especificidad, riesgo relativo, NNT)', 'Razonamiento clínico y diagnóstico', 'Transiciones de cuidado y continuidad', 'Documentación clínica y nota médica'] }

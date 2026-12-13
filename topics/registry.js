@@ -981,6 +981,14 @@ export const registry = [
     ])
   },
   {
+    id: 'osteoartritis-artritis-septica', titulo: 'Osteoartritis y artritis séptica', accent: '#6b5a3e', preguntas: 40,
+    load: () => Promise.all([
+      import('./osteoartritis-artritis-septica/content.js'),
+      import('./osteoartritis-artritis-septica/calculators.js'),
+      import('./osteoartritis-artritis-septica/study.js')
+    ])
+  },
+  {
     id: 'antifosfolipido-sjogren', titulo: 'Síndrome antifosfolípido y síndrome de Sjögren', accent: '#3d6470', preguntas: 40,
     load: () => Promise.all([
       import('./antifosfolipido-sjogren/content.js'),
