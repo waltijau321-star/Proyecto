@@ -1038,6 +1038,17 @@ export const registry = [
     ])
   },
   {
+    id: 'infecciones-transmision-sexual',
+    titulo: 'Infecciones de transmisión sexual',
+    accent: '#6d4a7a',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./infecciones-transmision-sexual/content.js'),
+      import('./infecciones-transmision-sexual/calculators.js'),
+      import('./infecciones-transmision-sexual/study.js')
+    ])
+  },
+  {
     id: 'antifosfolipido-sjogren', titulo: 'Síndrome antifosfolípido y síndrome de Sjögren', accent: '#3d6470', preguntas: 40,
     load: () => Promise.all([
       import('./antifosfolipido-sjogren/content.js'),

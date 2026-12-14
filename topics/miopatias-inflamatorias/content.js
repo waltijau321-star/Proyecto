@@ -154,7 +154,7 @@ export const content = {
       criterios_dx: 'El heliotropo (3,1 puntos), las pápulas de Gottron (2,1) y el signo de Gottron (3,3) pesan tanto que el exantema típico permite clasificar sin biopsia.',
       laboratorio: 'Anti-Mi-2: creatina cinasa alta, buena respuesta y menos intersticial y cáncer. Anti-TIF1-gamma: cáncer en cerca de la mitad de los adultos, no por debajo de los 40 años ni en el niño; poca intersticial y mucha piel. Anti-NXP2: cáncer en el adulto, disfagia y edema; calcinosis en el niño.',
       tx_farmacologico: 'Piel refractaria al glucocorticoide y al inmunosupresor convencional: inmunoglobulina intravenosa o rituximab. No hay evidencia suficiente para recomendar tratamientos tópicos; el tacrolimus y los glucocorticoides tópicos pueden considerarse con dermatología.',
-      prevencion: 'Evitar el sol y usar protector de amplio espectro, porque la exposición solar se asocia a brotes de la piel y del músculo.',
+      tx_medico: 'Evitar el sol y usar protector de amplio espectro, porque la exposición solar se asocia a brotes de la piel y del músculo.',
       algoritmo: [
         'Heliotropo o Gottron',
         'Anticuerpos: Mi-2, TIF1-gamma, NXP2, MDA5, SAE',
@@ -315,7 +315,7 @@ export const compCites = {
     definicion: [5], laboratorio: [2, 5], clinica: [5], dx_diferencial: [5]
   },
   'Dermatomiositis': {
-    definicion: [5, 3], clinica: [5, 1], criterios_dx: [1], laboratorio: [5], tx_farmacologico: [2], prevencion: [2]
+    definicion: [5, 3], clinica: [5, 1], criterios_dx: [1], laboratorio: [5], tx_farmacologico: [2], tx_medico: [2]
   },
   'Síndrome antisintetasa': {
     definicion: [5], clinica: [5], criterios_dx: [1], laboratorio: [5], pronostico: [5]

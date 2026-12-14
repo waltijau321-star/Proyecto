@@ -1,7 +1,7 @@
 # Infectología: plan de fuentes
 
-Bloque **X del temario, 20 ítems**. Cuando se escribió este plan había 0 construidos; hoy van 3
-(121, 122 y 129, ver Estado). Este documento es el paso previo a escribir:
+Bloque **X del temario, 20 ítems**. Cuando se escribió este plan había 0 construidos; hoy van 4
+(121, 122, 123 y 129, ver Estado). Este documento es el paso previo a escribir:
 qué módulos se hacen, qué fuente sostiene cada uno, qué solapa con lo que ya existe y **qué falta
 por conseguir**.
 
@@ -179,6 +179,27 @@ disponibilidad cambian en México y el resto de Latinoamérica. Fuera porque el 
 trae: las vacunas propias del viajero (fiebre amarilla, tifoidea, rabia, encefalitis japonesa); del
 viajero sí están las indicaciones que el esquema da para hepatitis A, triple viral y meningococo.
 
+**123, infecciones de transmisión sexual: CONSTRUIDO el 13/12/2026.** `topics/infecciones-transmision-sexual/`,
+40 entradas de quiz (4 en cascada), 32 fichas de memoria, 15 fichas de contenido en cuatro grupos
+(enfoque y prevención, sífilis, uretritis y cervicitis, úlceras y complicaciones altas), 4 escalas y
+2 calculadoras (etapa de la sífilis con su pauta, y respuesta serológica tras tratarla), con **cero
+huecos** en la regla mínima de citas (`ATRIB_TOTAL_MINIMO` pasa de 2867 a 2902) y la suite en
+3897/3897. Fuentes: la **CDC 2021** (Workowski, en el repo, texto extraído en `txt/`) para todo, y la
+**CDC 2024 de doxiciclina posexposición** (Bachmann, *MMWR Recomm Rep* 73(2), abierta en PMC11166373)
+solo para su ficha, porque la de 2021 pedía más estudios. Antes de tocarlo:
+
+- **fuera a propósito**, porque la guía los trata en capítulos propios y el ítem es "sífilis y
+  uretritis": sífilis congénita, vaginitis (vaginosis, tricomoniasis de la mujer, candidiasis), VPH,
+  hepatitis, proctitis y violencia sexual. El herpes y la enfermedad pélvica entran solo como parte
+  del diagnóstico diferencial de la úlcera y como complicaciones altas; **el 127 (herpesvirus) debe
+  enlazar la ficha de úlceras, no repetirla**;
+- con VIH, la respuesta serológica inadecuada se juzga **al mismo plazo** que sin VIH (12 meses en
+  primaria y secundaria), y la guía añade aparte que a los 24 meses sin bajada puede considerarse
+  punción lumbar y retratamiento. Una primera versión de la calculadora alargaba el plazo a 24 meses
+  con VIH: se corrigió leyendo la pág. 48;
+- la guía de 2024 de laboratorio de sífilis (Papp, *MMWR Recomm Rep* 73(1), PMC10849099) está
+  abierta y no se usó: sería la fuente para ampliar el algoritmo inverso si hiciera falta.
+
 ## Por dónde seguir
 
 El 121 ya está. Se eligió **por cuatro razones** que siguen valiendo como criterio para el
@@ -190,8 +211,8 @@ nacer cumpliendo la regla mínima de citas sin depender de ninguna fuente que no
 
 Después, por orden de fuente disponible y de rendimiento:
 
-1. **123 (ITS), 124 (piel y blandos), 134 (candidosis)**: guías completas, de una sola fuente, sin
-   huecos declarados. Son los tres más rápidos. El 134 debe enlazar la ficha de candidiasis
+1. ~~**123 (ITS)**~~ (hecho el 13/12/2026), **124 (piel y blandos), 134 (candidosis)**: guías completas, de una sola fuente, sin
+   huecos declarados. Son los más rápidos. El 134 debe enlazar la ficha de candidiasis
    mucocutánea del 122.
 2. **130, 131, 132, 136**: el bloque tropical, que es donde la app está literalmente vacía, y
    donde cada enfermedad del ítem tiene su propia fuente (una por enfermedad, cuatro en el 131).
