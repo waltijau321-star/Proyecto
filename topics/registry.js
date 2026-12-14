@@ -1049,6 +1049,17 @@ export const registry = [
     ])
   },
   {
+    id: 'infecciones-piel-tejidos-blandos',
+    titulo: 'Infecciones de piel y tejidos blandos',
+    accent: '#7a4a35',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./infecciones-piel-tejidos-blandos/content.js'),
+      import('./infecciones-piel-tejidos-blandos/calculators.js'),
+      import('./infecciones-piel-tejidos-blandos/study.js')
+    ])
+  },
+  {
     id: 'antifosfolipido-sjogren', titulo: 'Síndrome antifosfolípido y síndrome de Sjögren', accent: '#3d6470', preguntas: 40,
     load: () => Promise.all([
       import('./antifosfolipido-sjogren/content.js'),

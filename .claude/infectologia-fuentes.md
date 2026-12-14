@@ -1,7 +1,7 @@
 # Infectología: plan de fuentes
 
-Bloque **X del temario, 20 ítems**. Cuando se escribió este plan había 0 construidos; hoy van 4
-(121, 122, 123 y 129, ver Estado). Este documento es el paso previo a escribir:
+Bloque **X del temario, 20 ítems**. Cuando se escribió este plan había 0 construidos; hoy van 5
+(121, 122, 123, 124 y 129, ver Estado). Este documento es el paso previo a escribir:
 qué módulos se hacen, qué fuente sostiene cada uno, qué solapa con lo que ya existe y **qué falta
 por conseguir**.
 
@@ -200,6 +200,28 @@ solo para su ficha, porque la de 2021 pedía más estudios. Antes de tocarlo:
 - la guía de 2024 de laboratorio de sífilis (Papp, *MMWR Recomm Rep* 73(1), PMC10849099) está
   abierta y no se usó: sería la fuente para ampliar el algoritmo inverso si hiciera falta.
 
+**124, infecciones de piel y tejidos blandos: CONSTRUIDO el 13/12/2026.** `topics/infecciones-piel-tejidos-blandos/`,
+40 entradas de quiz (4 en cascada), 32 fichas de memoria, 12 fichas de contenido en cuatro grupos (la
+primera decisión, superficiales, necrosantes y del músculo, situaciones especiales), 4 escalas y 3
+calculadoras (gravedad con el empírico, sitio quirúrgico y mordeduras), con **cero huecos** en la
+regla mínima de citas (`ATRIB_TOTAL_MINIMO` pasa de 2902 a 2930) y la suite en 3923/3923. Fuentes: la
+**IDSA 2014** (Stevens, en el repo, texto extraído en `txt/`, figuras 1 y 2 vistas en la página) para
+todo, y dos ensayos con placebo posteriores, **Talan 2016** (*N Engl J Med* 374:823, PMC4851110) y
+**Daum 2017** (*N Engl J Med* 376:2545, PMC6886470), leídos en su resumen y citados solo en el absceso
+drenado, porque corrigen la frase de la guía de que el antibiótico no mejora la curación. Antes de tocarlo:
+
+- **la guía se contradice en tres sitios** y el header de `content.js` dice cómo se resolvió cada uno:
+  la cifra baja de leucocitos del SIRS ("<400", errata de 4000), dónde cae el SIRS (la rec. 6 lo hace
+  purulenta moderada y la rec. 14 no purulenta grave; se respeta cada una en su tipo, y en la no
+  purulenta la calculadora toma dos o más signos como SIRS, y lo dice en pantalla) y la temperatura
+  del sitio quirúrgico (38 °C en la figura 2, 38,5 °C en la rec. 23; manda la recomendación);
+- **fuera a propósito**: ántrax cutáneo, muermo, peste, tularemia, angiomatosis bacilar y
+  erisipeloide (capítulos propios, exóticos aquí), las micosis de la neutropenia persistente y las
+  dosis pediátricas. El **pie diabético** vive en `diabetes-mellitus` y la definición lo remite allí;
+  la ficha del inmunodeprimido da solo lo que la guía de piel añade, así que **el 128 debe enlazarla**;
+- el motor **no pinta citas en `factores_riesgo`** (`listFieldHTML` no recibe citas), en este tema ni
+  en ninguno: las citas de ese campo están en `compCites` pero el lector no las ve.
+
 ## Por dónde seguir
 
 El 121 ya está. Se eligió **por cuatro razones** que siguen valiendo como criterio para el
@@ -211,7 +233,7 @@ nacer cumpliendo la regla mínima de citas sin depender de ninguna fuente que no
 
 Después, por orden de fuente disponible y de rendimiento:
 
-1. ~~**123 (ITS)**~~ (hecho el 13/12/2026), **124 (piel y blandos), 134 (candidosis)**: guías completas, de una sola fuente, sin
+1. ~~**123 (ITS)**~~ (hecho el 13/12/2026), ~~**124 (piel y blandos)**~~ (hecho el 13/12/2026), **134 (candidosis)**: guías completas, de una sola fuente, sin
    huecos declarados. Son los más rápidos. El 134 debe enlazar la ficha de candidiasis
    mucocutánea del 122.
 2. **130, 131, 132, 136**: el bloque tropical, que es donde la app está literalmente vacía, y
