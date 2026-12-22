@@ -80,7 +80,7 @@ export const calculators = [
       if (r.especificos.length) {
         s += `<br><strong style="color:#8c3a34;">Combinación de riesgo alto presente</strong>: dos o más ítems STOP junto con ${r.especificos.join(', ')}. Esta combinación aumenta la especificidad y coloca al paciente en riesgo alto aunque la puntuación total no llegue a 5.`;
       }
-      s += '<br><strong>Esto es un cribado, no un diagnóstico.</strong> Ni confirma ni descarta: el diagnóstico exige poligrafia respiratoria o polisomnografía. Cuidado especial con la MUJER, en quien la puntuación tiende a salir más baja (no suma el ítem de sexo y refiere menos ronquido) pese a tener la enfermedad.';
+      s += '<br><strong>Esto es un cribado, no un diagnóstico.</strong> Ni confirma ni descarta: el diagnóstico exige poligrafía respiratoria o polisomnografía. Cuidado especial con la MUJER, en quien la puntuación tiende a salir más baja (no suma el ítem de sexo y refiere menos ronquido) pese a tener la enfermedad.';
       return s;
     },
     fragment: r => `STOP-BANG ${r.p}/8, riesgo ${r.riesgo.toLowerCase()}`
@@ -111,7 +111,7 @@ export const calculators = [
     format: r => {
       let s = `<strong>${r.total} de 24 puntos: somnolencia ${r.grado}.</strong> `;
       if (r.grado === 'NORMAL') {
-        s += '<span style="color:#3f6b52;">Por debajo del umbral de somnolencia diurna excesiva</span>, que se situa por encima de 10. Ojo: esto NO descarta una apnea grave. Muchos pacientes, y sobre todo muchas MUJERES, consultan por fatiga, insomnio, ánimo bajo o cefalea matutina en lugar de por somnolencia, y puntúan bajo teniendo la enfermedad.';
+        s += '<span style="color:#3f6b52;">Por debajo del umbral de somnolencia diurna excesiva</span>, que se sitúa por encima de 10. Ojo: esto NO descarta una apnea grave. Muchos pacientes, y sobre todo muchas MUJERES, consultan por fatiga, insomnio, ánimo bajo o cefalea matutina en lugar de por somnolencia, y puntúan bajo teniendo la enfermedad.';
       } else {
         s += `<span style="color:${r.grado === 'GRAVE' ? '#8c3a34' : '#8a6a1f'};">Somnolencia diurna excesiva</span>, por encima del umbral de 10. Obliga a completar el estudio del sueño y a preguntar por la conducción. Antes de atribuirla toda a la apnea hay que descartar la causa más frecuente de somnolencia, que es el SUEÑO INSUFICIENTE por hábitos, además de fármacos sedantes, alcohol, turnos, depresión y narcolepsia.`;
       }
@@ -133,7 +133,7 @@ export const calculators = [
       { name: 'horas', id: 'ap-iah-h', type: 'number', step: '0.1', label: 'Horas de sueño o de registro valido', placeholder: 'ej. 6.2', row: 'r1' },
       { name: 'prueba', id: 'ap-iah-pr', type: 'select', label: 'Prueba realizada', row: 'r2', options: [
         { v: 'psg', t: 'Polisomnografía (divide por tiempo de SUEÑO)' },
-        { v: 'pr', t: 'Poligrafia domiciliaria (divide por tiempo de REGISTRO)' }
+        { v: 'pr', t: 'Poligrafía domiciliaria (divide por tiempo de REGISTRO)' }
       ] },
       { name: 'centrales', id: 'ap-iah-ce', type: 'number', step: '1', required: false, label: 'De ellos, eventos CENTRALES (opcional)', placeholder: 'ej. 12', row: 'r2' },
       { name: 't90', id: 'ap-iah-t90', type: 'number', step: '1', required: false, label: 'Tiempo con saturación por debajo del 90% (% del registro, opcional)', placeholder: 'ej. 14', row: 'r3' },
@@ -141,7 +141,7 @@ export const calculators = [
         { v: 'si', t: 'Si: somnolencia, sueño no reparador, hipertensión, cardiopatía, ictus o fibrilación auricular' },
         { v: 'no', t: 'No: asintomático y sin comorbilidad relevante' }
       ] },
-      { type: 'note', text: 'La poligrafia domiciliaria divide los eventos por el tiempo de REGISTRO, que incluye el tiempo que el paciente estuvo despierto en la cama, de modo que su índice queda INFRAESTIMADO respecto al de la polisomnografía. Por eso una poligrafia negativa o no concluyente en un paciente sospechoso obliga a hacer polisomnografía, no a darle el alta.' }
+      { type: 'note', text: 'La poligrafía domiciliaria divide los eventos por el tiempo de REGISTRO, que incluye el tiempo que el paciente estuvo despierto en la cama, de modo que su índice queda INFRAESTIMADO respecto al de la polisomnografía. Por eso una poligrafía negativa o no concluyente en un paciente sospechoso obliga a hacer polisomnografía, no a darle el alta.' }
     ],
     compute(v) {
       if (v.eventos == null || v.horas == null) return null;
@@ -161,7 +161,7 @@ export const calculators = [
       let s = `<strong>Índice de apnea-hipopnea de ${r.iah.toFixed(1)} por hora: apnea ${r.grav}.</strong> (${r.eventos} eventos en ${r.horas} horas.) `;
       if (r.grav === 'NORMAL') {
         s += 'Por debajo de 5 no hay criterio de apnea. ';
-        if (r.pr) s += '<strong style="color:#8c3a34;">Pero se trata de una poligrafia domiciliaria, que INFRAESTIMA el índice.</strong> Si el paciente sigue siendo sospechoso por la clínica, corresponde POLISOMNOGRAFÍA y no el alta. Es uno de los errores más repetidos del tema.';
+        if (r.pr) s += '<strong style="color:#8c3a34;">Pero se trata de una poligrafía domiciliaria, que INFRAESTIMA el índice.</strong> Si el paciente sigue siendo sospechoso por la clínica, corresponde POLISOMNOGRAFÍA y no el alta. Es uno de los errores más repetidos del tema.';
         return s;
       }
       if (r.diagnostico) {
@@ -174,8 +174,8 @@ export const calculators = [
         else if (r.grav === 'MODERADA') s += 'Tratamiento: <strong>CPAP</strong> como elección; dispositivo de avance mandibular si no la tolera pese a un intento bien acompañado.';
         else s += 'Tratamiento: medidas conservadoras, <strong>dispositivo de avance mandibular</strong> o terapia posicional; la CPAP también es opción si el paciente la prefiere.';
       }
-      if (r.pr) s += '<br><span style="opacity:.8;">Al tratarse de una poligrafia domiciliaria, el índice real es probablemente MAYOR que el calculado, porque el denominador incluye tiempo despierto.</span>';
-      if (r.predominioCentral) s += `<br><strong style="color:#7a2f5c;">Predominio de eventos CENTRALES (${r.pctCentral.toFixed(0)}% del total).</strong> Esto no es apnea obstructiva: obliga a buscar la causa. Ecocardiograma para medir la fracción de eyección, revisión de OPIOIDES y valoración de ictus o lesión del tronco. Y una advertencia: si la fracción de eyección es del 45% o menos con apnea central predominante, la servoventilacion adaptativa esta CONTRAINDICADA.`;
+      if (r.pr) s += '<br><span style="opacity:.8;">Al tratarse de una poligrafía domiciliaria, el índice real es probablemente MAYOR que el calculado, porque el denominador incluye tiempo despierto.</span>';
+      if (r.predominioCentral) s += `<br><strong style="color:#7a2f5c;">Predominio de eventos CENTRALES (${r.pctCentral.toFixed(0)}% del total).</strong> Esto no es apnea obstructiva: obliga a buscar la causa. Ecocardiograma para medir la fracción de eyección, revisión de OPIOIDES y valoración de ictus o lesión del tronco. Y una advertencia: si la fracción de eyección es del 45% o menos con apnea central predominante, la servoventilación adaptativa esta CONTRAINDICADA.`;
       if (r.t90 != null && r.t90 >= 10) s += `<br><strong style="color:#8c3a34;">Carga hipóxica elevada</strong>: ${r.t90}% del registro por debajo del 90% de saturación. Si ese tiempo no se explica por los eventos, hay que pensar en HIPOVENTILACIÓN o en enfermedad pulmonar asociada, y medir el bicarbonato o hacer una gasometría diurna.`;
       return s;
     },
@@ -237,7 +237,7 @@ export const calculators = [
         default:
           return `Índice de masa corporal de ${r.imc}. Falta el dato que define el síndrome: hace falta el <strong>bicarbonato sérico</strong> como cribado o, mejor, la <strong>PaCO2 arterial con el paciente DESPIERTO</strong>. Sin uno de los dos, el diagnóstico no se puede hacer ni descartar.`;
       }
-      s += ' <strong style="color:#8c3a34;">Nunca oxígeno en solitario</strong>: corrige el número del pulsioximetro sin corregir la ventilación y puede agravar la hipercapnia.';
+      s += ' <strong style="color:#8c3a34;">Nunca oxígeno en solitario</strong>: corrige el número del pulsioxímetro sin corregir la ventilación y puede agravar la hipercapnia.';
       if (r.acidosis) s += `<br><strong style="color:#8c3a34;">Además hay ACIDOSIS (pH de ${r.ph}).</strong> No es una hipercapnia crónica compensada sino una agudización: corresponde ventilación no invasiva precoz, vigilancia del nivel de conciencia y valoración de ingreso en una unidad con capacidad de escalar.`;
       return s + cola;
     },

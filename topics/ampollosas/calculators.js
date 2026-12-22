@@ -49,7 +49,7 @@ export const calculators = [
       if (r.pistas.length) s += `<br><span style="opacity:.85;">Pesan: ${r.pistas.join(', ')}.</span>`;
       const texto = {
         vulgar: 'Con afectación de mucosas, la sospecha principal es <strong>pénfigo vulgar</strong>: pide ELISA de desmogleína 1 y 3.',
-        foliaceo: 'Sin afectación de mucosas, cabe el <strong>pénfigo foliaceo</strong>, que respeta las mucosas porque su diana es la desmogleína 1, que predomina en la piel.',
+        foliaceo: 'Sin afectación de mucosas, cabe el <strong>pénfigo foliáceo</strong>, que respeta las mucosas porque su diana es la desmogleína 1, que predomina en la piel.',
         penfigoide: 'La sospecha principal es <strong>penfigoide ampolloso</strong>: pide ELISA de BP180 y BP230.',
         herpetiforme: 'El patrón de excoriaciones simétricas con prurito desproporcionado sugiere <strong>dermatitis herpetiforme</strong>: busca depósito GRANULAR de IgA en las papilas y pide serología de celiaquía.',
         paraneoplasico: 'La mucositis grave y refractaria obliga a pensar en <strong>pénfigo PARANEOPLÁSICO</strong>: pide inmunofluorescencia indirecta sobre epitelio de vejiga de rata y busca una neoplasia hematológica.'
@@ -109,7 +109,7 @@ export const calculators = [
         s += '<br><span style="opacity:.85;">El corticoide previo atenúa o negativiza los hallazgos. Un resultado negativo en un paciente ya tratado no descarta la enfermedad.</span>';
       }
       const extra = {
-        red: 'Confirma con <strong>ELISA de desmogleína 1 y 3</strong>. El perfil separa las formas: 3 en el vulgar mucoso, 1 y 3 en el mucocutáneo, y 1 sola en el foliaceo.',
+        red: 'Confirma con <strong>ELISA de desmogleína 1 y 3</strong>. El perfil separa las formas: 3 en el vulgar mucoso, 1 y 3 en el mucocutáneo, y 1 sola en el foliáceo.',
         lineal: 'Confirma con <strong>ELISA de BP180 y BP230</strong>. Si hace falta precisar, la piel separada con sal dice si el depósito esta en el techo o en el suelo de la ampolla.',
         granular: 'Es el patrón definitorio. Pide <strong>serología de celiaquía</strong> con IgA total, y determina la glucosa-6-fosfato deshidrogenasa antes de la dapsona.'
       }[r.patron];
@@ -118,7 +118,7 @@ export const calculators = [
         s += '<br><strong style="color:#7a3a6b;">La unión a epitelio de vejiga de rata es el hallazgo más específico de PÉNFIGO PARANEOPLÁSICO.</strong> Hay que buscar la neoplasia (sobre todo linfoproliferativa) y pedir pruebas de función respiratoria por el riesgo de bronquiolitis obliterante.';
       }
       if (r.patron === 'negativo' && !r.malSitio && !r.corticoide) {
-        s += '<br><span style="opacity:.85;">Ante una ampolla subepidérmica con inmunofluorescencia y ELISA negativos, quedan la piel separada con sal y el análisis del patrón de serracion.</span>';
+        s += '<br><span style="opacity:.85;">Ante una ampolla subepidérmica con inmunofluorescencia y ELISA negativos, quedan la piel separada con sal y el análisis del patrón de serración.</span>';
       }
       return s;
     },

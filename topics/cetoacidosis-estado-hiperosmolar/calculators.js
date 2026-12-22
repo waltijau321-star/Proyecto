@@ -130,7 +130,7 @@ export const calculators = [
       { name: 'cuadro', id: 'ce-in-cuadro', type: 'select', label: 'Cuadro', options: [
         { value: '', label: 'Selecciona' },
         { value: 'cad', label: 'Cetoacidosis diabética' },
-        { value: 'ehh', label: 'Estado hiperosmolar hiperglucemico' } ], row: 'r2' },
+        { value: 'ehh', label: 'Estado hiperosmolar hiperglucémico' } ], row: 'r2' },
       { type: 'note', text: 'Regla de seguridad: con potasio menor de 3.3 mmol/L NO se inicia la insulina hasta reponerlo, porque la insulina lo desplaza al interior de la célula y puede provocar arritmia mortal y parálisis respiratoria. Insulina regular intravenosa: bolo de 0.1 U/kg seguido de 0.1 U/kg/h, o bien 0.14 U/kg/h sin bolo (equivalentes). En el estado hiperosmolar se inicia después de la reposición inicial de volumen y a 0.05 a 0.1 U/kg/h. Objetivo de descenso: 50 a 75 mg/dL/h.' }
     ],
     compute(v) {

@@ -12,7 +12,7 @@ export const meta = {
 };
 
 export const definicionText = `<p style="margin:0 0 14px;">La urticaria es una enfermedad <strong>mediada por el mastocito</strong> que se define por la aparición rápida de <strong>habones, angioedema o ambos</strong>. El habón tiene tres rasgos que hay que comprobar siempre: es una elevación central de tamaño variable rodeada de eritema reflejo, <strong>pica</strong> (a veces quema) y, sobre todo, es <strong>fugaz</strong>: la piel vuelve a su aspecto normal en menos de 24 horas. El angioedema es más profundo, afecta a dermis y tejido subcutáneo o a las mucosas, duele más de lo que pica y tarda más en resolverse, hasta 72 horas.</p>
-<p style="margin:0 0 14px;">Para el internista hay tres ideas que ordenan el tema. La primera es que <strong>el reloj clasifica</strong>: menos de seis semanas es urticaria aguda y seis semanas o más es crónica, y esa frontera cambia por completo el estudio y el pronóstico. La segunda es que <strong>el estudio de la urticaria crónica es muy corto</strong>: hemograma con fórmula y velocidad de sedimentación o proteína C reactiva, y poco más; la bateria amplia de pruebas que se pide por costumbre no encuentra nada y retrasa el tratamiento. La tercera es que <strong>hay un algoritmo y conviene respetarlo</strong>: antihistamínico de segunda generación a dosis estándar, subir hasta cuadruplicar la dosis, y después omalizumab.</p>
+<p style="margin:0 0 14px;">Para el internista hay tres ideas que ordenan el tema. La primera es que <strong>el reloj clasifica</strong>: menos de seis semanas es urticaria aguda y seis semanas o más es crónica, y esa frontera cambia por completo el estudio y el pronóstico. La segunda es que <strong>el estudio de la urticaria crónica es muy corto</strong>: hemograma con fórmula y velocidad de sedimentación o proteína C reactiva, y poco más; la batería amplia de pruebas que se pide por costumbre no encuentra nada y retrasa el tratamiento. La tercera es que <strong>hay un algoritmo y conviene respetarlo</strong>: antihistamínico de segunda generación a dosis estándar, subir hasta cuadruplicar la dosis, y después omalizumab.</p>
 <p style="margin:0 0 14px;">Y una advertencia que vale por todo el tema: si el habón <strong>dura más de 24 horas</strong> en el mismo sitio, si <strong>duele</strong> más que pica, o si al desaparecer <strong>deja púrpura o pigmentación</strong>, eso ya no es una urticaria común y hay que biopsiar buscando vasculitis urticarial.</p>`;
 
 export const bibliografia = [
@@ -30,7 +30,7 @@ export const content = {
       descompensada: 'Banderas que sacan el cuadro de la urticaria común: habón que dura MÁS DE 24 HORAS en el mismo sitio, que DUELE más de lo que pica, o que al desaparecer deja PÚRPURA o pigmentación residual, que apuntan a vasculitis urticarial y obligan a biopsiar. Fiebre, artralgias o elevación mantenida de reactantes, que orientan a un síndrome autoinflamatorio. Angioedema SIN habones y sin respuesta a antihistamínicos, que obliga a pensar en angioedema por bradicinina (hereditario o por inhibidores de la enzima convertidora). Y compromiso respiratorio, digestivo o hipotensión, que ya no es urticaria sino ANAFILAXIA y se trata con adrenalina intramuscular.'
     },
     laboratorio: [
-      { prueba: 'Urticaria AGUDA: ninguna prueba de rutina', utilidad: 'La urticaria aguda no necesita estudio. Se busca el desencadenante por la historia (infección, fármaco, alimento) y poco más. Pedir analítica y bateria de alergia a todo paciente con habones de una semana es el error más frecuente y más caro del tema.' },
+      { prueba: 'Urticaria AGUDA: ninguna prueba de rutina', utilidad: 'La urticaria aguda no necesita estudio. Se busca el desencadenante por la historia (infección, fármaco, alimento) y poco más. Pedir analítica y batería de alergia a todo paciente con habones de una semana es el error más frecuente y más caro del tema.' },
       { prueba: 'Hemograma con fórmula', utilidad: 'Es una de las DOS pruebas de rutina en la urticaria crónica. Busca eosinofilia, citopenias y datos que sugieran otra enfermedad, sobre todo infecciosa.' },
       { prueba: 'Velocidad de sedimentación o proteína C reactiva', utilidad: 'La otra prueba de rutina. Su elevación mantenida es una bandera: apunta a vasculitis urticarial, a un síndrome autoinflamatorio o a una infección subyacente, y ninguna de esas cosas se trata como una urticaria.' },
       { prueba: 'Inmunoglobulina E total y anticuerpos antitiroperoxidasa', utilidad: 'No sirven para diagnosticar. Se asocian a la probabilidad de RESPUESTA a omalizumab, pero la guía advierte de que su rendimiento diagnóstico y su valor predictivo son limitados. Se piden cuando la respuesta va a cambiar la decisión, no de rutina.' },
@@ -69,15 +69,15 @@ export const content = {
       nombre: 'Urticaria aguda: reconocerla y no sobreestudiarla',
       color: '#b05a2e',
       definicion: 'Habones, angioedema o ambos de menos de seis semanas de evolución. Es la forma más frecuente y la que más pruebas innecesarias genera.',
-      fisiopatologia: 'El mastocito cutáneo se degranula y libera histamina y otros mediadores, que producen vasodilatación, aumento de la permeabilidad capilar (el habón) y estimulación de terminaciones nerviosas (el picor). El desencadenante más frecuente en el adulto es una INFECCIÓN, normalmente virica de vía respiratoria alta; después los fármacos. La alergia alimentaria verdadera es una causa mucho menos frecuente de lo que el paciente y el médico suponen.',
+      fisiopatologia: 'El mastocito cutáneo se degranula y libera histamina y otros mediadores, que producen vasodilatación, aumento de la permeabilidad capilar (el habón) y estimulación de terminaciones nerviosas (el picor). El desencadenante más frecuente en el adulto es una INFECCIÓN, normalmente vírica de vía respiratoria alta; después los fármacos. La alergia alimentaria verdadera es una causa mucho menos frecuente de lo que el paciente y el médico suponen.',
       epidemiologia: 'La prevalencia a lo largo de la vida de la urticaria aguda se estima en torno al 20%, es decir, uno de cada cinco la tendrá alguna vez. La mayoría se resuelve en días o pocas semanas.',
-      factores_riesgo: ['Infección virica reciente de vía respiratoria alta', 'Antibióticos, sobre todo betalactámicos', 'Antiinflamatorios no esteroideos', 'Contrastes yodados', 'Picaduras de himenopteros', 'Alimentos, con menos frecuencia de la que se cree', 'Atopia previa'],
+      factores_riesgo: ['Infección vírica reciente de vía respiratoria alta', 'Antibióticos, sobre todo betalactámicos', 'Antiinflamatorios no esteroideos', 'Contrastes yodados', 'Picaduras de himenopteros', 'Alimentos, con menos frecuencia de la que se cree', 'Atopia previa'],
       clinica: 'Habones fugaces y migratorios que pican, con o sin angioedema. El paciente suele identificar un desencadenante en los días previos. Sin fiebre alta, sin artralgias y sin afectación del estado general salvo por el propio picor.',
       criterios_dx: 'CLÍNICO, por la historia y la exploración. Menos de seis semanas de evolución. No hace falta ninguna prueba de rutina.',
       laboratorio: 'Ninguno de rutina. Solo lo que la historia sugiera de forma concreta.',
       imagen: 'No se necesita.',
       complementarios: 'Fotografía de las lesiones si el paciente acude sin ellas. Revisión de la medicación de las dos semanas previas.',
-      dx_diferencial: 'Anafilaxia (que añade compromiso respiratorio, digestivo o hipotensión), exantema virico, exantema por fármacos, eritema multiforme, picaduras y dermatitis de contacto aguda.',
+      dx_diferencial: 'Anafilaxia (que añade compromiso respiratorio, digestivo o hipotensión), exantema vírico, exantema por fármacos, eritema multiforme, picaduras y dermatitis de contacto aguda.',
       tx_medico: 'Antihistamínico de SEGUNDA generación a dosis estándar durante unas semanas, retirada del desencadenante si se identifica, y explicación de que suele resolverse. Evitar antiinflamatorios no esteroideos mientras dure el brote, porque agravan la urticaria por un mecanismo distinto del alérgico.',
       tx_farmacologico: 'Bilastina, cetirizina, desloratadina, ebastina, fexofenadina, levocetirizina, loratadina, mizolastina o rupatadina. Un ciclo CORTO de corticoide oral puede plantearse en un brote intenso, pero no es parte del tratamiento de fondo ni se debe prolongar. Los antihistamínicos de PRIMERA generación se desaconsejan.',
       tx_intervencionista: 'No aplica. Si hay anafilaxia, adrenalina intramuscular en el muslo, que es otro cuadro y otro tema.',
@@ -87,7 +87,7 @@ export const content = {
       seguimiento_hospitalario: 'No suele requerir ingreso. Si el paciente esta ingresado, revisar la medicación como primera sospecha.',
       seguimiento_ambulatorio: 'Reevaluar a las seis semanas: si persiste, ya es crónica y cambia el planteamiento. Explicar las banderas rojas por escrito.',
       pronostico: 'Excelente. La mayoría se resuelve sola. Una minoría pasa a crónica.',
-      algoritmo: ['Confirmar que son habones fugaces de menos de 24 horas', 'Descartar anafilaxia: vía aérea, digestivo, tensión', 'Buscar desencadenante en la historia, sobre todo infección y fármacos', 'NO pedir bateria de pruebas', 'Antihistamínico de segunda generación a dosis estándar', 'Reevaluar a las seis semanas']
+      algoritmo: ['Confirmar que son habones fugaces de menos de 24 horas', 'Descartar anafilaxia: vía aérea, digestivo, tensión', 'Buscar desencadenante en la historia, sobre todo infección y fármacos', 'NO pedir batería de pruebas', 'Antihistamínico de segunda generación a dosis estándar', 'Reevaluar a las seis semanas']
     },
     {
       nombre: 'Urticaria crónica espontánea',
@@ -119,7 +119,7 @@ export const content = {
       definicion: 'Formas crónicas en las que los habones aparecen SIEMPRE tras el mismo estímulo físico reproducible, lo que permite confirmarlas con una prueba de provocación en la consulta.',
       fisiopatologia: 'El estímulo físico act&uacute;a de forma directa sobre el mastocito o sobre estructuras cutáneas que lo activan. En la urticaria por frío se han implicado crioaglutininas en una minoría de casos. En la colinérgica el estímulo es el aumento de la temperatura corporal y la sudoración, no el calor externo, lo que explica que se dispare con el ejercicio, la ducha caliente o una emoción intensa.',
       epidemiologia: 'El dermografismo sintomático es la más frecuente. La colinérgica predomina en adultos jóvenes. Pueden coexistir con una urticaria crónica espontánea en el mismo paciente, lo que confunde el cuadro.',
-      factores_riesgo: ['Exposición laboral o recreativa al frío', 'Ejercicio y ambientes calurosos', 'Presión mantenida por cinturones, tirantes o asientos', 'Exposición solar', 'Contacto con agua, en la rara urticaria acuagenica'],
+      factores_riesgo: ['Exposición laboral o recreativa al frío', 'Ejercicio y ambientes calurosos', 'Presión mantenida por cinturones, tirantes o asientos', 'Exposición solar', 'Contacto con agua, en la rara urticaria acuagénica'],
       clinica: 'Habones limitados a la zona estimulada y con la morfología del estímulo: lineales en el dermografismo, pequeños y numerosos en la colinérgica, en la zona expuesta en la solar y en la de frío. La por presión retardada aparece HORAS después del estímulo y es dolorosa más que pruriginosa.',
       criterios_dx: 'Historia compatible más PRUEBA DE PROVOCACIÓN positiva: cubito de hielo para el frío, dermografometro para el dermografismo, ejercicio o baño caliente para la colinérgica y luz de longitud de onda conocida para la solar.',
       laboratorio: 'El mismo estudio corto que la espontánea si hay duda. En la urticaria por frío se puede buscar crioglobulinas si el cuadro es atípico o grave.',
@@ -141,7 +141,7 @@ export const content = {
       nombre: 'Angioedema: con habones y sin habones',
       color: '#5a4a8c',
       definicion: 'Edema súbito, profundo y bien delimitado de dermis profunda, tejido subcutáneo o mucosas. La pregunta que lo ordena todo es si se acompaña de habones o no.',
-      fisiopatologia: 'Hay dos mecanismos y distinguirlos cambia el tratamiento por completo. El angioedema HISTAMINERGICO acompaña a la urticaria, responde a antihistamínicos y adrenalina, y suele cursar con habones. El angioedema por BRADICININA (hereditario por déficit o disfunción del inhibidor de C1, o adquirido por inhibidores de la enzima convertidora de angiotensina) NO responde a antihistamínicos, corticoides ni adrenalina, y necesita fármacos dirigidos contra la vía de la bradicinina.',
+      fisiopatologia: 'Hay dos mecanismos y distinguirlos cambia el tratamiento por completo. El angioedema HISTAMINÉRGICO acompaña a la urticaria, responde a antihistamínicos y adrenalina, y suele cursar con habones. El angioedema por BRADICININA (hereditario por déficit o disfunción del inhibidor de C1, o adquirido por inhibidores de la enzima convertidora de angiotensina) NO responde a antihistamínicos, corticoides ni adrenalina, y necesita fármacos dirigidos contra la vía de la bradicinina.',
       epidemiologia: 'El angioedema acompaña a los habones en una proporción importante de las urticarias crónicas. El inducido por inhibidores de la enzima convertidora puede aparecer tras años de tratamiento sin incidencias, lo que hace que se pase por alto con frecuencia.',
       factores_riesgo: ['Tratamiento con inhibidores de la enzima convertidora de angiotensina', 'Antecedente familiar de angioedema', 'Antiinflamatorios no esteroideos', 'Traumatismo o cirugía, sobre todo dental, en el hereditario', 'Estrés y cambios hormonales'],
       clinica: 'Tumefacción asimétrica de párpados, labios, lengua, manos, pies o genitales, que TENSA o duele más de lo que pica, y que tarda hasta 72 horas en resolverse. El compromiso de lengua, suelo de boca o laringe es una urgencia de vía aérea. En el hereditario son frecuentes las crisis de dolor abdominal por edema de la pared intestinal, que simulan un abdomen agudo y llevan a laparotomías innecesarias.',
@@ -150,16 +150,16 @@ export const content = {
       imagen: 'Ecografía o tomografía abdominal solo si hay dolor abdominal en el que se sospecha edema de pared intestinal.',
       complementarios: 'Escala de actividad del angioedema, porque el UAS7 no lo mide. Revisión estructurada de la medicación.',
       dx_diferencial: 'Celulitis facial, dermatitis de contacto, síndrome de la vena cava superior, edema por hipoalbuminemia, linfedema y anafilaxia.',
-      tx_medico: 'Lo primero es asegurar la VÍA AÉREA si hay afectación de lengua o laringe. Después, separar los dos mecanismos: histaminergico o por bradicinina. Y RETIRAR el inhibidor de la enzima convertidora si lo toma, sin reintroducirlo nunca.',
-      tx_farmacologico: 'Histaminergico: el mismo algoritmo de la urticaria, y adrenalina intramuscular si hay anafilaxia. Por bradicinina: NO responde a antihistamínicos, corticoides ni adrenalina; se emplean el concentrado de inhibidor de C1, el antagonista del receptor de bradicinina y los inhibidores de calicreina, según disponibilidad.',
+      tx_medico: 'Lo primero es asegurar la VÍA AÉREA si hay afectación de lengua o laringe. Después, separar los dos mecanismos: histaminérgico o por bradicinina. Y RETIRAR el inhibidor de la enzima convertidora si lo toma, sin reintroducirlo nunca.',
+      tx_farmacologico: 'Histaminérgico: el mismo algoritmo de la urticaria, y adrenalina intramuscular si hay anafilaxia. Por bradicinina: NO responde a antihistamínicos, corticoides ni adrenalina; se emplean el concentrado de inhibidor de C1, el antagonista del receptor de bradicinina y los inhibidores de calicreina, según disponibilidad.',
       tx_intervencionista: 'Intubación o vía aérea quirúrgica si hay compromiso laríngeo. Conviene anticiparse: la vía aérea se asegura ANTES de que el edema la haga imposible.',
       criterios_uci: 'Afectación de lengua, suelo de boca o laringe, estridor, disfonia o dificultad para tragar saliva.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Observación prolongada tras un episodio con afectación de vía aérea. Revisión de toda la medicación antes del alta.',
-      seguimiento_ambulatorio: 'Plan escrito de actuacion. En el hereditario, profilaxis a largo plazo y cobertura antes de procedimientos dentales o cirugía.',
+      seguimiento_ambulatorio: 'Plan escrito de actuación. En el hereditario, profilaxis a largo plazo y cobertura antes de procedimientos dentales o cirugía.',
       pronostico: 'Bueno si se identifica el mecanismo. El riesgo vital esta en el episodio laríngeo y en confundir el mecanismo por bradicinina con una alergia.',
-      algoritmo: ['Asegurar la vía aérea si hay afectación laringea', '¿Hay habones? Si los hay, es vía histaminergica', 'Revisar si toma un inhibidor de la enzima convertidora y retirarlo', 'Sin habones y sin respuesta a antihistamínico: pedir C4', 'Tratar según el mecanismo, no según el aspecto', 'Plan escrito y profilaxis si es hereditario']
+      algoritmo: ['Asegurar la vía aérea si hay afectación laríngea', '¿Hay habones? Si los hay, es vía histaminérgica', 'Revisar si toma un inhibidor de la enzima convertidora y retirarlo', 'Sin habones y sin respuesta a antihistamínico: pedir C4', 'Tratar según el mecanismo, no según el aspecto', 'Plan escrito y profilaxis si es hereditario']
     },
     {
       nombre: 'Lo que parece urticaria y no lo es',
@@ -170,7 +170,7 @@ export const content = {
       factores_riesgo: ['Enfermedad autoinmune conocida, para la vasculitis urticarial', 'Edad avanzada y prurito persistente, para el penfigoide', 'Historia familiar y episodios desde la infancia, para los autoinflamatorios', 'Fiebre recurrente con artralgias'],
       clinica: 'La pregunta que más rinde es sobre el HABÓN INDIVIDUAL, no sobre el brote: cuanto dura una lesión concreta, si pica o duele, y que deja al irse. Si dura más de 24 horas, duele y deja púrpura, hay que biopsiar. Si hay fiebre, artralgias y reactantes altos de forma mantenida, hay que pensar en autoinflamatorio. Si hay prurito intenso en un anciano con placas urticariformes persistentes, hay que pensar en penfigoide.',
       criterios_dx: 'La biopsia decide en la vasculitis urticarial (vasculitis leucocitoclástica) y en el penfigoide (inmunofluorescencia directa con depósito lineal en la unión dermoepidérmica). En los autoinflamatorios, el estudio genético.',
-      laboratorio: 'Reactantes de fase aguda, complemento (un C3 y C4 bajos apuntan a vasculitis urticarial hipocomplementemica), anticuerpos antinucleares e inmunofluorescencia si se sospecha penfigoide.',
+      laboratorio: 'Reactantes de fase aguda, complemento (un C3 y C4 bajos apuntan a vasculitis urticarial hipocomplementémica), anticuerpos antinucleares e inmunofluorescencia si se sospecha penfigoide.',
       imagen: 'Según la enfermedad de base que se sospeche.',
       complementarios: 'Biopsia CON inmunofluorescencia directa cuando la duda sea penfigoide, porque la histología sola puede no bastar en la fase preampollosa.',
       dx_diferencial: 'Urticaria crónica espontánea refractaria, que es justamente la etiqueta equivocada que suelen llevar estos pacientes.',
@@ -199,7 +199,7 @@ export const content = {
       complementarios: 'Test de control en cada visita. UAS7 cuando se quiera medir actividad de forma fina.',
       dx_diferencial: 'Ante falta de respuesta a todo el algoritmo, revisar el DIAGNÓSTICO antes de seguir escalando: vasculitis urticarial, autoinflamatorio, penfigoide o mastocitosis.',
       tx_medico: 'Retirar antiinflamatorios no esteroideos, tratar comorbilidad, y explicar que el objetivo es el control completo y que el tratamiento se mantiene mientras la enfermedad este activa.',
-      tx_farmacologico: 'Escalón 1: antihistamínico de segunda generación moderno a DOSIS ESTÁNDAR. Escalón 2: subir hasta CUADRUPLICAR esa dosis, que es preferible a mezclar moleculas distintas; por encima de cuatro veces no esta probado y no se recomienda. Escalón 3: añadir omalizumab. Con dupilumab como opción, con la ventaja de que su eficacia no depende de una inmunoglobulina E basal alta, a diferencia del omalizumab. La CICLOSPORINA queda para la enfermedad grave refractaria a todo lo autorizado, fuera de ficha técnica y por sus efectos adversos. Los antihistamínicos de PRIMERA generación se desaconsejan como primera línea por sus efectos adversos, y astemizol y terfenadina no deben usarse.',
+      tx_farmacologico: 'Escalón 1: antihistamínico de segunda generación moderno a DOSIS ESTÁNDAR. Escalón 2: subir hasta CUADRUPLICAR esa dosis, que es preferible a mezclar moléculas distintas; por encima de cuatro veces no esta probado y no se recomienda. Escalón 3: añadir omalizumab. Con dupilumab como opción, con la ventaja de que su eficacia no depende de una inmunoglobulina E basal alta, a diferencia del omalizumab. La CICLOSPORINA queda para la enfermedad grave refractaria a todo lo autorizado, fuera de ficha técnica y por sus efectos adversos. Los antihistamínicos de PRIMERA generación se desaconsejan como primera línea por sus efectos adversos, y astemizol y terfenadina no deben usarse.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'No aplica.',
       criterios_tips: 'No aplica.',
@@ -245,7 +245,7 @@ export const estigmas = [
   { nombre: 'Elevación central con eritema reflejo', descripcion: 'El habón es una pápula o placa edematosa de tamaño variable, rodeada casi siempre de un halo eritematoso. Es el rasgo morfológico.' },
   { nombre: 'Picor, a veces quemazón', descripcion: 'El habón PICA. Si lo que predomina es el dolor o el escozor, hay que dudar del diagnóstico y pensar en vasculitis urticarial.' },
   { nombre: 'Fugacidad de menos de 24 horas', descripcion: 'Es el rasgo que más rinde y el que menos se pregunta. La lesión INDIVIDUAL desaparece en menos de 24 horas sin dejar marca. Hay que preguntar por una lesión concreta, no por el brote.' },
-  { nombre: 'Migracion', descripcion: 'Los habones de hoy no están donde estaban los de ayer. Una lesión fija en el mismo sitio durante días no es un habón.' },
+  { nombre: 'Migración', descripcion: 'Los habones de hoy no están donde estaban los de ayer. Una lesión fija en el mismo sitio durante días no es un habón.' },
   { nombre: 'Dermografismo', descripcion: 'Al rascar la piel con un objeto romo aparece un habón lineal en pocos minutos. Es la prueba de provocación más sencilla y se hace en la propia consulta.' },
   { nombre: 'Púrpura residual', descripcion: 'Si al resolverse la lesión deja púrpura o una mancha pigmentada, NO es una urticaria común: es la señal de vasculitis urticarial y obliga a biopsiar.' }
 ];
@@ -307,12 +307,12 @@ export const arbol = {
   root: { title: 'URTICARIA', color: '#b05a2e', target: 'definicion' },
   branches: [
     { title: 'Aguda', sub: 'Menos de 6 semanas &middot; no se estudia', color: '#3f6b52', target: 'complicaciones' },
-    { title: 'Cronica', sub: '6 semanas o más', color: '#8c3a34', target: 'complicaciones', leaves: [
+    { title: 'Crónica', sub: '6 semanas o más', color: '#8c3a34', target: 'complicaciones', leaves: [
       { title: 'Espontanea', sub: 'Sin desencadenante &middot; estudio corto', color: '#8c3a34', target: 'complicaciones' },
       { title: 'Inducible', sub: 'Estímulo fijo &middot; prueba de provocación', color: '#3d5a73', target: 'complicaciones' }
     ] },
     { title: 'Angioedema', sub: '¿Hay habones?', color: '#5a4a8c', target: 'complicaciones', leaves: [
-      { title: 'Con habones', sub: 'Histaminergico &middot; antihistamínico', color: '#5a4a8c', target: 'complicaciones' },
+      { title: 'Con habones', sub: 'Histaminérgico &middot; antihistamínico', color: '#5a4a8c', target: 'complicaciones' },
       { title: 'Sin habones', sub: 'Bradicinina &middot; C4 y vía propia', color: '#7a4363', target: 'complicaciones' }
     ] }
   ]
@@ -352,7 +352,7 @@ export const figuras = {
           <thead><tr><th>Escalón</th><th>Que se hace</th><th>Cuando se sube</th></tr></thead>
           <tbody>
             <tr><td class="figure-org">1</td><td>Antihistamínico de <strong>segunda generación</strong> moderno a dosis estándar (bilastina, cetirizina, desloratadina, ebastina, fexofenadina, levocetirizina, loratadina, mizolastina o rupatadina)</td><td>Sin control en 2 a 4 semanas</td></tr>
-            <tr><td class="figure-org">2</td><td>Subir la dosis del mismo antihistamínico <strong>hasta cuadruplicarla</strong>. Es preferible a mezclar moleculas distintas</td><td>Sin control en 2 a 4 semanas</td></tr>
+            <tr><td class="figure-org">2</td><td>Subir la dosis del mismo antihistamínico <strong>hasta cuadruplicarla</strong>. Es preferible a mezclar moléculas distintas</td><td>Sin control en 2 a 4 semanas</td></tr>
             <tr><td class="figure-org">3</td><td>Añadir <strong>omalizumab</strong>. Dupilumab como opción, con eficacia que no depende de una IgE basal alta</td><td>Sin control pese a dosis y tiempo suficientes</td></tr>
             <tr><td class="figure-org">4</td><td><strong>Ciclosporina</strong>, solo en enfermedad grave refractaria a todo lo autorizado</td><td>Último recurso</td></tr>
           </tbody>

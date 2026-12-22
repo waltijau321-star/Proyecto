@@ -41,7 +41,7 @@ function puntosDisneaBode(m) {
 export const calculators = [
   {
     key: 'gold-abe', title: 'Grado y grupo GOLD (EPOC estable)', accent: '#2f5d6e',
-    subtitle: 'Grado espirometrico 1 a 4 y grupo A, B o E con el tratamiento inicial',
+    subtitle: 'Grado espirométrico 1 a 4 y grupo A, B o E con el tratamiento inicial',
     incompleteMsg: 'Introduce el cociente FEV1/FVC, el FEV1 en porcentaje del predicho, las exacerbaciones del último año y la disnea mMRC.',
     fields: [
       { name: 'ratio', id: 'epoc-g-ratio', type: 'number', step: '0.01', label: 'Cociente FEV1/FVC POSBRONCODILATADOR', placeholder: 'ej. 0.58', row: 'r1' },
@@ -185,7 +185,7 @@ export const calculators = [
           : 'Hay purulencia del esputo junto con aumento de la disnea o del volumen, que es la combinación que mejor identifica el origen bacteriano. ';
         s += r.pseudomonas
           ? 'Con factores de riesgo de <strong>Pseudomonas aeruginosa</strong>, cubrirla: piperacilina-tazobactam, cefepima, ceftazidima o meropenem por vía intravenosa, o ciprofloxacino oral si el estado del paciente lo permite, y enviar cultivo de esputo antes de la primera dosis. '
-          : 'Sin factores de riesgo de Pseudomonas: amoxicilina-clavulanico, un macrolido o una tetraciclina, ajustado al patrón local de resistencias. ';
+          : 'Sin factores de riesgo de Pseudomonas: amoxicilina-clavulanico, un macrólido o una tetraciclina, ajustado al patrón local de resistencias. ';
         s += 'Duración de 5 a 7 días.';
       } else {
         s += '<strong style="color:#3f6b52;">Antibiótico NO indicado por ahora.</strong> Sin purulencia del esputo y sin necesidad de ventilación, el beneficio del antibiótico no compensa el riesgo de efectos adversos y de resistencias. Tratar con broncodilatador de acción corta y corticoide sistémico, y reevaluar en 24 a 48 horas: si aparece purulencia o el paciente empeora, la conducta cambia.';
@@ -224,7 +224,7 @@ export const calculators = [
       if (r.riesgo === 'alto') {
         s += 'Requiere vigilancia estrecha, valoración precoz de ventilación no invasiva y una conversación explícita sobre el nivel de cuidados y el techo terapéutico, que en esta franja de riesgo es parte del tratamiento y no una renuncia a el. Considerar cuidados intensivos si el paciente es candidato.';
       } else if (r.riesgo === 'intermedio') {
-        s += 'Manejo hospitalario convencional con revaluacion frecuente. Vigilar la aparición de acidosis, que es el factor que más empeora el pronóstico y el que dispara la indicación de ventilación no invasiva.';
+        s += 'Manejo hospitalario convencional con revaluación frecuente. Vigilar la aparición de acidosis, que es el factor que más empeora el pronóstico y el que dispara la indicación de ventilación no invasiva.';
       } else {
         s += 'Bajo riesgo: es el grupo en el que se puede plantear alta precoz u hospitalización a domicilio si el entorno social lo permite y el paciente entiende cuando volver.';
       }

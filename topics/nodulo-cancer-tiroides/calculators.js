@@ -34,7 +34,7 @@ export const calculators = [
     subtitle: 'Cinco características ecográficas cruzadas con el tamaño del nódulo',
     incompleteMsg: 'Elige composición, ecogenicidad, forma y margen, e introduce el tamaño.',
     fields: [
-      { name: 'composicion', id: 'nct-tr-comp', type: 'select', label: 'Composicion', options: [
+      { name: 'composicion', id: 'nct-tr-comp', type: 'select', label: 'Composición', options: [
         { value: '', label: 'Selecciona' },
         { value: '0', label: 'Quístico o casi por completo quístico (0)' },
         { value: '0e', label: 'Espongiforme (0)' },
@@ -55,10 +55,10 @@ export const calculators = [
         { value: '0', label: 'Liso o mal definido (0)' },
         { value: '2', label: 'Lobulado o irregular (2)' },
         { value: '3', label: 'Extensión extratiroidea (3)' } ], row: 'r1' },
-      { type: 'note', text: 'Los focos ecogenicos que siguen SUMAN entre si: marca todos los presentes. Los artefactos en cola de cometa grandes no puntúan (son signo de benignidad, típico del coloide).' },
+      { type: 'note', text: 'Los focos ecogénicos que siguen SUMAN entre si: marca todos los presentes. Los artefactos en cola de cometa grandes no puntúan (son signo de benignidad, típico del coloide).' },
       { name: 'macrocalcio', id: 'nct-tr-macro', type: 'checkbox', label: 'Macrocalcificaciones (1)' },
       { name: 'calcioPeriferico', id: 'nct-tr-peri', type: 'checkbox', label: 'Calcificaciones periféricas en anillo (2)' },
-      { name: 'puntiformes', id: 'nct-tr-punt', type: 'checkbox', label: 'Focos ecogenicos puntiformes o microcalcificaciones (3)' },
+      { name: 'puntiformes', id: 'nct-tr-punt', type: 'checkbox', label: 'Focos ecogénicos puntiformes o microcalcificaciones (3)' },
       { name: 'tamano', id: 'nct-tr-tam', type: 'number', step: '0.1', label: 'Diámetro máximo del nódulo (cm)', placeholder: 'ej. 1.8' },
       { type: 'note', text: 'ANTES de aplicar el TI-RADS hay que tener una TSH: si esta SUPRIMIDA, el camino es la gammagrafía, y un nódulo caliente prácticamente nunca es maligno y NO se punciona. El TI-RADS tampoco sustituye a la valoración de las cadenas ganglionares cervicales: una adenopatía sospechosa cambia la conducta con independencia del nódulo. Y en un nódulo con crecimiento rápido, disfonia, fijación o adenopatías duras, la sospecha clínica manda sobre la puntuación.' }
     ],
@@ -80,8 +80,8 @@ export const calculators = [
       return { total, cat, etiqueta: c.txt, conducta, tamano: v.tamano, pComp, pEco, pForma, pMargen, pFocos, espongiforme };
     },
     format: r => {
-      if (r.invalido) return 'Revisa el tamaño del nódulo (en centimetros).';
-      let s = `<strong>${r.total} puntos: ${r.cat} (${r.etiqueta}).</strong> Desglose: composición ${r.pComp}, ecogenicidad ${r.pEco}, forma ${r.pForma}, margen ${r.pMargen}, focos ecogenicos ${r.pFocos}. Con un diámetro de ${r.tamano} cm: <strong>${r.conducta}</strong>.`;
+      if (r.invalido) return 'Revisa el tamaño del nódulo (en centímetros).';
+      let s = `<strong>${r.total} puntos: ${r.cat} (${r.etiqueta}).</strong> Desglose: composición ${r.pComp}, ecogenicidad ${r.pEco}, forma ${r.pForma}, margen ${r.pMargen}, focos ecogénicos ${r.pFocos}. Con un diámetro de ${r.tamano} cm: <strong>${r.conducta}</strong>.`;
       if (r.espongiforme) s += ' El patrón espongiforme puntúa 0 y es prácticamente sinónimo de benignidad.';
       if (r.cat === 'TR5') s += ' Seguimiento anual si no se punciona; TR4 a los 1 a 2 años y TR3 a los 2 a 3 años.';
       s += ' Recuerda: si la TSH esta suprimida, primero gammagrafía, porque un nódulo caliente no se punciona. Y valora siempre las cadenas ganglionares: una adenopatía sospechosa cambia la conducta al margen de la puntuación.';
@@ -124,7 +124,7 @@ export const calculators = [
         { value: 'indeterminada', label: 'Indeterminada: hallazgos inespecíficos o tiroglobulina limite' },
         { value: 'bioquimica', label: 'Bioquímica incompleta: tiroglobulina elevada sin lesión visible' },
         { value: 'estructural', label: 'Estructural incompleta: enfermedad visible en imagen' } ] },
-      { type: 'note', text: 'Esta clasificación predice la RECURRENCIA y se aplica al carcinoma DIFERENCIADO (papilar, folicular y oncocitico). No sirve para el medular, que se sigue con calcitonina y antígeno carcinoembrionario, ni para el anaplasico, que es estadio IV por definición. La estadificación TNM es otra cosa: predice la MORTALIDAD y usa la edad de 55 años como punto de corte. La respuesta al tratamiento reclasifica al paciente con el tiempo y ha desplazado en gran medida al riesgo inicial para decidir el objetivo de TSH y la intensidad del seguimiento.' }
+      { type: 'note', text: 'Esta clasificación predice la RECURRENCIA y se aplica al carcinoma DIFERENCIADO (papilar, folicular y oncocítico). No sirve para el medular, que se sigue con calcitonina y antígeno carcinoembrionario, ni para el anaplásico, que es estadio IV por definición. La estadificación TNM es otra cosa: predice la MORTALIDAD y usa la edad de 55 años como punto de corte. La respuesta al tratamiento reclasifica al paciente con el tiempo y ha desplazado en gran medida al riesgo inicial para decidir el objetivo de TSH y la intensidad del seguimiento.' }
     ],
     compute(v) {
       if (!v.extension || !v.histologia || !v.ganglios || !v.metastasis) return null;

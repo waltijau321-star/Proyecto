@@ -50,7 +50,7 @@ export const calculators = [
     format: r => {
       let s = `<strong>${r.control} de 4 respuestas afirmativas: asma ${r.categoria}.</strong> `;
       if (r.control === 0) s += 'Mantener el tratamiento actual y, si lleva 3 meses así, valorar bajar de escalón reduciendo del 25 al 50% de la dosis, sin retirar nunca del todo el corticoide inhalado en el adulto. ';
-      else if (r.control <= 2) s += 'Antes de subir de escalón hay que revisar cuatro cosas: que el diagnóstico sea correcto, la técnica del inhalador con el dispositivo real, la adherencia (con registros de dispensacion, no preguntando) y los factores modificables como tabaco, alérgenos, exposición laboral, obesidad, rinosinusitis y reflujo. ';
+      else if (r.control <= 2) s += 'Antes de subir de escalón hay que revisar cuatro cosas: que el diagnóstico sea correcto, la técnica del inhalador con el dispositivo real, la adherencia (con registros de dispensación, no preguntando) y los factores modificables como tabaco, alérgenos, exposición laboral, obesidad, rinosinusitis y reflujo. ';
       else s += 'Revisar diagnóstico, técnica, adherencia y comorbilidades, y después subir de escalón. Considerar un ciclo corto de corticoide oral si el deterioro es agudo, y citar a las 2 a 6 semanas para reevaluar. ';
       if (r.nRiesgos) {
         s += `<strong style="color:#8c3a34;">Riesgo futuro elevado:</strong> ${r.nRiesgos} factor${r.nRiesgos === 1 ? '' : 'es'} presente${r.nRiesgos === 1 ? '' : 's'} (${r.riesgos.join('; ')}). `;
@@ -137,7 +137,7 @@ export const calculators = [
       { type: 'note', text: 'Se miden 10 a 15 minutos después de 200 a 400 microgramos de salbutamol. Para que la prueba valga, el paciente debe llegar sin broncodilatador de acción corta en las 4 horas previas ni de larga duración en las 24 a 36 horas previas.' },
       { name: 'pefMax', id: 'asma-rev-max', type: 'number', step: '5', required: false, label: 'Flujo pico MÁXIMO del día (L/min, opcional)', placeholder: 'ej. 420', row: 'r2' },
       { name: 'pefMin', id: 'asma-rev-min', type: 'number', step: '5', required: false, label: 'Flujo pico MÍNIMO del día (L/min, opcional)', placeholder: 'ej. 340', row: 'r2' },
-      { type: 'note', text: 'El criterio diagnóstico de GINA es la MEDIA de la amplitud diurna a lo largo de al menos 2 semanas, con dos medidas diarias. Esta calculadora da la amplitud de un día: sirve para ir anotandola, no para diagnosticar con un solo dato.' }
+      { type: 'note', text: 'El criterio diagnóstico de GINA es la MEDIA de la amplitud diurna a lo largo de al menos 2 semanas, con dos medidas diarias. Esta calculadora da la amplitud de un día: sirve para ir anotándola, no para diagnosticar con un solo dato.' }
     ],
     compute(v) {
       if (v.pre == null || v.post == null) return null;

@@ -41,7 +41,7 @@ const UMBRALES_PESO = [
 export const calculators = [
   {
     key: 'imc-cintura', title: 'IMC, perímetro de cintura e índice cintura-talla', accent: '#5f7a4a',
-    subtitle: 'Clasificación antropometrica y adiposidad central',
+    subtitle: 'Clasificación antropométrica y adiposidad central',
     incompleteMsg: 'Introduce el peso y la talla, y elige el sexo.',
     fields: [
       { name: 'peso', id: 'ob-imc-peso', type: 'number', step: '0.1', label: 'Peso (kg)', placeholder: 'ej. 92', row: 'r1' },
@@ -88,7 +88,7 @@ export const calculators = [
       return { imc, clase, cint, asiatica };
     },
     format: r => {
-      if (r.invalido) return 'Revisa el peso y la talla: la talla va en centimetros.';
+      if (r.invalido) return 'Revisa el peso y la talla: la talla va en centímetros.';
       let s = `<strong>IMC ${r.imc.toFixed(1)} kg/m2: ${r.clase}</strong>.`;
       if (r.cint) {
         const c = r.cint;
@@ -97,7 +97,7 @@ export const calculators = [
       } else {
         s += ' Añade el perímetro de cintura: hace falta al menos una medida de adiposidad central para confirmar el exceso de adiposidad, salvo con un IMC mayor de 40.';
       }
-      if (r.imc >= 30 || (r.asiatica && r.imc >= 25)) s += ' Con exceso de adiposidad confirmado, el siguiente paso es determinar si es preclinica o clínica y estadificarla con el sistema de Edmonton.';
+      if (r.imc >= 30 || (r.asiatica && r.imc >= 25)) s += ' Con exceso de adiposidad confirmado, el siguiente paso es determinar si es preclínica o clínica y estadificarla con el sistema de Edmonton.';
       return s;
     },
     fragment: r => r.invalido ? 'valores no válidos' : `IMC ${r.imc.toFixed(1)} (${r.clase})${r.cint ? `, cintura-talla ${r.cint.ict.toFixed(2)}` : ''}`
@@ -126,8 +126,8 @@ export const calculators = [
         { value: '0', label: 'Sin alteración' },
         { value: '1', label: 'Síntomas leves de ansiedad o del estado de ánimo' },
         { value: '2', label: 'Trastorno establecido en tratamiento' },
-        { value: '3', label: 'Psicopatologia significativa y mal controlada' },
-        { value: '4', label: 'Psicopatologia grave e incapacitante' } ] },
+        { value: '3', label: 'Psicopatología significativa y mal controlada' },
+        { value: '4', label: 'Psicopatología grave e incapacitante' } ] },
       { name: 'funcional', id: 'ob-eo-fun', type: 'select', label: 'Limitación funcional y calidad de vida', options: [
         { value: '', label: 'Selecciona' },
         { value: '0', label: 'Ninguna' },
@@ -203,7 +203,7 @@ export const calculators = [
       { name: 'metabolica', id: 'ob-cx-met', type: 'checkbox', label: 'Enfermedad metabólica (diabetes tipo 2, hipertensión, dislipidemia, apnea del sueño, esteatohepatitis)' },
       { name: 'asiatica', id: 'ob-cx-asi', type: 'checkbox', label: 'Ascendencia asiática (umbrales más bajos)' },
       { name: 'fracaso', id: 'ob-cx-fra', type: 'checkbox', label: 'Sin respuesta duradera al tratamiento no quirúrgico bien realizado' },
-      { type: 'note', text: 'Los criterios de 2022 sustituyeron a los del panel de los NIH de 1991: la cirugía se indica desde un IMC de 35 con o sin comorbilidad, y desde 30 a 34.9 si hay enfermedad metabólica. En ascendencia asiática se considera obesidad clínica desde 27.5 y la cirugía se valora desde ese umbral. No hay limite superior de edad: la decisión se individualiza según el riesgo quirúrgico y la situación funcional.' }
+      { type: 'note', text: 'Los criterios de 2022 sustituyeron a los del panel de los NIH de 1991: la cirugía se indica desde un IMC de 35 con o sin comorbilidad, y desde 30 a 34.9 si hay enfermedad metabólica. En ascendencia asiática se considera obesidad clínica desde 27.5 y la cirugía se valora desde ese umbral. No hay límite superior de edad: la decisión se individualiza según el riesgo quirúrgico y la situación funcional.' }
     ],
     compute(v) {
       if (v.peso == null || v.talla == null) return null;
@@ -220,7 +220,7 @@ export const calculators = [
       return { imc, indicada, motivo, asiatica: v.asiatica };
     },
     format: r => {
-      if (r.invalido) return 'Revisa el peso y la talla: la talla va en centimetros.';
+      if (r.invalido) return 'Revisa el peso y la talla: la talla va en centímetros.';
       let s = `<strong>IMC ${r.imc.toFixed(1)} kg/m2. Cirugía metabólica: ${r.indicada ? 'INDICADA' : 'no indicada por ahora'}</strong> (${r.motivo}).`;
       if (r.asiatica) s += ' Se han aplicado los umbrales para ascendencia asiática.';
       if (r.indicada) s += ' Antes de operar: valoración multidisciplinar (nutrición, salud mental, anestesia), cribado de apnea del sueño y de déficits nutricionales, y compromiso explícito con la suplementación y el seguimiento de por vida.';

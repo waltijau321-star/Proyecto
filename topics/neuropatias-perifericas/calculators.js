@@ -59,13 +59,13 @@ export const calculators = [
         return s;
       }
       if (r.p === 'unnervio') {
-        s += '<strong style="color:#3d5a73;">MONONEUROPATIA.</strong> Casi siempre por atrapamiento o compresión en un punto anatómico estrecho: mediano en el túnel carpiano, cubital en el codo, radial en la canaladura humeral, peroneo en la cabeza del perone. ';
+        s += '<strong style="color:#3d5a73;">MONONEUROPATÍA.</strong> Casi siempre por atrapamiento o compresión en un punto anatómico estrecho: mediano en el túnel carpiano, cubital en el codo, radial en la canaladura humeral, peroneo en la cabeza del perone. ';
         s += 'Corresponde localizar la lesión con electroneurograma y, si esta disponible, con ecografía de nervio. Tratamiento conservador con férula y modificación de la actividad, y cirugía si hay déficit motor, atrofia o fracaso del tratamiento conservador. ';
         s += '<br><strong style="color:#8a6a1f;">Dos comprobaciones que se olvidan</strong>: buscar una causa que aumente la susceptibilidad del nervio (diabetes, hipotiroidismo, embarazo, acromegalia, amiloidosis) y, si aparecen más nervios después, replantear el diagnóstico hacia una mononeuritis múltiple.';
         return s;
       }
       if (r.p === 'proximal') {
-        s += '<strong style="color:#8a6a1f;">POLIRADICULONEUROPATIA</strong>: la afectación proximal y distal con arreflexia difusa rompe el patrón dependiente de la longitud y apunta a raíces y troncos nerviosos. ';
+        s += '<strong style="color:#8a6a1f;">POLIRADICULONEUROPATÍA</strong>: la afectación proximal y distal con arreflexia difusa rompe el patrón dependiente de la longitud y apunta a raíces y troncos nerviosos. ';
         if (r.agudo) s += `Con ${r.semanas} semanas de evolución, es un <strong style="color:#8c3a34;">SÍNDROME DE GUILLAIN-BARRÉ</strong> mientras no se demuestre lo contrario: hay que vigilar la función respiratoria y la deglución desde el primer momento e ingresar al paciente.`;
         else if (r.cronico) s += `Con ${r.semanas} semanas, la progresión supera las 8 semanas y corresponde a una <strong>forma inflamatoria CRÓNICA</strong>, que es TRATABLE con corticoides, inmunoglobulinas o plasmaféresis. Hay que confirmar los criterios de desmielinización en el electroneurograma y pedir inmunofijación en suero, que es obligada.`;
         else s += `Con ${r.semanas} semanas esta en la zona intermedia entre la forma aguda y la crónica. Hay que vigilar la evolución: si sigue progresando más allá de las 8 semanas, se comporta como forma crónica.`;
@@ -83,7 +83,7 @@ export const calculators = [
     },
     fragment: r => {
       if (r.invalido) return 'valor no valido';
-      const m = { simetrica: 'polineuropatía distal simétrica', unnervio: 'mononeuropatia (atrapamiento)', asimetrica: 'mononeuritis múltiple: URGENTE, descartar vasculitis', proximal: 'poliradiculoneuropatia' };
+      const m = { simetrica: 'polineuropatía distal simétrica', unnervio: 'mononeuropatía (atrapamiento)', asimetrica: 'mononeuritis múltiple: URGENTE, descartar vasculitis', proximal: 'poliradiculoneuropatia' };
       return m[r.p] + (r.p === 'proximal' ? (r.agudo ? ': aguda, tipo Guillain-Barré' : (r.cronico ? ': crónica' : '')) : '');
     }
   },
@@ -111,9 +111,9 @@ export const calculators = [
       if (!v.inmuno) faltan.push('electroforesis con INMUNOFIJACIÓN en suero');
       const dirigido = [];
       if (v.glucemia && !v.sobrecarga) dirigido.push('SOBRECARGA ORAL de glucosa: detecta la prediabetes, que se asocia a neuropatía y que la glucemia y la hemoglobina glucosilada normales pueden pasar por alto');
-      if (v.mielopatia) dirigido.push('COBRE y ceruloplasmina, más vitamina E: el déficit de cobre da mieloneuropatia y es una causa tratable que se olvida tras cirugía bariátrica o con suplementos de zinc');
+      if (v.mielopatia) dirigido.push('COBRE y ceruloplasmina, más vitamina E: el déficit de cobre da mieloneuropatía y es una causa tratable que se olvida tras cirugía bariátrica o con suplementos de zinc');
       if (v.familiar) dirigido.push('ESTUDIO GENÉTICO de neuropatía hereditaria: el antecedente familiar y la deformidad del pie hacen innecesario buena parte del resto del estudio');
-      if (v.seca) dirigido.push('anticuerpos anti-Ro y anti-La y valoración de síndrome de Sjogren, causa frecuente de neuropatía de fibra fina y de ganglionopatia');
+      if (v.seca) dirigido.push('anticuerpos anti-Ro y anti-La y valoración de síndrome de Sjogren, causa frecuente de neuropatía de fibra fina y de ganglionopatía');
       return { faltan, dirigido, completo: faltan.length === 0, farmacos: !!v.farmacos, enmg: !!v.enmg };
     },
     format: r => {
@@ -132,7 +132,7 @@ export const calculators = [
       if (r.dirigido.length) {
         s += `<br><strong style="color:#8a6a1f;">Ampliaciones que sugieren las pistas presentes:</strong><br>${r.dirigido.map(x => '&nbsp;· ' + x).join('<br>')}`;
       } else if (r.completo) {
-        s += '<br>Sin pistas que orienten hacia una ampliación concreta. Si el estudio completo resulta negativo, una parte de las polineuropatías se queda como criptogénica, y esa es una conclusion legitima siempre que el núcleo del estudio se haya hecho.';
+        s += '<br>Sin pistas que orienten hacia una ampliación concreta. Si el estudio completo resulta negativo, una parte de las polineuropatías se queda como criptogénica, y esa es una conclusión legitima siempre que el núcleo del estudio se haya hecho.';
       }
       return s;
     },
@@ -162,7 +162,7 @@ export const calculators = [
         { v: '6', t: 'VI · Parálisis total' }
       ] },
       { name: 'horas', id: 'np-hb-ho', type: 'number', step: '1', label: 'Horas desde el inicio', placeholder: 'ej. 30', row: 'r1' },
-      { name: 'vesiculas', id: 'np-hb-ve', type: 'checkbox', label: 'Vesiculas en el pabellon auricular o en el conducto', row: 'r2' },
+      { name: 'vesiculas', id: 'np-hb-ve', type: 'checkbox', label: 'Vesículas en el pabellon auricular o en el conducto', row: 'r2' },
       { name: 'bilateral', id: 'np-hb-bi', type: 'checkbox', label: 'Es bilateral, recurrente o hay otros pares craneales afectados', row: 'r2' },
       { name: 'lenta', id: 'np-hb-le', type: 'checkbox', label: 'Se instauro de forma progresiva en más de 3 semanas' },
       { type: 'note', text: 'La escala de House-Brackmann va de I (normal) a VI (parálisis total). Lo que decide el manejo inmediato no es tanto el grado como dos cosas: si la frente esta afectada, que separa lo periférico de lo central, y si el ojo cierra, que determina el riesgo de úlcera corneal.' }
@@ -180,7 +180,7 @@ export const calculators = [
     format: r => {
       if (r.invalido) return 'Revisa el valor: las horas de evolución deben estar entre 0 y 10000.';
       if (r.central) {
-        return '<strong style="color:#8c3a34;">La frente esta CONSERVADA: esto es una parálisis facial CENTRAL, no periférica.</strong> La musculatura de la frente recibe inervación de ambos hemisferios, de modo que una lesión supranuclear la respeta y solo cae la mitad inferior de la cara. <strong>Es un ICTUS hasta que se demuestre lo contrario</strong>: se maneja como código ictus, con neuroimagen urgente y valoración de tratamiento de reperfusión según el tiempo de evolución. Ni corticoide ni antiviral: ese no es el problema. Es la comprobacion de dos segundos que más cambia el destino del paciente en este tema.';
+        return '<strong style="color:#8c3a34;">La frente esta CONSERVADA: esto es una parálisis facial CENTRAL, no periférica.</strong> La musculatura de la frente recibe inervación de ambos hemisferios, de modo que una lesión supranuclear la respeta y solo cae la mitad inferior de la cara. <strong>Es un ICTUS hasta que se demuestre lo contrario</strong>: se maneja como código ictus, con neuroimagen urgente y valoración de tratamiento de reperfusión según el tiempo de evolución. Ni corticoide ni antiviral: ese no es el problema. Es la comprobación de dos segundos que más cambia el destino del paciente en este tema.';
       }
       let s = `<strong style="color:#8a6a1f;">Parálisis facial PERIFÉRICA. ${r.datos.t}.</strong> ${r.datos.d} `;
       s += '<br><strong>1. Corticoide: </strong>';
@@ -190,9 +190,9 @@ export const calculators = [
       if (!r.cierraOjo) s += '<strong style="color:#8c3a34;">el ojo NO cierra por completo en este grado, y ahí esta la única secuela realmente grave del cuadro.</strong> Lágrimas artificiales frecuentes durante el día, pomada lubricante y OCLUSIÓN del ojo por la noche, más gafas de sol en el exterior. Sin cierre palpebral, la cornea se deseca y se úlcera. Es lo que más se olvida al alta.';
       else s += 'el ojo cierra en este grado, pero conviene pautar lágrimas artificiales igualmente y advertir al paciente de que consulte si nota sequedad, dolor o enrojecimiento ocular.';
       if (r.vesiculas) {
-        s += '<br><strong style="color:#8c3a34;">3. Hay VESICULAS: es un síndrome de RAMSAY HUNT</strong>, por reactivación del virus varicela-zóster en el ganglio geniculado. Recupera peor que la parálisis de Bell, y aquí el ANTIVIRAL si esta claramente indicado junto con el corticoide. Explorar también la audición y el equilibrio, porque puede asociar afectación del octavo par.';
+        s += '<br><strong style="color:#8c3a34;">3. Hay VESÍCULAS: es un síndrome de RAMSAY HUNT</strong>, por reactivación del virus varicela-zóster en el ganglio geniculado. Recupera peor que la parálisis de Bell, y aquí el ANTIVIRAL si esta claramente indicado junto con el corticoide. Explorar también la audición y el equilibrio, porque puede asociar afectación del octavo par.';
       } else {
-        s += '<br><strong>3.</strong> Sin vesiculas en el pabellon ni en el conducto. Conviene mirar el conducto con otoscopio y no solo el pabellon, porque las vesiculas pueden estar solo dentro y cambian el tratamiento.';
+        s += '<br><strong>3.</strong> Sin vesículas en el pabellon ni en el conducto. Conviene mirar el conducto con otoscopio y no solo el pabellon, porque las vesículas pueden estar solo dentro y cambian el tratamiento.';
       }
       if (r.atipica) {
         s += '<br><strong style="color:#8c3a34;">Y hay datos que hacen que esto NO se comporte como una parálisis de Bell';
@@ -255,7 +255,7 @@ export const calculators = [
       if (r.cociente != null) {
         s += `<br>Cociente entre el aumento de la frecuencia y la caída de la sistólica: <strong>${r.cociente.toFixed(2)}</strong> latidos por cada mmHg. `;
         if (r.neurogenica) {
-          s += '<strong style="color:#8c3a34;">Por debajo de 0.5: apunta a origen NEUROGENICO.</strong> El arco reflejo simpático no esta compensando la caída, lo que orienta a fallo autonómico: enfermedad de Parkinson y otras sinucleinopatias, atrofia multisistémica, fallo autonómico puro, neuropatía diabética o amiloidotica. Corresponde valoración neurológica y búsqueda de otros signos disautonomicos.';
+          s += '<strong style="color:#8c3a34;">Por debajo de 0.5: apunta a origen NEUROGÉNICO.</strong> El arco reflejo simpático no esta compensando la caída, lo que orienta a fallo autonómico: enfermedad de Parkinson y otras sinucleinopatías, atrofia multisistémica, fallo autonómico puro, neuropatía diabética o amiloidótica. Corresponde valoración neurológica y búsqueda de otros signos disautonómicos.';
         } else {
           s += '<strong style="color:#3f6b52;">Por encima de 0.5: el reflejo esta compensando</strong>, lo que apunta a una causa NO neurogénica: hipovolemia, hemorragia, anemia, insuficiencia suprarrenal o, muy a menudo, un fármaco. Buscar esa causa rinde mucho más que iniciar un tratamiento sintomático.';
         }
@@ -272,7 +272,7 @@ export const calculators = [
     fragment: r => {
       if (r.invalido) return 'valores no válidos';
       if (!r.ho) return r.pots ? `sin hipotensión ortostática, aumento de ${r.dFc} lpm: valorar taquicardia postural` : 'sin criterio de hipotensión ortostática';
-      return `hipotensión ortostática, origen ${r.neurogenica ? 'neurogenico' : 'no neurogenico'}`;
+      return `hipotensión ortostática, origen ${r.neurogenica ? 'neurogenico' : 'no neurogénico'}`;
     }
   }
 ];

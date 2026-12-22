@@ -42,7 +42,7 @@ export const calculators = [
         { value: '', label: 'No medidos' },
         { value: 'pos', label: 'Positivos' },
         { value: 'neg', label: 'Negativos' } ], row: 'r2' },
-      { type: 'note', text: 'Rangos usados: TSH de 0.4 a 4.0 mUI/L y T4 libre de 0.8 a 1.8 ng/dL en el adulto no gestante, y T3 libre de 2.3 a 4.2 pg/mL. En el embarazo el limite inferior de TSH baja (0.1 en el primer trimestre por el efecto de la gonadotropina corionica) y el superior se toma en torno a 4.0; el umbral clásico de 2.5 mUI/L quedo obsoleto con la guía de la ATA de 2017. ESTOS RANGOS DEPENDEN DEL LABORATORIO: usa siempre los del tuyo, y en el embarazo los específicos del trimestre si existen. La T3 no sirve para diagnosticar hipotiroidismo, solo para caracterizar la tirotoxicosis y el síndrome del enfermo eutiroideo.' }
+      { type: 'note', text: 'Rangos usados: TSH de 0.4 a 4.0 mUI/L y T4 libre de 0.8 a 1.8 ng/dL en el adulto no gestante, y T3 libre de 2.3 a 4.2 pg/mL. En el embarazo el límite inferior de TSH baja (0.1 en el primer trimestre por el efecto de la gonadotropina coriónica) y el superior se toma en torno a 4.0; el umbral clásico de 2.5 mUI/L quedo obsoleto con la guía de la ATA de 2017. ESTOS RANGOS DEPENDEN DEL LABORATORIO: usa siempre los del tuyo, y en el embarazo los específicos del trimestre si existen. La T3 no sirve para diagnosticar hipotiroidismo, solo para caracterizar la tirotoxicosis y el síndrome del enfermo eutiroideo.' }
     ],
     compute(v) {
       if (!v.contexto || v.tsh == null || v.t4l == null) return null;
@@ -67,7 +67,7 @@ export const calculators = [
       } else if (tshAlta && t4Alta) {
         patron = 'Patrón discordante (TSH alta con T4 libre alta)';
         detalle = 'Combinación que no encaja con ningún mecanismo habitual.';
-        siguiente = 'Antes de pensar en un adenoma hipofisario secretor de TSH o en resistencia a hormonas tiroideas, descartar lo frecuente: mala adherencia con varias dosis tomadas justo antes del análisis, e interferencia del ensayo (biotina, anticuerpos heterofilos, macro-TSH). Repetir en otra plataforma.';
+        siguiente = 'Antes de pensar en un adenoma hipofisario secretor de TSH o en resistencia a hormonas tiroideas, descartar lo frecuente: mala adherencia con varias dosis tomadas justo antes del análisis, e interferencia del ensayo (biotina, anticuerpos heterófilos, macro-TSH). Repetir en otra plataforma.';
       } else if (!tshAlta && t4Baja) {
         patron = tshBaja ? 'T4 libre baja con TSH baja' : 'T4 libre baja con TSH inapropiadamente normal';
         detalle = 'La TSH no sube pese a que la T4 libre esta baja: el eje no responde como debería.';
@@ -75,7 +75,7 @@ export const calculators = [
       } else if (tshBaja && t4Alta) {
         patron = 'Tirotoxicosis';
         detalle = 'Exceso de hormona tiroidea con supresión de la TSH.';
-        siguiente = 'El siguiente paso NO es repetir el perfil, sino determinar la causa: captación gammagrafica o anticuerpos antirreceptor de TSH. Ver el tema de hipertiroidismo y tiroiditis.';
+        siguiente = 'El siguiente paso NO es repetir el perfil, sino determinar la causa: captación gammagráfica o anticuerpos antirreceptor de TSH. Ver el tema de hipertiroidismo y tiroiditis.';
       } else if (tshBaja && !t4Alta && !t4Baja) {
         patron = t3Alta ? 'Toxicosis por T3' : 'Hipertiroidismo subclínico';
         detalle = t3Alta
@@ -133,7 +133,7 @@ export const calculators = [
       } else if (e === 'anciano') {
         inicio = '12.5 a 25 microgramos al día';
         titulacion = `Subir 12.5 a 25 microgramos cada 4 a 6 semanas según tolerancia hasta acercarse a la dosis plena estimada de ${plena} microgramos al día. Si aparece angina o taquiarritmia, detener el ascenso y retroceder un escalón.`;
-        objetivo = 'TSH en el rango normal, aceptando la mitad alta o incluso el limite superior en el mayor de 70 a 80 años.';
+        objetivo = 'TSH en el rango normal, aceptando la mitad alta o incluso el límite superior en el mayor de 70 a 80 años.';
         aviso = 'Acelerar de golpe un corazón acostumbrado a la bradicardia puede desencadenar angina, infarto o una arritmia. En la cardiopatía isquémica avanzada puede ser necesario revascularizar antes de completar la sustitución.';
       } else if (e === 'subclinico') {
         const sub = Math.max(25, Math.round(v.peso * 1.0 / 12.5) * 12.5);

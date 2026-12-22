@@ -67,7 +67,7 @@ export const calculators = [
     format(r) {
       const txt = {
         'eritema-nodoso': '<strong style="color:#9c3a52;">Encaja con ERITEMA NODOSO</strong>, la paniculitis septal sin vasculitis y la más frecuente de todas. Lo que hay que hacer ahora no es tratar la piel: es buscar la causa.',
-        'paniculitis-lobulillar': '<strong style="color:#7a5a3a;">NO encaja con eritema nodoso</strong>, porque este no se úlcera ni deja atrofia. Hay que pensar en una paniculitis LOBULILLAR: lúpica, pancreática, por déficit de alfa-1-antitripsina, facticia, o la histiocitica citofagica, que en realidad es un linfoma T subcutáneo.',
+        'paniculitis-lobulillar': '<strong style="color:#7a5a3a;">NO encaja con eritema nodoso</strong>, porque este no se úlcera ni deja atrofia. Hay que pensar en una paniculitis LOBULILLAR: lúpica, pancreática, por déficit de alfa-1-antitripsina, facticia, o la histiocítica citofágica, que en realidad es un linfoma T subcutáneo.',
         'sweet': '<strong style="color:#8a5a2e;">Encaja con SÍNDROME DE SWEET</strong> si hay fiebre y neutrofilia: es la dermatosis neutrofílica febril aguda, con placas dolorosas en miembros superiores, cara y cuello.',
         'eritema-multiforme': '<strong style="color:#b05a2e;">Encaja con ERITEMA MULTIFORME</strong>. Comprueba que la diana sea PAPULAR y que todas las lesiones hayan salido en las primeras 72 horas: si son máculas y predominan en el tronco, se trata de otra enfermedad.',
         'pioderma': '<strong style="color:#8c3a34;">Encaja con PIODERMA GANGRENOSO</strong>, sobre todo si el dolor es desproporcionado y la úlcera crecio rápido desde una pápula o pústula estéril.'
@@ -103,7 +103,7 @@ export const calculators = [
       const basico = [
         'Hemograma con diferencial (puede haber leucocitosis por encima de 10.000 por mm3)',
         'VSG y proteína C reactiva',
-        'Estudio de estreptococo: cultivo faringeo, antígeno rápido y título de ANTIESTREPTOLISINA O',
+        'Estudio de estreptococo: cultivo faríngeo, antígeno rápido y título de ANTIESTREPTOLISINA O',
         'Repetir el título de antiestreptolisina O a las CUATRO SEMANAS: lo que demuestra la infección reciente es el ascenso',
         'Radiografía de tórax',
         'Estratificar el riesgo de tuberculosis en TODOS los pacientes'
@@ -145,14 +145,14 @@ export const calculators = [
       ] },
       { name: 'distribucion', id: 'er-em-dis', type: 'select', label: 'Predominio', options: [
         { value: 'acral', label: 'Acral: manos, pies, codos' },
-        { value: 'tronco', label: 'Tronco, extendiendose hacia la periferia' }
+        { value: 'tronco', label: 'Tronco, extendiéndose hacia la periferia' }
       ], row: 'em1' },
       { name: 'mucosa', id: 'er-em-muc', type: 'checkbox', label: 'Erosiones en mucosa oral, genital u ocular', row: 'em1' },
       { name: 'herpes', id: 'er-em-her', type: 'checkbox', label: 'Herpes labial o genital en las semanas previas' },
       { name: 'farmaco', id: 'er-em-fco', type: 'checkbox', label: 'Fármaco nuevo en las semanas previas' },
       { name: 'en72h', id: 'er-em-72', type: 'checkbox', label: 'Todas las lesiones aparecieron en las primeras 72 horas y son fijas' },
       { name: 'despegamiento', id: 'er-em-des', type: 'checkbox', label: 'Hay despegamiento cutáneo o signo de Nikolsky positivo' },
-      { name: 'episodios', id: 'er-em-epi', type: 'number', required: false, label: 'Episodios en el último año (dejar vacio si es el primero)', placeholder: 'ej. 7' },
+      { name: 'episodios', id: 'er-em-epi', type: 'number', required: false, label: 'Episodios en el último año (dejar vacío si es el primero)', placeholder: 'ej. 7' },
       { type: 'note', text: 'La afectación mucosa NO separa las dos enfermedades: las dos la tienen. Solo separa el eritema multiforme menor del mayor.' }
     ],
     compute(v) {
@@ -207,7 +207,7 @@ export const calculators = [
         { value: 'nd', label: 'No disponible' },
         { value: 'neutro', label: 'Infiltrado neutrofílico dérmico, sin vasculitis leucocitoclástica' },
         { value: 'vasculitis', label: 'Vasculitis leucocitoclástica' },
-        { value: 'otro', label: 'Infiltrado eosinofilico o linfocítico' }
+        { value: 'otro', label: 'Infiltrado eosinofílico o linfocítico' }
       ] },
       { name: 'farmacoHemato', id: 'er-sw-fh', type: 'checkbox', label: 'Lleva G-CSF, ATRA o un inhibidor de tirosina cinasa' },
       { name: 'citopenias', id: 'er-sw-cit', type: 'checkbox', label: 'Citopenias o formas anormales en el frotis' },
@@ -260,7 +260,7 @@ export const calculators = [
     fields: [
       { name: 'borde', id: 'er-pg-bor', type: 'select', label: 'Borde de la úlcera', options: [
         { value: '', label: 'Elegir...' },
-        { value: 'socavado', label: 'Elevado, socavado y violaceo' },
+        { value: 'socavado', label: 'Elevado, socavado y violáceo' },
         { value: 'plano', label: 'Plano o con fondo de granulación' },
         { value: 'necrotico', label: 'Necrótico o con esfacelos' }
       ] },
@@ -269,7 +269,7 @@ export const calculators = [
       { name: 'dolorDespro', id: 'er-pg-dol', type: 'checkbox', label: 'Dolor desproporcionado al tamaño' },
       { name: 'patergia', id: 'er-pg-pat', type: 'checkbox', label: 'Empeoró después de un desbridamiento, una cura o una cirugía' },
       { name: 'vascular', id: 'er-pg-vas', type: 'checkbox', label: 'Hay insuficiencia venosa o arteriopatía conocidas' },
-      { name: 'edad', id: 'er-pg-eda', type: 'number', required: false, label: 'Edad en años (dejar vacio si no se conoce)', placeholder: 'ej. 58' },
+      { name: 'edad', id: 'er-pg-eda', type: 'number', required: false, label: 'Edad en años (dejar vacío si no se conoce)', placeholder: 'ej. 58' },
       { name: 'eii', id: 'er-pg-eii', type: 'checkbox', label: 'Enfermedad inflamatoria intestinal conocida o clínica digestiva' },
       { type: 'note', text: 'El diagnóstico del pioderma es CLÍNICO. La biopsia se hace para excluir otras causas de úlcera, no para confirmarlo: la histología es inespecífica.' }
     ],
@@ -277,7 +277,7 @@ export const calculators = [
       if (!v.borde) return null;
       let pts = 0;
       const pros = [];
-      if (v.borde === 'socavado') { pts += 3; pros.push('borde elevado, socavado y violaceo'); }
+      if (v.borde === 'socavado') { pts += 3; pros.push('borde elevado, socavado y violáceo'); }
       if (v.inicioPustula) { pts += 2; pros.push('inicio como pápula o pústula estéril'); }
       if (v.rapida) { pts += 1; pros.push('crecimiento rápido'); }
       if (v.dolorDespro) { pts += 2; pros.push('dolor desproporcionado'); }
@@ -303,7 +303,7 @@ export const calculators = [
     format(r) {
       const txt = {
         'probable': '<strong style="color:#8c3a34;">El perfil es compatible con PIODERMA GANGRENOSO.</strong> El subtipo ulcerativo supone alrededor del 85% de los casos.',
-        'posible': '<strong style="color:#8a6a1f;">Perfil POSIBLE de pioderma gangrenoso.</strong> Los rasgos que más discriminan son el borde socavado violaceo, la patergia y el dolor desproporcionado.',
+        'posible': '<strong style="color:#8a6a1f;">Perfil POSIBLE de pioderma gangrenoso.</strong> Los rasgos que más discriminan son el borde socavado violáceo, la patergia y el dolor desproporcionado.',
         'poco': '<strong style="color:#8a6a1f;">El perfil no apoya un pioderma.</strong> Una úlcera de miembro inferior tiene explicaciones mucho más frecuentes, y todas se tratan de otra forma.'
       }[r.perfil];
       let s = txt;

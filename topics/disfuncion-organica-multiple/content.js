@@ -54,7 +54,7 @@ const cascadaHtml = `
     </div>
     <div style="display:grid;grid-template-columns:96px 1fr;gap:6px;align-items:stretch;">
       <div style="background:#3f6b5222;border:1px solid #3f6b52;border-radius:7px;padding:5px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:#3f6b52;">LA CÉLULA</div>
-      <div style="border:1px solid var(--line);border-radius:7px;padding:5px 9px;color:var(--ink-dim);">Disfunción mitocondrial y descenso del consumo de oxígeno. Se ha propuesto que parte de la disfunción es una <strong style="color:#3f6b52;">ADAPTACIÓN</strong> metabólica, algo parecido a una hibernacion celular, y eso explicaría por que los órganos se recuperan casi sin cicatriz si el paciente sobrevive.</div>
+      <div style="border:1px solid var(--line);border-radius:7px;padding:5px 9px;color:var(--ink-dim);">Disfunción mitocondrial y descenso del consumo de oxígeno. Se ha propuesto que parte de la disfunción es una <strong style="color:#3f6b52;">ADAPTACIÓN</strong> metabólica, algo parecido a una hibernación celular, y eso explicaría por que los órganos se recuperan casi sin cicatriz si el paciente sobrevive.</div>
     </div>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
@@ -151,7 +151,7 @@ const escalasHtml = `
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
     <div style="border:1px solid #3d5a73;border-radius:8px;padding:5px 8px;color:var(--ink-dim);">
-      <strong style="color:#3d5a73;">Estático frente a dinámico.</strong> APACHE II es una foto del INGRESO y no se repite. SOFA es una pelicula: se calcula cada día y lo que más informa es la <strong>TENDENCIA</strong>. Un SOFA de 8 que baja y uno de 8 que sube no son el mismo paciente.
+      <strong style="color:#3d5a73;">Estático frente a dinámico.</strong> APACHE II es una foto del INGRESO y no se repite. SOFA es una película: se calcula cada día y lo que más informa es la <strong>TENDENCIA</strong>. Un SOFA de 8 que baja y uno de 8 que sube no son el mismo paciente.
     </div>
     <div style="border:1px solid #6b4a8c;border-radius:8px;padding:5px 8px;color:var(--ink-dim);">
       <strong style="color:#6b4a8c;">Lo que ninguna escala hace.</strong> Ninguna sustituye a mirar al paciente, ninguna decide un ingreso o una limitación por si sola, y ninguna esta validada para predecir el desenlace de un individuo. Su valor es ordenar, comunicar y comparar.
@@ -200,7 +200,7 @@ export const content = {
     clinica: {
       tituloA: 'Disfunción incipiente',
       tituloB: 'Falla establecida',
-      compensada: 'El paciente todavía compensa y los signos son sutiles: taquipnea (que es el parámetro que antes se altera y el que peor se registra), taquicardia, tensión arterial en el limite bajo de lo habitual PARA ESE paciente, oliguria incipiente, inquietud o desorientación leve, relleno capilar enlentecido y piel moteada. La analítica puede mostrar solo un lactato ligeramente elevado y un descenso de plaquetas. Es la fase en la que una escala de alerta precoz rinde de verdad, y también la fase en la que un paciente en planta se deteriora durante horas sin que nadie sume los datos.',
+      compensada: 'El paciente todavía compensa y los signos son sutiles: taquipnea (que es el parámetro que antes se altera y el que peor se registra), taquicardia, tensión arterial en el límite bajo de lo habitual PARA ESE paciente, oliguria incipiente, inquietud o desorientación leve, relleno capilar enlentecido y piel moteada. La analítica puede mostrar solo un lactato ligeramente elevado y un descenso de plaquetas. Es la fase en la que una escala de alerta precoz rinde de verdad, y también la fase en la que un paciente en planta se deteriora durante horas sin que nadie sume los datos.',
       descompensada: 'Disfunción establecida de dos o más órganos: hipoxemia con necesidad de soporte respiratorio, hipotensión dependiente de vasoactivos, oliguria o anuria con ascenso de creatinina, alteración del nivel de conciencia, ictericia y trombocitopenia con o sin sangrado. Aparecen además la acidosis metabólica con lactato elevado, la hiperglucemia de estrés y el balance hídrico marcadamente positivo. En esta fase el número de órganos afectados y, sobre todo, la PERSISTENCIA de la disfunción a lo largo de los días son los que marcan el pronóstico.'
     },
     laboratorio: [
@@ -223,7 +223,7 @@ export const content = {
     ],
     imagen: [
       { modalidad: 'Radiografía de tórax', hallazgos: 'Valora infiltrados, congestión, derrame y la posición de los dispositivos. Es la prueba más repetida en el paciente crítico y con frecuencia la peor mirada: conviene compararla con la previa y no leerla aislada.' },
-      { modalidad: 'Ecografía clínica multiorgano', hallazgos: 'Corazón, pulmón, vena cava, abdomen y accesos vasculares. Permite orientar el tipo de choque, detectar un foco abdominal, valorar la respuesta a volumen y guiar procedimientos, todo a pie de cama y sin trasladar al paciente.' },
+      { modalidad: 'Ecografía clínica multiórgano', hallazgos: 'Corazón, pulmón, vena cava, abdomen y accesos vasculares. Permite orientar el tipo de choque, detectar un foco abdominal, valorar la respuesta a volumen y guiar procedimientos, todo a pie de cama y sin trasladar al paciente.' },
       { modalidad: 'Tomografía dirigida a la búsqueda del foco', hallazgos: 'Cuando el foco no aparece y el paciente no mejora. El traslado de un paciente inestable tiene riesgo, pero un foco no drenado tiene más: la decisión se toma pensando en si el resultado va a cambiar la conducta.' },
       { modalidad: 'Imagen de control de dispositivos y accesos', hallazgos: 'Catéteres, sondas y drenajes son a la vez tratamiento y puerta de entrada de infección. Revisar a diario si cada uno sigue siendo necesario es una de las intervenciones más rentables y menos glamurosas del manejo.' }
     ]
@@ -244,13 +244,13 @@ export const content = {
       nombre: 'Síndrome de disfunción orgánica múltiple',
       color: '#5a4a8c',
       definicion: 'Alteración aguda y potencialmente reversible de la función de dos o más órganos en un paciente crítico, de tal magnitud que la homeostasis no puede mantenerse sin intervención.',
-      fisiopatologia: 'Un insulto suficientemente intenso desencadena una respuesta inmunitaria DESREGULADA, con componentes proinflamatorio y antiinflamatorio simultáneos. Esa respuesta daña el glucocalix y el endotelio, aumenta la permeabilidad, produce edema intersticial y microtrombosis, y altera la MICROCIRCULACIÓN: el flujo global puede ser normal y el tejido seguir hipoperfundido, que es la razón por la que una tensión arterial correcta no garantiza perfusión. A nivel celular hay disfunción mitocondrial con descenso del consumo de oxígeno, y se ha propuesto que parte de esa disfunción es una ADAPTACIÓN metabólica, algo parecido a una hibernacion, lo que explicaría que los órganos se recuperen casi sin cicatriz en quienes sobreviven. Sobre ese terreno actúa el SEGUNDO GOLPE, con frecuencia iatrogénico.',
+      fisiopatologia: 'Un insulto suficientemente intenso desencadena una respuesta inmunitaria DESREGULADA, con componentes proinflamatorio y antiinflamatorio simultáneos. Esa respuesta daña el glucocalix y el endotelio, aumenta la permeabilidad, produce edema intersticial y microtrombosis, y altera la MICROCIRCULACIÓN: el flujo global puede ser normal y el tejido seguir hipoperfundido, que es la razón por la que una tensión arterial correcta no garantiza perfusión. A nivel celular hay disfunción mitocondrial con descenso del consumo de oxígeno, y se ha propuesto que parte de esa disfunción es una ADAPTACIÓN metabólica, algo parecido a una hibernación, lo que explicaría que los órganos se recuperen casi sin cicatriz en quienes sobreviven. Sobre ese terreno actúa el SEGUNDO GOLPE, con frecuencia iatrogénico.',
       epidemiologia: 'Es la principal causa de muerte en las unidades de cuidados intensivos. La mortalidad aumenta de forma escalonada con el número de órganos disfuncionantes y, sobre todo, con la PERSISTENCIA de la disfunción más allá de los primeros días. Muchos supervivientes quedan con secuelas físicas, cognitivas y afectivas prolongadas.',
       factores_riesgo: ['Edad avanzada', 'Comorbilidad y fragilidad previas', 'Gravedad del insulto inicial', 'Retraso en el control del foco', 'Retraso en el antibiótico en la sepsis', 'Sobrecarga de fluidos y balance positivo acumulado', 'Ventilación con volúmenes o presiones altos', 'Sedación profunda e inmovilidad prolongada', 'Transfusión no indicada', 'Fármacos nefrotóxicos evitables', 'Hiperglucemia mal controlada', 'Infección asociada a dispositivos'],
-      clinica: 'Al principio, signos sutiles: TAQUIPNEA (el parámetro que antes se altera y el que peor se registra), taquicardia, tensión en el limite bajo para ese paciente, oliguria incipiente, inquietud, relleno capilar lento y piel moteada. Después, disfunción establecida de dos o más órganos con hipoxemia, hipotensión dependiente de vasoactivos, oliguria, alteración de la conciencia, ictericia y trombocitopenia.',
-      criterios_dx: 'No hay un criterio dicotomico: es un continuo que se cuantifica con escalas, y en la práctica se define como una puntuación SOFA elevada o en ascenso en dos o más sistemas. Ver las Figuras 1 y 2 de Definición.',
+      clinica: 'Al principio, signos sutiles: TAQUIPNEA (el parámetro que antes se altera y el que peor se registra), taquicardia, tensión en el límite bajo para ese paciente, oliguria incipiente, inquietud, relleno capilar lento y piel moteada. Después, disfunción establecida de dos o más órganos con hipoxemia, hipotensión dependiente de vasoactivos, oliguria, alteración de la conciencia, ictericia y trombocitopenia.',
+      criterios_dx: 'No hay un criterio dicotómico: es un continuo que se cuantifica con escalas, y en la práctica se define como una puntuación SOFA elevada o en ascenso en dos o más sistemas. Ver las Figuras 1 y 2 de Definición.',
       laboratorio: 'LACTATO y su aclaramiento. Gasometría con PaO2 y FiO2. Creatinina y DIURESIS HORARIA, que se altera antes. Bilirrubina. Plaquetas y coagulación. Hemocultivos y cultivos del foco. Analítica general con balance hídrico acumulado bien registrado.',
-      imagen: 'Radiografía de tórax comparada con la previa. ECOGRAFÍA CLÍNICA multiorgano a pie de cama, que orienta el tipo de choque y busca focos. Tomografía dirigida cuando el foco no aparece y el paciente no mejora.',
+      imagen: 'Radiografía de tórax comparada con la previa. ECOGRAFÍA CLÍNICA multiórgano a pie de cama, que orienta el tipo de choque y busca focos. Tomografía dirigida cuando el foco no aparece y el paciente no mejora.',
       complementarios: 'Calculo diario de la escala SOFA para seguir la TENDENCIA. Revisión diaria de la necesidad de cada catéter, sonda y drenaje. Registro del balance hídrico y del peso.',
       dx_diferencial: 'Descompensación de una insuficiencia orgánica CRÓNICA, que no es lo mismo y tiene otro pronóstico; intoxicación; síndrome neuroléptico maligno e hipertermia maligna; crisis suprarrenal; tormenta tiroidea; síndrome hemofagocítico, que se parece mucho y se pasa por alto; y síndrome de liberación de citocinas.',
       tx_medico: 'CONTROL DEL FOCO, que es lo único que detiene la cascada. Soporte de órganos con la menor agresividad posible. Reanimación guiada por objetivos y sin sobrecarga. Ventilación protectora. Sedación ligera y movilización precoz. Nutrición enteral cuando sea posible. Control de la glucemia y profilaxis de trombosis.',
@@ -318,7 +318,7 @@ export const content = {
       definicion: 'Conjunto de herramientas y sistemas que buscan identificar al paciente que se esta deteriorando ANTES de que la disfunción orgánica se establezca, sobre todo fuera de la unidad de críticos.',
       fisiopatologia: 'El deterioro fisiológico no es brusco: precede en HORAS a la parada cardiaca y a la necesidad de ingreso en críticos. En esa ventana las constantes vitales ya se han alterado, y de todas ellas la FRECUENCIA RESPIRATORIA es la que antes cambia, porque el aumento de la ventilación es la primera compensación tanto de la hipoxemia como de la acidosis metabólica. La paradoja es que es también el parámetro peor medido y peor registrado en planta, muchas veces anotado de memoria.',
       epidemiologia: 'Los sistemas de alerta precoz se han extendido por todo el mundo. La guía de sepsis de 2026 recomienda de forma FUERTE, con certeza moderada, usar NEWS, NEWS2, MEWS o SIRS por encima de qSOFA como herramienta única de cribado en el paciente hospitalizado, porque las escalas de alerta precoz han demostrado ser más sensibles.',
-      factores_riesgo: ['Constantes tomadas de forma incompleta o anotadas de memoria', 'Frecuencia respiratoria no contada realmente', 'Puntuación registrada sin que nadie acuda', 'Ausencia de un equipo de respuesta rápida', 'Uso de qSOFA como cribado único', 'Fatiga de alarmas con demasiados falsos positivos', 'Turnos con poca dotacion', 'Barreras jerárquicas para escalar un aviso', 'Paciente con oxígeno crónico mal clasificado en la escala', 'Traslados y cambios de turno, que fragmentan la vigilancia'],
+      factores_riesgo: ['Constantes tomadas de forma incompleta o anotadas de memoria', 'Frecuencia respiratoria no contada realmente', 'Puntuación registrada sin que nadie acuda', 'Ausencia de un equipo de respuesta rápida', 'Uso de qSOFA como cribado único', 'Fatiga de alarmas con demasiados falsos positivos', 'Turnos con poca dotación', 'Barreras jerárquicas para escalar un aviso', 'Paciente con oxígeno crónico mal clasificado en la escala', 'Traslados y cambios de turno, que fragmentan la vigilancia'],
       clinica: 'Taquipnea, taquicardia, hipotensión relativa, descenso de la saturación, necesidad creciente de oxígeno, alteración del nivel de conciencia, oliguria y fiebre o hipotermia. Ninguno de estos signos es específico, y ese es justamente el motivo de sumarlos en una puntuación.',
       criterios_dx: 'NEWS2 suma de 0 a 20 con siete parámetros. qSOFA es positivo con 2 o más de sus tres criterios. Ver la Figura 3 de Definición.',
       laboratorio: 'Ninguno es necesario para cribar, y esa es su ventaja: se hace con constantes de cabecera. El laboratorio viene después, cuando la puntuación obliga a valorar al paciente.',
@@ -348,7 +348,7 @@ export const content = {
       laboratorio: 'Gasometría, ionograma, creatinina, hematocrito y leucocitos. Todo del primer día.',
       imagen: 'No forma parte de la escala.',
       complementarios: 'Registro estructurado de las variables. En la práctica, la mayoría de las unidades lo calculan de forma automática desde la historia electrónica, lo que reduce el error pero no elimina la necesidad de saber que mide.',
-      dx_diferencial: 'Frente a SOFA: APACHE II es una FOTO del ingreso y no se repite; SOFA es una PELICULA que se calcula cada día. Confundir sus usos es el error conceptual más frecuente de este apartado.',
+      dx_diferencial: 'Frente a SOFA: APACHE II es una FOTO del ingreso y no se repite; SOFA es una PELÍCULA que se calcula cada día. Confundir sus usos es el error conceptual más frecuente de este apartado.',
       tx_medico: 'No aplica: es un instrumento de medida.',
       tx_farmacologico: 'No aplica.',
       tx_intervencionista: 'No aplica.',
@@ -365,7 +365,7 @@ export const content = {
       color: '#7a3f2e',
       definicion: 'Estrategia de tratamiento del paciente con falla orgánica múltiple, basada en tratar la causa, sostener los órganos con la menor agresividad posible y decidir de forma explícita hasta donde se llega.',
       fisiopatologia: 'No existe un tratamiento del síndrome en si: todos los ensayos de moduladores de la respuesta inflamatoria han fracasado. Lo que si funciona es actuar sobre los dos extremos de la cascada: eliminar el ESTÍMULO (control del foco) y evitar que el soporte se convierta en un SEGUNDO GOLPE. De ahí que casi todas las intervenciones que han demostrado beneficio en el paciente crítico sean, en realidad, formas de hacer menos daño: volúmenes corrientes bajos, menos fluidos, menos sedación, menos transfusión, menos días de catéter.',
-      epidemiologia: 'La mortalidad de las unidades de críticos ha bajado en las últimas décadas sin que haya aparecido ningún fármaco específico, lo que apoya que la mejora viene de la organizacion, de la prevención de la iatrogenia y del control precoz del foco.',
+      epidemiologia: 'La mortalidad de las unidades de críticos ha bajado en las últimas décadas sin que haya aparecido ningún fármaco específico, lo que apoya que la mejora viene de la organización, de la prevención de la iatrogenia y del control precoz del foco.',
       factores_riesgo: ['Foco no controlado o controlado tarde', 'Balance hídrico positivo acumulado', 'Ventilación con volúmenes o presiones altos', 'Sedación profunda prolongada', 'Inmovilidad', 'Transfusión sin indicación', 'Nefrotóxicos evitables', 'Dispositivos mantenidos más de lo necesario', 'Ausencia de objetivos de tratamiento definidos', 'Conversación sobre adecuación pospuesta hasta que el paciente ya no puede participar'],
       clinica: 'La valoración diaria se organiza por sistemas y con una pregunta por cada uno: que soporte necesita hoy, cuanto se puede reducir y que hay que retirar. Esa revisión sistemática es lo que evita que el soporte se perpetue por inercia.',
       criterios_dx: 'No aplica: es la fase de manejo.',
@@ -381,7 +381,7 @@ export const content = {
       criterios_trasplante: 'No aplica en la fase aguda.',
       seguimiento_hospitalario: 'Revisión diaria por sistemas con objetivos escritos. Reuniones periódicas con la familia, no solo cuando hay malas noticias. Y una decisión explícita, revisada y anotada sobre el nivel de esfuerzo terapéutico.',
       seguimiento_ambulatorio: 'Seguimiento estructurado de las secuelas físicas, cognitivas y afectivas de los supervivientes, que existe en muy pocos sitios y que los pacientes agradecen enormemente.',
-      pronostico: 'Mejora con el control precoz del foco, con la prevención de la iatrogenia y con una organizacion que permita detectar pronto al que empeora. Ningún fármaco ha demostrado modificar el síndrome por sí mismo.',
+      pronostico: 'Mejora con el control precoz del foco, con la prevención de la iatrogenia y con una organización que permita detectar pronto al que empeora. Ningún fármaco ha demostrado modificar el síndrome por sí mismo.',
       algoritmo: ['Controlar el FOCO cuanto antes', 'Revisar cada día, sistema por sistema, que soporte se puede reducir', 'Ventilar de forma protectora', 'Pasar de reanimar a despejar: buscar el balance negativo cuando toque', 'Sedar de forma ligera y movilizar pronto', 'Nutrir por vía enteral cuando sea posible', 'Retirar dispositivos y fármacos innecesarios', 'Calcular la escala SOFA y mirar la tendencia', 'Definir por escrito el nivel de cuidados acordado', 'Hablar con el paciente y la familia PRONTO, no solo al final']
     }
   ],
@@ -413,7 +413,7 @@ export const compCites = {
 export const estigmasTitulo = 'Signos y datos que hay que saber leer';
 export const estigmas = [
   { s: 'Taquipnea', p: 'Lo primero que se altera', photo: null, desc: 'Es el signo más precoz del deterioro y el peor registrado de todos: se anota de memoria con más frecuencia de la que se cuenta. Un aumento de la frecuencia respiratoria precede en horas al colapso y es el parámetro que más pesa en las escalas de alerta.' },
-  { s: 'Piel moteada y relleno capilar lento', p: 'Hipoperfusión periférica', photo: null, desc: 'Signos de cabecera, gratuitos y con valor pronóstico demostrado. Persisten cuando la tensión arterial ya se ha normalizado, lo que recuerda que la macrocirculacion y la microcirculación no van de la mano.' },
+  { s: 'Piel moteada y relleno capilar lento', p: 'Hipoperfusión periférica', photo: null, desc: 'Signos de cabecera, gratuitos y con valor pronóstico demostrado. Persisten cuando la tensión arterial ya se ha normalizado, lo que recuerda que la macrocirculación y la microcirculación no van de la mano.' },
   { s: 'Tensión arterial normal con lactato alto', p: 'No hay perfusión', photo: null, desc: 'La alteración de la microcirculación explica que el tejido siga hipoperfundido con un flujo global correcto. Por eso el objetivo de la reanimación no es un número de tensión sino signos de perfusión y aclaramiento del lactato.' },
   { s: 'Lactato que no baja', p: 'Peor que un lactato alto', photo: null, desc: 'El valor pronóstico esta en el ACLARAMIENTO, no en la cifra inicial. Un lactato que no desciende con la reanimación obliga a replantear el foco, el volumen y el soporte, no a repetir la misma medida.' },
   { s: 'Oliguria antes que creatinina alta', p: 'La diuresis avisa antes', photo: null, desc: 'La creatinina necesita días para reflejar la caída del filtrado. Vigilar solo la creatinina retrasa el diagnóstico de lesión renal aguda, y por eso la diuresis horaria puntúa en las escalas de disfunción.' },
@@ -458,19 +458,19 @@ export const categories = [
 export const arbol = {
   root: { title: 'PACIENTE CRÍTICO CON DISFUNCIÓN DE ÓRGANOS', color: '#5a4a8c', target: 'definicion' },
   branches: [
-    { title: 'COMO SE LLEGA', sub: 'Insulto, respuesta, microcirculación', color: '#5a4a8c', target: 'complicaciones', leaves: [
+    { title: 'CÓMO SE LLEGA', sub: 'Insulto, respuesta, microcirculación', color: '#5a4a8c', target: 'complicaciones', leaves: [
       { title: 'Respuesta desregulada', sub: 'Inflama y a la vez inmunodeprime', color: '#8a6a1f', target: 'complicaciones' },
-      { title: 'Microcirculacion', sub: 'Tensión normal no es perfusión', color: '#3d5a73', target: 'diagnostico' },
+      { title: 'Microcirculación', sub: 'Tensión normal no es perfusión', color: '#3d5a73', target: 'diagnostico' },
       { title: 'Es REVERSIBLE', sub: 'Los órganos se recuperan', color: '#3f6b52', target: 'complicaciones' },
       { title: 'El segundo golpe', sub: 'Casi siempre iatrogénico', color: '#8c3a34', target: 'complicaciones' }
     ] },
-    { title: 'COMO SE MIDE', sub: 'Tres preguntas, tres escalas', color: '#8c3a34', target: 'clasificacion', leaves: [
+    { title: 'CÓMO SE MIDE', sub: 'Tres preguntas, tres escalas', color: '#8c3a34', target: 'clasificacion', leaves: [
       { title: 'Cribar', sub: 'NEWS2, no qSOFA solo', color: '#3f6b52', target: 'clasificacion' },
       { title: 'Definir', sub: 'SOFA: 2 puntos es sepsis', color: '#3d5a73', target: 'clasificacion' },
       { title: 'SOFA-2', sub: 'Actualizada en 2025', color: '#8c3a34', target: 'complicaciones' },
       { title: 'Pronosticar', sub: 'APACHE II: poblaciones', color: '#8a6a1f', target: 'complicaciones' }
     ] },
-    { title: 'QUE SE HACE', sub: 'Causa, soporte y decisiones', color: '#7a3f2e', target: 'complicaciones', leaves: [
+    { title: 'QUÉ SE HACE', sub: 'Causa, soporte y decisiones', color: '#7a3f2e', target: 'complicaciones', leaves: [
       { title: 'Controlar el foco', sub: 'Lo único que detiene todo', color: '#8c3a34', target: 'complicaciones' },
       { title: 'Hacer menos daño', sub: 'Menos volumen y sedación', color: '#3f6b52', target: 'seguimiento' },
       { title: 'Mirar la tendencia', sub: 'No el valor aislado', color: '#3d5a73', target: 'clasificacion' },

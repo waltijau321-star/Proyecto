@@ -38,26 +38,26 @@ export const calculators = [
 
       { type: 'note', text: '<strong>Cabeza y cuello</strong> (peso 0.1)' },
       num04('Eritema', 'ps-cab-e', 'cab_e', 'c1'),
-      num04('Induracion', 'ps-cab-i', 'cab_i', 'c1'),
-      num04('Descamacion', 'ps-cab-d', 'cab_d', 'c2'),
+      num04('Induración', 'ps-cab-i', 'cab_i', 'c1'),
+      num04('Descamación', 'ps-cab-d', 'cab_d', 'c2'),
       areaSel('Superficie de la cabeza afectada', 'ps-cab-a', 'cab_a', 'c2'),
 
       { type: 'note', text: '<strong>Tronco</strong> (peso 0.3)' },
       num04('Eritema', 'ps-tro-e', 'tro_e', 't1'),
-      num04('Induracion', 'ps-tro-i', 'tro_i', 't1'),
-      num04('Descamacion', 'ps-tro-d', 'tro_d', 't2'),
+      num04('Induración', 'ps-tro-i', 'tro_i', 't1'),
+      num04('Descamación', 'ps-tro-d', 'tro_d', 't2'),
       areaSel('Superficie del tronco afectada', 'ps-tro-a', 'tro_a', 't2'),
 
       { type: 'note', text: '<strong>Miembros superiores</strong> (peso 0.2)' },
       num04('Eritema', 'ps-sup-e', 'sup_e', 's1'),
-      num04('Induracion', 'ps-sup-i', 'sup_i', 's1'),
-      num04('Descamacion', 'ps-sup-d', 'sup_d', 's2'),
+      num04('Induración', 'ps-sup-i', 'sup_i', 's1'),
+      num04('Descamación', 'ps-sup-d', 'sup_d', 's2'),
       areaSel('Superficie de los brazos afectada', 'ps-sup-a', 'sup_a', 's2'),
 
       { type: 'note', text: '<strong>Miembros inferiores</strong> (peso 0.4)' },
       num04('Eritema', 'ps-inf-e', 'inf_e', 'i1'),
-      num04('Induracion', 'ps-inf-i', 'inf_i', 'i1'),
-      num04('Descamacion', 'ps-inf-d', 'inf_d', 'i2'),
+      num04('Induración', 'ps-inf-i', 'inf_i', 'i1'),
+      num04('Descamación', 'ps-inf-d', 'inf_d', 'i2'),
       areaSel('Superficie de las piernas afectada', 'ps-inf-a', 'inf_a', 'i2')
     ],
     compute(v) {

@@ -39,7 +39,7 @@ export const calculators = [
       if (r.tope) s += '<br><span style="opacity:.85;">La suma superaba el 100%: revisa que no se cuente dos veces la misma zona.</span>';
       if (r.cat === 'reanimacion') s += '<br><strong>Por encima del 20%:</strong> en general requiere reanimación con líquidos; y el espesor parcial de más del 10% ya es criterio de traslado.';
       else if (r.cat === 'traslado') s += '<br><strong>Entre el 10% y el 20%:</strong> el espesor parcial de más del 10% es criterio de traslado a un centro de quemados.';
-      else s += '<br>Por debajo del 10%: puede ser una quemadura menor si no hay zonas especiales, tercer grado, inhalacion u otros criterios.';
+      else s += '<br>Por debajo del 10%: puede ser una quemadura menor si no hay zonas especiales, tercer grado, inhalación u otros criterios.';
       if (r.nino) s += '<br><strong style="color:#8c3a34;">En el niño la regla de los nueves es inexacta:</strong> la cabeza es proporcionalmente mayor y las extremidades menores. Usa los diagramas de Lund y Browder.';
       s += '<br><span style="opacity:.75;">Las superficiales (primer grado) no se cuentan. Las estimaciones previas al traslado son a menudo inexactas, incluso por expertos.</span>';
       return s;
@@ -96,7 +96,7 @@ export const calculators = [
       s += `<br><strong>Diuresis objetivo:</strong> ${r.diuresis}.`;
       if (r.nino30) s += '<br><span style="opacity:.85;">En el niño de menos de 30 kg, añadir mantenimiento con dextrosa en Ringer lactato.</span>';
       if (r.tipo === 'electrica') s += '<br><span style="opacity:.85;">Consultar con la unidad de quemados antes de usar bicarbonato o manitol.</span>';
-      if (r.menor20) s += '<br><span style="opacity:.85;">Por debajo del 20% muchas quemaduras no necesitan reanimación formal, salvo eléctrica, inhalacion o trauma asociado.</span>';
+      if (r.menor20) s += '<br><span style="opacity:.85;">Por debajo del 20% muchas quemaduras no necesitan reanimación formal, salvo eléctrica, inhalación o trauma asociado.</span>';
       s += '<br><span style="opacity:.75;">La fórmula solo fija el ritmo INICIAL: se titula cada hora por la diuresis, sin bolos salvo hipotensión. Si se dispara (más de 1500 mL/h durante 2 h), valorar albúmina al 5% o plasma.</span>';
       return s;
     },
@@ -105,12 +105,12 @@ export const calculators = [
 
   {
     key: 'baux', title: 'Puntuación de Baux', accent: '#5a4a8c',
-    subtitle: 'Edad más superficie, y la inhalacion en la versión modificada',
+    subtitle: 'Edad más superficie, y la inhalación en la versión modificada',
     incompleteMsg: 'Introduce la edad y la superficie quemada.',
     fields: [
       { name: 'edad', id: 'que-b1', type: 'number', step: '1', label: 'Edad (años)', placeholder: 'ej. 60', row: true },
       { name: 'scq', id: 'que-b2', type: 'number', step: '1', label: '% de superficie quemada', placeholder: 'ej. 30', row: true },
-      { name: 'inhal', id: 'que-b3', type: 'checkbox', label: 'Lesión por inhalacion' }
+      { name: 'inhal', id: 'que-b3', type: 'checkbox', label: 'Lesión por inhalación' }
     ],
     compute(v) {
       if (v.edad === null || v.scq === null) return null;
@@ -121,7 +121,7 @@ export const calculators = [
     },
     format(r) {
       let s = `<strong>Baux: ${r.baux}. Baux modificado: ${r.mod}.</strong>`;
-      if (r.inhal) s += '<br>La lesión por inhalacion suma 17 puntos en la versión modificada.';
+      if (r.inhal) s += '<br>La lesión por inhalación suma 17 puntos en la versión modificada.';
       s += '<br><span style="opacity:.85;">La edad y la superficie contribuyen por igual a la mortalidad prevista, y a mayor puntuación, peor pronóstico. La versión modificada es hoy el predictor más aceptado y se aplica también en niños.</span>';
       s += '<br><span style="opacity:.75;">Es una estimación poblacional: no decide por si sola la futilidad, y las preferencias del paciente sobre su calidad de vida deben entrar en la decisión.</span>';
       return s;
@@ -138,8 +138,8 @@ export const calculators = [
       { name: 'zonas', id: 'que-t2', type: 'checkbox', label: 'Cara, manos, pies, genitales, periné o grandes articulaciones' },
       { name: 'tercero', id: 'que-t3', type: 'checkbox', label: 'Tercer grado (espesor total), a cualquier edad' },
       { name: 'electrica', id: 'que-t4', type: 'checkbox', label: 'Eléctrica, incluido el rayo' },
-      { name: 'quimica', id: 'que-t5', type: 'checkbox', label: 'Quimica' },
-      { name: 'inhal', id: 'que-t6', type: 'checkbox', label: 'Lesión por inhalacion' },
+      { name: 'quimica', id: 'que-t5', type: 'checkbox', label: 'Química' },
+      { name: 'inhal', id: 'que-t6', type: 'checkbox', label: 'Lesión por inhalación' },
       { name: 'comorb', id: 'que-t7', type: 'checkbox', label: 'Enfermedad previa que complica el tratamiento (diabetes, insuficiencia renal)' },
       { name: 'trauma', id: 'que-t8', type: 'checkbox', label: 'Trauma asociado' },
       { name: 'ninoSinMedios', id: 'que-t9', type: 'checkbox', label: 'Niño en un hospital sin personal o equipo adecuado' },
@@ -159,7 +159,7 @@ export const calculators = [
         ? `<strong style="color:#8c3a34;">Criterio de traslado a un centro de quemados.</strong><br>Presentes: ${r.lista.join(', ')}.`
         : '<strong>No hay criterios de traslado con estos datos.</strong>';
       if (r.traumaPrimero) s += '<br><strong>El trauma manda:</strong> estabilizar primero en un centro de trauma y trasladar después.';
-      if (r.inhal && r.largo) s += '<br><strong style="color:#8c3a34;">Inhalacion y traslado largo: intubar antes de salir.</strong> El estridor puede ser tardío.';
+      if (r.inhal && r.largo) s += '<br><strong style="color:#8c3a34;">Inhalación y traslado largo: intubar antes de salir.</strong> El estridor puede ser tardío.';
       if (r.largo) s += '<br><span style="opacity:.85;">Por encima de 2 horas o 100 km por tierra, se recomienda el transporte aéreo.</span>';
       if (r.lista.length) s += '<br><span style="opacity:.75;">Antes de salir: vía aérea, vías venosas largas por el edema, líquidos calculados, sonda vesical, analgesia, profilaxis antitetánica y toda la información con el paciente. Como los criterios son amplios, puede acordarse otro plan con el centro de quemados.</span>';
       return s;

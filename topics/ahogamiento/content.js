@@ -13,9 +13,9 @@ export const meta = {
   accentDim: '#4f7f9a'
 };
 
-export const definicionText = `<p style="margin:0 0 14px;">El Congreso Mundial sobre Ahogamiento de 2002 lo definio como <strong>el proceso de sufrir un deterioro respiratorio por sumersion o inmersión en un líquido</strong>, y admite solo tres desenlaces: con morbilidad, sin morbilidad o muerte. Los términos antiguos (casi ahogamiento, ahogamiento húmedo o seco, activo o pasivo, en agua dulce o salada, secundario) <strong>no deben usarse</strong>: los datos de décadas muestran que no tienen relevancia fisiológica, porque la vía final común es siempre la misma, la <strong>hipoxemia</strong> que acaba en parada cardiorrespiratoria.</p>
+export const definicionText = `<p style="margin:0 0 14px;">El Congreso Mundial sobre Ahogamiento de 2002 lo definio como <strong>el proceso de sufrir un deterioro respiratorio por sumersión o inmersión en un líquido</strong>, y admite solo tres desenlaces: con morbilidad, sin morbilidad o muerte. Los términos antiguos (casi ahogamiento, ahogamiento húmedo o seco, activo o pasivo, en agua dulce o salada, secundario) <strong>no deben usarse</strong>: los datos de décadas muestran que no tienen relevancia fisiológica, porque la vía final común es siempre la misma, la <strong>hipoxemia</strong> que acaba en parada cardiorrespiratoria.</p>
 <p style="margin:0 0 14px;">Esa idea lo ordena todo. Como la lesión primaria es la <strong>hipoxia cerebral</strong>, la reanimación del ahogado no sigue el orden de la parada cardiaca habitual: aquí se recupera el modelo <strong>A-B-C</strong>, con la vía aérea y las ventilaciones por delante, porque la RCP solo con compresiones no sirve para un problema que empezó en el pulmón. La fibrilación ventricular es rara (menos del 10%), y el ritmo típico es taquicardia, luego bradicardia, actividad eléctrica sin pulso y asistolia.</p>
-<p style="margin:0 0 14px;">Se estiman unas <strong>372.000 muertes al año</strong> en el mundo. El grupo de mayor riesgo son los niños de 1 a 4 años en piscinas domésticas, seguidos de adolescentes y adultos jóvenes en aguas naturales. Hasta un 10% de los ahogamientos pueden deberse a quedar atrapado en un vehiculo sumergido, y el alcohol aparece en el 30% al 70% de las muertes. La prevención salva más vidas que cualquier rescate o tratamiento.</p>`;
+<p style="margin:0 0 14px;">Se estiman unas <strong>372.000 muertes al año</strong> en el mundo. El grupo de mayor riesgo son los niños de 1 a 4 años en piscinas domésticas, seguidos de adolescentes y adultos jóvenes en aguas naturales. Hasta un 10% de los ahogamientos pueden deberse a quedar atrapado en un vehículo sumergido, y el alcohol aparece en el 30% al 70% de las muertes. La prevención salva más vidas que cualquier rescate o tratamiento.</p>`;
 
 export const bibliografia = [
   'Schmidt AC, Sempsrott JR, Hawkins SC, Arastu AS, Cushing TA, Auerbach PS. Wilderness Medical Society Practice Guidelines for the Prevention and Treatment of Drowning. Wilderness Environ Med. 2016;27(2):236-251. doi:10.1016/j.wem.2015.12.019.',
@@ -40,7 +40,7 @@ export const content = {
     ],
     no_invasivos: [
       { metodo: 'Grado de Szpilman (calculadora disponible)', interpretacion: 'Clasifica por la auscultación, la presencia de espuma, el edema pulmonar, la tensión y la parada, y asocia una mortalidad a cada grado.', cutoff: 'Del grado 0 (0%) al 6 (93%)' },
-      { metodo: 'Cuando cesar el rescate (calculadora disponible)', interpretacion: 'Aplica los umbrales de la guía de tiempo de sumersion, temperatura del agua y duración de la reanimación.', cutoff: 'Más de 30 min en agua de más de 6 grados, o más de 90 min en agua de menos de 6' },
+      { metodo: 'Cuando cesar el rescate (calculadora disponible)', interpretacion: 'Aplica los umbrales de la guía de tiempo de sumersión, temperatura del agua y duración de la reanimación.', cutoff: 'Más de 30 min en agua de más de 6 grados, o más de 90 min en agua de menos de 6' },
       { metodo: 'Alta tras observación (calculadora disponible)', interpretacion: 'Criterios para liberar en el lugar o dar de alta desde urgencias.', cutoff: 'Observación de 4 a 6 horas con función respiratoria normal' },
       { metodo: 'Ventilación protectora (calculadora disponible)', interpretacion: 'Volumen corriente por peso predicho y objetivos que la guía toma de los protocolos de SDRA.', cutoff: 'Volumen corriente de 6 a 8 mL/kg; meseta menor de 30' },
       { metodo: 'Auscultación pulmonar', interpretacion: 'Es el dato que más pesa para clasificar y decidir. Unos pulmones normales con tos leve se asociaron a mortalidad del 0%.', cutoff: 'Estertores o espuma: evacuar o ingresar' },
@@ -50,17 +50,17 @@ export const content = {
       { modalidad: 'Radiografía de tórax', hallazgos: 'La inicial NO se correlaciona con la gasometría, el pronóstico ni el destino del paciente, aunque los que desarrollan SDRA suelen alterarla en las primeras horas. Sirve para seguir la evolución, no para pronosticar al ingreso. Pocos mililitros aspirados pueden imitar una neumonía.' },
       { modalidad: 'Tomografía craneal', hallazgos: 'Una tomografía inicial NORMAL no tiene valor pronóstico; una anormal se asoció a lesión cerebral grave o muerte. No se pide de rutina en el paciente despierto y alerta salvo que cambie su estado.' },
       { modalidad: 'Imagen de columna cervical', hallazgos: 'Solo si hay sospecha de lesión: la incidencia en ahogados es baja (0.5% a 5%), casi siempre por zambullida desde altura.' },
-      { modalidad: 'Ecografía pulmonar', hallazgos: 'Puede ayudar a seguir el edema y la pérdida de aireacion en el paciente ventilado, como en otros cuadros de SDRA.' }
+      { modalidad: 'Ecografía pulmonar', hallazgos: 'Puede ayudar a seguir el edema y la pérdida de aireación en el paciente ventilado, como en otros cuadros de SDRA.' }
     ]
   },
   clasificacion: {
     compensada_descompensada: `La clasificación útil es la de <strong>gravedad clínica</strong> de Szpilman, que la guía reproduce: del <strong>grado 0</strong> (auscultación normal sin tos, mortalidad 0%) al <strong>grado 6</strong> (parada cardiorrespiratoria, mortalidad 93%), pasando por la tos con auscultación normal (grado 1), los estertores con poca espuma (grado 2, 0.6%), el edema agudo de pulmón con pulso radial (grado 3, 5.2%) o con hipotensión (grado 4, 19%) y la parada respiratoria (grado 5, 44%). Lo que la guía descarta son las clasificaciones antiguas: <strong>agua dulce o salada, húmedo o seco, casi ahogamiento o ahogamiento secundario</strong> no cambian ni el tratamiento ni el pronóstico.`,
     escalas: [
       { nombre: 'Grado de Szpilman (calculadora disponible)', componentes: 'Auscultación, tos, espuma en la vía aérea, edema agudo de pulmón, pulso radial o hipotensión, y parada respiratoria o cardiorrespiratoria.', formula: 'Grados 0 a 6.', interpretacion: 'Mortalidad de 0%, 0%, 0.6%, 5.2%, 19%, 44% y 93%. El mayor salto llega con la aparición de estertores y, después, con la caída de la tensión (sistólica menor de 90 o media menor de 60).' },
-      { nombre: 'Cuando cesar el rescate (calculadora disponible)', componentes: 'Tiempo de sumersion conocido, temperatura del agua, duración de la RCP continua y seguridad del equipo.', formula: 'Umbrales de la guía.', interpretacion: 'Puede ser razonable cesar con una sumersion de más de 30 minutos en agua de más de 6 grados, de más de 90 minutos en agua de menos de 6, o tras 25 minutos de RCP continua. Si peligra la seguridad del equipo, se cesa siempre.' },
+      { nombre: 'Cuando cesar el rescate (calculadora disponible)', componentes: 'Tiempo de sumersión conocido, temperatura del agua, duración de la RCP continua y seguridad del equipo.', formula: 'Umbrales de la guía.', interpretacion: 'Puede ser razonable cesar con una sumersión de más de 30 minutos en agua de más de 6 grados, de más de 90 minutos en agua de menos de 6, o tras 25 minutos de RCP continua. Si peligra la seguridad del equipo, se cesa siempre.' },
       { nombre: 'Alta tras observación (calculadora disponible)', componentes: 'Síntomas, auscultación, estado mental, tensión y horas de observación.', formula: 'Criterios de la guía para el lugar y para urgencias.', interpretacion: 'Asintomático salvo tos leve y auscultación normal: puede liberarse en el lugar. En urgencias, alta tras 4 a 6 horas con estado mental normal, función respiratoria normalizada y sin deterioro.' },
       { nombre: 'Ventilación protectora (calculadora disponible)', componentes: 'Sexo y talla para el peso predicho.', formula: 'Volumen corriente de 6 a 8 mL/kg de peso predicho.', interpretacion: 'Protocolo de SDRA: meseta menor de 30 cmH2O, y PEEP y FiO2 ajustadas para una PaO2 de 55 a 80 mmHg.' },
-      { nombre: 'Tiempo de sumersion', componentes: 'Minutos bajo el agua.', formula: 'Factor pronóstico principal.', interpretacion: 'Es el predictor más importante del resultado. Más de 10 minutos se asocian a mayor mortalidad o supervivencia con daño neurológico grave; el pronóstico es malo por encima de 30 minutos sea cual sea la temperatura del agua.' },
+      { nombre: 'Tiempo de sumersión', componentes: 'Minutos bajo el agua.', formula: 'Factor pronóstico principal.', interpretacion: 'Es el predictor más importante del resultado. Más de 10 minutos se asocian a mayor mortalidad o supervivencia con daño neurológico grave; el pronóstico es malo por encima de 30 minutos sea cual sea la temperatura del agua.' },
       { nombre: 'Criterios de inmovilización cervical', componentes: 'Mecanismo significativo, estado mental alterado (Glasgow menor de 15 o intoxicación), déficit focal y lesión que distraiga.', formula: 'Considerar si hay traumatismo cerrado y alguno de ellos.', interpretacion: 'La inmovilización de rutina es innecesaria sin signos de trauma ni zambullida, y nunca debe retrasar la vía aérea en el paciente con dificultad respiratoria grave.' }
     ]
   },
@@ -70,15 +70,15 @@ export const content = {
       color: '#2f5f7a',
       definicion: 'Conjunto de decisiones para sacar al ahogado del agua sin añadir victimas y para decidir si se ventila antes de llegar a tierra.',
       fisiopatologia: 'Las mismas condiciones que hicieron ahogarse al paciente siguen presentes y ponen en riesgo al rescatador. Dentro del agua no es posible hacer compresiones torácicas eficaces, y el objetivo es revertir la hipoxia cerebral cuanto antes.',
-      epidemiologia: 'Hay una alta prevalencia de ahogamientos mortales y no mortales entre personas sin formación que intentan un rescate dentro del agua. En las inundaciones, hasta un 10% de los accidentes de tráfico acaban en ahogamiento en el vehiculo.',
-      factores_riesgo: ['Rescatador sin formación que entra en el agua', 'Aguas rápidas, oleaje o hielo', 'Vehiculo que se hunde', 'Ausencia de dispositivos de flotación'],
+      epidemiologia: 'Hay una alta prevalencia de ahogamientos mortales y no mortales entre personas sin formación que intentan un rescate dentro del agua. En las inundaciones, hasta un 10% de los accidentes de tráfico acaban en ahogamiento en el vehículo.',
+      factores_riesgo: ['Rescatador sin formación que entra en el agua', 'Aguas rápidas, oleaje o hielo', 'Vehículo que se hunde', 'Ausencia de dispositivos de flotación'],
       clinica: 'Paciente en el agua, consciente o no, con o sin respiración eficaz.',
       criterios_dx: 'No aplica.',
       laboratorio: 'No aplica.',
       imagen: 'No aplica.',
       complementarios: 'No aplica.',
       dx_diferencial: 'No aplica.',
-      tx_medico: 'Quien no tiene formación rescata desde un lugar seguro: alcanzar, lanzar, remar, no entrar (Reach, Throw, Row, Don\'t Go), con una rama, una cuerda, una boya o cualquier objeto que flote. Quien tiene formación actúa según su nivel y con el equipo de protección adecuado. Del vehiculo que se hunde se sale de inmediato, en la fase inicial de flotación (los primeros 30 segundos a 2 minutos), y no esperando a que toque fondo.',
+      tx_medico: 'Quien no tiene formación rescata desde un lugar seguro: alcanzar, lanzar, remar, no entrar (Reach, Throw, Row, Don\'t Go), con una rama, una cuerda, una boya o cualquier objeto que flote. Quien tiene formación actúa según su nivel y con el equipo de protección adecuado. Del vehículo que se hunde se sale de inmediato, en la fase inicial de flotación (los primeros 30 segundos a 2 minutos), y no esperando a que toque fondo.',
       tx_farmacologico: 'No aplica.',
       tx_intervencionista: 'Reanimación en el agua: solo ventilaciones, nunca compresiones, por un rescatador formado capaz de comprobar el pulso en el agua, en un paciente inconsciente CON pulso y con respiración ausente o ineficaz, con condiciones seguras y una distancia hasta tierra que lo justifique. Si no hay pulso, se saca del agua lo antes posible sin demorarse.',
       criterios_uci: 'No aplica.',
@@ -87,16 +87,16 @@ export const content = {
       seguimiento_hospitalario: 'No aplica.',
       seguimiento_ambulatorio: 'No aplica.',
       pronostico: 'Los datos de la reanimación en el agua proceden de un único estudio retrospectivo de socorristas brasileños en el oceano, que mostró mejor supervivencia y resultado neurológico.',
-      algoritmo: ['Seguridad del rescatador ante todo', 'Sin formación: alcanzar, lanzar, remar, no entrar', 'Vehiculo: salir en los primeros segundos de flotación', 'En el agua: solo ventilaciones y solo si hay pulso', 'Sin pulso: sacar del agua cuanto antes', 'Nunca compresiones dentro del agua']
+      algoritmo: ['Seguridad del rescatador ante todo', 'Sin formación: alcanzar, lanzar, remar, no entrar', 'Vehículo: salir en los primeros segundos de flotación', 'En el agua: solo ventilaciones y solo si hay pulso', 'Sin pulso: sacar del agua cuanto antes', 'Nunca compresiones dentro del agua']
     },
     {
       nombre: 'Reanimación inicial: la vía aérea primero',
       color: '#8c2e2e',
       definicion: 'Reanimación del ahogado en parada o con dificultad respiratoria, en la que la oxigenación y la ventilación tienen prioridad sobre las compresiones.',
-      fisiopatologia: 'El ahogamiento obstruye la vía aérea con agua y produce hipoxia cerebral; pequeñas cantidades llegan al pulmón y causan atelectasias, lesión celular y edema. El corazón se para por hipoxia: taquicardia por la lucha, después bradicardia, actividad eléctrica sin pulso y asistolia. Si la hipoxia miocárdica persiste, la desfibrilacion puede fallar sin oxigenar y ventilar a la vez.',
+      fisiopatologia: 'El ahogamiento obstruye la vía aérea con agua y produce hipoxia cerebral; pequeñas cantidades llegan al pulmón y causan atelectasias, lesión celular y edema. El corazón se para por hipoxia: taquicardia por la lucha, después bradicardia, actividad eléctrica sin pulso y asistolia. Si la hipoxia miocárdica persiste, la desfibrilación puede fallar sin oxigenar y ventilar a la vez.',
       epidemiologia: 'La fibrilación ventricular aparece en menos del 10% de los ahogados.',
       factores_riesgo: ['Iniciar con compresiones sin ventilar', 'Retrasar las ventilaciones por la maniobra de Heimlich', 'Inmovilización cervical que retrasa la vía aérea', 'Hipotermia no tratada'],
-      clinica: 'Paciente en parada o con respiración ineficaz tras la sumersion.',
+      clinica: 'Paciente en parada o con respiración ineficaz tras la sumersión.',
       criterios_dx: 'No aplica.',
       laboratorio: 'No aplica.',
       imagen: 'No aplica.',
@@ -104,7 +104,7 @@ export const content = {
       dx_diferencial: 'Causa previa del ahogamiento: síndrome coronario, arritmia por QT largo, convulsión, hipoglucemia o intoxicación.',
       tx_medico: 'Modelo A-B-C tradicional: abrir la vía aérea y dar ventilaciones con presión positiva además de las compresiones. Los cambios hacia la RCP solo con compresiones NO se aplican al ahogado. Con vía aérea avanzada, una ventilación cada 6 a 8 segundos con compresiones continuas. Tratar la hipotermia de forma activa.',
       tx_farmacologico: 'Oxígeno a la concentración más alta disponible. Cualquier oxígeno, incluso boca a boca o bolsa con aire ambiente, es mejor que ninguno.',
-      tx_intervencionista: 'La bolsa y mascarilla, si consigue que el tórax se eleve, puede ser preferible a algunos dispositivos supragloticos, que pueden fugar por la lesión pulmonar y el edema. La maniobra de Heimlich NO se recomienda: retrasa las ventilaciones y prolonga la hipoxemia. La inmovilización cervical solo si hay signos de lesión, déficit focal, mecanismo de riesgo o alteración mental, y nunca antes que la vía aérea.',
+      tx_intervencionista: 'La bolsa y mascarilla, si consigue que el tórax se eleve, puede ser preferible a algunos dispositivos supraglóticos, que pueden fugar por la lesión pulmonar y el edema. La maniobra de Heimlich NO se recomienda: retrasa las ventilaciones y prolonga la hipoxemia. La inmovilización cervical solo si hay signos de lesión, déficit focal, mecanismo de riesgo o alteración mental, y nunca antes que la vía aérea.',
       criterios_uci: 'Todo paciente que requiera reanimación.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
@@ -119,7 +119,7 @@ export const content = {
       definicion: 'Ventilación invasiva y no invasiva del ahogado con insuficiencia respiratoria, cuya lesión pulmonar se trata como un síndrome de dificultad respiratoria aguda.',
       fisiopatologia: 'El agua aspirada lava el surfactante y lesiona el epitelio y el endotelio alveolar, con atelectasias y edema por aumento de permeabilidad, un patrón similar al del SDRA.',
       epidemiologia: 'En 2010 hubo 12.900 visitas a urgencias por ahogamiento en Estados Unidos, y el 20% de los pacientes ingreso.',
-      factores_riesgo: ['Edema pulmonar en la valoración inicial', 'Sumersion prolongada', 'Alteración del estado mental', 'Vómitos y aspiración'],
+      factores_riesgo: ['Edema pulmonar en la valoración inicial', 'Sumersión prolongada', 'Alteración del estado mental', 'Vómitos y aspiración'],
       clinica: 'Hipoxemia, taquipnea, estertores y espuma en la vía aérea.',
       criterios_dx: 'No aplica.',
       laboratorio: 'Gasometría arterial si hay hipoxemia o dificultad respiratoria.',
@@ -146,7 +146,7 @@ export const content = {
       factores_riesgo: ['Clasificar por agua dulce o salada', 'Pedir analítica completa a todos', 'Antibiótico empírico por una radiografía alterada', 'Corticoides para el pulmón'],
       clinica: 'El paciente estable tras un ahogamiento.',
       criterios_dx: 'No aplica.',
-      laboratorio: 'Hemograma y electrolitos NO de rutina. Gasometría solo si hay hipoxemia o dificultad respiratoria. Glucemia y tóxicos si no se recupera la conciencia o la causa de la sumersion es desconocida.',
+      laboratorio: 'Hemograma y electrolitos NO de rutina. Gasometría solo si hay hipoxemia o dificultad respiratoria. Glucemia y tóxicos si no se recupera la conciencia o la causa de la sumersión es desconocida.',
       imagen: 'Radiografía inicial sin valor pronóstico. Tomografía craneal inicial normal sin valor pronóstico; no de rutina en el paciente despierto.',
       complementarios: 'No aplica.',
       dx_diferencial: 'No aplica.',
@@ -164,17 +164,17 @@ export const content = {
     {
       nombre: 'Gravedad, pronóstico y cuando parar',
       color: '#7a4363',
-      definicion: 'Estimación del pronóstico por la clínica inicial y el tiempo de sumersion, y decisión de cesar el rescate o la reanimación.',
-      fisiopatologia: 'La duración de la hipoxia cerebral es lo que determina el daño, y por eso el tiempo de sumersion es el predictor principal. El agua muy fría puede proteger el cerebro, sobre todo en niños pequeños.',
+      definicion: 'Estimación del pronóstico por la clínica inicial y el tiempo de sumersión, y decisión de cesar el rescate o la reanimación.',
+      fisiopatologia: 'La duración de la hipoxia cerebral es lo que determina el daño, y por eso el tiempo de sumersión es el predictor principal. El agua muy fría puede proteger el cerebro, sobre todo en niños pequeños.',
       epidemiologia: 'En una serie holandesa de 160 niños ahogados con hipotermia, de los 98 que recibieron más de 30 minutos de RCP solo sobrevivieron 11, todos con daño neurológico grave.',
-      factores_riesgo: ['Sumersion de más de 10 minutos', 'Más de 25 minutos de reanimación', 'Tiempo prolongado hasta la atención avanzada', 'Edema pulmonar con hipotensión', 'Parada cardiorrespiratoria'],
+      factores_riesgo: ['Sumersión de más de 10 minutos', 'Más de 25 minutos de reanimación', 'Tiempo prolongado hasta la atención avanzada', 'Edema pulmonar con hipotensión', 'Parada cardiorrespiratoria'],
       clinica: 'Grados de Szpilman de 0 a 6 según auscultación, espuma, edema, tensión y parada.',
       criterios_dx: 'No aplica.',
       laboratorio: 'No aplica.',
       imagen: 'Tomografía craneal anormal al inicio: asociada a lesión grave o muerte.',
       complementarios: 'No aplica.',
       dx_diferencial: 'No aplica.',
-      tx_medico: 'Puede ser razonable cesar el rescate y la reanimación con una sumersion conocida de más de 30 minutos en agua de más de 6 grados, de más de 90 minutos en agua de menos de 6, o tras 25 minutos de RCP continua. El tiempo de sumersion se cuenta desde la llegada de los servicios de emergencia, porque el total suele desconocerse. Si peligra el equipo, se cesa siempre.',
+      tx_medico: 'Puede ser razonable cesar el rescate y la reanimación con una sumersión conocida de más de 30 minutos en agua de más de 6 grados, de más de 90 minutos en agua de menos de 6, o tras 25 minutos de RCP continua. El tiempo de sumersión se cuenta desde la llegada de los servicios de emergencia, porque el total suele desconocerse. Si peligra el equipo, se cesa siempre.',
       tx_farmacologico: 'No aplica.',
       tx_intervencionista: 'Hay casos de buena recuperación neurológica tras sumersiones prolongadas, sobre todo en niños de 6 años o menos en agua de menos de 6 grados, y con oxigenación extracorpórea.',
       criterios_uci: 'Grados 3 a 6.',
@@ -183,7 +183,7 @@ export const content = {
       seguimiento_hospitalario: 'Valoración neurológica seriada.',
       seguimiento_ambulatorio: 'Seguimiento neurológico y apoyo a la familia.',
       pronostico: 'Mortalidad por grados: 0 y 1, 0%; 2, 0.6%; 3, 5.2%; 4, 19%; 5, 44%; 6, 93%. El pronóstico es malo con sumersiones de más de 30 minutos, sea cual sea la temperatura del agua.',
-      algoritmo: ['Graduar con Szpilman', 'Estimar el tiempo de sumersion', 'Más de 10 min: peor pronóstico', 'Agua de más de 6 grados: cesar tras 30 min de sumersion', 'Agua de menos de 6: hasta 90 min', 'O tras 25 min de RCP continua', 'Seguridad del equipo por encima de todo']
+      algoritmo: ['Graduar con Szpilman', 'Estimar el tiempo de sumersión', 'Más de 10 min: peor pronóstico', 'Agua de más de 6 grados: cesar tras 30 min de sumersión', 'Agua de menos de 6: hasta 90 min', 'O tras 25 min de RCP continua', 'Seguridad del equipo por encima de todo']
     },
     {
       nombre: 'Alta, observación y prevención',
@@ -206,12 +206,12 @@ export const content = {
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Ingreso si no se cumplen los criterios de alta.',
       seguimiento_ambulatorio: 'Consejo sobre el riesgo a quien tiene cardiopatía isquémica, QT largo, epilepsia u otras limitaciones, que se asocian a más ahogamientos.',
-      pronostico: 'La prevención salva más vidas que el rescate o el tratamiento: chaleco salvavidas bien ajustado en toda actividad nautica (el 85% de los fallecidos en accidentes de embarcaciones no lo llevaba), evitar el alcohol (presente en el 30% al 70% de las muertes), capacidad de flotar y avanzar 25 metros, y socorristas en las playas (23 muertes en playas vigiladas frente a 92 en no vigiladas).',
+      pronostico: 'La prevención salva más vidas que el rescate o el tratamiento: chaleco salvavidas bien ajustado en toda actividad náutica (el 85% de los fallecidos en accidentes de embarcaciones no lo llevaba), evitar el alcohol (presente en el 30% al 70% de las muertes), capacidad de flotar y avanzar 25 metros, y socorristas en las playas (23 muertes en playas vigiladas frente a 92 en no vigiladas).',
       algoritmo: ['Tos leve y auscultación normal: liberar posible', 'Estertores, espuma, mente alterada o hipotensión: evacuar', 'Urgencias: observar 4 a 6 horas', 'Alta si mente normal y respiración normal sin deterioro', 'Aconsejar a cardiopatas, QT largo y epilépticos', 'Chaleco, sin alcohol, saber nadar 25 m']
     }
   ],
   seguimiento_intrahospitalario: {
-    intro: 'En el hospital, el ahogado se trata como lo que es: un paciente hipoxemico con una lesión pulmonar parecida al SDRA, al que no hay que someter a las pruebas y tratamientos que heredamos de modelos animales.',
+    intro: 'En el hospital, el ahogado se trata como lo que es: un paciente hipoxémico con una lesión pulmonar parecida al SDRA, al que no hay que someter a las pruebas y tratamientos que heredamos de modelos animales.',
     parametros: [
       'Oxígeno a la máxima concentración tolerada mientras haya hipoxemia.',
       'Gasometría solo si hay hipoxemia o dificultad respiratoria; sin analítica de rutina.',
@@ -225,7 +225,7 @@ export const content = {
     criterios_uci_general: 'Edema pulmonar, hipotensión, necesidad de ventilación, parada cardiorrespiratoria recuperada o deterioro neurológico.',
     criterios_tips_general: 'No aplica.',
     criterios_trasplante_general: 'No aplica.',
-    prevencion: 'Chaleco salvavidas en toda actividad nautica, evitar el alcohol y otras sustancias antes y durante las actividades acuaticas, saber flotar y avanzar 25 metros, socorristas en aguas abiertas, salir del vehiculo en cuanto cae al agua, y consejo específico a quienes tienen cardiopatía, QT largo o epilepsia.'
+    prevencion: 'Chaleco salvavidas en toda actividad náutica, evitar el alcohol y otras sustancias antes y durante las actividades acuáticas, saber flotar y avanzar 25 metros, socorristas en aguas abiertas, salir del vehículo en cuanto cae al agua, y consejo específico a quienes tienen cardiopatía, QT largo o epilepsia.'
   }
 };
 
@@ -241,10 +241,10 @@ export const compCites = {
 export const estigmasTitulo = 'Lo que decide el destino del paciente';
 export const estigmas = [
   { nombre: 'Tos leve con auscultación normal', descripcion: 'Grado 1 de Szpilman, mortalidad del 0%. Puede liberarse en el lugar o darse de alta tras la observación.' },
-  { nombre: 'Estertores con poca espuma', descripcion: 'Grado 2, mortalidad del 0.6%. Es el limite a partir del cual hay que evacuar o ingresar.' },
+  { nombre: 'Estertores con poca espuma', descripcion: 'Grado 2, mortalidad del 0.6%. Es el límite a partir del cual hay que evacuar o ingresar.' },
   { nombre: 'Edema agudo de pulmón', descripcion: 'Grado 3 con pulso radial (5.2%) o grado 4 con hipotensión (19%). Oxígeno, soporte ventilatorio y críticos.' },
   { nombre: 'Hipotension', descripcion: 'Sistólica menor de 90 o media menor de 60: el segundo gran salto de mortalidad tras la aparición de estertores.' },
-  { nombre: 'Alteración del estado mental', descripcion: 'Contraindica relativamente la ventilación no invasiva por el riesgo de vómito y aspiración, y obliga a buscar la causa de la sumersion.' },
+  { nombre: 'Alteración del estado mental', descripcion: 'Contraindica relativamente la ventilación no invasiva por el riesgo de vómito y aspiración, y obliga a buscar la causa de la sumersión.' },
   { nombre: 'Signos de trauma o zambullida', descripcion: 'Solo entonces se considera la inmovilización cervical, y nunca por delante de la vía aérea. La lesión cervical en ahogados es rara (0.5% a 5%).' }
 ];
 
@@ -255,7 +255,7 @@ export const escalaRefs = {
   'Cuando cesar el rescate (calculadora disponible)': [1],
   'Alta tras observación (calculadora disponible)': [1],
   'Ventilación protectora (calculadora disponible)': [1, 2],
-  'Tiempo de sumersion': [1],
+  'Tiempo de sumersión': [1],
   'Criterios de inmovilización cervical': [1]
 };
 
@@ -317,7 +317,7 @@ export const figuras = {
         <table>
           <thead><tr><th>Se usa</th><th>Ya no se usa</th></tr></thead>
           <tbody>
-            <tr><td class="figure-org">Ahogamiento: deterioro respiratorio por sumersion o inmersión en un líquido</td><td>Casi ahogamiento</td></tr>
+            <tr><td class="figure-org">Ahogamiento: deterioro respiratorio por sumersión o inmersión en un líquido</td><td>Casi ahogamiento</td></tr>
             <tr><td class="figure-org">Ahogamiento con morbilidad</td><td>Ahogamiento húmedo o seco</td></tr>
             <tr><td class="figure-org">Ahogamiento sin morbilidad</td><td>Ahogamiento activo o pasivo</td></tr>
             <tr><td class="figure-org">Ahogamiento con resultado de muerte</td><td>Ahogamiento en agua dulce o salada; ahogamiento secundario</td></tr>
@@ -344,7 +344,7 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">Dos datos de exploración hacen todo el trabajo: la <strong>auscultación</strong> y la <strong>tensión</strong>. Quien solo tiene tos leve y pulmones limpios tuvo una mortalidad del 0% y puede liberarse en el lugar. La aparición de estertores marca el limite para evacuar, y la caída de la tensión (sistólica menor de 90 o media menor de 60) produce el siguiente gran salto. En niños con síntomas leves y Glasgow de 13 o más, todo deterioro ocurrió en las primeras 4 horas, y de ahí la observación de 4 a 6 horas antes del alta.</div>`
+      <div class="figure-grade-box">Dos datos de exploración hacen todo el trabajo: la <strong>auscultación</strong> y la <strong>tensión</strong>. Quien solo tiene tos leve y pulmones limpios tuvo una mortalidad del 0% y puede liberarse en el lugar. La aparición de estertores marca el límite para evacuar, y la caída de la tensión (sistólica menor de 90 o media menor de 60) produce el siguiente gran salto. En niños con síntomas leves y Glasgow de 13 o más, todo deterioro ocurrió en las primeras 4 horas, y de ahí la observación de 4 a 6 horas antes del alta.</div>`
   },
   'ahogamiento-recomendaciones': {
     titulo: 'Recomendaciones clave y su grado',

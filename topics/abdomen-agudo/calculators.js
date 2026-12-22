@@ -84,7 +84,7 @@ export const calculators = [
       { name: 'f39', id: 'abd-k8', type: 'checkbox', label: 'Fiebre de 39 grados o más' },
       { name: 'edad', id: 'abd-k9', type: 'checkbox', label: 'Edad de 75 años o más' },
       { name: 'bili', id: 'abd-k10', type: 'checkbox', label: 'Bilirrubina total de 5 mg/dL o más' },
-      { name: 'alb', id: 'abd-k11', type: 'checkbox', label: 'Hipoalbuminemia (menos de 0.7 veces el limite inferior normal)' }
+      { name: 'alb', id: 'abd-k11', type: 'checkbox', label: 'Hipoalbuminemia (menos de 0.7 veces el límite inferior normal)' }
     ],
     compute(v) {
       const A = !!(v.fiebre || v.infl), B = !!(v.ictericia || v.phep), C = !!(v.dilat || v.causa);

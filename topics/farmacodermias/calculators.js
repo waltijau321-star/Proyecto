@@ -83,7 +83,7 @@ export const calculators = [
       const sospechas = [];
       if (v.ampollas || v.dolor || (v.mucosas && v.fiebre)) sospechas.push('Stevens-Johnson o necrólisis epidérmica');
       if (v.edema && v.analitica) sospechas.push('DRESS');
-      if (v.pustulas && v.fiebre) sospechas.push('pustulosis exantematica generalizada aguda');
+      if (v.pustulas && v.fiebre) sospechas.push('pustulosis exantemática generalizada aguda');
       return {
         n: presentes.length, presentes, sospechas,
         pustulas: !!v.pustulas, progresa: !!v.progresa,
@@ -92,17 +92,17 @@ export const calculators = [
     },
     format(r) {
       if (r.limpio) {
-        return '<strong style="color:#3f6b52;">Ninguna bandera de gravedad.</strong> La probabilidad de que sea un exantema maculopapular benigno es alta: retirar el fármaco sospechoso, tratar el picor y vigilar. Conviene repetir esta comprobacion a diario mientras el paciente este ingresado, porque un exantema aparentemente banal puede ser el primer día de algo peor.';
+        return '<strong style="color:#3f6b52;">Ninguna bandera de gravedad.</strong> La probabilidad de que sea un exantema maculopapular benigno es alta: retirar el fármaco sospechoso, tratar el picor y vigilar. Conviene repetir esta comprobación a diario mientras el paciente este ingresado, porque un exantema aparentemente banal puede ser el primer día de algo peor.';
       }
       let s = `<strong style="color:#8c3a34;">${r.n} de 6 banderas de gravedad.</strong>`;
       if (r.presentes.length) s += `<br><span style="opacity:.85;">Presentes: ${r.presentes.join(', ')}.</span>`;
       if (r.sospechas.length) {
         s += `<br><strong>El patrón encaja con: ${r.sospechas.join('; ')}.</strong>`;
       } else if (r.pustulas) {
-        s += '<br><strong>Hay pústulas diseminadas:</strong> pensar en pustulosis exantematica generalizada aguda, y cultivar el pus para confirmar que es estéril.';
+        s += '<br><strong>Hay pústulas diseminadas:</strong> pensar en pustulosis exantemática generalizada aguda, y cultivar el pus para confirmar que es estéril.';
       }
       if (r.progresa) {
-        s += '<br><strong style="color:#8c3a34;">Progresa pese a retirar el fármaco.</strong> Eso no descarta el origen farmacológico: la necrólisis epidérmica sigue extendiendose días después de la retirada, y el DRESS puede empeorar después. No es motivo para reintroducir nada.';
+        s += '<br><strong style="color:#8c3a34;">Progresa pese a retirar el fármaco.</strong> Eso no descarta el origen farmacológico: la necrólisis epidérmica sigue extendiéndose días después de la retirada, y el DRESS puede empeorar después. No es motivo para reintroducir nada.';
       }
       s += '<br><span style="opacity:.75;">Antes de retirar ningún fármaco, escribe la <strong>cronología completa</strong> con las fechas de inicio de todos: después esa información se pierde y sin ella no se puede señalar al culpable.</span>';
       return s;
@@ -121,7 +121,7 @@ export const calculators = [
       { name: 'tipo', id: 'fd-t', type: 'select', label: 'Tipo de reacción', options: [
         { value: '', label: 'Elegir...' },
         { value: 'urticaria', label: 'Urticaria o anafilaxia' },
-        { value: 'agep', label: 'Pustulosis exantematica generalizada aguda' },
+        { value: 'agep', label: 'Pustulosis exantemática generalizada aguda' },
         { value: 'mpe', label: 'Exantema maculopapular' },
         { value: 'sjs', label: 'Stevens-Johnson o necrólisis epidérmica' },
         { value: 'dress', label: 'DRESS' }
@@ -155,7 +155,7 @@ export const calculators = [
         s += '<br><span style="color:#8a6a1f;">Lleva más tiempo del habitual para esta reacción.</span> No lo descarta del todo, pero hace más probable otro fármaco introducido después.';
       }
       if (r.tipo === 'dress' && r.dias >= 14) {
-        s += '<br><strong style="color:#5a4a8c;">Ojo con el error clásico del DRESS:</strong> se descarta el fármaco precisamente por llevar semanas tomandolo, cuando esa latencia larga es justo lo esperable en esta entidad.';
+        s += '<br><strong style="color:#5a4a8c;">Ojo con el error clásico del DRESS:</strong> se descarta el fármaco precisamente por llevar semanas tomándolo, cuando esa latencia larga es justo lo esperable en esta entidad.';
       }
       if (r.previa) {
         s += '<br><span style="opacity:.85;">Hubo exposición previa, de modo que los linfocitos de memoria ya estaban y la latencia puede ser mucho más corta de lo habitual.</span>';
@@ -209,7 +209,7 @@ export const calculators = [
         s += '<br><strong style="color:#8c3a34;">Cuidado con el corticoide sistémico:</strong> si la causa es una psoriasis, su retirada precipita un brote pustuloso. Conviene identificar la causa antes de instaurarlo.';
       }
       if (r.sinCausa) {
-        s += '<br><span style="opacity:.85;">Sin pistas de la causa: biopsiar, y REPETIR la biopsia si sale inespecífica. Parte de las eritrodermias idiopáticas acaban revelandose como linfoma cutáneo años después.</span>';
+        s += '<br><span style="opacity:.85;">Sin pistas de la causa: biopsiar, y REPETIR la biopsia si sale inespecífica. Parte de las eritrodermias idiopáticas acaban revelándose como linfoma cutáneo años después.</span>';
       }
       return s;
     },

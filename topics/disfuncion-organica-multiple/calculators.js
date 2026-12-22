@@ -226,7 +226,7 @@ export const calculators = [
       { name: 'fr', id: 'do-cr-fr', type: 'number', step: '1', label: 'Frecuencia respiratoria (por minuto)', placeholder: 'ej. 24', row: 'r1' },
       { name: 'sat', id: 'do-cr-s', type: 'number', step: '1', label: 'Saturación de oxígeno (%)', placeholder: 'ej. 93', row: 'r1' },
       { name: 'oxigeno', id: 'do-cr-o', type: 'checkbox', label: 'Recibe oxígeno suplementario', row: 'r2' },
-      { name: 'hipercapnico', id: 'do-cr-h', type: 'checkbox', label: 'Objetivo de saturación bajo por riesgo de retención de carbonico (escala 2)', row: 'r2' },
+      { name: 'hipercapnico', id: 'do-cr-h', type: 'checkbox', label: 'Objetivo de saturación bajo por riesgo de retención de carbónico (escala 2)', row: 'r2' },
       { name: 'tas', id: 'do-cr-t', type: 'number', step: '1', label: 'Tensión arterial sistólica (mmHg)', placeholder: 'ej. 98', row: 'r3' },
       { name: 'fc', id: 'do-cr-fc', type: 'number', step: '1', label: 'Frecuencia cardiaca (por minuto)', placeholder: 'ej. 112', row: 'r3' },
       { name: 'temp', id: 'do-cr-te', type: 'number', step: '0.1', label: 'Temperatura (grados centígrados)', placeholder: 'ej. 38.4', row: 'r4' },

@@ -49,10 +49,10 @@ export const calculators = [
 
   {
     key: 'cese-ahogamiento', title: 'Cuando cesar el rescate', accent: '#7a4363',
-    subtitle: 'Sumersion, temperatura del agua y duración de la RCP',
-    incompleteMsg: 'Introduce al menos el tiempo de sumersion o la duración de la RCP.',
+    subtitle: 'Sumersión, temperatura del agua y duración de la RCP',
+    incompleteMsg: 'Introduce al menos el tiempo de sumersión o la duración de la RCP.',
     fields: [
-      { name: 'sumersion', id: 'aho-c1', required: false, type: 'number', step: '1', label: 'Sumersion conocida (min)', placeholder: 'ej. 20', row: true },
+      { name: 'sumersion', id: 'aho-c1', required: false, type: 'number', step: '1', label: 'Sumersión conocida (min)', placeholder: 'ej. 20', row: true },
       { name: 'temp', id: 'aho-c2', type: 'select', label: 'Agua', row: true, options: [
         { value: '', label: 'Elegir...' },
         { value: 'templada', label: 'Por encima de 6 grados' },
@@ -61,13 +61,13 @@ export const calculators = [
       { name: 'rcp', id: 'aho-c3', required: false, type: 'number', step: '1', label: 'Minutos de RCP continua sin signos de vida', placeholder: 'ej. 15' },
       { name: 'seguridad', id: 'aho-c4', type: 'checkbox', label: 'La seguridad del equipo de rescate esta amenazada' },
       { name: 'nino', id: 'aho-c5', type: 'checkbox', label: 'Niño de 6 años o menos en agua helada, o se dispone de oxigenación extracorpórea' },
-      { type: 'note', text: 'El tiempo de sumersion se cuenta desde la llegada de los servicios de emergencia, porque el total suele desconocerse.' }
+      { type: 'note', text: 'El tiempo de sumersión se cuenta desde la llegada de los servicios de emergencia, porque el total suele desconocerse.' }
     ],
     compute(v) {
       if (v.sumersion === null && v.rcp === null && !v.seguridad) return null;
       const motivos = [];
-      if (v.sumersion !== null && v.temp === 'templada' && v.sumersion > 30) motivos.push(`sumersion de ${v.sumersion} min en agua de más de 6 grados`);
-      if (v.sumersion !== null && v.temp === 'fria' && v.sumersion > 90) motivos.push(`sumersion de ${v.sumersion} min en agua de menos de 6 grados`);
+      if (v.sumersion !== null && v.temp === 'templada' && v.sumersion > 30) motivos.push(`sumersión de ${v.sumersion} min en agua de más de 6 grados`);
+      if (v.sumersion !== null && v.temp === 'fria' && v.sumersion > 90) motivos.push(`sumersión de ${v.sumersion} min en agua de menos de 6 grados`);
       if (v.rcp !== null && v.rcp > 25) motivos.push(`${v.rcp} min de RCP continua`);
       const faltaTemp = v.sumersion !== null && !v.temp;
       const mayor10 = v.sumersion !== null && v.sumersion > 10;
@@ -79,7 +79,7 @@ export const calculators = [
       else if (r.motivos.length) s = `<strong>Puede ser razonable cesar el rescate y la reanimación,</strong> según los recursos: ${r.motivos.join('; ')}.`;
       else s = '<strong>No se alcanzan los umbrales de la guía para cesar:</strong> continuar.';
       if (r.faltaTemp) s += '<br><span style="opacity:.85;">Indica la temperatura del agua: el umbral es de 30 minutos por encima de 6 grados y de 90 minutos por debajo.</span>';
-      if (r.mayor10 && !r.seguridad) s += '<br><span style="opacity:.85;">Más de 10 minutos de sumersion se asocian a mayor mortalidad o a supervivencia con daño neurológico grave.</span>';
+      if (r.mayor10 && !r.seguridad) s += '<br><span style="opacity:.85;">Más de 10 minutos de sumersión se asocian a mayor mortalidad o a supervivencia con daño neurológico grave.</span>';
       if (r.nino && r.motivos.length && !r.seguridad) s += '<br><strong>Pero:</strong> hay casos de buena recuperación neurológica tras sumersiones prolongadas, sobre todo en niños de 6 años o menos en agua de menos de 6 grados y con oxigenación extracorpórea. Valorar seguir.';
       s += '<br><span style="opacity:.75;">Con recursos y seguridad, la recuperación del cuerpo puede continuar más allá del periodo de rescate, sabiendo que la reanimación será probablemente inútil.</span>';
       return s;
@@ -90,7 +90,7 @@ export const calculators = [
   {
     key: 'alta-ahogamiento', title: 'Alta tras el ahogamiento', accent: '#3f6b52',
     subtitle: 'Liberar en el lugar, observar o ingresar',
-    incompleteMsg: 'Elige el ambito.',
+    incompleteMsg: 'Elige el ámbito.',
     fields: [
       { name: 'ambito', id: 'aho-a1', type: 'select', label: 'Donde se decide', options: [
         { value: '', label: 'Elegir...' },

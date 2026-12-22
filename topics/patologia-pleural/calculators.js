@@ -13,14 +13,14 @@ export const calculators = [
   {
     key: 'criterios-light', title: 'Criterios de Light y gradientes', accent: '#4a5f8c',
     subtitle: 'Trasudado o exudado, con la corrección del falso exudado por diuréticos',
-    incompleteMsg: 'Introduce proteínas y lactato deshidrogenasa en líquido y en suero, y el limite alto de la normalidad del laboratorio.',
+    incompleteMsg: 'Introduce proteínas y lactato deshidrogenasa en líquido y en suero, y el límite alto de la normalidad del laboratorio.',
     fields: [
       { name: 'protLiq', id: 'pp-li-pl', type: 'number', step: '0.1', label: 'Proteínas en LÍQUIDO pleural (g/dL)', placeholder: 'ej. 3.8', row: 'r1' },
       { name: 'protSuero', id: 'pp-li-ps', type: 'number', step: '0.1', label: 'Proteínas en SUERO (g/dL)', placeholder: 'ej. 6.4', row: 'r1' },
       { name: 'ldhLiq', id: 'pp-li-ll', type: 'number', step: '1', label: 'Lactato deshidrogenasa en LÍQUIDO (U/L)', placeholder: 'ej. 320', row: 'r2' },
       { name: 'ldhSuero', id: 'pp-li-ls', type: 'number', step: '1', label: 'Lactato deshidrogenasa en SUERO (U/L)', placeholder: 'ej. 210', row: 'r2' },
       { name: 'ldhLsn', id: 'pp-li-lsn', type: 'number', step: '1', label: 'Limite ALTO de la normalidad de la lactato deshidrogenasa sérica en tu laboratorio (U/L)', placeholder: 'ej. 250' },
-      { type: 'note', text: 'Los tres criterios de Light son cocientes entre el líquido y el suero, de modo que la muestra de suero tiene que extraerse a la vez: sin ella no se puede aplicar la regla y hay que repetir la punción. El limite alto de la normalidad varia entre laboratorios, y por eso se pide aquí en lugar de asumir un valor fijo.' },
+      { type: 'note', text: 'Los tres criterios de Light son cocientes entre el líquido y el suero, de modo que la muestra de suero tiene que extraerse a la vez: sin ella no se puede aplicar la regla y hay que repetir la punción. El límite alto de la normalidad varia entre laboratorios, y por eso se pide aquí en lugar de asumir un valor fijo.' },
       { name: 'albLiq', id: 'pp-li-al', type: 'number', step: '0.1', required: false, label: 'Albúmina en LÍQUIDO (g/dL, opcional)', placeholder: 'ej. 2.1', row: 'r3' },
       { name: 'albSuero', id: 'pp-li-as', type: 'number', step: '0.1', required: false, label: 'Albúmina en SUERO (g/dL, opcional)', placeholder: 'ej. 3.6', row: 'r3' },
       { name: 'diureticos', id: 'pp-li-diu', type: 'checkbox', label: 'El paciente esta tomando diuréticos y la clínica sugiere insuficiencia cardiaca' },
@@ -40,7 +40,7 @@ export const calculators = [
       const cumplidos = [];
       if (c1) cumplidos.push('cociente de proteínas mayor de 0.5');
       if (c2) cumplidos.push('cociente de lactato deshidrogenasa mayor de 0.6');
-      if (c3) cumplidos.push('lactato deshidrogenasa del líquido por encima de dos tercios del limite alto sérico');
+      if (c3) cumplidos.push('lactato deshidrogenasa del líquido por encima de dos tercios del límite alto sérico');
       const exudado = c1 || c2 || c3;
       let gradAlb = null;
       if (v.albLiq != null && v.albSuero != null) {
@@ -61,7 +61,7 @@ export const calculators = [
         if (r.gradAlb !== null) s += `El gradiente de albúmina es de ${r.gradAlb.toFixed(1)} g/dL `;
         s += `y el de proteínas de ${r.gradProt.toFixed(1)} g/dL. Con un gradiente de albúmina mayor de 1.2 o de proteínas mayor de 3.1 en un paciente con clínica de insuficiencia cardiaca tratada con diuréticos, el derrame se reclasifica como <strong>TRASUDADO</strong>: tratar la enfermedad de base y no seguir estudiando la pleura. Los criterios de Light etiquetan mal como exudado alrededor de una cuarta parte de los trasudados, y este es el escenario típico.`;
       } else if (r.exudado) {
-        s += 'Hay que buscar la causa: paraneumonico y empiema, neoplasia, tuberculosis, embolia pulmonar, pancreatitis, enfermedad autoinmunitaria, quilotorax o fármacos. Completar con glucosa, pH, recuento y fórmula, citología y cultivo, y añadir adenosina desaminasa, amilasa o triglicéridos según la sospecha.';
+        s += 'Hay que buscar la causa: paraneumónico y empiema, neoplasia, tuberculosis, embolia pulmonar, pancreatitis, enfermedad autoinmunitaria, quilotorax o fármacos. Completar con glucosa, pH, recuento y fórmula, citología y cultivo, y añadir adenosina desaminasa, amilasa o triglicéridos según la sospecha.';
         if (r.diureticos) s += ` Se han marcado diuréticos, pero los gradientes no alcanzan el umbral de rescate (albúmina ${r.gradAlb !== null ? r.gradAlb.toFixed(1) : 'no introducida'}, proteínas ${r.gradProt.toFixed(1)}): el derrame se mantiene como exudado.`;
       } else {
         s += 'Ningún criterio cumplido: es un trasudado. Las causas habituales son la insuficiencia cardiaca (la más frecuente de todas), la cirrosis con hidrotórax hepático, el síndrome nefrótico, la diálisis peritoneal y la hipoalbuminemia. Se trata la enfermedad de base y no hace falta seguir estudiando la pleura.';
@@ -72,13 +72,13 @@ export const calculators = [
     fragment: r => r.invalido ? 'valores no válidos' : r.rescatable ? 'exudado por Light, reclasificado como trasudado por el gradiente' : (r.exudado ? 'exudado' : 'trasudado')
   },
   {
-    key: 'derrame-paraneumonico', title: 'Derrame paraneumonico: estadio y drenaje', accent: '#8c3a34',
+    key: 'derrame-paraneumonico', title: 'Derrame paraneumónico: estadio y drenaje', accent: '#8c3a34',
     subtitle: 'Decide si basta el antibiótico o hace falta tubo de drenaje',
     incompleteMsg: 'Indica el aspecto del líquido y, si no es pus, introduce el pH.',
     fields: [
       { name: 'aspecto', id: 'pp-dp-asp', type: 'select', label: 'Aspecto del líquido obtenido', options: [
         { value: '', label: 'Selecciona' },
-        { value: 'claro', label: 'Claro o serohematico' },
+        { value: 'claro', label: 'Claro o serohemático' },
         { value: 'turbio', label: 'Turbio' },
         { value: 'pus', label: 'PUS FRANCO' } ] },
       { name: 'ph', id: 'pp-dp-ph', type: 'number', step: '0.01', required: false, label: 'pH del líquido pleural (no se mide en pus franco)', placeholder: 'ej. 7.15', row: 'r1' },
@@ -113,11 +113,11 @@ export const calculators = [
     },
     format: r => {
       if (r.invalido) return 'Revisa los valores: pH de 6 a 8, glucosa de 0 a 800 mg/dL, lactato deshidrogenasa de 0 a 50000 U/L y separación pleural de 0 a 300 mm.';
-      let s = `<strong>Derrame paraneumonico ${r.estadio}.</strong> `;
+      let s = `<strong>Derrame paraneumónico ${r.estadio}.</strong> `;
       if (r.drenar) {
         s += `Criterios de drenaje presentes: ${r.razones.join('; ')}. `;
         s += '<strong style="color:#8c3a34;">Colocar tubo de drenaje guiado por ecografía.</strong> Un calibre fino de 10 a 14 French es tan eficaz como uno grueso y mucho menos doloroso. El antibiótico solo no resuelve un derrame complicado ni un empiema, por muchos días que se prolongue. Antibiótico prolongado con cobertura anaerobia, ajustado a los cultivos. ';
-        s += 'Si el drenaje cesa y queda colección residual: <strong>activador tisular del plasminógeno 10 mg más DNasa 5 mg, dos veces al día durante 3 días</strong>; los dos juntos, porque por separado no funcionan, y nunca estreptoquinasa. Sin respuesta a los 5 a 7 días, con sepsis persistente o con pulmón atrapado: cirugía toracoscopica con desbridamiento y decorticación.';
+        s += 'Si el drenaje cesa y queda colección residual: <strong>activador tisular del plasminógeno 10 mg más DNasa 5 mg, dos veces al día durante 3 días</strong>; los dos juntos, porque por separado no funcionan, y nunca estreptoquinasa. Sin respuesta a los 5 a 7 días, con sepsis persistente o con pulmón atrapado: cirugía toracoscópica con desbridamiento y decorticación.';
       } else if (r.intermedio) {
         s += `Con un pH de ${r.ph}, por encima de 7.2 pero por debajo de 7.4, el derrame queda en ZONA INTERMEDIA: no hay criterio automático de drenaje y la decisión se individualiza con la evolución clínica, el tamaño del derrame y la presencia de tabiques. `;
         s += 'Mantener el antibiótico, repetir la ecografía y no perder de vista al paciente: si no mejora en 24 a 48 horas, repuncionar y drenar.';
@@ -168,9 +168,9 @@ export const calculators = [
       if (r.riesgo === 'alto') {
         s += 'Grupo de alto riesgo: conviene un seguimiento estrecho, valoración precoz por cirugía torácica si no responde, soporte nutricional activo y una conversación explícita con el paciente y la familia sobre el pronóstico y los objetivos del tratamiento.';
       } else if (r.riesgo === 'intermedio') {
-        s += 'Riesgo intermedio: tratamiento habitual con drenaje y antibiótico, y revaluacion a los 5 a 7 días para decidir tratamiento intrapleural o cirugía si no hay respuesta.';
+        s += 'Riesgo intermedio: tratamiento habitual con drenaje y antibiótico, y revaluación a los 5 a 7 días para decidir tratamiento intrapleural o cirugía si no hay respuesta.';
       } else {
-        s += 'Riesgo bajo: buena evolución esperable con drenaje y antibiótico adecuados, sin que ello permita relajar la vigilancia del debito del tubo ni de la respuesta clínica.';
+        s += 'Riesgo bajo: buena evolución esperable con drenaje y antibiótico adecuados, sin que ello permita relajar la vigilancia del débito del tubo ni de la respuesta clínica.';
       }
       if (r.pAlb === 1) s += ` <strong>La albúmina de ${r.albumina} g/L puntúa</strong>: la desnutrición es uno de los pocos componentes modificables de la escala, y el soporte nutricional forma parte del tratamiento.`;
       s += ' La escala estratifica el riesgo, no sustituye a la decisión clínica: el drenaje se decide por el análisis del líquido y la cirugía por la respuesta al tratamiento.';
@@ -202,7 +202,7 @@ export const calculators = [
       { name: 'ventilado', id: 'pp-nx-vm', type: 'checkbox', label: 'Paciente en ventilación mecánica' },
       { type: 'note', text: 'Contexto para la prevención de recurrencias.' },
       { name: 'segundoIpsi', id: 'pp-nx-2i', type: 'checkbox', label: 'Segundo episodio del mismo lado, o primero del lado contrario' },
-      { name: 'profesion', id: 'pp-nx-pro', type: 'checkbox', label: 'Profesion de riesgo: buceador, piloto o militar' },
+      { name: 'profesion', id: 'pp-nx-pro', type: 'checkbox', label: 'Profesión de riesgo: buceador, piloto o militar' },
       { type: 'note', text: 'El cambio principal de la guía de 2023 es que el TAMAÑO deja de ser el criterio: el manejo conservador puede considerarse en el neumotórax espontáneo primario poco sintomático con independencia de su tamaño, porque el ensayo que lo comparo con el drenaje mostró resultados no inferiores y muchas menos complicaciones. Todas las opciones se comentan con el paciente, priorizando la menos invasiva.' }
     ],
     compute(v) {
@@ -241,9 +241,9 @@ export const calculators = [
       if (r.cirugia) {
         const motivos = [];
         if (r.segundoIpsi) motivos.push('segundo episodio ipsilateral o primero contralateral');
-        if (r.profesion) motivos.push('profesion de riesgo');
+        if (r.profesion) motivos.push('profesión de riesgo');
         if (r.tension) motivos.push('neumotórax a tensión de inicio');
-        s += `<strong>Valorar cirugía de prevención de recurrencias</strong> (${motivos.join('; ')}): toracoscopia con pleurodesis quirúrgica y bullectomia, o toracotomía cuando se busca la tasa de recurrencia más baja posible. `;
+        s += `<strong>Valorar cirugía de prevención de recurrencias</strong> (${motivos.join('; ')}): toracoscopia con pleurodesis quirúrgica y bullectomía, o toracotomía cuando se busca la tasa de recurrencia más baja posible. `;
       }
       s += '<strong>Al alta, siempre</strong>: abandono del tabaco, que reduce de forma marcada la recurrencia; NO volar hasta la resolución completa comprobada; y buceo contraindicado de por vida salvo cirugía definitiva bilateral.';
       return s;

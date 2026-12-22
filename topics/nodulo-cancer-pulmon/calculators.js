@@ -26,7 +26,7 @@ export const calculators = [
     subtitle: 'Que hacer con un nódulo hallado por casualidad, según densidad, tamaño y riesgo',
     incompleteMsg: 'Introduce el diámetro medio del nódulo y elige su densidad, el número de nódulos y el riesgo del paciente.',
     fields: [
-      { name: 'excluido', id: 'ncp-fl-exc', type: 'select', label: 'El paciente entra en el ambito de la guía', options: [
+      { name: 'excluido', id: 'ncp-fl-exc', type: 'select', label: 'El paciente entra en el ámbito de la guía', options: [
         { v: 'no', t: 'Si: 35 años o más, inmunocompetente, sin cáncer conocido' },
         { v: 'edad', t: 'No: menor de 35 años' },
         { v: 'inmuno', t: 'No: inmunodeprimido' },
@@ -46,7 +46,7 @@ export const calculators = [
       { name: 'solido', id: 'ncp-fl-sol', type: 'number', step: '0.1', required: false, label: 'Componente SÓLIDO (mm, solo si es parcialmente sólido)', placeholder: 'ej. 4', row: 'r2' },
       { name: 'riesgo', id: 'ncp-fl-rie', type: 'select', label: 'Riesgo del paciente', options: [
         { v: 'bajo', t: 'Bajo: poco o ningún tabaco y sin otros factores' },
-        { v: 'alto', t: 'Alto: tabaquismo, edad avanzada, enfisema, cáncer previo, espiculacion o lóbulo superior' }
+        { v: 'alto', t: 'Alto: tabaquismo, edad avanzada, enfisema, cáncer previo, espiculación o lóbulo superior' }
       ] },
       { name: 'previos', id: 'ncp-fl-pre', type: 'select', label: 'Comparación con estudios previos', options: [
         { v: 'sin', t: 'No hay estudios previos o no se han revisado' },
@@ -77,7 +77,7 @@ export const calculators = [
         } else {
           plan = multiple
             ? 'Tomografía a los 3 a 6 meses y después a los 18 a 24 meses, guiándose por el nódulo más sospechoso.'
-            : 'Tomografía a los 3 meses, tomografía por emision de positrones o TOMA DE MUESTRA, según la probabilidad de malignidad.';
+            : 'Tomografía a los 3 meses, tomografía por emisión de positrones o TOMA DE MUESTRA, según la probabilidad de malignidad.';
           matiz = 'Por encima de 8 mm ya no basta con vigilar: hay que estimar la probabilidad y actuar en consecuencia.';
         }
       } else if (v.densidad === 'vidrio') {
@@ -95,7 +95,7 @@ export const calculators = [
           plan = 'SIN seguimiento rutinario.';
           matiz = 'Por debajo de 6 mm no suele poderse caracterizar de forma fiable el componente sólido.';
         } else if (v.solido != null && v.solido >= 6) {
-          plan = 'SOSPECHOSO: tomografía por emision de positrones, biopsia o RESECCIÓN.';
+          plan = 'SOSPECHOSO: tomografía por emisión de positrones, biopsia o RESECCIÓN.';
           matiz = 'Un componente sólido de 6 mm o más traduce invasión y saca al nódulo del terreno de la vigilancia.';
         } else {
           plan = 'Tomografía a los 3 a 6 meses para confirmar que persiste y después ANUAL hasta los 5 años.';
@@ -114,13 +114,13 @@ export const calculators = [
           cancer: 'con cáncer conocido, donde el nódulo puede ser una metástasis y el umbral de estudio es mucho más bajo',
           cribado: 'detectado en un programa de cribado, que se informa y se maneja con LUNG-RADS'
         };
-        return `<strong style="color:#8c3a34;">Este paciente queda FUERA del ambito de las guías de Fleischner</strong>: ${causas[r.fueraAmbito]}. Aplicarlas aquí puede retrasar un diagnóstico. El manejo se decide por el contexto clínico, no por esta tabla.`;
+        return `<strong style="color:#8c3a34;">Este paciente queda FUERA del ámbito de las guías de Fleischner</strong>: ${causas[r.fueraAmbito]}. Aplicarlas aquí puede retrasar un diagnóstico. El manejo se decide por el contexto clínico, no por esta tabla.`;
       }
       if (r.previos === 'estable') {
         return `<strong style="color:#3f6b52;">Estabilidad documentada.</strong> Un nódulo ${r.densidad === 'solido' ? 'sólido estable 2 años' : 'subsolido estable 5 años'} se considera benigno y NO necesita más seguimiento. Este es el gesto que más casos resuelve, y por eso se hace antes que cualquier tabla: buscar imágenes antiguas, incluidas las de otros centros y las de tomografías abdominales que incluyan las bases pulmonares.`;
       }
       if (r.masa) {
-        return `<strong style="color:#8c3a34;">${r.tam} mm es una MASA, no un nódulo.</strong> Por encima de 30 mm no hay periodo de observación ni algoritmo de vigilancia: se estudia como un cáncer hasta que se demuestre lo contrario, con tomografía por emision de positrones y toma de muestra.`;
+        return `<strong style="color:#8c3a34;">${r.tam} mm es una MASA, no un nódulo.</strong> Por encima de 30 mm no hay periodo de observación ni algoritmo de vigilancia: se estudia como un cáncer hasta que se demuestre lo contrario, con tomografía por emisión de positrones y toma de muestra.`;
       }
       const nombre = { solido: 'solido', parcial: 'parcialmente sólido', vidrio: 'en vidrio deslustrado puro' }[r.densidad];
       let s = `<strong>Nódulo ${nombre} ${r.multiple ? 'multiple' : 'unico'} de ${r.tam} mm</strong>`;
@@ -130,7 +130,7 @@ export const calculators = [
       s += ' Sea cual sea el plan, dejalo REGISTRADO y con cita cerrada: el nódulo perdido en el seguimiento es uno de los fallos de sistema más frecuentes y más evitables.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no válidos' : (r.fueraAmbito ? 'fuera del ambito de Fleischner' : (r.previos === 'estable' ? 'estable: sin más seguimiento' : (r.masa ? 'masa: estudiar como cáncer' : `nódulo de ${r.tam} mm`)))
+    fragment: r => r.invalido ? 'valores no válidos' : (r.fueraAmbito ? 'fuera del ámbito de Fleischner' : (r.previos === 'estable' ? 'estable: sin más seguimiento' : (r.masa ? 'masa: estudiar como cáncer' : `nódulo de ${r.tam} mm`)))
   },
 
   {
@@ -159,8 +159,8 @@ export const calculators = [
       { name: 'superior', id: 'ncp-rn-sup', type: 'checkbox', label: 'Localizado en lóbulo SUPERIOR', row: 'r3' },
       { name: 'cancer', id: 'ncp-rn-can', type: 'checkbox', label: 'Antecedente personal de otro cáncer', row: 'r4' },
       { name: 'enfisema', id: 'ncp-rn-enf', type: 'checkbox', label: 'Enfisema o fibrosis pulmonar', row: 'r4' },
-      { name: 'benigno', id: 'ncp-rn-ben', type: 'checkbox', label: 'Calcificación benigna (central, laminar, difusa o en palomita de maiz) o grasa' },
-      { type: 'note', text: 'Esta herramienta ordena en tres franjas los mismos predictores que usan los modelos publicados (edad, tabaco, cáncer previo, enfisema, tamaño, espiculacion, lóbulo superior, densidad y crecimiento). NO sustituye a un modelo validado ni da un porcentaje exacto: su utilidad es separar al paciente que se vigila del que necesita positrones y del que necesita histología.' }
+      { name: 'benigno', id: 'ncp-rn-ben', type: 'checkbox', label: 'Calcificación benigna (central, laminar, difusa o en palomita de maíz) o grasa' },
+      { type: 'note', text: 'Esta herramienta ordena en tres franjas los mismos predictores que usan los modelos publicados (edad, tabaco, cáncer previo, enfisema, tamaño, espiculación, lóbulo superior, densidad y crecimiento). NO sustituye a un modelo validado ni da un porcentaje exacto: su utilidad es separar al paciente que se vigila del que necesita positrones y del que necesita histología.' }
     ],
     compute(v) {
       if (v.edad == null || v.tam == null) return null;
@@ -190,7 +190,7 @@ export const calculators = [
     format: r => {
       if (r.invalido) return 'Revisa los valores: edad de 15 a 110 años y diámetro de 0.1 a 100 mm.';
       if (r.benigno) {
-        return `<strong style="color:#3f6b52;">Hay un signo de benignidad que cierra el caso.</strong> La calcificación central, laminar concéntrica, difusa o en palomita de maiz, y sobre todo la presencia de GRASA, son prácticamente diagnosticas de lesión benigna (granuloma o hamartoma) y no requieren más estudio. Cuidado: las calcificaciones EXCÉNTRICAS o punteadas NO tranquilizan, porque un tumor puede englobar un granuloma antiguo. La puntuación de riesgo (${r.p}) queda subordinada a este hallazgo.`;
+        return `<strong style="color:#3f6b52;">Hay un signo de benignidad que cierra el caso.</strong> La calcificación central, laminar concéntrica, difusa o en palomita de maíz, y sobre todo la presencia de GRASA, son prácticamente diagnosticas de lesión benigna (granuloma o hamartoma) y no requieren más estudio. Cuidado: las calcificaciones EXCÉNTRICAS o punteadas NO tranquilizan, porque un tumor puede englobar un granuloma antiguo. La puntuación de riesgo (${r.p}) queda subordinada a este hallazgo.`;
       }
       if (r.estableSolido) {
         return `<strong style="color:#3f6b52;">La estabilidad manda sobre la puntuación.</strong> Un nódulo SÓLIDO que lleva 2 años o más sin cambiar se considera benigno y no necesita más seguimiento, aunque el resto de los datos sumen riesgo (aquí suman ${r.p} puntos). Por eso buscar estudios previos va antes que cualquier estimación. En el nódulo SUBSOLIDO no vale el mismo plazo: hacen falta 5 años, porque esas lesiones crecen mucho más despacio.`;
@@ -199,7 +199,7 @@ export const calculators = [
       if (r.banda === 'BAJA') {
         s += '<span style="color:#3f6b52;">Corresponde aproximadamente a una probabilidad menor del 5%.</span> Conducta: <strong>VIGILANCIA con tomografía</strong> según los intervalos de Fleischner. No pedir positrones ni biopsiar por sistema: en esta franja el estudio invasivo produce más daño que beneficio.';
       } else if (r.banda === 'INTERMEDIA') {
-        s += '<span style="color:#8a6a1f;">Corresponde aproximadamente a una probabilidad del 5 al 65%.</span> Conducta: <strong>TOMOGRAFÍA POR EMISION DE POSITRONES</strong> y, según el resultado, biopsia. Es la franja donde más se decide, y donde hay que conocer los límites de la prueba: falsos negativos en lesiones menores de 8 a 10 mm, en el adenocarcinoma lepidico y en el carcinoide; falsos positivos en infección y granulomas.';
+        s += '<span style="color:#8a6a1f;">Corresponde aproximadamente a una probabilidad del 5 al 65%.</span> Conducta: <strong>TOMOGRAFÍA POR EMISIÓN DE POSITRONES</strong> y, según el resultado, biopsia. Es la franja donde más se decide, y donde hay que conocer los límites de la prueba: falsos negativos en lesiones menores de 8 a 10 mm, en el adenocarcinoma lepídico y en el carcinoide; falsos positivos en infección y granulomas.';
       } else {
         s += '<span style="color:#8c3a34;">Corresponde aproximadamente a una probabilidad mayor del 65%.</span> Conducta: <strong>TOMA DE MUESTRA o RESECCIÓN</strong> directa en el paciente operable, tras estadificar. Aquí un positrones negativo no tranquiliza lo suficiente como para volver a la vigilancia.';
       }
@@ -246,15 +246,15 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: edad de 15 a 110 años, carga de 0 a 200 paquetes-año y años desde el abandono de 0 a 90.';
       if (r.faltaAnos) return 'Es exfumador: indica cuantos años lleva sin fumar. A partir de los 15 años de abstinencia el cribado deja de estar indicado, porque el riesgo residual ya no compensa sus daños.';
       if (!r.cumple) {
-        return `<strong style="color:#8c3a34;">NO cumple los criterios de cribado</strong> por: ${r.motivos.join('; ')}. Fuera de la población definida, el balance entre beneficio y daño no esta demostrado: cribar a quien tiene poco riesgo multiplica los hallazgos falsos, las pruebas sobre lesiones benignas y el sobrediagnostico. Lo que si esta indicado siempre es ofrecer <strong>deshabituacion tabaquica</strong>, que es la intervención que más reduce el riesgo.`;
+        return `<strong style="color:#8c3a34;">NO cumple los criterios de cribado</strong> por: ${r.motivos.join('; ')}. Fuera de la población definida, el balance entre beneficio y daño no esta demostrado: cribar a quien tiene poco riesgo multiplica los hallazgos falsos, las pruebas sobre lesiones benignas y el sobrediagnóstico. Lo que si esta indicado siempre es ofrecer <strong>deshabituación tabaquica</strong>, que es la intervención que más reduce el riesgo.`;
       }
       let s = `<strong style="color:#3f6b52;">CUMPLE los criterios de cribado</strong>: ${r.edad} años, ${r.paq} paquetes-año y ${r.estado === 'act' ? 'fumador actual' : `abandono hace ${r.anos} años`}. Se le ofrece <strong>tomografía de baja dosis ANUAL</strong> dentro de un programa con seguimiento estructurado. `;
       if (r.limita) {
         s += '<br><strong style="color:#8c3a34;">Pero hay una condición que limita la esperanza de vida o que impediria una cirugía curativa.</strong> En ese caso NO se criba: detectar un cáncer que no se va a poder tratar solo añade pruebas, ansiedad y daño, sin beneficio posible. Es el criterio de exclusión que más se olvida.';
         return s;
       }
-      s += 'La decisión es COMPARTIDA y se documenta: hay que explicar que la mayoría de los hallazgos seran nódulos benignos que obligaran a repetir pruebas, que existe sobrediagnostico y que la radiación acumulada es baja pero no nula. ';
-      s += 'Y en cada visita del programa se ofrece <strong>deshabituacion tabaquica</strong>, cuyo beneficio se suma al del cribado y no lo sustituye. El cribado se interrumpe al cumplir 15 años sin fumar o cuando aparece una condición que impida un tratamiento curativo.';
+      s += 'La decisión es COMPARTIDA y se documenta: hay que explicar que la mayoría de los hallazgos seran nódulos benignos que obligaran a repetir pruebas, que existe sobrediagnóstico y que la radiación acumulada es baja pero no nula. ';
+      s += 'Y en cada visita del programa se ofrece <strong>deshabituación tabaquica</strong>, cuyo beneficio se suma al del cribado y no lo sustituye. El cribado se interrumpe al cumplir 15 años sin fumar o cuando aparece una condición que impida un tratamiento curativo.';
       return s;
     },
     fragment: r => r.invalido ? 'valores no válidos' : (r.faltaAnos ? 'faltan años desde el abandono' : (r.cumple ? (r.limita ? 'cumple criterios pero no procede cribar' : 'candidato a cribado anual') : 'no candidato a cribado'))
@@ -269,7 +269,7 @@ export const calculators = [
       { name: 'dlco', id: 'ncp-fp-dlco', type: 'number', step: '1', label: 'DLCO preoperatoria (% del predicho)', placeholder: 'ej. 58', row: 'r1' },
       { name: 'seg', id: 'ncp-fp-seg', type: 'number', step: '1', label: 'Segmentos FUNCIONANTES que se van a resecar', placeholder: 'ej. 5', row: 'r2' },
       { name: 'vo2', id: 'ncp-fp-vo2', type: 'number', step: '0.1', required: false, label: 'Consumo máximo de oxígeno (mL/kg/min, si se ha hecho)', placeholder: 'ej. 16', row: 'r2' },
-      { type: 'note', text: 'Segmentos broncopulmonares: 19 en total. Derecho 10 (superior 3, medio 2, inferior 5); izquierdo 9 (superior 3 más lingula 2, inferior 4). Resta los segmentos ya destruidos o atelectasicos, que no aportan función y por tanto no se pierden al resecar. La DLCO debe medirse SIEMPRE aunque el FEV1 sea normal, porque predice complicaciones de forma independiente y su omisión es uno de los fallos clásicos de esta valoración.' }
+      { type: 'note', text: 'Segmentos broncopulmonares: 19 en total. Derecho 10 (superior 3, medio 2, inferior 5); izquierdo 9 (superior 3 más lingula 2, inferior 4). Resta los segmentos ya destruidos o atelectásicos, que no aportan función y por tanto no se pierden al resecar. La DLCO debe medirse SIEMPRE aunque el FEV1 sea normal, porque predice complicaciones de forma independiente y su omisión es uno de los fallos clásicos de esta valoración.' }
     ],
     compute(v) {
       if (v.fev1 == null || v.dlco == null || v.seg == null) return null;
@@ -294,12 +294,12 @@ export const calculators = [
       } else if (r.riesgo === 'INTERMEDIO') {
         s += '<span style="color:#8a6a1f;"><strong>Riesgo INTERMEDIO</strong>: algún valor entre el 30 y el 60%.</span> Indicada una <strong>prueba de esfuerzo cardiopulmonar</strong>, que integra la reserva cardiaca, pulmonar y muscular mejor que cualquier parámetro aislado.';
       } else {
-        s += '<span style="color:#8c3a34;"><strong>Riesgo ALTO</strong>: algún valor por debajo del 30%.</span> La resección prevista tiene una probabilidad elevada de complicaciones y de incapacidad respiratoria posterior. Valorar <strong>resección menor</strong> (segmentectomia), <strong>radioterapia estereotáctica corporal</strong>, que es una alternativa curativa no quirúrgica en el estadio I, o ablación. Antes de descartar la cirugía, prueba de esfuerzo y gammagrafía de perfusión cuantificada, sobre todo si la función esta muy desigualmente repartida entre los dos pulmones.';
+        s += '<span style="color:#8c3a34;"><strong>Riesgo ALTO</strong>: algún valor por debajo del 30%.</span> La resección prevista tiene una probabilidad elevada de complicaciones y de incapacidad respiratoria posterior. Valorar <strong>resección menor</strong> (segmentectomía), <strong>radioterapia estereotáctica corporal</strong>, que es una alternativa curativa no quirúrgica en el estadio I, o ablación. Antes de descartar la cirugía, prueba de esfuerzo y gammagrafía de perfusión cuantificada, sobre todo si la función esta muy desigualmente repartida entre los dos pulmones.';
       }
       if (r.vo2 != null) {
         s += '<br>';
         if (r.vo2 > 20) s += `<strong style="color:#3f6b52;">Consumo máximo de oxígeno de ${r.vo2} mL/kg/min</strong>, por encima de 20: tolera la resección prevista, incluida la neumonectomía.`;
-        else if (r.vo2 >= 10) s += `<strong style="color:#8a6a1f;">Consumo máximo de oxígeno de ${r.vo2} mL/kg/min</strong>, en zona intermedia: la decisión se individualiza según la extensión de la resección, los valores predichos posoperatorios y la comorbilidad, y se toma en comite.`;
+        else if (r.vo2 >= 10) s += `<strong style="color:#8a6a1f;">Consumo máximo de oxígeno de ${r.vo2} mL/kg/min</strong>, en zona intermedia: la decisión se individualiza según la extensión de la resección, los valores predichos posoperatorios y la comorbilidad, y se toma en comité.`;
         else s += `<strong style="color:#8c3a34;">Consumo máximo de oxígeno de ${r.vo2} mL/kg/min</strong>, por debajo de 10: riesgo muy alto de mortalidad perioperatoria. La resección mayor esta desaconsejada y hay que ofrecer alternativas no quirúrgicas.`;
       }
       s += '<br><span style="opacity:.75;">Los valores predichos posoperatorios estiman la función, no el estado funcional global ni la voluntad del paciente. Alguien con números aceptables pero encamado o desnutrido sigue siendo de riesgo alto.</span>';

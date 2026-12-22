@@ -214,8 +214,8 @@ export const calculators = [
 
       const acciones = [];
       if (!v.dosisMax) acciones.push('Seguir titulando hasta la dosis máxima aprobada que se tolere: los beneficios demostrados se obtuvieron en ensayos que usaban esas dosis.');
-      if (sem > 4) acciones.push('La comprobacion de tensión, creatinina y potasio corresponde DENTRO de las 2 a 4 semanas de iniciar o subir. Aquí se ha hecho más tarde.');
-      else acciones.push('Estas dentro de la ventana correcta de comprobacion, que son 2 a 4 semanas tras iniciar o subir.');
+      if (sem > 4) acciones.push('La comprobación de tensión, creatinina y potasio corresponde DENTRO de las 2 a 4 semanas de iniciar o subir. Aquí se ha hecho más tarde.');
+      else acciones.push('Estas dentro de la ventana correcta de comprobación, que son 2 a 4 semanas tras iniciar o subir.');
 
       let avisoK = null;
       if (k !== null && k > 5.0) {
@@ -285,7 +285,7 @@ export const calculators = [
       ];
       const avisos = [];
       if (!v.hta) avisos.push('No has marcado hipertensión. Las recomendaciones de la guía de tensión están formuladas para pacientes con tensión alta y enfermedad renal crónica; la de la guía de diabetes exige diabetes, hipertensión y albuminuria a la vez.');
-      if (v.trasplante) avisos.push('En el receptor de trasplante renal adulto la primera línea cambia: se recomienda un calcioantagonista DIHIDROPIRIDÍNICO o un ARA II como antihipertensivo inicial (1C). Es lo contrario de lo que conviene en la glomerulopatía proteinurica, donde las dihidropiridinas pueden aumentar la proteinuria.');
+      if (v.trasplante) avisos.push('En el receptor de trasplante renal adulto la primera línea cambia: se recomienda un calcioantagonista DIHIDROPIRIDÍNICO o un ARA II como antihipertensivo inicial (1C). Es lo contrario de lo que conviene en la glomerulopatía proteinúrica, donde las dihidropiridinas pueden aumentar la proteinuria.');
 
       return { cat, grado, texto, color, u, dm, reglas, avisos };
     },

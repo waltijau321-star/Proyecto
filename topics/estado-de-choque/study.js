@@ -32,21 +32,21 @@ export const quiz = [
     type: 'cascade', dificultad: 'facil',
     vignette: 'Mujer de 34 años que recibió la primera dosis de amoxicilina hace 10 minutos. Presenta urticaria generalizada, edema de labios y lengua, estridor y sensación de muerte inminente. La tensión arterial es de 78 sobre 40 mmHg y la piel esta caliente y enrojecida.',
     steps: [
-      { q: 'Que perfil hemodinámico tiene?', options: ['Hipovolemico', 'Distributivo', 'Cardiogenico', 'Obstructivo'], correct: 1 },
+      { q: 'Que perfil hemodinámico tiene?', options: ['Hipovolémico', 'Distributivo', 'Cardiogénico', 'Obstructivo'], correct: 1 },
       { q: 'Cual es el tratamiento inmediato?', options: ['Adrenalina intramuscular', 'Corticoide intravenoso', 'Antihistamínico intravenoso', 'Broncodilatador inhalado'], correct: 0 },
       { q: 'Que no puede faltar al darle el alta?', options: ['Un ciclo de corticoide oral', 'Una analítica de control', 'Una dieta de exclusión amplia', 'Adrenalina autoinyectable'], correct: 3 }
     ],
-    explanation: 'La instauración en minutos con urticaria, angioedema, estridor e hipotensión con piel CALIENTE define una anafilaxia, que es un choque DISTRIBUTIVO. El tratamiento es ADRENALINA INTRAMUSCULAR en la cara anterolateral del muslo, repetible cada 5 a 15 minutos: no tiene sustituto, y los antihistamínicos y los corticoides son coadyuvantes que no deben retrasarla. Tampoco hay que esperar a la triptasa, porque el diagnóstico es clínico. Y al alta hay dos cosas que se omiten con enorme frecuencia y que forman parte del tratamiento: prescribir ADRENALINA AUTOINYECTABLE con formación sobre su uso, y derivar a alergologia con un plan escrito. Antes del alta, además, hay que vigilar la reacción bifásica.'
+    explanation: 'La instauración en minutos con urticaria, angioedema, estridor e hipotensión con piel CALIENTE define una anafilaxia, que es un choque DISTRIBUTIVO. El tratamiento es ADRENALINA INTRAMUSCULAR en la cara anterolateral del muslo, repetible cada 5 a 15 minutos: no tiene sustituto, y los antihistamínicos y los corticoides son coadyuvantes que no deben retrasarla. Tampoco hay que esperar a la triptasa, porque el diagnóstico es clínico. Y al alta hay dos cosas que se omiten con enorme frecuencia y que forman parte del tratamiento: prescribir ADRENALINA AUTOINYECTABLE con formación sobre su uso, y derivar a alergología con un plan escrito. Antes del alta, además, hay que vigilar la reacción bifásica.'
   },
   { q: 'Que papel tienen los antihistamínicos y los corticoides en la anafilaxia?', options: ['Son el tratamiento de elección', 'Sustituyen a la adrenalina si no hay', 'Se dan antes que la adrenalina', 'Son coadyuvantes'], correct: 3, explanation: 'No deben retrasar ni sustituir a la adrenalina intramuscular. Las muertes por anafilaxia se concentran en los casos en que la adrenalina se retrasa o no llega a administrarse.', dificultad: 'facil' },
-  { q: 'Que combinación caracteriza al choque neurogenico?', options: ['Hipotensión con taquicardia extrema', 'Hipotensión con bradicardia', 'Hipertensión con bradicardia', 'Hipotensión con piel fría y húmeda'], correct: 1, explanation: 'La pérdida del tono simpático por lesión medular alta produce vasodilatación SIN taquicardia compensadora, y la piel queda caliente y seca. En el politraumatizado hay que descartar antes la hemorragia.', dificultad: 'dificil' },
-  { q: 'Que hay que descartar antes de atribuir una hipotensión a un origen neurogenico?', options: ['Una hemorragia', 'Una arritmia', 'Una sepsis', 'Una intoxicación'], correct: 0, explanation: 'En el politraumatizado con lesión medular coexisten con frecuencia ambos mecanismos. Asumir que la hipotensión es neurogénica sin buscar sangrado es un error grave y evitable.', dificultad: 'dificil' },
+  { q: 'Que combinación caracteriza al choque neurogénico?', options: ['Hipotensión con taquicardia extrema', 'Hipotensión con bradicardia', 'Hipertensión con bradicardia', 'Hipotensión con piel fría y húmeda'], correct: 1, explanation: 'La pérdida del tono simpático por lesión medular alta produce vasodilatación SIN taquicardia compensadora, y la piel queda caliente y seca. En el politraumatizado hay que descartar antes la hemorragia.', dificultad: 'dificil' },
+  { q: 'Que hay que descartar antes de atribuir una hipotensión a un origen neurogénico?', options: ['Una hemorragia', 'Una arritmia', 'Una sepsis', 'Una intoxicación'], correct: 0, explanation: 'En el politraumatizado con lesión medular coexisten con frecuencia ambos mecanismos. Asumir que la hipotensión es neurogénica sin buscar sangrado es un error grave y evitable.', dificultad: 'dificil' },
   { q: 'Que corresponde hacer ante la agitación de un paciente hipoperfundido?', options: ['Administrar una benzodiacepina', 'Pautar un antipsicótico', 'Perfundirlo, no sedarlo', 'Sujetarlo mecánicamente'], correct: 2, explanation: 'La agitación es hipoperfusión cerebral, no ansiedad. Sedarla baja aun más la tensión y enmascara el deterioro, y es uno de los errores que más daño hacen en el paciente en choque.', dificultad: 'intermedio' },
   {
     type: 'cascade', dificultad: 'intermedio',
     vignette: 'Paciente ventilado en la unidad de críticos por un síndrome de distrés respiratorio. Se deteriora de forma brusca: la tensión cae a 70 sobre 45 mmHg, las presiones del respirador suben y las venas yugulares están ingurgitadas. No se ausculta murmullo vesicular en el hemitórax derecho y la ecografía no muestra deslizamiento pleural en ese lado.',
     steps: [
-      { q: 'Que perfil hemodinámico tiene?', options: ['Hipovolemico', 'Distributivo', 'Cardiogenico', 'Obstructivo'], correct: 3 },
+      { q: 'Que perfil hemodinámico tiene?', options: ['Hipovolémico', 'Distributivo', 'Cardiogénico', 'Obstructivo'], correct: 3 },
       { q: 'Que corresponde hacer en primer lugar?', options: ['Aumentar la noradrenalina', 'Descomprimir el hemitórax', 'Administrar un bolo de volumen', 'Bajar la presión positiva'], correct: 1 },
       { q: 'Hay que esperar la radiografía de confirmación?', options: ['Si, hay que confirmarlo antes', 'Si, salvo en parada cardiaca', 'No, el diagnóstico es clínico', 'Solo si hay ecografía disponible'], correct: 2 }
     ],
@@ -76,7 +76,7 @@ export const quiz = [
     type: 'cascade', dificultad: 'dificil',
     vignette: 'Varón de 68 años con un infarto agudo de miocardio de cara anterior. La tensión arterial es de 82 sobre 60 mmHg, la piel esta fría y sudorosa, hay crepitantes hasta campos medios y las venas yugulares están ingurgitadas. El ecocardiograma muestra una fracción de eyección del 25% y la coronariografía, enfermedad de tres vasos con oclusión de la descendente anterior.',
     steps: [
-      { q: 'Que perfil hemodinámico tiene?', options: ['Hipovolemico', 'Distributivo', 'Obstructivo', 'Cardiogenico'], correct: 3 },
+      { q: 'Que perfil hemodinámico tiene?', options: ['Hipovolémico', 'Distributivo', 'Obstructivo', 'Cardiogénico'], correct: 3 },
       { q: 'Que medida modifica más el pronóstico?', options: ['El balón de contrapulsación', 'La revascularización urgente', 'La perfusión de dobutamina', 'La ventilación no invasiva'], correct: 1 },
       { q: 'Que arterias corresponde revascularizar de entrada?', options: ['Los tres vasos en el mismo acto', 'Los dos vasos de mayor calibre', 'Ninguna hasta estabilizarlo', 'Solo la arteria responsable'], correct: 3 }
     ],
@@ -110,7 +110,7 @@ export const flashcards = [
   { front: 'Cuando cae la sistólica en la hemorragia', back: 'En el grado III, con más del 30% de pérdida. Antes, no.' },
   { front: 'Los cuatro grados de hemorragia', back: 'I menos del 15%, II del 15 al 30%, III del 31 al 40%, IV más del 40%.' },
   { front: 'Hemoglobina inicial normal', back: 'Esperable: aun no hay hemodilución. NO descarta sangrado importante.' },
-  { front: 'Déficit de base', back: 'Se altera antes que la tensión. Aportacion de la última edicion del manual de trauma.' },
+  { front: 'Déficit de base', back: 'Se altera antes que la tensión. Aportación de la última edición del manual de trauma.' },
   { front: 'La triada letal', back: 'Hipotermia, acidosis y coagulopatía. Cada una empeora a las otras dos.' },
   { front: 'Ácido tranexámico', back: 'PRECOZ en el traumatizado que sangra. Tarde pierde el beneficio.' },
   { front: 'Ion a reponer en la transfusión masiva', back: 'CALCIO: el citrato lo quela y agrava la coagulopatía.' },
@@ -118,10 +118,10 @@ export const flashcards = [
   { front: 'Piel caliente con hipotensión', back: 'Distributivo: gasto alto y resistencias bajas.' },
   { front: 'Yugulares ingurgitadas con hipotensión', back: 'NO es hipovolémico: cardiogénico u obstructivo.' },
   { front: 'Hipoperfusión CON congestión', back: 'La firma del choque cardiogénico.' },
-  { front: 'Choque neurogenico', back: 'Hipotensión con BRADICARDIA y piel caliente y seca. Descartar hemorragia antes.' },
+  { front: 'Choque neurogénico', back: 'Hipotensión con BRADICARDIA y piel caliente y seca. Descartar hemorragia antes.' },
   { front: 'Anafilaxia: tratamiento', back: 'ADRENALINA INTRAMUSCULAR en el muslo, repetible cada 5 a 15 minutos.' },
   { front: 'Antihistamínicos y corticoides en la anafilaxia', back: 'Coadyuvantes. No retrasan ni sustituyen a la adrenalina.' },
-  { front: 'Al alta tras una anafilaxia', back: 'Adrenalina autoinyectable, plan escrito y derivación a alergologia.' },
+  { front: 'Al alta tras una anafilaxia', back: 'Adrenalina autoinyectable, plan escrito y derivación a alergología.' },
   { front: 'Neumotórax a tensión', back: 'Diagnóstico CLÍNICO. Descomprimir sin esperar la radiografía.' },
   { front: 'Paciente ventilado que se deteriora de golpe', back: 'Pensar SIEMPRE en neumotórax.' },
   { front: 'Ventrículo derecho dilatado con septo aplanado', back: 'Embolia pulmonar masiva. Cuidado con el volumen.' },

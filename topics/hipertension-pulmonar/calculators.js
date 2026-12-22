@@ -104,7 +104,7 @@ export const calculators = [
         { value: 'alta', label: 'Mayor de 3.4 m/s' } ] },
       { type: 'note', text: 'Categoría A, ventrículos: cociente entre área del ventrículo derecho y del izquierdo mayor de 1, aplanamiento del tabique interventricular con índice de excentricidad mayor de 1.1 en sístole o en diástole.' },
       { name: 'a', id: 'hp-pe-a', type: 'checkbox', label: 'Signos de la categoría A (ventrículos)' },
-      { type: 'note', text: 'Categoría B, arteria pulmonar: tiempo de aceleración en el tracto de salida derecho menor de 105 ms o muesca mesosistólica, velocidad de la insuficiencia pulmonar protodiastolica mayor de 2.2 m/s, diámetro de la arteria pulmonar mayor que el de la aorta o mayor de 25 mm.' },
+      { type: 'note', text: 'Categoría B, arteria pulmonar: tiempo de aceleración en el tracto de salida derecho menor de 105 ms o muesca mesosistólica, velocidad de la insuficiencia pulmonar protodiastólica mayor de 2.2 m/s, diámetro de la arteria pulmonar mayor que el de la aorta o mayor de 25 mm.' },
       { name: 'b', id: 'hp-pe-b', type: 'checkbox', label: 'Signos de la categoría B (arteria pulmonar)' },
       { type: 'note', text: 'Categoría C, vena cava y aurícula derecha: vena cava inferior mayor de 21 mm con colapso inspiratorio reducido, área de la aurícula derecha en telesistole mayor de 18 cm2.' },
       { name: 'c', id: 'hp-pe-c', type: 'checkbox', label: 'Signos de la categoría C (vena cava y aurícula derecha)' },
@@ -143,7 +143,7 @@ export const calculators = [
         { value: '', label: 'Selecciona' },
         { value: 'dx', label: 'Al diagnóstico (tres estratos)' },
         { value: 'seg', label: 'En el seguimiento (cuatro estratos)' } ] },
-      { name: 'fc', id: 'hp-rh-fc', type: 'select', label: 'Clase funcional de la Organizacion Mundial de la Salud', options: [
+      { name: 'fc', id: 'hp-rh-fc', type: 'select', label: 'Clase funcional de la Organización Mundial de la Salud', options: [
         { value: '', label: 'Selecciona' },
         { value: '1', label: 'I: sin limitación de la actividad física' },
         { value: '2', label: 'II: limitación leve, síntomas con actividad ordinaria' },

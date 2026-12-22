@@ -77,7 +77,7 @@ export const calculators = [
       if (r.total < 36) s += '<br><strong style="color:#8c3a34;">Debilidad grave.</strong> Se asocia a más días de ventilación, mayor dependencia al alta y peor situación funcional al año. Toca rehabilitación intensiva y revisión de todos los factores modificables que sigan presentes.';
       else if (r.total < 48) s += '<br><strong style="color:#8a6a1f;">Cumple criterio de debilidad adquirida en la unidad de críticos</strong>, siempre que no haya otra causa que lo explique.';
       else s += '<br><span style="color:#3f6b52;">Por encima del umbral de 48.</span> Eso no excluye una debilidad en desarrollo: conviene repetir la medición, sobre todo si el paciente sigue inmóvil, sedado o con factores de riesgo activos.';
-      if (r.asimetrias.length) s += `<br><strong style="color:#8c3a34;">Hay ASIMETRÍA de dos o más puntos en ${r.asimetrias.length} grupo${r.asimetrias.length > 1 ? 's' : ''} (${r.asimetrias.join(', ')}).</strong> La debilidad adquirida es simétrica: una asimetría marcada obliga a buscar una lesión focal, como un ictus, una mielopatía, una plexopatia o una neuropatía por compresión, esta última frecuente tras una inmovilidad prolongada.`;
+      if (r.asimetrias.length) s += `<br><strong style="color:#8c3a34;">Hay ASIMETRÍA de dos o más puntos en ${r.asimetrias.length} grupo${r.asimetrias.length > 1 ? 's' : ''} (${r.asimetrias.join(', ')}).</strong> La debilidad adquirida es simétrica: una asimetría marcada obliga a buscar una lesión focal, como un ictus, una mielopatía, una plexopatía o una neuropatía por compresión, esta última frecuente tras una inmovilidad prolongada.`;
       if (r.debil && r.distal < r.proximal) s += '<br><span style="opacity:.8;">Los grupos DISTALES están más débiles que los proximales, lo que no es el patrón habitual de la debilidad adquirida y encaja mejor con un componente neuropático o con otra causa. Conviene explorar la sensibilidad.</span>';
       if (r.debil) s += '<br><span style="opacity:.75;">Antes de quedarse con este diagnóstico: comprobar que respeta la cara y los ojos, pedir fósforo, potasio, magnesio y calcio, y revisar la lista de fármacos. Son causas tratables en horas y explican muchos casos.</span>';
       return s;
@@ -179,7 +179,7 @@ export const calculators = [
     compute(v) {
       if (!v.simetria || !v.cara || !v.sensitivo || !v.curso) return null;
       const banderas = [];
-      if (v.simetria === 'asimetrica') banderas.push({ dato: 'debilidad ASIMÉTRICA', hacia: 'lesión focal: ictus, mielopatía, plexopatia o neuropatía por compresión' });
+      if (v.simetria === 'asimetrica') banderas.push({ dato: 'debilidad ASIMÉTRICA', hacia: 'lesión focal: ictus, mielopatía, plexopatía o neuropatía por compresión' });
       if (v.cara === 'afectada') banderas.push({ dato: 'afectación FACIAL u OCULAR', hacia: 'miastenia gravis, botulismo, síndrome de Miller Fisher o lesión de tronco' });
       if (v.sensitivo === 'nivel') banderas.push({ dato: 'NIVEL sensitivo o afectación de esfínteres', hacia: 'compresión o lesión MEDULAR, que es una urgencia de imagen' });
       if (v.curso === 'progresiva') banderas.push({ dato: 'curso PROGRESIVO o empeoramiento tras críticos', hacia: 'síndrome de Guillain-Barré u otra causa activa' });

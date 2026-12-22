@@ -37,8 +37,8 @@ export const calculators = [
       if (desfib) {
         pasos.push('DESFIBRILAR de inmediato');
         pasos.push('Reanudar compresiones sin comprobar el pulso');
-        pasos.push('Adrenalina 1 mg DESPUÉS de los intentos iniciales de desfibrilacion, y cada 3 a 5 min');
-        if (v.refractaria) pasos.push('Valorar amiodarona o lidocaína: pueden considerarse si no responde a la desfibrilacion');
+        pasos.push('Adrenalina 1 mg DESPUÉS de los intentos iniciales de desfibrilación, y cada 3 a 5 min');
+        if (v.refractaria) pasos.push('Valorar amiodarona o lidocaína: pueden considerarse si no responde a la desfibrilación');
       } else {
         pasos.push('Compresiones de calidad con el mínimo de interrupciones');
         pasos.push('Adrenalina 1 mg CUANTO ANTES, y después cada 3 a 5 min');
@@ -60,7 +60,7 @@ export const calculators = [
       s += r.pasos.map(p => `<li style="margin:3px 0;">${p}</li>`).join('');
       s += '</ol>';
       if (r.desfib && r.refractaria) {
-        s += '<br><span style="opacity:.85;">En la fibrilación refractaria, la guía de 2025 señala que la utilidad del <strong>cambio de vector</strong> y de la <strong>desfibrilacion secuencial doble</strong> NO esta establecida, aunque merecen más investigación. Lo que si esta claro es que no deben restar tiempo a compresiones de calidad.</span>';
+        s += '<br><span style="opacity:.85;">En la fibrilación refractaria, la guía de 2025 señala que la utilidad del <strong>cambio de vector</strong> y de la <strong>desfibrilación secuencial doble</strong> NO esta establecida, aunque merecen más investigación. Lo que si esta claro es que no deben restar tiempo a compresiones de calidad.</span>';
       }
       if (!r.desfib) {
         s += '<br><span style="opacity:.85;">Ojo con la <strong>seudoactividad eléctrica sin pulso</strong>: si en la ecografía hay contracción aunque no se palpe pulso, el pronóstico es mejor que en la ausencia real de actividad.</span>';
@@ -80,12 +80,12 @@ export const calculators = [
         { value: 'desfib', label: 'Desfibrilable (fibrilación o taquicardia sin pulso)' },
         { value: 'nodesfib', label: 'No desfibrilable (asistolia o actividad sin pulso)' }
       ] },
-      { name: 'descargas', id: 'sva-a2', type: 'number', step: '1', required: false, label: 'Descargas ya administradas (vacio si ninguna)', placeholder: 'ej. 0', row: true },
-      { name: 'ultima', id: 'sva-a3', type: 'number', step: '1', required: false, label: 'Min desde la última dosis (vacio si ninguna)', placeholder: 'ej. 4', row: true },
+      { name: 'descargas', id: 'sva-a2', type: 'number', step: '1', required: false, label: 'Descargas ya administradas (vacío si ninguna)', placeholder: 'ej. 0', row: true },
+      { name: 'ultima', id: 'sva-a3', type: 'number', step: '1', required: false, label: 'Min desde la última dosis (vacío si ninguna)', placeholder: 'ej. 4', row: true },
       { name: 'acceso', id: 'sva-a4', type: 'select', label: 'Acceso disponible', options: [
         { value: 'ninguno', label: 'Todavía ninguno' },
         { value: 'iv', label: 'Intravenoso' },
-        { value: 'io', label: 'Intraoseo' }
+        { value: 'io', label: 'Intraóseo' }
       ] }
     ],
     compute(v) {
@@ -97,7 +97,7 @@ export const calculators = [
         momento = 'Es razonable administrarla CUANTO ANTES. En este ritmo no hay descarga que dar, de modo que nada justifica esperar.';
         procede = true;
       } else if (descargas < 1) {
-        momento = 'Todavía NO. Es razonable administrarla después de los intentos INICIALES de desfibrilacion: lo que reinicia el corazón aquí es la descarga, y la adrenalina no debe retrasarla.';
+        momento = 'Todavía NO. Es razonable administrarla después de los intentos INICIALES de desfibrilación: lo que reinicia el corazón aquí es la descarga, y la adrenalina no debe retrasarla.';
         procede = false;
       } else {
         momento = `Ya procede por el ritmo: se han dado ${descargas} descarga${descargas === 1 ? '' : 's'}, de modo que los intentos iniciales están hechos.`;
@@ -116,7 +116,7 @@ export const calculators = [
       let via;
       if (v.acceso === 'iv') via = 'Por la vía intravenosa, que es la de primera elección.';
       else if (v.acceso === 'io') via = 'Por la intraósea, que es la alternativa razonable cuando la intravenosa no es viable o se retrasa.';
-      else via = 'Intentar primero un acceso INTRAVENOSO; si no es viable o se retrasa, el intraoseo es una alternativa razonable.';
+      else via = 'Intentar primero un acceso INTRAVENOSO; si no es viable o se retrasa, el intraóseo es una alternativa razonable.';
       return { desfib, descargas, momento, procede, toca, urgente, intervalo, via, sinAcceso: v.acceso === 'ninguno' };
     },
     format(r) {
@@ -127,14 +127,14 @@ export const calculators = [
       if (r.intervalo) s += `<br><strong>${r.intervalo}</strong>`;
       s += `<br><br><strong>Vía:</strong> ${r.via}`;
       if (r.sinAcceso) {
-        s += '<br><span style="opacity:.85;">Es el orden inverso al que mucha gente ha interiorizado: la guía de 2025 mantiene el <strong>intravenoso como primera elección</strong> y el intraoseo como alternativa, no al revés.</span>';
+        s += '<br><span style="opacity:.85;">Es el orden inverso al que mucha gente ha interiorizado: la guía de 2025 mantiene el <strong>intravenoso como primera elección</strong> y el intraóseo como alternativa, no al revés.</span>';
       }
       s += '<br><span style="opacity:.75;">La administración de fármacos por un <strong>tubo endotraqueal</strong> ya colocado es uno de los procedimientos obsoletos cuyas recomendaciones se han retirado en 2025. No es una vía de rescate.</span>';
       return s;
     },
     fragment: r => (r.urgente
       ? 'adrenalina 1 mg ahora, y cada 3 a 5 min'
-      : (r.procede ? 'adrenalina: no han pasado aun los 3 a 5 min desde la última dosis' : 'adrenalina aun no: primero los intentos iniciales de desfibrilacion'))
+      : (r.procede ? 'adrenalina: no han pasado aun los 3 a 5 min desde la última dosis' : 'adrenalina aun no: primero los intentos iniciales de desfibrilación'))
   },
 
   {
@@ -152,8 +152,8 @@ export const calculators = [
         { value: 'tvmono', label: 'Cardioversión de taquicardia ventricular monomorfa CON pulso' }
       ] },
       { name: 'onda', id: 'sva-e2', type: 'select', label: 'Tipo de onda del equipo', options: [
-        { value: 'bifasica', label: 'Bifasica' },
-        { value: 'monofasica', label: 'Monofasica' },
+        { value: 'bifasica', label: 'Bifásica' },
+        { value: 'monofasica', label: 'Monofásica' },
         { value: 'desconocida', label: 'No lo se' }
       ] },
       { name: 'primera', id: 'sva-e3', type: 'checkbox', label: 'Es la PRIMERA descarga de este episodio' }
@@ -167,8 +167,8 @@ export const calculators = [
           ? 'La energía máxima disponible del equipo monofásico.'
           : 'La energía que recomiende el fabricante del equipo; si no se conoce, la máxima disponible.';
       } else if (v.esc === 'tvpoli') {
-        energia = 'Energía de desfibrilacion: la que recomiende el fabricante del equipo.';
-        alerta = 'La taquicardia ventricular polimorfa se considera SIEMPRE inestable: desfibrilacion inmediata, porque el retraso empeora el resultado. Además, el sincronizador puede no capturar un QRS tan irregular.';
+        energia = 'Energía de desfibrilación: la que recomiende el fabricante del equipo.';
+        alerta = 'La taquicardia ventricular polimorfa se considera SIEMPRE inestable: desfibrilación inmediata, porque el retraso empeora el resultado. Además, el sincronizador puede no capturar un QRS tan irregular.';
       } else if (v.esc === 'fa' || v.esc === 'flutter') {
         energia = 'Primera descarga de 200 J o más.';
         nota = 'Es el cambio de 2025 que conviene tener presente: en la cardioversión de fibrilación auricular y de flutter, una primera descarga de mayor energía (200 J o más) es preferible a empezar con energías menores.';
@@ -182,7 +182,7 @@ export const calculators = [
       return { esc: v.esc, sincronizada, energia, nota, alerta, primera: !!v.primera, onda: v.onda };
     },
     format(r) {
-      let s = `<strong>${r.sincronizada ? 'Cardioversión SINCRONIZADA.' : 'Descarga NO sincronizada (desfibrilacion).'}</strong>`;
+      let s = `<strong>${r.sincronizada ? 'Cardioversión SINCRONIZADA.' : 'Descarga NO sincronizada (desfibrilación).'}</strong>`;
       s += `<br><strong>${r.energia}</strong>`;
       if (r.alerta) s += `<br><strong style="color:#8c3a34;">${r.alerta}</strong>`;
       if (r.nota) s += `<br><span style="opacity:.85;">${r.nota}</span>`;
@@ -195,15 +195,15 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Y lo que no depende de la energía: reanudar las compresiones inmediatamente después de la descarga, sin comprobar el pulso.</span>';
       return s;
     },
-    fragment: r => `${r.sincronizada ? 'cardioversión sincronizada' : 'desfibrilacion no sincronizada'}. ${r.energia}`
+    fragment: r => `${r.sincronizada ? 'cardioversión sincronizada' : 'desfibrilación no sincronizada'}. ${r.energia}`
   },
 
   {
     key: 'terminar-reanimacion', title: 'Terminar la reanimación', accent: '#7a4363',
-    subtitle: 'La regla depende del ambito, y el carbonico no decide solo',
-    incompleteMsg: 'Elige el ambito y la regla.',
+    subtitle: 'La regla depende del ámbito, y el carbónico no decide solo',
+    incompleteMsg: 'Elige el ámbito y la regla.',
     fields: [
-      { name: 'regla', id: 'sva-t1', type: 'select', label: 'Ambito y regla que corresponde', options: [
+      { name: 'regla', id: 'sva-t1', type: 'select', label: 'Ámbito y regla que corresponde', options: [
         { value: '', label: 'Elegir...' },
         { value: 'svb', label: 'Extrahospitalaria, regla de soporte vital BÁSICO' },
         { value: 'sva', label: 'Extrahospitalaria, regla de soporte vital AVANZADO' },
@@ -216,14 +216,14 @@ export const calculators = [
       { name: 'descarga', id: 'sva-t5', type: 'checkbox', label: 'Se ha administrado alguna descarga' },
       { name: 'rosc', id: 'sva-t6', type: 'checkbox', label: 'Se ha recuperado la circulación en algún momento' },
       { name: 'prolongar', id: 'sva-t7', type: 'checkbox', label: 'Hipotermia, intoxicación, embarazo, causa reversible en tratamiento o candidato a soporte extracorpóreo' },
-      { name: 'etco2', id: 'sva-t8', type: 'checkbox', label: 'Se esta usando un carbonico espirado bajo como argumento para parar' },
+      { name: 'etco2', id: 'sva-t8', type: 'checkbox', label: 'Se esta usando un carbónico espirado bajo como argumento para parar' },
       { type: 'note', text: 'Las reglas están diseñadas para no terminar la reanimación en alguien que todavía podría sobrevivir, de modo que se cumplen TODOS sus criterios o no se aplican.' }
     ],
     compute(v) {
       if (!v.regla) return null;
       const nombres = {
         svb: 'regla de soporte vital básico', sva: 'regla de soporte vital avanzado',
-        universal: 'regla universal', intra: 'ambito intrahospitalario'
+        universal: 'regla universal', intra: 'ámbito intrahospitalario'
       };
       let criterios = [];
       if (v.regla === 'svb' || v.regla === 'universal') {
@@ -250,13 +250,13 @@ export const calculators = [
     format(r) {
       let s;
       if (r.intra) {
-        s = '<strong>En el hospital no se aplican las reglas de terminacion extrahospitalarias.</strong> La decisión es clínica y del equipo: valora la duración y la calidad de la reanimación, el ritmo inicial, las causas reversibles ya descartadas y la situación previa del paciente.';
+        s = '<strong>En el hospital no se aplican las reglas de terminación extrahospitalarias.</strong> La decisión es clínica y del equipo: valora la duración y la calidad de la reanimación, el ritmo inicial, las causas reversibles ya descartadas y la situación previa del paciente.';
       } else if (r.cumple && r.prolongar) {
         // Un motivo para prolongar manda sobre la regla: sin esto, el titular decia que era
         // razonable terminar y tres lineas mas abajo que habia que seguir.
         s = `<strong>Se cumplen los criterios de la ${r.nombre}, pero NO es el momento de parar.</strong>`;
       } else if (r.cumple) {
-        s = `<strong style="color:#8c3a34;">Se cumplen todos los criterios de la ${r.nombre}:</strong> es razonable plantear la terminacion de la reanimación.`;
+        s = `<strong style="color:#8c3a34;">Se cumplen todos los criterios de la ${r.nombre}:</strong> es razonable plantear la terminación de la reanimación.`;
       } else {
         s = `<strong>NO se cumplen todos los criterios de la ${r.nombre}: continuar la reanimación.</strong>`;
         s += `<br><span style="opacity:.85;">Falta que se cumpla: ${r.faltan.join('; ')}.</span>`;
@@ -265,13 +265,13 @@ export const calculators = [
         s += '<br><strong style="color:#8c3a34;">Hay un motivo para PROLONGAR</strong> por encima de cualquier regla: hipotermia, intoxicación, embarazo, causa reversible en tratamiento o candidatura a soporte extracorpóreo.';
       }
       if (r.etco2) {
-        s += '<br><strong style="color:#8c3a34;">El dióxido de carbono espirado NO debe usarse de forma aislada para terminar la reanimación.</strong> Es un aviso expreso de la edicion de 2025. Informa de la calidad de las compresiones y del pronóstico, pero no decide por si solo.';
+        s += '<br><strong style="color:#8c3a34;">El dióxido de carbono espirado NO debe usarse de forma aislada para terminar la reanimación.</strong> Es un aviso expreso de la edición de 2025. Informa de la calidad de las compresiones y del pronóstico, pero no decide por si solo.';
       }
       s += '<br><span style="opacity:.75;">Para dimensionar la decisión: la supervivencia al alta tras parada extrahospitalaria atendida ronda el <strong>10%</strong>, y tras parada intrahospitalaria el <strong>24.2%</strong>, con buen resultado neurológico en cerca del <strong>85%</strong> de los supervivientes. Cuando se decide parar, la decisión se toma en equipo, se comunica y se documenta, y la atención a la familia y al propio equipo forma parte del cuidado.</span>';
       return s;
     },
     fragment(r) {
-      if (r.intra) return 'ambito intrahospitalario: no hay regla de terminacion, es decisión del equipo';
+      if (r.intra) return 'ámbito intrahospitalario: no hay regla de terminación, es decisión del equipo';
       if (r.prolongar) return `hay un motivo para prolongar por encima de la ${r.nombre}`;
       return r.cumple ? `se cumplen los criterios de la ${r.nombre}` : `no se cumplen los criterios de la ${r.nombre}: continuar`;
     }

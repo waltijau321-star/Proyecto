@@ -78,7 +78,7 @@ export const calculators = [
       }
       s += `<strong>Restricción ${r.tipo}.</strong> `;
       if (r.dlcoBaja) {
-        s += 'Una DLCO baja con volúmenes bajos indica que el problema esta en el PARÉNQUIMA: enfermedad intersticial difusa, sarcoidosis, neumoconiosis o EPID por fármacos. Toca tomografía de alta resolución en inspiración, espiración y prono, interrogatorio exhaustivo de exposiciones, panel de autoinmunidad y revisión de la medicación, antes de llevar el caso al comite multidisciplinar.';
+        s += 'Una DLCO baja con volúmenes bajos indica que el problema esta en el PARÉNQUIMA: enfermedad intersticial difusa, sarcoidosis, neumoconiosis o EPID por fármacos. Toca tomografía de alta resolución en inspiración, espiración y prono, interrogatorio exhaustivo de exposiciones, panel de autoinmunidad y revisión de la medicación, antes de llevar el caso al comité multidisciplinar.';
       } else {
         s += 'Una DLCO conservada con volúmenes bajos indica que el pulmón esta SANO y que el problema esta en la bomba o en la caja: obesidad, derrame, cifoescoliosis, espondilitis, parálisis diafragmática o enfermedad neuromuscular. ';
         if (r.kco !== null && r.kco >= 100) s += 'La KCO por encima del 100% lo confirma: el pulmón transfiere más por unidad de volumen porque esta poco distendido. ';
@@ -108,14 +108,14 @@ export const calculators = [
         { value: 'difusa', label: 'Difusa, sin predominio claro' } ] },
       { type: 'note', text: 'Hallazgos que apoyan el patrón de neumonía intersticial usual.' },
       { name: 'panal', id: 'ei-tc-panal', type: 'checkbox', label: 'Panal de abeja: quistes agrupados, de pared gruesa y tamaño similar, en varias capas subpleurales' },
-      { name: 'reticulacion', id: 'ei-tc-ret', type: 'checkbox', label: 'Reticulacion subpleural' },
+      { name: 'reticulacion', id: 'ei-tc-ret', type: 'checkbox', label: 'Reticulación subpleural' },
       { name: 'traccion', id: 'ei-tc-trac', type: 'checkbox', label: 'Bronquiectasias o bronquiolectasias de tracción periféricas' },
       { type: 'note', text: 'Hallazgos que apuntan a un DIAGNÓSTICO ALTERNATIVO. Cualquiera de ellos, si es prominente, saca el caso del patrón de neumonía intersticial usual.' },
       { name: 'vidrio', id: 'ei-tc-vid', type: 'checkbox', label: 'Vidrio deslustrado EXTENSO, más allá de lo que acompaña a la fibrosis' },
       { name: 'mosaico', id: 'ei-tc-mos', type: 'checkbox', label: 'Mosaico con atrapamiento aéreo en espiración en tres o más lóbulos' },
       { name: 'quistes', id: 'ei-tc-qui', type: 'checkbox', label: 'Quistes no en panal, nódulos centrolobulillares profusos o consolidación' },
-      { name: 'perilinfatico', id: 'ei-tc-peri', type: 'checkbox', label: 'Nódulos de distribución perilinfatica o adenopatías hiliares simétricas' },
-      { type: 'note', text: 'El patrón NO es el diagnóstico: es lo que decide si hace falta muestra histológica y hacia donde se dirige el estudio. La lectura de la tomografía y la decisión final deben pasar por el COMITE MULTIDISCIPLINAR, que es el patrón de referencia del diagnóstico de las EPID por encima de cualquier prueba aislada, incluida la biopsia.' }
+      { name: 'perilinfatico', id: 'ei-tc-peri', type: 'checkbox', label: 'Nódulos de distribución perilinfática o adenopatías hiliares simétricas' },
+      { type: 'note', text: 'El patrón NO es el diagnóstico: es lo que decide si hace falta muestra histológica y hacia donde se dirige el estudio. La lectura de la tomografía y la decisión final deben pasar por el COMITÉ MULTIDISCIPLINAR, que es el patrón de referencia del diagnóstico de las EPID por encima de cualquier prueba aislada, incluida la biopsia.' }
     ],
     compute(v) {
       if (!v.distribucion) return null;
@@ -123,7 +123,7 @@ export const calculators = [
       if (v.vidrio) alternativos.push('vidrio deslustrado extenso');
       if (v.mosaico) alternativos.push('mosaico con atrapamiento aéreo');
       if (v.quistes) alternativos.push('quistes, nódulos o consolidación');
-      if (v.perilinfatico) alternativos.push('nódulos perilinfaticos o adenopatías');
+      if (v.perilinfatico) alternativos.push('nódulos perilinfáticos o adenopatías');
       if (v.distribucion === 'superior') alternativos.push('predominio en lóbulos superiores');
       if (v.distribucion === 'peribronco') alternativos.push('distribución peribroncovascular');
       const basal = v.distribucion === 'basal';
@@ -131,19 +131,19 @@ export const calculators = [
       if (alternativos.length) {
         patron = 'DIAGNÓSTICO ALTERNATIVO';
         biopsia = 'según el diagnóstico que se sospeche';
-        orientacion = 'El estudio se redirige: el mosaico con atrapamiento aéreo apunta con fuerza a neumonitis por hipersensibilidad; los nódulos perilinfaticos con adenopatías simétricas, a sarcoidosis o a beriliosis; el vidrio extenso, a neumonía intersticial no específica, a EPID por fármacos o a infección; y la consolidación, a neumonía organizada.';
+        orientacion = 'El estudio se redirige: el mosaico con atrapamiento aéreo apunta con fuerza a neumonitis por hipersensibilidad; los nódulos perilinfáticos con adenopatías simétricas, a sarcoidosis o a beriliosis; el vidrio extenso, a neumonía intersticial no específica, a EPID por fármacos o a infección; y la consolidación, a neumonía organizada.';
       } else if (basal && v.panal) {
         patron = 'NEUMONÍA INTERSTICIAL USUAL DEFINITIVA';
         biopsia = 'NO indicada';
         orientacion = 'Con este patrón y un contexto clínico compatible, tras excluir exposiciones, autoinmunidad y fármacos, el diagnóstico es fibrosis pulmonar idiopática sin necesidad de muestra histológica. Se evita así un procedimiento con mortalidad propia.';
       } else if (basal && v.traccion && v.reticulacion) {
         patron = 'NEUMONÍA INTERSTICIAL USUAL PROBABLE';
-        biopsia = 'se discute caso a caso en el comite';
+        biopsia = 'se discute caso a caso en el comité';
         orientacion = 'En el varón mayor, fumador y con clínica típica, muchos grupos ya no biopsian con este patrón. En el paciente joven, en la mujer o si hay cualquier dato de autoinmunidad o de exposición, el rendimiento de la muestra sube y suele merecer la pena.';
       } else {
         patron = 'INDETERMINADA';
         biopsia = 'habitualmente indicada';
-        orientacion = 'Fibrosis presente pero sin rasgos suficientes para clasificarla ni para sugerir una alternativa. Suele requerir criobiopsia transbronquial o biopsia quirúrgica, siempre decidida en comite y valorando el riesgo del procedimiento frente a lo que va a cambiar el resultado.';
+        orientacion = 'Fibrosis presente pero sin rasgos suficientes para clasificarla ni para sugerir una alternativa. Suele requerir criobiopsia transbronquial o biopsia quirúrgica, siempre decidida en comité y valorando el riesgo del procedimiento frente a lo que va a cambiar el resultado.';
       }
       return { patron, biopsia, orientacion, alternativos, basal, panal: !!v.panal };
     },
@@ -151,7 +151,7 @@ export const calculators = [
       let s = `<strong>Patrón: ${r.patron}.</strong> Biopsia ${r.biopsia}. ${r.orientacion} `;
       if (r.alternativos.length) s += `Hallazgos que sacan el caso del patrón de neumonía intersticial usual: ${r.alternativos.join('; ')}. `;
       if (r.panal && !r.basal) s += '<strong>Ojo:</strong> hay panal pero sin distribución subpleural y basal, lo que obliga a revisar si de verdad es panal o si son quistes de otra causa o enfisema paraseptal, que es el error de lectura más frecuente de este tema. ';
-      s += '<strong>En todos los casos</strong>: interrogatorio exhaustivo de aves, humedades e historia laboral completa, panel de autoinmunidad amplio, revisión de todos los fármacos incluidos los suspendidos, y discusión en COMITE MULTIDISCIPLINAR antes de cerrar el diagnóstico.';
+      s += '<strong>En todos los casos</strong>: interrogatorio exhaustivo de aves, humedades e historia laboral completa, panel de autoinmunidad amplio, revisión de todos los fármacos incluidos los suspendidos, y discusión en COMITÉ MULTIDISCIPLINAR antes de cerrar el diagnóstico.';
       return s;
     },
     fragment: r => `TCAR: ${r.patron}, biopsia ${r.biopsia}`
@@ -171,7 +171,7 @@ export const calculators = [
       { name: 'dlcoAct', id: 'ei-fp-dlcoa', type: 'number', step: '1', label: 'DLCO ACTUAL (% del predicho)', placeholder: 'ej. 50', row: 'r2' },
       { name: 'meses', id: 'ei-fp-mes', type: 'number', step: '1', required: false, label: 'Meses transcurridos entre las dos medidas (opcional)', placeholder: 'ej. 10' },
       { name: 'sintomas', id: 'ei-fp-sin', type: 'checkbox', label: 'Empeoramiento de los síntomas respiratorios' },
-      { name: 'radiologia', id: 'ei-fp-rad', type: 'checkbox', label: 'Progresión radiológica: más reticulacion o bronquiectasias de tracción, panal nuevo o más extenso, o pérdida de volumen' },
+      { name: 'radiologia', id: 'ei-fp-rad', type: 'checkbox', label: 'Progresión radiológica: más reticulación o bronquiectasias de tracción, panal nuevo o más extenso, o pérdida de volumen' },
       { name: 'alternativa', id: 'ei-fp-alt', type: 'checkbox', label: 'Descartadas otras explicaciones del deterioro: infección, insuficiencia cardiaca, embolia pulmonar y progresión de la enfermedad de base' },
       { type: 'note', text: 'Los criterios se aplican solo a EPID fibrosantes DISTINTAS de la fibrosis pulmonar idiopática, porque esta ya se considera progresiva por definición y se trata con antifibrótico desde el diagnóstico. La progresión fisiológica es una caída ABSOLUTA del porcentaje del predicho: de una FVC del 74% a una del 67% son 7 puntos absolutos, no un 9% relativo.' }
     ],
@@ -202,7 +202,7 @@ export const calculators = [
         return s;
       }
       if (r.cumple) {
-        s += '<strong style="color:#8c3a34;">Cumple criterios de FIBROSIS PULMONAR PROGRESIVA.</strong> Añadir NINTEDANIB, que redujo la caída de la FVC en este fenotipo con independencia de la enfermedad de base. A diferencia de la fibrosis idiopática, aquí el inmunosupresor SI tiene papel cuando la enfermedad de base lo justifica, y con frecuencia se combinan las dos estrategias. Reevaluar además si persiste una causa corregible (antígeno en la neumonitis por hipersensibilidad, fármaco, exposición laboral), valorar trasplante en el candidato y llevar el caso de nuevo al comite.';
+        s += '<strong style="color:#8c3a34;">Cumple criterios de FIBROSIS PULMONAR PROGRESIVA.</strong> Añadir NINTEDANIB, que redujo la caída de la FVC en este fenotipo con independencia de la enfermedad de base. A diferencia de la fibrosis idiopática, aquí el inmunosupresor SI tiene papel cuando la enfermedad de base lo justifica, y con frecuencia se combinan las dos estrategias. Reevaluar además si persiste una causa corregible (antígeno en la neumonitis por hipersensibilidad, fármaco, exposición laboral), valorar trasplante en el candidato y llevar el caso de nuevo al comité.';
       } else if (r.n >= 2 && !r.alternativa) {
         s += '<strong style="color:#8a6a1f;">Hay criterios suficientes, pero falta descartar otras explicaciones.</strong> Antes de aceptar la progresión hay que excluir infección respiratoria, insuficiencia cardiaca, sobrecarga de volumen, embolia pulmonar, toxicidad de un fármaco nuevo y mala técnica en las pruebas de función. Sin ese paso, el diagnóstico no se sostiene.';
       } else {
@@ -223,7 +223,7 @@ export const calculators = [
         { value: 'h', label: 'Hombre (1)' } ] },
       { name: 'edad', id: 'ei-gap-edad', type: 'number', step: '1', label: 'Edad (años)', placeholder: 'ej. 68', row: 'r1' },
       { name: 'fvc', id: 'ei-gap-fvc', type: 'number', step: '1', label: 'FVC (% del predicho)', placeholder: 'ej. 62', row: 'r1' },
-      { name: 'dlco', id: 'ei-gap-dlco', type: 'number', step: '1', required: false, label: 'DLCO (% del predicho; dejar vacio si no se pudo realizar)', placeholder: 'ej. 44' },
+      { name: 'dlco', id: 'ei-gap-dlco', type: 'number', step: '1', required: false, label: 'DLCO (% del predicho; dejar vacío si no se pudo realizar)', placeholder: 'ej. 44' },
       { type: 'note', text: 'Puntuación: sexo (mujer 0, hombre 1). Edad (60 o menos 0, de 61 a 65 un punto, más de 65 dos puntos). FVC (más del 75% 0, del 50 al 75% un punto, menos del 50% dos puntos). DLCO (más del 55% 0, del 36 al 55% un punto, 35% o menos dos puntos, no realizable tres puntos). Total de 0 a 8, en tres estadios. Se desarrollo para la fibrosis pulmonar idiopática y después se ha aplicado a otras EPID fibrosantes.' }
     ],
     compute(v) {
@@ -244,7 +244,7 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: edad de 1 a 120 años y porcentajes del predicho entre 1 y 200.';
       let s = `<strong>GAP ${r.total} de 8 puntos: estadio ${r.estadio}.</strong> Mortalidad estimada al año ${r.mort1} y a los 3 años ${r.mort3}. Desglose: sexo ${r.pSexo}, edad ${r.pEdad}, FVC ${r.pFvc}, DLCO ${r.pDlco}. `;
       if (r.sinDlco) s += '<strong>La DLCO no se ha introducido</strong> y se ha puntuado como no realizable, que son 3 puntos: si el paciente si puede hacerla, conviene medirla, porque puede bajar el estadio de forma sustancial. ';
-      if (r.estadio === 'III') s += 'Estadio de máximo riesgo: asegurar que el paciente ya esta remitido a trasplante, valorar la inclusion en lista y plantear cuidados paliativos en paralelo, no como alternativa. Conviene hablar de objetivos de cuidado antes de la primera exacerbación aguda, porque en ese momento la ventilación invasiva rara vez cambia el desenlace.';
+      if (r.estadio === 'III') s += 'Estadio de máximo riesgo: asegurar que el paciente ya esta remitido a trasplante, valorar la inclusión en lista y plantear cuidados paliativos en paralelo, no como alternativa. Conviene hablar de objetivos de cuidado antes de la primera exacerbación aguda, porque en ese momento la ventilación invasiva rara vez cambia el desenlace.';
       else if (r.estadio === 'II') s += 'Riesgo intermedio: antifibrótico, rehabilitación respiratoria, oxígeno si procede y seguimiento funcional cada 3 a 6 meses. Si no se ha hecho, remitir a trasplante ahora.';
       else s += 'Riesgo bajo en el momento actual. El índice es una foto, no una predicción individual: lo que más informa del pronóstico es la VELOCIDAD de caída de la FVC en los siguientes 6 a 12 meses, de modo que la derivación a trasplante se hace igualmente en el diagnóstico y no se aplaza por un estadio favorable.';
       return s;

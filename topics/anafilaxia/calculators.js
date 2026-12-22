@@ -15,7 +15,7 @@ export const calculators = [
         { value: 'probable', label: 'Alérgeno PROBABLE para este paciente' },
         { value: 'conocido', label: 'Alérgeno CONOCIDO para este paciente' }
       ] },
-      { name: 'piel', id: 'ana-c2', type: 'checkbox', label: 'Piel o mucosas: urticaria generalizada, prurito, rubor, edema de labios, lengua o uvula' },
+      { name: 'piel', id: 'ana-c2', type: 'checkbox', label: 'Piel o mucosas: urticaria generalizada, prurito, rubor, edema de labios, lengua o úvula' },
       { name: 'resp', id: 'ana-c3', type: 'checkbox', label: 'Respiratorio: disnea, sibilancias, estridor, hipoxemia' },
       { name: 'hipo', id: 'ana-c4', type: 'checkbox', label: 'Hipotensión o síntomas de disfunción de órgano (síncope, hipotonía, incontinencia)' },
       { name: 'gi', id: 'ana-c5', type: 'checkbox', label: 'Gastrointestinal persistente: dolor abdominal cólico, vómitos' },
@@ -94,7 +94,7 @@ export const calculators = [
     incompleteMsg: 'Introduce la dosis deseada en mcg/min.',
     fields: [
       { name: 'dosis', id: 'ana-p1', type: 'number', step: '0.5', label: 'Dosis deseada (mcg/min)', placeholder: 'ej. 2', row: true },
-      { name: 'prep', id: 'ana-p2', type: 'select', label: 'Preparacion', row: true, options: [
+      { name: 'prep', id: 'ana-p2', type: 'select', label: 'Preparación', row: true, options: [
         { value: 'remota', label: '1 mg en 1000 mL de salino (1 mcg/mL)' },
         { value: 'bomba', label: '1 mg en 100 mL de salino (10 mcg/mL)' }
       ] },
@@ -166,7 +166,7 @@ export const calculators = [
         s += '<br><span style="opacity:.85;">El valor predictivo negativo de 1 hora de observación es del 95%.</span>';
       }
       s += '<br><span style="opacity:.85;">Antihistamínicos y corticoides <strong>no</strong> previenen la reacción bifásica y no acortan la observación.</span>';
-      s += '<br><span style="opacity:.75;">Al alta, a todos: educación sobre la bifásica y el desencadenante, autoinyector de adrenalina y derivación al alergologo.</span>';
+      s += '<br><span style="opacity:.75;">Al alta, a todos: educación sobre la bifásica y el desencadenante, autoinyector de adrenalina y derivación al alergólogo.</span>';
       return s;
     },
     fragment(r) {

@@ -38,7 +38,7 @@ export const calculators = [
         { value: '', label: 'Selecciona' },
         { value: '-1', label: 'Ausentes' },
         { value: '1', label: 'Establecidas (micro o macrovasculares)' } ], row: 'r3' },
-      { name: 'apoyo', id: 'dm-mh-apoyo', type: 'select', label: 'Recursos, apoyo y motivacion', options: [
+      { name: 'apoyo', id: 'dm-mh-apoyo', type: 'select', label: 'Recursos, apoyo y motivación', options: [
         { value: '', label: 'Selecciona' },
         { value: '-1', label: 'Favorables' },
         { value: '1', label: 'Limitados' } ], row: 'r3' },

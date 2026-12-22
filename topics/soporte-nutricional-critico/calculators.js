@@ -133,20 +133,20 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: peso de 25 a 300 kg, talla de 120 a 230 cm, propofol de 0 a 3000 mL y glucosado de 0 a 5000 mL.';
       let s = `<strong>Objetivo orientativo: ${r.kcalObjetivo} kcal y ${r.protObjetivo} g de proteína al día.</strong>`;
       s += `<br><span style="opacity:.85;">Calculado sobre el peso ${r.tipoPeso} de ${r.pesoCalc.toFixed(1)} kg (índice de masa corporal ${r.imc.toFixed(1)}).</span>`;
-      if (r.obesidad) s += `<br><strong style="color:#6b4a8c;">Hay obesidad, de modo que se ha usado el peso AJUSTADO</strong> (${r.ajustado.toFixed(1)} kg) y no el real. Calcular con el peso de la bascula habría dado un objetivo groseramente excesivo, y es un error aritmetico muy frecuente.`;
+      if (r.obesidad) s += `<br><strong style="color:#6b4a8c;">Hay obesidad, de modo que se ha usado el peso AJUSTADO</strong> (${r.ajustado.toFixed(1)} kg) y no el real. Calcular con el peso de la bascula habría dado un objetivo groseramente excesivo, y es un error aritmético muy frecuente.`;
       else if (r.edemas) s += `<br><span style="color:#6b4a8c;">Con edemas o ascitis, el peso de la bascula no sirve:</span> se ha usado el peso ideal de ${r.ideal.toFixed(1)} kg.`;
       if (r.kcalNoNutri > 0) {
         const partes = [];
         if (r.kcalPropofol > 0) partes.push(`propofol ${r.kcalPropofol} kcal`);
         if (r.kcalGlucosado > 0) partes.push(`suero glucosado ${r.kcalGlucosado} kcal`);
-        s += `<br><strong style="color:#8a6a1f;">Calorías NO nutricionales: ${r.kcalNoNutri} kcal al día</strong> (${partes.join(' y ')}), que suponen un ${r.pctNoNutri.toFixed(0)}% del objetivo. Descontandolas, la nutrición debería aportar en torno a <strong>${r.kcalNutricion} kcal</strong>. No contarlas es una causa frecuente de sobrealimentacion en pautas que parecían bien calculadas.`;
+        s += `<br><strong style="color:#8a6a1f;">Calorías NO nutricionales: ${r.kcalNoNutri} kcal al día</strong> (${partes.join(' y ')}), que suponen un ${r.pctNoNutri.toFixed(0)}% del objetivo. Descontándolas, la nutrición debería aportar en torno a <strong>${r.kcalNutricion} kcal</strong>. No contarlas es una causa frecuente de sobrealimentación en pautas que parecían bien calculadas.`;
       } else if (r.sinNoNutri) {
         s += '<br><span style="opacity:.75;">No se han introducido el propofol ni el suero glucosado. Conviene mirarlos: el propofol al 1% aporta alrededor de 1.1 kcal por mL y un litro de glucosado al 5% unas 200 kcal.</span>';
       }
-      if (r.aguda) s += '<br><strong style="color:#8c3a34;">Fase AGUDA: no hay que alcanzar ese objetivo todavía.</strong> El organismo esta produciendo energía endógena a partir de sus propias reservas, y sumarle el aporte completo produce SOBREALIMENTACION: hiperglucemia, esteatosis, más producción de carbonico y peor evolución. Se empieza por debajo y se progresa a lo largo de los primeros días.';
+      if (r.aguda) s += '<br><strong style="color:#8c3a34;">Fase AGUDA: no hay que alcanzar ese objetivo todavía.</strong> El organismo esta produciendo energía endógena a partir de sus propias reservas, y sumarle el aporte completo produce SOBREALIMENTACIÓN: hiperglucemia, esteatosis, más producción de carbónico y peor evolución. Se empieza por debajo y se progresa a lo largo de los primeros días.';
       else s += '<br><span style="color:#3f6b52;">Fase TARDÍA: ahora si se progresa hacia el objetivo</span>, ajustando por la tolerancia y por la evolución clínica.';
       s += `<br><span style="opacity:.75;">Sobre la proteína: la referencia de 1.3 g/kg es orientativa, y subir muy por encima NO ha demostrado beneficio en los ensayos; en algunos subgrupos, sobre todo con lesión renal aguda, se asoció a peores resultados. Más proteína no es automáticamente mejor.</span>`;
-      s += '<br><span style="opacity:.75;">Lo ideal sería medir el gasto con calorimetria indirecta en lugar de estimarlo, pero esta disponible en muy pocos sitios. Y conviene comparar siempre lo prescrito con lo que el paciente RECIBE de verdad.</span>';
+      s += '<br><span style="opacity:.75;">Lo ideal sería medir el gasto con calorimetría indirecta en lugar de estimarlo, pero esta disponible en muy pocos sitios. Y conviene comparar siempre lo prescrito con lo que el paciente RECIBE de verdad.</span>';
       return s;
     },
     fragment: r => r.invalido ? 'valores no válidos' : `${r.kcalObjetivo} kcal y ${r.protObjetivo} g de proteína, peso ${r.tipoPeso}`
@@ -157,7 +157,7 @@ export const calculators = [
     subtitle: 'Oral, enteral o parenteral, y cuando empezar',
     incompleteMsg: 'Responde sobre la deglución, el estado del tubo digestivo y la situación hemodinámica.',
     fields: [
-      { name: 'deglucion', id: 'nu-vi-d', type: 'select', label: 'Deglucion', row: 'r1', options: [
+      { name: 'deglucion', id: 'nu-vi-d', type: 'select', label: 'Deglución', row: 'r1', options: [
         { v: 'segura', t: 'Traga con seguridad' },
         { v: 'insegura', t: 'Disfagia o bajo nivel de conciencia' }
       ] },

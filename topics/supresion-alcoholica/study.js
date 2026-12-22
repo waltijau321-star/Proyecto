@@ -50,7 +50,7 @@ export const quiz = [
     { q:'¿Qué fármacos se prefieren para esa carga?', options:['Diazepam o clordiazepoxido', 'Haloperidol o quetiapina', 'Propofol o ketamina', 'Fenitoína o levetiracetam'], correct:0 }
   ], explanation:'Con 19 puntos o más la abstinencia es grave, y sin convulsiones, delirium ni alucinaciones no es complicada. La guía recomienda la dosis de carga inicial, con diazepam o clordiazepoxido como agentes preferidos, ambos de acción larga.', dificultad:'intermedio' },
 
-  { type:'cascade', vignette:'Varón de 38 años traído a urgencias tras una convulsión tonicoclonica generalizada. Dejo de beber hace 30 horas. Ya tuvo convulsiones parecidas en abstinencias previas. La exploración neurológica es normal y no hay signos meníngeos.', steps:[
+  { type:'cascade', vignette:'Varón de 38 años traído a urgencias tras una convulsión tonicoclónica generalizada. Dejo de beber hace 30 horas. Ya tuvo convulsiones parecidas en abstinencias previas. La exploración neurológica es normal y no hay signos meníngeos.', steps:[
     { q:'¿Qué tratamiento se da de inmediato?', options:['Fenitoína intravenosa', 'Lorazepam intravenoso', 'Propranolol intravenoso', 'Clonidina oral'], correct:1 },
     { q:'¿Es imprescindible la neuroimagen en este caso?', options:['Si, en toda convulsión', 'No, salvo que repita en 1 h', 'Si, con punción lumbar', 'No, si el patrón es conocido'], correct:3 },
     { q:'¿Dónde y como se vigila después?', options:['Alta con benzodiacepina oral', 'Ingreso vigilado cada 12 h', 'Observación de 2 horas y alta', 'Ingreso solo si repite la crisis'], correct:1 }
@@ -65,8 +65,8 @@ export const quiz = [
   { type:'cascade', vignette:'Mujer de 42 años en urgencias por abstinencia. CIWA-Ar de 7. No esta intoxicada. Nunca ha tenido convulsiones ni delirium. Sin otras enfermedades relevantes. Vive con su pareja, que puede supervisar la medicación, y puede volver a consulta en dos días.', steps:[
     { q:'¿Qué gravedad tiene?', options:['Moderada', 'Grave', 'Complicada', 'Leve'], correct:3 },
     { q:'¿Dónde puede tratarse?', options:['De forma ambulatoria', 'En la unidad de críticos', 'En planta de medicina', 'En observación 72 horas'], correct:0 },
-    { q:'¿Qué prescripcion es razonable?', options:['Benzodiacepina indefinida', 'Pauta corta de 1 a 2 días', 'Antipsicótico nocturno', 'Baclofeno a dosis altas'], correct:1 }
-  ], explanation:'Abstinencia leve, sin intoxicación, sin antecedentes complicados, sin comorbilidad relevante y con apoyo y seguimiento: cumple los criterios de la guía para el manejo ambulatorio. Puede darse una prescripcion corta, de 1 a 2 días, hasta la visita de seguimiento.', dificultad:'facil' },
+    { q:'¿Qué prescripción es razonable?', options:['Benzodiacepina indefinida', 'Pauta corta de 1 a 2 días', 'Antipsicótico nocturno', 'Baclofeno a dosis altas'], correct:1 }
+  ], explanation:'Abstinencia leve, sin intoxicación, sin antecedentes complicados, sin comorbilidad relevante y con apoyo y seguimiento: cumple los criterios de la guía para el manejo ambulatorio. Puede darse una prescripción corta, de 1 a 2 días, hasta la visita de seguimiento.', dificultad:'facil' },
 
   { type:'cascade', vignette:'Varón de 50 años en la unidad de críticos, intubado por una pancreatitis grave. Consumo intenso diario. Desarrolla una abstinencia que no se controla pese a dosis altas de benzodiacepinas. Esta desnutrido.', steps:[
     { q:'¿Qué puede añadirse en la abstinencia resistente?', options:['Baclofeno por sonda nasogástrica', 'Propofol, ya que esta ventilado', 'Valproico en monoterapia', 'Alcohol intravenoso'], correct:1 },
@@ -94,7 +94,7 @@ export const flashcards = [
   { front:'Dosificación preferida', back:'Guiada por SÍNTOMAS. Pauta fija solo si no se puede, y aun así con dosis extra según síntomas.' },
   { front:'Abstinencia grave', back:'Dosis de CARGA inicial con diazepam o clordiazepoxido.' },
   { front:'Que benzodiacepina', back:'Ninguna es más eficaz, pero se prefieren las de acción larga. Con hepatopatía, una de menor metabolismo hepático.' },
-  { front:'Si no se controla', back:'Primero subir la dosis. Después, reconsiderar el ambito, cambiar de fármaco o añadir coadyuvante.' },
+  { front:'Si no se controla', back:'Primero subir la dosis. Después, reconsiderar el ámbito, cambiar de fármaco o añadir coadyuvante.' },
   { front:'Alfa-2 y betabloqueantes', back:'Solo coadyuvantes para la hiperactividad autonómica. No previenen convulsiones ni delirium.' },
   { front:'Lo que no se usa', back:'Alcohol oral o intravenoso, baclofeno, valproico en monoterapia y magnesio como tratamiento de la abstinencia.' },
   { front:'Fenobarbital', back:'Solo por clínicos experimentados. Alternativa si hay contraindicación y coadyuvante. Parenteral solo en críticos.' },

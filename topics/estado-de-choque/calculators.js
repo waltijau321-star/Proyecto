@@ -24,7 +24,7 @@ export const calculators = [
         { v: 'ingurgitadas', t: 'Ingurgitadas' }
       ] },
       { name: 'eco', id: 'ch-pf-e', type: 'select', label: 'Hallazgo principal de la ecografía', options: [
-        { v: 'cavaColapsada', t: 'Vena cava colapsada, corazón hiperdinámico y vacio' },
+        { v: 'cavaColapsada', t: 'Vena cava colapsada, corazón hiperdinámico y vacío' },
         { v: 'hipocontractil', t: 'Ventrículo izquierdo hipocontractil y dilatado' },
         { v: 'derrame', t: 'Derrame pericárdico con colapso de cavidades derechas' },
         { v: 'vdDilatado', t: 'Ventrículo derecho dilatado con septo aplanado' },
@@ -72,7 +72,7 @@ export const calculators = [
     format: r => {
       let s = `<strong>El patrón apunta a un choque ${r.nombre}.</strong> `;
       if (r.top === 'hipovolemico') s += 'Falta volumen: hay que localizar la pérdida (externa, tórax, abdomen, pelvis, retroperitoneo o huesos largos) y reponer, con paso precoz a hemoderivados si es hemorrágica.';
-      else if (r.top === 'distributivo') s += 'Se ha perdido el tono vascular. Hay que identificar cual de los tres: séptico (foco, fiebre), anafiláctico (minutos, exantema, angioedema) o neurogenico (bradicardia, piel seca, lesión medular alta).';
+      else if (r.top === 'distributivo') s += 'Se ha perdido el tono vascular. Hay que identificar cual de los tres: séptico (foco, fiebre), anafiláctico (minutos, exantema, angioedema) o neurogénico (bradicardia, piel seca, lesión medular alta).';
       else if (r.top === 'cardiogenico') s += 'Falla la bomba. Toca electrocardiograma y ECOCARDIOGRAMA urgentes, volumen con mucha cautela, noradrenalina y, si la causa es isquémica, REVASCULARIZACIÓN urgente, que es lo que más modifica el pronóstico.';
       else s += 'Hay un obstáculo mecánico. Es el perfil menos frecuente, el que más se pasa por alto y el que mejor responde: neumotórax a tensión, taponamiento o embolia pulmonar masiva.';
 
@@ -134,7 +134,7 @@ export const calculators = [
     format: r => {
       if (r.invalido) return 'Revisa los valores: frecuencia cardiaca de 20 a 300 y tensión sistólica de 40 a 300 mmHg.';
       let s = `<strong>Índice de choque ${r.indice.toFixed(2)}: ${r.bandaIndice}.</strong> `;
-      if (r.bandaIndice !== 'NORMAL') s += 'Por encima de 0.9 sugiere compromiso hemodinámico aunque la frecuencia y la tensión esten cada una dentro de rango. Es especialmente útil en la hemorragia, en la embarazada y en el paciente joven, que compensan muy bien hasta que se descompensan de golpe.';
+      if (r.bandaIndice !== 'NORMAL') s += 'Por encima de 0.9 sugiere compromiso hemodinámico aunque la frecuencia y la tensión estén cada una dentro de rango. Es especialmente útil en la hemorragia, en la embarazada y en el paciente joven, que compensan muy bien hasta que se descompensan de golpe.';
       else s += 'Un índice normal no descarta el choque: hay que seguir mirando la perfusión, que es lo que define el cuadro.';
 
       if (r.respondedor) {
@@ -173,7 +173,7 @@ export const calculators = [
       ] },
       { name: 'be', id: 'ch-hg-be', type: 'number', step: '0.5', required: false, label: 'Déficit de base (mEq/L, en negativo)', placeholder: 'ej. -7', row: 'r4' },
       { name: 'anticoagulado', id: 'ch-hg-a', type: 'checkbox', label: 'Anticoagulado, antiagregado, betabloqueado o de edad avanzada', row: 'r4' },
-      { type: 'note', text: 'Transcrito de la Tabla 3-1 del manual ATLS 10.a edicion en español. El dato más útil para la práctica: la TENSIÓN SISTÓLICA se mantiene normal hasta el grado III. Lo primero que se altera es la PRESIÓN DE PULSO, porque la vasoconstricción eleva la diastólica. El déficit de base es la aportacion de esta edicion y se altera antes que la tensión. La estimación de la pérdida es orientativa: manda la respuesta del paciente a la reposición.' }
+      { type: 'note', text: 'Transcrito de la Tabla 3-1 del manual ATLS 10.a edición en español. El dato más útil para la práctica: la TENSIÓN SISTÓLICA se mantiene normal hasta el grado III. Lo primero que se altera es la PRESIÓN DE PULSO, porque la vasoconstricción eleva la diastólica. El déficit de base es la aportación de esta edición y se altera antes que la tensión. La estimación de la pérdida es orientativa: manda la respuesta del paciente a la reposición.' }
     ],
     compute(v) {
       if (v.fc == null || v.tas == null || v.tad == null || v.fr == null || v.gcs == null || !v.diuresis) return null;
@@ -214,7 +214,7 @@ export const calculators = [
       if (r.grado >= 3) s += '<br><strong style="color:#8c3a34;">Prioridad absoluta: CONTROLAR la hemorragia.</strong> Compresión, torniquete, empaquetamiento o faja pélvica según el origen, y traslado urgente a quirófano o a radiología intervencionista. Ácido tranexámico precoz, hemoderivados en proporciones equilibradas y prevención activa de la HIPOTERMIA.';
       if (r.grado === 4) s += '<br><strong style="color:#8c3a34;">Grado IV: protocolo de transfusión masiva.</strong> Vigilar la triada letal (hipotermia, acidosis y coagulopatía) y reponer CALCIO, que cae por el citrato de la transfusión.';
       if (r.be != null && r.be <= -6) s += `<br><span style="opacity:.8;">El déficit de base de ${r.be} mEq/L apoya por si solo una hemorragia al menos moderada, y es más sensible que la tensión arterial.</span>`;
-      else if (r.sinBe) s += '<br><span style="opacity:.75;">No se ha introducido el déficit de base, que es la aportacion de la última edicion y se altera antes que la tensión. Merece la pena pedir una gasometría.</span>';
+      else if (r.sinBe) s += '<br><span style="opacity:.75;">No se ha introducido el déficit de base, que es la aportación de la última edición y se altera antes que la tensión. Merece la pena pedir una gasometría.</span>';
       if (r.anticoagulado) s += '<br><strong style="color:#8a6a1f;">Atención al perfil del paciente:</strong> el betabloqueado y el anciano pueden NO taquicardizar, y el anticoagulado sangra más de lo que sugieren sus constantes. En ambos casos la escala INFRAESTIMA la gravedad y hay que apoyarse más en la perfusión y en el déficit de base.';
       s += '<br><span style="opacity:.75;">La hemoglobina inicial puede ser NORMAL en la hemorragia aguda, porque aun no ha habido hemodilución: un valor normal no descarta un sangrado importante.</span>';
       return s;

@@ -42,7 +42,7 @@ export const content = {
     no_invasivos: [
       { metodo: 'CIWA-Ar (calculadora disponible)', interpretacion: 'Escala de gravedad de 10 apartados, de 0 a 67 puntos. Sirve para medir y seguir, NO para diagnosticar.', cutoff: 'Leve menor de 10; moderada de 10 a 18; grave de 19 o más' },
       { metodo: 'PAWSS (calculadora disponible)', interpretacion: 'Predice el riesgo de abstinencia complicada en el paciente médicamente enfermo, antes de que aparezcan los síntomas.', cutoff: 'Riesgo alto con 4 puntos o más' },
-      { metodo: 'Ambito de tratamiento (calculadora disponible)', interpretacion: 'Aplica los criterios de la guía para el alta desde urgencias a un manejo ambulatorio.', cutoff: 'Leve, o moderada sin complicaciones, sin intoxicación ni antecedentes complicados' },
+      { metodo: 'Ámbito de tratamiento (calculadora disponible)', interpretacion: 'Aplica los criterios de la guía para el alta desde urgencias a un manejo ambulatorio.', cutoff: 'Leve, o moderada sin complicaciones, sin intoxicación ni antecedentes complicados' },
       { metodo: 'Tiamina y electrolitos (calculadora disponible)', interpretacion: 'Pauta de tiamina y criterios para reponer magnesio y fósforo.', cutoff: 'Tiamina 100 mg intravenosa o intramuscular al día, de 3 a 5 días' },
       { metodo: 'AUDIT y AUDIT-PC', interpretacion: 'Cribado del consumo de riesgo. La guía pide cribar a todo paciente que ingresa en el hospital, porque indican el riesgo de abstinencia.', cutoff: 'Cribado universal al ingreso' },
       { metodo: 'CAM-ICU, RASS o MINDS', interpretacion: 'Para seguir el delirium por supresión. La CIWA-Ar no sirve en el delirium porque depende de lo que cuenta el paciente.', cutoff: 'Objetivo: somnolencia ligera' }
@@ -59,7 +59,7 @@ export const content = {
     escalas: [
       { nombre: 'CIWA-Ar (calculadora disponible)', componentes: 'Náuseas y vómitos, temblor, sudoración, ansiedad, agitación, alteraciones táctiles, auditivas y visuales, y cefalea (0 a 7 cada una), y orientación (0 a 4).', formula: 'Suma de 0 a 67.', interpretacion: 'Leve menor de 10, moderada de 10 a 18 y grave de 19 o más. No es una herramienta diagnóstica: otras enfermedades suben la puntuación. En el paciente médico o quirúrgico, una puntuación baja se interpreta con confianza y una alta con cautela. No se usa en el delirium.' },
       { nombre: 'PAWSS (calculadora disponible)', componentes: 'Pregunta de entrada (consumo en los últimos 30 días o alcoholemia positiva) y diez puntos: intoxicación reciente, tratamiento previo, abstinencias previas, lagunas, convulsiones y delirium previos, mezcla con sedantes u otras sustancias, alcoholemia mayor de 200 e hiperactividad autonómica.', formula: 'Un punto por ítem, de 0 a 10.', interpretacion: 'Con 4 puntos o más, riesgo alto de abstinencia complicada. En su validación prospectiva identifico a quienes llegaron a una CIWA-Ar de 15 o más con una sensibilidad del 93.1% y una especificidad del 99.5%.' },
-      { nombre: 'Ambito de tratamiento (calculadora disponible)', componentes: 'Gravedad actual, intoxicación, antecedentes de abstinencia complicada, comorbilidad, apoyo y capacidad de seguimiento.', formula: 'Criterios de la guía para el alta a manejo ambulatorio desde urgencias.', interpretacion: 'La abstinencia leve, o moderada sin factores que la compliquen, puede manejarse de forma ambulatoria. La complicada (convulsión, delirium, alucinaciones nuevas) se maneja ingresada.' },
+      { nombre: 'Ámbito de tratamiento (calculadora disponible)', componentes: 'Gravedad actual, intoxicación, antecedentes de abstinencia complicada, comorbilidad, apoyo y capacidad de seguimiento.', formula: 'Criterios de la guía para el alta a manejo ambulatorio desde urgencias.', interpretacion: 'La abstinencia leve, o moderada sin factores que la compliquen, puede manejarse de forma ambulatoria. La complicada (convulsión, delirium, alucinaciones nuevas) se maneja ingresada.' },
       { nombre: 'Tiamina y electrolitos (calculadora disponible)', componentes: 'Estado nutricional, ingreso en críticos, magnesio, fósforo y antecedentes.', formula: 'Pauta de reposición según la guía.', interpretacion: 'Tiamina a todos para prevenir la encefalopatía de Wernicke, preferiblemente intravenosa o intramuscular si hay mala nutrición o abstinencia complicada.' },
       { nombre: 'Calendario de la abstinencia', componentes: 'Síntomas iniciales, convulsiones, alucinaciones y delirium.', formula: 'Horas desde la última toma.', interpretacion: 'Síntomas de 6 a 24 h; convulsiones desde las 8 h, pico a las 24, hasta las 48; alucinaciones de 12 a 24 h; delirium de 72 a 96 h, con una duración de 2 a 3 días. Con poca abstinencia leve y bajo riesgo, pasadas 36 horas es improbable que aparezca un cuadro grave.' },
       { nombre: 'Factores de riesgo de abstinencia complicada', componentes: 'Delirium o convulsiones previos, muchas abstinencias previas, comorbilidad (sobre todo traumatismo craneal), edad mayor de 65, consumo intenso prolongado, convulsión en el episodio actual, hiperactividad autonómica marcada y dependencia de benzodiacepinas o barbitúricos.', formula: 'Valoración clínica acumulativa.', interpretacion: 'El riesgo aumenta con el número de factores. También cuentan el policonsumo, los síntomas con alcoholemia positiva y un trastorno psiquiátrico activo.' }
@@ -69,7 +69,7 @@ export const content = {
     {
       nombre: 'Reconocer la abstinencia y estimar el riesgo',
       color: '#6b4a8c',
-      definicion: 'Identificación del síndrome de supresión y, sobre todo, del riesgo de que evolucione a una forma grave o complicada, que es lo que decide el tratamiento y el ambito.',
+      definicion: 'Identificación del síndrome de supresión y, sobre todo, del riesgo de que evolucione a una forma grave o complicada, que es lo que decide el tratamiento y el ámbito.',
       fisiopatologia: 'El consumo crónico adapta el sistema nervioso a la presencia del alcohol. Al retirarlo queda un estado de hiperexcitabilidad que se traduce en hiperactividad autonómica, temblor, convulsiones y, en el extremo, delirium. Cada episodio aumenta la gravedad de los siguientes, por un fenómeno de encendido o kindling.',
       epidemiologia: 'Afecta a personas con dependencia física del alcohol y es frecuente en el paciente hospitalizado por otro motivo. Por eso la guía pide cribar a todos los que ingresan.',
       factores_riesgo: ['Delirium o convulsiones por abstinencia previos', 'Muchas abstinencias previas', 'Comorbilidad médica o quirúrgica, sobre todo traumatismo craneal', 'Edad mayor de 65 años', 'Consumo intenso y prolongado', 'Convulsión en el episodio actual', 'Hiperactividad autonómica marcada', 'Dependencia de benzodiacepinas o barbitúricos'],
@@ -94,9 +94,9 @@ export const content = {
       nombre: 'Benzodiacepinas: primera línea',
       color: '#8c2e2e',
       definicion: 'Tratamiento farmacológico de primera línea de la abstinencia, por su eficacia para reducir los síntomas y la incidencia de convulsiones y de delirium.',
-      fisiopatologia: 'Actúan sobre el mismo sistema GABA en el que actuaba el alcohol, sustituyendolo y permitiendo una retirada controlada. Las de acción larga cubren de forma más uniforme el periodo de riesgo y reducen los rebotes.',
+      fisiopatologia: 'Actúan sobre el mismo sistema GABA en el que actuaba el alcohol, sustituyéndolo y permitiendo una retirada controlada. Las de acción larga cubren de forma más uniforme el periodo de riesgo y reducen los rebotes.',
       epidemiologia: 'Ninguna benzodiacepina ha demostrado ser más eficaz que otra, pero las de acción larga se prefieren por los beneficios de su duración.',
-      factores_riesgo: ['Sedación excesiva y depresión respiratoria', 'Hepatopatía, que acumula los metabolitos', 'Edad avanzada', 'Tratamiento con opioides', 'Prescripcion que se prolonga tras el episodio'],
+      factores_riesgo: ['Sedación excesiva y depresión respiratoria', 'Hepatopatía, que acumula los metabolitos', 'Edad avanzada', 'Tratamiento con opioides', 'Prescripción que se prolonga tras el episodio'],
       clinica: 'Abstinencia leve (CIWA-Ar menor de 10) con riesgo mínimo: fármacos o solo cuidados de soporte. Moderada (10 a 18): tratamiento farmacológico. Grave (19 o más): tratamiento farmacológico, y la guía recomienda la dosis de carga inicial.',
       criterios_dx: 'No aplica.',
       laboratorio: 'Función hepática: si hay hepatopatía significativa o no se dispone del resultado, usar una benzodiacepina con menor metabolismo hepático.',
@@ -109,8 +109,8 @@ export const content = {
       criterios_uci: 'Necesidad de dosis muy altas, sedación excesiva o necesidad de vigilancia estrecha.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
-      seguimiento_hospitalario: 'Si los síntomas no se controlan, primero aumentar la dosis. Si preocupa la sedación o no se puede vigilar bien, reconsiderar el ambito, cambiar de fármaco o añadir un coadyuvante.',
-      seguimiento_ambulatorio: 'La prescripcion de benzodiacepinas para la abstinencia se suspende al terminar el tratamiento.',
+      seguimiento_hospitalario: 'Si los síntomas no se controlan, primero aumentar la dosis. Si preocupa la sedación o no se puede vigilar bien, reconsiderar el ámbito, cambiar de fármaco o añadir un coadyuvante.',
+      seguimiento_ambulatorio: 'La prescripción de benzodiacepinas para la abstinencia se suspende al terminar el tratamiento.',
       pronostico: 'Lo que NO debe usarse: alcohol oral o intravenoso para prevenir o tratar la abstinencia; baclofeno, por falta de evidencia; valproico en monoterapia; y magnesio como profilaxis o tratamiento de la abstinencia en si.',
       algoritmo: ['Leve con riesgo mínimo: soporte o fármaco', 'Moderada: tratamiento farmacológico', 'Grave: benzodiacepina con dosis de carga', 'Guiado por síntomas, mejor que pauta fija', 'Acción larga; menos metabolismo hepático si hay hepatopatía', 'Coadyuvantes solo tras dosis adecuada', 'No alcohol, no baclofeno']
     },
@@ -168,7 +168,7 @@ export const content = {
       definicion: 'Medidas de soporte que acompañan a todo tratamiento de la abstinencia y que previenen complicaciones graves como la encefalopatía de Wernicke.',
       fisiopatologia: 'El consumo intenso favorece el déficit de tiamina por mala ingesta y porque el alcohol inhibe la enzima que forma el difosfato de tiamina y acelera su degradación. El déficit puede producir la encefalopatía de Wernicke, cuyos signos se confunden con los de la propia abstinencia.',
       epidemiologia: 'La malnutrición, la hipomagnesemia y la hipofosfatemia son frecuentes en la persona con consumo intenso.',
-      factores_riesgo: ['Malnutricion', 'Malabsorcion', 'Abstinencia complicada', 'Ingreso en la unidad de críticos', 'Vómitos persistentes'],
+      factores_riesgo: ['Malnutrición', 'Malabsorción', 'Abstinencia complicada', 'Ingreso en la unidad de críticos', 'Vómitos persistentes'],
       clinica: 'La encefalopatía de Wernicke puede manifestarse con confusión, ataxia y alteraciones oculomotoras, y quedar enmascarada por la abstinencia.',
       criterios_dx: 'No aplica.',
       laboratorio: 'Magnesio, fósforo y electrolitos.',
@@ -187,7 +187,7 @@ export const content = {
       algoritmo: ['Tiamina a todos', 'Intravenosa o intramuscular si mala nutrición o complicada', '100 mg al día de 3 a 5 días', 'Glucosa y tiamina en cualquier orden', 'Magnesio si esta bajo, arritmias o convulsiones previas', 'Fósforo si es menor de 1 mg/dL']
     },
     {
-      nombre: 'Ambito de tratamiento y después de la abstinencia',
+      nombre: 'Ámbito de tratamiento y después de la abstinencia',
       color: '#8a5a2e',
       definicion: 'Decisión sobre donde tratar la abstinencia y oportunidad de iniciar el tratamiento del trastorno por consumo de alcohol.',
       fisiopatologia: 'No aplica.',
@@ -199,7 +199,7 @@ export const content = {
       imagen: 'No aplica.',
       complementarios: 'Valoración del riesgo de suicidio en todos.',
       dx_diferencial: 'No aplica.',
-      tx_medico: 'Criterios para el alta desde urgencias a un manejo ambulatorio: abstinencia leve, o moderada sin otros factores que la compliquen; sin intoxicación actual; sin antecedente de abstinencia complicada; sin comorbilidad médica o psiquiátrica significativa; y capacidad de acudir al seguimiento. Puede darse una prescripcion corta, de 1 a 2 días, hasta la siguiente visita.',
+      tx_medico: 'Criterios para el alta desde urgencias a un manejo ambulatorio: abstinencia leve, o moderada sin otros factores que la compliquen; sin intoxicación actual; sin antecedente de abstinencia complicada; sin comorbilidad médica o psiquiátrica significativa; y capacidad de acudir al seguimiento. Puede darse una prescripción corta, de 1 a 2 días, hasta la siguiente visita.',
       tx_farmacologico: 'En atención primaria, la abstinencia leve puede tratarse con unas pocas dosis de benzodiacepina, mejor supervisadas por un cuidador. Si no se resuelve tras una dosis adecuada (por ejemplo, 80 mg de diazepam) o el paciente aparece sedado, derivar a urgencias. La grave se envía directamente a urgencias.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'Delirium, convulsiones repetidas, comorbilidad grave o necesidad de dosis muy altas.',
@@ -236,7 +236,7 @@ export const compCites = {
   'Convulsiones por abstinencia': { criterios_dx: [1], imagen: [1], tx_farmacologico: [1], laboratorio: [1] },
   'Delirium por supresión': { tx_farmacologico: [1], complementarios: [1, 3], tx_intervencionista: [1], dx_diferencial: [1], criterios_dx: [1], laboratorio: [1] },
   'Tiamina, electrolitos y nutrición': { tx_farmacologico: [1], fisiopatologia: [1], laboratorio: [1] },
-  'Ambito de tratamiento y después de la abstinencia': { tx_medico: [1], tx_farmacologico: [1], seguimiento_ambulatorio: [1], laboratorio: [1] }
+  'Ámbito de tratamiento y después de la abstinencia': { tx_medico: [1], tx_farmacologico: [1], seguimiento_ambulatorio: [1], laboratorio: [1] }
 };
 
 export const estigmasTitulo = 'Lo que hay que buscar en la cabecera';
@@ -244,7 +244,7 @@ export const estigmas = [
   { nombre: 'Temblor', descripcion: 'Separa la abstinencia leve (sin temblor) de la moderada (temblor leve) y la grave (temblor moderado o intenso). Ojo con el temblor esencial, que lo imita.' },
   { nombre: 'Sudoración y taquicardia', descripcion: 'Hiperactividad autonómica. Cuando es marcada al llegar, es factor de riesgo de abstinencia complicada. Los betabloqueantes pueden enmascararla.' },
   { nombre: 'Alucinaciones', descripcion: 'Aparecen entre las 12 y las 24 horas. Si hay sensorio claro, es alucinosis; si hay confusión, delirium. La distinción cambia el tratamiento.' },
-  { nombre: 'Desorientacion', descripcion: 'El apartado de orientación de la CIWA-Ar. Cuando el paciente ya no puede seguir instrucciones, la CIWA-Ar deja de servir y hay que pasar a CAM-ICU o RASS.' },
+  { nombre: 'Desorientación', descripcion: 'El apartado de orientación de la CIWA-Ar. Cuando el paciente ya no puede seguir instrucciones, la CIWA-Ar deja de servir y hay que pasar a CAM-ICU o RASS.' },
   { nombre: 'Ataxia y alteraciones oculomotoras', descripcion: 'Signos que deben hacer pensar en la encefalopatía de Wernicke, que la abstinencia puede enmascarar. Tiamina sin esperar.' },
   { nombre: 'Aliento alcohólico con síntomas', descripcion: 'Síntomas de abstinencia con alcoholemia positiva: no descarta la abstinencia y es en si un factor de riesgo de complicación.' }
 ];
@@ -254,7 +254,7 @@ export const biopsia = null;
 export const escalaRefs = {
   'CIWA-Ar (calculadora disponible)': [1],
   'PAWSS (calculadora disponible)': [1, 2],
-  'Ambito de tratamiento (calculadora disponible)': [1],
+  'Ámbito de tratamiento (calculadora disponible)': [1],
   'Tiamina y electrolitos (calculadora disponible)': [1],
   'Calendario de la abstinencia': [1],
   'Factores de riesgo de abstinencia complicada': [1]
@@ -263,7 +263,7 @@ export const escalaRefs = {
 export const escalaCalc = {
   'CIWA-Ar (calculadora disponible)': 'ciwa-ar',
   'PAWSS (calculadora disponible)': 'pawss',
-  'Ambito de tratamiento (calculadora disponible)': 'ambito-abstinencia',
+  'Ámbito de tratamiento (calculadora disponible)': 'ambito-abstinencia',
   'Tiamina y electrolitos (calculadora disponible)': 'tiamina-electrolitos'
 };
 
@@ -271,7 +271,7 @@ export const compGroups = [
   { title: 'Antes de tratar', items: ['Reconocer la abstinencia y estimar el riesgo'] },
   { title: 'Tratar', items: ['Benzodiacepinas: primera línea', 'Tiamina, electrolitos y nutrición'] },
   { title: 'Las formas complicadas', items: ['Convulsiones por abstinencia', 'Delirium por supresión'] },
-  { title: 'Donde y después', items: ['Ambito de tratamiento y después de la abstinencia'] }
+  { title: 'Dónde y después', items: ['Ámbito de tratamiento y después de la abstinencia'] }
 ];
 
 export const complicacionesIntro = 'La primera ficha es la que la guía pone por delante de todo: estimar el riesgo antes de medir los síntomas, y no usar la escala de gravedad para diagnosticar. Las dos siguientes son el tratamiento de cualquier abstinencia: benzodiacepinas guiadas por síntomas y tiamina. Las dos que vienen después son las formas complicadas, las convulsiones y el delirium, con sus propias reglas. Y la última es donde se trata y lo que no debe quedar sin hacer: empezar el tratamiento del trastorno por consumo.';

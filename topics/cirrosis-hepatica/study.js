@@ -86,7 +86,7 @@ export const flashcards = [
   { front:'Definición de ascitis refractaria', back:'Sin respuesta a dosis máximas de diuréticos, o recurrencia rápida (<4 semanas), o complicaciones inducidas por diuréticos.' },
   { front:'Hallazgo clínico característico del síndrome hepatopulmonar', back:'Platipnea-ortodeoxia (empeora al sentarse o ponerse de pie).' },
   { front:'Criterio hemodinámico diagnóstico de hipertensión portopulmonar', back:'PAPm >20 mmHg con RVP elevada y presión de enclavamiento capilar pulmonar normal (<15 mmHg).' },
-  { front:'¿Por qué se contraindica el TIPS en hipertensión portopulmonar moderada-severa?', back:'Riesgo de sobrecarga aguda del ventrículo derecho.' },
+  { front:'¿Por qué se contraindica el TIPS en hipertensión portopulmonar moderada-severa?', back:'Porque puede precipitar falla del ventrículo derecho. Contraindicado con PAPm ≥45 mmHg; entre 35 y 44 mmHg es una posible contraindicación.' },
   { front:'Criterio renal de HRS-AKI', back:'Aumento de creatinina ≥0.3 mg/dL en 48h, o ≥50% respecto al basal en 7 días.' },
   { front:'Betabloqueador no selectivo de elección en profilaxis variceal', back:'Carvedilol, por su mayor reducción del HVPG (efecto anti-alfa-1 adicional).' },
   { front:'¿Es necesario el amonio sérico para diagnosticar encefalopatía hepática?', back:'No. El diagnóstico es clínico; el amonio no se correlaciona linealmente con la severidad.' },

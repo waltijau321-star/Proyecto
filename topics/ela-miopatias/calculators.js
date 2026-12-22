@@ -11,8 +11,8 @@
 
 const ALSFRS_ITEMS = [
   ['lenguaje', 'Lenguaje', ['0 · Pérdida del habla útil', '1 · Solo comunicación no verbal', '2 · Inteligible repitiendo', '3 · Alteración perceptible', '4 · Normal']],
-  ['salivacion', 'Salivacion', ['0 · Babeo constante marcado', '1 · Babeo, precisa pañuelo', '2 · Exceso moderado, algo de babeo', '3 · Exceso leve, babeo nocturno', '4 · Normal']],
-  ['deglucion', 'Deglucion', ['0 · Nutrición solo por sonda', '1 · Necesita sonda complementaria', '2 · Cambios en la consistencia', '3 · Se atraganta alguna vez', '4 · Normal']],
+  ['salivacion', 'Salivación', ['0 · Babeo constante marcado', '1 · Babeo, precisa pañuelo', '2 · Exceso moderado, algo de babeo', '3 · Exceso leve, babeo nocturno', '4 · Normal']],
+  ['deglucion', 'Deglución', ['0 · Nutrición solo por sonda', '1 · Necesita sonda complementaria', '2 · Cambios en la consistencia', '3 · Se atraganta alguna vez', '4 · Normal']],
   ['escritura', 'Escritura', ['0 · No sostiene el boligrafo', '1 · No escribe pero sujeta el boligrafo', '2 · No todas las palabras legibles', '3 · Lenta, todo legible', '4 · Normal']],
   ['cubiertos', 'Cortar alimentos y usar cubiertos', ['0 · Necesita que le den de comer', '1 · Necesita ayuda para todo', '2 · Puede pero lento y torpe', '3 · Torpe y lento pero sin ayuda', '4 · Normal']],
   ['vestido', 'Vestido e higiene', ['0 · Dependencia total', '1 · Necesita ayuda de otro', '2 · Ayuda intermitente o métodos alternativos', '3 · Independiente con esfuerzo', '4 · Normal']],
@@ -54,7 +54,7 @@ export const calculators = [
       { name: 'ck', id: 'em-pd-ck', type: 'number', step: '10', required: false, label: 'Creatina cinasa (U/L)', placeholder: 'ej. 900', row: 'r2' },
       { name: 'fasciculaciones', id: 'em-pd-f', type: 'checkbox', label: 'Fasciculaciones visibles en reposo, en extremidades o en la lengua', row: 'r3' },
       { name: 'bulbar', id: 'em-pd-b', type: 'checkbox', label: 'Disartria o disfagia', row: 'r3' },
-      { type: 'note', text: 'Cuatro datos localizan el problema antes de pensar en ninguna enfermedad concreta: la DISTRIBUCIÓN, los REFLEJOS, la presencia de ALTERACIÓN SENSITIVA (que es lo que más delata al nervio) y la CREATINA CINASA. Dos excepciones rompen la regla y conviene tenerlas presentes: la miopatía por cuerpos de inclusion es distal y asimétrica, y la miopatía por corticoides cursa con enzima NORMAL.' }
+      { type: 'note', text: 'Cuatro datos localizan el problema antes de pensar en ninguna enfermedad concreta: la DISTRIBUCIÓN, los REFLEJOS, la presencia de ALTERACIÓN SENSITIVA (que es lo que más delata al nervio) y la CREATINA CINASA. Dos excepciones rompen la regla y conviene tenerlas presentes: la miopatía por cuerpos de inclusión es distal y asimétrica, y la miopatía por corticoides cursa con enzima NORMAL.' }
     ],
     compute(v) {
       if (!v.distribucion || !v.sensitivo || !v.reflejos) return null;
@@ -108,14 +108,14 @@ export const calculators = [
       let s = `<strong>El patrón apunta ${r.art} ${r.nombre}.</strong> `;
       if (r.top === 'musculo') s += 'Debilidad proximal y simétrica, reflejos conservados hasta fases avanzadas y sin alteración sensitiva. Toca pedir creatina cinasa, función tiroidea e iones, revisar la lista de fármacos y valorar electromiograma, autoanticuerpos de miositis y resonancia muscular.';
       else if (r.top === 'nervio') s += 'La ALTERACIÓN SENSITIVA junto con el patrón distal y la arreflexia es lo que más delata al nervio periférico. Toca estudio de conducción nerviosa y búsqueda de las causas frecuentes: diabetes, alcohol, déficit de vitamina B12, fármacos, disproteinemia y causas inflamatorias.';
-      else if (r.top === 'motoneurona') s += 'Toca estudio neurofisiologico en varias regiones y resonancia cervical, que es obligada antes de plantear una enfermedad de motoneurona porque la mielopatía espondilotica imita el cuadro y se OPERA.';
+      else if (r.top === 'motoneurona') s += 'Toca estudio neurofisiológico en varias regiones y resonancia cervical, que es obligada antes de plantear una enfermedad de motoneurona porque la mielopatía espondilótica imita el cuadro y se OPERA.';
       else s += 'La fluctuación a lo largo del día con predominio ocular y bulbar, reflejos normales, sin alteración sensitiva y con creatina cinasa normal orienta a la unión neuromuscular: miastenia gravis o síndrome de Lambert-Eaton. Toca anticuerpos y estimulación repetitiva.';
-      if (r.empate) s += `<br><span style="opacity:.75;">Los datos introducidos no separan bien el ${r.nombre.toLowerCase()} del ${r.segundo.toLowerCase()}. Con un patrón mixto, lo que decide es el estudio neurofisiologico.</span>`;
+      if (r.empate) s += `<br><span style="opacity:.75;">Los datos introducidos no separan bien el ${r.nombre.toLowerCase()} del ${r.segundo.toLowerCase()}. Con un patrón mixto, lo que decide es el estudio neurofisiológico.</span>`;
       if (r.sinCk) s += '<br><span style="opacity:.75;">No se ha introducido la creatina cinasa, que es la primera prueba ante una debilidad proximal y una de las que más orienta.</span>';
-      if (r.banderas.includes('ela')) s += '<br><strong style="color:#8c3a34;">Fasciculaciones con reflejos vivos y sin alteración sensitiva.</strong> Esa combinación de motoneurona inferior y superior en el mismo paciente no ocurre en ninguna otra enfermedad y es la firma de la esclerosis lateral amiotrófica. Antes de decirlo, resonancia cervical y estudio neurofisiologico en varias regiones.';
+      if (r.banderas.includes('ela')) s += '<br><strong style="color:#8c3a34;">Fasciculaciones con reflejos vivos y sin alteración sensitiva.</strong> Esa combinación de motoneurona inferior y superior en el mismo paciente no ocurre en ninguna otra enfermedad y es la firma de la esclerosis lateral amiotrófica. Antes de decirlo, resonancia cervical y estudio neurofisiológico en varias regiones.';
       if (r.banderas.includes('inferiorPuro')) s += '<br><strong style="color:#3f6b52;">Patrón de motoneurona inferior sin signos superiores.</strong> Aquí hay que buscar de forma activa BLOQUEOS DE CONDUCCIÓN y pedir anticuerpos anti-GM1 e inmunofijación: la neuropatía motora multifocal responde a inmunoglobulinas y confundirla con una enfermedad de motoneurona es el error más costoso del tema.';
       if (r.banderas.includes('noEla')) s += '<br><strong style="color:#8a6a1f;">Hay alteración sensitiva</strong>, y eso descarta en la práctica una esclerosis lateral amiotrófica pura. Obliga a buscar mielopatía, neuropatía o una combinación de procesos.';
-      if (r.banderas.includes('inclusion')) s += '<br><strong style="color:#8a6a1f;">Debilidad asimétrica con enzima poco elevada:</strong> pensar en MIOPATÍA POR CUERPOS DE INCLUSION si afecta a cuádriceps y a los flexores profundos de los dedos en un mayor de 50 años. No responde a la inmunosupresión, de modo que reconocerla evita años de tratamiento inútil.';
+      if (r.banderas.includes('inclusion')) s += '<br><strong style="color:#8a6a1f;">Debilidad asimétrica con enzima poco elevada:</strong> pensar en MIOPATÍA POR CUERPOS DE INCLUSIÓN si afecta a cuádriceps y a los flexores profundos de los dedos en un mayor de 50 años. No responde a la inmunosupresión, de modo que reconocerla evita años de tratamiento inútil.';
       if (r.banderas.includes('ckNormal')) s += '<br><span style="opacity:.75;">Debilidad proximal con creatina cinasa normal: una enzima normal NO descarta una miopatía. La miopatía por corticoides y el hipotiroidismo cursan así, y ambos son tratables.</span>';
       s += '<br><span style="opacity:.75;">Esta herramienta ordena la sospecha inicial. NO sustituye al electromiograma, que es lo que separa de verdad miopatía, neuropatía y enfermedad de motoneurona.</span>';
       return s;
@@ -179,7 +179,7 @@ export const calculators = [
       { name: 'snip', id: 'em-se-sn', type: 'number', step: '1', required: false, label: 'Presión inspiratoria nasal, valor absoluto (cmH2O)', placeholder: 'ej. 42', row: 'r1' },
       { name: 'sintomas', id: 'em-se-si', type: 'checkbox', label: 'Síntomas de hipoventilación: ortopnea, cefalea matutina, sueño no reparador o somnolencia diurna', row: 'r2' },
       { name: 'oximetria', id: 'em-se-ox', type: 'checkbox', label: 'Desaturaciones en la oximetría nocturna o hipercapnia en la gasometría', row: 'r2' },
-      { name: 'disfagia', id: 'em-se-df', type: 'select', label: 'Deglucion', row: 'r3', options: [
+      { name: 'disfagia', id: 'em-se-df', type: 'select', label: 'Deglución', row: 'r3', options: [
         { v: 'no', t: 'Sin dificultad' },
         { v: 'leve', t: 'Come más lento o cambia la consistencia' },
         { v: 'grave', t: 'Se atraganta a menudo o no cubre sus necesidades' }
@@ -242,7 +242,7 @@ export const calculators = [
     incompleteMsg: 'Introduce la creatina cinasa y elige el escenario clínico y el contexto.',
     fields: [
       { name: 'ck', id: 'em-ck-v', type: 'number', step: '10', label: 'Creatina cinasa (U/L)', placeholder: 'ej. 12000', row: 'r1' },
-      { name: 'lsn', id: 'em-ck-l', type: 'number', step: '10', required: false, label: 'Limite alto de normalidad del laboratorio (U/L)', placeholder: 'por defecto 200', row: 'r1' },
+      { name: 'lsn', id: 'em-ck-l', type: 'number', step: '10', required: false, label: 'Límite alto de normalidad del laboratorio (U/L)', placeholder: 'por defecto 200', row: 'r1' },
       { name: 'escenario', id: 'em-ck-e', type: 'select', label: 'Escenario clínico', row: 'r2', options: [
         { v: 'asintomatico', t: 'Hallazgo casual, sin síntomas musculares' },
         { v: 'sintomas', t: 'Mialgias o debilidad' },
@@ -252,11 +252,11 @@ export const calculators = [
         { v: 'ninguno', t: 'Ninguno identificado' },
         { v: 'ejercicio', t: 'Ejercicio intenso o reciente' },
         { v: 'agresion', t: 'Aplastamiento, inmovilización prolongada, convulsiones o golpe de calor' },
-        { v: 'farmaco', t: 'Estatina u otro fármaco miotoxico' }
+        { v: 'farmaco', t: 'Estatina u otro fármaco miotóxico' }
       ] },
       { name: 'creatinina', id: 'em-ck-cr', type: 'number', step: '0.1', required: false, label: 'Creatinina (mg/dL)', placeholder: 'ej. 1.9', row: 'r3' },
       { name: 'potasio', id: 'em-ck-k', type: 'number', step: '0.1', required: false, label: 'Potasio (mEq/L)', placeholder: 'ej. 5.8', row: 'r3' },
-      { type: 'note', text: 'El dato que delata una rabdomiólisis en urgencias cuesta muy poco: TIRA REACTIVA POSITIVA PARA SANGRE con un SEDIMENTO SIN HEMATIES, porque lo que se detecta es mioglobina. Y ante una elevación asintomática, lo primero no es estudiar sino REPETIR la determinación tras 7 días sin ejercicio y revisar la lista de fármacos y la función tiroidea.' }
+      { type: 'note', text: 'El dato que delata una rabdomiólisis en urgencias cuesta muy poco: TIRA REACTIVA POSITIVA PARA SANGRE con un SEDIMENTO SIN HEMATÍES, porque lo que se detecta es mioglobina. Y ante una elevación asintomática, lo primero no es estudiar sino REPETIR la determinación tras 7 días sin ejercicio y revisar la lista de fármacos y la función tiroidea.' }
     ],
     compute(v) {
       if (v.ck == null || !v.escenario || !v.contexto) return null;
@@ -282,30 +282,30 @@ export const calculators = [
       };
     },
     format: r => {
-      if (r.invalido) return 'Revisa los valores: creatina cinasa de 0 a 500000 U/L, limite alto de 20 a 1000, creatinina de 0 a 25 mg/dL y potasio de 1 a 10 mEq/L.';
-      let s = `<strong>${r.ck} U/L, es decir ${r.x.toFixed(1)} veces el limite alto de normalidad.</strong> `;
+      if (r.invalido) return 'Revisa los valores: creatina cinasa de 0 a 500000 U/L, límite alto de 20 a 1000, creatinina de 0 a 25 mg/dL y potasio de 1 a 10 mEq/L.';
+      let s = `<strong>${r.ck} U/L, es decir ${r.x.toFixed(1)} veces el límite alto de normalidad.</strong> `;
       if (r.rabdo) {
         s += `<strong style="color:#8c3a34;">Cuadro compatible con RABDOMIÓLISIS.</strong> El tratamiento es la HIDRATACIÓN intensa y precoz con suero salino para mantener una diuresis abundante, y su retraso es lo que condiciona el fracaso renal. Riesgo renal ${r.riesgoRenal} por la cifra de enzima. `;
         s += '<br><strong style="color:#8c3a34;">Lo que puede matar en las primeras horas es el POTASIO</strong>, no la creatina cinasa: monitorización electrocardiográfica y controles seriados de potasio, calcio, fósforo y función renal.';
         if (r.alertas.length) s += `<br><strong style="color:#8c3a34;">Alteraciones ya presentes:</strong> ${r.alertas.join(' y ')}. Tratamiento inmediato de la hiperpotasemia si procede y valoración de la necesidad de depuración extrarrenal.`;
         else if (r.sinK) s += '<br><span style="opacity:.75;">No se ha introducido el potasio, que es la determinación más urgente de este cuadro.</span>';
-        if (r.contexto === 'agresion') s += '<br><span style="opacity:.75;">Con aplastamiento o inmovilización prolongada hay que buscar de forma activa un SÍNDROME COMPARTIMENTAL, que requiere fasciotomia urgente y se diagnostica explorando, no midiendo enzimas.</span>';
+        if (r.contexto === 'agresion') s += '<br><span style="opacity:.75;">Con aplastamiento o inmovilización prolongada hay que buscar de forma activa un SÍNDROME COMPARTIMENTAL, que requiere fasciotomía urgente y se diagnostica explorando, no midiendo enzimas.</span>';
         if (r.contexto === 'farmaco') s += '<br><span style="opacity:.75;">Retirar el fármaco implicado. Con estatinas, revisar además las interacciones (fibratos e inhibidores del citocromo) y la función renal, que aumenta la exposición.</span>';
         s += '<br><span style="opacity:.75;">El bicarbonato para alcalinizar la orina y el manitol siguen siendo CONTROVERTIDOS y en ningún caso sustituyen al volumen.</span>';
       } else if (r.escenario === 'asintomatico') {
-        if (r.x < 1.5) s += '<span style="color:#3f6b52;">Elevación mínima o dentro de la variabilidad esperable.</span> Antes de estudiar nada, REPETIR tras 7 días sin ejercicio. Conviene recordar lo que eleva la enzima sin que haya enfermedad: ejercicio reciente, masa muscular, sexo, origen etnico, inyecciones intramusculares y un electromiograma reciente.';
+        if (r.x < 1.5) s += '<span style="color:#3f6b52;">Elevación mínima o dentro de la variabilidad esperable.</span> Antes de estudiar nada, REPETIR tras 7 días sin ejercicio. Conviene recordar lo que eleva la enzima sin que haya enfermedad: ejercicio reciente, masa muscular, sexo, origen étnico, inyecciones intramusculares y un electromiograma reciente.';
         else s += '<strong>Elevación asintomática.</strong> El primer paso NO es estudiar sino REPETIR tras 7 días sin ejercicio. Si persiste, revisar la lista de fármacos (estatinas, colchicina, hidroxicloroquina, antirretrovirales y alcohol) y pedir HORMONA TIROESTIMULANTE, porque el hipotiroidismo eleva la enzima y se corrige tratando el tiroides.';
-        if (r.contexto === 'farmaco') s += '<br><strong style="color:#8a6a1f;">Hay una estatina u otro fármaco miotoxico de por medio.</strong> Si al retirarlo la debilidad PERSISTE y la enzima no baja, hay que pensar en una MIOPATÍA NECROTIZANTE INMUNOMEDIADA con anticuerpos anti-HMGCR, que necesita inmunosupresión y no se resuelve solo con la retirada.';
+        if (r.contexto === 'farmaco') s += '<br><strong style="color:#8a6a1f;">Hay una estatina u otro fármaco miotóxico de por medio.</strong> Si al retirarlo la debilidad PERSISTE y la enzima no baja, hay que pensar en una MIOPATÍA NECROTIZANTE INMUNOMEDIADA con anticuerpos anti-HMGCR, que necesita inmunosupresión y no se resuelve solo con la retirada.';
         if (r.contexto === 'ejercicio') s += '<br><span style="opacity:.75;">Con ejercicio reciente, la elevación puede ser fisiológica y tardar días en normalizarse. Eso es exactamente lo que hace obligatorio repetir la determinación en reposo antes de sacar conclusiones.</span>';
         if (r.x >= 5) s += '<br><span style="opacity:.75;">Aun sin síntomas, una elevación tan marcada y persistente obliga a completar el estudio: exploración en busca de debilidad proximal, función tiroidea, electromiograma y valoración por neurología.</span>';
       } else {
         s += '<strong>Hay síntomas musculares con elevación de la enzima que no alcanza el rango habitual de rabdomiólisis.</strong> Toca revisar fármacos, pedir función tiroidea, iones y función renal, e hidratar y repetir la determinación, porque puede estar en fase de ascenso.';
-        if (r.escenario === 'orina') s += '<br><strong style="color:#8c3a34;">Con orina oscura, comprobar la tira reactiva y el sedimento:</strong> tira positiva para sangre SIN hematies significa mioglobinuria, y eso obliga a hidratar y a mirar el potasio aunque la cifra de enzima aun no impresione.';
+        if (r.escenario === 'orina') s += '<br><strong style="color:#8c3a34;">Con orina oscura, comprobar la tira reactiva y el sedimento:</strong> tira positiva para sangre SIN hematíes significa mioglobinuria, y eso obliga a hidratar y a mirar el potasio aunque la cifra de enzima aun no impresione.';
         if (r.alertas.length) s += `<br><strong style="color:#8c3a34;">Hay además ${r.alertas.join(' y ')}</strong>, que exige manejo inmediato con independencia del valor de la creatina cinasa.`;
       }
-      if (r.lsnPorDefecto) s += '<br><span style="opacity:.75;">Se ha usado 200 U/L como limite alto de normalidad. Cada laboratorio tiene el suyo y conviene introducirlo.</span>';
+      if (r.lsnPorDefecto) s += '<br><span style="opacity:.75;">Se ha usado 200 U/L como límite alto de normalidad. Cada laboratorio tiene el suyo y conviene introducirlo.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no válidos' : `${r.x.toFixed(1)}x el limite alto, ${r.rabdo ? 'rabdomiólisis con riesgo renal ' + r.riesgoRenal.toLowerCase() : 'sin criterios de rabdomiólisis'}`
+    fragment: r => r.invalido ? 'valores no válidos' : `${r.x.toFixed(1)}x el límite alto, ${r.rabdo ? 'rabdomiólisis con riesgo renal ' + r.riesgoRenal.toLowerCase() : 'sin criterios de rabdomiólisis'}`
   }
 ];

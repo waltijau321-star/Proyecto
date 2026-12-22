@@ -33,50 +33,50 @@ const TUMORES = {
   },
   gabab: {
     nombre: 'Anticuerpos anti-GABA-B', clase: 'superficie',
-    tumor: 'CARCINOMA MICROCITICO DE PULMÓN',
-    prueba: 'tomografía de TÓRAX y, si es negativa, tomografía con emision de positrones',
+    tumor: 'CARCINOMA MICROCÍTICO DE PULMÓN',
+    prueba: 'tomografía de TÓRAX y, si es negativa, tomografía con emisión de positrones',
     meses: 4, anos: 2,
-    nota: 'Encefalitis límbica en la que las CRISIS dominan desde el principio y pueden ser refractarias. La asociación con microcitico es alta y hay que buscarlo pronto, porque el pronóstico lo marca el tumor.'
+    nota: 'Encefalitis límbica en la que las CRISIS dominan desde el principio y pueden ser refractarias. La asociación con microcítico es alta y hay que buscarlo pronto, porque el pronóstico lo marca el tumor.'
   },
   ampa: {
     nombre: 'Anticuerpos anti-receptor de AMPA', clase: 'superficie',
-    tumor: 'timoma, carcinoma microcitico de pulmón o cáncer de mama',
-    prueba: 'tomografía de tórax y abdomen, mamografía en la mujer y, si son negativas, tomografía con emision de positrones',
+    tumor: 'timoma, carcinoma microcítico de pulmón o cáncer de mama',
+    prueba: 'tomografía de tórax y abdomen, mamografía en la mujer y, si son negativas, tomografía con emisión de positrones',
     meses: 6, anos: 2,
     nota: 'Encefalitis límbica con recaídas frecuentes. Aunque el anticuerpo es de superficie y responde a la inmunoterapia, la asociación tumoral es elevada y obliga a un cribado cuidadoso.'
   },
   hu: {
     nombre: 'Anticuerpos anti-Hu', clase: 'intracelular',
-    tumor: 'CARCINOMA MICROCITICO DE PULMÓN',
-    prueba: 'tomografía de TÓRAX y, si es negativa, TOMOGRAFÍA CON EMISION DE POSITRONES',
+    tumor: 'CARCINOMA MICROCÍTICO DE PULMÓN',
+    prueba: 'tomografía de TÓRAX y, si es negativa, TOMOGRAFÍA CON EMISIÓN DE POSITRONES',
     meses: 4, anos: 2,
     nota: 'Suele acompañarse de afectación de varios niveles: neuropatía sensitiva subaguda, cerebelo, tronco y disautonomía. El anticuerpo es solo un marcador y el daño lo hacen los linfocitos T.'
   },
   ma2: {
     nombre: 'Anticuerpos anti-Ma2', clase: 'intracelular',
     tumor: 'TUMOR DE CÉLULAS GERMINALES DEL TESTÍCULO en el varón joven; en otros perfiles, pulmón o mama',
-    prueba: 'ECOGRAFÍA TESTICULAR en el varón joven aunque la exploración sea normal, más tomografía de tórax, abdomen y pelvis; tomografía con emision de positrones si todo es negativo',
+    prueba: 'ECOGRAFÍA TESTICULAR en el varón joven aunque la exploración sea normal, más tomografía de tórax, abdomen y pelvis; tomografía con emisión de positrones si todo es negativo',
     meses: 4, anos: 2,
-    nota: 'Son características la afectación diencefálica con narcolepsia y la paresia de la mirada VERTICAL. En el varón joven con exploración testicular normal, la ecografía es obligada y a veces hay que llegar a la orquiectomia diagnóstica.'
+    nota: 'Son características la afectación diencefálica con narcolepsia y la paresia de la mirada VERTICAL. En el varón joven con exploración testicular normal, la ecografía es obligada y a veces hay que llegar a la orquiectomía diagnóstica.'
   },
   cv2: {
     nombre: 'Anticuerpos anti-CV2 o CRMP5', clase: 'intracelular',
-    tumor: 'carcinoma microcitico de pulmón o timoma',
-    prueba: 'tomografía de TÓRAX y, si es negativa, tomografía con emision de positrones',
+    tumor: 'carcinoma microcítico de pulmón o timoma',
+    prueba: 'tomografía de TÓRAX y, si es negativa, tomografía con emisión de positrones',
     meses: 4, anos: 2,
     nota: 'Puede dar corea, neuropatía, uveítis y neuritis óptica además de la encefalitis, y esa combinación de niveles es en sí misma una pista de origen paraneoplásico.'
   },
   anfifisina: {
     nombre: 'Anticuerpos anti-anfifisina', clase: 'intracelular',
-    tumor: 'cáncer de MAMA o carcinoma microcitico de pulmón',
-    prueba: 'mamografía y tomografía de tórax; tomografía con emision de positrones si son negativas',
+    tumor: 'cáncer de MAMA o carcinoma microcítico de pulmón',
+    prueba: 'mamografía y tomografía de tórax; tomografía con emisión de positrones si son negativas',
     meses: 4, anos: 2,
     nota: 'Se asocia con frecuencia al síndrome de la persona rígida y a mielopatía. Como en todo el grupo intracelular, el objetivo terapéutico principal es el TUMOR.'
   },
   ninguno: {
     nombre: 'Sin anticuerpo identificado (seronegativa)', clase: 'desconocida',
     tumor: 'no dirigido: hay que hacer un cribado general',
-    prueba: 'tomografía de tórax, abdomen y pelvis; prueba pélvica o testicular según edad y sexo; y tomografía con emision de positrones si el cuadro es sugestivo y todo lo demás es negativo',
+    prueba: 'tomografía de tórax, abdomen y pelvis; prueba pélvica o testicular según edad y sexo; y tomografía con emisión de positrones si el cuadro es sugestivo y todo lo demás es negativo',
     meses: 6, anos: 2,
     nota: 'Una proporción relevante de las encefalitis autoinmunes no tiene anticuerpo identificable, y eso NO excluye el diagnóstico ni el tratamiento: los criterios clínicos son precisamente el marco que permite tratarlas.'
   }
@@ -134,9 +134,9 @@ export const calculators = [
         else s += 'Conviene completar el estudio con punción lumbar, resonancia y electroencefalograma, que son las tres pruebas de las que salen los criterios de apoyo.';
       }
       if (r.limbica) {
-        s += '<br><strong style="color:#8a6a1f;">Se cumplen además los criterios de ENCEFALITIS LÍMBICA DEFINIDA</strong>: inicio subagudo, alteración bilateral en T2 y FLAIR restringida a los temporales mediales, criterio paraclinico de apoyo y exclusión de otras causas. Toca panel de anticuerpos de superficie e intracelulares, y cribado tumoral.';
+        s += '<br><strong style="color:#8a6a1f;">Se cumplen además los criterios de ENCEFALITIS LÍMBICA DEFINIDA</strong>: inicio subagudo, alteración bilateral en T2 y FLAIR restringida a los temporales mediales, criterio paraclínico de apoyo y exclusión de otras causas. Toca panel de anticuerpos de superficie e intracelulares, y cribado tumoral.';
       } else if (r.temporal && !r.limbicaApoyo) {
-        s += '<br><span style="opacity:.75;">Hay afectación temporal medial bilateral, pero falta el criterio paraclinico (pleocitosis o electroencefalograma con actividad temporal) para hablar de encefalitis límbica DEFINIDA.</span>';
+        s += '<br><span style="opacity:.75;">Hay afectación temporal medial bilateral, pero falta el criterio paraclínico (pleocitosis o electroencefalograma con actividad temporal) para hablar de encefalitis límbica DEFINIDA.</span>';
       }
       s += '<br><span style="opacity:.75;">Recordatorio de laboratorio: los anticuerpos anti-receptor de NMDA se determinan en LÍQUIDO CEFALORRAQUÍDEO. Un suero negativo no descarta y un suero positivo aislado no confirma.</span>';
       s += '<br><span style="opacity:.75;">Y una resonancia NORMAL no descarta el diagnóstico: una proporción importante de las encefalitis por anticuerpos anti-receptor de NMDA la tiene normal.</span>';
@@ -188,13 +188,13 @@ export const calculators = [
       let s = `<strong>${d.nombre}. Antígeno ${d.clase === 'desconocida' ? 'no identificado' : 'de localización ' + d.clase}.</strong>`;
       s += `<br><strong style="color:#8c3a34;">Buscar:</strong> ${d.tumor}.`;
       s += `<br><strong>Con que:</strong> ${d.prueba}.`;
-      s += `<br><strong style="color:#8a6a1f;">Repetir el cribado cada ${d.meses} meses durante al menos ${d.anos} años</strong> si el inicial es negativo, dejandolo escrito en el plan de seguimiento.`;
+      s += `<br><strong style="color:#8a6a1f;">Repetir el cribado cada ${d.meses} meses durante al menos ${d.anos} años</strong> si el inicial es negativo, dejándolo escrito en el plan de seguimiento.`;
       s += `<br><span style="opacity:.75;">${d.nota}</span>`;
       if (r.avisos.indexOf('teratomaOvario') >= 0) s += `<br><strong style="color:#6b4a8c;">Mujer de ${r.edad} años con anticuerpos anti-receptor de NMDA:</strong> el teratoma de ovario puede ser MUY pequeño y pasar desapercibido en la tomografía. Hace falta una prueba pélvica dirigida, y su extirpación forma parte del tratamiento.`;
-      if (r.avisos.indexOf('testicular') >= 0) s += `<br><strong style="color:#6b4a8c;">Varón de ${r.edad} años con anticuerpos anti-Ma2:</strong> ecografía testicular OBLIGADA aunque la exploración sea normal. En casos muy sugestivos con imagen negativa puede llegar a plantearse la orquiectomia diagnóstica.`;
+      if (r.avisos.indexOf('testicular') >= 0) s += `<br><strong style="color:#6b4a8c;">Varón de ${r.edad} años con anticuerpos anti-Ma2:</strong> ecografía testicular OBLIGADA aunque la exploración sea normal. En casos muy sugestivos con imagen negativa puede llegar a plantearse la orquiectomía diagnóstica.`;
       if (r.avisos.indexOf('intracelular') >= 0) s += '<br><strong style="color:#8c3a34;">Anticuerpo INTRACELULAR:</strong> es un marcador y no el agente del daño, que lo hacen linfocitos T y es poco reversible. La respuesta a la inmunoterapia suele ser pobre y lo que más cambia el curso es TRATAR EL TUMOR. Conviene implicar a oncología desde el primer día.';
       else if (d.clase === 'superficie') s += '<br><span style="color:#3f6b52;">Anticuerpo de SUPERFICIE:</span> es patogénico y su efecto es reversible, de modo que responde a la inmunoterapia y el pronóstico es bueno si se trata pronto. Eso no exime del cribado tumoral ni de repetirlo.';
-      if (r.avisos.indexOf('microcitico') >= 0) s += '<br><span style="opacity:.75;">Paciente fumador con un anticuerpo asociado a carcinoma MICROCITICO: si la tomografía de tórax es negativa, hay que ampliar con tomografía con emision de positrones antes de dar el cribado por concluido.</span>';
+      if (r.avisos.indexOf('microcitico') >= 0) s += '<br><span style="opacity:.75;">Paciente fumador con un anticuerpo asociado a carcinoma MICROCÍTICO: si la tomografía de tórax es negativa, hay que ampliar con tomografía con emisión de positrones antes de dar el cribado por concluido.</span>';
       return s;
     },
     fragment: r => r.invalido ? 'valores no válidos' : `cribado tumoral cada ${r.d.meses} meses durante ${r.d.anos * 12} meses`

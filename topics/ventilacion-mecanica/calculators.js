@@ -21,7 +21,7 @@ export const calculators = [
   {
     key: 'pbw-vt', title: 'Peso predicho y volumen corriente objetivo', accent: '#2e6b7a',
     subtitle: 'Peso corporal predicho (ARDSNet) y Vt de 4 a 8 mL/kg',
-    incompleteMsg: 'Selecciona el sexo e introduce la talla en centimetros.',
+    incompleteMsg: 'Selecciona el sexo e introduce la talla en centímetros.',
     fields: [
       { name: 'sexo', id: 'vm-pbw-sexo', type: 'select', label: 'Sexo', options: [
         { value: '', label: 'Selecciona' }, { value: 'varon', label: 'Varón' }, { value: 'mujer', label: 'Mujer' } ], row: 'r1' },

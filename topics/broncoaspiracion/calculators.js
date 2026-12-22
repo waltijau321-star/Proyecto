@@ -106,7 +106,7 @@ export const calculators = [
       if (!n) return null;
       const medidas = [];
       if (v.supino) medidas.push('evitar el decúbito supino estricto: hasta un 30% de los pacientes en supino tienen reflujo incluso sin sonda');
-      if (v.gastroparesia) medidas.push('vigilar el residuo; la sonda pospilorica puede tener ventajas en la gastroparesia');
+      if (v.gastroparesia) medidas.push('vigilar el residuo; la sonda pospilórica puede tener ventajas en la gastroparesia');
       if (v.extubado) medidas.push('nada por boca 6 horas tras la extubación y después pure y dieta blanda 48 horas');
       if (v.antisecretor || v.enteral || v.gastroparesia) medidas.push('si aspira, el contenido gástrico puede estar colonizado por gramnegativos y el antibiótico de entrada tiene sentido');
       if (v.sng) medidas.push('la sonda no protege de la aspiración de secreciones orofaringeas');
@@ -148,7 +148,7 @@ export const calculators = [
       else s = '<strong>Puede avanzarse la dieta</strong> si tolera: la disfunción de la deglución tras la intubación suele resolverse en 48 horas.';
       if (r.formal) s += '<br><strong style="color:#8c3a34;">Valoración formal de la deglución</strong> antes de avanzar: intubación traumática, alteraciones de la vía aérea superior o signos de aspiración con la ingesta.';
       if (r.dur !== null && r.dur >= 24) s += '<br><span style="opacity:.85;">La alteración del reflejo deglutorio se detecta incluso tras 24 horas de intubación.</span>';
-      s += '<br><span style="opacity:.75;">Tras la extubación se suman los sedantes residuales, la sonda y la disfunción laringea: es el momento de mayor riesgo de aspiración.</span>';
+      s += '<br><span style="opacity:.75;">Tras la extubación se suman los sedantes residuales, la sonda y la disfunción laríngea: es el momento de mayor riesgo de aspiración.</span>';
       return s;
     },
     fragment: r => ({ ayuno: 'nada por boca hasta las 6 h', 'pure-blanda': 'pure y dieta blanda 48 h', normal: 'avanzar dieta si tolera' }[r.fase])

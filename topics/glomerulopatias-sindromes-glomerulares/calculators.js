@@ -14,7 +14,7 @@ const C_AZUL = '#3d5a73';
 
 export const calculators = [
   {
-    key: 'sindrome-glomerular', title: 'Nefrótico, nefritico o rápidamente progresivo', accent: '#2f6a62',
+    key: 'sindrome-glomerular', title: 'Nefrótico, nefrítico o rápidamente progresivo', accent: '#2f6a62',
     subtitle: 'La separación que se hace junto a la cama',
     incompleteMsg: 'Indica la proteinuria y la albúmina sérica.',
     fields: [
@@ -24,7 +24,7 @@ export const calculators = [
       { name: 'hta', id: 'gl-sg-hta', type: 'checkbox', label: 'Hipertensión arterial', row: true },
       { name: 'sedimento', id: 'gl-sg-sed', type: 'select', label: 'Sedimento urinario', options: [
         { value: 'inactivo', label: 'Poco activo o sin hallazgos' },
-        { value: 'dismorficos', label: 'Hematies dismorficos' },
+        { value: 'dismorficos', label: 'Hematíes dismórficos' },
         { value: 'cilindros', label: 'Cilindros hemáticos o acantocitos por encima del 5%' },
         { value: 'nohecho', label: 'No se ha mirado todavía' }
       ] },
@@ -70,15 +70,15 @@ export const calculators = [
           'No fiarse del filtrado estimado: con hipoalbuminemia puede sobreestimar el real un 50% o más'
         ];
         if (sed === 'cilindros') {
-          detalle += ' Pero el sedimento muestra cilindros hemáticos o acantocitos, de modo que hay además un componente INFLAMATORIO y el cuadro es mixto: conviene tratarlo como nefritico a efectos de estudio.';
+          detalle += ' Pero el sedimento muestra cilindros hemáticos o acantocitos, de modo que hay además un componente INFLAMATORIO y el cuadro es mixto: conviene tratarlo como nefrítico a efectos de estudio.';
           color = C_ROJO;
         }
       } else if (inflamatorio || (v.hta && pu > 0 && pu <= 3.5)) {
-        sindrome = 'SÍNDROME NEFRITICO';
+        sindrome = 'SÍNDROME NEFRÍTICO';
         color = C_ROJO;
         detalle = 'El filtro se inflama. ' + (sed === 'cilindros'
           ? 'Los cilindros hemáticos y los acantocitos por encima del 5% indican habitualmente enfermedad glomerular inflamatoria.'
-          : 'Los hematies dismorficos apuntan al glomérulo; en la glomerulonefritis lo son en el 50 al 80% de los casos.');
+          : 'Los hematíes dismórficos apuntan al glomérulo; en la glomerulonefritis lo son en el 50 al 80% de los casos.');
         pasos = [
           'Pedir ANCA, anti-membrana basal y estudio de lupus según el contexto',
           'Vigilar la velocidad de caída del filtrado: si llega al 50% en 3 meses, cambia de categoría',
@@ -99,7 +99,7 @@ export const calculators = [
       } else {
         sindrome = 'No cumple criterios de ninguno de los dos síndromes';
         color = C_VERDE;
-        detalle = 'Con proteinuria de ' + pu + ' g/d y albúmina de ' + alb + ' g/dl no hay síndrome nefrótico, y sin sedimento inflamatorio tampoco un cuadro nefritico. La guía recuerda que el soporte puede no ser necesario en quien solo tiene microhematuria con filtrado conservado y sin proteinuria ni hipertensión, algo habitual en la nefropatía IgA precoz.';
+        detalle = 'Con proteinuria de ' + pu + ' g/d y albúmina de ' + alb + ' g/dl no hay síndrome nefrótico, y sin sedimento inflamatorio tampoco un cuadro nefrítico. La guía recuerda que el soporte puede no ser necesario en quien solo tiene microhematuria con filtrado conservado y sin proteinuria ni hipertensión, algo habitual en la nefropatía IgA precoz.';
         pasos = [
           'Mirar el sedimento si todavía no se ha hecho: es lo que más inclina la balanza',
           'Fijar objetivo de proteinuria por debajo de 0,5 g/d',
@@ -129,7 +129,7 @@ export const calculators = [
   {
     key: 'microhematuria-aua', title: 'Microhematuria: riesgo urológico (AUA/SUFU)', accent: '#9c3a52',
     subtitle: 'Bajo exige cumplir todo; intermedio y alto, uno solo',
-    incompleteMsg: 'Indica sexo, edad y hematies por campo.',
+    incompleteMsg: 'Indica sexo, edad y hematíes por campo.',
     fields: [
       { name: 'sexo', id: 'gl-mh-sx', type: 'select', label: 'Sexo', options: [
         { value: '', label: 'Elegir...' },
@@ -137,13 +137,13 @@ export const calculators = [
         { value: 'hombre', label: 'Hombre' }
       ] },
       { name: 'edad', id: 'gl-mh-ed', type: 'number', step: '1', label: 'Edad en años', placeholder: 'ej. 54' },
-      { name: 'hematies', id: 'gl-mh-he', type: 'number', step: '1', label: 'Hematies por campo de gran aumento', placeholder: 'ej. 12' },
-      { name: 'paquetes', id: 'gl-mh-pa', type: 'number', step: '1', required: false, label: 'Paquetes-año de tabaco (dejar vacio si nunca fumo)', placeholder: 'ej. 20' },
+      { name: 'hematies', id: 'gl-mh-he', type: 'number', step: '1', label: 'Hematíes por campo de gran aumento', placeholder: 'ej. 12' },
+      { name: 'paquetes', id: 'gl-mh-pa', type: 'number', step: '1', required: false, label: 'Paquetes-año de tabaco (dejar vacío si nunca fumó)', placeholder: 'ej. 20' },
       { name: 'macro', id: 'gl-mh-ma', type: 'checkbox', label: 'Antecedente de hematuria macroscópica' },
       { name: 'otros', id: 'gl-mh-ot', type: 'checkbox', label: 'Otros factores de riesgo de carcinoma urotelial', row: true },
       { name: 'repetido', id: 'gl-mh-re', type: 'checkbox', label: 'Es un análisis REPETIDO en paciente de bajo riesgo que no se había estudiado' },
-      { name: 'renal', id: 'gl-mh-rn', type: 'checkbox', label: 'Hay datos de enfermedad renal médica: proteinuria, dismorficos, cilindros o insuficiencia renal', row: true },
-      { type: 'note', text: 'Reproduce la tabla publicada. La definición de microhematuria es más de 3 hematies por campo en microscopía, nunca una tira reactiva positiva.' }
+      { name: 'renal', id: 'gl-mh-rn', type: 'checkbox', label: 'Hay datos de enfermedad renal médica: proteinuria, dismórficos, cilindros o insuficiencia renal', row: true },
+      { type: 'note', text: 'Reproduce la tabla publicada. La definición de microhematuria es más de 3 hematíes por campo en microscopía, nunca una tira reactiva positiva.' }
     ],
     compute(v) {
       const num = x => (x === null || x === undefined || x === '' || isNaN(x)) ? null : Number(x);
@@ -158,15 +158,15 @@ export const calculators = [
       const altos = [];
       if (edad >= 60) altos.push('60 años o más');
       if (paq > 30) altos.push('más de 30 paquetes-año');
-      if (he > 25) altos.push('más de 25 hematies por campo');
+      if (he > 25) altos.push('más de 25 hematíes por campo');
       if (v.macro) altos.push('antecedente de hematuria macroscópica');
 
       const inter = [];
       if (v.sexo === 'mujer' && edad >= 50 && edad <= 59) inter.push('mujer de 50 a 59 años');
       if (v.sexo === 'hombre' && edad >= 40 && edad <= 59) inter.push('hombre de 40 a 59 años');
       if (paq >= 10 && paq <= 30) inter.push('de 10 a 30 paquetes-año');
-      if (he >= 11 && he <= 25) inter.push('de 11 a 25 hematies por campo');
-      if (v.repetido && he >= 3 && he <= 10) inter.push('bajo riesgo sin estudio previo con 3 a 10 hematies por campo en análisis repetido');
+      if (he >= 11 && he <= 25) inter.push('de 11 a 25 hematíes por campo');
+      if (v.repetido && he >= 3 && he <= 10) inter.push('bajo riesgo sin estudio previo con 3 a 10 hematíes por campo en análisis repetido');
       if (v.otros) inter.push('otros factores de riesgo de carcinoma urotelial');
 
       let nivel, color, riesgo, conducta;
@@ -195,9 +195,9 @@ export const calculators = [
     },
     format(r) {
       if (r.noEsMH) {
-        let s = `<strong style="color:${C_VERDE};font-size:14.5px;">Con ${r.he} hematies por campo no se cumple la definición de microhematuria.</strong>`;
-        s += '<br><span style="opacity:.95;">La guía define microhematuria como MÁS de 3 hematies por campo de gran aumento en el examen microscópico de una muestra única y bien recogida. Por debajo de esa cifra no procede la estratificación de riesgo urológico.</span>';
-        if (r.renal) s += `<br><br><span style="color:${C_AZUL};">Has marcado datos de enfermedad renal médica. Esos hallazgos se estudian por su cuenta aunque no haya microhematuria: la proteinuria, los hematies dismorficos y los cilindros celulares apuntan al glomérulo.</span>`;
+        let s = `<strong style="color:${C_VERDE};font-size:14.5px;">Con ${r.he} hematíes por campo no se cumple la definición de microhematuria.</strong>`;
+        s += '<br><span style="opacity:.95;">La guía define microhematuria como MÁS de 3 hematíes por campo de gran aumento en el examen microscópico de una muestra única y bien recogida. Por debajo de esa cifra no procede la estratificación de riesgo urológico.</span>';
+        if (r.renal) s += `<br><br><span style="color:${C_AZUL};">Has marcado datos de enfermedad renal médica. Esos hallazgos se estudian por su cuenta aunque no haya microhematuria: la proteinuria, los hematíes dismórficos y los cilindros celulares apuntan al glomérulo.</span>`;
         return s;
       }
       let s = `<strong style="color:${r.color};font-size:14.5px;">Riesgo ${r.nivel} de neoplasia genitourinaria.</strong>`;
@@ -210,7 +210,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;font-size:12.5px;">Si el paciente toma antiagregantes o anticoagulantes, la evaluación es la misma: su riesgo de neoplasia es similar al del resto, y atribuir la hematuria al fármaco es el error que esta recomendación existe para evitar.</span>';
       return s;
     },
-    fragment: r => r.noEsMH ? `${r.he} hematies por campo: no es microhematuria` : `riesgo ${r.nivel.toLowerCase()}, urotelial ${r.riesgo}`
+    fragment: r => r.noEsMH ? `${r.he} hematíes por campo: no es microhematuria` : `riesgo ${r.nivel.toLowerCase()}, urotelial ${r.riesgo}`
   },
 
   {
@@ -302,7 +302,7 @@ export const calculators = [
     incompleteMsg: 'Indica la albúmina sérica y la histología.',
     fields: [
       { name: 'albumina', id: 'gl-tr-alb', type: 'number', step: '0.1', label: 'Albúmina sérica en g/dl', placeholder: 'ej. 2.1' },
-      { name: 'histologia', id: 'gl-tr-hi', type: 'select', label: 'Histologia', options: [
+      { name: 'histologia', id: 'gl-tr-hi', type: 'select', label: 'Histología', options: [
         { value: '', label: 'Elegir...' },
         { value: 'membranosa', label: 'Nefropatía membranosa' },
         { value: 'otra', label: 'Otra histología conocida' },
@@ -310,7 +310,7 @@ export const calculators = [
       ] },
       { name: 'meses', id: 'gl-tr-me', type: 'number', step: '0.5', required: false, label: 'Meses desde el diagnóstico (opcional)', placeholder: 'ej. 2' },
       { name: 'previa', id: 'gl-tr-pr', type: 'checkbox', label: 'Trombosis previa o predisposición genética' },
-      { name: 'afl', id: 'gl-tr-af', type: 'checkbox', label: 'Anticuerpos antifosfolipidicos', row: true },
+      { name: 'afl', id: 'gl-tr-af', type: 'checkbox', label: 'Anticuerpos antifosfolipídicos', row: true },
       { name: 'inmovilidad', id: 'gl-tr-in', type: 'checkbox', label: 'Inmovilidad, obesidad, neoplasia, embarazo o cirugía reciente' },
       { name: 'cni', id: 'gl-tr-cni', type: 'checkbox', label: 'Recibe un inhibidor de la calcineurina', row: true },
       { type: 'note', text: 'Los tres mejores predictores según la guía son la histología, el grado de proteinuria y la albúmina sérica. Esto los ordena; no es una puntuación publicada.' }
@@ -326,7 +326,7 @@ export const calculators = [
       if (v.histologia === 'membranosa') factores.push('nefropatía membranosa, la histología de mayor riesgo');
       if (meses !== null && meses <= 6) factores.push('dentro de los primeros 6 meses desde el diagnóstico, que es la ventana de mayor riesgo');
       if (v.previa) factores.push('trombosis previa o predisposición genética');
-      if (v.afl) factores.push('anticuerpos antifosfolipidicos');
+      if (v.afl) factores.push('anticuerpos antifosfolipídicos');
       if (v.inmovilidad) factores.push('inmovilidad, obesidad, neoplasia, embarazo o cirugía');
 
       const mayor = (alb < 2.5) || v.histologia === 'membranosa';
@@ -338,7 +338,7 @@ export const calculators = [
       const conducta = [
         'Si YA hay evento tromboembólico: anticoagulación COMPLETA, sin discusión',
         'Si no lo hay: la profilaxis se indica cuando el riesgo de tromboembolia supera el riesgo individual estimado de hemorragia grave por la anticoagulación',
-        'Agentes de elección: heparina o sus derivados y cumarinicos',
+        'Agentes de elección: heparina o sus derivados y cumarínicos',
         'Los anticoagulantes orales DIRECTOS no se han estudiado de forma sistemática en el paciente nefrótico, ni para profilaxis ni para tratamiento'
       ];
       if (v.cni) conducta.push('Atención a la interacción: la warfarina tiene muchas interacciones farmacológicas, en especial con los inhibidores de la calcineurina');
@@ -352,7 +352,7 @@ export const calculators = [
       s += '<br><br><strong>Lo que corresponde</strong><br>' + r.conducta.map(x => '&bull; ' + x).join('<br>');
       s += '<br><br><span style="opacity:.9;">Donde ocurre: la trombosis venosa profunda y la de la VENA RENAL son las más frecuentes, y la embolia pulmonar es relativamente común y puede cursar SIN síntomas. La arterial es poco frecuente, aunque se ha descrito en prácticamente todos los lechos.</span>';
       if (r.meses === null) s += '<br><span style="opacity:.75;font-size:12.5px;">No has indicado el tiempo desde el diagnóstico. Importa: el riesgo es mayor sobre todo en los primeros 6 meses.</span>';
-      s += '<br><span style="opacity:.75;font-size:12.5px;">Reducir la proteinuria eleva la albúmina, y esa subida baja el riesgo trombótico: es una de las razones por las que el objetivo de proteinuria no es cosmetico.</span>';
+      s += '<br><span style="opacity:.75;font-size:12.5px;">Reducir la proteinuria eleva la albúmina, y esa subida baja el riesgo trombótico: es una de las razones por las que el objetivo de proteinuria no es cosmético.</span>';
       return s;
     },
     fragment: r => `riesgo trombótico ${r.nivel.toLowerCase()}, con ${r.factores.length} factor(es)`

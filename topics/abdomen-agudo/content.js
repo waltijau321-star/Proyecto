@@ -47,12 +47,12 @@ export const content = {
       { metodo: 'Que imagen pedir (calculadora disponible)', interpretacion: 'Aplica el orden que recoge la revisión de 2024 según embarazo, sospecha biliar y peritonitis franca.', cutoff: 'Adulto no gestante: tomografía con contraste intravenoso' },
       { metodo: 'Cuando llamar al cirujano (calculadora disponible)', interpretacion: 'Recoge los datos que, según la revisión, obligan a no demorar la consulta quirúrgica.', cutoff: 'La consulta precoz reduce complicaciones y muertes' },
       { metodo: 'Signo de Murphy', interpretacion: 'Signo local de inflamación en los criterios de Tokio. En el estudio de validación tuvo una sensibilidad del 20.5% y una especificidad del 87.5%: su ausencia no descarta la colecistitis.', cutoff: 'Específico pero poco sensible' },
-      { metodo: 'Triada de Charcot', interpretacion: 'Fiebre, ictericia y dolor. Muy específica de colangitis, pero en series multicentricas recientes solo la presentaba el 21% al 26% de los pacientes.', cutoff: 'Su ausencia no descarta la colangitis' }
+      { metodo: 'Triada de Charcot', interpretacion: 'Fiebre, ictericia y dolor. Muy específica de colangitis, pero en series multicéntricas recientes solo la presentaba el 21% al 26% de los pacientes.', cutoff: 'Su ausencia no descarta la colangitis' }
     ],
     imagen: [
       { modalidad: 'Tomografía con contraste intravenoso', hallazgos: 'Técnica principal en el adulto no gestante en urgencias. Localiza la inflamación, la perforación o la isquemia con alto valor predictivo positivo; en un estudio aumento la certeza diagnóstica, redujo los ingresos un 23.8% y adelanto la cirugía. Sin contraste es aproximadamente un 30% menos exacta. El contraste oral no es un componente estándar.' },
       { modalidad: 'Radiografía simple de abdomen', hallazgos: 'Poco sensible y poco específica frente a la tomografía. Conserva un papel concreto: ante signos francos de peritonitis puede identificar rápidamente el aire libre y llevar a la cirugía sin demora.' },
-      { modalidad: 'Ecografia', hallazgos: 'Preferida para la patología biliar aguda y la apendicitis en la práctica actual, y prueba inicial de elección en la embarazada. Muy dependiente del operador, con una curva de aprendizaje empinada.' },
+      { modalidad: 'Ecografía', hallazgos: 'Preferida para la patología biliar aguda y la apendicitis en la práctica actual, y prueba inicial de elección en la embarazada. Muy dependiente del operador, con una curva de aprendizaje empinada.' },
       { modalidad: 'Resonancia magnética', hallazgos: 'Alternativa a la tomografía, limitada por la disponibilidad. Útil en la mujer que puede estar embarazada y en el dolor pélvico, junto a la ecografía transvaginal.' },
       { modalidad: 'Ecografía a pie de cama', hallazgos: 'Potencial diagnóstico y de triaje para la patología biliar, la perforación, la pancreatitis, la colitis, la obstrucción y los aneurismas, siempre en manos entrenadas.' }
     ]
@@ -65,7 +65,7 @@ export const content = {
       { nombre: 'Que imagen pedir (calculadora disponible)', componentes: 'Embarazo, sospecha biliar o de apendicitis, signos francos de peritonitis y riesgo percibido del contraste.', formula: 'Orden de elección según la revisión de 2024.', interpretacion: 'Tomografía con contraste intravenoso en el adulto no gestante; ecografía primero en la embarazada y en la sospecha biliar; radiografía solo para buscar aire libre ante una peritonitis franca. Retirar el contraste por miedo a la nefropatía tiene un coste diagnóstico.' },
       { nombre: 'Cuando llamar al cirujano (calculadora disponible)', componentes: 'Peritonitis, inestabilidad, edad avanzada, alteración del estado mental, inmunosupresión o glucocorticoides, y síntomas incongruentes con el diagnóstico de trabajo.', formula: 'Lista de datos que no permiten esperar.', interpretacion: 'La consulta quirúrgica precoz se ha asociado de forma constante a menos complicaciones y muertes, y la consulta con cirujanos presentes en el hospital reduce la mortalidad en los cuadros que requieren cirugía urgente.' },
       { nombre: 'Mecanismo quirúrgico', componentes: 'Obstrucción, hemorragia, isquemia y perforación.', formula: 'Clasificación fisiopatológica.', interpretacion: 'Son los cuatro procesos que llevan a cirugía. Pensar en ellos de forma explícita ayuda a no cerrar el diagnóstico en una causa benigna antes de tiempo.' },
-      { nombre: 'Estrategias de decisión de Croskerry', componentes: 'Reconocimiento de patrones, descartar lo peor, método exhaustivo, hipotetico-deductivo, heuristicas y estudio de los errores.', formula: 'Seis formas de razonar ante la incertidumbre.', interpretacion: 'La de descartar lo peor es la estrategia de seguridad en el abdomen agudo. El reconocimiento de patrones es rápido pero alimenta el sesgo de anclaje.' }
+      { nombre: 'Estrategias de decisión de Croskerry', componentes: 'Reconocimiento de patrones, descartar lo peor, método exhaustivo, hipotetico-deductivo, heurísticas y estudio de los errores.', formula: 'Seis formas de razonar ante la incertidumbre.', interpretacion: 'La de descartar lo peor es la estrategia de seguridad en el abdomen agudo. El reconocimiento de patrones es rápido pero alimenta el sesgo de anclaje.' }
     ]
   },
   complicaciones: [
@@ -194,7 +194,7 @@ export const content = {
       color: '#3f6b52',
       definicion: 'Colecistitis, colangitis y pancreatitis agudas, tres causas frecuentes de abdomen agudo que cuentan con criterios diagnósticos o recomendaciones de manejo propios.',
       fisiopatologia: 'La obstrucción del cístico produce la colecistitis; la obstrucción de la vía biliar con infección produce la colangitis, que puede progresar a sepsis; la pancreatitis es una inflamación que puede ser leve o necrotizante.',
-      epidemiologia: 'La triada de Charcot, clásica para la colangitis, solo apareció en el 21% al 26% de los pacientes en series multicentricas recientes. El signo de Murphy tuvo una sensibilidad del 20.5% en la validación de los criterios de colecistitis.',
+      epidemiologia: 'La triada de Charcot, clásica para la colangitis, solo apareció en el 21% al 26% de los pacientes en series multicéntricas recientes. El signo de Murphy tuvo una sensibilidad del 20.5% en la validación de los criterios de colecistitis.',
       factores_riesgo: ['Litiasis biliar', 'Procedimientos biliares previos', 'Prótesis biliar', 'Consumo de alcohol en la pancreatitis', 'Edad avanzada en la colangitis grave'],
       clinica: 'Colecistitis: dolor en hipocondrio derecho, Murphy, fiebre. Colangitis: fiebre o escalofríos, ictericia, dolor. Pancreatitis: dolor epigástrico con elevación de enzimas pancreáticas.',
       criterios_dx: 'Colecistitis (Tokio 2018): sospecha con un signo local y uno sistémico; definitiva si además hay imagen característica. Colangitis (Tokio 2018): sospecha con inflamación sistémica más colestasis o imagen; definitiva con los tres.',
@@ -272,8 +272,8 @@ export const escalaCalc = {
 
 export const compGroups = [
   { title: 'Lo que se hace al llegar', items: ['Analgesia precoz: no enmascara el diagnóstico', 'Imagen: tomografía con contraste y sin esperas'] },
-  { title: 'A quien y cuando', items: ['El paciente mayor y el inmunodeprimido', 'Consulta quirúrgica precoz y control del foco'] },
-  { title: 'Como se razona', items: ['Sesgos cognitivos: frenar a tiempo', 'Vía biliar y páncreas: los cuadros con criterios'] }
+  { title: 'A quién y cuándo', items: ['El paciente mayor y el inmunodeprimido', 'Consulta quirúrgica precoz y control del foco'] },
+  { title: 'Cómo se razona', items: ['Sesgos cognitivos: frenar a tiempo', 'Vía biliar y páncreas: los cuadros con criterios'] }
 ];
 
 export const complicacionesIntro = 'Las dos primeras fichas son lo que se hace al llegar el paciente, y las dos contradicen hábitos arraigados: la analgesia no enmascara el diagnóstico, y la tomografía sin contraste o esperando el informe cuesta caro. Las dos siguientes son a quien hay que mirar con más cuidado y cuando hay que llamar al cirujano. La quinta es el error que no depende de ninguna prueba: los sesgos. Y la última reúne los cuadros biliares y pancreáticos que tienen criterios propios.';
@@ -299,7 +299,7 @@ export const arbol = {
       { title: 'Mayor o inmunodeprimido', sub: 'Exploración engañosa', color: '#5a4a8c', target: 'complicaciones' },
       { title: 'Cirujano pronto', sub: 'Control del foco', color: '#8c2e2e', target: 'complicaciones' }
     ] },
-    { title: 'Como razonar', sub: 'Sesgos y criterios', color: '#7a4363', target: 'complicaciones', leaves: [
+    { title: 'Cómo razonar', sub: 'Sesgos y criterios', color: '#7a4363', target: 'complicaciones', leaves: [
       { title: 'Sesgos', sub: 'Anclaje y confirmación', color: '#7a4363', target: 'complicaciones' },
       { title: 'Biliar y páncreas', sub: 'Tokio y AGA', color: '#3f6b52', target: 'complicaciones' }
     ] }
@@ -328,7 +328,7 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">El diagrama de la revisión añade los factores del paciente que agravan cada punto: <strong>edad avanzada</strong>, <strong>alteración del estado mental</strong>, <strong>glucocorticoides u otros inmunosupresores</strong> y la <strong>raza o grupo etnico</strong>, porque los pacientes negros y de otros grupos desatendidos recibieron entre un 22% y un 30% menos analgesia en urgencias y menos consultas quirúrgicas. Y el principio que no ha cambiado desde Cope: una historia y una exploración completas son el primer paso, y si los síntomas no encajan con el diagnóstico, hay que reevaluar.</div>`
+      <div class="figure-grade-box">El diagrama de la revisión añade los factores del paciente que agravan cada punto: <strong>edad avanzada</strong>, <strong>alteración del estado mental</strong>, <strong>glucocorticoides u otros inmunosupresores</strong> y la <strong>raza o grupo étnico</strong>, porque los pacientes negros y de otros grupos desatendidos recibieron entre un 22% y un 30% menos analgesia en urgencias y menos consultas quirúrgicas. Y el principio que no ha cambiado desde Cope: una historia y una exploración completas son el primer paso, y si los síntomas no encajan con el diagnóstico, hay que reevaluar.</div>`
   },
   'abdomen-imagen': {
     titulo: 'Que imagen, en quien',

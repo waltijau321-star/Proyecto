@@ -72,18 +72,18 @@ const SUPERVIVENCIA = {
   'IIIB': { txt: '83% a 5 años y 77% a 10 años.', exacta: true },
   'IIIC': { txt: '69% a 5 años y 60% a 10 años.', exacta: true },
   'IIID': { txt: '32% a 5 años y 24% a 10 años.', exacta: true },
-  'IV': { txt: 'Ya no se describe con las tablas de la octava edicion: depende del sitio, de la LDH y sobre todo del tratamiento.', exacta: false }
+  'IV': { txt: 'Ya no se describe con las tablas de la octava edición: depende del sitio, de la LDH y sobre todo del tratamiento.', exacta: false }
 };
 
 export const calculators = [
   {
     key: 'ajcc8-melanoma', title: 'Estadificación AJCC 8', accent: '#4a3a2e',
-    subtitle: 'T por grosor y ulceracion, N por ganglios, M por sitio y LDH',
+    subtitle: 'T por grosor y ulceración, N por ganglios, M por sitio y LDH',
     incompleteMsg: 'Indica el grosor de Breslow, o marca que es un melanoma in situ.',
     fields: [
       { name: 'insitu', id: 'mel-insitu', type: 'checkbox', label: 'Melanoma IN SITU (Tis): no invade la dermis' },
-      { name: 'breslow', id: 'mel-breslow', type: 'number', step: '0.1', required: false, label: 'Grosor de Breslow en mm (dejar vacio si es in situ)', placeholder: 'ej. 1.8', row: 'mt1' },
-      { name: 'ulceracion', id: 'mel-ulc', type: 'checkbox', label: 'Ulceracion en el informe de patología', row: 'mt1' },
+      { name: 'breslow', id: 'mel-breslow', type: 'number', step: '0.1', required: false, label: 'Grosor de Breslow en mm (dejar vacío si es in situ)', placeholder: 'ej. 1.8', row: 'mt1' },
+      { name: 'ulceracion', id: 'mel-ulc', type: 'checkbox', label: 'Ulceración en el informe de patología', row: 'mt1' },
       { name: 'nodos', id: 'mel-nodos', type: 'select', label: 'Ganglios regionales con tumor', options: [
         { value: '0', label: 'Ninguno' },
         { value: '1', label: 'Uno' },
@@ -95,7 +95,7 @@ export const calculators = [
         { value: 'detectado', label: 'Clínicamente detectados' },
         { value: 'adheridos', label: 'Ganglios adheridos entre si' }
       ], row: 'mn1' },
-      { name: 'noGanglionar', id: 'mel-nong', type: 'checkbox', label: 'Microsatelites, satelites o metástasis en tránsito' },
+      { name: 'noGanglionar', id: 'mel-nong', type: 'checkbox', label: 'Microsatelites, satélites o metástasis en tránsito' },
       { name: 'metastasis', id: 'mel-m', type: 'select', label: 'Metástasis a distancia', options: [
         { value: 'no', label: 'No hay (M0)' },
         { value: 'a', label: 'Piel, tejido blando, músculo o ganglio no regional (M1a)' },
@@ -115,19 +115,19 @@ export const calculators = [
       const estadio = grupoEstadio(T, N, M);
       const avisos = [];
       if (T === 'Tis' && b) avisos.push('Has marcado in situ y además un grosor: si el tumor invade la dermis, ya no es Tis. El in situ no tiene Breslow.');
-      if (T === 'T1b' && b !== null && b < 0.8) avisos.push('Es T1b por la ULCERACION, no por el grosor: un melanoma de menos de 0,8 mm ulcerado sube de subcategoría.');
-      if (T === 'T1b' && b !== null && b >= 0.8) avisos.push('Es T1b por el grosor de 0,8 a 1,0 mm, con ulceracion o sin ella.');
-      if (v.noGanglionar) avisos.push('La enfermedad no ganglionar (microsatelites, satelites o en tránsito) lleva a una subcategoría "c" y, por si sola, ya es estadio III aunque no haya ningún ganglio afectado.');
+      if (T === 'T1b' && b !== null && b < 0.8) avisos.push('Es T1b por la ULCERACIÓN, no por el grosor: un melanoma de menos de 0,8 mm ulcerado sube de subcategoría.');
+      if (T === 'T1b' && b !== null && b >= 0.8) avisos.push('Es T1b por el grosor de 0,8 a 1,0 mm, con ulceración o sin ella.');
+      if (v.noGanglionar) avisos.push('La enfermedad no ganglionar (microsatelites, satélites o en tránsito) lleva a una subcategoría "c" y, por si sola, ya es estadio III aunque no haya ningún ganglio afectado.');
       if (v.metastasis === 'd') avisos.push('El sitio manda sobre la LDH y el sistema nervioso central manda sobre los demás sitios: es M1d aunque haya también pulmón o hígado.');
       if (estadio === 'IA' && T === 'T1b') avisos.push('Ojo con la doble lectura del T1b N0: es estadio IA en la agrupación PATOLÓGICA (que exige centinela negativo) y estadio IB en la CLÍNICA.');
-      if (estadio === 'IIIA' && (v.nodos === '1' || v.nodos === '2-3') && v.deteccion === 'oculto') avisos.push('Si la carga tumoral del centinela es menor de 1 mm, la adyuvancia NO es tratamiento estándar en este estadio IIIA: los ensayos reclutaron con criterios de la septima edicion.');
+      if (estadio === 'IIIA' && (v.nodos === '1' || v.nodos === '2-3') && v.deteccion === 'oculto') avisos.push('Si la carga tumoral del centinela es menor de 1 mm, la adyuvancia NO es tratamiento estándar en este estadio IIIA: los ensayos reclutaron con criterios de la septima edición.');
       return { T, N, M, estadio, superv: SUPERVIVENCIA[estadio] || null, avisos, breslow: b };
     },
     format(r) {
       let s = `<strong style="font-size:15px;">${r.T} &nbsp;${r.N} &nbsp;${r.M}</strong>`;
       s += `<br><strong style="color:#4a3a2e;">Grupo de estadio patológico: ${r.estadio}</strong>`;
       if (r.superv) s += `<br><span style="opacity:.9;">Supervivencia específica de melanoma: ${r.superv.txt}</span>`;
-      if (r.superv && !r.superv.exacta && ['IB', 'IIA', 'IIB'].includes(r.estadio)) s += `<br><span style="opacity:.75;font-size:12.5px;">La octava edicion publica la cifra del estadio agrupado para este subgrupo; se da esa y no una del subgrupo para no inventarla.</span>`;
+      if (r.superv && !r.superv.exacta && ['IB', 'IIA', 'IIB'].includes(r.estadio)) s += `<br><span style="opacity:.75;font-size:12.5px;">La octava edición publica la cifra del estadio agrupado para este subgrupo; se da esa y no una del subgrupo para no inventarla.</span>`;
       if (['IIB', 'IIC'].includes(r.estadio)) s += `<br><span style="color:#8a5a1a;">Desde el estadio IIB: estudio de extensión con ecografía, TC o PET-TC y resonancia cerebral, y se debe CONSIDERAR anti PD-1 adyuvante 12 meses tras la resección completa.</span>`;
       if (r.estadio && r.estadio.startsWith('III')) s += `<br><span style="color:#8a5a2e;">Estadio III: determinación de BRAF obligatoria, estadificación completa para excluir enfermedad a distancia, y valorar neoadyuvancia si el ganglio es clínica o radiologicamente detectable y resecable.</span>`;
       if (r.estadio === 'IV') s += `<br><span style="color:#7a3a6b;">Estadio IV: BRAF V600, PD-L1 y LDH en todos. Primera línea preferida nivolumab con ipilimumab si se puede administrar con seguridad.</span>`;
@@ -143,8 +143,8 @@ export const calculators = [
     incompleteMsg: 'Indica el grosor de Breslow, o marca que es un melanoma in situ.',
     fields: [
       { name: 'insitu', id: 'mel-mc-insitu', type: 'checkbox', label: 'Melanoma IN SITU (Tis)' },
-      { name: 'breslow', id: 'mel-mc-b', type: 'number', step: '0.1', required: false, label: 'Grosor de Breslow en mm (dejar vacio si es in situ)', placeholder: 'ej. 0.9', row: 'mc1' },
-      { name: 'ulceracion', id: 'mel-mc-ulc', type: 'checkbox', label: 'Ulceracion', row: 'mc1' },
+      { name: 'breslow', id: 'mel-mc-b', type: 'number', step: '0.1', required: false, label: 'Grosor de Breslow en mm (dejar vacío si es in situ)', placeholder: 'ej. 0.9', row: 'mc1' },
+      { name: 'ulceracion', id: 'mel-mc-ulc', type: 'checkbox', label: 'Ulceración', row: 'mc1' },
       { name: 'ganglioClinico', id: 'mel-mc-gc', type: 'checkbox', label: 'Ganglios regionales clínica o radiologicamente POSITIVOS' },
       { name: 'mitosis', id: 'mel-mc-mit', type: 'checkbox', label: 'Tres o más mitosis por mm2' },
       { name: 'margenProfundo', id: 'mel-mc-mp', type: 'checkbox', label: 'Margen profundo positivo en la biopsia' },
@@ -179,10 +179,10 @@ export const calculators = [
       }[r.centinela];
       s += `<br>${txt}${r.grado ? ` <span style="opacity:.75;">(${r.grado})</span>` : ''}`;
       if (r.centinela === 'discutir') s += '<br><span style="opacity:.85;">El riesgo de centinela positivo entre 0,8 y 1,0 mm es del 5 al 12%, frente a menos del 5% por debajo de 0,8 mm: ese salto es el motivo de la conversación.</span>';
-      if (r.acral) s += '<br><span style="color:#8a5a1a;">Localización acral o facial: se aceptan márgenes reducidos o cirugía micrografica para preservar la función. En el lentigo maligna, el consenso prefiere técnicas con control de margen y no fija un margen de seguridad definitivo.</span>';
-      if (r.ganglioClinico) s += '<br><span style="color:#8a5a2e;">Con ganglios clínica o radiologicamente positivos el centinela ya no es la pregunta: el caso es un estadio III y entra en la vía de neoadyuvancia o de linfadenectomia discutida en comite.</span>';
+      if (r.acral) s += '<br><span style="color:#8a5a1a;">Localización acral o facial: se aceptan márgenes reducidos o cirugía micrográfica para preservar la función. En el lentigo maligna, el consenso prefiere técnicas con control de margen y no fija un margen de seguridad definitivo.</span>';
+      if (r.ganglioClinico) s += '<br><span style="color:#8a5a2e;">Con ganglios clínica o radiologicamente positivos el centinela ya no es la pregunta: el caso es un estadio III y entra en la vía de neoadyuvancia o de linfadenectomía discutida en comité.</span>';
       if (r.omitible) s += '<br><span style="opacity:.85;">En un primario grueso que ya va a recibir adyuvancia se puede DISCUTIR omitir el centinela, explicando lo que se pierde: información de estadio y control locorregional.</span>';
-      s += '<br><span style="opacity:.75;font-size:12.5px;">Si el centinela sale positivo: NO linfadenectomia completa y NO radioterapia ganglionar. Antes de añadir cualquier tratamiento, estadificación con TC, PET-TC y resonancia cerebral.</span>';
+      s += '<br><span style="opacity:.75;font-size:12.5px;">Si el centinela sale positivo: NO linfadenectomía completa y NO radioterapia ganglionar. Antes de añadir cualquier tratamiento, estadificación con TC, PET-TC y resonancia cerebral.</span>';
       return s;
     },
     fragment: r => `${r.T}, margen ${r.margen}, centinela ${r.centinela === 'indicado' ? 'indicado' : 'a valorar'}`
@@ -219,7 +219,7 @@ export const calculators = [
         imagen.push('TC o PET-TC de cuerpo');
         imagen.push('Resonancia magnética cerebral');
       } else {
-        imagen.push('Exploración física de todo el cuerpo, con atención al primario, los satelites, las metástasis en tránsito y los ganglios regionales');
+        imagen.push('Exploración física de todo el cuerpo, con atención al primario, los satélites, las metástasis en tránsito y los ganglios regionales');
         imagen.push('Imagen de seguimiento OPCIONAL en el estadio I y IIA');
       }
       if (v.sintomaNeuro && !imagenRutina) imagen.push('Resonancia cerebral, por el síntoma neurológico y al margen del estadio');
@@ -243,7 +243,7 @@ export const calculators = [
       s += `<br><strong>Estudio molecular</strong><br>${r.molecular.map(i => '&bull; ' + i).join('<br>')}`;
       s += `<br><strong>LDH.</strong> ${r.ldh}`;
       if (r.centinelaPos && !['IIB', 'IIC', 'IIIres', 'IIInores', 'IV'].includes(r.estadio)) s += '<br><span style="color:#8a5a1a;">El centinela positivo obliga a la estadificación completa ANTES de añadir tratamiento, al margen de lo que dijera el estadio del primario.</span>';
-      if (r.sintomaNeuro) s += '<br><span style="color:#8c3a34;">Síntoma neurológico nuevo en un paciente con melanoma: resonancia cerebral. El melanoma es uno de los tumores que más metastatiza al sistema nervioso central y la octava edicion le dio categoría propia (M1d).</span>';
+      if (r.sintomaNeuro) s += '<br><span style="color:#8c3a34;">Síntoma neurológico nuevo en un paciente con melanoma: resonancia cerebral. El melanoma es uno de los tumores que más metastatiza al sistema nervioso central y la octava edición le dio categoría propia (M1d).</span>';
       if (!r.imagenRutina) s += '<br><span style="opacity:.75;font-size:12.5px;">Pedir TC o PET-TC en el estadio I o IIA no mejora nada y multiplica los hallazgos incidentales.</span>';
       return s;
     },
@@ -272,7 +272,7 @@ export const calculators = [
         { value: 'mayor1', label: 'Igual o mayor del 1%' }
       ], row: 'pl1' },
       { name: 'urge', id: 'mel-pl-urge', type: 'checkbox', label: 'Enfermedad agresiva o sintomática: hace falta respuesta RÁPIDA' },
-      { name: 'ldhAlta', id: 'mel-pl-ldh', type: 'checkbox', label: 'LDH mayor del doble del limite alto de la normalidad' },
+      { name: 'ldhAlta', id: 'mel-pl-ldh', type: 'checkbox', label: 'LDH mayor del doble del límite alto de la normalidad' },
       { name: 'higado', id: 'mel-pl-hig', type: 'checkbox', label: 'Metástasis hepáticas' },
       { name: 'cerebro', id: 'mel-pl-cer', type: 'select', label: 'Metástasis cerebrales', options: [
         { value: 'no', label: 'No hay' },
@@ -299,7 +299,7 @@ export const calculators = [
         } else {
           principal = 'Ensayo clínico, y si no hay, quimioterapia';
           motivo = 'Sin inmunoterapia y sin mutación de BRAF las opciones aprobadas se agotan: el ensayo clínico es la primera elección. La quimioterapia no aporta beneficio en supervivencia.';
-          if (braf === 'nras') extras.push('En el melanoma con NRAS mutado, binimetinib en monoterapia puede ofrecerse a quien no se beneficio de un anti PD-1 previo (nivel III, grado C), sin beneficio en supervivencia y sin aprobacion europea.');
+          if (braf === 'nras') extras.push('En el melanoma con NRAS mutado, binimetinib en monoterapia puede ofrecerse a quien no se beneficio de un anti PD-1 previo (nivel III, grado C), sin beneficio en supervivencia y sin aprobación europea.');
         }
       } else if (cerebro === 'asint') {
         principal = 'Nivolumab con ipilimumab, más valoración de radiocirugía estereotáctica';
@@ -313,7 +313,7 @@ export const calculators = [
       } else if (v.urge && dirigidaPosible) {
         principal = 'Inducción con inhibidor de BRAF y de MEK 8 a 12 semanas, y después inmunoterapia';
         motivo = 'Enfermedad agresiva que necesita respuesta rápida, con mutación de BRAF: la combinación de inmunoterapia tarda en responder. La inducción dirigida corta seguida de ipilimumab con nivolumab (esquema de SECOMBIT brazo C o EBIN brazo B) es la salida (nivel II, grado C).';
-        if (v.ldhAlta || v.higado) extras.push('La LDH mayor del doble del limite alto y las metástasis hepáticas son justamente los dos subgrupos en los que el ensayo EBIN encontró beneficio de la inducción dirigida.');
+        if (v.ldhAlta || v.higado) extras.push('La LDH mayor del doble del límite alto y las metástasis hepáticas son justamente los dos subgrupos en los que el ensayo EBIN encontró beneficio de la inducción dirigida.');
       } else if (v.toxicidadPreocupa) {
         principal = 'Anti PD-1 en monoterapia: nivolumab o pembrolizumab';
         motivo = 'Cuando la toxicidad preocupa, la monoterapia es una primera línea recomendada con nivel I y grado A: los efectos adversos de grado 3-4 fueron del 16,3% con nivolumab solo frente al 55,0% de la combinación.';
@@ -333,7 +333,7 @@ export const calculators = [
       let s = `<strong style="color:#7a3a6b;font-size:14.5px;">${r.principal}</strong>`;
       s += `<br><span style="opacity:.9;">${r.motivo}</span>`;
       if (r.extras.length) s += `<div style="margin-top:10px;font-size:12.5px;opacity:.9;">${r.extras.map(e => '&bull; ' + e).join('<br>')}</div>`;
-      s += '<br><span style="opacity:.75;font-size:12.5px;">En todos los escenarios, el ensayo clínico es la opción preferida cuando existe, y la decisión final se toma en comite considerando el tratamiento neoadyuvante o adyuvante previo y cuando apareció la recidiva.</span>';
+      s += '<br><span style="opacity:.75;font-size:12.5px;">En todos los escenarios, el ensayo clínico es la opción preferida cuando existe, y la decisión final se toma en comité considerando el tratamiento neoadyuvante o adyuvante previo y cuando apareció la recidiva.</span>';
       return s;
     },
     fragment: r => `primera línea: ${r.principal.toLowerCase()}`

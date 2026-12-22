@@ -13,7 +13,7 @@
 export const calculators = [
   {
     key: 'kdigo-lra', title: 'Criterios y estadio de lesión renal aguda', accent: '#3a6b7a',
-    subtitle: 'Estadio clásico y notacion de tres ejes del borrador de 2026',
+    subtitle: 'Estadio clásico y notación de tres ejes del borrador de 2026',
     incompleteMsg: 'Introduce la creatinina actual y la basal, y elige la diuresis y su duración.',
     fields: [
       { name: 'crAct', id: 'lr-kd-a', type: 'number', step: '0.01', label: 'Creatinina actual (mg/dL)', placeholder: 'ej. 2.4', row: 'r1' },
@@ -79,7 +79,7 @@ export const calculators = [
         return s;
       }
       s = `<strong>Lesión renal aguda, ESTADIO ${r.estadio}.</strong> Cumple ${r.criterios.length} criterio${r.criterios.length > 1 ? 's' : ''}: ${r.criterios.join('; ')}.`;
-      s += `<br><strong style="color:#3a6b7a;">Notacion de tres ejes del borrador de 2026: C${r.c} U${r.u}${r.b ? ' ' + r.b : ''}.</strong>`;
+      s += `<br><strong style="color:#3a6b7a;">Notación de tres ejes del borrador de 2026: C${r.c} U${r.u}${r.b ? ' ' + r.b : ''}.</strong>`;
       if (r.discordante) s += ` <span style="color:#8a6a1f;">Los dos ejes discrepan de forma marcada</span>, y ese es justamente el argumento para informarlos por separado: el estadio único se queda con el peor y pierde el resto de la información.`;
       if (r.u > r.c) s += '<br><span style="opacity:.8;">Aquí el estadio lo marca la DIURESIS, no la creatinina. Es la situación habitual en las primeras horas y la razón de que cuantificarla adelante el diagnóstico.</span>';
       if (r.trs) s += '<br><span style="opacity:.8;">Haber iniciado depuración extrarrenal clasifica automáticamente como estadio 3, con independencia de la cifra de creatinina.</span>';
@@ -104,7 +104,7 @@ export const calculators = [
       { name: 'sedimento', id: 'lr-lo-s', type: 'select', label: 'Sedimento urinario', options: [
         { v: 'limpio', t: 'Limpio, o algún cilindro hialino' },
         { v: 'granulosos', t: 'Cilindros granulosos pardos y células tubulares' },
-        { v: 'glomerular', t: 'Hematies dismorficos o cilindros hemáticos' },
+        { v: 'glomerular', t: 'Hematíes dismórficos o cilindros hemáticos' },
         { v: 'leucocitos', t: 'Leucocitos y cilindros leucocitarios' },
         { v: 'nd', t: 'No disponible' }
       ] },
@@ -216,7 +216,7 @@ export const calculators = [
         { v: 'estable', t: 'Estable' },
         { v: 'inestable', t: 'Inestable o con vasoactivos' }
       ] },
-      { name: 'reversible', id: 'lr-in-r', type: 'checkbox', label: 'Persiste un insulto activo todavía corregible (nefrotoxico, obstrucción, hipoperfusión)', row: 'r4' },
+      { name: 'reversible', id: 'lr-in-r', type: 'checkbox', label: 'Persiste un insulto activo todavía corregible (nefrotóxico, obstrucción, hipoperfusión)', row: 'r4' },
       { type: 'note', text: 'Los grandes ensayos aleatorizados que compararon iniciar la depuración de forma PRECOZ frente a esperar a que apareciera una indicación no encontraron beneficio en supervivencia con adelantarse, y si más efectos adversos, más catéteres y más dependencia. Además, una parte relevante de los pacientes manejados de forma conservadora nunca llegó a necesitarla. Mientras tanto, lo que más rinde es retirar nefrotóxicos, ajustar todas las dosis y no sobrecargar de volumen.' }
     ],
     compute(v) {

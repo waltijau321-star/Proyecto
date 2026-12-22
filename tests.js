@@ -5762,6 +5762,14 @@ async function run() {
     // ("vía pars plana") la llevan. Los identificadores (`via-nutricion`, la clave `via` de las
     // lineas de Pediatria) no los ve esta prueba, que solo mira cadenas con espacios.
     'via', 'vias',
+    // 22/12/2026: 3 700 mas que la limpieza anterior no vio, porque solo buscaba palabras cuya forma
+    // con tilde ya dominaba en el repo. Aqui van las mas repetidas de las que no admiten duda.
+    'comite', 'macrolido', 'macrolidos', 'edicion', 'inhalacion', 'emision', 'inclusion', 'ulceracion',
+    'desfibrilacion', 'comprobacion', 'prescripcion', 'conclusion', 'comision', 'agresion', 'leccion', 'hematies',
+    'vesiculas', 'virica', 'virico', 'viricas', 'moleculas', 'ambito', 'vehiculo', 'vacio',
+    'esten', 'asmatico', 'asmaticos', 'herpetico', 'herpetica', 'laringeo', 'laringea', 'faringeo',
+    'microcitico', 'hipoxemico', 'espirometrico', 'neumologo', 'patologo', 'alergologo', 'lobectomia', 'poligrafia',
+    'angiotomografia', 'arteriografia', 'mononeuropatia', 'hemopatia', 'bateria', 'apatia', 'autonomia',
     // 10/12/2026: los titulos de seccion (`categories[].label`) eran una sola palabra y esta prueba
     // solo miraba cadenas con espacios, asi que 57 temas pintaban "Definicion", "Autoevaluacion"
     // y "Bibliografia" en el menu y en los encabezados. Ahora `label` se mira aunque sea una palabra.

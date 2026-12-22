@@ -129,7 +129,7 @@ export const calculators = [
         { value: '', label: 'Selecciona' },
         { value: '0', label: 'No identificado (0)' },
         { value: '10', label: 'Identificado (10)' } ] },
-      { type: 'note', text: 'Los ítems cardiovasculares y metabólicos que siguen SUMAN entre si: marca todos los que esten presentes. La bradicardia se puntúa a partir de la frecuencia cardiaca introducida arriba (50 a 59: 10 puntos; 40 a 49: 20; menos de 40: 30) y no se marca aparte.' },
+      { type: 'note', text: 'Los ítems cardiovasculares y metabólicos que siguen SUMAN entre si: marca todos los que estén presentes. La bradicardia se puntúa a partir de la frecuencia cardiaca introducida arriba (50 a 59: 10 puntos; 40 a 49: 20; menos de 40: 30) y no se marca aparte.' },
       { name: 'ecg', id: 'ut-cm-ecg', type: 'checkbox', label: 'Otras alteraciones del electrocardiograma: QT largo, bajo voltaje, bloqueo de rama o de conducción, alteraciones inespecíficas del ST y de la T (10)' },
       { name: 'derrame', id: 'ut-cm-der', type: 'checkbox', label: 'Derrame pericárdico o pleural (10)' },
       { name: 'edemaPulm', id: 'ut-cm-eap', type: 'checkbox', label: 'Edema pulmonar (15)' },

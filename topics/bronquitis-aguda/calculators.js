@@ -23,7 +23,7 @@ export const calculators = [
       { name: 'inmuno', id: 'ba-ab-inm', type: 'checkbox', label: 'Inmunodepresión relevante', row: 'r3' },
       { name: 'anciano', id: 'ba-ab-anc', type: 'checkbox', label: 'Anciano frágil o comorbilidad cardiorrespiratoria significativa', row: 'r3' },
       { name: 'esputo', id: 'ba-ab-esp', type: 'checkbox', label: 'El esputo es purulento (verde o amarillo)' },
-      { type: 'note', text: 'En la bronquitis aguda del adulto sano los ensayos muestran una reducción de aproximadamente medio día de tos, a costa de efectos adversos, de selección de resistencias y de reforzar la expectativa de recibir antibiótico la próxima vez. La purulencia del esputo NO es un criterio: el color se debe a la mieloperoxidasa de los neutrófilos, que llegan igual en una infección virica.' }
+      { type: 'note', text: 'En la bronquitis aguda del adulto sano los ensayos muestran una reducción de aproximadamente medio día de tos, a costa de efectos adversos, de selección de resistencias y de reforzar la expectativa de recibir antibiótico la próxima vez. La purulencia del esputo NO es un criterio: el color se debe a la mieloperoxidasa de los neutrófilos, que llegan igual en una infección vírica.' }
     ],
     compute(v) {
       if (v.dias == null) return null;
@@ -43,13 +43,13 @@ export const calculators = [
       if (r.indicado) {
         s += `<strong style="color:#8c3a34;">SI hay una razón para tratar</strong>: ${r.razones.join('; ')}. Esto ya no es una bronquitis aguda de adulto sano y no se le aplica la regla general. `;
         if (r.neumonia) s += 'Ante sospecha de neumonía, lo primero es la RADIOGRAFÍA y después el antibiótico según gravedad y factores de riesgo. ';
-        if (r.ferina) s += 'En la tos ferina el macrolido corta la TRANSMISIÓN más que el curso clínico, y hay que añadir aislamiento durante 5 días, declaración y profilaxis de los contactos de riesgo. ';
+        if (r.ferina) s += 'En la tos ferina el macrólido corta la TRANSMISIÓN más que el curso clínico, y hay que añadir aislamiento durante 5 días, declaración y profilaxis de los contactos de riesgo. ';
       } else {
-        s += '<strong style="color:#3f6b52;">NO esta indicado el antibiótico.</strong> Se trata de una bronquitis aguda de adulto sano, virica en más del 90% de los casos. El beneficio del antibiótico aquí es de aproximadamente medio día menos de tos, a costa de efectos adversos y de resistencias. ';
-        s += '<br><strong>Lo que si se hace:</strong> nombrar el diagnóstico (decir "es una bronquitis virica" funciona mejor que decir "no es nada"), explicar la duración esperable, ofrecer tratamiento sintomático y dejar una red de seguridad explícita sobre cuando volver. Valorar RECETA DIFERIDA si la presión es alta: reduce el consumo frente a la prescripcion inmediata sin empeorar la satisfaccion.';
+        s += '<strong style="color:#3f6b52;">NO esta indicado el antibiótico.</strong> Se trata de una bronquitis aguda de adulto sano, vírica en más del 90% de los casos. El beneficio del antibiótico aquí es de aproximadamente medio día menos de tos, a costa de efectos adversos y de resistencias. ';
+        s += '<br><strong>Lo que si se hace:</strong> nombrar el diagnóstico (decir "es una bronquitis vírica" funciona mejor que decir "no es nada"), explicar la duración esperable, ofrecer tratamiento sintomático y dejar una red de seguridad explícita sobre cuando volver. Valorar RECETA DIFERIDA si la presión es alta: reduce el consumo frente a la prescripción inmediata sin empeorar la satisfacción.';
       }
       if (r.esputo) {
-        s += '<br><strong style="color:#8a6a1f;">El esputo purulento NO cambia la decisión.</strong> El color se debe a la mieloperoxidasa de los neutrófilos, que acuden igual en una infección virica. Es el malentendido que más recetas innecesarias genera, y conviene desmontarlo de forma explícita con el paciente.';
+        s += '<br><strong style="color:#8a6a1f;">El esputo purulento NO cambia la decisión.</strong> El color se debe a la mieloperoxidasa de los neutrófilos, que acuden igual en una infección vírica. Es el malentendido que más recetas innecesarias genera, y conviene desmontarlo de forma explícita con el paciente.';
       }
       if (r.cautela && !r.indicado) {
         s += '<br><strong style="color:#8c5a2e;">Anciano frágil o comorbilidad significativa</strong>: aquí el umbral para pedir radiografía baja mucho, porque la fiebre y la taquipnea pueden faltar y una neumonía puede presentarse solo como confusión o caídas. Antes de cerrar la consulta sin antibiótico, conviene haber descartado la neumonía con imagen.';
@@ -161,12 +161,12 @@ export const calculators = [
         s += `con ${r.semanas} semanas de tos, la reacción en cadena de la polimerasa ya ha perdido rendimiento: corresponde <strong style="color:#8a6a1f;">SEROLOGÍA</strong>, teniendo en cuenta el antecedente vacunal, que complica su interpretación en vacunados recientes.`;
       }
       if (r.prob !== 'BAJA') {
-        s += '<br><strong>Tratamiento:</strong> MACROLIDO (azitromicina, claritromicina o eritromicina) sin esperar el resultado si la sospecha es alta. Hay que explicar que corta la TRANSMISIÓN pero apenas modifica el curso clínico si se da tarde, y que la tos puede durar semanas o meses porque se debe al daño ya causado. Aislamiento respiratorio durante los primeros 5 días de tratamiento y DECLARACIÓN del caso.';
+        s += '<br><strong>Tratamiento:</strong> MACRÓLIDO (azitromicina, claritromicina o eritromicina) sin esperar el resultado si la sospecha es alta. Hay que explicar que corta la TRANSMISIÓN pero apenas modifica el curso clínico si se da tarde, y que la tos puede durar semanas o meses porque se debe al daño ya causado. Aislamiento respiratorio durante los primeros 5 días de tratamiento y DECLARACIÓN del caso.';
       } else {
         s += '<br>Con probabilidad baja, antes de etiquetar el cuadro conviene revisar el resto de causas de tos en esta franja: postinfecciosa, que es la más frecuente, asma, síndrome de tos de vía aérea superior, reflujo y tos por inhibidor de la enzima convertidora.';
       }
       if (r.lactantes) {
-        s += '<br><strong style="color:#8c3a34;">Convive con lactantes o con una embarazada en el tercer trimestre.</strong> Aquí esta el verdadero riesgo: el adulto pasa la enfermedad como una tos molesta, pero el lactante no vacunado puede tener apneas, hipertensión pulmonar e insuficiencia respiratoria. Corresponde PROFILAXIS POSEXPOSICIÓN con macrolido a los contactos de riesgo y comprobar la vacunación, incluida la dosis del tercer trimestre del embarazo, que protege al recién nacido.';
+        s += '<br><strong style="color:#8c3a34;">Convive con lactantes o con una embarazada en el tercer trimestre.</strong> Aquí esta el verdadero riesgo: el adulto pasa la enfermedad como una tos molesta, pero el lactante no vacunado puede tener apneas, hipertensión pulmonar e insuficiencia respiratoria. Corresponde PROFILAXIS POSEXPOSICIÓN con macrólido a los contactos de riesgo y comprobar la vacunación, incluida la dosis del tercer trimestre del embarazo, que protege al recién nacido.';
       }
       if (r.cronica) {
         s += `<br><span style="opacity:.8;">Con ${r.semanas} semanas, la tos ya es CRÓNICA y el enfoque cambia: retirar tabaco e inhibidor de la enzima convertidora, hacer radiografía de tórax y estudiar las tres causas principales.</span>`;
@@ -219,7 +219,7 @@ export const calculators = [
       if (r.invalido) return 'Revisa el valor: las semanas de tos deben estar entre 0 y 520.';
       let s = '';
       if (!r.cronica) {
-        s += `<strong style="color:#8a6a1f;">Con ${r.semanas} semanas, la tos todavía NO es crónica.</strong> Por debajo de 3 semanas es tos aguda, casi siempre virica; de 3 a 8 semanas es SUBAGUDA, en su mayoría postinfecciosa y es la franja donde hay que acordarse de la tos ferina. El algoritmo de la tos crónica se aplica por encima de 8 semanas. `;
+        s += `<strong style="color:#8a6a1f;">Con ${r.semanas} semanas, la tos todavía NO es crónica.</strong> Por debajo de 3 semanas es tos aguda, casi siempre vírica; de 3 a 8 semanas es SUBAGUDA, en su mayoría postinfecciosa y es la franja donde hay que acordarse de la tos ferina. El algoritmo de la tos crónica se aplica por encima de 8 semanas. `;
       } else {
         s += `<strong>Tos CRÓNICA (${r.semanas} semanas).</strong> `;
       }
@@ -240,7 +240,7 @@ export const calculators = [
           s += '<br><strong style="color:#8c5a2e;">Ya se han probado las tres causas principales sin éxito.</strong> Antes de etiquetarla de refractaria, dos comprobaciones: que cada tratamiento empírico se mantuvo el TIEMPO SUFICIENTE (varias semanas) y que no se retiro lo que había funcionado en parte, porque las causas coexisten y el efecto es acumulativo. Después: esputo inducido para descartar BRONQUITIS EOSINOFÍLICA no asmática, que se pasa por alto porque las pruebas de asma salen normales. Y si todo es negativo, tos crónica refractaria o inexplicada: TERAPIA DEL HABLA con logopeda y neuromoduladores como la gabapentina, que demostró beneficio en un ensayo controlado, o morfina a dosis bajas.';
         } else {
           s += '<br><strong style="color:#3f6b52;">Los pasos previos están hechos: se puede pasar a las tres causas principales</strong>, que con frecuencia coexisten y se abordan de forma secuencial y acumulativa:';
-          s += '<br>&nbsp;1. <strong>SÍNDROME DE TOS DE VÍA AÉREA SUPERIOR</strong>: carraspeo, goteo posnasal, empedrado faringeo. Antihistamínico y corticoide nasal, y la respuesta confirma el diagnóstico.';
+          s += '<br>&nbsp;1. <strong>SÍNDROME DE TOS DE VÍA AÉREA SUPERIOR</strong>: carraspeo, goteo posnasal, empedrado faríngeo. Antihistamínico y corticoide nasal, y la respuesta confirma el diagnóstico.';
           s += '<br>&nbsp;2. <strong>ASMA</strong>, incluida la variante tusigena, en la que la tos es el único síntoma y no hay sibilancias. Espirometría con prueba broncodilatadora y, si es normal, provocación bronquial, cuyo valor principal es el negativo.';
           s += '<br>&nbsp;3. <strong>REFLUJO GASTROESOFÁGICO</strong>, que puede cursar SIN pirosis. Medidas posturales y dietéticas más inhibidor de la bomba de protones durante varias semanas antes de darlo por fallido.';
           s += '<br><span style="opacity:.75;">Una respuesta parcial no descarta una causa: puede haber dos o tres a la vez. No retirar lo que ha funcionado en parte al añadir el siguiente escalón.</span>';

@@ -143,7 +143,7 @@ export const calculators = [
       const M = {
         'I': ['I: viable', 'No hay amenaza inmediata. Anticoagular con heparina, completar la imagen y revascularizar de forma programada-urgente.'],
         'IIa': ['IIa: marginalmente amenazada', 'Salvable si se trata pronto. Heparina y revascularización sin demora: trombólisis dirigida por catéter o trombectomía según la anatomía y el tiempo de evolución.'],
-        'IIb': ['IIb: inmediatamente amenazada', 'Salvable solo con revascularización inmediata. Heparina y quirófano sin retrasarse por la imagen (embolectomía con Fogarty, tromboendarterectomia o bypass). Anticipar el síndrome de reperfusión y valorar fasciotomia.'],
+        'IIb': ['IIb: inmediatamente amenazada', 'Salvable solo con revascularización inmediata. Heparina y quirófano sin retrasarse por la imagen (embolectomía con Fogarty, tromboendarterectomía o bypass). Anticipar el síndrome de reperfusión y valorar fasciotomía.'],
         'III': ['III: irreversible', 'Pérdida tisular mayor o daño nervioso permanente inevitables. Amputación primaria: revascularizar puede ser mortal por el síndrome de reperfusión.']
       };
       const [t, txt] = M[r.cat];

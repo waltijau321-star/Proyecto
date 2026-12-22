@@ -22,13 +22,13 @@ export const calculators = [
       { name: 'fio2', id: 'ir-aa-fio2', type: 'number', step: '1', label: 'Fracción inspirada de oxígeno (%)', placeholder: 'ej. 21', row: 'r1' },
       { name: 'pao2', id: 'ir-aa-pao2', type: 'number', step: '1', label: 'PaO2 medida (mmHg)', placeholder: 'ej. 55', row: 'r2' },
       { name: 'paco2', id: 'ir-aa-paco2', type: 'number', step: '1', label: 'PaCO2 medida (mmHg)', placeholder: 'ej. 32', row: 'r2' },
-      { name: 'pb', id: 'ir-aa-pb', type: 'number', step: '1', required: false, label: 'Presión barometrica (mmHg; 760 a nivel del mar)', placeholder: '760', row: 'r3' },
+      { name: 'pb', id: 'ir-aa-pb', type: 'number', step: '1', required: false, label: 'Presión barométrica (mmHg; 760 a nivel del mar)', placeholder: '760', row: 'r3' },
       { name: 'responde', id: 'ir-aa-resp', type: 'select', label: 'Mejora la PaO2 al subir la fracción inspirada?', options: [
         { value: '', label: 'Selecciona' },
         { value: 'si', label: 'Si, mejora claramente' },
         { value: 'no', label: 'No, apenas cambia' },
         { value: 'nd', label: 'No comprobado todavía' } ] },
-      { type: 'note', text: 'Presión alveolar de oxígeno = fracción inspirada por (presión barometrica menos 47) menos PaCO2 dividida entre 0.8. A nivel del mar respirando aire equivale a 150 menos 1.25 por la PaCO2. El valor NORMAL del gradiente sube con la edad: aproximadamente la edad dividida entre 4 más 4, de modo que 22 es normal a los 70 años y claramente patológico a los 25. En altitud hay que introducir la presión barometrica real del lugar, o el resultado sale falsamente alterado.' }
+      { type: 'note', text: 'Presión alveolar de oxígeno = fracción inspirada por (presión barométrica menos 47) menos PaCO2 dividida entre 0.8. A nivel del mar respirando aire equivale a 150 menos 1.25 por la PaCO2. El valor NORMAL del gradiente sube con la edad: aproximadamente la edad dividida entre 4 más 4, de modo que 22 es normal a los 70 años y claramente patológico a los 25. En altitud hay que introducir la presión barométrica real del lugar, o el resultado sale falsamente alterado.' }
     ],
     compute(v) {
       if (v.edad == null || v.fio2 == null || v.pao2 == null || v.paco2 == null) return null;
@@ -50,7 +50,7 @@ export const calculators = [
       return { pAO2, gradiente, esperado, alto, hipercapnia, mecanismo, responde: v.responde, pb, fio2: v.fio2, pao2: v.pao2, edad: v.edad };
     },
     format: r => {
-      if (r.invalido) return 'Revisa los valores: edad de 0 a 120 años, fracción inspirada del 15 al 100%, PaO2 de 10 a 700 mmHg, PaCO2 de 5 a 200 mmHg y presión barometrica de 400 a 800 mmHg.';
+      if (r.invalido) return 'Revisa los valores: edad de 0 a 120 años, fracción inspirada del 15 al 100%, PaO2 de 10 a 700 mmHg, PaCO2 de 5 a 200 mmHg y presión barométrica de 400 a 800 mmHg.';
       let s = `<strong>Presión alveolar de oxígeno ${r.pAO2.toFixed(0)} mmHg. Gradiente alveolo-arterial ${r.gradiente.toFixed(0)} mmHg</strong> (esperado para ${r.edad} años: hasta ${r.esperado.toFixed(0)}). `;
       s += r.alto ? '<strong style="color:#8c3a34;">Gradiente ALTO</strong>: hay alteración del intercambio en el pulmón. ' : '<strong style="color:#3f6b52;">Gradiente NORMAL</strong> para la edad: el intercambio pulmonar esta conservado. ';
       s += `Mecanismo más probable: <strong>${r.mecanismo}</strong>. `;
@@ -59,7 +59,7 @@ export const calculators = [
       else if (r.responde === 'si') s += 'Responde al oxígeno, de modo que basta con ajustar la fracción inspirada mientras se trata la causa: EPOC, asma, neumonía, embolia pulmonar o atelectasia en el desequilibrio ventilación-perfusión, y enfermedad intersticial o enfisema en la alteración de la difusión, que suele hacerse evidente con el ejercicio.';
       else s += 'Comprobar la respuesta al oxígeno es la maniobra que cierra el diagnóstico y no requiere ningún aparato adicional.';
       if (r.fio2 > 21) s += ' <strong>Ojo:</strong> el gradiente calculado con fracción inspirada alta pierde fiabilidad y tiende a sobreestimarse; en ese escenario la relación PaO2/FiO2 es más práctica para seguir la evolución.';
-      if (r.pb !== 760) s += ` Calculado con una presión barometrica de ${r.pb} mmHg.`;
+      if (r.pb !== 760) s += ` Calculado con una presión barométrica de ${r.pb} mmHg.`;
       return s;
     },
     fragment: r => r.invalido ? 'valores no válidos' : `gradiente ${r.gradiente.toFixed(0)} mmHg (esperado ${r.esperado.toFixed(0)})`
@@ -121,9 +121,9 @@ export const calculators = [
         s += r.rox >= 4.88
           ? 'Por encima de 4.88, que es el umbral asociado a éxito de la cánula de alto flujo. Reevaluar a las 2, 6 y 12 horas: lo que importa es la tendencia, no un valor aislado. '
           : '<strong style="color:#8c3a34;">Por debajo de 4.88</strong>, umbral asociado a fracaso del soporte no invasivo. Reevaluar en 1 a 2 horas y, si no mejora o el índice desciende, intubar sin esperar más. ';
-        s += '<strong>Fijar ahora un limite de tiempo explícito</strong> y unos criterios objetivos de éxito, y dejarlos escritos para el equipo de guardia. ';
+        s += '<strong>Fijar ahora un límite de tiempo explícito</strong> y unos criterios objetivos de éxito, y dejarlos escritos para el equipo de guardia. ';
       }
-      if (r.trabajo) s += '<strong>Hay trabajo respiratorio importante:</strong> ese dato pesa más que la saturación. Un paciente que satura bien a costa de esfuerzos enormes se esta produciendo una lesión pulmonar autoinfligida, y no hay que dejarse tranquilizar por el número del pulsioximetro. ';
+      if (r.trabajo) s += '<strong>Hay trabajo respiratorio importante:</strong> ese dato pesa más que la saturación. Un paciente que satura bien a costa de esfuerzos enormes se esta produciendo una lesión pulmonar autoinfligida, y no hay que dejarse tranquilizar por el número del pulsioxímetro. ';
       if (r.escenario === 'hipox' || r.escenario === 'inmuno') s += 'Vigilar el volumen corriente espirado si el dispositivo lo permite: por encima de 9 a 10 mL/kg de peso predicho indica esfuerzos peligrosos. ';
       s += 'Todo soporte no invasivo por insuficiencia respiratoria aguda exige un entorno con vigilancia continua y capacidad de intubar de inmediato.';
       return s;
@@ -158,7 +158,7 @@ export const calculators = [
     },
     format: r => {
       if (r.invalido) return 'Revisa los valores: pH de 6.5 a 7.8, PaCO2 de 5 a 200 mmHg y bicarbonato de 2 a 60 mmol/L.';
-      if (r.sinHipercapnia) return `<strong>PaCO2 de ${r.paco2} mmHg: no hay hipercapnia</strong> (el umbral es 45 mmHg). Si el paciente esta hipoxemico, el mecanismo no es la hipoventilación: calcular el gradiente alveolo-arterial y comprobar la respuesta al oxígeno.`;
+      if (r.sinHipercapnia) return `<strong>PaCO2 de ${r.paco2} mmHg: no hay hipercapnia</strong> (el umbral es 45 mmHg). Si el paciente esta hipoxémico, el mecanismo no es la hipoventilación: calcular el gradiente alveolo-arterial y comprobar la respuesta al oxígeno.`;
       let s = `<strong>Hipercapnia ${r.patron}.</strong> Con una PaCO2 de ${r.paco2} mmHg, el bicarbonato esperado sería de ${r.hco3Agudo.toFixed(1)} mmol/L si fuera aguda y de ${r.hco3Cronico.toFixed(1)} si fuera crónica; el medido es ${r.hco3}. El pH esperado sería ${r.phAgudo.toFixed(2)} en la aguda y ${r.phCronico.toFixed(2)} en la crónica; el medido es ${r.ph}. `;
       if (r.patron === 'aguda') {
         s += '<strong style="color:#8c3a34;">El riñón todavía no ha compensado</strong>, de modo que el ascenso de la PaCO2 lleva horas y no días. Buscar la causa aguda: sedantes u opioides, agotamiento del músculo respiratorio, broncoespasmo grave, neumotórax o lesión del sistema nervioso central. Si el pH es de 7.35 o menor, la ventilación no invasiva es tratamiento de primera línea y no debe demorarse.';
@@ -177,7 +177,7 @@ export const calculators = [
     subtitle: 'Cuando plantear el circuito extracorpóreo en la SDRA refractaria',
     incompleteMsg: 'Introduce PaO2/FiO2, pH y PaCO2, y marca las horas de persistencia.',
     fields: [
-      { type: 'note', text: 'Comprobacion PREVIA obligatoria. Antes de plantear el circuito extracorpóreo hay que haber optimizado de verdad la ventilación: la mayoría de los pacientes que parecen candidatos mejoran al hacerlo, y descartar causas corregibles evita traslados innecesarios.' },
+      { type: 'note', text: 'Comprobación PREVIA obligatoria. Antes de plantear el circuito extracorpóreo hay que haber optimizado de verdad la ventilación: la mayoría de los pacientes que parecen candidatos mejoran al hacerlo, y descartar causas corregibles evita traslados innecesarios.' },
       { name: 'protectora', id: 'ir-ec-prot', type: 'checkbox', label: 'Ventilación protectora aplicada: 4 a 8 mL/kg de peso predicho, meseta 30 o menos, presión de distensión menor de 15' },
       { name: 'prono', id: 'ir-ec-pro', type: 'checkbox', label: 'Decúbito prono realizado, sesiones de 16 horas o más' },
       { name: 'bloqueo', id: 'ir-ec-blo', type: 'checkbox', label: 'Bloqueo neuromuscular valorado o aplicado' },

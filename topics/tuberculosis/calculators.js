@@ -36,7 +36,7 @@ export const calculators = [
       { name: 'dialisis', id: 'tb-do-dial', type: 'checkbox', label: 'En hemodiálisis', row: 'r2' },
       { name: 'piridoxina', id: 'tb-do-b6', type: 'checkbox', label: 'Riesgo de neuropatía: VIH, diabetes, alcoholismo, embarazo, insuficiencia renal o desnutrición', row: 'r2' },
       { name: 'hepatopatia', id: 'tb-do-hep', type: 'checkbox', label: 'Hepatopatía crónica conocida' },
-      { type: 'note', text: 'La isoniazida y la rifampicina se dosifican por peso con un tope diario; la pirazinamida y el etambutol, por franjas de peso. Ninguno de los dos primeros requiere ajuste renal. La infradosificacion es un error frecuente que favorece el fracaso terapéutico y la aparición de resistencias, y la sobredosificación del etambutol es la vía directa a la neuritis óptica.' }
+      { type: 'note', text: 'La isoniazida y la rifampicina se dosifican por peso con un tope diario; la pirazinamida y el etambutol, por franjas de peso. Ninguno de los dos primeros requiere ajuste renal. La infradosificación es un error frecuente que favorece el fracaso terapéutico y la aparición de resistencias, y la sobredosificación del etambutol es la vía directa a la neuritis óptica.' }
     ],
     compute(v) {
       if (v.peso == null) return null;
@@ -122,7 +122,7 @@ export const calculators = [
       const nombreGrupo = { g5: 'inmunodeprimido o contacto reciente (umbral de 5 mm)', g10: 'riesgo intermedio (umbral de 10 mm)', g15: 'sin factores de riesgo (umbral de 15 mm)' }[r.grupo];
       let s = '';
       if (r.indeterminado) {
-        return '<strong style="color:#8a6a1f;">IGRA INDETERMINADO.</strong> Suele deberse a un control positivo insuficiente, lo que ocurre justo en los pacientes más inmunodeprimidos, que son los que más nos preocupan. No equivale a negativo: hay que repetirlo, complementarlo con tuberculina o decidir por criterio clínico y epidemiológico. En un contacto reciente de un caso bacilifero, un resultado indeterminado no debe frenar la actuacion.';
+        return '<strong style="color:#8a6a1f;">IGRA INDETERMINADO.</strong> Suele deberse a un control positivo insuficiente, lo que ocurre justo en los pacientes más inmunodeprimidos, que son los que más nos preocupan. No equivale a negativo: hay que repetirlo, complementarlo con tuberculina o decidir por criterio clínico y epidemiológico. En un contacto reciente de un caso bacilifero, un resultado indeterminado no debe frenar la actuación.';
       }
       if (r.esIgra) {
         s += `<strong>IGRA ${r.positiva ? 'POSITIVO' : 'NEGATIVO'}</strong> en un paciente ${nombreGrupo}. El IGRA no se afecta por la vacuna BCG ni por micobacterias ambientales, y se resuelve con una sola extracción. `;
@@ -135,7 +135,7 @@ export const calculators = [
         if (r.sintomas) {
           s += '<br><strong style="color:#8c3a34;">Hay síntomas o alteración radiológica compatibles.</strong> Esto NO es una infección latente mientras no se demuestre: corresponde estudio microbiológico completo (prueba molecular rápida, baciloscopias y cultivo) y aislamiento respiratorio si la sospecha es de afectación pulmonar.';
         } else {
-          s += '<br>Si se descarta la enfermedad activa, corresponde tratamiento de la infección latente, preferentemente con una <strong>pauta corta con rifamicina</strong> (isoniazida más rifapentina semanal durante 3 meses, o rifampicina diaria durante 4 meses), que se cumplen mejor y son menos hepatotoxicas que la isoniazida sola durante 6 a 9 meses.';
+          s += '<br>Si se descarta la enfermedad activa, corresponde tratamiento de la infección latente, preferentemente con una <strong>pauta corta con rifamicina</strong> (isoniazida más rifapentina semanal durante 3 meses, o rifampicina diaria durante 4 meses), que se cumplen mejor y son menos hepatotóxicas que la isoniazida sola durante 6 a 9 meses.';
         }
       } else {
         s += '<br>Un resultado negativo <strong>NO descarta una tuberculosis activa</strong>: tanto la tuberculina como el IGRA pierden sensibilidad en el inmunodeprimido, en la enfermedad grave y en el anciano. Además, tardan semanas en positivizarse tras la infección, de modo que en un contacto reciente hay que repetir la prueba a las 8 a 12 semanas antes de darlo por no infectado.';
@@ -154,14 +154,14 @@ export const calculators = [
   {
     key: 'hepatotoxicidad-tb', title: 'Hepatotoxicidad por antituberculosos', accent: '#8c3a34',
     subtitle: 'Cuando se suspende, cuando se vigila y como se reintroduce',
-    incompleteMsg: 'Introduce el valor de las transaminasas expresado en veces el limite alto de la normalidad.',
+    incompleteMsg: 'Introduce el valor de las transaminasas expresado en veces el límite alto de la normalidad.',
     fields: [
-      { name: 'veces', id: 'tb-he-x', type: 'number', step: '0.1', label: 'Transaminasas (veces el limite ALTO de la normalidad)', placeholder: 'ej. 4.2', row: 'r1' },
+      { name: 'veces', id: 'tb-he-x', type: 'number', step: '0.1', label: 'Transaminasas (veces el límite ALTO de la normalidad)', placeholder: 'ej. 4.2', row: 'r1' },
       { name: 'bili', id: 'tb-he-bi', type: 'number', step: '0.1', required: false, label: 'Bilirrubina total (mg/dL, opcional)', placeholder: 'ej. 1.4', row: 'r1' },
       { name: 'sintomas', id: 'tb-he-si', type: 'checkbox', label: 'Síntomas: náuseas, vómitos, dolor en hipocondrio derecho, astenia marcada o ictericia', row: 'r2' },
       { name: 'inr', id: 'tb-he-inr', type: 'number', step: '0.01', required: false, label: 'INR (opcional)', placeholder: 'ej. 1.1', row: 'r2' },
       { name: 'hepatopatia', id: 'tb-he-hep', type: 'checkbox', label: 'Hepatopatía crónica previa o consumo activo de alcohol' },
-      { type: 'note', text: 'Las elevaciones leves y asintomáticas de transaminasas son FRECUENTES en las primeras semanas de tratamiento y en la mayoría se normalizan solas sin cambiar nada. El error más costoso no es continuar ante una elevación leve, sino continuar ante un paciente sintomático o con ictericia. Antes de atribuir todo al tratamiento hay que descartar hepatitis virica, otros fármacos y alcohol.' }
+      { type: 'note', text: 'Las elevaciones leves y asintomáticas de transaminasas son FRECUENTES en las primeras semanas de tratamiento y en la mayoría se normalizan solas sin cambiar nada. El error más costoso no es continuar ante una elevación leve, sino continuar ante un paciente sintomático o con ictericia. Antes de atribuir todo al tratamiento hay que descartar hepatitis vírica, otros fármacos y alcohol.' }
     ],
     compute(v) {
       if (v.veces == null) return null;
@@ -175,13 +175,13 @@ export const calculators = [
       return { veces: v.veces, sintomas, ictericia, suspender, fallo, bili: v.bili, inr: v.inr, hepatopatia: !!v.hepatopatia };
     },
     format: r => {
-      if (r.invalido) return 'Revisa los valores: transaminasas de 0 a 200 veces el limite alto, bilirrubina de 0 a 60 mg/dL e INR de 0.5 a 12.';
-      let s = `<strong>Transaminasas ${r.veces} veces el limite alto${r.sintomas ? ', CON síntomas' : ', sin síntomas'}${r.ictericia ? ' e ictericia' : ''}.</strong> `;
+      if (r.invalido) return 'Revisa los valores: transaminasas de 0 a 200 veces el límite alto, bilirrubina de 0 a 60 mg/dL e INR de 0.5 a 12.';
+      let s = `<strong>Transaminasas ${r.veces} veces el límite alto${r.sintomas ? ', CON síntomas' : ', sin síntomas'}${r.ictericia ? ' e ictericia' : ''}.</strong> `;
       if (r.suspender) {
         s += '<strong style="color:#8c3a34;">SUSPENDER los fármacos hepatotóxicos</strong> (isoniazida, rifampicina y pirazinamida). ';
         s += 'Se cumple el umbral: por encima de 3 veces con síntomas o ictericia, o por encima de 5 veces sin síntomas. ';
         s += 'Mientras el paciente esta sin tratamiento, si la enfermedad es extensa o el paciente esta grave se puede mantener una pauta puente con fármacos NO hepatotóxicos (etambutol junto con una fluoroquinolona, y en algunos esquemas un aminoglucósido), decidida con la unidad de referencia. ';
-        s += 'Cuando las transaminasas bajen por debajo de 2 veces el limite y los síntomas desaparezcan, se REINTRODUCEN DE UNO EN UNO, con analítica de control entre uno y otro, para identificar al responsable. La pirazinamida es el más hepatotóxico y con frecuencia es la que no vuelve a la pauta.';
+        s += 'Cuando las transaminasas bajen por debajo de 2 veces el límite y los síntomas desaparezcan, se REINTRODUCEN DE UNO EN UNO, con analítica de control entre uno y otro, para identificar al responsable. La pirazinamida es el más hepatotóxico y con frecuencia es la que no vuelve a la pauta.';
       } else {
         s += '<strong style="color:#3f6b52;">NO se cumple el umbral de suspensión.</strong> Se puede continuar el tratamiento con control analítico más estrecho y con instrucciones claras al paciente para que consulte de inmediato si aparecen náuseas, vómitos, dolor en hipocondrio derecho, orina oscura o ictericia. ';
         s += 'Las elevaciones leves y asintomáticas de las primeras semanas suelen normalizarse solas, y suspender el tratamiento ante cualquier cifra alterada prolonga la enfermedad sin beneficio.';
@@ -189,8 +189,8 @@ export const calculators = [
       if (r.fallo) {
         s += `<br><strong style="color:#8c3a34;">ALARMA: INR de ${r.inr}, por encima de 1.5.</strong> Con hepatotoxicidad, la alteración de la coagulación indica fallo de la función de síntesis y no solo citolisis. Suspender todos los hepatotóxicos, ingresar, valorar encefalopatía y contactar con una unidad con programa de trasplante hepático.`;
       }
-      if (r.hepatopatia) s += '<br><span style="opacity:.8;">En hepatopatía crónica o consumo activo de alcohol, los controles deben ser más frecuentes y el umbral de actuacion más bajo, porque la reserva funcional es menor y la interpretación de las cifras basales es distinta.</span>';
-      s += '<br><span style="opacity:.75;">Antes de atribuir el cuadro al tratamiento: descartar hepatitis virica aguda, otros fármacos hepatotóxicos, alcohol y obstrucción biliar.</span>';
+      if (r.hepatopatia) s += '<br><span style="opacity:.8;">En hepatopatía crónica o consumo activo de alcohol, los controles deben ser más frecuentes y el umbral de actuación más bajo, porque la reserva funcional es menor y la interpretación de las cifras basales es distinta.</span>';
+      s += '<br><span style="opacity:.75;">Antes de atribuir el cuadro al tratamiento: descartar hepatitis vírica aguda, otros fármacos hepatotóxicos, alcohol y obstrucción biliar.</span>';
       return s;
     },
     fragment: r => r.invalido ? 'valores no válidos' : (r.suspender ? 'suspender los hepatotóxicos' : 'continuar con control estrecho')
@@ -206,7 +206,7 @@ export const calculators = [
       { name: 'mejoria', id: 'tb-ai-me', type: 'checkbox', label: 'Mejoría clínica clara: baja la fiebre, disminuye la tos, gana peso', row: 'r2' },
       { name: 'resistencia', id: 'tb-ai-re', type: 'checkbox', label: 'Resistencia demostrada o sospechada (multirresistencia, fracaso previo, contacto con caso resistente)', row: 'r2' },
       { name: 'cultivoNeg', id: 'tb-ai-cn', type: 'checkbox', label: 'Cultivo ya negativizado' },
-      { type: 'note', text: 'Estos criterios se aplican al paciente con tuberculosis pulmonar o laringea confirmada y en tratamiento. La tuberculosis EXTRAPULMONAR aislada no se transmite por vía aérea y no requiere aislamiento, salvo maniobras que generen aerosoles sobre la lesión. La decisión se toma junto con medicina preventiva y teniendo en cuenta a donde va el paciente al alta: no es lo mismo un domicilio con adultos sanos que una residencia o una casa con niños o inmunodeprimidos.' }
+      { type: 'note', text: 'Estos criterios se aplican al paciente con tuberculosis pulmonar o laríngea confirmada y en tratamiento. La tuberculosis EXTRAPULMONAR aislada no se transmite por vía aérea y no requiere aislamiento, salvo maniobras que generen aerosoles sobre la lesión. La decisión se toma junto con medicina preventiva y teniendo en cuenta a donde va el paciente al alta: no es lo mismo un domicilio con adultos sanos que una residencia o una casa con niños o inmunodeprimidos.' }
     ],
     compute(v) {
       if (v.dias == null || v.bk == null) return null;

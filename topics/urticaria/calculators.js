@@ -174,7 +174,7 @@ export const calculators = [
       if (r.techo) {
         s += '<br><strong style="color:#8c3a34;">Ya esta en el último escalón del algoritmo.</strong> Aquí lo que toca es reconsiderar el diagnóstico y derivar a una unidad especializada, no seguir subiendo dosis.';
       }
-      s += '<br><span style="opacity:.75;">Dos reglas de la guía: subir la dosis del MISMO antihistamínico es preferible a mezclar moleculas distintas, y no se pasa de cuadruplicar, porque por encima de cuatro veces no se ha probado.</span>';
+      s += '<br><span style="opacity:.75;">Dos reglas de la guía: subir la dosis del MISMO antihistamínico es preferible a mezclar moléculas distintas, y no se pasa de cuadruplicar, porque por encima de cuatro veces no se ha probado.</span>';
       return s;
     },
     fragment: r => (r.invalido ? 'valores no válidos' : `siguiente paso: ${r.paso.toLowerCase()}`)
@@ -213,7 +213,7 @@ export const calculators = [
         s += '<br><strong style="color:#8c3a34;">Prioridad absoluta: esto incluye episodios de ANAFILAXIA.</strong> Se trata con adrenalina intramuscular en el muslo, no con antihistamínico, y el paciente necesita un autoinyector y un plan escrito.';
       }
       if (r.vasculitis) {
-        s += `<br><strong>Sospecha de vasculitis urticarial</strong> (${r.vasculitis} de los 3 rasgos del habón). Toca BIOPSIAR buscando vasculitis leucocitoclástica, y pedir complemento: un C3 y C4 bajos apuntan a la forma hipocomplementemica.`;
+        s += `<br><strong>Sospecha de vasculitis urticarial</strong> (${r.vasculitis} de los 3 rasgos del habón). Toca BIOPSIAR buscando vasculitis leucocitoclástica, y pedir complemento: un C3 y C4 bajos apuntan a la forma hipocomplementémica.`;
       }
       if (r.sistemico) {
         s += '<br><strong>Síntomas sistémicos mantenidos.</strong> Pensar en síndrome autoinflamatorio (activación del inflamasoma con interleucina 1) o en una infección de base. Una urticaria común no da fiebre ni artralgias.';

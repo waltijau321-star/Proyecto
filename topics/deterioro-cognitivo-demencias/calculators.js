@@ -46,7 +46,7 @@ export const calculators = [
         { v: 'baja', t: '12 años o menos' },
         { v: 'alta', t: 'Más de 12 años' }
       ] },
-      { name: 'sensorial', id: 'dc-cc-se', type: 'checkbox', label: 'Hipoacusia, mala visión o barrera idiomatica durante la prueba', row: 'r2' },
+      { name: 'sensorial', id: 'dc-cc-se', type: 'checkbox', label: 'Hipoacusia, mala visión o barrera idiomática durante la prueba', row: 'r2' },
       { name: 'quejas', id: 'dc-cc-qu', type: 'checkbox', label: 'Hay quejas cognitivas del paciente o de un informante' },
       { type: 'note', text: 'Son pruebas de CRIBADO y no diagnosticas: no distinguen la causa y una puntuación normal no descarta un deterioro incipiente, sobre todo en pacientes con nivel educativo alto, en los que el Mini-Mental tiene efecto techo. El MoCA es más sensible al deterioro cognitivo leve y al perfil ejecutivo. Ninguna sustituye a la valoración funcional con un informante.' }
     ],
@@ -76,13 +76,13 @@ export const calculators = [
         if (r.quejas) s += '<strong style="color:#8a6a1f;">Pero hay quejas cognitivas, y eso NO se descarta con un cribado normal</strong>, sobre todo si el paciente tiene nivel educativo alto: el Mini-Mental tiene efecto techo y se le escapan los perfiles frontales y ejecutivos. Si el MoCA también es normal y las quejas persisten, corresponde valoración neuropsicológica formal, y descartar depresión, ansiedad, apnea del sueño y fármacos antes de dar el caso por cerrado.';
         else s += 'Sin quejas cognitivas ni del paciente ni de un informante, no hay indicación de seguir estudiando en este momento.';
       } else {
-        s += `<span style="color:#8c3a34;">Por debajo del umbral.</span> Un resultado alterado NO es un diagnóstico: hay que decidir si es deterioro cognitivo leve o demencia, y eso depende de la AUTONOMIA en las actividades instrumentales, no de esta puntuación. Y hay que buscar la causa con el estudio mínimo.`;
+        s += `<span style="color:#8c3a34;">Por debajo del umbral.</span> Un resultado alterado NO es un diagnóstico: hay que decidir si es deterioro cognitivo leve o demencia, y eso depende de la AUTONOMÍA en las actividades instrumentales, no de esta puntuación. Y hay que buscar la causa con el estudio mínimo.`;
       }
       if (r.esMoca && r.escolaridadBaja && r.puntos === 30) {
         s += '<br><span style="opacity:.8;">Con 30 sobre 30 no se aplica el punto de ajuste, porque la escala no supera su máximo.</span>';
       }
       if (r.sensorial) {
-        s += '<br><strong style="color:#8c3a34;">Cuidado: había hipoacusia, mala visión o barrera idiomatica durante la prueba.</strong> Eso invalida buena parte del resultado, porque el paciente puede fallar ítems que no ha oído o no ha visto bien. Hay que repetir la prueba con audífonos y gafas puestos, en un entorno silencioso y en su idioma, antes de darla por valida. Es una de las causas más frecuentes de falso positivo.';
+        s += '<br><strong style="color:#8c3a34;">Cuidado: había hipoacusia, mala visión o barrera idiomática durante la prueba.</strong> Eso invalida buena parte del resultado, porque el paciente puede fallar ítems que no ha oído o no ha visto bien. Hay que repetir la prueba con audífonos y gafas puestos, en un entorno silencioso y en su idioma, antes de darla por valida. Es una de las causas más frecuentes de falso positivo.';
       }
       s += '<br><span style="opacity:.75;">Ninguna de las dos escalas distingue la CAUSA del deterioro, y ambas se distorsionan con el nivel educativo. La prueba del reloj añade información ejecutiva y visuoespacial en menos de dos minutos.</span>';
       return s;
@@ -92,7 +92,7 @@ export const calculators = [
 
   {
     key: 'dcl-vs-demencia', title: 'Deterioro cognitivo leve o demencia?', accent: '#8a6a1f',
-    subtitle: 'La línea no la marca el test, la marca la autonomia',
+    subtitle: 'La línea no la marca el test, la marca la autonomía',
     incompleteMsg: 'Responde a las preguntas sobre el cambio cognitivo y sobre las actividades instrumentales.',
     fields: [
       { name: 'cambio', id: 'dc-dd-ca', type: 'select', label: 'Hay cambio cognitivo objetivable respecto a como era antes', row: 'r1', options: [
@@ -104,21 +104,21 @@ export const calculators = [
       { name: 'dinero', id: 'dc-dd-di', type: 'checkbox', label: 'Necesita ayuda para manejar el dinero, los recibos o las compras', row: 'r2' },
       { name: 'medicacion', id: 'dc-dd-me', type: 'checkbox', label: 'Necesita ayuda o supervisión para tomar la medicación', row: 'r2' },
       { name: 'transporte', id: 'dc-dd-tr', type: 'checkbox', label: 'Ha dejado de conducir o de desplazarse solo por el deterioro', row: 'r3' },
-      { name: 'domesticas', id: 'dc-dd-do', type: 'checkbox', label: 'Ha dejado de cocinar, de usar el telefono o de llevar la casa', row: 'r3' },
+      { name: 'domesticas', id: 'dc-dd-do', type: 'checkbox', label: 'Ha dejado de cocinar, de usar el teléfono o de llevar la casa', row: 'r3' },
       { name: 'basicas', id: 'dc-dd-ba', type: 'checkbox', label: 'Necesita ayuda para actividades BÁSICAS: vestirse, asearse, comer' },
       { name: 'delirium', id: 'dc-dd-de', type: 'select', label: 'Perfil temporal del cuadro', options: [
         { v: 'cronico', t: 'Instauración insidiosa, curso estable a lo largo de meses' },
         { v: 'agudo', t: 'Inicio agudo, curso fluctuante y alteración de la ATENCIÓN' },
         { v: 'rapido', t: 'Progresión evidente en semanas o pocos meses' }
       ] },
-      { type: 'note', text: 'Las actividades INSTRUMENTALES (dinero, medicación, transporte, telefono, casa) se pierden ANTES que las básicas, y por eso son las que marcan la transición a demencia. Preguntar por hechos concretos y no por impresiones, y preguntárselo al informante: el paciente con anosognosia minimiza y el que tiene depresión exagera.' }
+      { type: 'note', text: 'Las actividades INSTRUMENTALES (dinero, medicación, transporte, teléfono, casa) se pierden ANTES que las básicas, y por eso son las que marcan la transición a demencia. Preguntar por hechos concretos y no por impresiones, y preguntárselo al informante: el paciente con anosognosia minimiza y el que tiene depresión exagera.' }
     ],
     compute(v) {
       const perdidas = [];
       if (v.dinero) perdidas.push('manejo del dinero');
       if (v.medicacion) perdidas.push('manejo de la medicación');
       if (v.transporte) perdidas.push('desplazamientos');
-      if (v.domesticas) perdidas.push('tareas domésticas o telefono');
+      if (v.domesticas) perdidas.push('tareas domésticas o teléfono');
       const basicas = !!v.basicas;
       const delirium = v.delirium === 'agudo';
       const rapida = v.delirium === 'rapido';
@@ -146,9 +146,9 @@ export const calculators = [
         case 'queja-subjetiva':
           return '<strong style="color:#8a6a1f;">Queja subjetiva sin hallazgos objetivos.</strong> Aislada, se asocia más a ANSIEDAD y a DEPRESIÓN que a demencia, aunque en algunos pacientes es la primera manifestación. Corresponde: descartar depresión, revisar fármacos, valorar audición, visión y apnea del sueño, y establecer un basal para reevaluar en 6 a 12 meses. Si el paciente tiene nivel educativo alto, un cribado breve normal no basta y puede hacer falta valoración neuropsicológica formal.' + faltaInformante;
         case 'demencia':
-          return `<strong style="color:#8c3a34;">Cumple criterio de DEMENCIA</strong> (trastorno neurocognitivo mayor): hay cambio cognitivo objetivable y ya ha perdido autonomia en ${r.perdidas.length ? r.perdidas.join(', ') : 'las actividades básicas'}.${r.basicas ? ' La afectación de las actividades BÁSICAS indica además una fase avanzada.' : ''} Ahora toca la segunda pregunta, que es la CAUSA: completar el estudio mínimo (analítica con calcio, TSH y vitamina B12, y neuroimagen estructural), revisar la medicación, caracterizar el perfil clínico y buscar lo tratable.` + faltaInformante + cola;
+          return `<strong style="color:#8c3a34;">Cumple criterio de DEMENCIA</strong> (trastorno neurocognitivo mayor): hay cambio cognitivo objetivable y ya ha perdido autonomía en ${r.perdidas.length ? r.perdidas.join(', ') : 'las actividades básicas'}.${r.basicas ? ' La afectación de las actividades BÁSICAS indica además una fase avanzada.' : ''} Ahora toca la segunda pregunta, que es la CAUSA: completar el estudio mínimo (analítica con calcio, TSH y vitamina B12, y neuroimagen estructural), revisar la medicación, caracterizar el perfil clínico y buscar lo tratable.` + faltaInformante + cola;
         default:
-          return '<strong style="color:#8a6a1f;">Cumple criterio de DETERIORO COGNITIVO LEVE</strong>: hay cambio cognitivo objetivable pero CONSERVA la autonomia en las actividades instrumentales. No es una demencia y no se trata como tal. Corresponde: completar el estudio mínimo buscando causas corregibles, revisar la medicación, indicar ejercicio y control de factores de riesgo vascular, corregir la hipoacusia si la hay, y reevaluar en 6 a 12 meses con el mismo instrumento. Una parte de estos pacientes progresa a demencia, otra se mantiene estable y otra revierte.' + faltaInformante + cola;
+          return '<strong style="color:#8a6a1f;">Cumple criterio de DETERIORO COGNITIVO LEVE</strong>: hay cambio cognitivo objetivable pero CONSERVA la autonomía en las actividades instrumentales. No es una demencia y no se trata como tal. Corresponde: completar el estudio mínimo buscando causas corregibles, revisar la medicación, indicar ejercicio y control de factores de riesgo vascular, corregir la hipoacusia si la hay, y reevaluar en 6 a 12 meses con el mismo instrumento. Una parte de estos pacientes progresa a demencia, otra se mantiene estable y otra revierte.' + faltaInformante + cola;
       }
     },
     fragment: r => {
@@ -187,7 +187,7 @@ export const calculators = [
         s += '<span style="color:#8a6a1f;">Entre 5 y 6 la escala NO discrimina.</span> Es la zona compatible con forma MIXTA, que en el paciente mayor es probablemente la situación más frecuente: patología de Alzheimer y patología vascular conviviendo. La conducta práctica no cambia mucho, porque conviene tratar las dos cosas a la vez.';
       }
       if (r.presentes.length) s += `<br><span style="opacity:.75;">Puntúan: ${r.presentes.join(', ')}.</span>`;
-      if (r.focal) s += '<br><strong style="color:#8c3a34;">Hay focalidad neurológica o antecedente de ictus.</strong> Esto obliga a completar el estudio etiológico del evento cerebrovascular: electrocardiograma y monitorización prolongada para buscar fibrilación auricular, estudio de troncos supraaorticos y ecocardiograma, porque de ahí sale la prevención secundaria.';
+      if (r.focal) s += '<br><strong style="color:#8c3a34;">Hay focalidad neurológica o antecedente de ictus.</strong> Esto obliga a completar el estudio etiológico del evento cerebrovascular: electrocardiograma y monitorización prolongada para buscar fibrilación auricular, estudio de troncos supraaórticos y ecocardiograma, porque de ahí sale la prevención secundaria.';
       s += '<br><span style="opacity:.75;">Recordatorio de perfil clínico: en la demencia vascular la memoria MEJORA al dar pistas y la marcha se altera pronto; en el Alzheimer la pista no ayuda y la marcha se afecta tarde.</span>';
       return s;
     },
@@ -208,7 +208,7 @@ export const calculators = [
       { name: 'precoz', id: 'dc-es-pr', type: 'checkbox', label: 'Inicio antes de los 65 años, presentación atípica o progresión rápida', row: 'r4' },
       { name: 'sensorial', id: 'dc-es-se', type: 'checkbox', label: 'Hipoacusia o pérdida de visión no corregidas', row: 'r4' },
       { name: 'ronca', id: 'dc-es-ro', type: 'checkbox', label: 'Ronquido con apneas presenciadas o somnolencia diurna' },
-      { type: 'note', text: 'Las causas totalmente reversibles son minoría, pero las CONTRIBUYENTES son muy frecuentes y corregirlas mejora al paciente aunque haya una degeneración de fondo. Las tres que más se pasan por alto no salen en ninguna analítica: los fármacos con carga anticolinergica, la depresión y la apnea del sueño con la hipoacusia no corregida.' }
+      { type: 'note', text: 'Las causas totalmente reversibles son minoría, pero las CONTRIBUYENTES son muy frecuentes y corregirlas mejora al paciente aunque haya una degeneración de fondo. Las tres que más se pasan por alto no salen en ninguna analítica: los fármacos con carga anticolinérgica, la depresión y la apnea del sueño con la hipoacusia no corregida.' }
     ],
     compute(v) {
       const faltan = [];
@@ -217,7 +217,7 @@ export const calculators = [
       if (!v.b12) faltan.push('VITAMINA B12');
       if (!v.imagen) faltan.push('NEUROIMAGEN estructural');
       const olvidos = [];
-      if (!v.farmacos) olvidos.push('revisar la medicación completa y retirar la carga anticolinergica y las benzodiacepinas');
+      if (!v.farmacos) olvidos.push('revisar la medicación completa y retirar la carga anticolinérgica y las benzodiacepinas');
       if (!v.depresion) olvidos.push('cribar la depresión, que puede imitar una demencia y que coexiste con frecuencia');
       if (v.sensorial) olvidos.push('corregir la HIPOACUSIA o la pérdida de visión, que empeoran el rendimiento y son de los factores modificables de mayor impacto');
       if (v.ronca) olvidos.push('estudiar la APNEA DEL SUEÑO, que deteriora la cognición y es tratable');

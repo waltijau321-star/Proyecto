@@ -83,7 +83,7 @@ export const calculators = [
       else if (r.grav === 'MODERADA') s += '<span style="color:#8a6a1f;">Riesgo intermedio.</span> Conviene revisar de forma activa lo que se puede optimizar: técnica de fisioterapia, adherencia, estado nutricional, causa no tratada y estudio microbiológico actualizado.';
       else s += '<span style="color:#8c3a34;">Riesgo alto de mortalidad, ingresos y exacerbaciones.</span> Seguimiento estrecho en consulta especializada, revisión completa del tratamiento y valoración de escalada terapéutica. En la enfermedad muy avanzada, valorar la remisión a una unidad de trasplante antes de que sea tarde.';
       if (r.det.length) s += `<br><span style="opacity:.75;">Aportan: ${r.det.join(', ')}.</span>`;
-      if (r.exac) s += '<br><strong style="color:#8a6a1f;">Con 3 o más exacerbaciones al año</strong>, esta indicado valorar un MACROLIDO a largo plazo, siempre tras DESCARTAR micobacterias no tuberculosas con cultivos de esputo y comprobar el QT y la audición.';
+      if (r.exac) s += '<br><strong style="color:#8a6a1f;">Con 3 o más exacerbaciones al año</strong>, esta indicado valorar un MACRÓLIDO a largo plazo, siempre tras DESCARTAR micobacterias no tuberculosas con cultivos de esputo y comprobar el QT y la audición.';
       if (r.pseudo) s += '<br><strong style="color:#8c3a34;">Con colonización por Pseudomonas</strong> y exacerbaciones frecuentes, esta indicado valorar un ANTIBIÓTICO INHALADO a largo plazo, con la primera dosis supervisada por el riesgo de broncoespasmo.';
       if (r.imc < 18.5) s += '<br><strong style="color:#8a6a1f;">El bajo peso puntúa y además es modificable</strong>: la valoración nutricional forma parte del tratamiento y no es un complemento.';
       return s;
@@ -111,7 +111,7 @@ export const calculators = [
       { name: 'orl', id: 'br-et-orl', type: 'checkbox', label: 'Otitis media crónica en la infancia, rinosinusitis persistente o situs inversus', row: 'r3' },
       { name: 'reuma', id: 'br-et-re', type: 'checkbox', label: 'Artritis, sequedad de mucosas o enfermedad inflamatoria intestinal', row: 'r4' },
       { name: 'enfisema', id: 'br-et-en', type: 'checkbox', label: 'Enfisema asociado en la tomografía', row: 'r4' },
-      { type: 'note', text: 'Buscar la causa cambia el tratamiento en una proporción importante de los pacientes: una inmunodeficiencia se sustituye, una aspergilosis se trata, una fibrosis quística tiene moduladores del CFTR y una micobacteria contraindica el macrolido en monoterapia. Etiquetar unas bronquiectasias de idiopáticas es una conclusion legitima, pero solo después de haber hecho el estudio mínimo.' }
+      { type: 'note', text: 'Buscar la causa cambia el tratamiento en una proporción importante de los pacientes: una inmunodeficiencia se sustituye, una aspergilosis se trata, una fibrosis quística tiene moduladores del CFTR y una micobacteria contraindica el macrólido en monoterapia. Etiquetar unas bronquiectasias de idiopáticas es una conclusión legitima, pero solo después de haber hecho el estudio mínimo.' }
     ],
     compute(v) {
       const faltan = [];
@@ -152,7 +152,7 @@ export const calculators = [
 
   {
     key: 'exacerbacion-bronquiectasias', title: 'Exacerbación de bronquiectasias', accent: '#8c3a34',
-    subtitle: 'Definición de consenso, orden de actuacion y duración del antibiótico',
+    subtitle: 'Definición de consenso, orden de actuación y duración del antibiótico',
     incompleteMsg: 'Marca los síntomas que han empeorado e indica si el deterioro lleva 48 horas o más.',
     fields: [
       { name: 'tos', id: 'br-ex-tos', type: 'checkbox', label: 'Aumento de la TOS', row: 'r1' },
@@ -202,7 +202,7 @@ export const calculators = [
       s += '<br><strong>3. DURACIÓN: 14 DÍAS</strong>, no 5 ni 7. La biopelícula y la carga bacteriana alta de una vía aérea dañada no se resuelven con pautas cortas, y acortarlas deja al paciente recayendo a las pocas semanas.';
       s += '<br><strong>4.</strong> INTENSIFICAR la fisioterapia respiratoria, que en la exacerbación se hace más veces al día, no menos. Y radiografía de tórax para descartar neumonía u otra complicación.';
       if (r.hemoptisis) s += '<br><strong style="color:#8c3a34;">Con hemoptisis</strong>: valorar su magnitud y, si es amenazante, contactar con radiología intervencionista para embolización de arterias bronquiales.';
-      s += '<br><span style="opacity:.75;">Y después: contar esta exacerbación. Si es la tercera del año, cambia el plan crónico y hay que valorar macrolido a largo plazo, siempre tras descartar micobacterias.</span>';
+      s += '<br><span style="opacity:.75;">Y después: contar esta exacerbación. Si es la tercera del año, cambia el plan crónico y hay que valorar macrólido a largo plazo, siempre tras descartar micobacterias.</span>';
       return s;
     },
     fragment: r => r.cumple ? `exacerbación (${r.n}/6 síntomas): cultivo y 14 días de antibiótico` : `${r.n}/6 síntomas: no cumple la definición`
@@ -251,7 +251,7 @@ export const calculators = [
           {
             let s = `<strong style="color:#7a2f5c;">COLONIZACIÓN CRÓNICA</strong> (${r.cultivos} cultivos positivos separados 3 meses o más en 12 meses). Aporta 3 puntos en el índice de gravedad y se asocia a más exacerbaciones, peor función pulmonar y mayor mortalidad. El objetivo ya no es erradicar sino SUPRIMIR la carga bacteriana. `;
             if (r.exac && !r.inhalado) s += '<br><strong style="color:#8c3a34;">Con 3 o más exacerbaciones al año y sin antibiótico inhalado: esta indicado iniciarlo</strong> (colistina, tobramicina o gentamicina), con la <strong>PRIMERA DOSIS SUPERVISADA</strong> por el riesgo de broncoespasmo y con broncodilatador previo.';
-            else if (r.exac && r.inhalado) s += '<br>Ya recibe antibiótico inhalado y sigue con 3 o más exacerbaciones al año: revisar la ADHERENCIA y la técnica antes de cambiar nada, y después valorar cambio de antibiótico inhalado, añadir un macrolido a largo plazo (tras descartar micobacterias) o remitir a una unidad especializada.';
+            else if (r.exac && r.inhalado) s += '<br>Ya recibe antibiótico inhalado y sigue con 3 o más exacerbaciones al año: revisar la ADHERENCIA y la técnica antes de cambiar nada, y después valorar cambio de antibiótico inhalado, añadir un macrólido a largo plazo (tras descartar micobacterias) o remitir a una unidad especializada.';
             else s += '<br>Sin exacerbaciones frecuentes por ahora, la indicación de antibiótico inhalado no esta establecida: se mantiene el aclaramiento, la vacunación y el seguimiento con cultivos, y se reevalúa si aumentan las exacerbaciones.';
             s += '<br>En cada exacerbación, <strong>cubrir Pseudomonas desde el inicio</strong> y tratar 14 días.';
             return s + cola;

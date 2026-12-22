@@ -174,7 +174,7 @@ export const calculators = [
       let s = `<strong>${r.mayores} criterio${r.mayores === 1 ? '' : 's'} mayor${r.mayores === 1 ? '' : 'es'} y ${r.menores} menor${r.menores === 1 ? '' : 'es'}: ${r.grave ? 'NEUMONÍA GRAVE' : 'no cumple criterios de neumonía grave'}.</strong> `;
       if (r.menores) s += `Menores presentes: ${r.menoresLista.join(', ')}. `;
       if (r.grave) {
-        s += '<strong style="color:#8c3a34;">Conducta:</strong> valorar ingreso en cuidados intensivos y avisar de forma PRECOZ, porque el traslado tardío tras el deterioro tiene peor pronóstico que el ingreso directo. Extraer hemocultivos, cultivo de esputo y antígenos urinarios de neumococo y de Legionella <strong>antes de la primera dosis, sin retrasarla</strong>. Antibiótico combinado: betalactámico más macrolido, o betalactámico más fluoroquinolona. ';
+        s += '<strong style="color:#8c3a34;">Conducta:</strong> valorar ingreso en cuidados intensivos y avisar de forma PRECOZ, porque el traslado tardío tras el deterioro tiene peor pronóstico que el ingreso directo. Extraer hemocultivos, cultivo de esputo y antígenos urinarios de neumococo y de Legionella <strong>antes de la primera dosis, sin retrasarla</strong>. Antibiótico combinado: betalactámico más macrólido, o betalactámico más fluoroquinolona. ';
         s += 'Añadir <strong>corticoide sistémico</strong>, que la guía de 2026 sugiere en la neumonía grave y recomienda en contra en la no grave, con la <strong>excepción explícita de la neumonía gripal</strong>. Duración del antibiótico de <strong>5 días o más</strong>, con recomendación fuerte.';
         if (r.vm || r.choque) s += ' Con un criterio mayor presente no hace falta contar los menores: la neumonía ya es grave.';
       } else {
@@ -225,7 +225,7 @@ export const calculators = [
     format: r => {
       let s = r.nosocomial
         ? '<strong>Neumonía nosocomial o asociada a la ventilación.</strong> El esquema empírico cubre siempre Staphylococcus aureus y bacilos gramnegativos incluida Pseudomonas, y se construye sobre el <strong>antibiograma de la propia unidad</strong>. '
-        : '<strong>Neumonía adquirida en la comunidad.</strong> El esquema base es betalactámico más macrolido, o fluoroquinolona respiratoria, según el lugar de tratamiento. ';
+        : '<strong>Neumonía adquirida en la comunidad.</strong> El esquema base es betalactámico más macrólido, o fluoroquinolona respiratoria, según el lugar de tratamiento. ';
       s += r.sarm
         ? `<strong style="color:#8c3a34;">Cubrir SARM</strong> (${r.razonesSarm.join('; ')}): vancomicina o linezolid. `
         : '<strong style="color:#3f6b52;">No cubrir SARM.</strong> ';

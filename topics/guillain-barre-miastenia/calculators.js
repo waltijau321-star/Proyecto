@@ -10,9 +10,9 @@
 
 const MGADL_ITEMS = [
   ['habla', 'Habla', ['0 · Normal', '1 · Habla nasal intermitente o farfulla', '2 · Habla nasal constante o farfulla', '3 · Difícil de entender']],
-  ['masticar', 'Masticacion', ['0 · Normal', '1 · Se fatiga con comida sólida', '2 · Se fatiga con comida blanda', '3 · Necesita sonda']],
-  ['tragar', 'Deglucion', ['0 · Normal', '1 · Se atraganta raras veces', '2 · Se atraganta a menudo y cambia la dieta', '3 · Necesita sonda']],
-  ['respirar', 'Respiracion', ['0 · Normal', '1 · Disnea con el esfuerzo', '2 · Disnea en reposo', '3 · Necesita ventilación']],
+  ['masticar', 'Masticación', ['0 · Normal', '1 · Se fatiga con comida sólida', '2 · Se fatiga con comida blanda', '3 · Necesita sonda']],
+  ['tragar', 'Deglución', ['0 · Normal', '1 · Se atraganta raras veces', '2 · Se atraganta a menudo y cambia la dieta', '3 · Necesita sonda']],
+  ['respirar', 'Respiración', ['0 · Normal', '1 · Disnea con el esfuerzo', '2 · Disnea en reposo', '3 · Necesita ventilación']],
   ['higiene', 'Lavarse los dientes o peinarse', ['0 · Normal', '1 · Esfuerzo extra pero sin descansos', '2 · Necesita descansos', '3 · No puede hacerlo solo']],
   ['silla', 'Levantarse de una silla', ['0 · Normal', '1 · Se apoya levemente con los brazos', '2 · Se apoya con fuerza en los brazos', '3 · No puede levantarse solo']],
   ['diplopia', 'Visión doble', ['0 · No tiene', '1 · Aparece pero no a diario', '2 · Diaria pero no constante', '3 · Constante']],
@@ -170,7 +170,7 @@ export const calculators = [
         s += `<br><strong style="color:#8c3a34;">Predominio BULBAR (${r.bulbar} de 9 puntos entre habla, masticación y deglución).</strong> Es el perfil de mayor riesgo de crisis y de aspiración, y el que más adelanta la decisión de intubar si el cuadro empeora. Conviene valorar formalmente la deglución.`;
       }
       if (r.soloOcular) {
-        s += '<br><span style="opacity:.8;">Toda la puntuación procede de los ítems oculares. En la forma puramente ocular hay que vigilar la generalización durante los dos primeros años, que es cuando ocurre en la mayoría de los que generalizan, y recordar que la timectomia no esta indicada en esta forma.</span>';
+        s += '<br><span style="opacity:.8;">Toda la puntuación procede de los ítems oculares. En la forma puramente ocular hay que vigilar la generalización durante los dos primeros años, que es cuando ocurre en la mayoría de los que generalizan, y recordar que la timectomía no esta indicada en esta forma.</span>';
       }
       s += '<br><span style="opacity:.75;">Un cambio de 2 puntos o más entre visitas se considera clínicamente relevante. Hay que usar siempre el mismo instrumento para poder comparar.</span>';
       return s;
@@ -179,7 +179,7 @@ export const calculators = [
   },
 
   {
-    key: 'crisis-miastenica', title: 'Crisis miastenica o colinérgica?', accent: '#8a6a1f',
+    key: 'crisis-miastenica', title: 'Crisis miasténica o colinérgica?', accent: '#8a6a1f',
     subtitle: 'Separarlas, y sobre todo no retrasar el soporte respiratorio',
     incompleteMsg: 'Marca los datos presentes. Si no hay ninguno de los muscarínicos, el resultado también es informativo.',
     fields: [
@@ -196,7 +196,7 @@ export const calculators = [
         { v: 'retirada', t: 'Reducción o retirada rápida de la inmunosupresión' }
       ] },
       { name: 'respiratorio', id: 'gm-cr-re', type: 'checkbox', label: 'Hay compromiso respiratorio o debilidad bulbar significativa' },
-      { type: 'note', text: 'La crisis colinérgica es hoy RARA, porque las dosis de anticolinesterasico que se usan son mucho menores que hace décadas. Ante la duda, la conducta segura es la misma en los dos casos: asegurar la respiración primero y suspender la piridostigmina después, que es además lo que se hace durante la ventilación mecánica.' }
+      { type: 'note', text: 'La crisis colinérgica es hoy RARA, porque las dosis de anticolinesterásico que se usan son mucho menores que hace décadas. Ante la duda, la conducta segura es la misma en los dos casos: asegurar la respiración primero y suspender la piridostigmina después, que es además lo que se hace durante la ventilación mecánica.' }
     ],
     compute(v) {
       const colinergicos = [];
@@ -226,11 +226,11 @@ export const calculators = [
         s += '<strong style="color:#8c3a34;">ANTES DE NADA: hay compromiso respiratorio o debilidad bulbar.</strong> Medir capacidad vital y presiones máximas de inmediato, aplicar la regla de 20, 30 y 40 y trasladar a una unidad de críticos. Con debilidad bulbar que impide manejar las secreciones, la indicación de intubar no espera a los números. Distinguir el tipo de crisis viene DESPUÉS de asegurar la vía aérea.<br>';
       }
       if (r.tipo === 'colinergica') {
-        s += `<strong style="color:#5a6b2e;">El perfil apunta a CRISIS COLINÉRGICA</strong> (${r.colinergicos.join(', ')}). Es hoy una situación rara, porque las dosis de anticolinesterasico son menores que hace décadas. Conducta: SUSPENDER la piridostigmina y observar. Si el paciente mejora, se confirma; si empeora, era miastenica. En ambos casos el soporte respiratorio es la prioridad y no cambia.`;
+        s += `<strong style="color:#5a6b2e;">El perfil apunta a CRISIS COLINÉRGICA</strong> (${r.colinergicos.join(', ')}). Es hoy una situación rara, porque las dosis de anticolinesterásico son menores que hace décadas. Conducta: SUSPENDER la piridostigmina y observar. Si el paciente mejora, se confirma; si empeora, era miasténica. En ambos casos el soporte respiratorio es la prioridad y no cambia.`;
       } else if (r.tipo === 'dudosa') {
         s += `<strong style="color:#8a6a1f;">Perfil DUDOSO</strong>: hay ${r.n} dato compatible con exceso colinérgico (${r.colinergicos.join(', ')}), pero no es suficiente para afirmarlo. La conducta segura es la misma en la duda: asegurar la respiración y SUSPENDER la piridostigmina, que además es lo que se hace durante la ventilación mecánica porque aumenta las secreciones y ya no aporta beneficio.`;
       } else {
-        s += '<strong style="color:#8c3a5c;">El perfil apunta a CRISIS MIASTENICA</strong>: no hay datos de exceso colinérgico. Tratamiento de acción rápida con INMUNOGLOBULINAS INTRAVENOSAS o PLASMAFÉRESIS, soporte ventilatorio según la función respiratoria, y tratamiento del desencadenante.';
+        s += '<strong style="color:#8c3a5c;">El perfil apunta a CRISIS MIASTÉNICA</strong>: no hay datos de exceso colinérgico. Tratamiento de acción rápida con INMUNOGLOBULINAS INTRAVENOSAS o PLASMAFÉRESIS, soporte ventilatorio según la función respiratoria, y tratamiento del desencadenante.';
       }
       if (desenc) {
         s += `<br><strong style="color:#8a6a1f;">Desencadenante identificado:</strong> ${desenc}.`;
@@ -241,7 +241,7 @@ export const calculators = [
       return s;
     },
     fragment: r => {
-      const m = { colinergica: 'perfil de crisis colinérgica', dudosa: 'perfil dudoso: suspender piridostigmina y observar', miastenica: 'perfil de crisis miastenica' };
+      const m = { colinergica: 'perfil de crisis colinérgica', dudosa: 'perfil dudoso: suspender piridostigmina y observar', miastenica: 'perfil de crisis miasténica' };
       return m[r.tipo] + (r.respiratorio ? ' + compromiso respiratorio' : '');
     }
   }

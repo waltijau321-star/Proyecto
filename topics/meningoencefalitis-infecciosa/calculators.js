@@ -77,9 +77,9 @@ export const calculators = [
       { name: 'glucoLcr', id: 'mn-lcr-g', type: 'number', step: '1', label: 'Glucosa en el líquido (mg/dL)', placeholder: 'ej. 22', row: 'r2' },
       { name: 'glucemia', id: 'mn-lcr-s', type: 'number', step: '1', label: 'Glucemia simultánea (mg/dL)', placeholder: 'ej. 110', row: 'r2' },
       { name: 'proteinas', id: 'mn-lcr-pr', type: 'number', step: '1', required: false, label: 'Proteínas en el líquido (mg/dL)', placeholder: 'ej. 210', row: 'r3' },
-      { name: 'hematies', id: 'mn-lcr-h', type: 'number', step: '10', required: false, label: 'Hematies en el líquido (por mm3)', placeholder: 'ej. 0', row: 'r3' },
+      { name: 'hematies', id: 'mn-lcr-h', type: 'number', step: '10', required: false, label: 'Hematíes en el líquido (por mm3)', placeholder: 'ej. 0', row: 'r3' },
       { name: 'presion', id: 'mn-lcr-ap', type: 'number', step: '1', required: false, label: 'Presión de apertura (cmH2O)', placeholder: 'ej. 24' },
-      { type: 'note', text: 'El COCIENTE de glucosa entre líquido y plasma vale más que la glucosa aislada, porque no depende de la glucemia del momento: por eso hay que extraer una glucemia SIMULTÁNEA a la punción. La corrección de la punción traumática resta un leucocito por cada 500 a 1000 hematies, pero es una aproximación: si el resultado corregido queda en el limite, manda la clínica.' }
+      { type: 'note', text: 'El COCIENTE de glucosa entre líquido y plasma vale más que la glucosa aislada, porque no depende de la glucemia del momento: por eso hay que extraer una glucemia SIMULTÁNEA a la punción. La corrección de la punción traumática resta un leucocito por cada 500 a 1000 hematíes, pero es una aproximación: si el resultado corregido queda en el límite, manda la clínica.' }
     ],
     compute(v) {
       if (v.celulas == null || v.pmn == null || v.glucoLcr == null || v.glucemia == null) return null;
@@ -134,13 +134,13 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: células de 0 a 100000, polimorfonucleares de 0 a 100%, glucosas dentro de rango fisiológico y presión de 0 a 80 cmH2O.';
       let s = `<strong>Cociente de glucosa ${r.cociente.toFixed(2)}. Perfil ${r.perfil}.</strong> `;
       if (r.nota === 'bacteriano') s += '<span style="color:#8c3a34;">Predominio de polimorfonucleares con cociente por debajo de 0.4.</span> Apoya con fuerza una meningitis bacteriana: Gram, cultivo y prueba molecular, y tratamiento empírico ya iniciado sin esperar a estos resultados.';
-      else if (r.nota === 'tbHongo') s += '<strong style="color:#8a6a1f;">Predominio linfocitario con glucosa BAJA: esto NO es una meningitis virica.</strong> Obliga a pensar en tuberculosis, criptococo, Listeria, Brucella, sífilis y carcinomatosis meníngea. Toca antígeno criptocócico, prueba molecular y cultivo para tuberculosis con VOLUMEN ALTO de líquido, adenosina desaminasa y citología.';
-      else if (r.nota === 'virico') s += '<span style="color:#3f6b52;">Predominio linfocitario con glucosa conservada</span>, compatible con meningitis virica. Prueba molecular para enterovirus y virus herpes, y SEROLOGÍA DE VIH, porque la primoinfección se presenta así y se pasa por alto con facilidad.';
-      else if (r.nota === 'precozOParcial') s += '<span style="color:#8a6a1f;">Polimorfonucleares con glucosa conservada.</span> Puede ser una meningitis virica en su fase MUY precoz, una bacteriana incipiente o una bacteriana PARCIALMENTE TRATADA si ya había recibido antibiótico. No es un perfil para tranquilizarse: se mantiene el tratamiento empírico y se repite la punción si la evolución no aclara el cuadro.';
+      else if (r.nota === 'tbHongo') s += '<strong style="color:#8a6a1f;">Predominio linfocitario con glucosa BAJA: esto NO es una meningitis vírica.</strong> Obliga a pensar en tuberculosis, criptococo, Listeria, Brucella, sífilis y carcinomatosis meníngea. Toca antígeno criptocócico, prueba molecular y cultivo para tuberculosis con VOLUMEN ALTO de líquido, adenosina desaminasa y citología.';
+      else if (r.nota === 'virico') s += '<span style="color:#3f6b52;">Predominio linfocitario con glucosa conservada</span>, compatible con meningitis vírica. Prueba molecular para enterovirus y virus herpes, y SEROLOGÍA DE VIH, porque la primoinfección se presenta así y se pasa por alto con facilidad.';
+      else if (r.nota === 'precozOParcial') s += '<span style="color:#8a6a1f;">Polimorfonucleares con glucosa conservada.</span> Puede ser una meningitis vírica en su fase MUY precoz, una bacteriana incipiente o una bacteriana PARCIALMENTE TRATADA si ya había recibido antibiótico. No es un perfil para tranquilizarse: se mantiene el tratamiento empírico y se repite la punción si la evolución no aclara el cuadro.';
       else s += '<span style="color:#3f6b52;">Sin pleocitosis y con glucosa conservada.</span> Un líquido normal no descarta una infección muy precoz ni una encefalitis, cuyo líquido puede ser casi normal: si la clínica es sugestiva, se mantiene el tratamiento y se repite el estudio.';
 
       if (r.traumatica) {
-        s += `<br><strong style="color:#3d5a73;">Punción traumática con ${r.hem} hematies.</strong> Corrigiendo por el arrastre, los leucocitos quedarian entre ${Math.round(r.corrMin)} y ${Math.round(r.corrMax)} por mm3. Es una APROXIMACIÓN: si el resultado corregido queda en el limite, manda la clínica y no la aritmetica. Que el líquido aclare entre tubos apoya la punción traumática, pero tampoco lo prueba.`;
+        s += `<br><strong style="color:#3d5a73;">Punción traumática con ${r.hem} hematíes.</strong> Corrigiendo por el arrastre, los leucocitos quedarian entre ${Math.round(r.corrMin)} y ${Math.round(r.corrMax)} por mm3. Es una APROXIMACIÓN: si el resultado corregido queda en el límite, manda la clínica y no la aritmética. Que el líquido aclare entre tubos apoya la punción traumática, pero tampoco lo prueba.`;
       }
       if (r.protMuyAltas) s += `<br><span style="opacity:.75;">Proteínas de ${r.proteinas} mg/dL, muy elevadas, lo que encaja sobre todo con causa bacteriana, tuberculosa o fúngica, o con un bloqueo del espacio subaracnoideo.</span>`;
       else if (r.protAltas) s += `<br><span style="opacity:.75;">Proteínas de ${r.proteinas} mg/dL, elevadas.</span>`;
@@ -161,7 +161,7 @@ export const calculators = [
       { name: 'edad', id: 'mn-em-e', type: 'number', step: '1', label: 'Edad (años)', placeholder: 'ej. 58', row: 'r1' },
       { name: 'sindrome', id: 'mn-em-s', type: 'select', label: 'Síndrome predominante', row: 'r1', options: [
         { v: 'meningeo', t: 'Meníngeo: función cerebral conservada' },
-        { v: 'encefalitico', t: 'Encefalitico: conducta, lenguaje o crisis' }
+        { v: 'encefalitico', t: 'Encefalítico: conducta, lenguaje o crisis' }
       ] },
       { name: 'origen', id: 'mn-em-o', type: 'select', label: 'Origen del cuadro', row: 'r2', options: [
         { v: 'comunitario', t: 'Comunitario' },
@@ -210,10 +210,10 @@ export const calculators = [
         s += '<br><span style="opacity:.75;">Sin criterios para cubrir Listeria por ahora. Conviene revisarlo si aparecen datos de inmunodepresión no conocidos, que es una situación frecuente en el paciente que ingresa por este cuadro.</span>';
       }
       if (r.neuroqx) s += '<br><strong style="color:#3d5a73;">Origen neuroquirúrgico o asociado a dispositivo:</strong> la flora cambia a estafilococos y bacilos gramnegativos, incluida Pseudomonas, de ahí la cobertura antipseudomónica. Y hay una parte no farmacológica sin la cual el tratamiento suele fracasar: RETIRAR el dispositivo infectado.';
-      if (r.encefalitis) s += '<br><strong style="color:#6b4a8c;">Perfil encefalitico: ACICLOVIR de inmediato</strong>, sin esperar a la prueba molecular ni a la resonancia, porque el pronóstico depende del tiempo hasta la primera dosis. Hidratar bien para evitar la cristalizacion renal, y NO suspenderlo por una prueba negativa en las primeras 72 horas si la sospecha sigue alta.';
+      if (r.encefalitis) s += '<br><strong style="color:#6b4a8c;">Perfil encefalítico: ACICLOVIR de inmediato</strong>, sin esperar a la prueba molecular ni a la resonancia, porque el pronóstico depende del tiempo hasta la primera dosis. Hidratar bien para evitar la cristalización renal, y NO suspenderlo por una prueba negativa en las primeras 72 horas si la sospecha sigue alta.';
       if (r.dexa) s += '<br><strong style="color:#3f6b52;">DEXAMETASONA</strong> antes o con la primera dosis de antibiótico, durante 4 días, y se SUSPENDE si el germen no resulta ser neumococo. Fuera de esa ventana ya no aporta: administrada después del antibiótico, no modula la respuesta inflamatoria que causa el daño.';
       else if (r.neuroqx) s += '<br><span style="opacity:.75;">El beneficio de la dexametasona esta demostrado en la meningitis bacteriana adquirida en la comunidad, no en la asociada a neurocirugía o a dispositivo, donde no se recomienda de rutina.</span>';
-      else if (r.encefalitis) s += '<br><span style="opacity:.75;">Con perfil encefalitico, la dexametasona no es sistemática: se valora caso a caso, y si no se puede descartar una meningitis bacteriana se sigue el esquema de esta.</span>';
+      else if (r.encefalitis) s += '<br><span style="opacity:.75;">Con perfil encefalítico, la dexametasona no es sistemática: se valora caso a caso, y si no se puede descartar una meningitis bacteriana se sigue el esquema de esta.</span>';
       if (r.alergia) s += '<br><strong style="color:#8a6a1f;">Alergia grave a betalactámicos:</strong> hay alternativas para cada hueco (entre otras, cotrimoxazol o meropenem valorando la reactividad cruzada para Listeria, y moxifloxacino con vancomicina en lugar de la cefalosporina). Consultar con farmacia o infecciosas, PERO sin que esa consulta retrase la primera dosis.';
       s += '<br><span style="opacity:.75;">Antes de todo esto: HEMOCULTIVOS. Y después, desescalar en cuanto se conozca el germen y su sensibilidad.</span>';
       return s;

@@ -18,7 +18,7 @@ export const calculators = [
       item('temblor', 'sup-c2', 'Temblor', 7),
       item('sudor', 'sup-c3', 'Sudoración paroxística', 7),
       item('ansiedad', 'sup-c4', 'Ansiedad', 7),
-      item('agitacion', 'sup-c5', 'Agitacion', 7),
+      item('agitacion', 'sup-c5', 'Agitación', 7),
       item('tactil', 'sup-c6', 'Alteraciones táctiles', 7),
       item('auditiva', 'sup-c7', 'Alteraciones auditivas', 7),
       item('visual', 'sup-c8', 'Alteraciones visuales', 7),
@@ -139,7 +139,7 @@ export const calculators = [
       } else if (r.grav === 'complicada') {
         s = '<strong style="color:#8c3a34;">Abstinencia complicada: INGRESO</strong>, con frecuencia en una unidad de críticos.';
       } else if (r.ambulatorio) {
-        s = '<strong>Se cumplen los criterios para el manejo AMBULATORIO.</strong> Puede darse una prescripcion corta, de 1 a 2 días, hasta la siguiente visita, y educar sobre los signos de alarma.';
+        s = '<strong>Se cumplen los criterios para el manejo AMBULATORIO.</strong> Puede darse una prescripción corta, de 1 a 2 días, hasta la siguiente visita, y educar sobre los signos de alarma.';
       } else {
         s = `<strong>No cumple los criterios para el alta ambulatoria.</strong><br>Motivo: ${r.bloqueos.join(', ')}.`;
       }
@@ -153,12 +153,12 @@ export const calculators = [
   {
     key: 'tiamina-electrolitos', title: 'Tiamina y electrolitos', accent: '#3f6b52',
     subtitle: 'Lo que acompaña a todo tratamiento',
-    incompleteMsg: 'Indica el ambito.',
+    incompleteMsg: 'Indica el ámbito.',
     fields: [
-      { name: 'ambito', id: 'sup-t1', type: 'select', label: 'Ambito', options: [
+      { name: 'ambito', id: 'sup-t1', type: 'select', label: 'Ámbito', options: [
         { value: '', label: 'Elegir...' },
         { value: 'amb', label: 'Ambulatorio' },
-        { value: 'planta', label: 'Hospitalizacion' },
+        { value: 'planta', label: 'Hospitalización' },
         { value: 'uci', label: 'Unidad de críticos' }
       ] },
       { name: 'malnut', id: 'sup-t2', type: 'checkbox', label: 'Mala nutrición o malabsorción' },

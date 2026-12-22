@@ -23,13 +23,13 @@ export const calculators = [
   {
     key: 'densitometria-osteoporosis', title: 'Densitometría: diagnóstico y umbral de tratamiento', accent: '#7a6a55',
     subtitle: 'Puntuación T y Z, los dos caminos diagnósticos y la estratificación del riesgo',
-    incompleteMsg: 'Elige el grupo de edad y sexo e introduce la puntuación densitometrica.',
+    incompleteMsg: 'Elige el grupo de edad y sexo e introduce la puntuación densitométrica.',
     fields: [
       { name: 'grupo', id: 'os-dx-grupo', type: 'select', label: 'Grupo del paciente', options: [
         { value: '', label: 'Selecciona' },
         { value: 'T', label: 'Mujer posmenopáusica o varón de 50 años o más (se usa la puntuación T)' },
         { value: 'Z', label: 'Mujer premenopáusica o varón menor de 50 años (se usa la puntuación Z)' } ] },
-      { name: 'punt', id: 'os-dx-punt', type: 'number', step: '0.1', label: 'Puntuación densitometrica (la peor de columna, cuello femoral o cadera total)', placeholder: 'ej. -2.7' },
+      { name: 'punt', id: 'os-dx-punt', type: 'number', step: '0.1', label: 'Puntuación densitométrica (la peor de columna, cuello femoral o cadera total)', placeholder: 'ej. -2.7' },
       { name: 'fractura', id: 'os-dx-frac', type: 'select', label: 'Fractura por fragilidad', options: [
         { value: '', label: 'Selecciona' },
         { value: 'ninguna', label: 'Ninguna' },
@@ -38,7 +38,7 @@ export const calculators = [
         { value: 'reciente', label: 'De cadera o vértebra en los últimos 24 meses, o fracturas múltiples' } ] },
       { name: 'fraxCadera', id: 'os-dx-fxc', type: 'number', step: '0.1', required: false, label: 'Opcional: FRAX de cadera a 10 años (%)', placeholder: 'de la herramienta oficial', row: 'r1' },
       { name: 'fraxMayor', id: 'os-dx-fxm', type: 'number', step: '0.1', required: false, label: 'Opcional: FRAX de fractura mayor a 10 años (%)', placeholder: 'de la herramienta oficial', row: 'r1' },
-      { type: 'note', text: 'Hay dos caminos al diagnóstico: el densitometrico (puntuación T de -2.5 o menor) y el CLÍNICO (una fractura de cadera o de vértebra por fragilidad diagnóstica osteoporosis aunque la densitometría sea normal). En la zona de masa ósea baja decide el FRAX: umbrales de 3% o más para cadera y de 20% o más para fractura mayor. En premenopausicas y varones menores de 50 se usa la puntuación Z, y un valor de -2.0 o menor obliga a buscar causa secundaria sin etiquetar de osteoporosis por la densitometría.' }
+      { type: 'note', text: 'Hay dos caminos al diagnóstico: el densitométrico (puntuación T de -2.5 o menor) y el CLÍNICO (una fractura de cadera o de vértebra por fragilidad diagnóstica osteoporosis aunque la densitometría sea normal). En la zona de masa ósea baja decide el FRAX: umbrales de 3% o más para cadera y de 20% o más para fractura mayor. En premenopáusicas y varones menores de 50 se usa la puntuación Z, y un valor de -2.0 o menor obliga a buscar causa secundaria sin etiquetar de osteoporosis por la densitometría.' }
     ],
     compute(v) {
       if (!v.grupo || v.punt == null || !v.fractura) return null;
@@ -71,7 +71,7 @@ export const calculators = [
       return { modo: 'T', p, categoria, trata, motivo, frax, muyAlto, fracMayor, fractura: v.fractura };
     },
     format: r => {
-      if (r.invalido) return 'Introduce una puntuación densitometrica plausible (entre -8 y 6).';
+      if (r.invalido) return 'Introduce una puntuación densitométrica plausible (entre -8 y 6).';
       if (r.modo === 'Z') {
         let s = `<strong>Puntuación Z de ${r.p.toFixed(1)}</strong>: ${r.bajo ? 'por debajo del rango esperado para la edad. <strong>Obliga a un estudio de causas secundarias</strong>' : 'dentro del rango esperado para la edad'}. En este grupo no se etiqueta de osteoporosis basándose solo en la densitometría.`;
         if (r.fracMayor) s += ' <strong>Hay una fractura por fragilidad de cadera o vértebra:</strong> eso si establece el diagnóstico y la indicación de tratamiento, con independencia de la densitometría y de la edad.';
@@ -107,11 +107,11 @@ export const calculators = [
         { value: 'mujer', label: 'Mujer' },
         { value: 'varon', label: 'Varón' } ], row: 'r1' },
       { name: 'ingesta', id: 'os-cv-ing', type: 'number', label: 'Ingesta estimada de calcio con la dieta (mg/día)', placeholder: 'ej. 600' },
-      { name: 'situacion', id: 'os-cv-sit', type: 'select', required: false, label: 'Situacion', options: [
+      { name: 'situacion', id: 'os-cv-sit', type: 'select', required: false, label: 'Situación', options: [
         { value: 'ninguna', label: 'Ninguna en particular' },
         { value: 'antirresortivo', label: 'Va a iniciar o recibe un antirresortivo potente' },
         { value: 'glucocorticoides', label: 'Tratamiento con glucocorticoides' } ] },
-      { type: 'note', text: 'Regla práctica para estimar la ingesta: unos 300 mg de calcio basales de la dieta general, más unos 300 mg por cada racion de lacteo al día (un vaso de leche, un yogur o una porción de queso). Se prefiere cubrir el requerimiento con la DIETA: los suplementos por encima de lo necesario no aportan beneficio adicional y se han asociado a litiasis renal. Si hace falta suplementar, repartir en tomas de 500 a 600 mg como máximo, porque por encima de esa cantidad la absorción cae. Vitamina D: 800 a 1000 UI al día, con objetivo de 25-hidroxivitamina D de 30 ng/mL o más.' }
+      { type: 'note', text: 'Regla práctica para estimar la ingesta: unos 300 mg de calcio basales de la dieta general, más unos 300 mg por cada ración de lacteo al día (un vaso de leche, un yogur o una porción de queso). Se prefiere cubrir el requerimiento con la DIETA: los suplementos por encima de lo necesario no aportan beneficio adicional y se han asociado a litiasis renal. Si hace falta suplementar, repartir en tomas de 500 a 600 mg como máximo, porque por encima de esa cantidad la absorción cae. Vitamina D: 800 a 1000 UI al día, con objetivo de 25-hidroxivitamina D de 30 ng/mL o más.' }
     ],
     compute(v) {
       if (v.edad == null || !v.sexo || v.ingesta == null) return null;

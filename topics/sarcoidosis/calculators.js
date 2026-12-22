@@ -13,7 +13,7 @@
 const SCADDING = {
   '0': { titulo: 'Estadio 0: radiografía normal', remision: null, texto: 'La radiografía de tórax es normal, lo que NO significa que no haya sarcoidosis: la enfermedad puede estar en la piel, el ojo, el corazón, el hígado o el sistema nervioso. El cribado de órganos se hace igual que en cualquier otro estadio.' },
   'I': { titulo: 'Estadio I: adenopatías hiliares bilaterales', remision: 'del 60 al 90%', texto: 'Adenopatías hiliares bilaterales y simétricas con parénquima limpio. Es el hallazgo más característico y el que más veces se descubre por casualidad. La remisión espontánea es la regla, de modo que el paciente asintomático se observa.' },
-  'II': { titulo: 'Estadio II: adenopatías más infiltrado', remision: 'del 40 al 70%', texto: 'Adenopatías hiliares junto con infiltrado parenquimatoso, típicamente micronodulos de distribución perilinfatica en campos medios y superiores. La remisión espontánea sigue siendo frecuente, aunque menos que en el estadio I.' },
+  'II': { titulo: 'Estadio II: adenopatías más infiltrado', remision: 'del 40 al 70%', texto: 'Adenopatías hiliares junto con infiltrado parenquimatoso, típicamente micronódulos de distribución perilinfática en campos medios y superiores. La remisión espontánea sigue siendo frecuente, aunque menos que en el estadio I.' },
   'III': { titulo: 'Estadio III: infiltrado sin adenopatías', remision: 'del 10 al 20%', texto: 'El parénquima esta afectado y las adenopatías ya han regresado. La remisión espontánea es poco frecuente y una proporción importante de estos pacientes acaba necesitando tratamiento.' },
   'IV': { titulo: 'Estadio IV: fibrosis', remision: 'excepcional', texto: 'Fibrosis establecida con retracción hiliar, bullas y distorsión de predominio en campos superiores. El daño es IRREVERSIBLE, y el objetivo del tratamiento pasa a ser frenar la progresión de la parte todavía inflamatoria, no revertir lo ya fibrosado. Buscar hipertensión pulmonar asociada.' }
 };
@@ -127,7 +127,7 @@ export const calculators = [
       { name: 'alb', id: 'sa-hc-alb', type: 'number', step: '0.1', required: false, label: 'Albúmina (g/dL, para corregir)', placeholder: 'ej. 3.4', row: 'r1' },
       { name: 'pth', id: 'sa-hc-pth', type: 'select', label: 'Parathormona', row: 'r2', options: [
         { v: '', t: 'No disponible' },
-        { v: 'sup', t: 'Suprimida o en el limite bajo' },
+        { v: 'sup', t: 'Suprimida o en el límite bajo' },
         { v: 'norm', t: 'Normal' },
         { v: 'alta', t: 'Elevada' }
       ] },
@@ -161,7 +161,7 @@ export const calculators = [
       } else if (r.patron === 'hiperpara') {
         s += '<strong style="color:#8c3a34;">Pero la parathormona esta ELEVADA</strong>, lo que NO encaja con el mecanismo de la sarcoidosis: apunta a un hiperparatiroidismo primario coincidente, que es una causa frecuente de hipercalcemia y que se trata de otra manera. Los corticoides no lo resolveran.';
       } else if (r.patron === 'dudoso') {
-        s += 'Con la parathormona en rango normal en presencia de hipercalcemia, el patrón no es concluyente: una parathormona "normal" con calcio alto es inapropiadamente alta y hay que valorar hiperparatiroidismo normocalcemico o de baja expresión. Medir vitamina D activa y repetir.';
+        s += 'Con la parathormona en rango normal en presencia de hipercalcemia, el patrón no es concluyente: una parathormona "normal" con calcio alto es inapropiadamente alta y hay que valorar hiperparatiroidismo normocalcémico o de baja expresión. Medir vitamina D activa y repetir.';
       } else {
         s += 'Falta la parathormona, que es lo que permite separar este mecanismo del hiperparatiroidismo primario y de la hipercalcemia tumoral. Pedirla junto con 25-hidroxivitamina D y 1,25-dihidroxivitamina D.';
       }
@@ -211,7 +211,7 @@ export const calculators = [
         return '<strong style="color:#3f6b52;">Sin datos de alarma cardiaca en este momento.</strong> No procede imagen avanzada del corazón de entrada. Pero el electrocardiograma se repite en el seguimiento, y cualquier síntoma nuevo (síncope, palpitaciones, disnea desproporcionada) obliga a reevaluar: la afectación cardiaca puede aparecer en cualquier momento de la evolución y con frecuencia debuta directamente como un evento arrítmico.';
       }
       let s = `<strong style="color:#8c3a34;">Hay ${r.n} dato${r.n > 1 ? 's' : ''} que obliga${r.n > 1 ? 'n' : ''} a estudiar el corazón</strong>: ${r.presentes.join('; ')}. `;
-      s += 'Corresponde <strong>RESONANCIA CARDIACA con realce tardío de gadolinio</strong>, que busca un patrón parcheado (típicamente en tabique basal y pared lateral) que no sigue territorio coronario, o <strong>tomografía por emision de positrones</strong> con preparación dietética específica para suprimir la captación miocárdica fisiológica, que valora la inflamación ACTIVA y sirve para seguir la respuesta.';
+      s += 'Corresponde <strong>RESONANCIA CARDIACA con realce tardío de gadolinio</strong>, que busca un patrón parcheado (típicamente en tabique basal y pared lateral) que no sigue territorio coronario, o <strong>tomografía por emisión de positrones</strong> con preparación dietética específica para suprimir la captación miocárdica fisiológica, que valora la inflamación ACTIVA y sirve para seguir la respuesta.';
       if (r.alarma) {
         s += '<br><strong style="color:#8c3a34;">Y además hay un dato de riesgo arrítmico inmediato.</strong> Contactar con cardiología y con la unidad de arritmias SIN demora: valorar monitorización, marcapasos si hay bloqueo avanzado y desfibrilador, cuya indicación aquí es más amplia que en otras miocardiopatías porque el riesgo de arritmia ventricular es alto incluso con función sistólica conservada. Un síncope en un paciente con sarcoidosis no se atribuye a causa vasovagal sin haber estudiado el corazón.';
       }

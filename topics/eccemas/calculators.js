@@ -118,7 +118,7 @@ export const calculators = [
         { value: 'picor', label: 'Picor' },
         { value: 'escozor', label: 'Escozor o ardor' }
       ] },
-      { name: 'bordes', id: 'ec-a3', type: 'checkbox', label: 'Bordes netos o geometricos que dibujan un objeto' },
+      { name: 'bordes', id: 'ec-a3', type: 'checkbox', label: 'Bordes netos o geométricos que dibujan un objeto' },
       { name: 'disemina', id: 'ec-a4', type: 'checkbox', label: 'Lesiones más allá de la zona de contacto' },
       { name: 'otros', id: 'ec-a5', type: 'checkbox', label: 'Otras personas expuestas a lo mismo también están afectadas' },
       { name: 'previo', id: 'ec-a6', type: 'checkbox', label: 'Usaba el producto desde hace tiempo sin problemas' },
@@ -133,7 +133,7 @@ export const calculators = [
       if (v.latencia === 'cronica') { irritativa += 1; razonesI.push('exposición repetida prolongada'); }
       if (v.sintoma === 'picor') { alergica += 1; razonesA.push('predomina el picor'); }
       else { irritativa += 2; razonesI.push('predomina el escozor'); }
-      if (v.bordes) { alergica += 1; razonesA.push('bordes geometricos'); }
+      if (v.bordes) { alergica += 1; razonesA.push('bordes geométricos'); }
       if (v.disemina) { alergica += 2; razonesA.push('lesiones a distancia'); }
       if (v.otros) { irritativa += 2; razonesI.push('afecta a otros expuestos'); }
       if (v.previo) { alergica += 1; razonesA.push('tolerancia previa al producto'); }
@@ -158,14 +158,14 @@ export const calculators = [
       if (r.veredicto === 'mixta') {
         s += '<br><span style="opacity:.85;">Es una situación frecuente y no un fallo de la valoración: la irritación rompe la barrera y facilita que el hapteno penetre y sensibilice, de modo que las dos coexisten a menudo.</span>';
       }
-      s += '<br><span style="opacity:.75;"><strong>En los tres casos se hacen pruebas epicutaneas</strong> si el eccema no mejora: en la alérgica para identificar el alérgeno, y en la irritativa para descartar una alergia sobreañadida, incluida la alergia al propio tratamiento tópico.</span>';
+      s += '<br><span style="opacity:.75;"><strong>En los tres casos se hacen pruebas epicutáneas</strong> si el eccema no mejora: en la alérgica para identificar el alérgeno, y en la irritativa para descartar una alergia sobreañadida, incluida la alergia al propio tratamiento tópico.</span>';
       return s;
     },
     fragment: r => `contacto de perfil ${r.veredicto}`
   },
 
   {
-    key: 'epicutaneas', title: 'Lectura de las pruebas epicutaneas', accent: '#5a4a8c',
+    key: 'epicutaneas', title: 'Lectura de las pruebas epicutáneas', accent: '#5a4a8c',
     subtitle: 'Graduación, curso temporal y relevancia',
     incompleteMsg: 'Elige lo que se ve y en que lectura.',
     fields: [
@@ -174,8 +174,8 @@ export const calculators = [
         { value: 'nada', label: 'Nada' },
         { value: 'eritema', label: 'Solo eritema leve, sin relieve' },
         { value: 'papulas', label: 'Eritema con infiltración y pápulas' },
-        { value: 'vesiculas', label: 'Lo anterior, más vesiculas' },
-        { value: 'ampollas', label: 'Ampollas o ulceracion' },
+        { value: 'vesiculas', label: 'Lo anterior, más vesículas' },
+        { value: 'ampollas', label: 'Ampollas o ulceración' },
         { value: 'quemadura', label: 'Eritema brillante de borde neto, tipo quemadura' }
       ] },
       { name: 'curso', id: 'ec-e2', type: 'select', label: 'Como se comporta entre la lectura de 48 h y la diferida', options: [
@@ -211,7 +211,7 @@ export const calculators = [
     },
     format(r) {
       let s = `<strong>Lectura: ${r.grado}.</strong>`;
-      if (r.morfo === 'nada') s += '<br><span style="opacity:.85;">Una lectura negativa no descarta el diagnóstico: puede faltar el alérgeno en la bateria usada, o tratarse de una dermatitis irritativa.</span>';
+      if (r.morfo === 'nada') s += '<br><span style="opacity:.85;">Una lectura negativa no descarta el diagnóstico: puede faltar el alérgeno en la batería usada, o tratarse de una dermatitis irritativa.</span>';
       if (r.irritativa) {
         s += '<br><strong style="color:#8a5a2e;">El comportamiento sugiere una reacción IRRITATIVA,</strong> no alérgica: el eritema brillante de borde neto y, sobre todo, una reacción que se APAGA entre las dos lecturas apuntan ahí. Una reacción alérgica tiende a crecer con el tiempo.';
       } else if (r.positiva && r.curso === 'crece') {
@@ -252,7 +252,7 @@ export const combinedNote = {
     if (results['acd-vs-icd']) partes.push(`perfil de contacto ${results['acd-vs-icd'].veredicto}`);
     if (results.epicutaneas) {
       const e = results.epicutaneas;
-      partes.push(`prueba epicutanea ${e.grado}${e.positiva && e.relevancia === 'si' ? ' con relevancia clínica' : ''}`);
+      partes.push(`prueba epicutánea ${e.grado}${e.positiva && e.relevancia === 'si' ? ' con relevancia clínica' : ''}`);
     }
     let html = partes.length ? 'Eccema: ' + partes.join('; ') + '.' : 'Completa las escalas seleccionadas.';
     if (missing.length) html += `<div style="margin-top:10px;color:#b0453d;font-size:12.5px;">Faltan datos en: ${missing.join(', ')}.</div>`;

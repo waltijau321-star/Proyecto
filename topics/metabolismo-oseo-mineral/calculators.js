@@ -38,7 +38,7 @@ export const calculators = [
       { name: 'ionico', id: 'mom-cc-ion', type: 'number', step: '0.01', required: false, label: 'Opcional: calcio iónico medido (mmol/L)', placeholder: 'ej. 1.05' },
       { name: 'sintomas', id: 'mom-cc-sint', type: 'select', required: false, label: 'Opcional: síntomas atribuibles', options: [
         { value: '', label: 'No especificado' },
-        { value: 'no', label: 'Asintomatico' },
+        { value: 'no', label: 'Asintomático' },
         { value: 'leves', label: 'Síntomas leves (parestesias, astenia, estreñimiento)' },
         { value: 'graves', label: 'Síntomas graves (confusión, tetania, arritmia)' } ] },
       { type: 'note', text: 'Cerca de la mitad del calcio plasmático circula unido a la albúmina y no es biológicamente activo, de modo que una hipoalbuminemia hace parecer baja una calcemia normal. Corrección: calcio corregido = calcio medido + 0.8 x (4.0 menos albúmina). En el paciente crítico, ante alteraciones del pH o con proteínas muy alteradas, la fórmula es poco fiable y se prefiere medir el CALCIO IÓNICO (rango habitual de 1.16 a 1.32 mmol/L). Recuerda que la alcalosis aumenta la unión a la albúmina y baja el calcio iónico sin cambiar el total: eso es lo que produce la tetania de la hiperventilación.' }
@@ -90,7 +90,7 @@ export const calculators = [
       { name: 'vitd', id: 'mom-pc-vitd', type: 'number', step: '1', required: false, label: 'Opcional: 25-hidroxivitamina D (ng/mL)', placeholder: 'ej. 18', row: 'r2' },
       { name: 'feca', id: 'mom-pc-feca', type: 'number', step: '0.001', required: false, label: 'Opcional: excreción fraccional de calcio', placeholder: 'ej. 0.008', row: 'r3' },
       { name: 'magnesio', id: 'mom-pc-mg', type: 'number', step: '0.1', required: false, label: 'Opcional: magnesio (mg/dL)', placeholder: 'ej. 1.4', row: 'r3' },
-      { type: 'note', text: 'Rangos usados: calcio de 8.5 a 10.5 mg/dL, PTH de 15 a 65 pg/mL, fósforo de 2.5 a 4.5 mg/dL, magnesio de 1.7 a 2.4 mg/dL. DEPENDEN DEL LABORATORIO. La excreción fraccional de calcio se calcula con calcio y creatinina en suero y en orina: por debajo de 0.01 sugiere hipercalcemia hipocalciurica familiar, que imita al hiperparatiroidismo primario y NO se opera; por encima de 0.02 apoya hiperparatiroidismo primario. Corrige el déficit de vitamina D antes de interpretar una PTH alta.' }
+      { type: 'note', text: 'Rangos usados: calcio de 8.5 a 10.5 mg/dL, PTH de 15 a 65 pg/mL, fósforo de 2.5 a 4.5 mg/dL, magnesio de 1.7 a 2.4 mg/dL. DEPENDEN DEL LABORATORIO. La excreción fraccional de calcio se calcula con calcio y creatinina en suero y en orina: por debajo de 0.01 sugiere hipercalcemia hipocalciúrica familiar, que imita al hiperparatiroidismo primario y NO se opera; por encima de 0.02 apoya hiperparatiroidismo primario. Corrige el déficit de vitamina D antes de interpretar una PTH alta.' }
     ],
     compute(v) {
       if (v.calcio == null || v.pth == null) return null;
@@ -108,11 +108,11 @@ export const calculators = [
       if (caAlto && (pthAlta || pthNormal)) {
         cuadrante = 'Calcio ALTO con PTH ' + (pthAlta ? 'elevada' : 'inapropiadamente normal');
         diagnostico = fecaBaja
-          ? 'HIPERCALCEMIA HIPOCALCIURICA FAMILIAR como primera posibilidad, por la excreción fraccional de calcio baja'
+          ? 'HIPERCALCEMIA HIPOCALCIÚRICA FAMILIAR como primera posibilidad, por la excreción fraccional de calcio baja'
           : 'HIPERPARATIROIDISMO PRIMARIO (o terciario si hay enfermedad renal crónica de larga evolución)';
         siguiente = fecaBaja
-          ? 'NO operar: la paratiroidectomia no corrige esta entidad, que es benigna y no requiere tratamiento. Confirmar con estudio genético del receptor sensor de calcio y con antecedente familiar de hipercalcemia asintomática.'
-          : 'Medir calciuria de 24 horas y excreción fraccional de calcio para excluir la hipercalcemia hipocalciurica familiar; excluir litio y tiazidas; corregir el déficit de vitamina D; y buscar criterios quirúrgicos (calcio más de 1 mg/dL sobre el limite, filtrado menor de 60, litiasis o nefrocalcinosis, puntuación T de -2.5 o menor o fractura vertebral, edad menor de 50 años).';
+          ? 'NO operar: la paratiroidectomía no corrige esta entidad, que es benigna y no requiere tratamiento. Confirmar con estudio genético del receptor sensor de calcio y con antecedente familiar de hipercalcemia asintomática.'
+          : 'Medir calciuria de 24 horas y excreción fraccional de calcio para excluir la hipercalcemia hipocalciúrica familiar; excluir litio y tiazidas; corregir el déficit de vitamina D; y buscar criterios quirúrgicos (calcio más de 1 mg/dL sobre el límite, filtrado menor de 60, litiasis o nefrocalcinosis, puntuación T de -2.5 o menor o fractura vertebral, edad menor de 50 años).';
       } else if (caAlto && pthBaja) {
         cuadrante = 'Calcio ALTO con PTH suprimida';
         diagnostico = 'HIPERCALCEMIA INDEPENDIENTE DE LA PTH, y la causa más frecuente en el hospital es la MALIGNIDAD';
@@ -124,7 +124,7 @@ export const calculators = [
           : 'HIPOPARATIROIDISMO, cuya causa más frecuente con diferencia es la cirugía cervical';
         siguiente = mgBajo
           ? 'CORREGIR EL MAGNESIO primero: mientras siga bajo, el calcio no responde por mucho calcio y calcitriol que se administren. Revisar diuréticos, inhibidores de la bomba de protones, alcohol y pérdidas digestivas.'
-          : 'Medir MAGNESIO siempre (su déficit produce un cuadro idéntico y reversible) y fósforo, que estará alto. Tratamiento crónico con calcio oral y CALCITRIOL, con objetivo de calcio en el limite BAJO del rango para no provocar hipercalciuria y nefrocalcinosis.';
+          : 'Medir MAGNESIO siempre (su déficit produce un cuadro idéntico y reversible) y fósforo, que estará alto. Tratamiento crónico con calcio oral y CALCITRIOL, con objetivo de calcio en el límite BAJO del rango para no provocar hipercalciuria y nefrocalcinosis.';
       } else if (caBajo && pthAlta) {
         cuadrante = 'Calcio BAJO con PTH elevada';
         diagnostico = 'La paratiroides responde de forma APROPIADA: el problema esta fuera de ella';
@@ -133,8 +133,8 @@ export const calculators = [
           : 'Buscar déficit de vitamina D, enfermedad renal crónica, malabsorción (celiaquía, cirugía bariátrica, insuficiencia pancreática), pancreatitis aguda, hiperfosfatemia aguda y pseudohipoparatiroidismo (resistencia a la PTH).';
       } else if (!caAlto && !caBajo && pthAlta) {
         cuadrante = 'Calcio NORMAL con PTH elevada';
-        diagnostico = 'HIPERPARATIROIDISMO SECUNDARIO en primer lugar; el primario normocalcemico solo se acepta tras descartar todas las causas de secundario';
-        siguiente = 'Medir 25-hidroxivitamina D y filtrado glomerular, y descartar malabsorción, hipercalciuria idiopática y fármacos. Corregir el déficit de vitamina D y repetir la PTH en unos meses: si persiste alta con calcio normal, considerar hiperparatiroidismo primario normocalcemico.';
+        diagnostico = 'HIPERPARATIROIDISMO SECUNDARIO en primer lugar; el primario normocalcémico solo se acepta tras descartar todas las causas de secundario';
+        siguiente = 'Medir 25-hidroxivitamina D y filtrado glomerular, y descartar malabsorción, hipercalciuria idiopática y fármacos. Corregir el déficit de vitamina D y repetir la PTH en unos meses: si persiste alta con calcio normal, considerar hiperparatiroidismo primario normocalcémico.';
       } else {
         cuadrante = 'Calcio y PTH dentro del rango';
         diagnostico = 'Sin trastorno del eje calcio-PTH evidente';
@@ -147,13 +147,13 @@ export const calculators = [
       let s = `<strong>${r.cuadrante}</strong> (calcio ${r.calcio} mg/dL, PTH ${r.pth} pg/mL). <strong>${r.diagnostico}.</strong> ${r.siguiente}`;
       if (r.fosforo != null) {
         s += ` Fósforo de ${r.fosforo} mg/dL: `;
-        if (r.pBajo) s += 'BAJO, lo que apoya hiperparatiroidismo primario (la PTH fosfaturica) o, si es un posoperatorio de paratiroidectomia, síndrome de hueso hambriento.';
+        if (r.pBajo) s += 'BAJO, lo que apoya hiperparatiroidismo primario (la PTH fosfatúrica) o, si es un posoperatorio de paratiroidectomía, síndrome de hueso hambriento.';
         else if (r.pAlto) s += 'ALTO, lo que apoya hipoparatiroidismo o enfermedad renal crónica, y descarta el hueso hambriento en un posoperatorio.';
         else s += 'dentro del rango, de modo que no desempata.';
       }
       if (r.vitdBaja) s += ` La 25-hidroxivitamina D de ${r.vitd} ng/mL es baja: corrigela ANTES de interpretar la PTH o de plantear cirugía paratiroidea.`;
       if (r.mgBajo) s += ` El magnesio de ${r.magnesio} mg/dL es bajo: corrígelo primero, porque bloquea la secreción y la acción de la PTH.`;
-      if (r.fecaBaja) s += ` La excreción fraccional de calcio de ${r.feca} esta por debajo de 0.01: es el hallazgo que separa la hipercalcemia hipocalciurica familiar del hiperparatiroidismo primario, y evita una paratiroidectomia inútil.`;
+      if (r.fecaBaja) s += ` La excreción fraccional de calcio de ${r.feca} esta por debajo de 0.01: es el hallazgo que separa la hipercalcemia hipocalciúrica familiar del hiperparatiroidismo primario, y evita una paratiroidectomía inútil.`;
       return s;
     },
     fragment: r => r.invalido ? 'valores no válidos' : r.cuadrante

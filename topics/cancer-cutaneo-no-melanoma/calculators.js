@@ -13,7 +13,7 @@ export const calculators = [
     subtitle: 'Seis rasgos del informe; basta uno',
     incompleteMsg: 'Marca los rasgos que figuren en el informe, o ninguno si no hay.',
     fields: [
-      { name: 'espesor', id: 'cc-re-esp', type: 'number', step: '0.1', required: false, label: 'Espesor vertical en mm (dejar vacio si no consta)', placeholder: 'ej. 7.5' },
+      { name: 'espesor', id: 'cc-re-esp', type: 'number', step: '0.1', required: false, label: 'Espesor vertical en mm (dejar vacío si no consta)', placeholder: 'ej. 7.5' },
       { name: 'malaDif', id: 'cc-re-dif', type: 'checkbox', label: 'Mala diferenciación celular' },
       { name: 'recurrente', id: 'cc-re-rec', type: 'checkbox', label: 'Tumor recurrente' },
       { name: 'perineural', id: 'cc-re-pn', type: 'checkbox', label: 'Invasión perineural' },
@@ -38,7 +38,7 @@ export const calculators = [
         ? [
             'Margen de 6 mm o más (condicional a favor, opinion de expertos). Las guías europeas piden de 6 a 10 mm',
             'Valorar cirugía de MOHS frente a la exeresis simple (condicional a favor)',
-            'Estadificación instrumental BASAL para buscar metástasis extracutaneas (condicional a favor, calidad muy baja)',
+            'Estadificación instrumental BASAL para buscar metástasis extracutáneas (condicional a favor, calidad muy baja)',
             'Imagen también en el SEGUIMIENTO (condicional a favor, calidad muy baja)',
             'Valorar radioterapia ADYUVANTE tras la exeresis (condicional a favor, calidad MODERADA)'
           ]
@@ -50,7 +50,7 @@ export const calculators = [
           ];
       const contra = [
         'Ganglio centinela: NO de rutina, tampoco en el de alto riesgo (condicional EN CONTRA, calidad muy baja)',
-        'Linfadenectomia profiláctica: NO (condicional en contra, opinion de expertos)',
+        'Linfadenectomía profiláctica: NO (condicional en contra, opinion de expertos)',
         'Quimiorradioterapia concomitante tras la cirugía: NO como primera opción (condicional en contra)'
       ];
       return { alto, rasgos, margen, conducta, contra, espesor: e, inmunodeprimido: !!v.inmunodeprimido, mayor2cm: !!v.mayor2cm };
@@ -64,7 +64,7 @@ export const calculators = [
       s += `<br><strong>Margen quirúrgico: ${r.margen}.</strong>`;
       s += '<br><br><strong>Lo que corresponde</strong><br>' + r.conducta.map(x => '&bull; ' + x).join('<br>');
       s += '<br><br><strong style="color:#8c3a34;">Lo que NO se hace</strong><br>' + r.contra.map(x => '&bull; ' + x).join('<br>');
-      if (r.inmunodeprimido) s += '<br><br><span style="color:#3d5a73;">Paciente inmunodeprimido: el seguimiento clínico e instrumental puede considerarse opción primaria (condicional a favor, opinion de expertos), por el riesgo de recidiva cutánea y de nuevas neoplasias cutáneas y extracutaneas que genera la inmunosupresión sostenida. Y recuerda la magnitud del problema: el trasplantado de órgano sólido tiene de 65 a 250 veces más riesgo de epidermoide.</span>';
+      if (r.inmunodeprimido) s += '<br><br><span style="color:#3d5a73;">Paciente inmunodeprimido: el seguimiento clínico e instrumental puede considerarse opción primaria (condicional a favor, opinion de expertos), por el riesgo de recidiva cutánea y de nuevas neoplasias cutáneas y extracutáneas que genera la inmunosupresión sostenida. Y recuerda la magnitud del problema: el trasplantado de órgano sólido tiene de 65 a 250 veces más riesgo de epidermoide.</span>';
       if (r.espesor === null) s += '<br><span style="opacity:.75;font-size:12.5px;">No has indicado el espesor. Es el rasgo que las guías europeas consideran suficiente por si solo a partir de 6 mm: conviene buscarlo en el informe.</span>';
       return s;
     },
@@ -72,7 +72,7 @@ export const calculators = [
   },
 
   {
-    key: 'margen-queratinocitico', title: 'Margen quirúrgico del carcinoma queratinocitico', accent: '#4a6b7a',
+    key: 'margen-queratinocitico', title: 'Margen quirúrgico del carcinoma queratinocítico', accent: '#4a6b7a',
     subtitle: 'Basocelular y epidermoide, con la fuerza de cada recomendación',
     incompleteMsg: 'Elige el tipo de tumor.',
     fields: [
@@ -108,16 +108,16 @@ export const calculators = [
         : 'Si es irresecable, puede considerarse quimiorradioterapia concomitante (condicional a favor, calidad muy baja); si es recurrente o metastásico y no candidato a tratamiento curativo, CEMIPLIMAB de primera opción (FUERTE a favor)');
       const alternativas = bcc
         ? [
-            'frente a terapia fotodinamica: FUERTE a favor de la cirugía',
+            'frente a terapia fotodinámica: FUERTE a favor de la cirugía',
             'frente a crioterapia: FUERTE a favor de la cirugía',
             'frente a radioterapia: FUERTE a favor de la cirugía',
-            'frente a imiquimod, 5-fluorouracilo, láser y cauterizacion: condicional a favor de la cirugía',
+            'frente a imiquimod, 5-fluorouracilo, láser y cauterización: condicional a favor de la cirugía',
             'electroquimioterapia: NO como primera opción, ni con contraindicaciones relativas a cirugía y radioterapia'
           ]
         : [
             'frente a radioterapia: condicional a favor de la cirugía',
-            'frente a cauterizacion o crioterapia: condicional a favor de la cirugía',
-            'las técnicas destructivas y los tópicos son para el CAMPO de cancerizacion, no para el carcinoma invasivo',
+            'frente a cauterización o crioterapia: condicional a favor de la cirugía',
+            'las técnicas destructivas y los tópicos son para el CAMPO de cancerización, no para el carcinoma invasivo',
             'y ninguna de ellas permite analizar el margen histológico'
           ];
       return { bcc, margen, fuerza, notas, alternativas, noOperable: !!v.noOperable };
@@ -128,7 +128,7 @@ export const calculators = [
       s += '<br><span style="opacity:.85;">A todo el espesor, y con análisis del margen: es lo único que la cirugía da y las técnicas destructivas no.</span>';
       if (r.notas.length) s += '<br><br>' + r.notas.map(n => '&bull; ' + n).join('<br>');
       s += `<br><br><strong>La cirugía frente a las alternativas</strong><br>` + r.alternativas.map(a => '&bull; ' + a).join('<br>');
-      if (r.bcc) s += '<br><span style="opacity:.75;font-size:12.5px;">La guía compara la cirugía una por una con cada alternativa, y en los tres casos en los que la recomendación es FUERTE (fotodinamica, crioterapia y radioterapia) la calidad de la evidencia es solo baja o moderada.</span>';
+      if (r.bcc) s += '<br><span style="opacity:.75;font-size:12.5px;">La guía compara la cirugía una por una con cada alternativa, y en los tres casos en los que la recomendación es FUERTE (fotodinámica, crioterapia y radioterapia) la calidad de la evidencia es solo baja o moderada.</span>';
       return s;
     },
     fragment: r => `${r.bcc ? 'basocelular' : 'epidermoide'} con margen de ${r.margen}`
@@ -164,7 +164,7 @@ export const calculators = [
         detalle = 'En el Kaposi asociado al sida no tratado previamente y en fase precoz, el tratamiento debe EMPEZAR por el control del VIH, que con frecuencia produce la regresión del Kaposi. El riesgo de Kaposi sube al bajar los CD4 y baja con el antirretroviral.';
       } else if (c === 'trasplante') {
         primero = 'Reducir o modificar la inmunosupresión';
-        detalle = 'La enfermedad puede regresar al reducir la inmunosupresión o al cambiar el esquema. El riesgo se correlaciona con el GRADO de inmunosupresión, de modo que es mayor en trasplantes multiorgano y con mayor disparidad HLA. Los inhibidores de mTOR como el sirolimus tienen actividad y son una opción al replantear el esquema.';
+        detalle = 'La enfermedad puede regresar al reducir la inmunosupresión o al cambiar el esquema. El riesgo se correlaciona con el GRADO de inmunosupresión, de modo que es mayor en trasplantes multiórgano y con mayor disparidad HLA. Los inhibidores de mTOR como el sirolimus tienen actividad y son una opción al replantear el esquema.';
       } else if (c === 'africa' && v.esNino) {
         primero = 'Quimioterapia';
         detalle = 'La forma endémica infantil se presenta con múltiples adenopatías y linfedema y tiene una historia natural MUY AGRESIVA, con diseminación visceral. No es un cuadro indolente.';
@@ -206,11 +206,11 @@ export const calculators = [
         { value: 'tos', label: 'Trasplante de órgano sólido' },
         { value: 'tph', label: 'Trasplante de progenitores hematopoyéticos' },
         { value: 'autoinmune', label: 'Enfermedad autoinmune con inmunosupresión sistémica' },
-        { value: 'hemato', label: 'Hemopatia maligna, linfoma o leucemia' },
+        { value: 'hemato', label: 'Hemopatía maligna, linfoma o leucemia' },
         { value: 'vih', label: 'Infección por VIH' }
       ] },
       { name: 'cancerPrevio', id: 'cc-pi-cp', type: 'checkbox', label: 'Ya ha tenido un cáncer cutáneo no melanoma' },
-      { name: 'queratosis', id: 'cc-pi-qa', type: 'checkbox', label: 'Tiene múltiples queratosis actínicas o campo de cancerizacion' },
+      { name: 'queratosis', id: 'cc-pi-qa', type: 'checkbox', label: 'Tiene múltiples queratosis actínicas o campo de cancerización' },
       { name: 'braf', id: 'cc-pi-braf', type: 'checkbox', label: 'Recibe un inhibidor de BRAF' },
       { name: 'lesionNueva', id: 'cc-pi-ln', type: 'checkbox', label: 'Hay una lesión nueva o que ha cambiado' },
       { name: 'violacea', id: 'cc-pi-vi', type: 'checkbox', label: 'La lesión es violácea' },
@@ -223,8 +223,8 @@ export const calculators = [
       else acciones.push('Visitas dermatológicas programadas en el inmunodeprimido (condicional a favor, opinion de expertos)');
       acciones.push('Explorar TODA la piel, incluida la cavidad oral');
       acciones.push('Fotoprotección de por vida y evitar cabinas de bronceado');
-      if (v.queratosis || v.cancerPrevio) acciones.push('Valorar QUIMIOPREVENCION (condicional a favor, calidad baja): el beneficio se concentro en los retinoides y en el celecoxib; la nicotinamida y los antioxidantes no mostraron efecto significativo en ese análisis');
-      if (v.cancerPrevio) acciones.push('Seguimiento clínico e instrumental si ya hubo un epidermoide (condicional a favor, opinion de expertos), por el riesgo de recidiva y de nuevas neoplasias cutáneas y extracutaneas');
+      if (v.queratosis || v.cancerPrevio) acciones.push('Valorar QUIMIOPREVENCIÓN (condicional a favor, calidad baja): el beneficio se concentro en los retinoides y en el celecoxib; la nicotinamida y los antioxidantes no mostraron efecto significativo en ese análisis');
+      if (v.cancerPrevio) acciones.push('Seguimiento clínico e instrumental si ya hubo un epidermoide (condicional a favor, opinion de expertos), por el riesgo de recidiva y de nuevas neoplasias cutáneas y extracutáneas');
       if (v.braf) acciones.push('Vigilar la aparición de epidermoides ERUPTIVOS: los inhibidores de BRAF los provocan, por potenciar mutaciones preexistentes en áreas fotoexpuestas o por reducir las defensas frente al virus del papiloma humano');
       const urgente = [];
       if (v.lesionNueva) urgente.push('Lesión nueva o cambiante en un inmunodeprimido: umbral BAJO para biopsiar. No esperar a la siguiente revisión.');
@@ -239,7 +239,7 @@ export const calculators = [
       s += '<br><span style="opacity:.9;">La inmunosupresión favorece el epidermoide por dos vías: menos vigilancia inmunitaria frente a las células tumorales y menos control de la infección por virus del papiloma humano.</span>';
       s += '<br><br><strong>Lo que hay que tener montado</strong><br>' + r.acciones.map(a => '&bull; ' + a).join('<br>');
       if (r.urgente.length) s += '<br><br><strong style="color:#8c3a34;">Ahora mismo</strong><br>' + r.urgente.map(u => '&bull; ' + u).join('<br>');
-      s += '<br><br><span style="opacity:.75;font-size:12.5px;">Las dos recomendaciones que las guías dedican a este paciente son de organizacion asistencial y no de fármaco, y por eso se olvidan: programar las visitas dermatológicas y seguir al que ya tuvo un epidermoide.</span>';
+      s += '<br><br><span style="opacity:.75;font-size:12.5px;">Las dos recomendaciones que las guías dedican a este paciente son de organización asistencial y no de fármaco, y por eso se olvidan: programar las visitas dermatológicas y seguir al que ya tuvo un epidermoide.</span>';
       return s;
     },
     fragment: r => `paciente inmunodeprimido con riesgo ${r.riesgo.split(' ').slice(0, 4).join(' ')}`

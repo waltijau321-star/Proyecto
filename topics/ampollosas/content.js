@@ -31,16 +31,16 @@ export const content = {
     clinica: {
       tituloA: 'La pregunta del nivel',
       tituloB: 'Datos que reorientan el diagnóstico',
-      compensada: 'AMPOLLA FLÁCIDA que se rompe con facilidad y deja erosiones dolorosas, con signo de Nikolsky positivo: es intraepidérmica, y eso es PÉNFIGO. El vulgar empieza con frecuencia por la BOCA, y el paciente puede pasar meses con erosiones orales dolorosas antes de tener nada en la piel; el foliaceo respeta las mucosas y da erosiones costrosas en áreas seborreicas. AMPOLLA TENSA de 1 a 4 centimetros que aguanta intacta sobre base urticariforme, en un paciente mayor y con PRURITO intenso: es subepidérmica, y eso es PENFIGOIDE. Sus lesiones son bilaterales y predominan en las zonas de flexión de los miembros y en el tronco inferior.',
-      descompensada: 'Datos que obligan a replantear: MUCOSITIS grave y refractaria con lesiones cutáneas polimorfas, que apunta a pénfigo PARANEOPLÁSICO y obliga a buscar una neoplasia hematológica; prurito intenso con lesiones excoriadas SIMÉTRICAS en codos, rodillas y nalgas en un adulto joven, que sugiere dermatitis herpetiforme y celiaquía; ampollas en zonas de traumatismo con quistes de milio y cicatrices, que orienta a epidermolisis ampollosa adquirida; y en el anciano con prurito de meses sin ampollas, no descartar penfigoide, porque su fase inicial NO tiene ampollas y es la razón principal del retraso diagnóstico.'
+      compensada: 'AMPOLLA FLÁCIDA que se rompe con facilidad y deja erosiones dolorosas, con signo de Nikolsky positivo: es intraepidérmica, y eso es PÉNFIGO. El vulgar empieza con frecuencia por la BOCA, y el paciente puede pasar meses con erosiones orales dolorosas antes de tener nada en la piel; el foliáceo respeta las mucosas y da erosiones costrosas en áreas seborreicas. AMPOLLA TENSA de 1 a 4 centímetros que aguanta intacta sobre base urticariforme, en un paciente mayor y con PRURITO intenso: es subepidérmica, y eso es PENFIGOIDE. Sus lesiones son bilaterales y predominan en las zonas de flexión de los miembros y en el tronco inferior.',
+      descompensada: 'Datos que obligan a replantear: MUCOSITIS grave y refractaria con lesiones cutáneas polimorfas, que apunta a pénfigo PARANEOPLÁSICO y obliga a buscar una neoplasia hematológica; prurito intenso con lesiones excoriadas SIMÉTRICAS en codos, rodillas y nalgas en un adulto joven, que sugiere dermatitis herpetiforme y celiaquía; ampollas en zonas de traumatismo con quistes de milio y cicatrices, que orienta a epidermólisis ampollosa adquirida; y en el anciano con prurito de meses sin ampollas, no descartar penfigoide, porque su fase inicial NO tiene ampollas y es la razón principal del retraso diagnóstico.'
     },
     laboratorio: [
       { prueba: 'Inmunofluorescencia DIRECTA sobre piel perilesional', utilidad: 'Es LA prueba. Hay que tomarla de piel perilesional sana, no de la ampolla, porque dentro de la ampolla el tejido esta destruido y el resultado sale falsamente negativo. Muestra el depósito de inmunoglobulinas y complemento, y su PATRÓN dice de que enfermedad se trata.' },
       { prueba: 'Inmunofluorescencia INDIRECTA en suero', utilidad: 'Detecta autoanticuerpos circulantes sobre sustratos como esófago de mono o piel humana. En el pénfigo paraneoplásico, la unión a EPITELIO DE VEJIGA DE RATA es el hallazgo más específico y es la prueba que más orienta cuando se sospecha.' },
-      { prueba: 'ELISA de desmogleína 1 y 3', utilidad: 'Confirma el pénfigo y permite seguir la actividad. El perfil separa las formas: desmogleína 3 en el vulgar mucoso, desmogleína 1 y 3 en el mucocutáneo, y desmogleína 1 sola en el foliaceo. Las guías indias lo usan también para valorar la falta de respuesta, predecir recaída y planificar las dosis de mantenimiento de rituximab.' },
+      { prueba: 'ELISA de desmogleína 1 y 3', utilidad: 'Confirma el pénfigo y permite seguir la actividad. El perfil separa las formas: desmogleína 3 en el vulgar mucoso, desmogleína 1 y 3 en el mucocutáneo, y desmogleína 1 sola en el foliáceo. Las guías indias lo usan también para valorar la falta de respuesta, predecir recaída y planificar las dosis de mantenimiento de rituximab.' },
       { prueba: 'ELISA de BP180 y BP230', utilidad: 'Confirma el penfigoide ampolloso. Junto con la inmunofluorescencia, basta para el diagnóstico definitivo en la mayoría de los casos.' },
       { prueba: 'Anticuerpos de celiaquía', utilidad: 'Antitransglutaminasa tisular y antiendomisio en la dermatitis herpetiforme, que es la expresión cutánea de la enfermedad celíaca. También antitransglutaminasa epidérmica, que es el autoantigeno cutáneo.' },
-      { prueba: 'Citología de Tzanck', utilidad: 'Prueba a pie de cama, rápida y barata, que muestra células acantoliticas en el pénfigo. Las guías indias la contemplan como diagnóstico de trabajo inicial donde haya medios, con una positividad comunicada en torno al 71%. No sustituye a la inmunofluorescencia.' },
+      { prueba: 'Citología de Tzanck', utilidad: 'Prueba a pie de cama, rápida y barata, que muestra células acantolíticas en el pénfigo. Las guías indias la contemplan como diagnóstico de trabajo inicial donde haya medios, con una positividad comunicada en torno al 71%. No sustituye a la inmunofluorescencia.' },
       { prueba: 'Estudio previo al rituximab', utilidad: 'Las guías indias piden electrocardiograma y anticuerpo del core de la hepatitis B antes del rituximab, ecocardiograma si hay cardiopatía conocida o alteración del electrocardiograma, y cribado de tuberculosis para los corticoides y los adyuvantes no rituximab.' },
       { prueba: 'Búsqueda de neoplasia', utilidad: 'Ante sospecha de pénfigo paraneoplásico: hemograma, frotis, tomografía y estudio hematológico, porque la asociación más frecuente es con procesos linfoproliferativos.' }
     ],
@@ -48,7 +48,7 @@ export const content = {
       { metodo: 'Nivel de la ampolla (calculadora disponible)', interpretacion: 'Cruza la tensión de la ampolla, el signo de Nikolsky, la edad y la afectación de mucosas para orientar entre intraepidérmica y subepidérmica.', cutoff: 'Flácida y Nikolsky positivo: intraepidérmica' },
       { metodo: 'Lectura de la inmunofluorescencia (calculadora disponible)', interpretacion: 'Traduce el patrón del depósito y el resultado de los ELISA a un diagnóstico concreto.', cutoff: 'El patrón, no la intensidad, es lo que diagnóstica' },
       { metodo: 'BPDAI (calculadora disponible)', interpretacion: 'Índice de área de enfermedad del penfigoide ampolloso. Punt&uacute;a ampollas y erosiones cutáneas, eritema y urticaria, y lesiones mucosas.', cutoff: 'Leve 19 o menos; moderado de 20 a 56; grave 57 o más' },
-      { metodo: 'Comprobacion previa al rituximab (calculadora disponible)', interpretacion: 'Repasa el estudio que las guías piden antes de la primera infusión.', cutoff: 'Electrocardiograma, hepatitis B y cribado de tuberculosis' },
+      { metodo: 'Comprobación previa al rituximab (calculadora disponible)', interpretacion: 'Repasa el estudio que las guías piden antes de la primera infusión.', cutoff: 'Electrocardiograma, hepatitis B y cribado de tuberculosis' },
       { metodo: 'Signo de Nikolsky y signo de Asboe-Hansen', interpretacion: 'El primero: la piel sana perilesional se despega al frotarla. El segundo: al presionar una ampolla intacta, esta se extiende lateralmente.', cutoff: 'Ambos indican falta de cohesión, típica del pénfigo' },
       { metodo: 'Piel separada con sal (salt-split skin)', interpretacion: 'Separa artificialmente la epidermis de la dermis para localizar con precisión donde se depositan los inmunorreactantes: en el techo o en el suelo de la ampolla.', cutoff: 'Depósito en el TECHO: penfigoide ampolloso' }
     ],
@@ -60,29 +60,29 @@ export const content = {
     ]
   },
   clasificacion: {
-    compensada_descompensada: `Se clasifican por el <strong>nivel</strong> de la ampolla y por la <strong>diana</strong> del autoanticuerpo. <strong>Intraepidérmicas</strong>: pénfigo vulgar (desmogleína 3, o 3 y 1), pénfigo foliaceo (desmogleína 1) y pénfigo paraneoplásico (varias plaquinas, entre ellas la envoplaquina). <strong>Subepidérmicas</strong>: penfigoide ampolloso (BP180 y BP230), dermatitis herpetiforme (transglutaminasa epidérmica) y epidermolisis ampollosa adquirida (colágeno VII). Y después se gradúa la <strong>actividad</strong>, que en el penfigoide se mide con el BPDAI y en el pénfigo con el PDAI.`,
+    compensada_descompensada: `Se clasifican por el <strong>nivel</strong> de la ampolla y por la <strong>diana</strong> del autoanticuerpo. <strong>Intraepidérmicas</strong>: pénfigo vulgar (desmogleína 3, o 3 y 1), pénfigo foliáceo (desmogleína 1) y pénfigo paraneoplásico (varias plaquinas, entre ellas la envoplaquina). <strong>Subepidérmicas</strong>: penfigoide ampolloso (BP180 y BP230), dermatitis herpetiforme (transglutaminasa epidérmica) y epidermólisis ampollosa adquirida (colágeno VII). Y después se gradúa la <strong>actividad</strong>, que en el penfigoide se mide con el BPDAI y en el pénfigo con el PDAI.`,
     escalas: [
       { nombre: 'Nivel de la ampolla (calculadora disponible)', componentes: 'Tensión de la ampolla, signo de Nikolsky, edad del paciente, afectación de mucosas y aspecto de las lesiones.', formula: 'Combinación de esos datos clínicos.', interpretacion: 'La ampolla FLÁCIDA con Nikolsky positivo es intraepidérmica porque su techo es solo una parte de la epidermis y se rompe enseguida; la TENSA es subepidérmica porque el techo es toda la epidermis. Es la primera y más rentable separación del tema, y se hace sin ninguna prueba.' },
       { nombre: 'Lectura de la inmunofluorescencia (calculadora disponible)', componentes: 'Patrón del depósito en la inmunofluorescencia directa, resultado de los ELISA y hallazgos de la indirecta.', formula: 'Correspondencia patrón-enfermedad.', interpretacion: 'El depósito en RED o en panal entre los queratinocitos es pénfigo; el depósito LINEAL en la unión dermoepidérmica es penfigoide; y el depósito GRANULAR de inmunoglobulina A en las papilas dérmicas es dermatitis herpetiforme. El patrón es lo que diagnóstica, no la intensidad.' },
       { nombre: 'BPDAI (calculadora disponible)', componentes: 'Tres apartados de actividad de hasta 120 puntos cada uno: ampollas y erosiones cutáneas, eritema y urticaria cutáneos, y lesiones mucosas. Más una puntuación de daño de 0 a 12 y una escala separada de prurito.', formula: 'Actividad de 0 a 360 y daño de 0 a 12, con ponderación según las zonas afectadas.', interpretacion: 'Leve 19 o menos; moderado de 20 a 56; grave 57 o más. Un empeoramiento relevante son 3 puntos más y una mejoría relevante, 4 puntos menos. La puntuación de prurito va aparte porque el picor es lo que más condiciona la vida del paciente.' },
       { nombre: 'ABSIS', componentes: 'Superficie afectada por ampollas y erosiones calculada con la regla de los nueves, con un factor de ponderación por la fase de la lesión.', formula: 'Rango de 0 a 206.', interpretacion: 'Alternativa al BPDAI. Usa la misma regla que se emplea en quemados, lo que la hace familiar para quien viene de medicina interna o de críticos.' },
-      { nombre: 'Perfil de desmogleínas', componentes: 'Anticuerpos frente a desmogleína 1 y frente a desmogleína 3 medidos por ELISA.', formula: 'Presencia y título de cada uno.', interpretacion: 'Explica la clínica: la desmogleína 3 predomina en mucosas y la 1 en piel. Por eso el pénfigo vulgar mucoso solo tiene anticuerpos frente a la 3, el mucocutáneo frente a las dos, y el foliaceo solo frente a la 1 y respeta las mucosas. Es de los pocos sitios de la dermatología donde el autoantigeno explica de forma tan directa donde salen las lesiones.' },
+      { nombre: 'Perfil de desmogleínas', componentes: 'Anticuerpos frente a desmogleína 1 y frente a desmogleína 3 medidos por ELISA.', formula: 'Presencia y título de cada uno.', interpretacion: 'Explica la clínica: la desmogleína 3 predomina en mucosas y la 1 en piel. Por eso el pénfigo vulgar mucoso solo tiene anticuerpos frente a la 3, el mucocutáneo frente a las dos, y el foliáceo solo frente a la 1 y respeta las mucosas. Es de los pocos sitios de la dermatología donde el autoantigeno explica de forma tan directa donde salen las lesiones.' },
       { nombre: 'Índice de toxicidad por glucocorticoides', componentes: 'Nueve dominios en un cuestionario de 31 ítems.', formula: 'Puntuación de mejoría acumulada y de empeoramiento acumulado.', interpretacion: 'Existe porque en estas enfermedades el corticoide prolongado hace tanto daño como la propia enfermedad, sobre todo en el anciano con penfigoide. Medir esa toxicidad es parte del tratamiento, no un extra.' }
     ]
   },
   complicaciones: [
     {
-      nombre: 'Pénfigo vulgar y foliaceo: reconocerlo',
+      nombre: 'Pénfigo vulgar y foliáceo: reconocerlo',
       color: '#8c3a34',
       definicion: 'Enfermedades ampollosas INTRAEPIDÉRMICAS producidas por autoanticuerpos contra las desmogleínas de los desmosomas, con pérdida de cohesión entre queratinocitos (acantólisis).',
       fisiopatologia: 'Los autoanticuerpos de tipo inmunoglobulina G se unen a la desmogleína 1 o a la 3 e impiden la adhesión entre queratinocitos. El resultado es la ACANTÓLISIS: las células se separan y se forma una ampolla dentro de la epidermis, con un techo finisimo que se rompe al menor roce. La distribución de cada desmogleína en el cuerpo explica la clínica: la desmogleína 3 predomina en las mucosas y la 1 en la piel, de modo que el perfil de anticuerpos predice donde saldran las lesiones.',
-      epidemiologia: 'Afecta sobre todo a adultos de mediana edad. El pénfigo vulgar es más frecuente que el foliaceo en la mayoría de las series. Sin tratamiento, el pénfigo vulgar tenia una mortalidad muy alta antes de los corticoides.',
+      epidemiologia: 'Afecta sobre todo a adultos de mediana edad. El pénfigo vulgar es más frecuente que el foliáceo en la mayoría de las series. Sin tratamiento, el pénfigo vulgar tenia una mortalidad muy alta antes de los corticoides.',
       factores_riesgo: ['Determinados alelos HLA de clase II', 'Origen judio askenazi o mediterráneo, en el vulgar', 'Fármacos con grupo tiol, como la penicilamina y el captopril', 'Edad media de la vida', 'Otras enfermedades autoinmunes asociadas'],
-      clinica: 'Pénfigo VULGAR: en muchos pacientes empieza por la BOCA, con erosiones dolorosas que impiden comer, y puede tardar meses en dar lesiones cutáneas; después aparecen ampollas flácidas que se rompen y dejan erosiones extensas. Pénfigo FOLIACEO: RESPETA las mucosas y da lesiones costrosas y descamativas en áreas seborreicas (cara, cuero cabelludo, tronco superior), porque la ampolla es tan superficial que casi nunca se ve intacta.',
-      criterios_dx: 'Clínica compatible más INMUNOFLUORESCENCIA DIRECTA de piel perilesional con depósito en red entre los queratinocitos, más ELISA de desmogleínas. La histología muestra acantólisis suprabasal en el vulgar y subcornea en el foliaceo.',
-      laboratorio: 'Inmunofluorescencia directa e indirecta, ELISA de desmogleína 1 y 3. La citología de Tzanck es un apoyo rápido a pie de cama con células acantoliticas, con una positividad en torno al 71% según las guías indias.',
+      clinica: 'Pénfigo VULGAR: en muchos pacientes empieza por la BOCA, con erosiones dolorosas que impiden comer, y puede tardar meses en dar lesiones cutáneas; después aparecen ampollas flácidas que se rompen y dejan erosiones extensas. Pénfigo FOLIÁCEO: RESPETA las mucosas y da lesiones costrosas y descamativas en áreas seborreicas (cara, cuero cabelludo, tronco superior), porque la ampolla es tan superficial que casi nunca se ve intacta.',
+      criterios_dx: 'Clínica compatible más INMUNOFLUORESCENCIA DIRECTA de piel perilesional con depósito en red entre los queratinocitos, más ELISA de desmogleínas. La histología muestra acantólisis suprabasal en el vulgar y subcornea en el foliáceo.',
+      laboratorio: 'Inmunofluorescencia directa e indirecta, ELISA de desmogleína 1 y 3. La citología de Tzanck es un apoyo rápido a pie de cama con células acantolíticas, con una positividad en torno al 71% según las guías indias.',
       imagen: 'No se necesita para el diagnóstico.',
-      complementarios: 'Valoración odontologica y de otorrinolaringología si hay afectación mucosa extensa. Valoración oftalmológica si hay síntomas oculares.',
+      complementarios: 'Valoración odontológica y de otorrinolaringología si hay afectación mucosa extensa. Valoración oftalmológica si hay síntomas oculares.',
       dx_diferencial: 'Penfigoide ampolloso (ampolla tensa, anciano, prurito), pénfigo paraneoplásico (mucositis grave y refractaria), eritema multiforme mayor, necrólisis epidérmica tóxica, estomatitis aftosa y liquen plano erosivo.',
       tx_medico: 'Cuidados de la boca que permitan comer, analgesia adecuada, curas no adherentes y soporte nutricional. En la afectación oral extensa el paciente pierde peso de forma rápida y eso se pasa por alto con facilidad.',
       tx_farmacologico: 'Corticoide sistémico como base, con un adyuvante inmunosupresor para reducir la dependencia del corticoide. Ver la ficha de tratamiento.',
@@ -93,7 +93,7 @@ export const content = {
       seguimiento_hospitalario: 'Balance, peso, control del dolor y búsqueda de sobreinfección de las erosiones.',
       seguimiento_ambulatorio: 'Título de desmogleínas seriado, que se correlaciona con la actividad y ayuda a anticipar la recaída.',
       pronostico: 'Ha cambiado por completo con el tratamiento actual. La mortalidad hoy se relaciona más con las complicaciones del tratamiento que con la propia enfermedad.',
-      algoritmo: ['¿La ampolla es flácida y el Nikolsky positivo?', 'Biopsiar piel PERILESIONAL para inmunofluorescencia directa', 'Biopsia de lesión para histología', 'ELISA de desmogleína 1 y 3', 'Clasificar: vulgar mucoso, mucocutáneo o foliaceo', 'Valorar la extensión y la afectación oral', 'Iniciar tratamiento y planificar el adyuvante']
+      algoritmo: ['¿La ampolla es flácida y el Nikolsky positivo?', 'Biopsiar piel PERILESIONAL para inmunofluorescencia directa', 'Biopsia de lesión para histología', 'ELISA de desmogleína 1 y 3', 'Clasificar: vulgar mucoso, mucocutáneo o foliáceo', 'Valorar la extensión y la afectación oral', 'Iniciar tratamiento y planificar el adyuvante']
     },
     {
       nombre: 'Pénfigo: tratamiento y seguimiento',
@@ -109,8 +109,8 @@ export const content = {
       complementarios: 'Título de desmogleínas seriado: las guías lo usan para valorar la falta de respuesta, predecir la recaída y planificar las infusiones de mantenimiento de rituximab. Señalan además que NO hay evidencia suficiente para usar saliva en lugar de suero.',
       dx_diferencial: 'No aplica.',
       tx_medico: 'Profilaxis de osteoporosis, control de glucemia y tensión, vacunación actualizada ANTES de empezar, y protección gástrica si procede. Todo esto forma parte del tratamiento, no es accesorio.',
-      tx_farmacologico: 'Corticoide sistémico como base. Ante la necesidad de corticoide prolongado y a dosis altas, las guías indias indican incorporar un ADYUVANTE inmunosupresor (rituximab, micofenolato de mofetilo, azatioprina e incluso ciclofosfamida) para reducir la dependencia del corticoide. En el pénfigo FOLIACEO leve contemplan la dapsona como primera línea, normalmente con corticoide tópico, señalando que en torno a la mitad de los que empiezan con dapsona acabarán necesitando otra cosa. Y describen el pulso de dexametasona y ciclofosfamida, que sigue las mismas fases. Una diferencia que la propia guía explícita: en su medio el objetivo es la remisión sin corticoide, mientras que las recomendaciones internacionales aceptan mantener la remisión con prednisolona a 10 mg al día o menos.',
-      tx_intervencionista: 'La plasmaféresis y la inmunoadsorcion se reservan a casos graves y refractarios en centros con experiencia.',
+      tx_farmacologico: 'Corticoide sistémico como base. Ante la necesidad de corticoide prolongado y a dosis altas, las guías indias indican incorporar un ADYUVANTE inmunosupresor (rituximab, micofenolato de mofetilo, azatioprina e incluso ciclofosfamida) para reducir la dependencia del corticoide. En el pénfigo FOLIÁCEO leve contemplan la dapsona como primera línea, normalmente con corticoide tópico, señalando que en torno a la mitad de los que empiezan con dapsona acabarán necesitando otra cosa. Y describen el pulso de dexametasona y ciclofosfamida, que sigue las mismas fases. Una diferencia que la propia guía explícita: en su medio el objetivo es la remisión sin corticoide, mientras que las recomendaciones internacionales aceptan mantener la remisión con prednisolona a 10 mg al día o menos.',
+      tx_intervencionista: 'La plasmaféresis y la inmunoadsorción se reservan a casos graves y refractarios en centros con experiencia.',
       criterios_uci: 'Sepsis o afectación extensa con inestabilidad.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
@@ -126,14 +126,14 @@ export const content = {
       fisiopatologia: 'Autoanticuerpos contra BP180 y BP230, dos componentes del hemidesmosoma que anclan la epidermis a la dermis. Al romperse ese anclaje, la ampolla se forma POR DEBAJO de toda la epidermis, y por eso su techo es grueso y la ampolla aguanta tensa. Un dato que ha abierto una línea de investigación: los títulos de anticuerpos anti BP180 y anti BP230 se han asociado a enfermedades neurológicas como el alzheimer, el parkinson y el ictus, lo que sugiere un componente neuroinflamatorio compartido.',
       epidemiologia: 'La incidencia se estima entre 2 y 30 casos nuevos por millón de habitantes y año, y esta aumentando. Sube mucho con la edad: entre 190 y 312 casos nuevos por millón y año en los mayores de 80. La edad media de inicio ronda los 60 años. El riesgo de muerte es mayor en el anciano con penfigoide que en el anciano sin el.',
       factores_riesgo: ['Edad avanzada', 'Enfermedad neurológica: demencia, ictus, parkinson, esclerosis múltiple', 'Psoriasis previa, que suele preceder al penfigoide', 'Diabetes y enfermedad renal crónica', 'Fármacos, entre ellos los inhibidores de la dipeptidil peptidasa 4', 'Apnea obstructiva del sueño'],
-      clinica: 'En la mayoría de los casos empieza como penfigoide cutáneo NO AMPOLLOSO: prurito de leve a moderado con lesiones eccematosas, excoriadas, urticariformes o nodulares, SIN ampollas. Esa fase puede durar de semanas a años y es la razón principal del retraso diagnóstico. Después aparece la fase ampollosa, con ampollas tensas de 1 a 4 centimetros, bilaterales, en zonas de flexión de los miembros y tronco inferior. Una parte de los pacientes tiene afectación mucosa, que hace el control más difícil.',
+      clinica: 'En la mayoría de los casos empieza como penfigoide cutáneo NO AMPOLLOSO: prurito de leve a moderado con lesiones eccematosas, excoriadas, urticariformes o nodulares, SIN ampollas. Esa fase puede durar de semanas a años y es la razón principal del retraso diagnóstico. Después aparece la fase ampollosa, con ampollas tensas de 1 a 4 centímetros, bilaterales, en zonas de flexión de los miembros y tronco inferior. Una parte de los pacientes tiene afectación mucosa, que hace el control más difícil.',
       criterios_dx: 'Combinación de clínica, histología e inmunopatología: inmunofluorescencia con depósito lineal en la unión dermoepidérmica y ELISA de BP180 y BP230. En la mayoría de los casos esa combinación basta para el diagnóstico definitivo.',
-      laboratorio: 'Inmunofluorescencia directa de piel perilesional, ELISA de BP180 y BP230, y a veces piel separada con sal para localizar el depósito en el techo de la ampolla. Cuando la inmunofluorescencia y los ELISA salen negativos, el análisis del patrón de serracion puede ayudar a identificar la causa de una ampolla subepidérmica.',
+      laboratorio: 'Inmunofluorescencia directa de piel perilesional, ELISA de BP180 y BP230, y a veces piel separada con sal para localizar el depósito en el techo de la ampolla. Cuando la inmunofluorescencia y los ELISA salen negativos, el análisis del patrón de serración puede ayudar a identificar la causa de una ampolla subepidérmica.',
       imagen: 'No se necesita.',
       complementarios: 'BPDAI para medir actividad y daño, con su escala de prurito aparte. Índice de toxicidad por glucocorticoides, especialmente pertinente en esta población.',
-      dx_diferencial: 'Pénfigo (ampolla flácida), dermatitis herpetiforme, epidermolisis ampollosa adquirida, urticaria en la fase preampollosa, eccema y escabiosis, que es el error más frecuente en la fase de prurito sin ampollas.',
+      dx_diferencial: 'Pénfigo (ampolla flácida), dermatitis herpetiforme, epidermólisis ampollosa adquirida, urticaria en la fase preampollosa, eccema y escabiosis, que es el error más frecuente en la fase de prurito sin ampollas.',
       tx_medico: 'Cuidado de las erosiones, prevención de la sobreinfección y control del prurito, que es lo que más condiciona la vida del paciente. Y una consideración que la revisión subraya: el tratamiento del anciano exige pensar en su comorbilidad, en la polifarmacia, en los cambios del metabolismo de los fármacos con la edad y en el riesgo añadido de la inmunosupresión.',
-      tx_farmacologico: 'La guía europea recomienda CORTICOIDES TÓPICOS DE ALTA POTENCIA como base del tratamiento siempre que sea posible, con prednisona oral a 0.5 mg por kilo y día como alternativa recomendada. Ante contraindicación o resistencia a los corticoides, pueden recomendarse metotrexato, azatioprina, micofenolato de mofetilo o ácido micofenolico. El uso de doxiciclina y dapsona es CONTROVERTIDO, y pueden recomendarse sobre todo en pacientes con contraindicación para el corticoide oral. La depleción de linfocitos B y la inmunoglobulina intravenosa pueden considerarse en casos resistentes. Omalizumab y dupilumab han mostrado resultados prometedores.',
+      tx_farmacologico: 'La guía europea recomienda CORTICOIDES TÓPICOS DE ALTA POTENCIA como base del tratamiento siempre que sea posible, con prednisona oral a 0.5 mg por kilo y día como alternativa recomendada. Ante contraindicación o resistencia a los corticoides, pueden recomendarse metotrexato, azatioprina, micofenolato de mofetilo o ácido micofenólico. El uso de doxiciclina y dapsona es CONTROVERTIDO, y pueden recomendarse sobre todo en pacientes con contraindicación para el corticoide oral. La depleción de linfocitos B y la inmunoglobulina intravenosa pueden considerarse en casos resistentes. Omalizumab y dupilumab han mostrado resultados prometedores.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'Excepcional: afectación extensa con inestabilidad o sepsis.',
       criterios_tips: 'No aplica.',
@@ -150,7 +150,7 @@ export const content = {
       fisiopatologia: 'El gluten desencadena en personas predispuestas una respuesta con inmunoglobulina A frente a la transglutaminasa tisular en el intestino y frente a la transglutaminasa EPIDÉRMICA en la piel. Los inmunocomplejos se depositan en las papilas dérmicas, atraen neutrófilos y forman microabscesos que acaban despegando la epidermis. De ahí el rasgo diagnóstico: el depósito GRANULAR de inmunoglobulina A en las papilas dérmicas.',
       epidemiologia: 'Según un metaanálisis reciente, la prevalencia combinada de dermatitis herpetiforme entre los pacientes con enfermedad celíaca se estima en torno al 6.8%, con una prevalencia bruta del 3.0%. Es menor en la celiaquía pediátrica (en torno al 2.6%) que en la del adulto (en torno al 8.6%). La heterogeneidad entre estudios es muy alta, de modo que esas cifras se interpretan como un promedio entre entornos distintos y no como un dato generalizable sin matices.',
       factores_riesgo: ['Enfermedad celíaca', 'Alelos HLA DQ2 y DQ8', 'Antecedente familiar de celiaquía', 'Otras enfermedades autoinmunes, sobre todo tiroideas', 'Sexo masculino, con prevalencia algo mayor en las series que lo desglosan'],
-      clinica: 'PRURITO y escozor muy intensos, a menudo desproporcionados para lo que se ve, con pápulas y vesiculas agrupadas que el paciente destruye al rascarse: lo que se explora suelen ser EXCORIACIONES y costras, no vesiculas intactas. Distribución muy característica y SIMÉTRICA: codos, rodillas, nalgas, región sacra y cuero cabelludo. La mayoría no tiene síntomas digestivos, aunque la enteropatía este presente en la biopsia intestinal.',
+      clinica: 'PRURITO y escozor muy intensos, a menudo desproporcionados para lo que se ve, con pápulas y vesículas agrupadas que el paciente destruye al rascarse: lo que se explora suelen ser EXCORIACIONES y costras, no vesículas intactas. Distribución muy característica y SIMÉTRICA: codos, rodillas, nalgas, región sacra y cuero cabelludo. La mayoría no tiene síntomas digestivos, aunque la enteropatía este presente en la biopsia intestinal.',
       criterios_dx: 'Inmunofluorescencia directa de piel PERILESIONAL con depósito GRANULAR de inmunoglobulina A en las papilas dérmicas: es el patrón definitorio. Se acompaña de anticuerpos antitransglutaminasa tisular y antiendomisio.',
       laboratorio: 'Antitransglutaminasa tisular de tipo inmunoglobulina A, antiendomisio, antitransglutaminasa epidérmica, y cuantificación de inmunoglobulina A total para no interpretar mal un resultado negativo en un paciente con déficit de IgA. Estudio de HLA DQ2 y DQ8 en casos dudosos.',
       imagen: 'No se necesita. La endoscopia con biopsias duodenales se valora dentro del estudio de la celiaquía.',
@@ -175,10 +175,10 @@ export const content = {
       epidemiologia: 'Se asocia de forma típica a procesos LINFOPROLIFERATIVOS o hematológicos, y con menos frecuencia a tumores sólidos. La mortalidad es elevada por el riesgo de infecciones graves y por las complicaciones asociadas, en particular la bronquiolitis obliterante.',
       factores_riesgo: ['Neoplasia linfoproliferativa conocida', 'Leucemia linfocítica crónica y linfoma no hodgkiniano', 'Enfermedad de Castleman', 'Timoma', 'Tumores sólidos, con menos frecuencia'],
       clinica: 'MUCOSITIS crónica y GRAVE, que es la característica que más orienta: erosiones orales intratables, con frecuencia con afectación conjuntival y genital. Las lesiones cutáneas son POLIMORFAS y pueden parecerse a un pénfigo, a un penfigoide, a un liquen plano o a un eritema multiforme, lo que confunde el diagnóstico. La mucositis que no responde a nada es la señal de alarma.',
-      criterios_dx: 'La guía europea recomienda una valoración completa con estudio histopatológico e investigaciones inmunopatologicas: inmunofluorescencia directa e indirecta, ELISA y, donde este disponible, inmunoblot o inmunoprecipitacion. El hallazgo más ESPECÍFICO es la detección de anticuerpos anti envoplaquina o de anticuerpos circulantes que se unen al EPITELIO DE VEJIGA DE RATA en la inmunofluorescencia indirecta, en un paciente con clínica y antecedentes compatibles.',
-      laboratorio: 'Inmunofluorescencia directa e indirecta (con sustrato de vejiga de rata), ELISA, inmunoblot o inmunoprecipitacion donde existan. Hemograma, frotis y estudio hematológico dirigido.',
+      criterios_dx: 'La guía europea recomienda una valoración completa con estudio histopatológico e investigaciones inmunopatológicas: inmunofluorescencia directa e indirecta, ELISA y, donde este disponible, inmunoblot o inmunoprecipitación. El hallazgo más ESPECÍFICO es la detección de anticuerpos anti envoplaquina o de anticuerpos circulantes que se unen al EPITELIO DE VEJIGA DE RATA en la inmunofluorescencia indirecta, en un paciente con clínica y antecedentes compatibles.',
+      laboratorio: 'Inmunofluorescencia directa e indirecta (con sustrato de vejiga de rata), ELISA, inmunoblot o inmunoprecipitación donde existan. Hemograma, frotis y estudio hematológico dirigido.',
       imagen: 'Tomografía toracoabdominal buscando la neoplasia. Pruebas de función respiratoria para detectar bronquiolitis obliterante.',
-      complementarios: 'Valoración oftalmológica y odontologica por la afectación mucosa. La guía europea recomienda un abordaje MULTIDISCIPLINAR con neumología, oftalmología y oncohematologia.',
+      complementarios: 'Valoración oftalmológica y odontológica por la afectación mucosa. La guía europea recomienda un abordaje MULTIDISCIPLINAR con neumología, oftalmología y oncohematología.',
       dx_diferencial: 'Pénfigo vulgar, penfigoide de mucosas, liquen plano erosivo, eritema multiforme mayor, necrólisis epidérmica tóxica y enfermedad injerto contra huésped.',
       tx_medico: 'Tratamiento de la neoplasia subyacente y soporte, con especial atención a la nutrición por la mucositis y a la prevención de infecciones.',
       tx_farmacologico: 'La guía europea recomienda corticoides sistémicos hasta 1.5 mg por kilo y día como primera opción. Recomienda RITUXIMAB en los pacientes con pénfigo paraneoplásico secundario a procesos linfoproliferativos, y señala que también puede considerarse en los casos asociados a tumores sólidos.',
@@ -187,7 +187,7 @@ export const content = {
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Vigilancia respiratoria estrecha y búsqueda activa de infección.',
-      seguimiento_ambulatorio: 'Seguimiento conjunto con oncohematologia, neumología y oftalmología. La guía europea advierte de que los criterios diagnósticos y las recomendaciones terapéuticas necesitan validación con estudios prospectivos.',
+      seguimiento_ambulatorio: 'Seguimiento conjunto con oncohematología, neumología y oftalmología. La guía europea advierte de que los criterios diagnósticos y las recomendaciones terapéuticas necesitan validación con estudios prospectivos.',
       pronostico: 'Elevada mortalidad, por infecciones graves y por complicaciones asociadas, sobre todo la bronquiolitis obliterante.',
       algoritmo: ['Sospechar ante mucositis grave y refractaria', 'Lesiones cutáneas polimorfas refuerzan la sospecha', 'Inmunofluorescencia indirecta sobre vejiga de rata', 'Buscar anticuerpos anti envoplaquina', 'Buscar la neoplasia, sobre todo linfoproliferativa', 'Pruebas de función respiratoria', 'Corticoide sistémico y rituximab', 'Manejo multidisciplinar']
     },
@@ -195,12 +195,12 @@ export const content = {
       nombre: 'El diagnóstico inmunológico: como se confirma',
       color: '#8a5a2e',
       definicion: 'Conjunto de técnicas que identifican el autoanticuerpo y su localización, y que son las que realmente dan el diagnóstico en este grupo de enfermedades.',
-      fisiopatologia: 'No aplica. Pero conviene entender el fundamento: la inmunofluorescencia DIRECTA busca lo que ya esta depositado en la piel del paciente, y la INDIRECTA busca anticuerpos circulantes en su suero enfrentandolos a un sustrato. Son preguntas distintas y se complementan.',
+      fisiopatologia: 'No aplica. Pero conviene entender el fundamento: la inmunofluorescencia DIRECTA busca lo que ya esta depositado en la piel del paciente, y la INDIRECTA busca anticuerpos circulantes en su suero enfrentándolos a un sustrato. Son preguntas distintas y se complementan.',
       epidemiologia: 'No aplica.',
       factores_riesgo: ['Sospecha clínica de enfermedad ampollosa autoinmune', 'Ampollas que no encajan con una causa mecánica, infecciosa o por fármacos', 'Prurito persistente en el anciano sin causa aclarada', 'Erosiones orales crónicas sin explicación', 'Eccema o urticaria que no responde y que podría ser una fase preampollosa'],
       clinica: 'El error técnico que más resultados arruina es tomar la biopsia de dentro de la ampolla. La inmunofluorescencia directa se toma de piel PERILESIONAL sana, porque dentro de la ampolla el tejido esta destruido y los inmunorreactantes se han degradado.',
       criterios_dx: 'El PATRÓN del depósito es lo que diagnóstica. Depósito en red o en panal entre queratinocitos: pénfigo. Depósito lineal en la unión dermoepidérmica: penfigoide. Depósito granular de inmunoglobulina A en las papilas: dermatitis herpetiforme.',
-      laboratorio: 'Inmunofluorescencia directa e indirecta, ELISA de desmogleínas para el pénfigo y de BP180 y BP230 para el penfigoide, y serología de celiaquía para la dermatitis herpetiforme. La piel separada con sal localiza el depósito en el techo o en el suelo de la ampolla, y el análisis del patrón de serracion ayuda cuando la inmunofluorescencia y los ELISA salen negativos.',
+      laboratorio: 'Inmunofluorescencia directa e indirecta, ELISA de desmogleínas para el pénfigo y de BP180 y BP230 para el penfigoide, y serología de celiaquía para la dermatitis herpetiforme. La piel separada con sal localiza el depósito en el techo o en el suelo de la ampolla, y el análisis del patrón de serración ayuda cuando la inmunofluorescencia y los ELISA salen negativos.',
       imagen: 'No aplica.',
       complementarios: 'Dos o más biopsias cuando el diagnóstico es dudoso: una de lesión para histología y otra de piel perilesional para inmunofluorescencia. No es lo mismo y no se puede sustituir una por la otra.',
       dx_diferencial: 'Ampolla por fricción, quemadura, picadura, infección (impétigo ampolloso, herpes), fármacos y porfiria cutánea tarda, que se distinguen por la historia y por la ausencia de depósito inmunitario.',
@@ -235,7 +235,7 @@ export const content = {
 };
 
 export const compCites = {
-  'Pénfigo vulgar y foliaceo: reconocerlo': { laboratorio: [1], criterios_dx: [1], tx_farmacologico: [1] },
+  'Pénfigo vulgar y foliáceo: reconocerlo': { laboratorio: [1], criterios_dx: [1], tx_farmacologico: [1] },
   'Pénfigo: tratamiento y seguimiento': { laboratorio: [1], complementarios: [1], tx_farmacologico: [1] },
   'Penfigoide ampolloso': { epidemiologia: [3], fisiopatologia: [3], clinica: [3], criterios_dx: [3], tx_farmacologico: [2], complementarios: [3], tx_medico: [3], laboratorio: [2, 3] },
   'Dermatitis herpetiforme': { epidemiologia: [5], criterios_dx: [5], laboratorio: [5], tx_farmacologico: [5] },
@@ -247,9 +247,9 @@ export const estigmasTitulo = 'Signos de exploración que orientan el nivel';
 export const estigmas = [
   { nombre: 'Signo de Nikolsky', descripcion: 'La piel sana perilesional se despega al frotarla. Indica falta de cohesión entre queratinocitos y apunta a una ampolla INTRAEPIDÉRMICA, es decir, a pénfigo.' },
   { nombre: 'Signo de Asboe-Hansen', descripcion: 'Al presionar sobre una ampolla intacta, esta se extiende lateralmente en vez de romperse. Es la otra cara del mismo fenómeno: el líquido diseca un plano sin cohesión.' },
-  { nombre: 'Ampolla tensa que aguanta', descripcion: 'Su techo es TODA la epidermis, de modo que resiste. Indica una ampolla subepidérmica: penfigoide y sus parientes. Una ampolla intacta de varios centimetros casi nunca es un pénfigo.' },
+  { nombre: 'Ampolla tensa que aguanta', descripcion: 'Su techo es TODA la epidermis, de modo que resiste. Indica una ampolla subepidérmica: penfigoide y sus parientes. Una ampolla intacta de varios centímetros casi nunca es un pénfigo.' },
   { nombre: 'Erosiones orales crónicas', descripcion: 'En muchos pacientes el pénfigo vulgar empieza por la boca y puede tardar meses en dar lesiones cutáneas. Una erosión oral que no cura en semanas merece que se piense en esto.' },
-  { nombre: 'Excoriaciones simétricas en extensión', descripcion: 'Codos, rodillas, nalgas y región sacra, con prurito desproporcionado y casi sin vesiculas intactas porque el paciente las destruye al rascarse: es el patrón de la dermatitis herpetiforme.' },
+  { nombre: 'Excoriaciones simétricas en extensión', descripcion: 'Codos, rodillas, nalgas y región sacra, con prurito desproporcionado y casi sin vesículas intactas porque el paciente las destruye al rascarse: es el patrón de la dermatitis herpetiforme.' },
   { nombre: 'Fase preampollosa del penfigoide', descripcion: 'Prurito con lesiones eccematosas, urticariformes o nodulares SIN ampollas, en un anciano. Puede durar de semanas a años y es la razón principal del retraso diagnóstico.' }
 ];
 
@@ -266,7 +266,7 @@ export const biopsia = {
     'La inmunofluorescencia DIRECTA da el diagnóstico: el patrón del depósito identifica la enfermedad',
     'La histología localiza el nivel de la ampolla y el tipo de infiltrado',
     'La piel separada con sal precisa si el depósito esta en el techo o en el suelo de la ampolla',
-    'El análisis del patrón de serracion ayuda cuando la inmunofluorescencia y los ELISA son negativos'
+    'El análisis del patrón de serración ayuda cuando la inmunofluorescencia y los ELISA son negativos'
   ],
   limitaciones: [
     'La inmunofluorescencia se toma de piel PERILESIONAL: dentro de la ampolla el resultado sale falsamente negativo',
@@ -290,9 +290,9 @@ export const escalaCalc = {
 };
 
 export const compGroups = [
-  { title: 'Intraepidermicas', items: ['Pénfigo vulgar y foliaceo: reconocerlo', 'Pénfigo: tratamiento y seguimiento', 'Pénfigo paraneoplásico'] },
-  { title: 'Subepidermicas', items: ['Penfigoide ampolloso', 'Dermatitis herpetiforme'] },
-  { title: 'Como se confirma', items: ['El diagnóstico inmunológico: como se confirma'] }
+  { title: 'Intraepidérmicas', items: ['Pénfigo vulgar y foliáceo: reconocerlo', 'Pénfigo: tratamiento y seguimiento', 'Pénfigo paraneoplásico'] },
+  { title: 'Subepidérmicas', items: ['Penfigoide ampolloso', 'Dermatitis herpetiforme'] },
+  { title: 'Cómo se confirma', items: ['El diagnóstico inmunológico: como se confirma'] }
 ];
 
 export const complicacionesIntro = 'Las fichas siguen la pregunta que ordena el tema: a que altura se forma la ampolla. Las tres primeras son intraepidérmicas, es decir, pénfigo: reconocerlo, tratarlo, y la forma paraneoplásica, que es rara pero cuya señal (una mucositis que no responde a nada) hay que tener en la cabeza. Las dos siguientes son subepidérmicas: el penfigoide, que es la más frecuente del grupo y cuya fase inicial SIN ampollas explica meses de retraso, y la dermatitis herpetiforme, que en realidad es celiaquía. La última es la parte técnica que decide si todo lo anterior sirve de algo: como se toma y como se lee la inmunofluorescencia.';
@@ -310,12 +310,12 @@ export const categories = [
 export const arbol = {
   root: { title: 'AMPOLLA AUTOINMUNE', color: '#4a5a8c', target: 'definicion' },
   branches: [
-    { title: 'Intraepidermica', sub: 'FLÁCIDA &middot; Nikolsky positivo', color: '#8c3a34', target: 'complicaciones', leaves: [
+    { title: 'Intraepidérmica', sub: 'FLÁCIDA &middot; Nikolsky positivo', color: '#8c3a34', target: 'complicaciones', leaves: [
       { title: 'Pénfigo vulgar', sub: 'Desmogleína 3 &middot; empieza en la boca', color: '#8c3a34', target: 'complicaciones' },
-      { title: 'Pénfigo foliaceo', sub: 'Desmogleína 1 &middot; respeta mucosas', color: '#8a5a2e', target: 'complicaciones' },
-      { title: 'Paraneoplasico', sub: 'Mucositis refractaria &middot; buscar tumor', color: '#7a3a6b', target: 'complicaciones' }
+      { title: 'Pénfigo foliáceo', sub: 'Desmogleína 1 &middot; respeta mucosas', color: '#8a5a2e', target: 'complicaciones' },
+      { title: 'Paraneoplásico', sub: 'Mucositis refractaria &middot; buscar tumor', color: '#7a3a6b', target: 'complicaciones' }
     ] },
-    { title: 'Subepidermica', sub: 'TENSA &middot; el techo aguanta', color: '#5a4a8c', target: 'complicaciones', leaves: [
+    { title: 'Subepidérmica', sub: 'TENSA &middot; el techo aguanta', color: '#5a4a8c', target: 'complicaciones', leaves: [
       { title: 'Penfigoide ampolloso', sub: 'BP180 y BP230 &middot; anciano', color: '#5a4a8c', target: 'complicaciones' },
       { title: 'Dermatitis herpetiforme', sub: 'IgA granular &middot; celiaquía', color: '#3f6b52', target: 'complicaciones' }
     ] }
@@ -338,14 +338,14 @@ export const figuras = {
           <thead><tr><th>Enfermedad</th><th>Nivel</th><th>Diana</th><th>Ampolla</th><th>Mucosas</th></tr></thead>
           <tbody>
             <tr><td class="figure-org">Pénfigo vulgar</td><td>Intraepidérmica (suprabasal)</td><td>Desmogleína 3, o 3 y 1</td><td><span class="figure-tag fail">Flácida</span></td><td>Si, a menudo <strong>primero</strong></td></tr>
-            <tr><td class="figure-org">Pénfigo foliaceo</td><td>Intraepidérmica (subcornea)</td><td>Desmogleína 1</td><td><span class="figure-tag fail">Flácida</span></td><td><strong>No</strong></td></tr>
+            <tr><td class="figure-org">Pénfigo foliáceo</td><td>Intraepidérmica (subcornea)</td><td>Desmogleína 1</td><td><span class="figure-tag fail">Flácida</span></td><td><strong>No</strong></td></tr>
             <tr><td class="figure-org">Pénfigo paraneoplásico</td><td>Intraepidérmica y más</td><td>Plaquinas (envoplaquina)</td><td>Polimorfa</td><td><strong>Mucositis grave</strong></td></tr>
             <tr><td class="figure-org">Penfigoide ampolloso</td><td>Subepidérmica</td><td>BP180 y BP230</td><td><span class="figure-tag dys">Tensa</span></td><td>A veces</td></tr>
-            <tr><td class="figure-org">Dermatitis herpetiforme</td><td>Subepidérmica</td><td>Transglutaminasa epidérmica</td><td>Vesiculas, casi siempre rotas</td><td>No</td></tr>
+            <tr><td class="figure-org">Dermatitis herpetiforme</td><td>Subepidérmica</td><td>Transglutaminasa epidérmica</td><td>Vesículas, casi siempre rotas</td><td>No</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">La regla que resuelve la mayoría de los casos a pie de cama: <strong>flácida es pénfigo, tensa es penfigoide</strong>, y la razón es puramente mecánica. En el pénfigo la ampolla esta DENTRO de la epidermis y su techo es una lamina finisima que se rompe al menor roce, de modo que lo que se ve son erosiones; en el penfigoide la ampolla esta DEBAJO de toda la epidermis, que hace de techo grueso y aguanta. El perfil de desmogleínas explica además por que el foliaceo respeta las mucosas: la desmogleína 1 predomina en la piel y la 3 en la mucosa.</div>`
+      <div class="figure-grade-box">La regla que resuelve la mayoría de los casos a pie de cama: <strong>flácida es pénfigo, tensa es penfigoide</strong>, y la razón es puramente mecánica. En el pénfigo la ampolla esta DENTRO de la epidermis y su techo es una lamina finisima que se rompe al menor roce, de modo que lo que se ve son erosiones; en el penfigoide la ampolla esta DEBAJO de toda la epidermis, que hace de techo grueso y aguanta. El perfil de desmogleínas explica además por que el foliáceo respeta las mucosas: la desmogleína 1 predomina en la piel y la 3 en la mucosa.</div>`
   },
   'inmunofluorescencia-patrones': {
     titulo: 'Inmunofluorescencia: el patrón es el diagnóstico',
@@ -362,7 +362,7 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box"><strong>El error técnico que arruina más resultados:</strong> tomar la biopsia de dentro de la ampolla. La inmunofluorescencia directa se toma de piel <strong>PERILESIONAL</strong> sana, porque dentro de la ampolla el tejido esta destruido y los inmunorreactantes degradados. Hacen falta <strong>dos muestras</strong>: una de lesión para histología y otra perilesional para inmunofluorescencia. Y conviene tomarlas ANTES de empezar el corticoide, que atenúa los hallazgos. Si la inmunofluorescencia y los ELISA salen negativos ante una ampolla subepidérmica, quedan la piel separada con sal (que localiza el depósito en el techo o en el suelo) y el análisis del patrón de serracion.</div>`
+      <div class="figure-grade-box"><strong>El error técnico que arruina más resultados:</strong> tomar la biopsia de dentro de la ampolla. La inmunofluorescencia directa se toma de piel <strong>PERILESIONAL</strong> sana, porque dentro de la ampolla el tejido esta destruido y los inmunorreactantes degradados. Hacen falta <strong>dos muestras</strong>: una de lesión para histología y otra perilesional para inmunofluorescencia. Y conviene tomarlas ANTES de empezar el corticoide, que atenúa los hallazgos. Si la inmunofluorescencia y los ELISA salen negativos ante una ampolla subepidérmica, quedan la piel separada con sal (que localiza el depósito en el techo o en el suelo) y el análisis del patrón de serración.</div>`
   },
   'penfigoide-escalones': {
     titulo: 'Penfigoide ampolloso: tratamiento y lo que viene',
@@ -374,7 +374,7 @@ export const figuras = {
           <tbody>
             <tr><td class="figure-org">Base</td><td><strong>Corticoides tópicos de alta potencia</strong>, siempre que sea posible</td></tr>
             <tr><td class="figure-org">Alternativa</td><td><strong>Prednisona oral 0.5 mg/kg/día</strong></td></tr>
-            <tr><td class="figure-org">Contraindicación o resistencia al corticoide</td><td>Metotrexato, azatioprina, micofenolato de mofetilo o ácido micofenolico</td></tr>
+            <tr><td class="figure-org">Contraindicación o resistencia al corticoide</td><td>Metotrexato, azatioprina, micofenolato de mofetilo o ácido micofenólico</td></tr>
             <tr><td class="figure-org">Controvertido</td><td>Doxiciclina y dapsona, sobre todo si hay contraindicación para el corticoide oral</td></tr>
             <tr><td class="figure-org">Resistente</td><td>Depleción de linfocitos B e inmunoglobulina intravenosa</td></tr>
             <tr><td class="figure-org">Prometedores</td><td>Omalizumab y dupilumab</td></tr>

@@ -24,7 +24,7 @@ export const quiz = [
   },
   { q: 'Como es el patrón de debilidad de este cuadro?', options: ['Asimétrico y distal', 'Focal y de predominio bulbar', 'Simétrico y proximal', 'Fluctuante a lo largo del día'], correct: 2, explanation: 'Con reflejos disminuidos o abolidos. Ese patrón, junto con la ausencia de afectación facial y ocular, es lo que define el cuadro típico.', dificultad: 'intermedio' },
   { q: 'Que significa encontrar ptosis y oftalmoparesia en un paciente crítico débil?', options: ['Que NO es debilidad adquirida', 'Que la debilidad es más grave', 'Que hay componente neuropático', 'Que se recuperara más rápido'], correct: 0, explanation: 'Obliga a pensar en miastenia gravis, botulismo, síndrome de Miller Fisher o una lesión de tronco. Es la bandera que más rápido reorienta el estudio y se busca simplemente mirando al paciente.', dificultad: 'dificil' },
-  { q: 'Que obliga a hacer un nivel sensitivo en el paciente crítico débil?', options: ['Repetir la escala en 24 horas', 'Solicitar un electromiograma', 'Ampliar la analítica ionica', 'Una resonancia medular urgente'], correct: 3, explanation: 'Junto con la afectación de esfínteres, obliga a descartar una compresión medular, que es una urgencia con ventana terapéutica y que no pertenece en absoluto a este cuadro.', dificultad: 'dificil' },
+  { q: 'Que obliga a hacer un nivel sensitivo en el paciente crítico débil?', options: ['Repetir la escala en 24 horas', 'Solicitar un electromiograma', 'Ampliar la analítica iónica', 'Una resonancia medular urgente'], correct: 3, explanation: 'Junto con la afectación de esfínteres, obliga a descartar una compresión medular, que es una urgencia con ventana terapéutica y que no pertenece en absoluto a este cuadro.', dificultad: 'dificil' },
   { q: 'Cual es la primera analítica que hay que pedir ante una debilidad en el paciente crítico?', options: ['Los anticuerpos neuronales', 'Los iones, con fósforo y magnesio', 'La velocidad de sedimentación', 'El perfil de autoinmunidad'], correct: 1, explanation: 'La hipofosfatemia y la hipopotasemia producen debilidad grave y se corrigen en horas. Buscarlas antes de encargar un electromiograma ahorra tiempo y explica muchos casos.', dificultad: 'intermedio' },
   {
     type: 'cascade', dificultad: 'facil',
@@ -59,18 +59,18 @@ export const quiz = [
     vignette: 'Paciente con diez días de ventilación mecánica que fracasa la prueba de respiración espontánea. La radiografía de tórax es aceptable, no hay sobrecarga de volumen ni broncoespasmo, y la función cardiaca es normal. Durante la prueba presenta taquipnea progresiva y el abdomen se hunde durante la inspiración. La suma de fuerza en los miembros es de 46 sobre 60.',
     steps: [
       { q: 'Que hay que explorar a continuación?', options: ['El diafragma', 'La vía aérea alta', 'El nervio recurrente', 'La musculatura cervical'], correct: 0 },
-      { q: 'Que mide la ecografía de ese músculo?', options: ['La velocidad de conducción', 'El grosor y su engrosamiento', 'La presión transdiafragmatica', 'La distensibilidad torácica'], correct: 1 },
+      { q: 'Que mide la ecografía de ese músculo?', options: ['La velocidad de conducción', 'El grosor y su engrosamiento', 'La presión transdiafragmática', 'La distensibilidad torácica'], correct: 1 },
       { q: 'Que ajuste ventilatorio conviene?', options: ['Sedar más para que descanse', 'Aumentar el soporte al máximo', 'Permitir un esfuerzo moderado', 'Pasar a modo controlado'], correct: 2 }
     ],
     explanation: 'La respiración PARADÓJICA, con el abdomen que se hunde en inspiración en lugar de expandirse, junto con un pulmón y un corazón aceptables, apunta directamente al DIAFRAGMA. La debilidad diafragmática es más frecuente que la de los miembros y puede ir por libre, como aquí, donde la fuerza periférica es casi normal. La ecografía lo resuelve en minutos midiendo el grosor y la fracción de engrosamiento durante la inspiración. Y el ajuste ventilatorio tiene una lógica propia: el diafragma se atrofia si el respirador hace todo el trabajo, pero también se lesiona si el esfuerzo es excesivo, de modo que el objetivo es un nivel de esfuerzo INTERMEDIO. Sedar más o subir el soporte al máximo empeoraría exactamente el problema que se intenta resolver.'
   },
-  { q: 'Que politica de sedación previene la debilidad adquirida?', options: ['Sedación ligera con objetivo definido', 'Sedación profunda para evitar el dolor', 'Sedación continua sin interrupciones', 'Sedación a demanda del paciente'], correct: 0, explanation: 'Con interrupción diaria cuando proceda. Un paciente sedado no se mueve, no colabora, no se le puede explorar la fuerza y desarrolla delirium: es el motor silencioso de todo el problema.', dificultad: 'intermedio' },
+  { q: 'Que política de sedación previene la debilidad adquirida?', options: ['Sedación ligera con objetivo definido', 'Sedación profunda para evitar el dolor', 'Sedación continua sin interrupciones', 'Sedación a demanda del paciente'], correct: 0, explanation: 'Con interrupción diaria cuando proceda. Un paciente sedado no se mueve, no colabora, no se le puede explorar la fuerza y desarrolla delirium: es el motor silencioso de todo el problema.', dificultad: 'intermedio' },
   { q: 'Como deben usarse los bloqueantes neuromusculares?', options: ['De forma continua si esta ventilado', 'Como sedación complementaria', 'Solo con indicación y poco tiempo', 'En perfusión durante todo el destete'], correct: 2, explanation: 'Y hay que revisar cada día si siguen indicados, algo que se olvida con facilidad. Su acumulación es mayor en la insuficiencia renal y hepática.', dificultad: 'intermedio' },
-  { q: 'Que mostró el ensayo amplio sobre control glucémico estricto en el paciente crítico?', options: ['Que reducia la debilidad', 'Que acortaba la ventilación', 'Que no tenia ningún efecto', 'Que aumento la mortalidad'], correct: 3, explanation: 'De modo que el objetivo es evitar la hiperglucemia mantenida, no normalizar a toda costa. Es un matiz importante, porque la hiperglucemia si es un factor de riesgo.', dificultad: 'dificil' },
+  { q: 'Que mostró el ensayo amplio sobre control glucémico estricto en el paciente crítico?', options: ['Que reducía la debilidad', 'Que acortaba la ventilación', 'Que no tenia ningún efecto', 'Que aumento la mortalidad'], correct: 3, explanation: 'De modo que el objetivo es evitar la hiperglucemia mantenida, no normalizar a toda costa. Es un matiz importante, porque la hiperglucemia si es un factor de riesgo.', dificultad: 'dificil' },
   { q: 'Que efecto tiene la ventilación mecánica controlada sobre el diafragma?', options: ['Lo atrofia', 'Lo fortalece con el tiempo', 'No lo modifica', 'Lo hipertrofia por sobrecarga'], correct: 0, explanation: 'Es una paradoja útil de entender: el respirador que sustituye al diafragma también lo inactiva, y su grosor disminuye de forma medible en pocos días, más rápido que en los miembros.', dificultad: 'dificil' },
   {
     type: 'cascade', dificultad: 'intermedio',
-    vignette: 'Tercer día de ingreso de un paciente con sepsis de origen urinario. Esta profundamente sedado, sin objetivo de sedación escrito en la historia. No tiene pautada movilización de ningún tipo. Recibe cisatracurio en perfusión desde hace 48 horas, iniciado por desadaptacion al respirador que ya esta resuelta. Las glucemias rondan los 240 mg/dL.',
+    vignette: 'Tercer día de ingreso de un paciente con sepsis de origen urinario. Esta profundamente sedado, sin objetivo de sedación escrito en la historia. No tiene pautada movilización de ningún tipo. Recibe cisatracurio en perfusión desde hace 48 horas, iniciado por desadaptación al respirador que ya esta resuelta. Las glucemias rondan los 240 mg/dL.',
     steps: [
       { q: 'Cuantos factores MODIFICABLES tiene ahora mismo?', options: ['Uno', 'Dos', 'Tres', 'Cuatro'], correct: 3 },
       { q: 'Que medida tiene más respaldo para prevenir?', options: ['El aporte proteico alto', 'La movilización precoz', 'La estimulación eléctrica', 'La reposición de vitaminas'], correct: 1 },
@@ -107,7 +107,7 @@ export const flashcards = [
   { front: 'Que hacer si no colabora', back: 'Anotar que NO es valorable y repetirla. Nunca puntuar 0.' },
   { front: 'El patrón esperado', back: 'Simétrico, proximal, con hiporreflexia y RESPETANDO cara y ojos.' },
   { front: 'Ptosis u oftalmoparesia', back: 'NO es debilidad adquirida: miastenia, botulismo o lesión de tronco.' },
-  { front: 'Debilidad asimétrica', back: 'Buscar lesión focal: ictus, mielopatía, plexopatia o compresión.' },
+  { front: 'Debilidad asimétrica', back: 'Buscar lesión focal: ictus, mielopatía, plexopatía o compresión.' },
   { front: 'Nivel sensitivo o esfínteres', back: 'RESONANCIA MEDULAR urgente: compresión con ventana terapéutica.' },
   { front: 'Progresión tras salir de críticos', back: 'No encaja. La debilidad adquirida no progresa, mejora despacio.' },
   { front: 'La primera analítica', back: 'Fósforo, potasio, magnesio y calcio. Se corrigen en horas.' },
@@ -119,7 +119,7 @@ export const flashcards = [
   { front: 'Tratamiento farmacológico', back: 'NINGUNO. Solo funciona la prevención.' },
   { front: 'La medida con más respaldo', back: 'MOVILIZACIÓN PRECOZ, también en el paciente ventilado.' },
   { front: 'Cuando empezar a movilizar', back: 'El primer o segundo día. No al extubar.' },
-  { front: 'Politica de sedación', back: 'Ligera, con objetivo definido e interrupción diaria.' },
+  { front: 'Política de sedación', back: 'Ligera, con objetivo definido e interrupción diaria.' },
   { front: 'Bloqueantes neuromusculares', back: 'Solo con indicación y el menor tiempo. Revisar a diario.' },
   { front: 'Control glucémico estricto', back: 'AUMENTO la mortalidad. Evitar la hiperglucemia, sin ser estricto.' },
   { front: 'Ventilación mecánica y diafragma', back: 'La ventilación controlada lo ATROFIA en pocos días.' },
