@@ -48,6 +48,7 @@ function cite(...nums) {
   return '<sup class="cite">' + nums.map(n => '<a class="cite-link" onclick="highlightBib(' + n + ')">' + n + '</a>').join(',') + '</sup>';
 }
 
+// Definición, comprobada en la fuente el 22 dic 2026: introducción (definición literal de la prueba, la FVC y el FEV1). Sin definicionCite a propósito: las citas ya van dentro del texto.
 export const bibliografia = [
   // 1. PMC6794117. Técnica, aceptabilidad (tabla 7), suspensión de broncodilatadores (tabla 8),
   //    grados de calidad (tabla 10), contraindicaciones (tabla 3).

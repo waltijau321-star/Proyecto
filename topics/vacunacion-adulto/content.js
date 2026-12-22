@@ -40,6 +40,7 @@ function cite(...nums) {
   return '<sup class="cite">' + nums.map(n => '<a class="cite-link" onclick="highlightBib(' + n + ')">' + n + '</a>').join(',') + '</sup>';
 }
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 1 (los cuatro pasos; 19 años o más). Sin definicionCite a propósito: las citas ya van dentro del texto.
 export const bibliografia = [
   // 1. Bibliografia/ (repo), 15 p. Tabla 1 por edad (p. 2), tabla 2 por condición (p. 3), notas
   //    por vacuna (p. 4-12), apéndice de contraindicaciones y precauciones (p. 13-14), adenda (p. 15).
@@ -49,7 +50,7 @@ export const bibliografia = [
   'Sudarshan R, Sayo AR, Renner DR, de Saram S, Godbole G, Warrell C, et al. Tetanus: recognition and management. Lancet Infect Dis. 2025. doi:10.1016/S1473-3099(25)00292-0'
 ];
 
-export const definicionText = `<p style="margin:0 0 14px;">La <strong>vacunación del adulto</strong> sigue un esquema propio, distinto del infantil. El de los CDC para mayores de 19 años se lee en cuatro pasos: lo que toca <strong>por edad</strong> (tabla 1), lo que añade <strong>cada condición médica</strong> (tabla 2), las <strong>notas</strong> de cada vacuna (tipo, dosis, intervalos y situaciones especiales) y las <strong>contraindicaciones y precauciones</strong> (apéndice).${cite(1)}</p>
+export const definicionText = `<p style="margin:0 0 14px;">La <strong>vacunación del adulto</strong> sigue un esquema propio, distinto del infantil. El de los CDC para personas de 19 años o más se lee en cuatro pasos: lo que toca <strong>por edad</strong> (tabla 1), lo que añade <strong>cada condición médica</strong> (tabla 2), las <strong>notas</strong> de cada vacuna (tipo, dosis, intervalos y situaciones especiales) y las <strong>contraindicaciones y precauciones</strong> (apéndice).${cite(1)}</p>
 <p style="margin:0 0 14px;"><strong>Dos reglas atraviesan todo el esquema.</strong> Si el historial está incompleto o se desconoce, se aplican las vacunas recomendadas. Y una serie con intervalos largos entre dosis no se reinicia ni se le añaden dosis: se completa.${cite(1)}</p>
 <p style="margin:0 0 14px;"><strong>Límite de este tema.</strong> Sigue el esquema de Estados Unidos de 2025, enmendado en abril de 2026. Cada país publica el suyo, y los productos disponibles, la temporada del virus sincitial respiratorio y algunos criterios (como haber nacido en EUA antes de 1980 para la varicela) son propios de ese país. Lo que sí viaja son los principios: la evidencia de inmunidad, los intervalos mínimos, las vacunas vivas en el inmunodeprimido y la diferencia entre contraindicación y precaución. La recomendación de COVID-19 y la fórmula de la influenza cambian cada temporada: el tema enseña su estructura, no la cifra del año.${cite(1)}</p>
 <p style="margin:0;">Las fichas van en tres grupos: las vacunas que tocan por edad, las de rescate o por indicación, y las situaciones que cambian el esquema (embarazo, inmunodepresión, personal de salud, y contraindicaciones e intervalos).</p>`;

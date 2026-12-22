@@ -18,12 +18,15 @@ export const definicionText = `<p style="margin:0 0 14px;">Las enfermedades ampo
 <p style="margin:0 0 14px;">Si es <strong>intraepidérmica</strong>, el ataque va contra las desmogleínas de los desmosomas, la ampolla es <strong>flácida</strong> porque tiene un techo finisimo, se rompe enseguida y lo que se ve son EROSIONES con el signo de Nikolsky positivo: eso es el <strong>pénfigo</strong>. Si es <strong>subepidérmica</strong>, el ataque va contra las proteínas del hemidesmosoma de la unión dermoepidérmica, el techo es toda la epidermis y por eso la ampolla es <strong>tensa</strong> y aguanta: eso es el <strong>penfigoide</strong> y sus parientes.</p>
 <p style="margin:0 0 14px;">Dos ideas prácticas. La primera: la confirmación no es la histología sino la <strong>inmunofluorescencia directa</strong>, y para que sirva la biopsia tiene que tomarse de piel <strong>perilesional</strong>, no de la ampolla. La segunda: son enfermedades de perfiles muy distintos. El pénfigo afecta a adultos de mediana edad y empieza con frecuencia por la <strong>boca</strong>; el penfigoide afecta a ancianos, se asocia a enfermedad neurológica y suele tener una <strong>fase previa sin ampollas</strong> que retrasa el diagnóstico durante meses.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: introducción (autoinmunidad contra las proteínas de adhesión; ampolla intraepidérmica en el pénfigo, subepidérmica en el resto).
+export const definicionCite = [6];
 export const bibliografia = [
   'De D, Mehta H, Shah S, et al. Consensus Based Indian Guidelines for the Management of Pemphigus Vulgaris and Pemphigus Foliaceous. Indian Dermatol Online J. 2024;16(1):3-24. doi:10.4103/idoj.idoj_1059_24.',
   'Borradori L, Van Beek N, Feliciani C, et al. Updated S2K guidelines for the management of bullous pemphigoid initiated by the European Academy of Dermatology and Venereology (EADV). J Eur Acad Dermatol Venereol. 2022;36(10):1689-1704. doi:10.1111/jdv.18220.',
   'Werth VP, Murrell DF, Joly P, Ardeleanu M, Hultsch V. Bullous pemphigoid burden of disease, management and unmet therapeutic needs. J Eur Acad Dermatol Venereol. 2024;39(2):290-300. doi:10.1111/jdv.20313. (Revision financiada por Sanofi y Regeneron.)',
   'Antiga E, Bech R, Maglie R, et al. S2k guidelines on the management of paraneoplastic pemphigus/paraneoplastic autoimmune multiorgan syndrome initiated by the European Academy of Dermatology and Venereology (EADV). J Eur Acad Dermatol Venereol. 2023;37(6):1118-1134. doi:10.1111/jdv.18931.',
-  'Ocagli H, Monachesi C, Berti G, et al. Dermatitis Herpetiformis in Celiac Disease: A Systematic Review and Meta-Analysis. United European Gastroenterol J. 2026;14(6):e70259. doi:10.1002/ueg2.70259.'
+  'Ocagli H, Monachesi C, Berti G, et al. Dermatitis Herpetiformis in Celiac Disease: A Systematic Review and Meta-Analysis. United European Gastroenterol J. 2026;14(6):e70259. doi:10.1002/ueg2.70259.',
+  'Mihai S, Sitaru C. Immunopathology and molecular diagnosis of autoimmune bullous diseases. J Cell Mol Med. 2007;11(3):462-481. doi:10.1111/j.1582-4934.2007.00033.x.',
 ];
 
 export const content = {

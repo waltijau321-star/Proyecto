@@ -53,6 +53,7 @@ function cite(...nums) {
   return '<sup class="cite">' + nums.map(n => '<a class="cite-link" onclick="highlightBib(' + n + ')">' + n + '</a>').join(',') + '</sup>';
 }
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 5 y 8 (definición de caída y 30% anual en mayores de 65). Sin definicionCite a propósito: las citas ya van dentro del texto.
 export const bibliografia = [
   // 1. Bibliografia/ (repo), 37 p. Definiciones (tabla 2, p. 8), búsqueda oportunista y 3KQ (p. 9),
   //    marcha y algoritmo (figura 1, p. 10), fragilidad (p. 11), dominios de la valoración (tabla 4,

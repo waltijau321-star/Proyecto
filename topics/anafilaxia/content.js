@@ -18,6 +18,8 @@ export const definicionText = `<p style="margin:0 0 14px;">La anafilaxia es una 
 <p style="margin:0 0 14px;">El practice parameter de 2020 de la Joint Task Force on Practice Parameters se centra en lo que sigue a la adrenalina, que es donde más se equivoca la práctica habitual. Concluye que los <strong>antihistamínicos y los corticoides no son intervenciones fiables para prevenir la anafilaxia bifásica</strong>, que la <strong>adrenalina es la primera línea</strong> tanto en la reacción inicial como en la bifásica, que su administración <strong>no debe retrasarse</strong>, y que la gravedad de la reacción y la necesidad de más de una dosis de adrenalina son los marcadores que deben alargar la observación.</p>
 <p style="margin:0 0 14px;">Para dimensionarla: la prevalencia a lo largo de la vida se estima entre el <strong>1.6% y el 5.1%</strong>, con una incidencia de 42 por cada 100.000 personas y año. La muerte es rara (entre 0.47 y 0.69 por millón de personas, o un 0.25% a 0.33% de las hospitalizaciones o visitas a urgencias por anafilaxia), pero el retraso de la adrenalina se asocia a mayor mortalidad. En adultos los desencadenantes principales son los <strong>fármacos y los venenos de himenopteros</strong>; en niños y adolescentes, los alimentos y los himenopteros.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 1 y 3 (definición, criterios de 2006, sensibilidad 95% y especificidad 71%; cumplirlos no es requisito para la adrenalina).
+export const definicionCite = [1];
 export const bibliografia = [
   'Shaker MS, Wallace DV, Golden DBK, et al. Anaphylaxis: a 2020 practice parameter update, systematic review, and Grading of Recommendations, Assessment, Development and Evaluation (GRADE) analysis. J Allergy Clin Immunol. 2020;145(4):1082-1123. doi:10.1016/j.jaci.2020.01.017.',
   'Wigginton JG, Agarwal S, Bartos JA, et al. Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2025;152(suppl 2):S538-S577. doi:10.1161/CIR.0000000000001376.',
@@ -46,13 +48,13 @@ export const content = {
       { metodo: 'Perfusión de adrenalina en la refractaria (calculadora disponible)', interpretacion: 'Convierte la dosis deseada en mL/h con la preparación que describe la guía para entornos sin bomba de precisión.', cutoff: 'De 2 a 10 mcg/min, titulando por tensión, frecuencia y oxigenación' },
       { metodo: 'Tiempo de observación (calculadora disponible)', interpretacion: 'Aplica los factores de riesgo de reacción bifásica y de anafilaxia mortal que recoge la guía.', cutoff: 'Sin factores de riesgo: 1 h asintomático puede ser razonable; con ellos, hasta 6 h o ingreso' },
       { metodo: 'Tensión arterial y presión de pulso', interpretacion: 'La hipotensión define el criterio 3 y una presión de pulso amplia es factor de riesgo de reacción bifásica (odds ratio 2.11). Se vigilan de forma seriada.', cutoff: 'La presión de pulso amplia se considera marcador de gravedad' },
-      { metodo: 'Pulsioximetría y auscultación', interpretacion: 'El compromiso respiratorio es uno de los dominios de los criterios. El estridor y la disfonia avisan de edema de la vía aérea superior.', cutoff: 'Cualquier compromiso respiratorio con afectación cutánea cumple el criterio 1' }
+      { metodo: 'Pulsioximetría y auscultación', interpretacion: 'El compromiso respiratorio es uno de los dominios de los criterios. El estridor y la disfonía avisan de edema de la vía aérea superior.', cutoff: 'Cualquier compromiso respiratorio con afectación cutánea cumple el criterio 1' }
     ],
     imagen: [
       { modalidad: 'Ninguna en la fase aguda', hallazgos: 'La anafilaxia es un diagnóstico clínico y el tratamiento no espera a ninguna prueba de imagen. Pedirla en ese momento solo retrasa la adrenalina.' },
       { modalidad: 'Radiografía de tórax', hallazgos: 'Si persiste la hipoxemia tras el tratamiento, para descartar edema pulmonar, broncoaspiración o neumotórax, sobre todo si hubo reanimación.' },
       { modalidad: 'Ecografía a pie de cama', hallazgos: 'En el choque que no responde, para valorar la volemia, la función ventricular y descartar otras causas de choque. Ayuda a orientar los sueros y el soporte vasoactivo.' },
-      { modalidad: 'Laringoscopia', hallazgos: 'En el angioedema de la vía aérea con estridor o disfonia, en manos expertas y con todo preparado para asegurar la vía aérea.' }
+      { modalidad: 'Laringoscopia', hallazgos: 'En el angioedema de la vía aérea con estridor o disfonía, en manos expertas y con todo preparado para asegurar la vía aérea.' }
     ]
   },
   clasificacion: {
@@ -243,7 +245,7 @@ export const compCites = {
 export const estigmasTitulo = 'Lo que hay que buscar en el primer minuto';
 export const estigmas = [
   { nombre: 'Urticaria generalizada y edema de labios o lengua', descripcion: 'La afectación de piel y mucosas es lo más visible, pero puede faltar. Su ausencia NO descarta la anafilaxia.' },
-  { nombre: 'Estridor o disfonia', descripcion: 'Avisan de edema de la vía aérea superior. Es el síntoma que más rápido puede convertir una anafilaxia en una emergencia de vía aérea.' },
+  { nombre: 'Estridor o disfonía', descripcion: 'Avisan de edema de la vía aérea superior. Es el síntoma que más rápido puede convertir una anafilaxia en una emergencia de vía aérea.' },
   { nombre: 'Sibilancias y disnea', descripcion: 'Compromiso respiratorio bajo. Junto a la afectación cutánea basta para cumplir el criterio 1. Los antihistamínicos no lo resuelven.' },
   { nombre: 'Hipotensión, síncope o incontinencia', descripcion: 'Signos de disfunción de órgano. La hipotensión aislada tras un alérgeno CONOCIDO para ese paciente basta por si sola para el diagnóstico.' },
   { nombre: 'Presión de pulso amplia', descripcion: 'Marcador de gravedad y factor de riesgo de reacción bifásica. Conviene anotarla porque influye en el tiempo de observación.' },

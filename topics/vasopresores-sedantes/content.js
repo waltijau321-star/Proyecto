@@ -13,6 +13,8 @@ export const meta = {
 
 export const definicionText = 'Los vasopresores, inotrópicos, sedantes, analgésicos y bloqueadores neuromusculares son fármacos de uso diario en el paciente crítico, todos con ventanas terapéuticas estrechas que exigen titulación individualizada según objetivos clínicos: presión arterial media para los vasopresores, escalas validadas de sedación (RASS) y dolor (CPOT) para la analgosedación, y el tren de cuatro para la profundidad del bloqueo neuromuscular. La práctica actual prioriza la estrategia "analgesia primero" (tratar el dolor antes de escalar sedación) y prefiere agentes no benzodiacepínicos (propofol, dexmedetomidina) sobre benzodiacepinas para sedación de rutina, dado su menor asociación con delirium y tiempo prolongado de ventilación mecánica (guías PADIS 2018).';
 
+// Definición, comprobada en la fuente el 22 dic 2026: 1, p. 9, 13 y 15 (analgesia primero, escalas, no benzodiacepínicos); 2 (presión arterial media); 4, p. 2 (tren de cuatro).
+export const definicionCite = [1, 2, 4];
 export const bibliografia = [
   'Devlin JW, Skrobik Y, Gélinas C, et al. Clinical Practice Guidelines for the Prevention and Management of Pain, Agitation/Sedation, Withdrawal, and Delirium in Adult Critically Ill Patients (PADIS). Crit Care Med. 2018;46(9):e825-e873.',
   'Prescott HC, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Intensive Care Med. 2026. doi:10.1007/s00134-026-08361-1. Publicación simultánea en Crit Care Med, doi:10.1097/CCM.0000000000007075.',

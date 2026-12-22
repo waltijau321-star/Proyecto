@@ -78,7 +78,7 @@ export const meta = {
   accentDim: '#4f7291'
 };
 
-export const definicionText = 'La historia clínica es el registro ordenado y sistemático de toda la información relevante sobre la salud de un paciente, obtenida mediante el interrogatorio (anamnesis) y complementada con la exploración física. Es el instrumento diagnóstico más importante de la medicina: se estima que entre el 70 y el 90% de los diagnósticos correctos se alcanzan con una anamnesis bien dirigida, antes de cualquier estudio de laboratorio o imagen. Tiene, además, valor médico-legal y es la base de la relación médico-paciente.';
+export const definicionText = 'La historia clínica es el registro ordenado y sistemático de toda la información relevante sobre la salud de un paciente, obtenida mediante el interrogatorio (anamnesis) y complementada con la exploración física. Es el instrumento diagnóstico más importante de la medicina: en dos estudios de consulta externa, de 80 pacientes cada uno, la anamnesis bastó para llegar al diagnóstico final en el 76% y el 83%, antes de cualquier estudio de laboratorio o imagen. Tiene, además, valor médico-legal y es la base de la relación médico-paciente.';
 
 // Se quita el texto genérico del motor para "Metodología" (pensado para el abordaje diagnóstico
 // de una ENFERMEDAD: "historia clínica, laboratorio general, estudios dirigidos, métodos no
@@ -87,6 +87,8 @@ export const definicionText = 'La historia clínica es el registro ordenado y si
 // bastan como introducción visual a la sección.
 export const diagnosticoIntro = '';
 
+// Definición, comprobada en la fuente el 22 dic 2026: resúmenes: 66 de 80 pacientes (Hampton) y 61 de 80 (Peterson, 76%) con el diagnóstico final tras la anamnesis. El texto decía "entre el 70 y el 90%", sin fuente. Sin cubrir: la definición del documento y su valor médico-legal.
+export const definicionCite = [18, 19];
 export const bibliografia = [
   "Bickley LS, Szilagyi PG, Hoffman RM. Bates' Guide to Physical Examination and History Taking. 13th ed. Philadelphia: Wolters Kluwer; 2021.",
   'Argente HA, Álvarez ME. Semiología Médica: Fisiopatología, Semiotecnia y Propedéutica. 2nd ed. Buenos Aires: Editorial Médica Panamericana; 2013.',
@@ -104,7 +106,9 @@ export const bibliografia = [
   'Greinacher A, Thiele T, Warkentin TE, Weisser K, Kyrle PA, Eichinger S. Thrombotic Thrombocytopenia after ChAdOx1 nCov-19 Vaccination. N Engl J Med. 2021;384(22):2092-2101.',
   'LaDou J, Harrison RJ, eds. CURRENT Occupational and Environmental Medicine. 5th ed. New York: McGraw-Hill; 2014.',
   'Petersdorf RG, Beeson PB. Fever of unexplained origin: report on 100 cases. Medicine (Baltimore). 1961;40:1-30.',
-  'Durack DT, Street AC. Fever of unknown origin — reexamined and redefined. Curr Clin Top Infect Dis. 1991;11:35-51.'
+  'Durack DT, Street AC. Fever of unknown origin — reexamined and redefined. Curr Clin Top Infect Dis. 1991;11:35-51.',
+  'Hampton JR, Harrison MJ, Mitchell JR, Prichard JS, Seymour C. Relative contributions of history-taking, physical examination, and laboratory investigation to diagnosis and management of medical outpatients. Br Med J. 1975;2(5969):486-489. doi:10.1136/bmj.2.5969.486.',
+  'Peterson MC, Holbrook JH, Von Hales D, Smith NL, Staker LV. Contributions of the history, physical examination, and laboratory investigation in making medical diagnoses. West J Med. 1992;156(2):163-165.',
 ];
 
 // Reetiqueta TODOS los campos genéricos del motor (pensados para "enfermedad") para que

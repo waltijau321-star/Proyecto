@@ -134,6 +134,8 @@ ${figBlock('Figura 3', 'Escalonamiento terapéutico y la secuencia anabólico-an
 
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama.</strong> Las fichas de este tema son las tres formas de la enfermedad (posmenopáusica, del varón y secundaria, incluida la inducida por glucocorticoides) y tres complicaciones: la fractura por fragilidad, que es la manifestación misma de la enfermedad; las complicaciones raras del tratamiento antirresortivo (osteonecrosis mandibular y fractura femoral atípica), que se temen mucho más de lo que su frecuencia justifica; y el rebote tras suspender el denosumab, que es infrecuente pero evitable y grave.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: resumen y revisión inicial (densidad baja, microarquitectura alterada, fractura; subclínica hasta que hay fractura).
+export const definicionCite = [1];
 export const bibliografia = [
   'LeBoff MS, Greenspan SL, Insogna KL, et al. The clinician guide to prevention and treatment of osteoporosis (Bone Health and Osteoporosis Foundation). Osteoporos Int. 2022;33(10):2049-2102.',
   'Shoback D, Rosen CJ, Black DM, et al. Pharmacological management of osteoporosis in postmenopausal women: an Endocrine Society guideline update. J Clin Endocrinol Metab. 2020;105(3):587-594.',

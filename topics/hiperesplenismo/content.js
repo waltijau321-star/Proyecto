@@ -74,6 +74,8 @@ ${figBlock('Imagen 2', 'Las 4 categorías etiológicas y su mecanismo distintivo
 <p style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Fisiopatología general.</strong> El bazo normal ya actúa como un filtro fisiológico que remueve células sanguíneas senescentes o defectuosas de la circulación; en el hiperesplenismo, el agrandamiento esplénico (por cualquiera de las 4 causas descritas) aumenta desproporcionadamente la superficie de contacto y el tiempo de tránsito de las células sanguíneas normales por la pulpa esplénica, acelerando su secuestro y destrucción incluso cuando esas células son funcionalmente normales.${figBlock('Imagen 1', 'Ciclo fisiopatológico del hiperesplenismo', cicloHiperesplenismoHtml)} La médula ósea responde de forma compensadora aumentando su producción (hiperplasia), un hallazgo que distingue esta citopenia de la producida por una falla medular primaria (donde la médula está hipoplásica o infiltrada, no hiperplásica); esta distinción es clínicamente crítica porque orienta el estudio hacia la causa de la esplenomegalia en lugar de hacia un trastorno medular primario. Analogía: un bazo con hiperesplenismo funciona como un control de calidad en una fábrica que, al volverse desproporcionadamente estricto (por estar sobrecargado o alterado), empieza a rechazar productos perfectamente buenos junto con los defectuosos, mientras la línea de producción (la médula ósea) trabaja horas extra intentando compensar el rechazo excesivo.</p>
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama clínico.</strong> Espectro desde el hallazgo incidental de esplenomegalia con citopenia leve y asintomática hasta la citopenia grave sintomática (anemia sintomática, sangrado por trombocitopenia, infecciones recurrentes por leucopenia) que requiere esplenectomía; el enfoque diagnóstico completo, la clasificación por etiología, y las complicaciones tanto del síndrome como de su tratamiento definitivo se desarrollan en Diagnóstico y Complicaciones.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: introducción (resume los cuatro criterios de Dameshek de 1955) y resumen (retención y destrucción en un bazo agrandado).
+export const definicionCite = [16];
 export const bibliografia = [
   'Dameshek W. Hypersplenism. Bull N Y Acad Med. 1955;31(2):113-136.',
   'Chapman J, Goyal A, Azevedo AM. Splenomegaly. StatPearls. Treasure Island (FL): StatPearls Publishing; 2023.',
@@ -89,7 +91,8 @@ export const bibliografia = [
   'Weledji EP. Benefits and risks of splenectomy. Int J Surg. 2014;12(2):113-119.',
   'Nores M, Phillips EH, Morgenstern L, Hiatt JR. The clinical spectrum of splenic infarction. Am Surg. 1998;64(2):182-188.',
   'Renzulli P, Hostettler A, Schoepfer AM, et al. Systematic review of atraumatic splenic rupture. Br J Surg. 2009;96(10):1114-1121.',
-  'Thomsen RW, Schoonen WM, Farkas DK, et al. Risk for hospital contact with infection in patients with splenectomy: a population-based cohort study. Ann Intern Med. 2009;151(8):546-555.'
+  'Thomsen RW, Schoonen WM, Farkas DK, et al. Risk for hospital contact with infection in patients with splenectomy: a population-based cohort study. Ann Intern Med. 2009;151(8):546-555.',
+  'Lv Y, Lau WY, Li Y, et al. Hypersplenism: History and current status. Exp Ther Med. 2016;12(4):2377-2382. doi:10.3892/etm.2016.3683.',
 ];
 
 export const content = {

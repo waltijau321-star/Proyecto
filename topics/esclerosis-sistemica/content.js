@@ -46,6 +46,8 @@ export const meta = {
 export const definicionText = `<p style="margin:0 0 14px;">La <strong>esclerosis sistémica</strong> es una conectivopatía rara que une rasgos autoinmunes con manifestaciones vasculares y termina en fibrosis de la piel, de los vasos y de los órganos internos. Tiene tres sellos: la <strong>vasculopatía</strong> de pequeño vaso, los <strong>autoanticuerpos</strong> y la <strong>fibrosis</strong>. Es la enfermedad reumática con más morbilidad y mortalidad, y su pronóstico lo decide la afectación visceral (pulmón, corazón, riñón, tubo digestivo) más que la piel. Los subtipos aceptados dependen de la extensión cutánea: limitada, difusa y sin afectación de la piel.</p>
 <p style="margin:0;">El <strong>fenómeno de Raynaud</strong> es un vasoespasmo episódico de los dedos (y de los ortejos, la nariz y las orejas) ante el frío o la emoción, con al menos dos fases de color: palidez y cianosis. Afecta a 3 a 5% de la población. Es <strong>primario</strong> cuando no se encuentra ninguna enfermedad detrás, y <strong>secundario</strong> cuando la hay, sobre todo una conectivopatía: es la puerta de entrada de la esclerosis sistémica, y la capilaroscopia y los anticuerpos dicen quién la desarrollará.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: 1, p. 2 (conectivopatía rara, autoinmune, vascular y fibrosante), y 3 (los tres sellos).
+export const definicionCite = [1, 3];
 export const bibliografia = [
   'Del Galdo F, Lescoat A, Conaghan PG, Bertoldo E, Colic J, Santiago T, et al. EULAR recommendations for the treatment of systemic sclerosis: 2023 update. Ann Rheum Dis. 2025;84(1):29-40. doi:10.1136/ard-2024-226430',
   'Wigley FM, Flavahan NA. Raynaud\'s Phenomenon. N Engl J Med. 2016;375(6):556-65. doi:10.1056/NEJMra1507638',

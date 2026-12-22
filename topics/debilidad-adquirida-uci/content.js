@@ -101,7 +101,7 @@ const prevenirHtml = `
   </div>
 </div>`;
 
-export const definicionText = `<p style="margin:0 0 14px;">La debilidad adquirida en la unidad de críticos es una debilidad muscular <strong>simétrica y generalizada</strong> que aparece durante el ingreso y para la que no hay otra explicación que la propia enfermedad crítica y su tratamiento. Es la complicación neurológica más frecuente de estos pacientes y, sin embargo, la que menos se busca: se atribuye a que el paciente esta débil por haber estado ingresado, cuando en realidad es una entidad con nombre, con criterios diagnósticos y, sobre todo, con prevención.</p>
+export const definicionText = `<p style="margin:0 0 14px;">La debilidad adquirida en la unidad de críticos es una debilidad muscular <strong>simétrica y generalizada</strong> que aparece durante el ingreso y para la que no hay otra explicación que la propia enfermedad crítica y su tratamiento. Es la complicación neurológica más frecuente de estos pacientes y, sin embargo, la que menos se busca: se atribuye a que el paciente está débil por haber estado ingresado, cuando en realidad es una entidad con nombre, con criterios diagnósticos y, sobre todo, con prevención.</p>
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Primero: reconocerla.</strong></p>
 <p style="margin:0 0 12px;">Se mide con una escala de fuerza sencilla que no necesita ningún aparato pero si un paciente <strong>despierto y colaborador</strong>. Y hay un detalle de la exploración que ahorra errores: esta debilidad respeta la musculatura facial y ocular, de modo que la ptosis o la oftalmoparesia apuntan a otra cosa.</p>
@@ -118,6 +118,8 @@ ${figBlock('Figura 3', 'Lo único que funciona: movilizar, despertar, retirar', 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Lo que no hay que hacer.</strong></p>
 <p style="margin:0 0 12px;">No atribuir la debilidad a "estar flojo por el ingreso" sin explorarla. No intentar puntuar la fuerza en un paciente que no obedece órdenes, porque la escala no es aplicable. No dar por buena una debilidad <strong>asimétrica</strong>, con nivel sensitivo, con afectación de esfínteres o con oftalmoparesia, porque eso no es debilidad adquirida. No olvidar las causas tratables que la imitan: hipofosfatemia, hipopotasemia, déficit de tiamina, fármacos y una miastenia o un Guillain-Barré no diagnosticados. No mantener la sedación profunda por inercia. No prolongar el bloqueo neuromuscular más de lo indicado. No perseguir un control glucémico <strong>estricto</strong>, que aumento la mortalidad. No esperar a que el paciente este extubado para empezar a movilizarlo. No atribuir un fracaso del destete solo al pulmón sin pensar en el <strong>diafragma</strong>. Y no dar el alta de críticos como si el problema hubiera terminado.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: Vanhorebeek 2020 ("no plausible etiology other than the critical illness and its treatments"; generalizada y simétrica) y fuente 6. Sin cubrir: que sea la complicación neurológica más frecuente.
+export const definicionCite = [6, 17];
 export const bibliografia = [
   'Stevens RD, Marshall SA, Cornblath DR, et al. A framework for diagnoses of critical illness-associated weakness. Crit Care Med. 2009;37(10 Suppl):S299-S308.',
   'Fan E, Cheek F, Chlan L, et al. An official American Thoracic Society clinical practice guideline: the diagnosis of intensive care unit-acquired weakness in adults. Am J Respir Crit Care Med. 2014;190(12):1437-1446.',
@@ -134,7 +136,8 @@ export const bibliografia = [
   'Dres M, Goligher EC, Heunks LMA, Brochard LJ. Critical illness-associated diaphragm weakness. Intensive Care Med. 2017;43(10):1441-1452.',
   'Goligher EC, Dres M, Fan E, et al. Mechanical ventilation-induced diaphragm atrophy strongly impacts clinical outcomes. Am J Respir Crit Care Med. 2018;197(2):204-213.',
   'Needham DM, Davidson J, Cohen H, et al. Improving long-term outcomes after discharge from intensive care unit: report from a stakeholders conference. Crit Care Med. 2012;40(2):502-509.',
-  'Herridge MS, Tansey CM, Matte A, et al. Functional disability 5 years after acute respiratory distress syndrome. N Engl J Med. 2011;364(14):1293-1304.'
+  'Herridge MS, Tansey CM, Matte A, et al. Functional disability 5 years after acute respiratory distress syndrome. N Engl J Med. 2011;364(14):1293-1304.',
+  'Vanhorebeek I, Latronico N, Van den Berghe G. ICU-acquired weakness. Intensive Care Med. 2020;46(4):637-653. doi:10.1007/s00134-020-05944-4.',
 ];
 
 export const content = {
@@ -187,7 +190,7 @@ export const content = {
       color: '#6b2e6b',
       definicion: 'Debilidad muscular simétrica y generalizada que aparece durante el ingreso en cuidados críticos y para la que no hay otra explicación que la propia enfermedad crítica y su tratamiento.',
       fisiopatologia: 'La inflamación sistémica altera la microcirculación del nervio y del músculo, produce disfunción mitocondrial y activa las vías de degradación proteica, con pérdida acelerada de masa muscular que es máxima en la PRIMERA SEMANA. En el músculo hay además pérdida selectiva de miosina y alteración de la excitabilidad de la membrana, lo que explica que la debilidad sea desproporcionada a la atrofia visible. A eso se suma la inmovilidad, que por si sola produce atrofia rápida y pérdida de fuerza. Y hay un dato que ordena todo el manejo: la musculatura FACIAL Y OCULAR se respeta, porque esos músculos tienen una composición y un patrón de activación distintos, lo que convierte su afectación en una bandera roja.',
-      epidemiologia: 'Es la complicación neurológica más frecuente del paciente crítico. Su frecuencia aumenta de forma marcada con los días de ventilación mecánica, con la sepsis y con la disfunción multiorgánica. Y esta claramente infradiagnosticada, porque en muchos casos se atribuye simplemente a que el paciente esta débil por haber estado ingresado.',
+      epidemiologia: 'Es la complicación neurológica más frecuente del paciente crítico. Su frecuencia aumenta de forma marcada con los días de ventilación mecánica, con la sepsis y con la disfunción multiorgánica. Y esta claramente infradiagnosticada, porque en muchos casos se atribuye simplemente a que el paciente está débil por haber estado ingresado.',
       factores_riesgo: ['Sepsis y respuesta inflamatoria sistémica', 'Disfunción orgánica múltiple', 'Días de ventilación mecánica', 'Inmovilidad prolongada', 'Sedación profunda', 'Bloqueantes neuromusculares', 'Corticoides a dosis altas o prolongadas', 'Hiperglucemia mantenida', 'Nutrición insuficiente', 'Edad avanzada y fragilidad previa', 'Insuficiencia renal, que acumula fármacos', 'Estancia prolongada en críticos'],
       clinica: 'Debilidad SIMÉTRICA, generalizada y de predominio PROXIMAL, con reflejos disminuidos o abolidos, que RESPETA la musculatura facial y ocular. Se hace evidente al despertar al paciente o al intentar movilizarlo. Con frecuencia el primer indicio no es la exploración sino un FRACASO DEL DESTETE que no se explica por el pulmón.',
       criterios_dx: 'Debilidad generalizada tras el inicio de la enfermedad crítica, difusa y simétrica, con suma de fuerza por debajo de 48 en un paciente colaborador, y sin otra causa que lo explique. Ver la Figura 1 de Definición.',

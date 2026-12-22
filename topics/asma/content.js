@@ -444,7 +444,7 @@ export const estigmas = [
   { s: 'Somnolencia, confusión o agitación extrema', p: 'Riesgo vital', photo: null, desc: 'Traducen hipoxemia grave, hipercapnia y agotamiento. Junto con el tórax silente y la bradicardia definen la crisis de riesgo vital. La somnolencia en un asmático en crisis nunca se interpreta como que el paciente se ha tranquilizado.' },
   { s: 'Poliposis nasal y anosmia', p: '~7% de los asmáticos adultos', photo: null, desc: 'Orientan al fenotipo tipo 2 y a la enfermedad respiratoria exacerbada por antiinflamatorios. Buscarlos cambia el tratamiento (antileucotrieno, dupilumab, desensibilización) y evita una reacción grave por un analgésico prescrito sin preguntar.' },
   { s: 'Dermatitis atópica y rinoconjuntivitis', p: '~50% en el asma alérgica', photo: null, desc: 'La marcha atópica apoya el diagnóstico en el paciente joven y orienta hacia la inflamación tipo 2, que responde bien al corticoide inhalado y a los biológicos dirigidos a esa vía.' },
-  { s: 'Candidiasis oral y disfonia', p: '~10% con corticoide inhalado', photo: null, desc: 'Efecto local del corticoide inhalado, no de la enfermedad. Se previene con cámara espaciadora y enjuague bucal tras cada dosis. Su aparición es además una prueba indirecta de que el paciente esta usando el inhalador.' }
+  { s: 'Candidiasis oral y disfonía', p: '~10% con corticoide inhalado', photo: null, desc: 'Efecto local del corticoide inhalado, no de la enfermedad. Se previene con cámara espaciadora y enjuague bucal tras cada dosis. Su aparición es además una prueba indirecta de que el paciente esta usando el inhalador.' }
 ];
 export const biopsia = null;
 export const escalaRefs = {

@@ -64,6 +64,7 @@ function cite(...nums) {
   return '<sup class="cite">' + nums.map(n => '<a class="cite-link" onclick="highlightBib(' + n + ')">' + n + '</a>').join(',') + '</sup>';
 }
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 1, 2 y 4 (definición, Marjory Warren, estándar en agudos). Sin definicionCite a propósito: las citas ya van dentro del texto.
 export const bibliografia = [
   // 1. Bibliografia/ (repo), 15 p. (7 de artículo y 8 de suplemento). Introducción (p. 156),
   //    recomendaciones generales y cribado (p. 157), dimensiones, duración, urgencias y figura 2

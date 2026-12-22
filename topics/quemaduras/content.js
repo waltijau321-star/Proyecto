@@ -16,6 +16,8 @@ export const definicionText = `<p style="margin:0 0 14px;">La quemadura es una d
 <p style="margin:0 0 14px;">Lo que hace única a la quemadura grave es la <strong>respuesta del organismo</strong>: un choque distributivo por fuga capilar masiva en las primeras 48 horas y, después, un estado <strong>hipermetabólico</strong> que puede durar hasta <strong>36 meses</strong>, con catabolismo, resistencia a la insulina, infecciones y fallo de órganos. Por eso los objetivos han cambiado: ya no basta con sobrevivir, y la comunidad del trauma ha adoptado el lema de <strong>ninguna muerte, ninguna cicatriz, ningún dolor</strong>.</p>
 <p style="margin:0 0 14px;">Para el clínico que recibe al paciente hay tres decisiones que no pueden esperar: la <strong>vía aérea</strong> (inhalación de humo y monóxido de carbono), el <strong>volumen</strong> de líquidos, que se calcula por el peso y la superficie quemada y se ajusta a la diuresis, y el <strong>traslado</strong> a un centro de quemados. Las tres dependen de estimar bien la extensión y la profundidad, algo en lo que, según el Primer, fallan con frecuencia incluso los expertos.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 1 y 3 (mecanismos, 11 millones al año, 180.000 muertes, 90% en países de ingresos bajos y medios).
+export const definicionCite = [1];
 export const bibliografia = [
   'Jeschke MG, van Baar ME, Choudhry MA, Chung KK, Gibran NS, Logsetty S. Burn injury. Nat Rev Dis Primers. 2020;6(1):11. doi:10.1038/s41572-020-0145-5.',
   'American College of Surgeons Committee on Trauma. ATLS: Soporte Vital Avanzado en Trauma. Manual del curso para estudiantes. 10.a ed. Chicago: American College of Surgeons; 2018.'

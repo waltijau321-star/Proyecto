@@ -45,6 +45,8 @@ export const meta = {
 export const definicionText = `<p style="margin:0 0 14px;">La <strong>fibromialgia</strong> es dolor musculoesquelético generalizado y crónico acompañado de fatiga, sueño no reparador, dificultades cognitivas y otros síntomas. La EULAR la describe como una condición compleja y heterogénea con un procesamiento anormal del dolor. Afecta a cerca del 2% de la población; no tiene prueba de laboratorio ni de imagen, se reconoce con criterios basados en síntomas y puede coexistir con cualquier otra enfermedad. Su tratamiento empieza por la educación y el ejercicio.</p>
 <p style="margin:0 0 14px;">Los <strong>reumatismos de partes blandas</strong> son el dolor que nace de tendones y bolsas serosas, no de la articulación. Aquí se tratan tres: la <strong>tendinopatía</strong> en general, el <strong>síndrome doloroso del trocánter mayor</strong> (lo que antes se llamaba bursitis trocantérea) y la <strong>bursitis olecraniana séptica</strong>, que es la que obliga a decidir sobre antibióticos.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 1 y 8 (2% de la población, condición compleja y heterogénea, procesamiento anormal del dolor).
+export const definicionCite = [1];
 export const bibliografia = [
   'Macfarlane GJ, Kronisch C, Dean LE, Atzeni F, Häuser W, Fluß E, et al. EULAR revised recommendations for the management of fibromyalgia. Ann Rheum Dis. 2017;76(2):318-28. doi:10.1136/annrheumdis-2016-209724',
   'Wolfe F, Walitt B, Rasker JJ, Häuser W. Primary and Secondary Fibromyalgia Are The Same: The Universality of Polysymptomatic Distress. J Rheumatol. 2019;46(2):204-12. doi:10.3899/jrheum.180083',

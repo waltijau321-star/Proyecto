@@ -48,6 +48,8 @@ export const definicionText = `<p style="margin:0 0 14px;">La embolia grasa es u
 <p style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Fisiopatología dual.</strong>${figBlock('Imagen 1', 'Las 2 teorías fisiopatológicas complementarias', teoriasHtml)} La teoría mecánica (émbolos grasos directos) y la bioquímica (toxicidad endotelial de los ácidos grasos libres) no son excluyentes, sino complementarias: explican por qué el síndrome clínico se instaura y progresa en el curso de 24-72 horas, en lugar de manifestarse de inmediato como la embolia pulmonar trombótica.</p>
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama diagnóstico y de manejo.</strong> El diagnóstico es clínico (criterios de Gurd y Wilson, calculadora más abajo), dado que no existe una prueba confirmatoria única; el manejo es fundamentalmente de soporte, con la prevención (estabilización temprana de fracturas) como la intervención más eficaz. El desarrollo completo de las 3 manifestaciones/complicaciones por sistema se detalla en Complicaciones.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: introducción (la embolia es grasa en la microcirculación y el síndrome su manifestación sistémica: dificultad respiratoria, alteración mental y exantema).
+export const definicionCite = [2];
 export const bibliografia = [
   'Gurd AR, Wilson RI. The fat embolism syndrome. J Bone Joint Surg Br. 1974;56-B(3):408-416.',
   'Kwiatt ME, Seamon MJ. Fat embolism syndrome. Int J Crit Illn Inj Sci. 2013;3(1):64-68.',

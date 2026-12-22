@@ -97,6 +97,8 @@ export const definicionText = `<p style="margin:0 0 14px;">La transfusión de he
 <p style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Compatibilidad.</strong> Toda transfusión de eritrocitos requiere compatibilidad de grupo ABO y factor Rh (idealmente confirmada por pruebas cruzadas); el plasma y las plaquetas también consideran la compatibilidad ABO aunque con márgenes más flexibles que los eritrocitos.${figBlock('Imagen 1', 'Compatibilidad ABO donante-receptor', aboCompatHtml)} Analogía: transfundir sangre incompatible es como conectar 2 sistemas de tuberías con líquidos que reaccionan entre sí al mezclarse; el sistema ABO define cuáles combinaciones son seguras y cuáles desencadenan una reacción destructiva inmediata.</p>
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama de seguridad.</strong> Toda transfusión conlleva un riesgo, aunque bajo, de una reacción adversa, desde febril leve hasta hemolítica aguda potencialmente fatal; el reconocimiento temprano de una reacción transfusional y la distinción entre sus distintos tipos (desarrollados en Complicaciones) son esenciales dado que el manejo inicial difiere sustancialmente entre ellas.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: resumen (transfusión de sangre y de sus componentes, cada uno con su indicación).
+export const definicionCite = [16];
 export const bibliografia = [
   'Carson JL, Stanworth SJ, Dennis JA, et al. Transfusion thresholds for guiding red blood cell transfusion. Cochrane Database Syst Rev. 2021;12(12):CD002042.',
   'Hébert PC, Wells G, Blajchman MA, et al. A multicenter, randomized, controlled clinical trial of transfusion requirements in critical care (TRICC). N Engl J Med. 1999;340(6):409-417.',
@@ -112,7 +114,8 @@ export const bibliografia = [
   'Silliman CC, Fung YL, Ball JB, Khan SY. Transfusion-related acute lung injury (TRALI): current concepts and misconceptions. Blood Rev. 2009;23(6):245-255.',
   'Goel R, Tobian AAR, Shaz BH. Noninfectious transfusion-associated adverse events and their mitigation strategies. Blood. 2019;133(17):1831-1839.',
   'Panch SR, Montemayor-Garcia C, Klein HG. Hemolytic transfusion reactions. N Engl J Med. 2019;381(2):150-162.',
-  'Stroncek DF, Rebulla P. Platelets. Lancet. 2007;370(9585):427-438.'
+  'Stroncek DF, Rebulla P. Platelets. Lancet. 2007;370(9585):427-438.',
+  'Arya RC, Wander G, Gupta P. Blood component therapy: Which, when and how much. J Anaesthesiol Clin Pharmacol. 2011;27(2):278-284. doi:10.4103/0970-9185.81849.',
 ];
 
 export const content = {

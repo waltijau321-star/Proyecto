@@ -116,6 +116,8 @@ export const definicionText = `<p style="margin:0 0 14px;">Un trastorno ácido-b
 <p style="margin:0 0 14px;">La gasometría se lee siempre en el mismo orden: <strong>pH</strong>, <strong>trastorno primario</strong>, <strong>respuesta esperada</strong> (si no es la esperada, hay un trastorno mixto) y <strong>anión gap corregido por albúmina</strong>, que se calcula siempre, incluso con pH normal, porque destapa acidosis escondidas. El trastorno se diagnostica con la gasometría; la causa, con la historia.</p>
 <p style="margin:0;">El tema sigue la revisión de <strong>Berend</strong> (NEJM 2018) para la lectura, la guía francesa de <strong>acidosis metabólica</strong> (Jung 2019), el <strong>Core Curriculum de alcalosis metabólica</strong> (Do 2022) y las fuentes propias de cada causa. El sodio y el potasio están en Sodio, Potasio y Equilibrio Ácido-Base; la cetoacidosis completa, en Cetoacidosis Diabética y Estado Hiperosmolar; la ventilación, en Ventilación Mecánica e Insuficiencia Respiratoria y SDRA.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 2 y 3 (respuestas secundarias de cada trastorno primario). Sin cubrir: los plazos de horas y de 2 a 5 días.
+export const definicionCite = [1];
 export const bibliografia = [
   'Berend K. Diagnostic use of base excess in acid-base disorders. N Engl J Med. 2018;378(15):1419-1428. doi:10.1056/NEJMra1711860.',
   'Jung B, Martinez M, Claessens YE, Darmon M, Klouche K, Lautrette A, et al. Diagnosis and management of metabolic acidosis: guidelines from a French expert panel. Ann Intensive Care. 2019;9(1):92. doi:10.1186/s13613-019-0563-2.',

@@ -12,15 +12,18 @@ export const meta = {
 
 export const definicionText = `<p style="margin:0 0 14px;">La psoriasis es una enfermedad <strong>inflamatoria crónica de mecanismo inmunitario</strong> en la que el eje interleucina 23 / linfocito Th17 mantiene una activación sostenida del queratinocito. El resultado visible es la placa: eritematosa, bien delimitada y cubierta de una escama blanca-nacarada. El resultado invisible es una inflamación sistémica que se acompaña de artritis, de enfermedad cardiometabólica y de una carga psicológica que casi nunca se pregunta.</p>
 <p style="margin:0 0 14px;">Para el internista hay tres ideas que ordenan el tema. La primera es que <strong>la extensión no es la gravedad</strong>: una psoriasis del 3% de superficie corporal en las palmas, las uñas o los genitales incapacita más que una del 15% en el tronco, y por eso las guías reconocen las llamadas áreas de alto impacto. La segunda es que <strong>hay una meta numérica</strong> y no una impresión clínica: la SOLAPSO recomienda un PASI absoluto menor de 3, o una respuesta PASI90, o un PGA de 0 o 1, junto con un índice dermatológico de calidad de vida menor de 5. La tercera es que <strong>dos formas son urgencias</strong>, la eritrodérmica y la pustulosa generalizada, y en ellas no se escalona nada: se empieza por arriba.</p>
-<p style="margin:0 0 14px;">Y una advertencia sobre el alcance de la guía que se usa aquí: la SOLAPSO deja constancia expresa de que <strong>la artritis psoriásica no se formulo como pregunta clínica propia</strong>, de modo que lo que dice al respecto orienta la elección del fármaco pero no sustituye a una guía reumatológica.</p>`;
+<p style="margin:0 0 14px;">Y una advertencia sobre el alcance de la guía que se usa aquí: la SOLAPSO deja constancia expresa de que <strong>la artritis psoriásica no se formuló como pregunta clínica propia</strong>, de modo que lo que dice al respecto orienta la elección del fármaco pero no sustituye a una guía reumatológica.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: resumen (papel de la IL-17 y la IL-23; artritis, síndrome cardiometabólico y depresión).
+export const definicionCite = [7];
 export const bibliografia = [
   'Valenzuela F, Castro Ayarza JR, Kaplan D, et al. Clinical practice guideline for psoriasis management in Latin America. An Bras Dermatol. 2026;101(5):501449. doi:10.1016/j.abd.2026.501449.',
   'Masson Regnault M, Brenaut E, Marniquet ME, et al. French guidelines on systemic treatments for moderate-to-severe psoriasis in adults: Update 2025. J Eur Acad Dermatol Venereol. 2026;40(6):963-979. doi:10.1111/jdv.70263.',
   'Puig L, Carrascosa JM, Rivera R, et al. Generalized Pustular Psoriasis: Review and Consensus of the Psoriasis Group of the Spanish Academy of Dermatology and Venereology. Actas Dermosifiliogr. 2025;117(3):104544. doi:10.1016/j.ad.2025.104544.',
   'Carrascosa JM, Ubogui J, Gilaberte Y, et al. Narrowband UVB Phototherapy in Dermatology: GEF-CILAD 2026 Update. Actas Dermosifiliogr. 2026;117(8):104694. doi:10.1016/j.ad.2026.104694.',
   'Shi Y, Dai SM, Zhang Z, Gu J. Guideline for the diagnosis and treatment of psoriasis arthropathica (psoriatic arthritis) (2026 edition). Chin Med J (Engl). 2026;139(15):2216-2219. doi:10.1097/CM9.0000000000004139.',
-  'Terui T, Kobayashi S, Yamamoto T, et al. Treatment Guidance for Palmoplantar Pustulosis 2022. J Dermatol. 2026;53(7):e510-e566. doi:10.1111/1346-8138.70246.'
+  'Terui T, Kobayashi S, Yamamoto T, et al. Treatment Guidance for Palmoplantar Pustulosis 2022. J Dermatol. 2026;53(7):e510-e566. doi:10.1111/1346-8138.70246.',
+  'Griffiths CEM, Armstrong AW, Gudjonsson JE, Barker JNWN. Psoriasis. Lancet. 2021;397(10281):1301-1315. doi:10.1016/S0140-6736(20)32549-6.',
 ];
 
 export const content = {

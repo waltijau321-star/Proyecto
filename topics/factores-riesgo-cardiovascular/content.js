@@ -49,6 +49,7 @@ function cite(...nums) {
   return '<sup class="cite">' + nums.map(n => '<a class="cite-link" onclick="highlightBib(' + n + ')">' + n + '</a>').join(',') + '</sup>';
 }
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 3 y 8 (PREVENT, potenciadores de riesgo y tratamiento según el estadio). Sin definicionCite a propósito: las citas ya van dentro del texto.
 export const bibliografia = [
   // 1. Bibliografia/ (repo), 109 p. Definiciones (p. 7-8), estadios (tabla 4, p. 12), calendario de
   //    mediciones (p. 14-16), PREVENT (p. 18-19), tabla 8 (p. 19), potenciadores (tabla 9, p. 21),

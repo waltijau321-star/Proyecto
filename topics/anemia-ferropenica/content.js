@@ -72,6 +72,8 @@ export const definicionText = `<p style="margin:0 0 14px;">La anemia ferropénic
 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Koilonychia_iron_deficiency_anemia.jpg/960px-Koilonychia_iron_deficiency_anemia.jpg" alt="Coiloniquia: uñas cóncavas en forma de cuchara, una manifestación extrahematológica clásica de la ferropenia crónica." style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:var(--radius);border:1px solid var(--line);">
 <p style="font-size:10.5px;color:var(--ink-faint);text-align:center;margin:8px 0 0;">Coiloniquia (uñas en cuchara), una manifestación extrahematológica clásica de la ferropenia crónica, no siempre presente ni proporcional a la gravedad de la anemia. CHeitz, Wikimedia Commons, CC BY 2.0.</p>`)} El diagnóstico definitivo, el estudio etiológico dirigido y el manejo de cada forma se desarrollan en Diagnóstico y Complicaciones.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 1 y 3 (pérdida digestiva en el varón y la mujer posmenopáusica; puede ser la primera manifestación de un cáncer).
+export const definicionCite = [3];
 export const bibliografia = [
   'Camaschella C. Iron-Deficiency Anemia. N Engl J Med. 2015;372(19):1832-1843.',
   'DeLoughery TG. Iron Deficiency Anemia. Med Clin North Am. 2017;101(2):319-332.',

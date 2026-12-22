@@ -1082,6 +1082,19 @@ async function run() {
     assert(!fallosGrupos.length, fallosGrupos.join('; '));
   });
 
+  /* ---------------- Lugar de la cita de la definición (engine/study-view.js) ---------------- */
+  const { citaTrasPrimerParrafo } = await import('./engine/study-view.js');
+  test('cita de la definición: en un texto de varios párrafos cierra el primero, no el último', () => {
+    assertEqual(citaTrasPrimerParrafo('<p style="x">Uno.</p><p>Dos.</p>', '[1]'), '<p style="x">Uno.[1]</p><p>Dos.</p>');
+  });
+  test('cita de la definición: va antes de la figura metida en el primer párrafo', () => {
+    assertEqual(citaTrasPrimerParrafo('<p>Uno.<div>fig</div></p>', '[1]'), '<p>Uno.[1]<div>fig</div></p>');
+  });
+  test('cita de la definición: en texto plano va al final y sin cita no toca nada', () => {
+    assertEqual(citaTrasPrimerParrafo('Uno.', '[1]'), 'Uno.[1]');
+    assertEqual(citaTrasPrimerParrafo('<p>Uno.</p>', ''), '<p>Uno.</p>');
+  });
+
   /* ---------------- Trampa de foco de las capas modales (engine/study-view.js) ---------------- */
   const { capaModalSuperior, focoDelTabulador } = await import('./engine/study-view.js');
 

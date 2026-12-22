@@ -58,6 +58,8 @@ export const meta = {
 
 export const definicionText = `<p style="margin:0 0 14px;">Cinco grupos de parásitos que llegan a la consulta y a la sala. Dos protozoos intestinales: <strong>Entamoeba histolytica</strong>, que invade el colon y puede llegar al hígado (amibiasis), y <strong>Giardia</strong>, que se queda en el intestino delgado y da diarrea y malabsorción (giardiasis). Los <strong>helmintos intestinales</strong>: los geohelmintos (áscaris, tricocéfalo y uncinarias), que se adquieren del suelo contaminado con heces, y <strong>Strongyloides</strong>, que se reinfecta dentro del propio huésped y puede matar al inmunodeprimido. Y dos parasitosis de los tejidos: la <strong>cisticercosis</strong>, por la larva de Taenia solium, que en el cerebro (neurocisticercosis) es una causa mayor de convulsiones, y la <strong>triquinosis</strong>, por larvas de Trichinella en carne mal cocida, que invaden el músculo.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: 1 (amibiasis), 4, p. 10 y 11 (geohelmintos), 5 (autoinfección e hiperinfección), 6, p. 1 (convulsiones) y 7, p. 1 (carne mal cocida, músculo). La giardiasis no se cita aquí.
+export const definicionCite = [1, 4, 5, 6, 7];
 export const bibliografia = [
   'Haque R, Huston CD, Hughes M, Houpt E, Petri WA Jr. Amebiasis. N Engl J Med. 2003;348(16):1565-73. doi:10.1056/NEJMra022710',
   'Hemphill A, Muller N, Muller J. Comparative pathobiology of the intestinal protozoan parasites Giardia lamblia, Entamoeba histolytica, and Cryptosporidium parvum. Pathogens. 2019;8(3):116. doi:10.3390/pathogens8030116',

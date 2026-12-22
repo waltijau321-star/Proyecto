@@ -119,6 +119,8 @@ ${figBlock('Figura 2', 'Escalonamiento del tratamiento de la diabetes tipo 2', e
 
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama.</strong> Las complicaciones agudas son la hipoglucemia y las crisis hiperglucémicas (cetoacidosis diabética y estado hiperosmolar, con tema propio). Las crónicas son microvasculares (retinopatía, enfermedad renal diabética, neuropatía) y macrovasculares (enfermedad coronaria, cerebrovascular y arterial periférica), con el pie diabético como síndrome que combina neuropatía, isquemia e infección. La diabetes gestacional es una situación especial con criterios y objetivos propios. Todas se desarrollan en Complicaciones.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: ADA 2010, p. S62 (hiperglucemia por defecto de la secreción, de la acción o de ambas; daño de ojos, riñón, nervios y vasos), y fuente 1, p. 33 (grupo de trastornos con hiperglucemia).
+export const definicionCite = [1, 26];
 export const bibliografia = [
   'American Diabetes Association Professional Practice Committee for Diabetes. Standards of Care in Diabetes 2026. Diabetes Care. 2026;49(Suppl 1).',
   'Davies MJ, Aroda VR, Collins BS, et al. Management of hyperglycaemia in type 2 diabetes, 2022. A consensus report by the American Diabetes Association and the European Association for the Study of Diabetes. Diabetes Care. 2022;45(11):2753-2786.',
@@ -144,7 +146,8 @@ export const bibliografia = [
   'HAPO Study Cooperative Research Group. Hyperglycemia and adverse pregnancy outcomes (HAPO). N Engl J Med. 2008;358(19):1991-2002.',
   'Ndumele CE, Rangaswami J, Chow SL, et al. Cardiovascular-kidney-metabolic health: a presidential advisory from the American Heart Association. Circulation. 2023;148(20):1606-1635.',
   'International Hypoglycaemia Study Group. Glucose concentrations of less than 3.0 mmol/L (54 mg/dL) should be reported in clinical trials: a joint position statement. Diabetes Care. 2017;40(1):155-157.',
-  'Lincoff AM, Brown-Frandsen K, Colhoun HM, et al. Semaglutide and cardiovascular outcomes in obesity without diabetes (SELECT). N Engl J Med. 2023;389(24):2221-2232.'
+  'Lincoff AM, Brown-Frandsen K, Colhoun HM, et al. Semaglutide and cardiovascular outcomes in obesity without diabetes (SELECT). N Engl J Med. 2023;389(24):2221-2232.',
+  'American Diabetes Association. Diagnosis and classification of diabetes mellitus. Diabetes Care. 2010;33(Suppl 1):S62-S69. doi:10.2337/dc10-S062.',
 ];
 
 export const content = {

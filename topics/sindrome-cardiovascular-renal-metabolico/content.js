@@ -152,6 +152,7 @@ ${figBlock('Figura 1', 'Estadios 0 a 4 del síndrome cardiovascular-renal-metab�
 
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama.</strong> Las fichas de este tema son los <strong>cinco estadios</strong>, cada uno con lo que lo define, cómo se detecta y qué se hace, más una ficha transversal sobre los fármacos que actúan en los tres ejes. El detalle de cada enfermedad no se repite aquí: la obesidad está en su tema, y la diabetes, la hipertensión y la dislipidemia en los suyos. Este tema es el mapa que los conecta.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: 20, p. 9 (definición y guía de 2026), y 1 (definición de la AHA de 2023). Sin definicionCite a propósito: las citas ya van dentro del texto.
 export const bibliografia = [
   'Ndumele CE, Rangaswami J, Chow SL, et al. Cardiovascular-kidney-metabolic health: a presidential advisory from the American Heart Association. Circulation. 2023;148(20):1606-1635.',
   'Ndumele CE, Neeland IJ, Tuttle KR, et al. A synopsis of the evidence for the science and clinical management of cardiovascular-kidney-metabolic (CKM) syndrome: a scientific statement from the American Heart Association. Circulation. 2023;148(20):1636-1664.',

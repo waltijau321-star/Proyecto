@@ -78,7 +78,7 @@ const ejeCalcioHtml = `
   </div>
 </div>`;
 
-export const definicionText = `<p style="margin:0 0 14px;">El calcio del plasma se mantiene dentro de un margen estrechisimo porque de el dependen la excitabilidad de la membrana, la contracción muscular y la coagulación. Tres órganos y dos hormonas sostienen ese equilibrio, y casi todas las enfermedades del tema se entienden como el fallo de una pieza concreta del circuito. La buena noticia es que <strong>dos determinaciones, calcio y PTH, resuelven la mayor parte del diagnóstico</strong>, siempre que se sepan leer juntas.</p>
+export const definicionText = `<p style="margin:0 0 14px;">El calcio del plasma se mantiene dentro de un margen estrechísimo porque de él dependen la excitabilidad de la membrana, la contracción muscular y la coagulación. Tres órganos y dos hormonas sostienen ese equilibrio, y casi todas las enfermedades del tema se entienden como el fallo de una pieza concreta del circuito. La buena noticia es que <strong>dos determinaciones, calcio y PTH, resuelven la mayor parte del diagnóstico</strong>, siempre que se sepan leer juntas.</p>
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">El circuito y el mapa que lo resume.</strong></p>
 ${figBlock('Figura 1', 'Eje calcio-PTH-vitamina D y el mapa de PTH frente a calcio', ejeCalcioHtml)}
@@ -102,6 +102,8 @@ ${figBlock('Figura 1', 'Eje calcio-PTH-vitamina D y el mapa de PTH frente a calc
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Lo que no hay que hacer.</strong></p>
 <p style="margin:0 0 12px;">No interpretar una calcemia sin corregirla por la albúmina. No operar una hipercalcemia sin haber medido la <strong>calciuria</strong>, porque la hipercalcemia hipocalciúrica familiar se opera sin beneficio. No dar calcio intravenoso en la hipercalcemia por malignidad sin hidratar antes. No usar diuréticos de asa como tratamiento de rutina de la hipercalcemia: solo tienen sentido si hay sobrecarga de volumen. No perseguir una PTH normal en la enfermedad renal crónica avanzada, donde cierto grado de elevación es adaptativo. Y no olvidar el magnesio ante una hipocalcemia que no responde.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: resumen (la PTH y la 1,25-dihidroxivitamina D regulan el calcio ionizado).
+export const definicionCite = [20];
 export const bibliografia = [
   'Bilezikian JP, Khan AA, Silverberg SJ, et al. Evaluation and management of primary hyperparathyroidism: summary statement and guidelines from the Fifth International Workshop. J Bone Miner Res. 2022;37(11):2293-2314.',
   'Bilezikian JP, Bandeira L, Khan A, Cusano NE. Hyperparathyroidism. Lancet. 2018;391(10116):168-178.',
@@ -121,7 +123,8 @@ export const bibliografia = [
   'Witteveen JE, van Thiel S, Romijn JA, Hamdy NA. Hungry bone syndrome: still a challenge in the post-operative management of primary hyperparathyroidism. Eur J Endocrinol. 2013;168(3):R45-R53.',
   'Holick MF. Vitamin D deficiency. N Engl J Med. 2007;357(3):266-281.',
   'Demay MB, Pittas AG, Bikle DD, et al. Vitamin D for the prevention of disease: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab. 2024;109(8):1907-1947.',
-  'Wilhelm SM, Wang TS, Ruan DT, et al. The American Association of Endocrine Surgeons guidelines for definitive management of primary hyperparathyroidism. JAMA Surg. 2016;151(10):959-968.'
+  'Wilhelm SM, Wang TS, Ruan DT, et al. The American Association of Endocrine Surgeons guidelines for definitive management of primary hyperparathyroidism. JAMA Surg. 2016;151(10):959-968.',
+  'Peacock M. Calcium metabolism in health and disease. Clin J Am Soc Nephrol. 2010;5(Suppl 1):S23-S30. doi:10.2215/CJN.05910809.',
 ];
 
 export const content = {

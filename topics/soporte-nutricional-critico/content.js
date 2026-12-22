@@ -130,6 +130,8 @@ ${figBlock('Figura 3', 'Cuanta energía y cuanta proteína, por fases', cuantoHt
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Lo que no hay que hacer.</strong></p>
 <p style="margin:0 0 12px;">No dejar al paciente en dieta absoluta por pruebas que se van cancelando sin que nadie lo revise. No esperar a que haya ruidos intestinales para iniciar la nutrición enteral. No medir el residuo gástrico de rutina para decidir si se sigue alimentando. No usar la vía parenteral cuando el intestino funciona, ni iniciarla muy pronto en quien podría tolerar algo por vía enteral. No perseguir el objetivo calórico completo en las primeras 48 a 72 horas. No olvidar las <strong>calorías no nutricionales</strong> del propofol y de los sueros glucosados. No calcular con el peso real en el paciente con obesidad ni con el peso de la bascula en el que tiene edemas. No dar glucosa antes que <strong>tiamina</strong> a un paciente de riesgo. No retrasar el inicio de la nutrición esperando a normalizar el fósforo, pero tampoco empezar a ritmo completo sin haberlo mirado. Y no dar de alta sin plan nutricional a quien ha estado semanas comiendo mal.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: 1, p. 2 (desenlaces adversos y mortalidad), y 6, resumen (síndrome de realimentación).
+export const definicionCite = [1, 6];
 export const bibliografia = [
   'Cederholm T, Jensen GL, Correia MITD, et al. GLIM criteria for the diagnosis of malnutrition: a consensus report from the global clinical nutrition community. Clin Nutr. 2019;38(1):1-9.',
   'Singer P, Blaser AR, Berger MM, et al. ESPEN guideline on clinical nutrition in the intensive care unit. Clin Nutr. 2019;38(1):48-79.',

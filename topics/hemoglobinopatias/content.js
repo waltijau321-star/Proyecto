@@ -84,6 +84,8 @@ export const definicionText = `<p style="margin:0 0 14px;">Las hemoglobinopatía
 <p style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Fisiopatología general.</strong> La hemoglobina adulta normal (HbA) es un tetrámero de 2 cadenas de globina alfa y 2 cadenas de globina beta.${figBlock('Imagen 1', 'Talasemia vs. hemoglobinopatía estructural', cadenasGlobinaHtml)} En las talasemias, la producción deficiente de una cadena de globina produce un exceso relativo de la cadena complementaria (por ejemplo, exceso de cadenas alfa en la talasemia beta), que precipita dentro del eritrocito y de sus precursores, dañando la membrana celular y produciendo tanto hemólisis periférica como eritropoyesis ineficaz (destrucción de precursores dentro de la médula ósea antes de completar su maduración). En la enfermedad de células falciformes, la hemoglobina S anómala se polimeriza al desoxigenarse, distorsionando el eritrocito hacia la forma de "hoz" característica; estos eritrocitos falciformes son rígidos, se adhieren anormalmente al endotelio vascular, y ocluyen la microcirculación, produciendo tanto hemólisis crónica como los episodios de isquemia tisular (crisis vaso-oclusivas) que dominan el cuadro clínico. Analogía: en la talasemia, es como una fábrica de autos que no produce suficientes chasises de un tipo, dejando motores sin dónde montarse (las cadenas sobrantes se acumulan y dañan la línea de producción); en la enfermedad de células falciformes, los chasises se producen en cantidad normal, pero con un defecto de diseño que hace que se doblen y se atasquen en las carreteras (vasos sanguíneos) cuando les falta oxígeno.</p>
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama clínico.</strong> Espectro desde el portador asintomático (rasgo talasémico o rasgo falciforme) hasta la anemia hemolítica crónica grave dependiente de transfusión (talasemia mayor) o las crisis vaso-oclusivas dolorosas recurrentes con daño de múltiples órganos (enfermedad de células falciformes); el diagnóstico por electroforesis de hemoglobina, la clasificación por gravedad, y el manejo de cada complicación se desarrollan en Diagnóstico y Complicaciones.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: Galanello 2010 (síntesis reducida o ausente de la cadena beta, HbS-beta talasemia) y fuente 4, resumen (falciforme). La talasemia alfa no se cita.
+export const definicionCite = [4, 16];
 export const bibliografia = [
   'Taher AT, Musallam KM, Cappellini MD. Thalassaemia. N Engl J Med. 2021;384(8):727-743.',
   'Origa R. β-Thalassemia. Genet Med. 2017;19(6):609-619.',
@@ -99,7 +101,8 @@ export const bibliografia = [
   'Cappellini MD, Cohen A, Porter J, et al. Guidelines for the Management of Transfusion Dependent Thalassaemia (TDT). Thalassaemia International Federation. 2014.',
   'Rees DC, Williams TN, Gladwin MT. Sickle-cell disease. Lancet. 2010;376(9757):2018-2031.',
   'Naik RP, Haywood C Jr. Sickle cell trait diagnosis: clinical and social implications. Hematology Am Soc Hematol Educ Program. 2015;2015:160-167.',
-  'Kavanagh PL, Fasipe TA, Wun T. Sickle Cell Disease: A Review. JAMA. 2022;328(1):57-68.'
+  'Kavanagh PL, Fasipe TA, Wun T. Sickle Cell Disease: A Review. JAMA. 2022;328(1):57-68.',
+  'Galanello R, Origa R. Beta-thalassemia. Orphanet J Rare Dis. 2010;5:11. doi:10.1186/1750-1172-5-11.',
 ];
 
 export const content = {

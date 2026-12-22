@@ -45,6 +45,8 @@ export const definicionText = `<p style="margin:0 0 14px;">Los síndromes mielod
 <p style="margin:10px 0 0;font-size:13.5px;color:var(--ink-dim);">Analogía: imagina una fábrica que contrata y pone a trabajar a muchísimos empleados (médula hipercelular, mucha producción iniciada), pero por una falla en el control de calidad de la línea de ensamblaje, la mayoría de los productos se descarta antes de salir de la planta (apoptosis intramedular). El resultado es una bodega de despacho casi vacía (citopenias en sangre periférica) pese a que adentro la fábrica luce llena de actividad. Por eso un hemograma con pocas células no siempre significa poca producción: en el SMD, significa mala calidad de lo que se produce.</p>`)}</p>
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama clínico.</strong> El espectro va desde el hallazgo incidental de citopenia(s) asintomática(s) en una biometría hemática de rutina hasta fatiga/disnea por anemia, infecciones recurrentes por neutropenia (cuantitativa y cualitativa), y sangrado/equimosis por trombocitopenia. Ningún síntoma aislado es específico: el diagnóstico definitivo, el manejo específico de cada subtipo y de sus complicaciones se desarrollan en Diagnóstico y Complicaciones.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: resúmenes: Garcia-Manero 2023 (grupo heterogéneo, citopenias, riesgo de leucemia, displasia en la médula) y 3 (IPSS-R).
+export const definicionCite = [3, 17];
 export const bibliografia = [
   'Khoury JD, Solary E, Abla O, et al. The 5th edition of the World Health Organization Classification of Haematolymphoid Tumours: Myeloid and Histiocytic/Dendritic Neoplasms. Leukemia. 2022;36(7):1703-1719.',
   'Arber DA, Orazi A, Hasserjian RP, et al. International Consensus Classification of Myeloid Neoplasms and Acute Leukemias: integrating morphologic, clinical, and genomic data. Blood. 2022;140(11):1200-1228.',
@@ -61,7 +63,8 @@ export const bibliografia = [
   'Angelucci E, Li J, Greenberg P, et al. Iron Chelation in Transfusion-Dependent Patients With Low- to Intermediate-1-Risk Myelodysplastic Syndromes: A Randomized Trial. Ann Intern Med. 2020;172(8):513-522.',
   'Cheson BD, Greenberg PL, Bennett JM, et al. Clinical application and proposal for modification of the International Working Group (IWG) response criteria in myelodysplasia. Blood. 2006;108(2):419-425.',
   'de Witte T, Bowen D, Robin M, et al. Allogeneic hematopoietic stem cell transplantation for MDS and CMML: recommendations from an international expert panel. Blood. 2017;129(13):1753-1762.',
-  'Freifeld AG, Bow EJ, Sepkowitz KA, et al. Clinical practice guideline for the use of antimicrobial agents in neutropenic patients with cancer: 2010 update by the Infectious Diseases Society of America. Clin Infect Dis. 2011;52(4):e56-e93.'
+  'Freifeld AG, Bow EJ, Sepkowitz KA, et al. Clinical practice guideline for the use of antimicrobial agents in neutropenic patients with cancer: 2010 update by the Infectious Diseases Society of America. Clin Infect Dis. 2011;52(4):e56-e93.',
+  'Garcia-Manero G. Myelodysplastic syndromes: 2023 update on diagnosis, risk-stratification, and management. Am J Hematol. 2023;98(8):1307-1325. doi:10.1002/ajh.26984.',
 ];
 
 // Reproduce el marcado de .modal-figure (mismo helper que ECV/miocardiopatías) para insertar

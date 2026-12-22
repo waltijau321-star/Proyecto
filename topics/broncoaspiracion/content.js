@@ -18,6 +18,8 @@ export const definicionText = `<p style="margin:0 0 14px;">La aspiración es la 
 <p style="margin:0 0 14px;">Marik señalaba cuatro errores frecuentes: no distinguir la neumonitis de la neumonía, considerar infecciosa toda complicación de la aspiración, no reconocer el espectro real de gérmenes, y creer que la aspiración tiene que ser <strong>presenciada</strong> para diagnosticarla. La consecuencia práctica de los dos primeros es la más visible: antibióticos a pacientes con una quemadura química que no los necesitan, y que seleccionan gérmenes resistentes.</p>
 <p style="margin:0 0 14px;">Para dimensionarla: entre el <strong>5% y el 15%</strong> de las neumonías comunitarias son por aspiración, y es la causa de muerte más frecuente en los pacientes con disfagia neurológica. La neumonitis aparece en alrededor del <strong>10%</strong> de los ingresados por sobredosis y en 1 de cada 3.000 anestesias, donde explica entre el 10% y el 30% de las muertes atribuibles a la anestesia. Este tema se centra en el paciente agudo y crítico; la neumonía comunitaria y nosocomial en general se tratan en el tema de Neumonía.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 1 (definición y las dos entidades: neumonitis química y neumonía infecciosa).
+export const definicionCite = [1];
 export const bibliografia = [
   'Marik PE. Aspiration pneumonitis and aspiration pneumonia. N Engl J Med. 2001;344(9):665-671.',
   'Metlay JP, Waterer GW, Long AC, et al. Diagnosis and treatment of adults with community-acquired pneumonia: an official ATS/IDSA clinical practice guideline. Am J Respir Crit Care Med. 2019;200(7):e45-e67.',

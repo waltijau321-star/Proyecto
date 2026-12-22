@@ -39,6 +39,8 @@ export const meta = {
 export const definicionText = `<p style="margin:0 0 14px;">Las <strong>infecciones de transmisión sexual</strong> (ITS) son las que se adquieren por contacto sexual. Este tema se centra en las dos que nombra el temario: la <strong>sífilis</strong>, una enfermedad sistémica por <em>Treponema pallidum</em> que se trata según su etapa, y la <strong>uretritis</strong>, con sus causas principales (<em>Neisseria gonorrhoeae</em>, <em>Chlamydia trachomatis</em> y <em>Mycoplasma genitalium</em>) y su equivalente en la mujer, la cervicitis.</p>
 <p style="margin:0 0 14px;">Muchas ITS no dan síntomas, así que el <strong>cribado</strong> encuentra la mayoría. Cada diagnóstico obliga a buscar las demás (VIH, sífilis, clamidia y gonorrea), a tratar a las <strong>parejas</strong> de los últimos meses y a volver a analizar a los 3 meses, porque la reinfección es frecuente. La penicilina sigue siendo el tratamiento de la sífilis en todas sus etapas, y la ceftriaxona el de la gonorrea.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 41 y 62 (sífilis por etapas; uretritis y sus causas).
+export const definicionCite = [1];
 export const bibliografia = [
   'Workowski KA, Bachmann LH, Chan PA, Johnston CM, Muzny CA, Park I, et al. Sexually Transmitted Infections Treatment Guidelines, 2021. MMWR Recomm Rep. 2021;70(4):1-187. doi:10.15585/mmwr.rr7004a1',
   'Bachmann LH, Barbee LA, Chan P, Reno H, Workowski KA, Hoover K, et al. CDC Clinical Guidelines on the Use of Doxycycline Postexposure Prophylaxis for Bacterial Sexually Transmitted Infection Prevention, United States, 2024. MMWR Recomm Rep. 2024;73(2):1-8. doi:10.15585/mmwr.rr7302a1'

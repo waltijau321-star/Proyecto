@@ -104,7 +104,7 @@ export const flashcards = [
   { front: 'La constante que más discrimina y menos se mide', back: 'La FRECUENCIA RESPIRATORIA. Hay que contarla, no estimarla.' },
   { front: 'Cuando baja el umbral de radiografía', back: 'Anciano, inmunodeprimido, EPOC o insuficiencia cardiaca, y signos de alarma.' },
   { front: 'Neumonía en el anciano', back: 'La fiebre y la taquipnea pueden FALTAR: puede presentarse como confusión o caídas.' },
-  { front: 'Signos de alarma en la tos', back: 'Hemoptisis, pérdida de peso, disnea, disfonia y cambio del patrón en un fumador.' },
+  { front: 'Signos de alarma en la tos', back: 'Hemoptisis, pérdida de peso, disnea, disfonía y cambio del patrón en un fumador.' },
   { front: 'Tos subaguda: causa más frecuente', back: 'Postinfecciosa. Pero es la franja en la que hay que pensar en TOS FERINA.' },
   { front: 'Tos ferina en el adulto', back: 'Tos persistente, seca, nocturna y SIN fiebre. Rara vez el cuadro clásico del niño.' },
   { front: 'Datos que más apoyan la tos ferina', back: 'Vómito postusigeno y gallo inspiratorio. La ausencia de paroxismos la hace improbable.' },

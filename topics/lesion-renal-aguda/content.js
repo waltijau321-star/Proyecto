@@ -142,6 +142,8 @@ ${figBlock('Figura 3', 'Depuración extrarrenal: cuando no se discute y cuando s
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Lo que no hay que hacer.</strong></p>
 <p style="margin:0 0 12px;">No esperar a que suba la creatinina para actuar, porque llega tarde. No dejar de medir la <strong>diuresis</strong>, que es el criterio que avisa antes y el que peor se registra. No olvidar la <strong>ecografía</strong>: la obstrucción es lo que más rápido se resuelve y lo que más se pasa por alto. No dar por descartada la obstrucción porque el paciente orine, porque puede ser parcial. No interpretar la excreción fraccional de sodio en un paciente con diuréticos. No seguir dando volumen a quien ya no responde, porque la sobrecarga empeora el riñón. No mantener los <strong>nefrotóxicos</strong> ni dejar sin ajustar los fármacos a la función renal. No pautar dopamina a dosis baja ni diuréticos para "proteger" el riñón, porque no funcionan. No iniciar la depuración por sistema en quien no cumple indicación. Y no dar de alta sin plan: una lesión renal aguda multiplica el riesgo de enfermedad renal crónica y casi nunca se sigue después.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 11 y 17 (creatinina o diuresis; síndrome; susceptibilidad más exposición).
+export const definicionCite = [1];
 export const bibliografia = [
   'Kidney Disease: Improving Global Outcomes (KDIGO) Acute Kidney Injury Work Group. KDIGO clinical practice guideline for acute kidney injury. Kidney Int Suppl. 2012;2(1):1-138.',
   'Kidney Disease: Improving Global Outcomes (KDIGO). Clinical practice guideline for the evaluation and management of acute kidney injury and acute kidney disease. Borrador en revision publica; 2026.',

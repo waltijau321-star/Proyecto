@@ -277,6 +277,8 @@ ${figBlock('Figura 4', 'Los parámetros del ventilador de un vistazo', parametro
 </div>
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama.</strong> El beneficio de la ventilación depende de aplicarla de forma protectora y por el menor tiempo posible: sus complicaciones (lesión pulmonar inducida por el ventilador, neumonía asociada a la ventilación, asincronías, debilidad y disfunción diafragmática, y repercusión hemodinámica) son en gran parte prevenibles y se desarrollan en Complicaciones.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: Walter 2018 (tubo frente a mascarilla, insuficiencia hipoxémica e hipercápnica, trabajo respiratorio, protección de la vía aérea, presión positiva) y fuente 1, p. 1 (no invasiva).
+export const definicionCite = [1, 21];
 export const bibliografia = [
   'Rochwerg B, Brochard L, Elliott MW, et al. Official ERS/ATS clinical practice guidelines: noninvasive ventilation for acute respiratory failure. Eur Respir J. 2017;50(2):1602426.',
   'Schmidt GA, Girard TD, Kress JP, et al. Official Executive Summary of an American Thoracic Society/American College of Chest Physicians Clinical Practice Guideline: Liberation from Mechanical Ventilation in Critically Ill Adults. Am J Respir Crit Care Med. 2017;195(1):115-119.',
@@ -297,7 +299,8 @@ export const bibliografia = [
   'Ouellette DR, Patel S, Girard TD, et al. Liberation from Mechanical Ventilation in Critically Ill Adults: An Official ACCP/ATS Clinical Practice Guideline: Inspiratory Pressure Augmentation During SBT, Protocols Minimizing Sedation, and Noninvasive Ventilation Immediately After Extubation. Chest. 2017;151(1):166-180.',
   'Brower RG, Lanken PN, MacIntyre N, et al. Higher versus lower positive end-expiratory pressures in patients with the acute respiratory distress syndrome (ALVEOLI). N Engl J Med. 2004;351(4):327-336.',
   'Goligher EC, Dres M, Fan E, et al. Mechanical ventilation-induced diaphragm atrophy strongly impacts clinical outcomes. Am J Respir Crit Care Med. 2018;197(2):204-213.',
-  'Mojoli F, Bouhemad B, Mongodi S, Lichtenstein D. Lung ultrasound for critically ill patients. Am J Respir Crit Care Med. 2019;199(6):701-714.'
+  'Mojoli F, Bouhemad B, Mongodi S, Lichtenstein D. Lung ultrasound for critically ill patients. Am J Respir Crit Care Med. 2019;199(6):701-714.',
+  'Walter JM, Corbridge TC, Singer BD. Invasive Mechanical Ventilation. South Med J. 2018;111(12):746-753. doi:10.14423/SMJ.0000000000000905.',
 ];
 
 export const content = {

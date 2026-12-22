@@ -118,7 +118,7 @@ const htgHtml = `
   <div style="flex:1 1 100%;color:var(--ink-dim);text-align:center;">En la pancreatitis aguda por hipertrigliceridemia: ayuno, insulina intravenosa con glucosa y, si es grave o no desciende, plasmaféresis.</div>
 </div>`;
 
-export const definicionText = `<p style="margin:0 0 14px;">Las dislipidemias son alteraciones de las concentraciones de lípidos y lipoproteinas en sangre que aumentan el riesgo de enfermedad cardiovascular ateroesclerótica (ECV) y, en la hipertrigliceridemia grave, de pancreatitis aguda. El colesterol LDL (cLDL) y, en general, todas las lipoproteinas que contienen apolipoproteína B (LDL, VLDL, IDL, remanentes y Lp(a)) son causa directa de aterosclerosis.</p>
+export const definicionText = `<p style="margin:0 0 14px;">Las dislipidemias son alteraciones de las concentraciones de lípidos y lipoproteínas en sangre que aumentan el riesgo de enfermedad cardiovascular ateroesclerótica (ECV) y, en la hipertrigliceridemia grave, de pancreatitis aguda. El colesterol LDL (cLDL) y, en general, todas las lipoproteínas que contienen apolipoproteína B (LDL, VLDL, IDL, remanentes y Lp(a)) son causa directa de aterosclerosis.</p>
 <p style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">La relación con el riesgo es log-lineal y acumulativa.</strong>${figBlock('Figura 1', 'Colesterol LDL, riesgo y carga de colesterol', cldlRiesgoHtml)} El riesgo depende del nivel de cLDL y del tiempo de exposición; mantenerlo bajo desde edades tempranas es lo que más previene la aterosclerosis.</p>
 <p style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">El perfil lipídico y sus derivados.</strong> Un perfil completo incluye colesterol total, HDL, LDL y triglicéridos. El cLDL se calcula con las fórmulas de Martin-Hopkins o Sampson-NIH (la de Friedewald no es valida con triglicéridos mayores de 400 mg/dL) o se mide de forma directa. El colesterol no-HDL (colesterol total menos HDL) y la ApoB reflejan mejor la carga aterogénica cuando hay triglicéridos altos, diabetes u obesidad. La Lp(a) debe medirse al menos una vez en la vida a todo adulto. La muestra no necesita ser en ayuno salvo triglicéridos muy elevados.</p>
 <div style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">El espectro.</strong>
@@ -132,6 +132,8 @@ export const definicionText = `<p style="margin:0 0 14px;">Las dislipidemias son
 </div>
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama.</strong> La dislipidemia esta infradiagnosticada e infratratada: solo una minoría de los pacientes de alto o muy alto riesgo alcanza el objetivo de cLDL. El tratamiento (estilo de vida más estatinas y, si hace falta, ezetimiba, ácido bempedoico, inhibidores de PCSK9 o inclisiran) reduce los eventos de forma proporcional al descenso del cLDL. Las complicaciones (ECV ateroesclerótica, pancreatitis por hipertrigliceridemia e intolerancia a las estatinas) se desarrollan en Complicaciones.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 14 y 24 (las lipoproteínas con apoB son causales; riesgo de pancreatitis en la hipertrigliceridemia grave).
+export const definicionCite = [1];
 export const bibliografia = [
   'Blumenthal RS, Morris PB, Gaudino M, et al. 2026 ACC/AHA/AACVPR/ABC/ACPM/ADA/AGS/APhA/ASPC/NLA/PCNA Guideline on the Management of Dyslipidemia. J Am Coll Cardiol. 2026;87(19):2624-2757.',
   'Siegel PM, Katzmann JL, Weinmann-Menke J, et al. A practical guide to the management of dyslipidaemia. Clin Res Cardiol. 2026;115(2):185-197.',

@@ -20,6 +20,8 @@ export const definicionText = 'La valoración preoperatoria es la evaluación m�
 
 export const diagnosticoIntro = '';
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 5 y 6 (estimar, reducir y comunicar el riesgo). Que el error más común sea pedir estudios de más es criterio del autor.
+export const definicionCite = [1];
 export const bibliografia = [
   'Thompson A, Fleischmann KE, Smilowitz NR, et al. 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery. Circulation. 2024;150(19):e351-e442.',
   'Douketis JD, Spyropoulos AC, Murad MH, et al. Perioperative Management of Antithrombotic Therapy: An American College of Chest Physicians Clinical Practice Guideline. Chest. 2022;162(5):e207-e243.',

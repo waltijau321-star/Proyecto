@@ -66,6 +66,8 @@ export const definicionText = `<p style="margin:0 0 14px;">Las anemias megalobl�
 <img src="https://upload.wikimedia.org/wikipedia/commons/3/37/Image_of_the_tongue_in_a_B12-deficient_patient_without_a_history_of_gastrectomy.webp" alt="Glositis atrófica en un paciente con deficiencia de vitamina B12: eritema y depapilación de la superficie lingual." style="width:100%;max-width:340px;display:block;margin:0 auto;border-radius:var(--radius);border:1px solid var(--line);">
 <p style="font-size:10.5px;color:var(--ink-faint);text-align:center;margin:8px 0 0;">Eritema y depapilación de la lengua en un paciente con deficiencia de B12, la "lengua de Hunter" clásica. Kim J, Kim MJ, Kho HS, Wikimedia Commons, CC BY 4.0.</p>`)} El diagnóstico definitivo, el estudio etiológico dirigido y el manejo de cada forma se desarrollan en Diagnóstico y Complicaciones.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: resúmenes: 8 (casi siempre déficit de B12 o folato) y 16 (macroovalocitos y neutrófilos hipersegmentados). Sin cubrir: el defecto de síntesis de ADN y la eritropoyesis ineficaz.
+export const definicionCite = [8, 16];
 export const bibliografia = [
   'Green R, Allen LH, Bjørke-Monsen AL, et al. Vitamin B12 deficiency. Nat Rev Dis Primers. 2017;3:17040.',
   'Stabler SP. Vitamin B12 Deficiency. N Engl J Med. 2013;368(2):149-160.',

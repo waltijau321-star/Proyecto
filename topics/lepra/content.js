@@ -55,6 +55,8 @@ export const meta = {
 
 export const definicionText = `<p style="margin:0 0 14px;">La <strong>lepra</strong>, o enfermedad de Hansen, es una infección crónica por <strong>Mycobacterium leprae</strong> (y, con menos frecuencia, M. lepromatosis) que afecta sobre todo la piel y los nervios periféricos. El daño de los nervios causa la pérdida sensitiva y motora, las deformidades y la discapacidad, y con ellas el estigma. La enfermedad es un espectro que depende de la respuesta inmunitaria: en un extremo, la forma <strong>tuberculoide</strong>, con inmunidad celular fuerte, pocas lesiones y pocos bacilos; en el otro, la <strong>lepromatosa</strong>, sin inmunidad celular eficaz, con lesiones difusas y muchos bacilos. Para tratar, la OMS la reduce a dos grupos, <strong>paucibacilar</strong> y <strong>multibacilar</strong>, que reciben los mismos tres fármacos durante 6 o 12 meses. Las <strong>reacciones leprosas</strong>, episodios inflamatorios agudos antes, durante o después del tratamiento, son la causa principal del daño neural.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: 1, p. 13 y 15 (piel y nervios, estigma, dos grupos, tres fármacos, 6 o 12 meses), y 3 (espectro inmunitario, M. lepromatosis y reacciones).
+export const definicionCite = [1, 3];
 export const bibliografia = [
   'World Health Organization, Regional Office for South-East Asia. Guidelines for the diagnosis, treatment and prevention of leprosy. New Delhi: WHO SEARO; 2018. ISBN 978-92-9022-638-3',
   'Chen KH, Lin CY, Su SB, Chen KT. Leprosy: a review of epidemiology, clinical diagnosis, and management. J Trop Med. 2022;2022:8652062. doi:10.1155/2022/8652062',

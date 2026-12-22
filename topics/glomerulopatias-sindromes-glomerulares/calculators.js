@@ -215,10 +215,10 @@ export const calculators = [
 
   {
     key: 'proteinuria-umbral', title: 'Proteinuria: el método y el umbral', accent: '#4a6b7a',
-    subtitle: 'Corrige por como se recogio antes de interpretar',
+    subtitle: 'Corrige por como se recogió antes de interpretar',
     incompleteMsg: 'Elige el método de recogida e indica la cifra.',
     fields: [
-      { name: 'metodo', id: 'gl-pu-me', type: 'select', label: 'Como se recogio', options: [
+      { name: 'metodo', id: 'gl-pu-me', type: 'select', label: 'Como se recogió', options: [
         { value: '', label: 'Elegir...' },
         { value: 'orina24', label: 'Orina de 24 horas' },
         { value: 'intencionada', label: 'Cociente en aliquota de una recogida intencionada de 12 a 24 horas' },

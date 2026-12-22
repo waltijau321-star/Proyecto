@@ -13,6 +13,8 @@ export const meta = {
 
 export const definicionText = 'La sepsis es una disfunción orgánica potencialmente mortal causada por una respuesta desregulada del huésped a la infección (definición Sepsis-3). Operacionalmente se identifica por un incremento agudo ≥2 puntos en la escala SOFA respecto al basal en el contexto de infección sospechada o confirmada. El choque séptico es un subconjunto de sepsis con anormalidades circulatorias, celulares y metabólicas profundas, definido por la necesidad de vasopresores para mantener una PAM ≥65 mmHg y un lactato sérico >2 mmol/L pese a una reanimación con volumen adecuada; esta combinación conlleva una mortalidad hospitalaria superior al 40%. La SSC 2026 añade un lenguaje de probabilidad diagnóstica que atraviesa toda la guía (sepsis definida, probable, posible e improbable) y que no es retórico: de él depende con qué urgencia se administra el antibiótico.';
 
+// Definición, comprobada en la fuente el 22 dic 2026: 1, p. 1 y 4 (Sepsis-3 y choque séptico), y 2, p. 11 y 12 (niveles de probabilidad).
+export const definicionCite = [1, 2];
 export const bibliografia = [
   'Singer M, Deutschman CS, Seymour CW, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA. 2016;315(8):801-810.',
   'Prescott HC, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Intensive Care Med. 2026. doi:10.1007/s00134-026-08361-1. Publicación simultánea en Crit Care Med, doi:10.1097/CCM.0000000000007075.',

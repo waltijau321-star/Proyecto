@@ -28,6 +28,8 @@ export const definicionText = `Alteración de la estructura o de la función ren
 
 El diagnóstico se sostiene en <strong>dos ejes que hay que medir siempre juntos</strong>: el filtrado glomerular estimado (eje G) y la albuminuria (eje A). Medir solo el filtrado deja fuera a los pacientes con riñones que aún filtran bien pero ya pierden albúmina, que son precisamente los que más se benefician del tratamiento precoz. La guía de 2024 insiste en ello: la albuminuria es el factor que más mueve el pronóstico dentro de cada categoría de filtrado.`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 11 y 22 (definición con más de 3 meses y clasificación por filtrado y albuminuria).
+export const definicionCite = [1];
 export const bibliografia = [
   'Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4S):S117-S314.',
   'Kidney Disease: Improving Global Outcomes (KDIGO) Blood Pressure Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in Chronic Kidney Disease. Kidney Int. 2021;99(3S):S1-S87.',

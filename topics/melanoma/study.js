@@ -86,7 +86,7 @@ export const quiz = [
 ];
 
 export const flashcards = [
-  { front: 'La medida de la que sale todo', back: 'El índice de Breslow: grosor máximo vertical en milimetros. De el salen margen, centinela, categoría T, estudio de extensión, adyuvancia y pronóstico.' },
+  { front: 'La medida de la que sale todo', back: 'El índice de Breslow: grosor máximo vertical en milímetros. De el salen margen, centinela, categoría T, estudio de extensión, adyuvancia y pronóstico.' },
   { front: 'Las dos variables de la categoría T', back: 'Grosor de Breslow y ULCERACIÓN. Nada más. El índice mitótico y el nivel de Clark quedaron fuera de la octava edición.' },
   { front: 'T1a frente a T1b', back: 'T1a: menos de 0,8 mm SIN ulceración. T1b: de 0,8 a 1,0 mm con ulceración o sin ella, y también menos de 0,8 mm si esta ulcerado.' },
   { front: 'Los cortes de grosor de la T', back: 'T1 hasta 1,0 mm; T2 de 1,0 a 2,0; T3 de 2,0 a 4,0; T4 más de 4,0. Sufijo a sin ulceración, b con ulceración.' },

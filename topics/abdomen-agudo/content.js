@@ -18,6 +18,8 @@ export const definicionText = `<p style="margin:0 0 14px;">El dolor abdominal ag
 <p style="margin:0 0 14px;">En 1921 Zachary Cope escribió su tratado sobre el diagnóstico precoz del abdomen agudo porque demasiados pacientes sufrian un retraso en el diagnóstico y el tratamiento. Un siglo después, la revisión de Rogers y Kirton de 2024 constata que, pese a la ecografía, la tomografía y la resonancia, <strong>los errores y los retrasos siguen ocurriendo</strong>, y los atribuye a cuatro puntos: la analgesia que se retrasa sin motivo, el uso de la imagen, la consulta quirúrgica tardía y los <strong>sesgos cognitivos</strong>.</p>
 <p style="margin:0 0 14px;">Hoy el primero en ver al paciente casi nunca es un cirujano: es el médico de urgencias, el de atención primaria o el internista. Ese primer clínico decide la analgesia, la imagen y el momento de llamar al cirujano, y de esas tres decisiones depende buena parte del resultado. Este tema esta escrito para ese clínico.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 1 (5 a 10% de las visitas; obstrucción, hemorragia, isquemia, perforación; cirugía urgente como factor de riesgo) y p. 3 ("Most causes of abdominal pain are benign, but several are time-sensitive").
+export const definicionCite = [1];
 export const bibliografia = [
   'Rogers SO Jr, Kirton OC. Acute Abdomen in the Modern Era. N Engl J Med. 2024;391(1):60-67. doi:10.1056/NEJMra2304821.',
   'Yokoe M, Hata J, Takada T, et al. Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholecystitis. J Hepatobiliary Pancreat Sci. 2018;25(1):41-54.',

@@ -186,9 +186,17 @@ function buildDefinicion() {
   // sola fuente no hay duda posible; con varias y sin declarar, se deja el hueco.
   const cita = TOPIC.definicionCite || (BIB.length === 1 ? [1] : null);
   return section('definicion', '01', defLabel, null, `
-    <div class="card"><div style="font-size:15.5px; color:var(--ink); line-height:1.6;">${txt}${citeHTML(cita)}</div></div>
+    <div class="card"><div style="font-size:15.5px; color:var(--ink); line-height:1.6;">${citaTrasPrimerParrafo(txt, citeHTML(cita))}</div></div>
     ${epidemiologiaHTML(D.epidemiologia)}${fisiopatologiaHTML(D.fisiopatologia, D.definicion && D.definicion.elementos)}
     ${figuraHTML(TOPIC.figurasDefinicion)}`);
+}
+
+/* La cita respalda la definicion, que es el primer parrafo. Pegada al final de un texto de varios
+   parrafos caia sola en su linea y parecia sostener el ultimo, que nadie habia comprobado. */
+export function citaTrasPrimerParrafo(txt, cita) {
+  if (!cita || !/^\s*<p[\s>]/.test(txt)) return txt + cita;
+  const fin = txt.search(/<\/p>|<(?:div|figure|ul|ol|table|svg)[\s>]/);
+  return fin < 0 ? txt + cita : txt.slice(0, fin) + cita + txt.slice(fin);
 }
 
 /* ---------------- Bloques opcionales del tema (plegados) ----------------

@@ -167,7 +167,7 @@ const ehhHtml = `
   <div style="color:var(--ink-dim);margin-top:5px;">El EHH aparece sobre todo en el anciano con DM2 y acceso limitado al agua, y casi siempre hay un <strong>precipitante</strong> (infección, infarto, ictus, fármacos): no tratarlo condena el tratamiento al fracaso y explica buena parte de la mortalidad, que es del 5 al 20%.</div>
 </div>`;
 
-export const definicionText = `<p style="margin:0 0 14px;">La cetoacidosis diabética (CAD) y el estado hiperosmolar hiperglucémico (EHH) son las dos descompensaciones hiperglucémicas agudas de la diabetes y son urgencias vitales. Las dos nacen del mismo mecanismo (falta insulina y sobran hormonas contrarreguladoras) y se diferencian solo por <strong>cuanta insulina queda</strong>: la suficiente para frenar la lipolisis, o no.</p>
+export const definicionText = `<p style="margin:0 0 14px;">La cetoacidosis diabética (CAD) y el estado hiperosmolar hiperglucémico (EHH) son las dos descompensaciones hiperglucémicas agudas de la diabetes y son urgencias vitales. Las dos nacen del mismo mecanismo (falta insulina y sobran hormonas contrarreguladoras) y se diferencian solo por <strong>cuánta insulina queda</strong>: la suficiente para frenar la lipolisis, o no.</p>
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Una sola fisiopatología con dos salidas.</strong></p>
 ${figBlock('Figura 1', 'Por que una cetoacidosis y por que un estado hiperosmolar', fisiopatoHtml)}
@@ -178,7 +178,7 @@ ${figBlock('Figura 1', 'Por que una cetoacidosis y por que un estado hiperosmola
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Los criterios, y como han cambiado.</strong></p>
 ${figBlock('Figura 2', 'Criterios diagnósticos y gravedad de la CAD y del EHH', criteriosHtml)}
-<p style="margin:0 0 12px;">El consenso ADA/EASD de 2024 sobre crisis hiperglucémicas actualizo la declaración clásica de la ADA de 2009 en cinco puntos que conviene tener claros: baja el umbral de glucosa de la CAD a <strong>200 mg/dL</strong> (y reconoce de forma explícita la cetoacidosis euglucémica), adopta el <strong>beta-hidroxibutirato</strong> (3.0 mmol/L o mayor) como criterio de cetosis preferido sobre la cetonuria, gradúa la gravedad de la CAD <strong>solo por el pH y el bicarbonato</strong>, baja el umbral de osmolalidad efectiva del EHH a <strong>300 mOsm/kg</strong>, y prefiere los <strong>cristaloides balanceados</strong> al salino 0.9%. En la práctica conviven los dos juegos de criterios, así que el tema presenta ambos.</p>
+<p style="margin:0 0 12px;">El consenso ADA/EASD de 2024 sobre crisis hiperglucémicas actualizó la declaración clásica de la ADA de 2009 en cinco puntos que conviene tener claros: baja el umbral de glucosa de la CAD a <strong>200 mg/dL</strong> (y reconoce de forma explícita la cetoacidosis euglucémica), adopta el <strong>beta-hidroxibutirato</strong> (3.0 mmol/L o mayor) como criterio de cetosis preferido sobre la cetonuria, gradúa la gravedad de la CAD <strong>solo por el pH y el bicarbonato</strong>, baja el umbral de osmolalidad efectiva del EHH a <strong>300 mOsm/kg</strong>, y prefiere los <strong>cristaloides balanceados</strong> al salino 0.9%. En la práctica conviven los dos juegos de criterios, así que el tema presenta ambos.</p>
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Cuatro trampas de laboratorio que hay que anticipar.</strong></p>
 <ul style="margin:0 0 12px;padding-left:20px;color:var(--ink);font-size:14.5px;line-height:1.7;">
@@ -190,6 +190,8 @@ ${figBlock('Figura 2', 'Criterios diagnósticos y gravedad de la CAD y del EHH',
 
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama.</strong> El tratamiento son cuatro medidas en paralelo (líquidos, potasio, insulina y el precipitante), con el bicarbonato casi siempre fuera de la ecuación. La mortalidad de la CAD es menor del 1% en centros con experiencia, pero la del EHH llega del 5 al 20%, y en ambos casos lo que mata suele ser el precipitante o una complicación evitable del tratamiento. Las tres presentaciones (CAD, EHH y cetoacidosis euglucémica) y las complicaciones se desarrollan en Presentaciones y complicaciones. El diagnóstico, las metas y las complicaciones crónicas están en el tema de Diabetes Mellitus.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 1 y 5 (déficit de insulina y hormonas contrarreguladoras; insulina residual que frena la cetosis en el EHH).
+export const definicionCite = [1];
 export const bibliografia = [
   'Umpierrez GE, Davis GM, ElSayed NA, et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report by the American Diabetes Association and the European Association for the Study of Diabetes. Diabetes Care. 2024;47(8):1257-1275.',
   'Kitabchi AE, Umpierrez GE, Miles JM, Fisher JN. Hyperglycemic crises in adult patients with diabetes. Diabetes Care. 2009;32(7):1335-1343.',

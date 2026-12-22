@@ -119,6 +119,8 @@ ${figBlock('Figura 2', 'Coma mixedematoso: los cinco carriles del tratamiento', 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Lo que no hay que hacer.</strong></p>
 <p style="margin:0 0 12px;">No dar ácido acetilsalicílico como antipirético en la tormenta. No dar yodo antes que la tionamida. No recalentar de forma activa al paciente con coma mixedematoso. No dar levotiroxina antes que el glucocorticoide. No sedar sin necesidad a un hipotiroideo grave. Y no esperar al perfil tiroideo para empezar en ninguno de los dos.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: resúmenes: 3 (tormenta, precipitantes, mortalidad cercana a 11%), 11 (mixedema y sus precipitantes) y 12 (mortalidad de 36,4%).
+export const definicionCite = [3, 11, 12];
 export const bibliografia = [
   'Burch HB, Wartofsky L. Life-threatening thyrotoxicosis: thyroid storm. Endocrinol Metab Clin North Am. 1993;22(2):263-277.',
   'Ross DS, Burch HB, Cooper DS, et al. 2016 American Thyroid Association guidelines for diagnosis and management of hyperthyroidism and other causes of thyrotoxicosis. Thyroid. 2016;26(10):1343-1421.',

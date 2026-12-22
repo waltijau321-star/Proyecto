@@ -75,7 +75,7 @@ export const calculators = [
       { name: 'spo2', id: 'ba-rx-sp', type: 'number', step: '1', required: false, label: 'Saturación de oxígeno (%, opcional)', placeholder: 'ej. 97', row: 'r2' },
       { name: 'focal', id: 'ba-rx-fo', type: 'checkbox', label: 'Auscultación FOCAL: crepitantes o soplo localizados', row: 'r3' },
       { name: 'riesgo', id: 'ba-rx-ri', type: 'checkbox', label: 'Edad avanzada, inmunodepresión, EPOC o insuficiencia cardiaca', row: 'r3' },
-      { name: 'alarma', id: 'ba-rx-al', type: 'checkbox', label: 'Signos de alarma: hemoptisis, pérdida de peso, disnea progresiva o disfonia' },
+      { name: 'alarma', id: 'ba-rx-al', type: 'checkbox', label: 'Signos de alarma: hemoptisis, pérdida de peso, disnea progresiva o disfonía' },
       { type: 'note', text: 'La frecuencia respiratoria es el dato que mejor discrimina y a la vez el que menos se mide: hay que contarla, no estimarla. En el anciano la fiebre y la taquipnea pueden faltar por completo y la neumonía puede presentarse solo como confusión o caídas, de modo que su ausencia no tranquiliza igual que en un adulto joven.' }
     ],
     compute(v) {
@@ -197,7 +197,7 @@ export const calculators = [
         { v: 'normal', t: 'Hecha y normal' },
         { v: 'alterada', t: 'Hecha y con hallazgos' }
       ] },
-      { name: 'alarma', id: 'ba-tc-al', type: 'checkbox', label: 'Signos de alarma: hemoptisis, pérdida de peso, disnea progresiva o disfonia', row: 'r2' },
+      { name: 'alarma', id: 'ba-tc-al', type: 'checkbox', label: 'Signos de alarma: hemoptisis, pérdida de peso, disnea progresiva o disfonía', row: 'r2' },
       { name: 'tratada', id: 'ba-tc-tr', type: 'checkbox', label: 'Ya se han probado las tres causas principales sin éxito', row: 'r2' },
       { type: 'note', text: 'La tos por inhibidor de la enzima convertidora puede empezar meses después de iniciar el fármaco y tarda en desaparecer HASTA 4 SEMANAS O MÁS tras retirarlo. Darla por descartada antes de ese plazo es un error frecuente que lleva a estudios innecesarios. Y las tres causas principales COEXISTEN a menudo, por lo que una respuesta parcial no descarta ninguna.' }
     ],
@@ -224,7 +224,7 @@ export const calculators = [
         s += `<strong>Tos CRÓNICA (${r.semanas} semanas).</strong> `;
       }
       if (r.alarma) {
-        s += '<br><strong style="color:#8c3a34;">Hay signos de ALARMA, y eso cambia el orden.</strong> Antes de nada, estudio dirigido: radiografía de tórax y, si es normal y la sospecha persiste, tomografía. Ante disfonia, visualizar la laringe. El cambio del patrón de tos en un fumador es la presentación más fácil de pasar por alto del cáncer de pulmón.';
+        s += '<br><strong style="color:#8c3a34;">Hay signos de ALARMA, y eso cambia el orden.</strong> Antes de nada, estudio dirigido: radiografía de tórax y, si es normal y la sospecha persiste, tomografía. Ante disfonía, visualizar la laringe. El cambio del patrón de tos en un fumador es la presentación más fácil de pasar por alto del cáncer de pulmón.';
       }
       if (r.pasos.length) {
         s += `<br><strong style="color:#3d5a73;">Antes de ningún otro estudio, faltan estos pasos:</strong><br>${r.pasos.map((x, i) => `&nbsp;${i + 1}. ${x}`).join('<br>')}`;

@@ -31,6 +31,8 @@ export const definicionText = `Tres ejes que comparten una misma lógica de trab
 
 Por eso los tres se abordan igual: primero se clasifica (con qué tonicidad, con qué volemia, con qué respuesta esperada) y solo después se trata. Saltarse ese paso es el origen de los dos errores que más daño hacen en esta área: <strong>corregir un sodio demasiado deprisa</strong> y <strong>tratar un potasio alto sin mirar el electrocardiograma</strong>.`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: 2, p. 1 y 2 (la concentración depende del agua y de la tonicidad), y 1, p. 1. Sin cubrir: el potasio y el pH.
+export const definicionCite = [1, 2];
 export const bibliografia = [
   'Spasovski G, Vanholder R, Allolio B, et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia. Nephrol Dial Transplant. 2014;29(Suppl 2):i1-i39.',
   'Sterns RH. Disorders of plasma sodium: causes, consequences, and correction. N Engl J Med. 2015;372(1):55-65.',

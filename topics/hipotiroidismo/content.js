@@ -135,7 +135,7 @@ const subclinicoHtml = `
   </div>
 </div>`;
 
-export const definicionText = `<p style="margin:0 0 14px;">El hipotiroidismo es el <strong>déficit de hormona tiroidea en los tejidos</strong>. Es el trastorno endocrino más frecuente después de la diabetes y su gracia clínica es doble: por un lado sus síntomas son tan inespecíficos que se le atribuyen molestias que no son suyas, y por otro se diagnostica con una sola prueba barata y se trata con una sola pastilla barata. Casi todo el arte del tema esta en decidir <strong>a quien tratar</strong> y en no confundir un patrón analítico raro con una enfermedad rara.</p>
+export const definicionText = `<p style="margin:0 0 14px;">El hipotiroidismo es el <strong>déficit de hormona tiroidea en los tejidos</strong>. Es el trastorno endocrino más frecuente después de la diabetes y su gracia clínica es doble: por un lado sus síntomas son tan inespecíficos que se le atribuyen molestias que no son suyas, y por otro se diagnostica con una sola prueba barata y se trata con una sola pastilla barata. Casi todo el arte del tema está en decidir <strong>a quién tratar</strong> y en no confundir un patrón analítico raro con una enfermedad rara.</p>
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Como funciona el eje y por que la TSH lo resume todo.</strong></p>
 ${figBlock('Figura 1', 'Eje hipotálamo-hipófisis-tiroides y los seis patrones del perfil', ejeHtml)}
@@ -162,6 +162,8 @@ ${figBlock('Figura 2', 'Hipotiroidismo subclínico: a quien se trata y a quien s
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Lo que no hay que hacer.</strong></p>
 <p style="margin:0 0 12px;">No se usan combinaciones de T4 con T3 ni extractos de tiroides desecada de forma rutinaria: no han demostrado superioridad y aportan picos de T3 no fisiológicos. No se trata a un paciente crítico por un patrón de <strong>síndrome del enfermo eutiroideo</strong>, que es una adaptación y no una enfermedad tiroidea. No se pide gammagrafía para diagnosticar un hipotiroidismo. Y no se persigue "suprimir" la TSH salvo en el seguimiento del carcinoma diferenciado de tiroides, que es otro tema.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: introducción (déficit de hormona tiroidea, síntomas inespecíficos). Sin cubrir: que sea el trastorno endocrino más frecuente después de la diabetes.
+export const definicionCite = [3];
 export const bibliografia = [
   'Jonklaas J, Bianco AC, Bauer AJ, et al. Guidelines for the treatment of hypothyroidism: prepared by the American Thyroid Association task force on thyroid hormone replacement. Thyroid. 2014;24(12):1670-1751.',
   'Garber JR, Cobin RH, Gharib H, et al. Clinical practice guidelines for hypothyroidism in adults: cosponsored by the American Association of Clinical Endocrinologists and the American Thyroid Association. Thyroid. 2012;22(12):1200-1235.',

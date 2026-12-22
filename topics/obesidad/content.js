@@ -110,6 +110,8 @@ ${figBlock('Figura 2', 'Escalonamiento del tratamiento y pérdida de peso espera
 
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama.</strong> Este tema cubre la obesidad como enfermedad: sus formas (común poligénica, monogénica y sindrómica, y secundaria), su tratamiento, y las complicaciones que le son propias (apnea del sueño e hipoventilación, enfermedad hepática esteatósica metabólica, complicaciones mecánicas, reproductivas y oncológicas, y las del propio tratamiento). Las complicaciones cardiometabólicas (diabetes, hipertensión, dislipidemia, enfermedad renal y cardiovascular) no se repiten aquí: se desarrollan en el tema del <strong>síndrome cardiovascular-renal-metabólico</strong>, que es el marco que las une.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: resumen (proceso crónico, recidivante y progresivo; susceptibilidad genética y exceso de grasa).
+export const definicionCite = [23];
 export const bibliografia = [
   'Rubino F, Cummings DE, Eckel RH, et al. Definition and diagnostic criteria of clinical obesity: a Lancet Diabetes and Endocrinology Commission. Lancet Diabetes Endocrinol. 2025;13(3):221-262.',
   'Sharma AM, Kushner RF. A proposed clinical staging system for obesity. Int J Obes (Lond). 2009;33(3):289-295.',
@@ -132,7 +134,8 @@ export const bibliografia = [
   'Patel SR. Obstructive sleep apnea. Ann Intern Med. 2019;171(11):ITC81-ITC96.',
   'Lauby-Secretan B, Scoccianti C, Loomis D, et al. Body fatness and cancer: viewpoint of the IARC Working Group. N Engl J Med. 2016;375(8):794-798.',
   'Mechanick JI, Apovian C, Brethauer S, et al. Clinical practice guidelines for the perioperative nutrition, metabolic, and nonsurgical support of patients undergoing bariatric procedures. Surg Obes Relat Dis. 2020;16(2):175-247.',
-  'Sjostrom L, Narbro K, Sjostrom CD, et al. Effects of bariatric surgery on mortality in Swedish obese subjects. N Engl J Med. 2007;357(8):741-752.'
+  'Sjostrom L, Narbro K, Sjostrom CD, et al. Effects of bariatric surgery on mortality in Swedish obese subjects. N Engl J Med. 2007;357(8):741-752.',
+  'Bray GA, Kim KK, Wilding JPH; World Obesity Federation. Obesity: a chronic relapsing progressive disease process. A position statement of the World Obesity Federation. Obes Rev. 2017;18(7):715-723. doi:10.1111/obr.12551.',
 ];
 
 export const content = {

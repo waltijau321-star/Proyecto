@@ -15,6 +15,8 @@ export const definicionText = `<p style="margin:0 0 14px;">La urticaria es una e
 <p style="margin:0 0 14px;">Para el internista hay tres ideas que ordenan el tema. La primera es que <strong>el reloj clasifica</strong>: menos de seis semanas es urticaria aguda y seis semanas o más es crónica, y esa frontera cambia por completo el estudio y el pronóstico. La segunda es que <strong>el estudio de la urticaria crónica es muy corto</strong>: hemograma con fórmula y velocidad de sedimentación o proteína C reactiva, y poco más; la batería amplia de pruebas que se pide por costumbre no encuentra nada y retrasa el tratamiento. La tercera es que <strong>hay un algoritmo y conviene respetarlo</strong>: antihistamínico de segunda generación a dosis estándar, subir hasta cuadruplicar la dosis, y después omalizumab.</p>
 <p style="margin:0 0 14px;">Y una advertencia que vale por todo el tema: si el habón <strong>dura más de 24 horas</strong> en el mismo sitio, si <strong>duele</strong> más que pica, o si al desaparecer <strong>deja púrpura o pigmentación</strong>, eso ya no es una urticaria común y hay que biopsiar buscando vasculitis urticarial.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: resumen (mediada por el mastocito, aparición rápida de habones, angioedema o ambos).
+export const definicionCite = [1];
 export const bibliografia = [
   'Zuberbier T, Abdul Latiff AH, Bernstein JA, et al. The International Guideline for the Definition, Classification, Diagnosis and Management of Urticaria. Allergy. 2026;81(8):2582-2632. doi:10.1111/all.70210.',
   'Maurer M, Magerl M, Betschel S, et al. The international WAO/EAACI guideline for the management of hereditary angioedema - The 2021 revision and update. World Allergy Organ J. 2022;15(3):100627. doi:10.1016/j.waojou.2022.100627.',
@@ -153,7 +155,7 @@ export const content = {
       tx_medico: 'Lo primero es asegurar la VÍA AÉREA si hay afectación de lengua o laringe. Después, separar los dos mecanismos: histaminérgico o por bradicinina. Y RETIRAR el inhibidor de la enzima convertidora si lo toma, sin reintroducirlo nunca.',
       tx_farmacologico: 'Histaminérgico: el mismo algoritmo de la urticaria, y adrenalina intramuscular si hay anafilaxia. Por bradicinina: NO responde a antihistamínicos, corticoides ni adrenalina; se emplean el concentrado de inhibidor de C1, el antagonista del receptor de bradicinina y los inhibidores de calicreina, según disponibilidad.',
       tx_intervencionista: 'Intubación o vía aérea quirúrgica si hay compromiso laríngeo. Conviene anticiparse: la vía aérea se asegura ANTES de que el edema la haga imposible.',
-      criterios_uci: 'Afectación de lengua, suelo de boca o laringe, estridor, disfonia o dificultad para tragar saliva.',
+      criterios_uci: 'Afectación de lengua, suelo de boca o laringe, estridor, disfonía o dificultad para tragar saliva.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Observación prolongada tras un episodio con afectación de vía aérea. Revisión de toda la medicación antes del alta.',

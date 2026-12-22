@@ -155,6 +155,8 @@ ${figBlock('Figura 3', 'Reanimación: fluidos, vasoactivos, objetivos y la causa
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Lo que no hay que hacer.</strong></p>
 <p style="margin:0 0 12px;">No exigir hipotensión para diagnosticar un choque. No leer la tensión sin conocer el basal del paciente. No sedar la agitación de quien esta hipoperfundido. No usar la presión venosa central para decidir si dar volumen. No seguir dando bolos sin comprobar que el paciente responde. No retrasar la noradrenalina hasta "terminar" el volumen, ni retrasarla por no tener una vía central. No dar volumen a ciegas en el choque cardiogénico. No olvidar las causas que se resuelven con las manos: <strong>neumotórax a tensión, taponamiento y hemorragia</strong>. No conformarse con normalizar la tensión mientras el lactato no baja y el paciente no orina. Y no dar por cerrado el diagnóstico al encontrar una causa, porque los perfiles se mezclan.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: p. 1 (fallo circulatorio; la hipotensión puede ser moderada o faltar).
+export const definicionCite = [1];
 export const bibliografia = [
   'Vincent JL, De Backer D. Circulatory shock. N Engl J Med. 2013;369(18):1726-1734.',
   'Cecconi M, De Backer D, Antonelli M, et al. Consensus on circulatory shock and hemodynamic monitoring. Task force of the European Society of Intensive Care Medicine. Intensive Care Med. 2014;40(12):1795-1815.',

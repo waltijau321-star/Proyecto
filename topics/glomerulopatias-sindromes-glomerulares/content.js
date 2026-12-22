@@ -22,12 +22,15 @@ export const meta = {
 };
 
 export const definicionText = `<p style="margin:0 0 14px;">El glomérulo falla de <strong>dos maneras</strong>, y distinguirlas no necesita biopsia ni nefrólogo: se decide junto a la cama con la historia, la tensión, el sedimento y una cuantificación de proteinuria. Si el filtro <strong>gotea</strong>, el cuadro es NEFRÓTICO: proteinuria alta, hipoalbuminemia, edema y, detrás de todo eso, trombosis e infección. Si el filtro se <strong>inflama</strong>, es NEFRÍTICO: hematuria con hematíes dismórficos y cilindros, hipertensión y filtrado que cae. El síndrome, y no el nombre de la histología, es lo que fija la urgencia y las primeras decisiones.</p>
-<p style="margin:0 0 14px;">Para el internista el tema se reduce a hacer bien <strong>tres cosas</strong> y a reconocer una cuarta. Cuantificar la proteinuria con el método correcto, porque el número que se interpreta depende de como se recogio. Leer la hematuria, que es donde se separa lo glomerular de lo urológico y donde más se falla por los dos lados. Y dar el <strong>tratamiento de soporte</strong>, que funciona sin saber la histología y que la propia guía considera capaz de modular la necesidad de inmunosupresores. La cuarta es saber cual de estas presentaciones es una urgencia: la <strong>glomerulonefritis rápidamente progresiva</strong>, definida como una caída del filtrado del 50% o más en 3 meses o menos.</p>
+<p style="margin:0 0 14px;">Para el internista el tema se reduce a hacer bien <strong>tres cosas</strong> y a reconocer una cuarta. Cuantificar la proteinuria con el método correcto, porque el número que se interpreta depende de como se recogió. Leer la hematuria, que es donde se separa lo glomerular de lo urológico y donde más se falla por los dos lados. Y dar el <strong>tratamiento de soporte</strong>, que funciona sin saber la histología y que la propia guía considera capaz de modular la necesidad de inmunosupresores. La cuarta es saber cual de estas presentaciones es una urgencia: la <strong>glomerulonefritis rápidamente progresiva</strong>, definida como una caída del filtrado del 50% o más en 3 meses o menos.</p>
 <p style="margin:0 0 14px;">Dos límites, para que el tema sea útil y honesto. Lo que tiene tema propio se enlaza y no se repite: la enfermedad renal crónica y su progresión están en el módulo 89, los trastornos del sodio, el potasio y el equilibrio ácido-base en el 90, la lesión renal aguda en su tema, y los signos cutáneos que apuntan a una glomerulopatía en el módulo 81. Y el límite de la fuente: buena parte del detalle de la KDIGO 2021 esta en <strong>figuras</strong> que el texto no reproduce, de modo que el tratamiento inmunosupresor por entidad se da aquí al nivel de sus recomendaciones graduadas, sin inventar lo que la guía pone en un diagrama.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: Khanna 2011, resumen (criterios del nefrótico, con trombosis, y del nefrítico, con hematuria), y fuente 1, p. 41 y 52.
+export const definicionCite = [1, 3];
 export const bibliografia = [
   'Kidney Disease: Improving Global Outcomes (KDIGO) Glomerular Diseases Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases. Kidney Int. 2021;100(4S):S1-S276.',
-  'Barocas DA, Boorjian SA, Alvarez RD, et al. Microhematuria: AUA/SUFU Guideline. J Urol. 2020;204(4):778-786.'
+  'Barocas DA, Boorjian SA, Alvarez RD, et al. Microhematuria: AUA/SUFU Guideline. J Urol. 2020;204(4):778-786.',
+  'Khanna R. Clinical presentation & management of glomerular diseases: hematuria, nephritic & nephrotic syndrome. Mo Med. 2011;108(1):33-36.',
 ];
 
 export const content = {
@@ -113,7 +116,7 @@ export const content = {
       dx_diferencial: 'La proteinuria ortostática, en la que la primera orina de la mañana puede infraestimar especialmente. Y la proteinuria tubular de bajo peso molecular, que explica por que por debajo de 500 mg/d la proporción de albúmina deja de ser predecible.',
       tx_medico: 'Objetivos: por debajo de 0,5 g/d la pérdida de función puede evitarse en gran medida; por debajo de 1 a 1,5 g/d la progresión se enlentece. Excepción: en la enfermedad de cambios mínimos y el síndrome nefrótico corticosensible lo que define el curso es la remisión completa. Un descenso sostenido del 30% sobre el basal se acepta como subrogado de duplicar la creatinina o llegar a fallo renal.',
       seguimiento_ambulatorio: 'A DONDE LLEVA: a la ficha de tratamiento de soporte de este tema, que es como se baja; y al módulo 89 de Enfermedad renal crónica para la clasificación por albuminuria, que allí si se usa.',
-      algoritmo: ['Preguntar COMO se recogio antes de interpretar el número', 'Si fue primera orina de la mañana, contar con un 20% de infraestimación', 'Evitar el cociente en muestra aislada al azar', 'Fijar el objetivo: menos de 0,5 g/d, o menos de 1 g/d en IgA', 'Repetir con el mismo método para poder comparar']
+      algoritmo: ['Preguntar COMO se recogió antes de interpretar el número', 'Si fue primera orina de la mañana, contar con un 20% de infraestimación', 'Evitar el cociente en muestra aislada al azar', 'Fijar el objetivo: menos de 0,5 g/d, o menos de 1 g/d en IgA', 'Repetir con el mismo método para poder comparar']
     },
     {
       nombre: 'Hematuria: glomerular o urológica, y las dos cosas',
@@ -199,7 +202,7 @@ export const content = {
   seguimiento_intrahospitalario: {
     intro: 'Lo que hay que vigilar en el paciente con enfermedad glomerular, ordenado por lo que más se olvida. No son parámetros de monitorización continua, sino las comprobaciones que cambian la conducta.',
     parametros: [
-      'Preguntar COMO se recogio la orina antes de interpretar cualquier cifra de proteinuria: la primera orina de la mañana subestima la de 24 horas en torno a un 20%.',
+      'Preguntar COMO se recogió la orina antes de interpretar cualquier cifra de proteinuria: la primera orina de la mañana subestima la de 24 horas en torno a un 20%.',
       'No fiarse del filtrado estimado en el nefrótico con hipoalbuminemia: las ecuaciones basadas en creatinina pueden sobreestimar el real en un 50% o más.',
       'Mirar el sedimento con morfología eritrocitaria en TODA enfermedad glomerular, no solo al principio: la magnitud y la persistencia de la hematuria tienen valor pronóstico.',
       'Tolerar un ascenso de creatinina del 10 al 20% al iniciar IECA o ARA II, y retirar solo si sigue subiendo.',

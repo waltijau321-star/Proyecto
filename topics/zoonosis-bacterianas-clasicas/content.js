@@ -54,6 +54,8 @@ export const meta = {
 
 export const definicionText = `<p style="margin:0 0 14px;">Cuatro infecciones bacterianas clásicas que se adquieren por una exposición concreta. La <strong>brucelosis</strong> es una zoonosis por Brucella, sobre todo de cabras y ovejas, que llega por los lácteos sin pasteurizar o el contacto con animales y da fiebre recurrente con focos en huesos, corazón o sistema nervioso. La <strong>fiebre tifoidea</strong>, por Salmonella Typhi, pasa de persona a persona por agua y comida contaminadas con heces; su problema actual es la resistencia. La <strong>leptospirosis</strong> entra por la piel al contacto con agua o lodo contaminados con orina de roedores, y va del cuadro seudogripal al fallo renal, hepático y pulmonar. El <strong>tétanos</strong> lo causa la toxina de Clostridium tetani que entra por una herida: espasmos y rigidez con la conciencia conservada.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: 1, p. 2 (brucelosis), 3, p. 3 (tifoidea), 4, p. 4 (leptospirosis) y 6, p. 6 y 10 (tétanos).
+export const definicionCite = [1, 3, 4, 6];
 export const bibliografia = [
   'Qureshi KA, Parvez A, Fahmy NA, et al. Brucellosis: epidemiology, pathogenesis, diagnosis and treatment, a comprehensive review. Ann Med. 2023;55(2):2295398. doi:10.1080/07853890.2023.2295398',
   'Ariza J, Bosilkovski M, Cascio A, Colmenero JD, Corbel MJ, Falagas ME, et al. Perspectives for the treatment of brucellosis in the 21st century: the Ioannina recommendations. PLoS Med. 2007;4(12):e317. doi:10.1371/journal.pmed.0040317',

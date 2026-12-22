@@ -166,7 +166,7 @@ export const definicionText = `<p style="margin:0 0 14px;">El <strong>síndrome 
 ${figBlock('Figura 1', 'Del insulto a la disfunción: la cascada y el segundo golpe', cascadaHtml)}
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Segundo: como se mide.</strong></p>
-<p style="margin:0 0 12px;">La escala SOFA se actualizo en 2025 por primera vez en treinta años. <strong>SOFA-2</strong> mantiene los seis sistemas y el rango de 0 a 24, pero cambia los puntos de corte y, sobre todo, incorpora los soportes que hoy se usan de verdad: la cánula nasal de alto flujo y la ventilación no invasiva cuentan como soporte respiratorio avanzado, las dosis de vasoactivos sustituyen al esquema centrado en la dopamina, y la depuración extrarrenal puntúa el máximo.</p>
+<p style="margin:0 0 12px;">La escala SOFA se actualizó en 2025 por primera vez en treinta años. <strong>SOFA-2</strong> mantiene los seis sistemas y el rango de 0 a 24, pero cambia los puntos de corte y, sobre todo, incorpora los soportes que hoy se usan de verdad: la cánula nasal de alto flujo y la ventilación no invasiva cuentan como soporte respiratorio avanzado, las dosis de vasoactivos sustituyen al esquema centrado en la dopamina, y la depuración extrarrenal puntúa el máximo.</p>
 ${figBlock('Figura 2', 'SOFA-2: los seis sistemas y lo que cambia respecto al clásico', sofa2Html)}
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Tercero: que escala para que pregunta.</strong></p>
@@ -176,6 +176,8 @@ ${figBlock('Figura 3', 'Cribar, definir y pronosticar: tres preguntas, tres esca
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Lo que no hay que hacer.</strong></p>
 <p style="margin:0 0 12px;">No tratar el síndrome como si fuera una enfermedad: lo que se trata es la <strong>causa</strong>, y el resto es soporte. No usar qSOFA como herramienta única de cribado. No usar APACHE II para decidir sobre un paciente concreto, porque predice mortalidad de poblaciones. No quedarse con el valor aislado de un SOFA en lugar de mirar su <strong>tendencia</strong>. No olvidar que en el paciente sedado el Glasgow que se puntúa es el previo a la sedación. No dar por buena una tensión arterial correcta como prueba de que el tejido esta perfundido. No provocar el segundo golpe con volúmenes altos, sobrecarga de fluidos, sedación profunda o nefrotóxicos evitables. No retrasar el <strong>control del foco</strong>, que es lo único que detiene la cascada. Y no dejar la conversación sobre objetivos y adecuación del esfuerzo para cuando el paciente ya no pueda participar en ella.</p>`;
 
+// Definición, comprobada en la fuente el 22 dic 2026: resumen (principal causa de muerte del paciente crítico; desencadenantes diversos). Sin cubrir: la formulación con "homeostasis", que es del consenso ACCP/SCCM de 1992, no consultado.
+export const definicionCite = [17];
 export const bibliografia = [
   'Ranzani OT, Singer M, Salluh JIF, et al. Development and validation of the Sequential Organ Failure Assessment (SOFA)-2 score. JAMA. 2025;334(23):2090-2103.',
   'Prescott HC, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Intensive Care Med. 2026. doi:10.1007/s00134-026-08361-1.',
@@ -192,7 +194,8 @@ export const bibliografia = [
   'Singer M, De Santis V, Vitale D, Jeffcoate W. Multiorgan failure is an adaptive, endocrine-mediated, metabolic response to overwhelming systemic inflammation. Lancet. 2004;364(9433):545-548.',
   'Devlin JW, Skrobik Y, Gelinas C, et al. Clinical practice guidelines for the prevention and management of pain, agitation and sedation, delirium, immobility, and sleep disruption in adult patients in the ICU. Crit Care Med. 2018;46(9):e825-e873.',
   'Iwashyna TJ, Ely EW, Smith DM, Langa KM. Long-term cognitive impairment and functional disability among survivors of severe sepsis. JAMA. 2010;304(16):1787-1794.',
-  'Nates JL, Nunnally M, Kleinpell R, et al. ICU admission, discharge, and triage guidelines. Crit Care Med. 2016;44(8):1553-1602.'
+  'Nates JL, Nunnally M, Kleinpell R, et al. ICU admission, discharge, and triage guidelines. Crit Care Med. 2016;44(8):1553-1602.',
+  'Gourd NM, Nikitas N. Multiple Organ Dysfunction Syndrome. J Intensive Care Med. 2020;35(12):1564-1575. doi:10.1177/0885066619871452.',
 ];
 
 export const content = {

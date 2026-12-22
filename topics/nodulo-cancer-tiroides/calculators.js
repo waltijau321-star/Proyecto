@@ -60,7 +60,7 @@ export const calculators = [
       { name: 'calcioPeriferico', id: 'nct-tr-peri', type: 'checkbox', label: 'Calcificaciones periféricas en anillo (2)' },
       { name: 'puntiformes', id: 'nct-tr-punt', type: 'checkbox', label: 'Focos ecogénicos puntiformes o microcalcificaciones (3)' },
       { name: 'tamano', id: 'nct-tr-tam', type: 'number', step: '0.1', label: 'Diámetro máximo del nódulo (cm)', placeholder: 'ej. 1.8' },
-      { type: 'note', text: 'ANTES de aplicar el TI-RADS hay que tener una TSH: si esta SUPRIMIDA, el camino es la gammagrafía, y un nódulo caliente prácticamente nunca es maligno y NO se punciona. El TI-RADS tampoco sustituye a la valoración de las cadenas ganglionares cervicales: una adenopatía sospechosa cambia la conducta con independencia del nódulo. Y en un nódulo con crecimiento rápido, disfonia, fijación o adenopatías duras, la sospecha clínica manda sobre la puntuación.' }
+      { type: 'note', text: 'ANTES de aplicar el TI-RADS hay que tener una TSH: si esta SUPRIMIDA, el camino es la gammagrafía, y un nódulo caliente prácticamente nunca es maligno y NO se punciona. El TI-RADS tampoco sustituye a la valoración de las cadenas ganglionares cervicales: una adenopatía sospechosa cambia la conducta con independencia del nódulo. Y en un nódulo con crecimiento rápido, disfonía, fijación o adenopatías duras, la sospecha clínica manda sobre la puntuación.' }
     ],
     compute(v) {
       if (!v.composicion || !v.ecogenicidad || !v.forma || !v.margen || v.tamano == null) return null;
