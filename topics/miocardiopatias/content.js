@@ -493,7 +493,11 @@ export const compCites = {
   // por genotipo), 65 (electrocardiograma, Holter, resonancia, PET, biopsia, genetica y sintomas), 66 (tabla 26, desfibrilador), 38 (tratamiento precoz,
   // clase IIb), 41 (anticoagulacion) y 80-81 (ejercicio). El tratamiento por FEVI remite a la ESC 2021 (fuente 6). Sin cita, por ser criterio general y no
   // de esa seccion: criterios de UCI, trasplante y seguimiento hospitalario.
-  'Miocardiopatía no dilatada del ventrículo izquierdo': { definicion: [1], fisiopatologia: [1], epidemiologia: [1], clinica: [1], criterios_dx: [1], laboratorio: [1], imagen: [1], complementarios: [1], tx_medico: [1], tx_farmacologico: [1, 6], tx_intervencionista: [1], seguimiento_ambulatorio: [1], pronostico: [1] },
+  // criterios_trasplante: Arbelo 2023, p. 38, tabla de recomendaciones 9: "recommended for eligible cardiomyopathy patients with advanced heart
+  // failure (NYHA class III-IV) or intractable ventricular arrhythmia refractory to medical/invasive/device therapy". Sin cita criterios_uci
+  // (McDonagh 2021, p. 51, remite a un suplemento que no está en el repo) ni seguimiento_hospitalario (Zeppenfeld 2022, p. 70, pide ingreso y
+  // vigilancia continua con arritmia ventricular o bloqueo, pero solo en la miocarditis).
+  'Miocardiopatía no dilatada del ventrículo izquierdo': { criterios_trasplante: [1], definicion: [1], fisiopatologia: [1], epidemiologia: [1], clinica: [1], criterios_dx: [1], laboratorio: [1], imagen: [1], complementarios: [1], tx_medico: [1], tx_farmacologico: [1, 6], tx_intervencionista: [1], seguimiento_ambulatorio: [1], pronostico: [1] },
   'Miocardiopatía restrictiva': { imagen: [11], tx_farmacologico: [11], criterios_dx: [11], laboratorio: [11] },
   'Miocardiopatía arritmogénica del ventrículo derecho': { criterios_dx: [8, 9], tx_intervencionista: [10], laboratorio: [8, 9], tx_farmacologico: [10] },
   'Miocardiopatía periparto': { definicion: [12], tx_farmacologico: [12, 13], criterios_dx: [12], laboratorio: [12, 13] },

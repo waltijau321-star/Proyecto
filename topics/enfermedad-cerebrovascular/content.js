@@ -242,9 +242,9 @@ export const content = {
     {
       nombre: 'ECV isquémico agudo',
       color: '#8c3a34',
-      definicion: 'Infarto de tejido nervioso central causado por isquemia, con evidencia objetiva de lesión aguda focal en neuroimagen o clínica persistente mayor a 24 horas; es la causa más frecuente de ECV y la primera causa de discapacidad adquirida en el adulto.',
+      definicion: 'Infarto de tejido nervioso central causado por isquemia, con evidencia objetiva de lesión aguda focal en neuroimagen o clínica persistente mayor a 24 horas; es el tipo más frecuente de ECV y una de las principales causas de discapacidad adquirida en el adulto.',
       fisiopatologia: 'La oclusión arterial (trombótica, embólica o hemodinámica) interrumpe el flujo sanguíneo cerebral; se forma un núcleo isquémico irreversible rodeado de una zona de penumbra hipoperfundida pero potencialmente viable durante horas gracias a la circulación colateral, cuya recuperación es el objetivo de toda terapia de reperfusión ("el tiempo es cerebro"): se estima que se pierden cerca de 1.9 millones de neuronas por minuto sin reperfusión.',
-      epidemiologia: 'Representa ~85-87% de todos los ECV; su incidencia y mortalidad aumentan de forma exponencial con la edad.',
+      epidemiologia: 'Representa ~62% de los casos nuevos de ECV en el mundo; su incidencia y mortalidad aumentan de forma exponencial con la edad.',
       factores_riesgo: ['Hipertensión arterial (el más importante y modificable)', 'Fibrilación auricular', 'Diabetes mellitus', 'Dislipidemia', 'Tabaquismo', 'Estenosis carotídea', 'Cardiopatía estructural', 'Estados protrombóticos'],
       clinica: 'Déficit focal súbito según el territorio afectado (hemiparesia, afasia, hemianopsia, ataxia, disartria); el patrón temporal orienta la etiología (déficit máximo instantáneo sugiere embolia, evolución escalonada sugiere trombosis in situ o infarto lacunar).',
       criterios_dx: `Déficit neurológico focal agudo, más TC simple sin evidencia de hemorragia, más confirmación de isquemia en la RM-difusión o evolución clínica/imagen compatible.${videoBlock('Video 2', 'NIH Stroke Scale: aplicación en un paciente real (Demo Patient B)', 'wlrbCzpIHac', 'National Institute of Neurological Disorders and Stroke (NINDS), distribuido por PublicResourceOrg: NIH Stroke Scale Training, Parte 4: paciente de demostración.')}`,
@@ -527,7 +527,10 @@ export const content = {
 
 export const compCites = {
   'Ataque isquémico transitorio (AIT)': { epidemiologia: [6], criterios_dx: [6], tx_farmacologico: [13, 14], laboratorio: [6] },
-  'ECV isquémico agudo': { fisiopatologia: [1], criterios_dx: [1], imagen: [7, 11, 12], tx_medico: [10], tx_farmacologico: [1], tx_intervencionista: [1, 11, 12], laboratorio: [1] },
+  // epidemiologia: GBD 2019 (30), 62.4% de los casos nuevos. El texto decía 85-87%, sin fuente: no se encontró una que lo sostenga, y en el
+  // propio GBD los países de ingresos altos tienen 15.8% de intracerebral y 19.7% de subaracnoidea, así que el ingreso tampoco lo explica.
+  // Sin cubrir: el aumento exponencial con la edad.
+  'ECV isquémico agudo': { fisiopatologia: [1], epidemiologia: [30], criterios_dx: [1], imagen: [7, 11, 12], tx_medico: [10], tx_farmacologico: [1], tx_intervencionista: [1, 11, 12], laboratorio: [1] },
   'Transformación hemorrágica del infarto': { tx_farmacologico: [1], criterios_dx: [1], laboratorio: [1] },
   'Edema cerebral maligno / infarto maligno de la ACM': { fisiopatologia: [4], tx_intervencionista: [4], criterios_dx: [4], laboratorio: [4], tx_farmacologico: [4] },
   'Trombosis de senos venosos cerebrales': { epidemiologia: [28], tx_farmacologico: [28], criterios_dx: [28], laboratorio: [28] },
