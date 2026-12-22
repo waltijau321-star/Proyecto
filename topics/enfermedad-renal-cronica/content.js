@@ -240,15 +240,15 @@ La guía de 2024 añade además la <strong>causa</strong> como tercer eje (la no
     }
   ],
 
-  seguimiento_intrahospitalario: `El paciente con ERC que ingresa por cualquier motivo trae tres riesgos que se pasan por alto con facilidad.
-
-<strong>El primero es la lesión renal aguda sobre crónica</strong>: la ERC es el principal factor de riesgo para sufrirla, y cada episodio deja al paciente en un escalón peor. Revisar nefrotóxicos, contraste y situaciones de hipoperfusión al ingreso es prevención, no trámite.
-
-<strong>El segundo es el ajuste de dosis.</strong> Muchos fármacos que se prescriben de rutina en planta necesitan ajuste por filtrado, y la cifra que debe usarse no siempre es la misma que la del seguimiento ambulatorio: en el paciente inestable la creatinina va por detrás de la función real.
-
-<strong>El tercero es el capital venoso.</strong> En quien previsiblemente va a necesitar una fístula, las vías periféricas y las extracciones repetidas en el brazo no dominante comprometen un acceso futuro. Es una decisión de dos segundos al ingreso con consecuencias de años.
-
-Al alta: reconciliar qué fármacos protectores se suspendieron durante el ingreso y cuáles deben reintroducirse, porque la suspensión transitoria de un inhibidor del cotransportador o de un bloqueo del sistema renina-angiotensina se convierte en permanente con mucha facilidad si nadie lo revisa.`
+  seguimiento_intrahospitalario: {
+    intro: `El paciente con ERC que ingresa por cualquier motivo trae tres riesgos que se pasan por alto con facilidad.`,
+    parametros: [
+      `<strong>El primero es la lesión renal aguda sobre crónica</strong>: la ERC es el principal factor de riesgo para sufrirla, y cada episodio deja al paciente en un escalón peor. Revisar nefrotóxicos, contraste y situaciones de hipoperfusión al ingreso es prevención, no trámite.`,
+      `<strong>El segundo es el ajuste de dosis.</strong> Muchos fármacos que se prescriben de rutina en planta necesitan ajuste por filtrado, y la cifra que debe usarse no siempre es la misma que la del seguimiento ambulatorio: en el paciente inestable la creatinina va por detrás de la función real.`,
+      `<strong>El tercero es el capital venoso.</strong> En quien previsiblemente va a necesitar una fístula, las vías periféricas y las extracciones repetidas en el brazo no dominante comprometen un acceso futuro. Es una decisión de dos segundos al ingreso con consecuencias de años.`
+    ],
+    prevencion: `Reconciliar qué fármacos protectores se suspendieron durante el ingreso y cuáles deben reintroducirse, porque la suspensión transitoria de un inhibidor del cotransportador o de un bloqueo del sistema renina-angiotensina se convierte en permanente con mucha facilidad si nadie lo revisa.`
+  }
 };
 
 // Las citas de cada ficha estaban en forma PLANA (un array por ficha). El motor normaliza esa
@@ -347,3 +347,4 @@ export const arbol = {
 export const diagCites = { laboratorio: [1, 7], no_invasivos: [1, 6], imagen: [1, 5] };
 export const clasificacionCite = [1, 6];
 export const seguimientoCite = [1, 4];
+export const modalLabels = { monitorizacionTitulo: 'Tres riesgos que revisar al ingreso', prevencion: 'Al alta' };

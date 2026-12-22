@@ -1,7 +1,7 @@
 // engine/home.js
 // Página de Inicio: portada de la app. No conoce el contenido de cada tema en detalle,
 // solo consume un resumen que le pasa app.js (que sí conoce todos los temas y secciones).
-import { getAnsweredSummary, resetAnsweredSummary } from './study-view.js';
+import { getAnsweredSummary, resetAnsweredSummary, buscadorHTML } from './study-view.js';
 import { syncGet, syncSet } from './cloud-sync.js';
 import { leerDiasDeEstudio, resumenRacha } from './racha.js';
 import { mountExamSummary } from './exam-mode.js';
@@ -576,6 +576,7 @@ export function mountHome(root, opts = {}) {
       <h1>MIOsler</h1>
       <img src="icons/icon-192.png" alt="MIOsler" class="home-logo">
     </div>
+    ${buscadorHTML('home-')}
 
     <div class="sec-body">
       <div class="grid home-dash-row">

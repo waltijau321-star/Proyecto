@@ -233,15 +233,15 @@ export const content = {
     }
   ],
 
-  seguimiento_intrahospitalario: `Tres hábitos de planta que previenen la mayoría de los problemas de esta área.
-
-<strong>Escribir el límite antes de empezar.</strong> En toda hiponatremia que se va a corregir, el límite de 24 horas se anota en la indicación junto con la hora de inicio y el sodio de partida. El error de corrección excesiva casi nunca lo comete quien calculó el límite: lo comete el turno siguiente, que no sabía de dónde venía el paciente.
-
-<strong>Pedir el magnesio con el potasio.</strong> Cuesta lo mismo y evita la reposición que no funciona.
-
-<strong>Mirar el electrocardiograma antes que la cifra.</strong> En la hiperpotasemia, la decisión de dar calcio no espera a la confirmación analítica ni al nefrólogo.
-
-Y una advertencia sobre el alta: las medidas que desplazan el potasio al interior de la célula son transitorias. Un paciente dado de alta de urgencias tras insulina y salbutamol, sin quelante ni corrección de la causa, vuelve con la misma cifra en unas horas.`
+  seguimiento_intrahospitalario: {
+    intro: `Tres hábitos de planta que previenen la mayoría de los problemas de esta área.`,
+    parametros: [
+      `<strong>Escribir el límite antes de empezar.</strong> En toda hiponatremia que se va a corregir, el límite de 24 horas se anota en la indicación junto con la hora de inicio y el sodio de partida. El error de corrección excesiva casi nunca lo comete quien calculó el límite: lo comete el turno siguiente, que no sabía de dónde venía el paciente.`,
+      `<strong>Pedir el magnesio con el potasio.</strong> Cuesta lo mismo y evita la reposición que no funciona.`,
+      `<strong>Mirar el electrocardiograma antes que la cifra.</strong> En la hiperpotasemia, la decisión de dar calcio no espera a la confirmación analítica ni al nefrólogo.`
+    ],
+    prevencion: `Las medidas que desplazan el potasio al interior de la célula son transitorias. Un paciente dado de alta de urgencias tras insulina y salbutamol, sin quelante ni corrección de la causa, vuelve con la misma cifra en unas horas.`
+  }
 };
 
 // Las citas de cada ficha estaban en forma PLANA (un array por ficha). El motor normaliza esa
@@ -340,3 +340,4 @@ export const arbol = {
 export const diagCites = { laboratorio: [1, 4, 5], no_invasivos: [1, 3, 4], imagen: [1] };
 export const clasificacionCite = [1, 3, 4];
 export const seguimientoCite = [1, 3];
+export const modalLabels = { monitorizacionTitulo: 'Tres hábitos de planta', prevencion: 'Antes del alta' };

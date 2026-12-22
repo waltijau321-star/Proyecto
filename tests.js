@@ -5095,6 +5095,72 @@ async function run() {
     }
   });
 
+  // Antes se comparaba la frase entera contra el titulo: "sepsis tratamiento" daba cero, los
+  // titulos de los temas no estaban y "CHA2DS2" no encontraba "CHA₂DS₂-VA".
+  const IDX = [
+    { label: 'Várices esofágicas', type: 'Complicación', scope: 'Cirrosis' },
+    { label: 'SOFA', type: 'Escala', scope: 'Sepsis' },
+    { label: 'Tratamiento inicial', type: 'Ficha', scope: 'Sepsis y choque séptico' },
+    { label: 'CHA₂DS₂-VA', type: 'Escala', scope: 'Fibrilación auricular' },
+    { label: 'Fibrilación auricular con respuesta rápida', type: 'Ficha', scope: 'Arritmias' },
+    { label: 'Fibrilación auricular', type: 'Tema' },
+    { label: 'Hipertensión secundaria', alias: 'Hiperaldosteronismo primario', type: 'Tema' }
+  ];
+  const buscados = q => studyView.buscarEnIndice(IDX, q).map(x => x.label);
+  test('buscador: palabras en cualquier orden, contando el tema al que pertenecen', () => {
+    assertEqual(buscados('sepsis tratamiento'), ['Tratamiento inicial']);
+    assertEqual(buscados('tratamiento de la sepsis'), ['Tratamiento inicial']);
+  });
+  test('buscador: los subindices y las tildes no estorban', () => {
+    assertEqual(buscados('CHA2DS2'), ['CHA₂DS₂-VA']);
+    assertEqual(buscados('fibrilacion')[0], 'Fibrilación auricular');
+  });
+  test('buscador: el tema sale primero y tambien por su nombre en el temario', () => {
+    assertEqual(buscados('fibrilación auricular')[0], 'Fibrilación auricular');
+    assertEqual(buscados('hiperaldosteronismo'), ['Hipertensión secundaria']);
+  });
+  test('buscador: SOFA no sale dentro de "esofágicas" y lo que no existe da cero', () => {
+    assertEqual(buscados('sofa'), ['SOFA']);
+    assertEqual(buscados('zzzz'), []);
+    assertEqual(buscados('  '), []);
+  });
+  test('buscador: la caja de Inicio encuentra temas sin esperar al indice completo', () => {
+    const cont = document.createElement('div');
+    cont.innerHTML = studyView.buscadorHTML('home-');
+    document.body.append(cont);
+    try {
+      studyView.resetGlobalSearch();
+      studyView.setGlobalSearchLoader(() => {});
+      let abierto = null;
+      studyView.setTopicSearch([{ label: 'Cefaleas', type: 'Tema' }], m => { abierto = m.label; });
+      window.runSearch('cefalea', 'home-');
+      const item = cont.querySelector('.search-item');
+      assert(item && item.tagName === 'BUTTON', 'el resultado tiene que ser un boton, alcanzable con el teclado');
+      assert(/Preparando/.test(cont.innerHTML), 'mientras llega el resto, tiene que decirlo');
+      item.click();
+      assertEqual(abierto, 'Cefaleas');
+    } finally {
+      cont.remove();
+      studyView.resetGlobalSearch(); studyView.setGlobalSearchLoader(null); studyView.setTopicSearch([], null);
+    }
+  });
+  // En la ficha la bibliografia queda detras del modal: la fuente tiene que abrirse alli mismo.
+  test('citas: dentro de una ficha el numero abre su fuente bajo el campo y al repetir la cierra', () => {
+    const modal = document.createElement('div'); modal.id = 'modal';
+    const capa = document.createElement('div'); capa.id = 'overlay'; capa.append(modal);
+    const raiz = document.createElement('div'); raiz.id = 'study-root'; raiz.style.display = 'none';
+    document.body.append(raiz, capa);
+    try {
+      studyView.mountStudy({ meta: { id: 'rm-test-cita', titulo: 'T' }, definicionText: 'x', bibliografia: ['Fuente uno', 'Fuente dos'], content: { complicaciones: [] }, study: { quiz: [], flashcards: [] } });
+      modal.innerHTML = '<div class="modal-field"><p>x<a class="cite-link" onclick="highlightBib(2)">2</a></p></div>';
+      const a = modal.querySelector('a');
+      a.click();
+      assert(/Fuente dos/.test(modal.textContent), 'la fuente no se abrio en la ficha');
+      a.click();
+      assert(!modal.querySelector('.cite-nota'), 'el segundo toque tiene que cerrarla');
+    } finally { raiz.remove(); capa.remove(); }
+  });
+
   for (const entry of registry) {
     const topic = await loadTopic(entry.id);
 
@@ -5189,6 +5255,29 @@ async function run() {
         if (f.type === 'number' && f.required !== false && OPCIONAL.test(f.label || '')) mal.push(`${c.key}/${f.name}`);
       }));
       assert(mal.length === 0, `campos opcionales que el motor exigira: ${mal.join(', ')}`);
+    });
+
+    // Dos temas escribieron el seguimiento como texto suelto y no traian `clinica`: el motor
+    // pintaba seis tarjetas con titulo y nada debajo. Se mira el DOM, no el dato.
+    test(`esquema[${entry.id}]: ninguna tarjeta sale vacia y la definicion no inventa su cita`, () => {
+      const seg = topic.content && topic.content.seguimiento_intrahospitalario;
+      assert(!seg || typeof seg === 'object', 'seguimiento_intrahospitalario debe ser un objeto, no una cadena');
+      const raiz = document.createElement('div'); raiz.id = 'study-root'; raiz.style.display = 'none';
+      const capa = document.createElement('div'); capa.id = 'overlay'; capa.style.display = 'none';
+      document.body.append(raiz, capa);
+      try {
+        studyView.mountStudy(topic);
+        const vacias = [...raiz.querySelectorAll('.card')].filter(c => {
+          const h = c.querySelector(':scope > h3'), p = c.querySelector(':scope > p');
+          return h && p && !p.textContent.trim();
+        }).map(c => c.querySelector('h3').textContent);
+        assertEqual(vacias, []);
+        assert(!/undefined|\[object Object\]/.test(raiz.textContent), 'hay un "undefined" o un objeto pintado');
+        const citas = raiz.querySelectorAll('#definicion .card .cite-link').length;
+        const declaradas = topic.definicionCite || (topic.bibliografia.length === 1 ? [1] : []);
+        const delAutor = ((topic.definicionText || '').match(/class="cite-link"/g) || []).length;
+        assertEqual(citas, delAutor + new Set(declaradas).size, 'citas de la definicion');
+      } finally { raiz.remove(); capa.remove(); }
     });
 
     // Los `estigmas` admiten dos formas historicas, { s, p, desc } y { nombre, descripcion }, y el

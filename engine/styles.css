@@ -235,11 +235,16 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible{
   border-radius:var(--radius); box-shadow:var(--shadow-md); max-height:340px; overflow-y:auto; z-index:60;
 }
 .search-results.active{display:block;}
-.search-item{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; cursor:pointer; border-bottom:1px solid var(--line);}
+.search-item{display:flex; width:100%; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; cursor:pointer; border:0; border-bottom:1px solid var(--line); background:transparent; font-family:inherit; text-align:left;}
 .search-item:last-child{border-bottom:none;}
-.search-item:hover{background:var(--panel2);}
+.search-item:hover, .search-item:focus-visible{background:var(--panel2);}
 .search-item-label{font-size:13.5px; color:var(--ink); flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .search-item-type{font-size:10.5px; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-faint); flex:none; max-width:42%; text-align:right;}
+@media (max-width:640px){
+  .search-item{flex-direction:column; align-items:flex-start; gap:2px;}
+  .search-item-label{flex:none; width:100%; white-space:normal;}
+  .search-item-type{max-width:100%; text-align:left;}
+}
 .search-empty{padding:14px; font-size:13px; color:var(--ink-faint); text-align:center;}
 
 /* ---------- SECTIONS ---------- */
@@ -471,6 +476,16 @@ footer{text-align:center; padding:50px 20px 70px; color:var(--ink-faint); font-s
    ensanchaban la pagina en el telefono (HTA, dislipidemias, EAP). */
 .bib-list li .bnum{position:absolute; left:0; top:11px; color:var(--accent-fg); font-family:'Newsreader',serif; font-style:italic; font-size:13px;}
 .bib-list li.flash{background:var(--panel2);}
+/* La fuente de una cita, abierta debajo de su campo dentro de la ficha. */
+.cite-nota{margin-top:8px; padding:9px 12px; border-left:3px solid var(--modal-accent-fg); background:var(--panel); font-size:13px; line-height:1.5; color:var(--ink-dim); overflow-wrap:anywhere;}
+.cite-nota .bnum{font-family:'Newsreader',serif; font-style:italic; color:var(--accent-fg);}
+/* Bloques largos opcionales de un tema (epidemiologia, perlas...), plegados. */
+.mas-detalle{margin-top:14px; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel);}
+.mas-detalle summary{padding:13px 16px; cursor:pointer; font-weight:600; color:var(--ink);}
+.mas-detalle-cuerpo{padding:0 16px 14px; font-size:14.5px; line-height:1.6; color:var(--ink-dim);}
+.mas-detalle-cuerpo h4{margin:16px 0 6px; font-size:14px; color:var(--ink);}
+.mas-detalle-cuerpo ul, .mas-detalle-cuerpo ol{margin:0; padding-left:20px;}
+.mas-detalle-cuerpo li{margin-bottom:7px;}
 
 /* ---------- CALCULATORS ---------- */
 /* Ayuda plegada dentro de un campo: la tabla de riesgo del procedimiento. */

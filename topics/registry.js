@@ -1249,6 +1249,7 @@ function compose(c, calc, study) {
     categories: c.categories,
     arbol: c.arbol,
     definicionText: c.definicionText,
+    definicionCite: c.definicionCite,
     diagCites: c.diagCites,
     estigmasTitulo: c.estigmasTitulo,
     biopsiaTitulo: c.biopsiaTitulo,

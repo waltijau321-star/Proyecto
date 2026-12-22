@@ -3,7 +3,7 @@
 
 import { registry, loadTopic } from './topics/registry.js';
 import { temarioBlocks } from './topics/temario-index.js';
-import { mountStudy, setGlobalSearch, setGlobalSearchLoader, resetGlobalSearch, slugify } from './engine/study-view.js';
+import { mountStudy, setGlobalSearch, setGlobalSearchLoader, setTopicSearch, resetGlobalSearch, normalizeEstigma, slugify } from './engine/study-view.js';
 import { setGeneralCalcs, mountAllCalculators, setCalcTopic, openCalc } from './engine/calculators.js';
 import { infoDeCalculadora, infoHerramienta, parseRef } from './engine/herramientas.js';
 import { calculators as vpoCalcs, combinedNote as vpoNota } from './protocols/vpo-calc.js';
@@ -391,8 +391,22 @@ function asegurarIndiceGlobal() {
   return indicePromesa;
 }
 
+// Los temas por su titulo. `alias` son los nombres con que el temario enlaza cada tema: asi
+// "hiperaldosteronismo" lleva a HTA secundaria. Todo sale del registro, sin cargar ningun tema.
+function entradasDeTemas() {
+  const alias = {};
+  temarioBlocks.forEach(b => (b.groups ? b.groups.flatMap(g => g.clusters) : b.clusters).forEach(c => c.items.forEach(it => {
+    if (it && it.topicId) (alias[it.topicId] = alias[it.topicId] || []).push(it.label);
+  })));
+  return registry.map(t => ({ label: t.titulo, alias: (alias[t.id] || []).join(' '), type: 'Tema', section: 'estudio', topicId: t.id }));
+}
+
+// La guia europea paso de CHA2DS2-VASc a CHA2DS2-VA, pero en la guardia se sigue buscando por el
+// nombre de siempre.
+function aliasDeEscala(nombre) { return /CHA₂DS₂-VA/.test(nombre) ? 'CHA2DS2-VASc' : ''; }
+
 async function buildAndSetGlobalIndex() {
-  const index = [];
+  const index = entradasDeTemas();
   for (const t of registry) {
     const topic = await loadTopic(t.id);
     if (!topic) continue;
@@ -402,11 +416,11 @@ async function buildAndSetGlobalIndex() {
       index.push({ label: c.nombre, type: itemLabel, scope: t.titulo, section: 'estudio', topicId: t.id, action: () => window.openModal(i) });
     });
     (topic.estigmas || []).forEach((e, i) => {
-      index.push({ label: e.s, type: 'Estigma clásico', scope: t.titulo, section: 'estudio', topicId: t.id, action: () => window.openStigma(i) });
+      index.push({ label: normalizeEstigma(e).s, type: 'Estigma clásico', scope: t.titulo, section: 'estudio', topicId: t.id, action: () => window.openStigma(i) });
     });
     if (D.clasificacion && D.clasificacion.escalas) {
       D.clasificacion.escalas.forEach(e => {
-        index.push({ label: e.nombre, type: 'Escala', scope: t.titulo, section: 'estudio', topicId: t.id, action: () => window.jumpToEscala(slugify(e.nombre)) });
+        index.push({ label: e.nombre, alias: aliasDeEscala(e.nombre), type: 'Escala', scope: t.titulo, section: 'estudio', topicId: t.id, action: () => window.jumpToEscala(slugify(e.nombre)) });
       });
     }
     // Las escalas de VPO las aporta vpoSearchEntries() apuntando a la sección VPO, que es su
@@ -414,7 +428,7 @@ async function buildAndSetGlobalIndex() {
     // en Calc, así que indexarlas aquí también las duplicaría en el buscador.
     if (t.id !== 'valoracion-preoperatoria') {
       (topic.calculators || []).forEach(c => {
-        index.push({ label: c.title, type: 'Calculadora', scope: t.titulo, section: 'calc', topicId: t.id, action: () => window.openCalcFor(t.id, c.key) });
+        index.push({ label: c.title, alias: aliasDeEscala(c.title), type: 'Calculadora', scope: t.titulo, section: 'calc', topicId: t.id, action: () => window.openCalcFor(t.id, c.key) });
       });
     }
   }
@@ -509,6 +523,7 @@ async function init() {
     // escribe en el buscador (o en cuanto le da el foco, así que casi siempre está listo antes
     // de terminar de teclear). Mientras tanto la caja dice "Preparando el buscador…", que es
     // más honesto que devolver menos resultados sin avisar, como hacía antes.
+    setTopicSearch(entradasDeTemas(), navigateToSearchResult);
     setGlobalSearchLoader(asegurarIndiceGlobal);
   }
 

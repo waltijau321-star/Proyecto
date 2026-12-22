@@ -20,9 +20,29 @@ function esc(s) { return (s === undefined || s === null) ? '' : s; }
 function citeHTML(nums) {
   if (!nums || !nums.length) return '';
   const uniq = [...new Set(nums)];
-  return '<sup class="cite">' + uniq.map(n => '<a class="cite-link" onclick="highlightBib(' + n + ')">' + n + '</a>').join(',') + '</sup>';
+  return '<sup class="cite">' + uniq.map(n => '<a class="cite-link" onclick="highlightBib(' + n + ', this)">' + n + '</a>').join(',') + '</sup>';
 }
-function highlightBib(n) {
+// Dentro de una ficha la bibliografia queda detras del modal, asi que desplazarse hasta ella no se
+// veia: el numero parecia muerto. Ahi la fuente se abre debajo del propio campo, sin perder el
+// sitio de lectura; pulsar otra vez el mismo numero la cierra.
+function citaEnFicha(n, enlace) {
+  const campo = enlace.closest('.modal-field') || enlace.parentElement;
+  const previa = campo.querySelector('.cite-nota');
+  const misma = previa && previa.dataset.n === String(n);
+  if (previa) previa.remove();
+  if (misma || !BIB[n - 1]) return;
+  const nota = document.createElement('div');
+  nota.className = 'cite-nota';
+  nota.dataset.n = n;
+  nota.setAttribute('role', 'status');
+  nota.innerHTML = `<span class="bnum">[${n}]</span> ${BIB[n - 1]}`;
+  campo.appendChild(nota);
+  nota.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function highlightBib(n, enlace) {
+  // Las citas que un tema escribe a mano en su texto no pasan el enlace: se toma del evento.
+  enlace = enlace || (window.event && window.event.target);
+  if (enlace && enlace.closest && enlace.closest('#modal')) { citaEnFicha(n, enlace); return; }
   const el = document.getElementById('bib-' + n);
   if (!el) return;
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -160,9 +180,61 @@ function buildDefinicion() {
   // (Epidemiología/Etiología/Factores de riesgo/Fisiopatología...) cuando el tema lo amerita —
   // un <p> no puede contener otros bloques sin que el navegador lo cierre a la fuerza. line-height
   // igual al que tenía la regla CSS `.card p` para que los temas de un solo párrafo se vean igual.
+  // La cita la declara el tema (`definicionCite`). Hasta el 22 dic 2026 el motor ponia la fuente 1
+  // en todos, sin que nadie hubiera comprobado que fuera la que sostiene la definicion. Con una
+  // sola fuente no hay duda posible; con varias y sin declarar, se deja el hueco.
+  const cita = TOPIC.definicionCite || (BIB.length === 1 ? [1] : null);
   return section('definicion', '01', defLabel, null, `
-    <div class="card"><div style="font-size:15.5px; color:var(--ink); line-height:1.6;">${txt}${citeHTML([1])}</div></div>
+    <div class="card"><div style="font-size:15.5px; color:var(--ink); line-height:1.6;">${txt}${citeHTML(cita)}</div></div>
+    ${epidemiologiaHTML(D.epidemiologia)}${fisiopatologiaHTML(D.fisiopatologia, D.definicion && D.definicion.elementos)}
     ${figuraHTML(TOPIC.figurasDefinicion)}`);
+}
+
+/* ---------------- Bloques opcionales del tema (plegados) ----------------
+   `epidemiologia`, `fisiopatologia`, `tablas_comparativas`, `seguimiento_ambulatorio_general` y
+   `perlas` existian en Cirrosis y el motor no los pintaba. Van plegados porque son largos. Un
+   texto con fuente se escribe `{ texto, cita: [n] }`; sin ella, como cadena. */
+function textoCitado(v) {
+  return v && typeof v === 'object' ? esc(v.texto) + citeHTML(v.cita) : esc(v);
+}
+function plegable(titulo, cuerpo) {
+  return cuerpo ? `<details class="mas-detalle"><summary>${titulo}</summary><div class="mas-detalle-cuerpo">${cuerpo}</div></details>` : '';
+}
+function listaHTML(items, tag = 'ul') {
+  return items && items.length ? `<${tag}>${items.map(x => `<li>${textoCitado(x)}</li>`).join('')}</${tag}>` : '';
+}
+function listaNombrada(titulo, items, campo) {
+  return items && items.length ? `<h4>${titulo}</h4><ul>${items.map(x => `<li><strong>${x.nombre}.</strong> ${textoCitado(x[campo])}</li>`).join('')}</ul>` : '';
+}
+function epidemiologiaHTML(e) {
+  if (!e || typeof e !== 'object') return '';
+  return plegable('Epidemiología y causas', (e.datos ? `<p>${textoCitado(e.datos)}</p>` : '')
+    + listaNombrada('Causas', e.causas, 'detalle')
+    + (e.factores_riesgo ? `<h4>Factores de riesgo</h4>${listaHTML(e.factores_riesgo)}` : ''));
+}
+function fisiopatologiaHTML(f, elementos) {
+  if (!f || typeof f !== 'object') return '';
+  return plegable('Fisiopatología paso a paso', listaNombrada('Qué la define', elementos, 'detalle') + '<h4>Secuencia</h4>' + listaHTML(f.cascada, 'ol') + listaNombrada('Mediadores', f.mediadores, 'funcion'));
+}
+const ROTULOS_AMBULATORIO = {
+  frecuencia_consultas: 'Frecuencia de consultas', laboratorios_periodicos: 'Laboratorios periódicos',
+  vigilancia_hcc: 'Vigilancia de hepatocarcinoma', vigilancia_endoscopica: 'Vigilancia endoscópica',
+  vacunacion: 'Vacunación', recomendaciones_nutricionales: 'Nutrición', ejercicio_sarcopenia: 'Ejercicio y sarcopenia',
+  educacion: 'Educación', referencia_trasplante: 'Referencia a trasplante'
+};
+function ambulatorioHTML(a) {
+  if (!a) return '';
+  const campos = Object.keys(ROTULOS_AMBULATORIO).filter(k => a[k]);
+  return plegable('Seguimiento ambulatorio', (a.intro ? `<p>${textoCitado(a.intro)}</p>` : '')
+    + campos.map(k => `<h4>${ROTULOS_AMBULATORIO[k]}</h4><p>${textoCitado(a[k])}</p>`).join(''));
+}
+// Una tarjeta sin texto no se pinta: en dos temas salian solo los titulos.
+function tarjeta(titulo, texto) {
+  return texto ? `<div class="card"><h3>${titulo}</h3><p>${texto}</p></div>` : '';
+}
+function rejilla(tarjetas, estilo = '') {
+  const html = tarjetas.join('');
+  return html ? `<div class="grid"${estilo ? ` style="${estilo}"` : ''}>${html}</div>` : '';
 }
 
 function buildDiagnostico() {
@@ -189,10 +261,7 @@ function buildDiagnostico() {
   const diagLabel = (CATEGORIES.find(c => c.id === 'diagnostico') || {}).label || 'Abordaje Diagnóstico';
   const diagIntro = TOPIC.diagnosticoIntro !== undefined ? TOPIC.diagnosticoIntro : 'Historia clínica, laboratorio general, estudios dirigidos, métodos no invasivos e imagen: en ese orden de invasividad creciente.';
   return section('diagnostico', '02', diagLabel, diagIntro, `
-    <div class="grid" style="margin-bottom:18px;">
-      <div class="card"><h3>${tituloA}</h3><p>${dg.clinica ? dg.clinica.compensada : ''}</p></div>
-      <div class="card"><h3>${tituloB}</h3><p>${dg.clinica ? dg.clinica.descompensada : ''}</p></div>
-    </div>
+    ${rejilla([tarjeta(tituloA, dg.clinica && dg.clinica.compensada), tarjeta(tituloB, dg.clinica && dg.clinica.descompensada)], 'margin-bottom:18px;')}
     ${estigmas ? `<h3 class="study-subhead">${estigmasTitulo}</h3>
     <div style="margin-bottom:8px;">${estigmas}</div>
     <p style="color:var(--ink-faint); font-size:12.5px; margin:0 0 30px;">Prevalencias aproximadas; varían según serie, etiología y grado de descompensación.</p>` : ''}
@@ -215,6 +284,7 @@ function buildClasificacion() {
   const clasifLabel = (CATEGORIES.find(c => c.id === 'clasificacion') || {}).label || 'Clasificación y Escalas Pronósticas';
   return section('clasificacion', '03', clasifLabel, (cl.compensada_descompensada || '') + citeHTML(TOPIC.clasificacionCite), `
     <div class="table-wrap"><table><thead><tr><th>Escala</th><th>Componentes</th><th>Fórmula</th><th>Interpretación</th><th>Ref.</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${plegable('Para qué sirve cada escala', listaNombrada('', D.tablas_comparativas, 'uso').replace('<h4></h4>', ''))}
     ${figuraHTML(TOPIC.figurasClasificacion)}`);
 }
 
@@ -242,12 +312,14 @@ function buildSeguimiento() {
   return section('seguimiento', '05', seguLabel, (S.intro || '') + citeHTML(TOPIC.seguimientoCite), `
     <h3 class="study-subhead study-subhead--tight">${(TOPIC.modalLabels && TOPIC.modalLabels.monitorizacionTitulo) || 'Monitorización diaria intrahospitalaria'}</h3>
     <div class="grid" style="margin-bottom:30px;">${(S.parametros || []).map(p => `<div class="card"><p>${p}</p></div>`).join('')}</div>
-    <div class="grid">
-      <div class="card"><h3>${(TOPIC.modalLabels && TOPIC.modalLabels.criterios_uci) || 'Criterios de UCI'}</h3><p>${S.criterios_uci_general || ''}</p></div>
-      <div class="card"><h3>${(TOPIC.modalLabels && TOPIC.modalLabels.criterios_tips) || 'Criterios de intervención'}</h3><p>${S.criterios_tips_general || ''}</p></div>
-      <div class="card"><h3>${(TOPIC.modalLabels && TOPIC.modalLabels.criterios_trasplante) || 'Referencia a trasplante'}</h3><p>${S.criterios_trasplante_general || ''}</p></div>
-      <div class="card"><h3>${(TOPIC.modalLabels && TOPIC.modalLabels.prevencion) || 'Prevención'}</h3><p>${S.prevencion || ''}</p></div>
-    </div>`);
+    ${rejilla([
+      tarjeta((TOPIC.modalLabels && TOPIC.modalLabels.criterios_uci) || 'Criterios de UCI', S.criterios_uci_general),
+      tarjeta((TOPIC.modalLabels && TOPIC.modalLabels.criterios_tips) || 'Criterios de intervención', S.criterios_tips_general),
+      tarjeta((TOPIC.modalLabels && TOPIC.modalLabels.criterios_trasplante) || 'Referencia a trasplante', S.criterios_trasplante_general),
+      tarjeta((TOPIC.modalLabels && TOPIC.modalLabels.prevencion) || 'Prevención', S.prevencion)
+    ])}
+    ${ambulatorioHTML(D.seguimiento_ambulatorio_general)}
+    ${plegable('Perlas clínicas', listaHTML(D.perlas))}`);
 }
 
 // Las fichas de repaso quedan bloqueadas hasta que el usuario responda, al menos una vez cada
@@ -813,8 +885,27 @@ export function setGlobalSearch(index, navigateFn) {
   indiceListo = true;
   // Si el usuario ya escribio mientras se armaba, se repinta su busqueda sin que tenga que
   // volver a teclear: para el, el buscador tardo un momento y luego respondio.
-  const inp = document.getElementById('search-input');
-  if (inp && inp.value.trim()) runSearch(inp.value);
+  CAJAS_BUSQUEDA.forEach(pre => {
+    const inp = document.getElementById(pre + 'search-input');
+    if (inp && inp.value.trim()) runSearch(inp.value, pre);
+  });
+}
+
+// Los titulos de tema salen del registro sin cargar nada, asi que se pueden buscar mientras el
+// indice completo (que si obliga a cargar todos los temas) todavia se esta armando.
+let INDICE_TEMAS = [], NAVEGAR_TEMAS = null;
+export function setTopicSearch(index, navigateFn) { INDICE_TEMAS = index || []; NAVEGAR_TEMAS = navigateFn || null; }
+
+// Hay dos cajas, la de Inicio ('home-') y la del tema (''), y las dos pueden estar en el DOM a la
+// vez: cada una lleva sus propios ids.
+const CAJAS_BUSQUEDA = ['', 'home-'];
+export function buscadorHTML(pre = '') {
+  return `<div class="searchbar-wrap">
+      <div class="searchbar">
+        <input type="text" id="${pre}search-input" placeholder="Buscar temas, escalas, calculadoras, VPO…" aria-label="Buscar en toda la app" autocomplete="off" onfocus="rmPrepararBuscador()" oninput="runSearch(this.value, '${pre}')" onkeydown="if (event.key === 'Enter') { const r = document.querySelector('#${pre}search-results .search-item'); if (r) r.click(); }">
+        <div class="search-results" id="${pre}search-results"></div>
+      </div>
+    </div>`;
 }
 
 // app.js entrega aqui COMO se construye el indice, en vez de construirlo de entrada.
@@ -823,46 +914,68 @@ export function setGlobalSearchLoader(fn) { PEDIR_INDICE = fn || null; }
 // perfil), asi que se olvida y se vuelve a pedir cuando alguien busque.
 export function resetGlobalSearch() { GLOBAL_INDEX = []; NAVIGATE = null; indiceListo = false; }
 export function prepararBuscador() { if (!indiceListo && PEDIR_INDICE) PEDIR_INDICE(); }
-function normalize(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
-// Solo cuenta si q aparece al inicio de una "palabra" (inicio de cadena o tras un separador),
-// para que p. ej. "SOFA" no encuentre falsos positivos dentro de "esofágicas".
-function matchesQuery(label, q) {
-  const norm = normalize(label);
-  let idx = norm.indexOf(q);
-  while (idx !== -1) {
-    if (idx === 0 || !/[a-z0-9]/.test(norm[idx - 1])) return true;
-    idx = norm.indexOf(q, idx + 1);
-  }
-  return false;
+// NFKD y no NFD: separa la tilde y ademas convierte los subindices en cifras, de modo que
+// "cha2ds2" encuentra "CHA₂DS₂-VA".
+function palabras(s) {
+  return (s || '').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 }
-function runSearch(query) {
-  const box = document.getElementById('search-results');
-  const q = normalize(query.trim());
-  if (!q) { box.classList.remove('active'); box.innerHTML = ''; return; }
-  if (!indiceListo) {
-    prepararBuscador();
-    box.innerHTML = '<div class="search-empty">Preparando el buscador…</div>';
-    box.classList.add('active');
-    return;
-  }
-  const matches = GLOBAL_INDEX.filter(item => matchesQuery(item.label, q)).slice(0, 8);
-  box.innerHTML = matches.length
-    ? matches.map((m, i) => `<div class="search-item" data-idx="${i}"><span class="search-item-label">${m.label}</span><span class="search-item-type">${m.type}${m.scope ? ' · ' + m.scope : ''}</span></div>`).join('')
-    : '<div class="search-empty">Sin resultados.</div>';
+const VACIAS = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'y', 'e', 'o', 'en', 'con', 'por', 'para', 'a', 'al', 'un', 'una']);
+
+// Cada palabra buscada tiene que ser el INICIO de alguna del resultado (asi "SOFA" no sale dentro
+// de "esofágicas"), en cualquier orden, y vale que este en el titulo, en el tema al que pertenece
+// o en sus otros nombres (`alias`). Primero el tema, luego lo que lo lleva en su propio titulo.
+// Si nada cumple todas las palabras se ofrece lo que cumpla alguna, antes que un "sin resultados".
+export function buscarEnIndice(index, query, max = 8) {
+  const todas = palabras(query);
+  if (!todas.length) return [];
+  const utiles = todas.filter(p => !VACIAS.has(p));
+  const q = utiles.length ? utiles : todas;
+  const frase = todas.join(' ');
+  const empieza = (lista, p) => lista.some(w => w.startsWith(p));
+  const completos = [], parciales = [];
+  index.forEach((item, orden) => {
+    const label = palabras(item.label), alias = palabras(item.alias), scope = palabras(item.scope);
+    const enLabel = q.filter(p => empieza(label, p)).length;
+    const hallados = q.filter(p => empieza(label, p) || empieza(alias, p) || empieza(scope, p)).length;
+    if (!hallados) return;
+    const texto = label.join(' ');
+    let puntos = enLabel * 10;
+    if (enLabel === q.length) puntos += 20;
+    if (texto.startsWith(frase)) puntos += 15;
+    if (texto === frase) puntos += 25;
+    if (item.type === 'Tema') puntos += 30;
+    if (hallados === q.length) completos.push({ item, puntos, orden });
+    else if (q.some(p => p.length >= 4 && empieza(label, p))) parciales.push({ item, puntos: puntos + hallados * 10, orden });
+  });
+  return (completos.length ? completos : parciales)
+    .sort((a, b) => b.puntos - a.puntos || a.orden - b.orden).slice(0, max).map(r => r.item);
+}
+function runSearch(query, pre = '') {
+  const box = document.getElementById(pre + 'search-results');
+  if (!box) return;
+  if (!palabras(query).length) { box.classList.remove('active'); box.innerHTML = ''; return; }
+  if (!indiceListo) prepararBuscador();
+  const listo = indiceListo;
+  const matches = buscarEnIndice(listo ? GLOBAL_INDEX : INDICE_TEMAS, query);
+  const navegar = listo ? NAVIGATE : NAVEGAR_TEMAS;
+  box.innerHTML = matches.map((m, i) => `<button type="button" class="search-item" data-idx="${i}"><span class="search-item-label">${m.label}</span><span class="search-item-type">${m.type}${m.scope ? ' · ' + m.scope : ''}</span></button>`).join('')
+    + (listo ? (matches.length ? '' : '<div class="search-empty">Sin resultados.</div>') : '<div class="search-empty">Preparando el buscador…</div>');
   box.classList.add('active');
   box.querySelectorAll('.search-item').forEach(el => {
     el.addEventListener('click', () => {
       const m = matches[+el.dataset.idx];
       clearSearch();
-      if (NAVIGATE) NAVIGATE(m);
+      if (navegar) navegar(m);
     });
   });
 }
 function clearSearch() {
-  const inp = document.getElementById('search-input');
-  if (inp) inp.value = '';
-  const box = document.getElementById('search-results');
-  if (box) box.classList.remove('active');
+  CAJAS_BUSQUEDA.forEach(pre => {
+    const inp = document.getElementById(pre + 'search-input');
+    if (inp) inp.value = '';
+    const box = document.getElementById(pre + 'search-results');
+    if (box) box.classList.remove('active');
+  });
 }
 
 /* ---------------- Scrollspy (pills) ---------------- */
@@ -914,12 +1027,7 @@ export function mountStudy(topic) {
       ${buildTree()}
     </div>
     <nav class="pillbar">${navPills}</nav>
-    <div class="searchbar-wrap">
-      <div class="searchbar">
-        <input type="text" id="search-input" placeholder="Buscar en toda la app: temas, escalas, calculadoras, VPO, protocolos…" autocomplete="off" onfocus="rmPrepararBuscador()" oninput="runSearch(this.value)">
-        <div class="search-results" id="search-results"></div>
-      </div>
-    </div>
+    ${buscadorHTML()}
     ${buildDefinicion()}
     ${buildDiagnostico()}
     ${buildClasificacion()}
@@ -1025,8 +1133,7 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('click', e => {
   if (!e.target.closest('.searchbar')) {
-    const box = document.getElementById('search-results');
-    if (box) box.classList.remove('active');
+    document.querySelectorAll('.search-results').forEach(box => box.classList.remove('active'));
   }
   const img = e.target.closest('.modal-figure img, .stigma-embed img');
   if (img) openImgLightbox(img.currentSrc || img.src, img.alt);
