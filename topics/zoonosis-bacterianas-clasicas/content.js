@@ -173,7 +173,7 @@ export const content = {
     {
       nombre: 'Fiebre tifoidea no complicada',
       color: '#3d5a7a',
-      definicion: 'Infección invasora de la sangre y los tejidos reticuloendoteliales por Salmonella enterica serovar Typhi, bacilo gramnegativo exclusivo del ser humano. Con los serovares Paratyphi A, B y C forma la fiebre entérica; Paratyphi A causa cerca de 25 % de los casos en el sur de Asia.',
+      definicion: 'Infección invasora de la sangre y los tejidos reticuloendoteliales por Salmonella entérica serovar Typhi, bacilo gramnegativo exclusivo del ser humano. Con los serovares Paratyphi A, B y C forma la fiebre entérica; Paratyphi A causa cerca de 25 % de los casos en el sur de Asia.',
       fisiopatologia: 'Transmisión fecal-oral, sobre todo indirecta por agua y alimentos contaminados con heces de una persona en fase aguda, convaleciente o portadora. La bacteria cruza el epitelio intestinal y se disemina; la carga en la médula ósea es mucho mayor que en la sangre, donde llega al máximo en la primera semana.',
       epidemiologia: 'En 2017, 10,9 millones de casos y 116 800 muertes, con letalidad global de 0,95 %. El sur de Asia concentra 71,8 % de la fiebre entérica. En las zonas endémicas aparece desde la lactancia y alcanza su pico a los 5 a 9 años. En los países no endémicos casi todos los casos son de viajeros, contactos de un viajero o comida preparada por un portador.',
       factores_riesgo: [

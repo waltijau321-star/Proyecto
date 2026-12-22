@@ -39,7 +39,7 @@ export const calculators = [
       { name: 'gc', id: 'hp-ph-gc', type: 'number', step: '0.1', label: 'Gasto cardiaco (L/min)', placeholder: 'ej. 4.2', row: 'r2' },
       { name: 'pad', id: 'hp-ph-pad', type: 'number', step: '1', required: false, label: 'Presión auricular derecha media (mmHg, opcional)', placeholder: 'ej. 8', row: 'r2' },
       { name: 'svo2', id: 'hp-ph-svo2', type: 'number', step: '1', required: false, label: 'Saturación venosa mixta de oxígeno (%, opcional)', placeholder: 'ej. 65' },
-      { type: 'note', text: 'Resistencia vascular pulmonar = (presión media menos enclavamiento) dividido entre el gasto cardiaco, en unidades Wood. La guía ESC/ERS de 2022 bajo los dos umbrales: la presión media de 25 o más a MAYOR DE 20 mmHg, y la resistencia de mayor de 3 a MAYOR DE 2 unidades Wood, porque los pacientes de esa franja intermedia ya tenian peor pronóstico. La presión auricular derecha y la saturación venosa mixta no entran en la definición pero son dos de los marcadores hemodinámicos de riesgo más potentes.' }
+      { type: 'note', text: 'Resistencia vascular pulmonar = (presión media menos enclavamiento) dividido entre el gasto cardiaco, en unidades Wood. La guía ESC/ERS de 2022 bajo los dos umbrales: la presión media de 25 o más a MAYOR DE 20 mmHg, y la resistencia de mayor de 3 a MAYOR DE 2 unidades Wood, porque los pacientes de esa franja intermedia ya tenían peor pronóstico. La presión auricular derecha y la saturación venosa mixta no entran en la definición pero son dos de los marcadores hemodinámicos de riesgo más potentes.' }
     ],
     compute(v) {
       if (v.pap == null || v.pcp == null || v.gc == null) return null;
@@ -90,7 +90,7 @@ export const calculators = [
       if (r.riesgoHemo.length) s += ` <strong style="color:#8c3a34;">Marcadores hemodinámicos de riesgo alto presentes</strong>: ${r.riesgoHemo.join(' y ')}. Son de los predictores más potentes y, en el grupo 1, empujan hacia el tratamiento más intensivo y hacia la remisión a trasplante.`;
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.hp ? `${r.perfil}, resistencia ${r.rvp.toFixed(1)} UW` : 'sin hipertensión pulmonar')
+    fragment: r => r.invalido ? 'valores no válidos' : (r.hp ? `${r.perfil}, resistencia ${r.rvp.toFixed(1)} UW` : 'sin hipertensión pulmonar')
   },
   {
     key: 'probabilidad-eco', title: 'Probabilidad ecocardiográfica de hipertensión pulmonar', accent: '#3d5a73',
@@ -106,8 +106,8 @@ export const calculators = [
       { name: 'a', id: 'hp-pe-a', type: 'checkbox', label: 'Signos de la categoría A (ventrículos)' },
       { type: 'note', text: 'Categoría B, arteria pulmonar: tiempo de aceleración en el tracto de salida derecho menor de 105 ms o muesca mesosistólica, velocidad de la insuficiencia pulmonar protodiastolica mayor de 2.2 m/s, diámetro de la arteria pulmonar mayor que el de la aorta o mayor de 25 mm.' },
       { name: 'b', id: 'hp-pe-b', type: 'checkbox', label: 'Signos de la categoría B (arteria pulmonar)' },
-      { type: 'note', text: 'Categoría C, vena cava y auricula derecha: vena cava inferior mayor de 21 mm con colapso inspiratorio reducido, área de la auricula derecha en telesistole mayor de 18 cm2.' },
-      { name: 'c', id: 'hp-pe-c', type: 'checkbox', label: 'Signos de la categoría C (vena cava y auricula derecha)' },
+      { type: 'note', text: 'Categoría C, vena cava y aurícula derecha: vena cava inferior mayor de 21 mm con colapso inspiratorio reducido, área de la aurícula derecha en telesistole mayor de 18 cm2.' },
+      { name: 'c', id: 'hp-pe-c', type: 'checkbox', label: 'Signos de la categoría C (vena cava y aurícula derecha)' },
       { type: 'note', text: 'Hacen falta signos de AL MENOS DOS de las tres categorías para que cuenten como "otros signos". La ecocardiografía ESTIMA la probabilidad, no mide la presión ni establece el diagnóstico: sirve para decidir a quien se estudia más y a quien se cateteriza. Una ventana mala, frecuente en el paciente con enfisema u obesidad, la hace poco fiable en los dos sentidos.' }
     ],
     compute(v) {
@@ -125,7 +125,7 @@ export const calculators = [
       if (r.prob === 'BAJA') {
         s += 'Buscar otras causas de la disnea. Si la sospecha clínica es alta pese a todo (esclerosis sistémica, antecedente de embolia pulmonar, historia familiar o portador de mutación conocida), no cerrar el caso aquí: repetir el estudio o pasar a pruebas adicionales, porque en la ventana mala el ecocardiograma infravalora.';
       } else if (r.prob === 'INTERMEDIA') {
-        s += 'Continuar el estudio buscando PRIMERO las causas frecuentes: cardiopatía izquierda (grupo 2) y enfermedad pulmonar o hipoxia (grupo 3), con función pulmonar, gasometría, tomografía y valoración cardiológica. Si se identifican y explican el cuadro, se tratan y ahi termina el algoritmo.';
+        s += 'Continuar el estudio buscando PRIMERO las causas frecuentes: cardiopatía izquierda (grupo 2) y enfermedad pulmonar o hipoxia (grupo 3), con función pulmonar, gasometría, tomografía y valoración cardiológica. Si se identifican y explican el cuadro, se tratan y ahí termina el algoritmo.';
       } else {
         s += 'Continuar el estudio de forma decidida. Descartar los grupos 2 y 3, y solicitar <strong>gammagrafía de ventilación y perfusión</strong>, que es obligatoria porque descarta el grupo 4, el único potencialmente curable. Si persiste la sospecha de grupo 1 o 4, remitir a centro experto ANTES del cateterismo.';
       }
@@ -197,7 +197,7 @@ export const calculators = [
       s += ' Corregir además la ferropenia, que es muy frecuente y limita la capacidad de ejercicio, y revisar la anticoncepción en la mujer en edad fértil.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `riesgo ${r.riesgo}`
+    fragment: r => r.invalido ? 'valores no válidos' : `riesgo ${r.riesgo}`
   },
   {
     key: 'vasorreactividad', title: 'Prueba de vasorreactividad aguda', accent: '#8a6a1f',
@@ -207,7 +207,7 @@ export const calculators = [
       { name: 'tipo', id: 'hp-vr-tipo', type: 'select', label: 'Tipo de hipertensión arterial pulmonar', options: [
         { value: '', label: 'Selecciona' },
         { value: 'idio', label: 'Idiopática, hereditaria o inducida por fármacos' },
-        { value: 'asoc', label: 'Asociada (conectivopatia, VIH, portopulmonar, cardiopatía congénita)' },
+        { value: 'asoc', label: 'Asociada (conectivopatía, VIH, portopulmonar, cardiopatía congénita)' },
         { value: 'otro', label: 'Otro grupo (2, 3, 4 o 5)' } ] },
       { name: 'papPre', id: 'hp-vr-papp', type: 'number', step: '1', label: 'Presión pulmonar media BASAL (mmHg)', placeholder: 'ej. 55', row: 'r1' },
       { name: 'papPost', id: 'hp-vr-papo', type: 'number', step: '1', label: 'Presión pulmonar media TRAS el vasodilatador (mmHg)', placeholder: 'ej. 38', row: 'r1' },
@@ -246,7 +246,7 @@ export const calculators = [
       }
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `prueba ${r.positiva ? 'positiva' : 'negativa'}${r.indicada ? '' : ' (no indicada en este tipo)'}`
+    fragment: r => r.invalido ? 'valores no válidos' : `prueba ${r.positiva ? 'positiva' : 'negativa'}${r.indicada ? '' : ' (no indicada en este tipo)'}`
   }
 ];
 

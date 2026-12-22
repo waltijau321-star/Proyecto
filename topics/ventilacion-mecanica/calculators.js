@@ -139,7 +139,7 @@ export const calculators = [
       return { rox, cat };
     },
     format: r => {
-      if (r.invalido) return 'SpO2 y FiO2 en porcentaje validos y frecuencia positiva.';
+      if (r.invalido) return 'SpO2 y FiO2 en porcentaje válidos y frecuencia positiva.';
       return `<strong>Índice ROX ${r.rox.toFixed(2)}</strong>: ${r.cat}.`;
     },
     fragment: r => r.invalido ? 'índice ROX no valido' : `índice ROX ${r.rox.toFixed(2)}`

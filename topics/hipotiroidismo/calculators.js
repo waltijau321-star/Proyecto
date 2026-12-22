@@ -81,7 +81,7 @@ export const calculators = [
         detalle = t3Alta
           ? 'TSH suprimida con T4 libre normal y T3 alta: el exceso hormonal es a expensas de T3.'
           : 'TSH suprimida con T4 libre y T3 normales.';
-        siguiente = 'Confirmar y buscar causa. Importa por la fibrilación auricular y la pérdida ósea, sobre todo en mayores de 65 anos. Si el paciente toma levotiroxina, lo más probable es sobretratamiento: bajar la dosis.';
+        siguiente = 'Confirmar y buscar causa. Importa por la fibrilación auricular y la pérdida ósea, sobre todo en mayores de 65 años. Si el paciente toma levotiroxina, lo más probable es sobretratamiento: bajar la dosis.';
       } else {
         patron = 'Perfil tiroideo normal';
         detalle = 'TSH y T4 libre dentro del rango del contexto elegido.';
@@ -101,7 +101,7 @@ export const calculators = [
       if (r.antiTPO === 'neg') s += ' Anticuerpos antitiroperoxidasa negativos: no descartan tiroiditis autoinmune (son negativos en el 5 al 10%), pero obligan a repasar causas yatrógenas, déficit de yodo y formas transitorias.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `${r.patron} (TSH ${r.tsh}, T4L ${r.t4l})`
+    fragment: r => r.invalido ? 'valores no válidos' : `${r.patron} (TSH ${r.tsh}, T4L ${r.t4l})`
   },
   {
     key: 'dosis-levotiroxina', title: 'Dosis de levotiroxina', accent: '#3d5a73',
@@ -111,13 +111,13 @@ export const calculators = [
       { name: 'peso', id: 'hipo-lt-peso', type: 'number', step: '0.1', label: 'Peso corporal (kg)', placeholder: 'ej. 68', row: 'r1' },
       { name: 'escenario', id: 'hipo-lt-esc', type: 'select', label: 'Escenario', options: [
         { value: '', label: 'Selecciona' },
-        { value: 'joven', label: 'Hipotiroidismo franco, menor de 60 anos sin cardiopatía' },
-        { value: 'anciano', label: 'Hipotiroidismo franco, mayor de 60 anos o con cardiopatía isquémica' },
+        { value: 'joven', label: 'Hipotiroidismo franco, menor de 60 años sin cardiopatía' },
+        { value: 'anciano', label: 'Hipotiroidismo franco, mayor de 60 años o con cardiopatía isquémica' },
         { value: 'subclinico', label: 'Hipotiroidismo subclínico con indicación de tratar' },
         { value: 'central', label: 'Hipotiroidismo central' },
         { value: 'embarazo', label: 'Embarazo en paciente ya tratada' } ], row: 'r1' },
-      { name: 'dosisPrevia', id: 'hipo-lt-prev', type: 'number', step: '1', required: false, label: 'Solo para el embarazo: dosis actual (microgramos/dia)', placeholder: 'ej. 100' },
-      { type: 'note', text: 'La dosis plena de sustitución es de 1.6 microgramos por kilo y dia y se calcula mejor sobre PESO IDEAL que sobre peso real, sobre todo en la obesidad: si el paciente es obeso, introduce aquí su peso ideal aproximado. Se toma en ayunas 30 a 60 minutos antes del desayuno, o al acostarse 3 horas después de cenar, y separada al menos 4 horas del calcio, el hierro, los inhibidores de la bomba de protones, el sevelamer y las resinas. La TSH se recontrola a las 6 a 8 semanas de cada cambio, NUNCA antes: el eje tarda ese tiempo en reequilibrarse.' }
+      { name: 'dosisPrevia', id: 'hipo-lt-prev', type: 'number', step: '1', required: false, label: 'Solo para el embarazo: dosis actual (microgramos/día)', placeholder: 'ej. 100' },
+      { type: 'note', text: 'La dosis plena de sustitución es de 1.6 microgramos por kilo y día y se calcula mejor sobre PESO IDEAL que sobre peso real, sobre todo en la obesidad: si el paciente es obeso, introduce aquí su peso ideal aproximado. Se toma en ayunas 30 a 60 minutos antes del desayuno, o al acostarse 3 horas después de cenar, y separada al menos 4 horas del calcio, el hierro, los inhibidores de la bomba de protones, el sevelamer y las resinas. La TSH se recontrola a las 6 a 8 semanas de cada cambio, NUNCA antes: el eje tarda ese tiempo en reequilibrarse.' }
     ],
     compute(v) {
       if (v.peso == null || !v.escenario) return null;
@@ -127,21 +127,21 @@ export const calculators = [
       let inicio, titulacion, objetivo, aviso = null;
 
       if (e === 'joven') {
-        inicio = `${plena} microgramos al dia (dosis plena desde el inicio)`;
+        inicio = `${plena} microgramos al día (dosis plena desde el inicio)`;
         titulacion = 'Recontrolar TSH a las 6 a 8 semanas y ajustar en escalones de 12.5 a 25 microgramos.';
         objetivo = 'TSH dentro del rango normal, preferentemente en su mitad baja.';
       } else if (e === 'anciano') {
-        inicio = '12.5 a 25 microgramos al dia';
-        titulacion = `Subir 12.5 a 25 microgramos cada 4 a 6 semanas según tolerancia hasta acercarse a la dosis plena estimada de ${plena} microgramos al dia. Si aparece angina o taquiarritmia, detener el ascenso y retroceder un escalón.`;
-        objetivo = 'TSH en el rango normal, aceptando la mitad alta o incluso el limite superior en el mayor de 70 a 80 anos.';
+        inicio = '12.5 a 25 microgramos al día';
+        titulacion = `Subir 12.5 a 25 microgramos cada 4 a 6 semanas según tolerancia hasta acercarse a la dosis plena estimada de ${plena} microgramos al día. Si aparece angina o taquiarritmia, detener el ascenso y retroceder un escalón.`;
+        objetivo = 'TSH en el rango normal, aceptando la mitad alta o incluso el limite superior en el mayor de 70 a 80 años.';
         aviso = 'Acelerar de golpe un corazón acostumbrado a la bradicardia puede desencadenar angina, infarto o una arritmia. En la cardiopatía isquémica avanzada puede ser necesario revascularizar antes de completar la sustitución.';
       } else if (e === 'subclinico') {
         const sub = Math.max(25, Math.round(v.peso * 1.0 / 12.5) * 12.5);
-        inicio = `${Math.min(sub, 75)} microgramos al dia (orientativo: 25 a 75 microgramos, alrededor de 1 microgramo por kilo)`;
+        inicio = `${Math.min(sub, 75)} microgramos al día (orientativo: 25 a 75 microgramos, alrededor de 1 microgramo por kilo)`;
         titulacion = 'Recontrolar TSH a las 6 a 8 semanas. Rara vez hace falta llegar a la dosis plena de sustitución.';
         objetivo = 'TSH dentro del rango normal. Si se trato por síntomas, reevaluar a los 3 a 6 meses y RETIRAR el fármaco si no han mejorado.';
       } else if (e === 'central') {
-        inicio = `${plena} microgramos al dia, ajustando según edad y cardiopatía igual que en el primario`;
+        inicio = `${plena} microgramos al día, ajustando según edad y cardiopatía igual que en el primario`;
         titulacion = 'Medir T4 libre antes de la toma diaria y ajustar hasta situarla en la mitad alta del rango.';
         objetivo = 'T4 libre en la mitad alta del rango de referencia. La TSH NO sirve como objetivo y no debe usarse para titular.';
         aviso = 'ANTES de la primera dosis hay que descartar y, si existe, tratar la insuficiencia suprarrenal: la levotiroxina acelera el aclaramiento del cortisol y puede precipitar una crisis addisoniana. Primero el glucocorticoide, después la levotiroxina.';
@@ -150,7 +150,7 @@ export const calculators = [
         if (prev == null) return { faltaPrevia: true, plena };
         if (!(prev > 0 && prev < 1000)) return { invalido: true };
         const nueva = Math.round(prev * 1.275 / 12.5) * 12.5;
-        inicio = `${nueva} microgramos al dia (subida del 25 al 30% sobre los ${prev} actuales). Alternativa práctica equivalente: mantener la dosis diaria y anadir DOS dosis extra a la semana.`;
+        inicio = `${nueva} microgramos al día (subida del 25 al 30% sobre los ${prev} actuales). Alternativa práctica equivalente: mantener la dosis diaria y añadir DOS dosis extra a la semana.`;
         titulacion = 'TSH cada 4 semanas hasta la semana 16 a 20, y al menos una vez más hacia la semana 30.';
         objetivo = 'TSH en la mitad baja del rango específico del trimestre. Tras el parto, volver a la dosis pregestacional y recontrolar a las 6 semanas.';
         aviso = 'Subir la dosis en cuanto se confirma el embarazo, sin esperar a la analítica: el desarrollo neurológico fetal del primer trimestre depende por completo de la T4 materna. Separar 4 horas del hierro y el calcio del complejo prenatal.';
@@ -162,13 +162,13 @@ export const calculators = [
       if (r.invalido) return 'Revisa el peso (25 a 300 kg) y, en el embarazo, la dosis actual.';
       if (r.faltaPrevia) return 'Para el escenario de embarazo hace falta la dosis actual de levotiroxina: la regla es subirla un 25 a 30% en cuanto se confirma la gestación.';
       let s = `<strong>Dosis de inicio: ${r.inicio}.</strong> `;
-      if (r.escenario !== 'embarazo' && r.escenario !== 'subclinico') s += `Dosis plena de sustitución estimada: <strong>${r.plena} microgramos al dia</strong> (1.6 microgramos por kilo). `;
+      if (r.escenario !== 'embarazo' && r.escenario !== 'subclinico') s += `Dosis plena de sustitución estimada: <strong>${r.plena} microgramos al día</strong> (1.6 microgramos por kilo). `;
       s += `<strong>Titulación:</strong> ${r.titulacion} <strong>Objetivo:</strong> ${r.objetivo}`;
       if (r.aviso) s += ` <strong>Aviso:</strong> ${r.aviso}`;
       s += ' <strong>Absorción:</strong> en ayunas 30 a 60 minutos antes del desayuno (o al acostarse, 3 horas después de cenar) y separada 4 horas del calcio, el hierro, los inhibidores de la bomba de protones, el sevelamer y las resinas. Si la TSH no baja, revisar adherencia y horario ANTES de subir la dosis.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.faltaPrevia ? 'falta la dosis actual' : (r.escenario === 'embarazo' ? `subir de ${r.prev} a ${r.nueva} microgramos/dia` : `inicio ${r.inicio.split(' ')[0]} microgramos/dia`))
+    fragment: r => r.invalido ? 'valores no válidos' : (r.faltaPrevia ? 'falta la dosis actual' : (r.escenario === 'embarazo' ? `subir de ${r.prev} a ${r.nueva} microgramos/día` : `inicio ${r.inicio.split(' ')[0]} microgramos/día`))
   }
 ];
 

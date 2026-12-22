@@ -64,10 +64,10 @@ function categoriaRiesgo(edad, pct) {
 export const calculators = [
   {
     key: 'score2', title: 'SCORE2 y SCORE2-OP', accent: '#8a2f43',
-    subtitle: 'Riesgo cardiovascular a 10 anos (ESC), calibrado por región',
+    subtitle: 'Riesgo cardiovascular a 10 años (ESC), calibrado por región',
     incompleteMsg: 'Completa edad (40 a 89), sexo, PA sistólica, colesterol total y HDL, y la región.',
     fields: [
-      { name: 'edad', id: 'hta-s2-edad', type: 'number', label: 'Edad (anos)', placeholder: '40 a 89', row: 'r1' },
+      { name: 'edad', id: 'hta-s2-edad', type: 'number', label: 'Edad (años)', placeholder: '40 a 89', row: 'r1' },
       { name: 'sexo', id: 'hta-s2-sexo', type: 'select', label: 'Sexo', options: [
         { value: '', label: 'Selecciona' }, { value: 'male', label: 'Masculino' }, { value: 'female', label: 'Femenino' }], row: 'r1' },
       { name: 'sbp', id: 'hta-s2-sbp', type: 'number', label: 'PA sistólica (mmHg)', placeholder: 'ej. 150', row: 'r2' },
@@ -80,7 +80,7 @@ export const calculators = [
         { value: 'moderado', label: 'Riesgo moderado' },
         { value: 'alto', label: 'Riesgo alto' },
         { value: 'muyalto', label: 'Riesgo muy alto' }] },
-      { type: 'note', text: 'Región: México y Latinoamerica no tienen una calibración oficial de la ESC; usar la región moderada o alta como aproximación y el juicio clínico. No usar en diabetes (SCORE2-Diabetes), enfermedad cardiovascular establecida, enfermedad renal crónica moderada-grave o hipercolesterolemia familiar, que ya son de riesgo alto.' }
+      { type: 'note', text: 'Región: México y Latinoamérica no tienen una calibración oficial de la ESC; usar la región moderada o alta como aproximación y el juicio clínico. No usar en diabetes (SCORE2-Diabetes), enfermedad cardiovascular establecida, enfermedad renal crónica moderada-grave o hipercolesterolemia familiar, que ya son de riesgo alto.' }
     ],
     compute(v) {
       if ([v.edad, v.sbp, v.coltotal, v.colhdl].some(x => x == null)) return null;
@@ -94,13 +94,13 @@ export const calculators = [
       return { pct: r.pct, modelo: r.modelo, cat, edad: v.edad };
     },
     format: r => {
-      if (r.fueraRango) return 'SCORE2 y SCORE2-OP solo están validados entre los 40 y los 89 anos.';
+      if (r.fueraRango) return 'SCORE2 y SCORE2-OP solo están validados entre los 40 y los 89 años.';
       const impl = r.cat === 'muy alto'
         ? 'Riesgo muy alto: tratamiento farmacológico y objetivo de PA estricto.'
         : r.cat === 'alto'
           ? 'Riesgo alto: iniciar tratamiento farmacológico junto con el estilo de vida.'
-          : 'Riesgo bajo a moderado: estilo de vida y fármacos solo si hay hipertensión establecida o dano de órgano.';
-      return `<strong>${r.modelo} ${r.pct.toFixed(1)}% a 10 anos</strong>. Categoría para ${r.edad < 50 ? 'menores de 50 anos' : r.edad < 70 ? '50 a 69 anos' : '70 anos o más'}: <strong>${r.cat}</strong>. ${impl}`;
+          : 'Riesgo bajo a moderado: estilo de vida y fármacos solo si hay hipertensión establecida o daño de órgano.';
+      return `<strong>${r.modelo} ${r.pct.toFixed(1)}% a 10 años</strong>. Categoría para ${r.edad < 50 ? 'menores de 50 años' : r.edad < 70 ? '50 a 69 años' : '70 años o más'}: <strong>${r.cat}</strong>. ${impl}`;
     },
     fragment: r => r.fueraRango ? 'SCORE2 fuera de rango de edad' : `${r.modelo} ${r.pct.toFixed(1)}% (riesgo ${r.cat})`
   },

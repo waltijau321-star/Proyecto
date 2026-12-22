@@ -23,7 +23,7 @@ export const calculators = [
       { name: 'nocturnos', id: 'asma-cg-noc', type: 'checkbox', label: 'Algún despertar nocturno a causa del asma' },
       { name: 'rescate', id: 'asma-cg-res', type: 'checkbox', label: 'Uso del rescate más de dos veces por semana (sin contar el previo al ejercicio)' },
       { name: 'actividad', id: 'asma-cg-act', type: 'checkbox', label: 'Limitación de la actividad por el asma' },
-      { type: 'note', text: 'Riesgo futuro de exacerbación. Es una dimension INDEPENDIENTE: un paciente con pocos síntomas puede estar en alto riesgo.' },
+      { type: 'note', text: 'Riesgo futuro de exacerbación. Es una dimensión INDEPENDIENTE: un paciente con pocos síntomas puede estar en alto riesgo.' },
       { name: 'intubado', id: 'asma-cg-int', type: 'checkbox', label: 'Intubación o ingreso en cuidados intensivos por asma en cualquier momento' },
       { name: 'ingreso', id: 'asma-cg-ing', type: 'checkbox', label: 'Ingreso o visita a urgencias por asma en el último año' },
       { name: 'sinCI', id: 'asma-cg-sci', type: 'checkbox', label: 'No usa corticoide inhalado, o lo usa con mala adherencia o mala técnica' },
@@ -54,7 +54,7 @@ export const calculators = [
       else s += 'Revisar diagnóstico, técnica, adherencia y comorbilidades, y después subir de escalón. Considerar un ciclo corto de corticoide oral si el deterioro es agudo, y citar a las 2 a 6 semanas para reevaluar. ';
       if (r.nRiesgos) {
         s += `<strong style="color:#8c3a34;">Riesgo futuro elevado:</strong> ${r.nRiesgos} factor${r.nRiesgos === 1 ? '' : 'es'} presente${r.nRiesgos === 1 ? '' : 's'} (${r.riesgos.join('; ')}). `;
-        s += 'Esta dimension es independiente del control sintomático: obliga a asegurar corticoide inhalado, plan de acción escrito, revisión precoz y, si procede, derivación a unidad especializada. ';
+        s += 'Esta dimensión es independiente del control sintomático: obliga a asegurar corticoide inhalado, plan de acción escrito, revisión precoz y, si procede, derivación a unidad especializada. ';
         if (r.intubado) s += '<strong>El antecedente de intubación por asma</strong> es el factor de riesgo más potente de muerte por asma y no caduca. ';
         if (r.sabaAlto) s += '<strong>Consumir más de un envase de rescate al mes</strong> se asocia de forma consistente a exacerbaciones graves y a mortalidad. ';
         if (r.sinCI) s += '<strong>La ausencia de corticoide inhalado</strong> es el factor de riesgo más fácil de corregir de toda la lista. ';
@@ -79,8 +79,8 @@ export const calculators = [
         { value: '5', label: 'Nunca (5)' } ] },
       { name: 'p2', id: 'asma-act-2', type: 'select', label: '2. Con que frecuencia le ha faltado el aire?', options: [
         { value: '', label: 'Selecciona' },
-        { value: '1', label: 'Más de una vez al dia (1)' },
-        { value: '2', label: 'Una vez al dia (2)' },
+        { value: '1', label: 'Más de una vez al día (1)' },
+        { value: '2', label: 'Una vez al día (2)' },
         { value: '3', label: 'De 3 a 6 veces por semana (3)' },
         { value: '4', label: 'Una o dos veces por semana (4)' },
         { value: '5', label: 'Nunca (5)' } ] },
@@ -93,8 +93,8 @@ export const calculators = [
         { value: '5', label: 'Nunca (5)' } ] },
       { name: 'p4', id: 'asma-act-4', type: 'select', label: '4. Con que frecuencia uso su inhalador de rescate?', options: [
         { value: '', label: 'Selecciona' },
-        { value: '1', label: '3 o más veces al dia (1)' },
-        { value: '2', label: 'Una o dos veces al dia (2)' },
+        { value: '1', label: '3 o más veces al día (1)' },
+        { value: '2', label: 'Una o dos veces al día (2)' },
         { value: '3', label: 'De 2 a 3 veces por semana (3)' },
         { value: '4', label: 'Una vez por semana o menos (4)' },
         { value: '5', label: 'Nunca (5)' } ] },
@@ -119,7 +119,7 @@ export const calculators = [
     format: r => {
       let s = `<strong>ACT ${r.total} de 25 puntos: asma ${r.categoria}.</strong> Desglose: actividad ${r.nums[0]}, disnea ${r.nums[1]}, despertares ${r.nums[2]}, rescate ${r.nums[3]}, percepción global ${r.nums[4]}. `;
       if (r.total >= 20) s += 'Mantener el tratamiento y, tras 3 meses estable, valorar bajar de escalón reduciendo del 25 al 50% de la dosis sin retirar el corticoide inhalado. ';
-      else if (r.total >= 16) s += 'Revisar diagnóstico, técnica del inhalador, adherencia y comorbilidades antes de subir de escalón: en la mayoría de los pacientes el problema esta ahi y no en la potencia del tratamiento. ';
+      else if (r.total >= 16) s += 'Revisar diagnóstico, técnica del inhalador, adherencia y comorbilidades antes de subir de escalón: en la mayoría de los pacientes el problema esta ahí y no en la potencia del tratamiento. ';
       else s += '<strong>Control muy pobre.</strong> Revisar todo lo anterior, subir de escalón, valorar un ciclo corto de corticoide oral si el deterioro es agudo y citar a las 2 a 6 semanas. Si persiste pese a dosis altas bien tomadas, derivar para valorar asma grave. ';
       if (r.nums[3] <= 2) s += '<strong>El uso frecuente del rescate</strong> es el ítem de mayor valor pronóstico de los cinco: se asocia a exacerbaciones graves y a mortalidad, y obliga a asegurar que el paciente lleva corticoide inhalado. ';
       s += `El ítem peor puntuado es el ${r.peor}, y suele ser el mejor punto de partida para la conversación con el paciente.`;
@@ -135,9 +135,9 @@ export const calculators = [
       { name: 'pre', id: 'asma-rev-pre', type: 'number', step: '10', label: 'FEV1 ANTES del broncodilatador (mL)', placeholder: 'ej. 2100', row: 'r1' },
       { name: 'post', id: 'asma-rev-post', type: 'number', step: '10', label: 'FEV1 DESPUÉS del broncodilatador (mL)', placeholder: 'ej. 2480', row: 'r1' },
       { type: 'note', text: 'Se miden 10 a 15 minutos después de 200 a 400 microgramos de salbutamol. Para que la prueba valga, el paciente debe llegar sin broncodilatador de acción corta en las 4 horas previas ni de larga duración en las 24 a 36 horas previas.' },
-      { name: 'pefMax', id: 'asma-rev-max', type: 'number', step: '5', required: false, label: 'Flujo pico MÁXIMO del dia (L/min, opcional)', placeholder: 'ej. 420', row: 'r2' },
-      { name: 'pefMin', id: 'asma-rev-min', type: 'number', step: '5', required: false, label: 'Flujo pico MÍNIMO del dia (L/min, opcional)', placeholder: 'ej. 340', row: 'r2' },
-      { type: 'note', text: 'El criterio diagnóstico de GINA es la MEDIA de la amplitud diurna a lo largo de al menos 2 semanas, con dos medidas diarias. Esta calculadora da la amplitud de un dia: sirve para ir anotandola, no para diagnosticar con un solo dato.' }
+      { name: 'pefMax', id: 'asma-rev-max', type: 'number', step: '5', required: false, label: 'Flujo pico MÁXIMO del día (L/min, opcional)', placeholder: 'ej. 420', row: 'r2' },
+      { name: 'pefMin', id: 'asma-rev-min', type: 'number', step: '5', required: false, label: 'Flujo pico MÍNIMO del día (L/min, opcional)', placeholder: 'ej. 340', row: 'r2' },
+      { type: 'note', text: 'El criterio diagnóstico de GINA es la MEDIA de la amplitud diurna a lo largo de al menos 2 semanas, con dos medidas diarias. Esta calculadora da la amplitud de un día: sirve para ir anotandola, no para diagnosticar con un solo dato.' }
     ],
     compute(v) {
       if (v.pre == null || v.post == null) return null;
@@ -156,19 +156,19 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: FEV1 en mL (entre 100 y 8000), flujo pico en L/min y con el máximo no menor que el mínimo.';
       let s = `<strong>Cambio del FEV1: ${r.deltaMl > 0 ? '+' : ''}${Math.round(r.deltaMl)} mL (${r.deltaPct > 0 ? '+' : ''}${r.deltaPct.toFixed(1)}%).</strong> `;
       if (r.positiva) {
-        s += '<strong style="color:#3f6b52;">Prueba broncodilatadora POSITIVA</strong> (más del 12% Y más de 200 mL): documenta limitación variable al flujo aéreo y, con una historia compatible, confirma el asma. Conviene dejar constancia del valor en la historia, porque después de meses de corticoide inhalado ya no se podra repetir con el mismo resultado.';
+        s += '<strong style="color:#3f6b52;">Prueba broncodilatadora POSITIVA</strong> (más del 12% Y más de 200 mL): documenta limitación variable al flujo aéreo y, con una historia compatible, confirma el asma. Conviene dejar constancia del valor en la historia, porque después de meses de corticoide inhalado ya no se podrá repetir con el mismo resultado.';
       } else {
-        s += '<strong>Prueba broncodilatadora negativa</strong> con los criterios actuales (hacen falta más del 12% Y más de 200 mL). <strong>No descarta el asma</strong>: se repite en un dia sintomático, tras retirar el broncodilatador de larga duración, o se busca la variabilidad por otra vía (flujo pico durante 2 semanas, respuesta a 4 semanas de corticoide inhalado, prueba de ejercicio o provocación bronquial).';
+        s += '<strong>Prueba broncodilatadora negativa</strong> con los criterios actuales (hacen falta más del 12% Y más de 200 mL). <strong>No descarta el asma</strong>: se repite en un día sintomático, tras retirar el broncodilatador de larga duración, o se busca la variabilidad por otra vía (flujo pico durante 2 semanas, respuesta a 4 semanas de corticoide inhalado, prueba de ejercicio o provocación bronquial).';
       }
       if (r.pefAmp !== null) {
         s += ` <strong>Amplitud diurna del flujo pico: ${r.pefAmp.toFixed(1)}%.</strong> `;
         s += r.pefAmp > 10
           ? 'Por encima del 10% en el adulto, que es el umbral diagnóstico si se mantiene como MEDIA a lo largo de 2 semanas con dos medidas diarias.'
-          : 'Por debajo del 10%, el umbral del adulto. Un solo dia normal no significa nada: hay que completar las 2 semanas de registro antes de concluir.';
+          : 'Por debajo del 10%, el umbral del adulto. Un solo día normal no significa nada: hay que completar las 2 semanas de registro antes de concluir.';
       }
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `FEV1 ${r.deltaPct > 0 ? '+' : ''}${r.deltaPct.toFixed(1)}%, prueba ${r.positiva ? 'positiva' : 'negativa'}`
+    fragment: r => r.invalido ? 'valores no válidos' : `FEV1 ${r.deltaPct > 0 ? '+' : ''}${r.deltaPct.toFixed(1)}%, prueba ${r.positiva ? 'positiva' : 'negativa'}`
   },
   {
     key: 'gravedad-crisis', title: 'Gravedad de la crisis asmática', accent: '#8c3a34',
@@ -209,7 +209,7 @@ export const calculators = [
       if (r.invalido) return 'Revisa las constantes: frecuencia respiratoria de 5 a 80, frecuencia cardiaca de 20 a 250, saturación de 30 a 100% y flujo pico de 0 a 150% del mejor personal.';
       let s = `<strong>Crisis ${r.categoria}.</strong> `;
       if (r.n) s += `Criterios de gravedad presentes: ${r.criteriosGraves.join('; ')}. `;
-      s += '<strong>Tratamiento inmediato en toda crisis:</strong> salbutamol repetido en cámara espaciadora o nebulizado, <strong>corticoide sistémico en la primera hora</strong> (prednisona 40 a 50 mg al dia durante 5 a 7 días, sin pauta descendente) y oxígeno con objetivo de saturación del <strong>93 al 95%</strong> en el adulto (94 al 98% en la gestante). ';
+      s += '<strong>Tratamiento inmediato en toda crisis:</strong> salbutamol repetido en cámara espaciadora o nebulizado, <strong>corticoide sistémico en la primera hora</strong> (prednisona 40 a 50 mg al día durante 5 a 7 días, sin pauta descendente) y oxígeno con objetivo de saturación del <strong>93 al 95%</strong> en el adulto (94 al 98% en la gestante). ';
       if (r.vital) {
         s += '<strong style="color:#8c3a34;">Hay signos de riesgo vital: avisar a cuidados intensivos AHORA.</strong> ';
         if (r.paco2) s += 'Una PaCO2 normal o en ascenso significa que el paciente ya no puede mantener la hiperventilación y anuncia el fracaso ventilatorio. ';
@@ -223,7 +223,7 @@ export const calculators = [
       s += ' <strong>No</strong> dar antibiótico de rutina, <strong>no</strong> sedar y <strong>no</strong> usar aminofilina. <strong>Antes del alta, siempre</strong>: iniciar o subir el corticoide inhalado, entregar plan de acción escrito, comprobar la técnica del inhalador con el dispositivo real y citar en 2 a 7 días.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `crisis ${r.categoria}`
+    fragment: r => r.invalido ? 'valores no válidos' : `crisis ${r.categoria}`
   }
 ];
 

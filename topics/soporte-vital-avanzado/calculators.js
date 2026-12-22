@@ -38,7 +38,7 @@ export const calculators = [
         pasos.push('DESFIBRILAR de inmediato');
         pasos.push('Reanudar compresiones sin comprobar el pulso');
         pasos.push('Adrenalina 1 mg DESPUÉS de los intentos iniciales de desfibrilacion, y cada 3 a 5 min');
-        if (v.refractaria) pasos.push('Valorar amiodarona o lidocaina: pueden considerarse si no responde a la desfibrilacion');
+        if (v.refractaria) pasos.push('Valorar amiodarona o lidocaína: pueden considerarse si no responde a la desfibrilacion');
       } else {
         pasos.push('Compresiones de calidad con el mínimo de interrupciones');
         pasos.push('Adrenalina 1 mg CUANTO ANTES, y después cada 3 a 5 min');

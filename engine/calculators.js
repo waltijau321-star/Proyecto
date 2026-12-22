@@ -4,6 +4,7 @@
 // Ver el contrato en README y ejemplos en topics/*/calculators.js.
 
 import { registrarUso, infoDeCalculadora } from './herramientas.js';
+import { contieneTodas } from './texto-busqueda.js';
 
 let CALC_TOPIC = null; // { calculators:[...], combinedNote:{...}, accent }
 let GENERAL = [];      // calculadoras generales (todas las secciones)
@@ -423,6 +424,31 @@ function cardHTMLFor(topicId, key, title, sub, accent) {
 
 // Vista de la sección Calc: todas las calculadoras de todos los temas construidos,
 // agrupadas por tema (ya no depende de un "tema activo" único como mountCalculators).
+function grupoHTML(titulo, tarjetas) {
+  return `<section class="calc-grupo"><h3>${titulo}</h3>
+      <div class="calc-launch-grid">${tarjetas}</div></section>`;
+}
+
+// El filtro mira el nombre, la descripcion y el tema de cada calculadora.
+export function filtrarCalculadoras(root, consulta) {
+  let visibles = 0;
+  root.querySelectorAll('.calc-grupo').forEach(g => {
+    const titulo = g.querySelector('h3').textContent;
+    let enGrupo = 0;
+    g.querySelectorAll('.comp-card').forEach(c => {
+      const partes = [...c.querySelectorAll('h4, p')].map(e => e.textContent).join(' ');
+      const si = contieneTodas(titulo + ' ' + partes, consulta);
+      c.style.display = si ? '' : 'none';
+      if (si) enGrupo++;
+    });
+    g.style.display = enGrupo ? '' : 'none';
+    visibles += enGrupo;
+  });
+  const aviso = root.querySelector('#calc-filtro-aviso');
+  if (aviso) aviso.textContent = !consulta.trim() ? '' : visibles ? `${visibles} calculadora${visibles === 1 ? '' : 's'}` : 'Ninguna calculadora coincide.';
+  return visibles;
+}
+
 export function mountAllCalculators(root, topics) {
   ALL_TOPICS = {};
   topics.forEach(t => { if (t.meta) ALL_TOPICS[t.meta.id] = t; });
@@ -436,8 +462,7 @@ export function mountAllCalculators(root, topics) {
     }
     (t.calculators || []).forEach(c => cards.push(cardHTMLFor(t.meta.id, c.key, c.title, c.subtitle || '', accent)));
     if (!cards.length) return '';
-    return `<h3 style="font-family:'Newsreader',serif;font-size:1.15rem;color:var(--ink);margin:28px 0 12px;">${t.meta.titulo}</h3>
-      <div class="calc-launch-grid">${cards.join('')}</div>`;
+    return grupoHTML(t.meta.titulo, cards.join(''));
   }).join('');
 
   const generalCards = GENERAL.map(c => cardHTML(c.key, c.title, c.subtitle || '', c.accent || '#3d6b6b'));
@@ -447,11 +472,14 @@ export function mountAllCalculators(root, topics) {
   root.innerHTML = `
     <div class="sec-header"><h2>Calculadoras</h2>
       <p>Todas las calculadoras clínicas de la app, agrupadas por tema. Se irán agregando más a medida que se construyan nuevos temas.</p></div>
+    <div class="searchbar-wrap"><div class="searchbar">
+      <input type="search" id="calc-filtro" placeholder="Filtrar calculadoras…" aria-label="Filtrar calculadoras" autocomplete="off">
+      <div id="calc-filtro-aviso" role="status"></div>
+    </div></div>
     <div class="sec-body">
       ${groups}
-      ${generalCards.length ? `<h3 style="font-family:'Newsreader',serif;font-size:1.15rem;color:var(--ink);margin:28px 0 12px;">Generales</h3>
-      <div class="calc-launch-grid">${generalCards.join('')}</div>` : ''}
-      <h3 style="font-family:'Newsreader',serif;font-size:1.15rem;color:var(--ink);margin:28px 0 12px;">Herramientas de dosificación</h3>
-      <div class="calc-launch-grid">${infusionCard}</div>
+      ${generalCards.length ? grupoHTML('Generales', generalCards.join('')) : ''}
+      ${grupoHTML('Herramientas de dosificación', infusionCard)}
     </div>`;
+  root.querySelector('#calc-filtro').addEventListener('input', e => filtrarCalculadoras(root, e.target.value));
 }

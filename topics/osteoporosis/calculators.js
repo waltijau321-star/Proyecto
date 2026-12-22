@@ -27,17 +27,17 @@ export const calculators = [
     fields: [
       { name: 'grupo', id: 'os-dx-grupo', type: 'select', label: 'Grupo del paciente', options: [
         { value: '', label: 'Selecciona' },
-        { value: 'T', label: 'Mujer posmenopáusica o varón de 50 anos o más (se usa la puntuación T)' },
-        { value: 'Z', label: 'Mujer premenopausica o varón menor de 50 anos (se usa la puntuación Z)' } ] },
+        { value: 'T', label: 'Mujer posmenopáusica o varón de 50 años o más (se usa la puntuación T)' },
+        { value: 'Z', label: 'Mujer premenopáusica o varón menor de 50 años (se usa la puntuación Z)' } ] },
       { name: 'punt', id: 'os-dx-punt', type: 'number', step: '0.1', label: 'Puntuación densitometrica (la peor de columna, cuello femoral o cadera total)', placeholder: 'ej. -2.7' },
       { name: 'fractura', id: 'os-dx-frac', type: 'select', label: 'Fractura por fragilidad', options: [
         { value: '', label: 'Selecciona' },
         { value: 'ninguna', label: 'Ninguna' },
         { value: 'mayor', label: 'De cadera o de vértebra' },
-        { value: 'otra', label: 'De otra localización (muneca, humero, pelvis)' },
+        { value: 'otra', label: 'De otra localización (muñeca, humero, pelvis)' },
         { value: 'reciente', label: 'De cadera o vértebra en los últimos 24 meses, o fracturas múltiples' } ] },
-      { name: 'fraxCadera', id: 'os-dx-fxc', type: 'number', step: '0.1', required: false, label: 'Opcional: FRAX de cadera a 10 anos (%)', placeholder: 'de la herramienta oficial', row: 'r1' },
-      { name: 'fraxMayor', id: 'os-dx-fxm', type: 'number', step: '0.1', required: false, label: 'Opcional: FRAX de fractura mayor a 10 anos (%)', placeholder: 'de la herramienta oficial', row: 'r1' },
+      { name: 'fraxCadera', id: 'os-dx-fxc', type: 'number', step: '0.1', required: false, label: 'Opcional: FRAX de cadera a 10 años (%)', placeholder: 'de la herramienta oficial', row: 'r1' },
+      { name: 'fraxMayor', id: 'os-dx-fxm', type: 'number', step: '0.1', required: false, label: 'Opcional: FRAX de fractura mayor a 10 años (%)', placeholder: 'de la herramienta oficial', row: 'r1' },
       { type: 'note', text: 'Hay dos caminos al diagnóstico: el densitometrico (puntuación T de -2.5 o menor) y el CLÍNICO (una fractura de cadera o de vértebra por fragilidad diagnóstica osteoporosis aunque la densitometría sea normal). En la zona de masa ósea baja decide el FRAX: umbrales de 3% o más para cadera y de 20% o más para fractura mayor. En premenopausicas y varones menores de 50 se usa la puntuación Z, y un valor de -2.0 o menor obliga a buscar causa secundaria sin etiquetar de osteoporosis por la densitometría.' }
     ],
     compute(v) {
@@ -101,17 +101,17 @@ export const calculators = [
     subtitle: 'Cuanto falta respecto de la ingesta y como suplementar',
     incompleteMsg: 'Introduce la edad, el sexo y la ingesta estimada de calcio.',
     fields: [
-      { name: 'edad', id: 'os-cv-edad', type: 'number', label: 'Edad (anos)', placeholder: 'ej. 68', row: 'r1' },
+      { name: 'edad', id: 'os-cv-edad', type: 'number', label: 'Edad (años)', placeholder: 'ej. 68', row: 'r1' },
       { name: 'sexo', id: 'os-cv-sexo', type: 'select', label: 'Sexo', options: [
         { value: '', label: 'Selecciona' },
         { value: 'mujer', label: 'Mujer' },
         { value: 'varon', label: 'Varón' } ], row: 'r1' },
-      { name: 'ingesta', id: 'os-cv-ing', type: 'number', label: 'Ingesta estimada de calcio con la dieta (mg/dia)', placeholder: 'ej. 600' },
+      { name: 'ingesta', id: 'os-cv-ing', type: 'number', label: 'Ingesta estimada de calcio con la dieta (mg/día)', placeholder: 'ej. 600' },
       { name: 'situacion', id: 'os-cv-sit', type: 'select', required: false, label: 'Situacion', options: [
         { value: 'ninguna', label: 'Ninguna en particular' },
         { value: 'antirresortivo', label: 'Va a iniciar o recibe un antirresortivo potente' },
         { value: 'glucocorticoides', label: 'Tratamiento con glucocorticoides' } ] },
-      { type: 'note', text: 'Regla práctica para estimar la ingesta: unos 300 mg de calcio basales de la dieta general, más unos 300 mg por cada racion de lacteo al dia (un vaso de leche, un yogur o una porción de queso). Se prefiere cubrir el requerimiento con la DIETA: los suplementos por encima de lo necesario no aportan beneficio adicional y se han asociado a litiasis renal. Si hace falta suplementar, repartir en tomas de 500 a 600 mg como máximo, porque por encima de esa cantidad la absorción cae. Vitamina D: 800 a 1000 UI al dia, con objetivo de 25-hidroxivitamina D de 30 ng/mL o más.' }
+      { type: 'note', text: 'Regla práctica para estimar la ingesta: unos 300 mg de calcio basales de la dieta general, más unos 300 mg por cada racion de lacteo al día (un vaso de leche, un yogur o una porción de queso). Se prefiere cubrir el requerimiento con la DIETA: los suplementos por encima de lo necesario no aportan beneficio adicional y se han asociado a litiasis renal. Si hace falta suplementar, repartir en tomas de 500 a 600 mg como máximo, porque por encima de esa cantidad la absorción cae. Vitamina D: 800 a 1000 UI al día, con objetivo de 25-hidroxivitamina D de 30 ng/mL o más.' }
     ],
     compute(v) {
       if (v.edad == null || !v.sexo || v.ingesta == null) return null;
@@ -120,25 +120,25 @@ export const calculators = [
       const req = fila ? fila.mg : 1000;
       const deficit = Math.max(0, req - v.ingesta);
       const tomas = deficit > 600 ? Math.ceil(deficit / 600) : (deficit > 0 ? 1 : 0);
-      const vitD = v.edad > 70 ? '800 a 1000 UI al dia' : '800 a 1000 UI al dia';
+      const vitD = v.edad > 70 ? '800 a 1000 UI al día' : '800 a 1000 UI al día';
       const sit = v.situacion || 'ninguna';
       return { req, ingesta: v.ingesta, deficit, tomas, vitD, sit, exceso: v.ingesta > req + 500 };
     },
     format: r => {
       if (r.invalido) return 'Revisa la edad y la ingesta de calcio.';
-      let s = `<strong>Requerimiento de calcio ${r.req} mg/dia</strong>; ingesta estimada ${r.ingesta} mg/dia. `;
+      let s = `<strong>Requerimiento de calcio ${r.req} mg/día</strong>; ingesta estimada ${r.ingesta} mg/día. `;
       if (r.deficit === 0) {
         s += '<strong>No hace falta suplemento de calcio:</strong> la dieta ya cubre el requerimiento.';
-        if (r.exceso) s += ' De hecho la ingesta supera con holgura lo necesario; no conviene anadir suplementos.';
+        if (r.exceso) s += ' De hecho la ingesta supera con holgura lo necesario; no conviene añadir suplementos.';
       } else {
-        s += `<strong>Déficit de ${r.deficit} mg/dia</strong>, que conviene cubrir preferentemente aumentando los lácteos u otras fuentes dietéticas. Si se suplementa, repartir en ${r.tomas} toma${r.tomas > 1 ? 's' : ''} de un máximo de 500 a 600 mg, porque por encima de esa cantidad la absorción cae.`;
+        s += `<strong>Déficit de ${r.deficit} mg/día</strong>, que conviene cubrir preferentemente aumentando los lácteos u otras fuentes dietéticas. Si se suplementa, repartir en ${r.tomas} toma${r.tomas > 1 ? 's' : ''} de un máximo de 500 a 600 mg, porque por encima de esa cantidad la absorción cae.`;
       }
       s += ` <strong>Vitamina D: ${r.vitD}</strong>, con objetivo de 25-hidroxivitamina D de 30 ng/mL o más.`;
       if (r.sit === 'antirresortivo') s += ' <strong>Antes de administrar un antirresortivo potente (ácido zoledrónico o denosumab) hay que corregir el déficit de vitamina D y asegurar el aporte de calcio</strong>, o se puede provocar una hipocalcemia grave.';
       if (r.sit === 'glucocorticoides') s += ' Con glucocorticoides, el calcio y la vitamina D se indican en todos los pacientes desde el inicio del tratamiento, con independencia de la densitometría.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.deficit === 0 ? `calcio cubierto (${r.req} mg/dia)` : `faltan ${r.deficit} mg/dia de calcio`)
+    fragment: r => r.invalido ? 'valores no válidos' : (r.deficit === 0 ? `calcio cubierto (${r.req} mg/día)` : `faltan ${r.deficit} mg/día de calcio`)
   }
 ];
 

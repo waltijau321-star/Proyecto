@@ -10,6 +10,8 @@ export const meta = {
 };
 
 export const definicionText = 'Párrafo integral de definición del tema…';
+// Fuente(s) de la definicion, en base 1. Se declara solo tras leer el pasaje; con una sola fuente no hace falta.
+// export const definicionCite = [1];
 
 export const bibliografia = [
   'Autor A, Autor B. Título. Revista. Año;Vol(Núm):págs.'

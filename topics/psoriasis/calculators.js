@@ -139,7 +139,7 @@ export const calculators = [
         : '<strong style="color:#3f6b52;">Enfermedad leve.</strong> Tratamiento tópico, salvo que algo más lo cambie.';
       if (r.motivos.length) s += `<br><span style="opacity:.85;">Por: ${r.motivos.join('; ')}.</span>`;
       if (r.soloPorArea) {
-        s += '<br><strong style="color:#8a5a2e;">Cumple SOLO por la localización,</strong> no por la extensión. Es justo el caso que se pasa por alto: una superficie pequeña en uñas, palmas, pliegues o genitales incapacita más que una placa grande en el tronco, y la regla clásica de la superficie mayor del 10% lo dejaria fuera.';
+        s += '<br><strong style="color:#8a5a2e;">Cumple SOLO por la localización,</strong> no por la extensión. Es justo el caso que se pasa por alto: una superficie pequeña en uñas, palmas, pliegues o genitales incapacita más que una placa grande en el tronco, y la regla clásica de la superficie mayor del 10% lo dejaría fuera.';
       }
       if (r.dlqi === null) {
         s += '<br><span style="opacity:.75;">Sin DLQI la decisión queda coja: la calidad de vida es la mitad de la meta que casi nunca se mide, y hay pacientes con poca piel y mucha vida condicionada.</span>';
@@ -149,7 +149,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Recuerda que la gravedad no la fija un solo número: la guía acepta una superficie menor o igual al 1% como alternativa cuando no hay PASI ni PGA disponibles.</span>';
       return s;
     },
-    fragment: r => (r.invalido ? 'valores no validos' : `superficie ${r.bsa}%, PGA ${r.pga}${r.candidato ? ', criterio de sistémico' : ', leve'}`)
+    fragment: r => (r.invalido ? 'valores no válidos' : `superficie ${r.bsa}%, PGA ${r.pga}${r.candidato ? ', criterio de sistémico' : ', leve'}`)
   },
 
   {
@@ -191,7 +191,7 @@ export const calculators = [
     },
     format(r) {
       if (r.invalido) return 'El PASI va de <strong>0 a 72</strong> y el basal tiene que ser mayor que cero. Revisa los valores.';
-      if (r.empeora) return `<strong style="color:#8c3a34;">El PASI ha subido, de ${r.basal} a ${r.actual}.</strong> Antes de considerarlo un fracaso del fármaco, descarta un desencadenante: infección, un fármaco nuevo (litio, betabloqueante, antipaludico), retirada de corticoide sistémico o mala adherencia.`;
+      if (r.empeora) return `<strong style="color:#8c3a34;">El PASI ha subido, de ${r.basal} a ${r.actual}.</strong> Antes de considerarlo un fracaso del fármaco, descarta un desencadenante: infección, un fármaco nuevo (litio, betabloqueante, antipalúdico), retirada de corticoide sistémico o mala adherencia.`;
       let s = `<strong>Reducción del ${r.red}%</strong> (de ${r.basal} a ${r.actual}).`;
       const hitos = [];
       if (r.pasi100) hitos.push('PASI100');
@@ -217,7 +217,7 @@ export const calculators = [
       return s;
     },
     fragment(r) {
-      if (r.invalido) return 'valores no validos';
+      if (r.invalido) return 'valores no válidos';
       if (r.empeora) return `PASI al alza (${r.basal} a ${r.actual})`;
       return `reducción del PASI ${r.red}% (${r.veredicto})`;
     }
@@ -257,7 +257,7 @@ export const calculators = [
       if (r.unas) {
         s += '<br><strong style="color:#3d5a73;">Hay afectación ungueal,</strong> que es el mejor predictor clínico de artritis psoriásica. Con uña afectada conviene bajar el umbral para derivar aunque el cuestionario no llegue a tres.';
       }
-      s += '<br><span style="opacity:.75;">Si se confirma, la elección del fármaco para la piel debería servir también para la articulación. Ojo: la SOLAPSO advierte de forma expresa que NO formulo la artritis como pregunta clínica propia, de modo que orienta pero no sustituye a una guía reumatologica.</span>';
+      s += '<br><span style="opacity:.75;">Si se confirma, la elección del fármaco para la piel debería servir también para la articulación. Ojo: la SOLAPSO advierte de forma expresa que NO formulo la artritis como pregunta clínica propia, de modo que orienta pero no sustituye a una guía reumatológica.</span>';
       return s;
     },
     fragment: r => `cribado de artritis ${r.n}/5${r.derivar ? ', derivar' : ''}${r.unas ? ', con afectación ungueal' : ''}`

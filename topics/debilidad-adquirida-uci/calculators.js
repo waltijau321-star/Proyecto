@@ -70,7 +70,7 @@ export const calculators = [
     },
     format: r => {
       if (r.noValorable) {
-        return '<strong style="color:#8a6a1f;">La escala NO es aplicable en este paciente.</strong> La suma de fuerza exige que el paciente este despierto y sea capaz de obedecer órdenes: puntuar a alguien sedado o confuso produce un número sin ningún valor.<br><span style="opacity:.8;">Lo correcto es anotar que no es valorable y repetir la exploración cuando despierte. Mientras tanto, conviene aligerar la sedación si es posible, revisar los iones y la medicación, y empezar la movilización pasiva, que no requiere colaboracion.</span>';
+        return '<strong style="color:#8a6a1f;">La escala NO es aplicable en este paciente.</strong> La suma de fuerza exige que el paciente este despierto y sea capaz de obedecer órdenes: puntuar a alguien sedado o confuso produce un número sin ningún valor.<br><span style="opacity:.8;">Lo correcto es anotar que no es valorable y repetir la exploración cuando despierte. Mientras tanto, conviene aligerar la sedación si es posible, revisar los iones y la medicación, y empezar la movilización pasiva, que no requiere colaboración.</span>';
       }
       let s = `<strong>Suma de fuerza: ${r.total} de 60 puntos. ${r.banda}.</strong>`;
       s += `<br><span style="opacity:.85;">Miembros superiores ${r.superior} de 30, miembros inferiores ${r.inferior} de 30.</span>`;
@@ -144,7 +144,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">La pérdida de masa muscular es máxima en la PRIMERA SEMANA, de modo que la ventana para prevenir es estrecha y muy precoz.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `riesgo ${r.banda.toLowerCase()}, ${r.modificables.length} factores modificables`
+    fragment: r => r.invalido ? 'valores no válidos' : `riesgo ${r.banda.toLowerCase()}, ${r.modificables.length} factores modificables`
   },
 
   {
@@ -166,9 +166,9 @@ export const calculators = [
         { v: 'nivel', t: 'NIVEL sensitivo o afectación de esfínteres' }
       ] },
       { name: 'curso', id: 'du-df-cu', type: 'select', label: 'Curso de la debilidad', row: 'r2', options: [
-        { v: 'estable', t: 'Aparecio durante el ingreso y no progresa' },
+        { v: 'estable', t: 'Apareció durante el ingreso y no progresa' },
         { v: 'progresiva', t: 'Progresa, o empeoró tras salir de críticos' },
-        { v: 'fluctuante', t: 'Fluctua a lo largo del dia' }
+        { v: 'fluctuante', t: 'Fluctúa a lo largo del día' }
       ] },
       { name: 'iones', id: 'du-df-i', type: 'checkbox', label: 'Fósforo, potasio, magnesio o calcio bajos', row: 'r3' },
       { name: 'ck', id: 'du-df-k', type: 'checkbox', label: 'Creatina cinasa marcadamente elevada', row: 'r3' },

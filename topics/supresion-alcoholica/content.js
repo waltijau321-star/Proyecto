@@ -43,7 +43,7 @@ export const content = {
       { metodo: 'CIWA-Ar (calculadora disponible)', interpretacion: 'Escala de gravedad de 10 apartados, de 0 a 67 puntos. Sirve para medir y seguir, NO para diagnosticar.', cutoff: 'Leve menor de 10; moderada de 10 a 18; grave de 19 o más' },
       { metodo: 'PAWSS (calculadora disponible)', interpretacion: 'Predice el riesgo de abstinencia complicada en el paciente médicamente enfermo, antes de que aparezcan los síntomas.', cutoff: 'Riesgo alto con 4 puntos o más' },
       { metodo: 'Ambito de tratamiento (calculadora disponible)', interpretacion: 'Aplica los criterios de la guía para el alta desde urgencias a un manejo ambulatorio.', cutoff: 'Leve, o moderada sin complicaciones, sin intoxicación ni antecedentes complicados' },
-      { metodo: 'Tiamina y electrolitos (calculadora disponible)', interpretacion: 'Pauta de tiamina y criterios para reponer magnesio y fósforo.', cutoff: 'Tiamina 100 mg intravenosa o intramuscular al dia, de 3 a 5 días' },
+      { metodo: 'Tiamina y electrolitos (calculadora disponible)', interpretacion: 'Pauta de tiamina y criterios para reponer magnesio y fósforo.', cutoff: 'Tiamina 100 mg intravenosa o intramuscular al día, de 3 a 5 días' },
       { metodo: 'AUDIT y AUDIT-PC', interpretacion: 'Cribado del consumo de riesgo. La guía pide cribar a todo paciente que ingresa en el hospital, porque indican el riesgo de abstinencia.', cutoff: 'Cribado universal al ingreso' },
       { metodo: 'CAM-ICU, RASS o MINDS', interpretacion: 'Para seguir el delirium por supresión. La CIWA-Ar no sirve en el delirium porque depende de lo que cuenta el paciente.', cutoff: 'Objetivo: somnolencia ligera' }
     ],
@@ -94,7 +94,7 @@ export const content = {
       nombre: 'Benzodiacepinas: primera línea',
       color: '#8c2e2e',
       definicion: 'Tratamiento farmacológico de primera línea de la abstinencia, por su eficacia para reducir los síntomas y la incidencia de convulsiones y de delirium.',
-      fisiopatologia: 'Actuan sobre el mismo sistema GABA en el que actuaba el alcohol, sustituyendolo y permitiendo una retirada controlada. Las de acción larga cubren de forma más uniforme el periodo de riesgo y reducen los rebotes.',
+      fisiopatologia: 'Actúan sobre el mismo sistema GABA en el que actuaba el alcohol, sustituyendolo y permitiendo una retirada controlada. Las de acción larga cubren de forma más uniforme el periodo de riesgo y reducen los rebotes.',
       epidemiologia: 'Ninguna benzodiacepina ha demostrado ser más eficaz que otra, pero las de acción larga se prefieren por los beneficios de su duración.',
       factores_riesgo: ['Sedación excesiva y depresión respiratoria', 'Hepatopatía, que acumula los metabolitos', 'Edad avanzada', 'Tratamiento con opioides', 'Prescripcion que se prolonga tras el episodio'],
       clinica: 'Abstinencia leve (CIWA-Ar menor de 10) con riesgo mínimo: fármacos o solo cuidados de soporte. Moderada (10 a 18): tratamiento farmacológico. Grave (19 o más): tratamiento farmacológico, y la guía recomienda la dosis de carga inicial.',
@@ -151,7 +151,7 @@ export const content = {
       imagen: 'Para descartar otras causas si el calendario o la exploración no encajan.',
       complementarios: 'Seguimiento con CAM-ICU, RASS, Delirium Detection Score o MINDS. La CIWA-Ar NO se usa en el delirium porque depende de lo que cuenta el paciente.',
       dx_diferencial: 'Encefalopatía de Wernicke, encefalopatía hepática, infección, traumatismo craneal, hipoglucemia y delirium por fármacos. Si el delirium dura más de 72 horas, buscar delirium farmacológico o abstinencia de otro gabaérgico como la gabapentina o el carisoprodol.',
-      tx_medico: 'Observación de enfermeria estrecha, uno a uno si hay agitación. Acceso intravenoso inmediato. Habitación tranquila e iluminada de forma uniforme y reorientación frecuente. Contenciones solo para evitar lesiones.',
+      tx_medico: 'Observación de enfermería estrecha, uno a uno si hay agitación. Acceso intravenoso inmediato. Habitación tranquila e iluminada de forma uniforme y reorientación frecuente. Contenciones solo para evitar lesiones.',
       tx_farmacologico: 'Benzodiacepinas de primera línea por vía INTRAVENOSA, con objetivo de SOMNOLENCIA LIGERA, en pauta guiada por síntomas o con dosis de carga. Pueden hacer falta dosis muy altas, mayores que en cualquier otra población: no dudar en darlas, vigilando la sedación. La perfusión continua no es superior a los bolos intermitentes y es más cara. Antipsicóticos solo como coadyuvantes, nunca en monoterapia. Fenobarbital como coadyuvante si no se controla. NO agonistas alfa-2 ni betabloqueantes para el delirium.',
       tx_intervencionista: 'En la abstinencia resistente en la unidad de críticos: propofol si el paciente ya requiere ventilación mecánica, y dexmedetomidina como opción.',
       criterios_uci: 'Prácticamente todo delirium por supresión.',
@@ -176,7 +176,7 @@ export const content = {
       complementarios: 'Valoración nutricional.',
       dx_diferencial: 'Encefalopatía de Wernicke frente a delirium por supresión.',
       tx_medico: 'Corregir las deficiencias nutricionales detectadas.',
-      tx_farmacologico: 'Tiamina para prevenir la encefalopatía de Wernicke: preferiblemente intravenosa o intramuscular si hay mala nutrición, malabsorción o abstinencia complicada; dosis habitual de 100 mg al dia durante 3 a 5 días; la oral también es posible. La glucosa y la tiamina pueden darse en cualquier orden o a la vez. En críticos, tiamina a todos, y siempre si hay signos que imiten o enmascaren la encefalopatía de Wernicke. Magnesio si hay hipomagnesemia, arritmias, otras alteraciones electrolíticas o convulsiones previas por abstinencia. Fósforo si es menor de 1 mg/dL. Folato en el paciente crítico.',
+      tx_farmacologico: 'Tiamina para prevenir la encefalopatía de Wernicke: preferiblemente intravenosa o intramuscular si hay mala nutrición, malabsorción o abstinencia complicada; dosis habitual de 100 mg al día durante 3 a 5 días; la oral también es posible. La glucosa y la tiamina pueden darse en cualquier orden o a la vez. En críticos, tiamina a todos, y siempre si hay signos que imiten o enmascaren la encefalopatía de Wernicke. Magnesio si hay hipomagnesemia, arritmias, otras alteraciones electrolíticas o convulsiones previas por abstinencia. Fósforo si es menor de 1 mg/dL. Folato en el paciente crítico.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'No aplica.',
       criterios_tips: 'No aplica.',
@@ -184,7 +184,7 @@ export const content = {
       seguimiento_hospitalario: 'Vigilar ingresos, pérdidas y electrolitos según la clínica.',
       seguimiento_ambulatorio: 'Mantener la nutrición adecuada.',
       pronostico: 'La tiamina es barata y segura, y la encefalopatía de Wernicke no tratada puede dejar secuelas permanentes.',
-      algoritmo: ['Tiamina a todos', 'Intravenosa o intramuscular si mala nutrición o complicada', '100 mg al dia de 3 a 5 días', 'Glucosa y tiamina en cualquier orden', 'Magnesio si esta bajo, arritmias o convulsiones previas', 'Fósforo si es menor de 1 mg/dL']
+      algoritmo: ['Tiamina a todos', 'Intravenosa o intramuscular si mala nutrición o complicada', '100 mg al día de 3 a 5 días', 'Glucosa y tiamina en cualquier orden', 'Magnesio si esta bajo, arritmias o convulsiones previas', 'Fósforo si es menor de 1 mg/dL']
     },
     {
       nombre: 'Ambito de tratamiento y después de la abstinencia',
@@ -200,7 +200,7 @@ export const content = {
       complementarios: 'Valoración del riesgo de suicidio en todos.',
       dx_diferencial: 'No aplica.',
       tx_medico: 'Criterios para el alta desde urgencias a un manejo ambulatorio: abstinencia leve, o moderada sin otros factores que la compliquen; sin intoxicación actual; sin antecedente de abstinencia complicada; sin comorbilidad médica o psiquiátrica significativa; y capacidad de acudir al seguimiento. Puede darse una prescripcion corta, de 1 a 2 días, hasta la siguiente visita.',
-      tx_farmacologico: 'En atención primaria, la abstinencia leve puede tratarse con unas pocas dosis de benzodiacepina, mejor supervisadas por un cuidador. Si no se resuelve tras una dosis adecuada (por ejemplo, 80 mg de diazepam) o el paciente aparece sedado, derivar a urgencias. La grave se envia directamente a urgencias.',
+      tx_farmacologico: 'En atención primaria, la abstinencia leve puede tratarse con unas pocas dosis de benzodiacepina, mejor supervisadas por un cuidador. Si no se resuelve tras una dosis adecuada (por ejemplo, 80 mg de diazepam) o el paciente aparece sedado, derivar a urgencias. La grave se envía directamente a urgencias.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'Delirium, convulsiones repetidas, comorbilidad grave o necesidad de dosis muy altas.',
       criterios_tips: 'No aplica.',

@@ -124,7 +124,7 @@ export const calculators = [
       } else {
         s = `<strong>Completar la observación de 4 a 6 horas</strong> antes del alta (llevas ${r.h}).`;
       }
-      s += '<br><span style="opacity:.75;">En series pediátricas, todo deterioro aparecio en las primeras 4 a 4.5 horas, con un caso a las 7. La radiografía inicial no predice quien empeorara.</span>';
+      s += '<br><span style="opacity:.75;">En series pediátricas, todo deterioro apareció en las primeras 4 a 4.5 horas, con un caso a las 7. La radiografía inicial no predice quien empeorara.</span>';
       return s;
     },
     fragment: r => (r.alarma.length ? (r.ambito === 'lugar' ? 'evacuar' : 'ingresar') : (r.ambito === 'lugar' ? 'liberar u observar en el lugar' : (r.h >= 4 ? 'alta razonable' : 'completar 4 a 6 h de observación')))

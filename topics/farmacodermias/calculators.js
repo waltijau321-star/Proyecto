@@ -18,7 +18,7 @@ export const calculators = [
       { name: 'urea', id: 'fd-u', type: 'checkbox', label: 'Urea sérica elevada' },
       { name: 'bicarb', id: 'fd-b', type: 'checkbox', label: 'Bicarbonato sérico bajo' },
       { name: 'gluc', id: 'fd-g', type: 'checkbox', label: 'Glucemia elevada' },
-      { name: 'dia3', id: 'fd-d3', type: 'checkbox', label: 'Se esta calculando al tercer dia de ingreso' }
+      { name: 'dia3', id: 'fd-d3', type: 'checkbox', label: 'Se esta calculando al tercer día de ingreso' }
     ],
     compute(v) {
       if (v.bsa === null) return null;
@@ -51,12 +51,12 @@ export const calculators = [
         s += '<br><strong style="color:#8c3a34;">Traslado a unidad de quemados o de críticos, y que sea PRECOZ,</strong> no cuando el paciente ya este inestable. Y valoración oftalmológica desde el principio: las secuelas oculares son la complicación crónica más incapacitante y en buena parte se pueden evitar.';
       }
       if (!r.dia3) {
-        s += '<br><span style="opacity:.85;">El SCORTEN se calcula en las primeras 24 horas, pero conviene <strong>repetirlo al tercer dia</strong>, porque así predice mejor.</span>';
+        s += '<br><span style="opacity:.85;">El SCORTEN se calcula en las primeras 24 horas, pero conviene <strong>repetirlo al tercer día</strong>, porque así predice mejor.</span>';
       }
       s += '<br><span style="opacity:.75;">La escala estima el pronóstico y orienta el nivel de cuidados, pero no decide el tratamiento. Lo que cambia la supervivencia es el soporte: retirada del fármaco, temperatura, volumen, nutrición, analgesia, curas y búsqueda activa de infección, porque la causa principal de muerte es la SEPSIS.</span>';
       return s;
     },
-    fragment: r => (r.invalido ? 'valores no validos' : `${r.dx} con ${r.bsa}% despegado, SCORTEN ${r.s}/7 (mortalidad estimada ${r.mort})`)
+    fragment: r => (r.invalido ? 'valores no válidos' : `${r.dx} con ${r.bsa}% despegado, SCORTEN ${r.s}/7 (mortalidad estimada ${r.mort})`)
   },
 
   {
@@ -92,7 +92,7 @@ export const calculators = [
     },
     format(r) {
       if (r.limpio) {
-        return '<strong style="color:#3f6b52;">Ninguna bandera de gravedad.</strong> La probabilidad de que sea un exantema maculopapular benigno es alta: retirar el fármaco sospechoso, tratar el picor y vigilar. Conviene repetir esta comprobacion a diario mientras el paciente este ingresado, porque un exantema aparentemente banal puede ser el primer dia de algo peor.';
+        return '<strong style="color:#3f6b52;">Ninguna bandera de gravedad.</strong> La probabilidad de que sea un exantema maculopapular benigno es alta: retirar el fármaco sospechoso, tratar el picor y vigilar. Conviene repetir esta comprobacion a diario mientras el paciente este ingresado, porque un exantema aparentemente banal puede ser el primer día de algo peor.';
       }
       let s = `<strong style="color:#8c3a34;">${r.n} de 6 banderas de gravedad.</strong>`;
       if (r.presentes.length) s += `<br><span style="opacity:.85;">Presentes: ${r.presentes.join(', ')}.</span>`;
@@ -115,7 +115,7 @@ export const calculators = [
 
   {
     key: 'cronologia-farmaco', title: 'Cronología: ¿encaja el fármaco?', accent: '#3d5a73',
-    subtitle: 'Cruza el tipo de reacción con los días desde que empezo',
+    subtitle: 'Cruza el tipo de reacción con los días desde que empezó',
     incompleteMsg: 'Elige el tipo de reacción e introduce los días.',
     fields: [
       { name: 'tipo', id: 'fd-t', type: 'select', label: 'Tipo de reacción', options: [
@@ -163,7 +163,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Esta herramienta valora UN fármaco. Hay que repetirla con cada uno de los sospechosos y compararlos entre si, no quedarse con el primero que encaje.</span>';
       return s;
     },
-    fragment: r => (r.invalido ? 'valores no validos' : `${r.dias} días frente a una ventana de ${r.ventana}: ${r.dentro ? 'encaja' : 'no encaja bien'}`)
+    fragment: r => (r.invalido ? 'valores no válidos' : `${r.dias} días frente a una ventana de ${r.ventana}: ${r.dentro ? 'encaja' : 'no encaja bien'}`)
   },
 
   {
@@ -214,7 +214,7 @@ export const calculators = [
       return s;
     },
     fragment(r) {
-      if (r.invalido) return 'valores no validos';
+      if (r.invalido) return 'valores no válidos';
       return `eritrodermia con temperatura ${r.temp} y albúmina ${r.alb}` + (r.corregir.length ? `; corregir ${r.corregir.length} punto${r.corregir.length === 1 ? '' : 's'}` : '');
     }
   }

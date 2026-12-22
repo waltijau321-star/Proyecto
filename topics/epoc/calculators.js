@@ -75,7 +75,7 @@ export const calculators = [
         eos: eosDado ? v.eos : null, exMod: v.exMod, exIng: v.exIng, fev1: v.fev1, ratio: v.ratio };
     },
     format: r => {
-      if (r.invalido) return 'Revisa los valores: el cociente FEV1/FVC se expresa como decimal (por ejemplo 0.58), el FEV1 en porcentaje del predicho y las exacerbaciones como numeros no negativos.';
+      if (r.invalido) return 'Revisa los valores: el cociente FEV1/FVC se expresa como decimal (por ejemplo 0.58), el FEV1 en porcentaje del predicho y las exacerbaciones como números no negativos.';
       if (r.noObstruccion) {
         let n = `<strong>Cociente FEV1/FVC de ${r.ratio.toFixed(2)}: NO hay obstrucción.</strong> Con un cociente posbroncodilatador de 0.70 o más <strong>no se puede diagnosticar EPOC</strong>, por muchos síntomas y por mucho tabaco que haya. Buscar otra causa de la disnea: asma, insuficiencia cardiaca, enfermedad intersticial, obesidad, anemia o desacondicionamiento.`;
         if (r.ratio <= 0.80) n += ' El cociente está entre 0.60 y 0.80: repetir la espirometría en otra ocasión antes de descartar, porque la variación biológica puede cruzar el corte (GOLD y GLI, 2026).';
@@ -102,7 +102,7 @@ export const calculators = [
       s += ' Solicitar alfa-1-antitripsina al menos una vez en la vida.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : r.noObstruccion ? 'sin obstrucción: no es EPOC' : `${r.grado}, grupo ${r.grupo}`
+    fragment: r => r.invalido ? 'valores no válidos' : r.noObstruccion ? 'sin obstrucción: no es EPOC' : `${r.grado}, grupo ${r.grupo}`
   },
   {
     key: 'bode', title: 'Índice BODE', accent: '#3d5a73',
@@ -146,7 +146,7 @@ export const calculators = [
       if (r.pMarcha >= 2) s += ' La distancia recorrida es el componente que más mejora con la rehabilitación respiratoria.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `BODE ${r.total} (cuartil ${r.cuartil})`
+    fragment: r => r.invalido ? 'valores no válidos' : `BODE ${r.total} (cuartil ${r.cuartil})`
   },
   {
     key: 'anthonisen', title: 'Criterios de Anthonisen y decisión de antibiótico', accent: '#8a6a1f',
@@ -190,7 +190,7 @@ export const calculators = [
       } else {
         s += '<strong style="color:#3f6b52;">Antibiótico NO indicado por ahora.</strong> Sin purulencia del esputo y sin necesidad de ventilación, el beneficio del antibiótico no compensa el riesgo de efectos adversos y de resistencias. Tratar con broncodilatador de acción corta y corticoide sistémico, y reevaluar en 24 a 48 horas: si aparece purulencia o el paciente empeora, la conducta cambia.';
       }
-      s += ' <strong>Independientemente del antibiótico</strong>: prednisona 40 mg al dia durante 5 días sin pauta descendente, oxígeno con objetivo de saturación del 88 al 92%, radiografía y electrocardiograma, y ventilación no invasiva si el pH es 7.35 o menor con PaCO2 mayor de 45 mmHg. Descartar de forma activa neumonía, insuficiencia cardiaca, embolia pulmonar y neumotórax, que imitan la exacerbación y a menudo coexisten con ella.';
+      s += ' <strong>Independientemente del antibiótico</strong>: prednisona 40 mg al día durante 5 días sin pauta descendente, oxígeno con objetivo de saturación del 88 al 92%, radiografía y electrocardiograma, y ventilación no invasiva si el pH es 7.35 o menor con PaCO2 mayor de 45 mmHg. Descartar de forma activa neumonía, insuficiencia cardiaca, embolia pulmonar y neumotórax, que imitan la exacerbación y a menudo coexisten con ella.';
       return s;
     },
     fragment: r => `${r.tipo ? `Anthonisen tipo ${r.tipo}` : `${r.cardinales} síntomas cardinales`}, antibiótico ${r.antibiotico ? 'indicado' : 'no indicado'}`

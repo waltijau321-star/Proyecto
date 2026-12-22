@@ -20,6 +20,7 @@ import { initCloudSync } from './engine/cloud-sync.js';
 import { isAdmin, mountAdmin } from './engine/admin.js';
 import { mountExamPage } from './engine/exam-mode.js';
 import { mountAccountMenu } from './engine/account-menu.js';
+import { crearHistorial } from './engine/historial.js';
 import { trackSection, trackTopic } from './engine/usage-tracking.js';
 import { mountTopicChat, setChatTopic, setChatSection, setChatUser } from './engine/topic-chat.js';
 import { firebaseReady } from './engine/firebase-config.js';
@@ -67,7 +68,25 @@ function renderTopicSwitchSlot(sec) {
 }
 
 /* ---------- Navegación de secciones ---------- */
-function showSection(sec) {
+function vistaDe(sec) { return { sec, tema: sec === 'estudio' && currentTopic ? currentTopic.meta.id : null }; }
+
+const historial = crearHistorial({
+  historia: window.history,
+  leerY: () => window.scrollY,
+  // La puerta de acceso usa el mismo #overlay y no se puede cerrar con "atras".
+  hayModal: () => { const o = document.getElementById('overlay'); return o.classList.contains('active') && !o.classList.contains('auth-page'); },
+  cerrarModal: () => { window.closeImgLightbox(); window.closeModal(); },
+  mostrar: async (v) => {
+    const permitida = v.sec === 'admin' ? isAdmin() : v.sec === 'pediatria' ? esPediatra() : true;
+    if (v.sec === 'estudio' && v.tema && (!currentTopic || currentTopic.meta.id !== v.tema)) await selectTopic(v.tema, { reflectUrl: false });
+    showSection(permitida ? v.sec : 'inicio', { deHistorial: true });
+    window.scrollTo({ top: v.y || 0, behavior: 'instant' });
+  }
+});
+window.addEventListener('popstate', e => historial.alVolver(e.state));
+
+function showSection(sec, { deHistorial = false } = {}) {
+  if (!deHistorial) historial.navegar(vistaDe(sec));
   trackSection(sec);
   document.querySelectorAll('.app-section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -109,7 +128,9 @@ function showSection(sec) {
   if (sec === 'admin') { mountAdmin(document.getElementById('admin-root')); }
   if (sec === 'examen') { mountExamPage(document.getElementById('examen-root')); }
 
-  window.scrollTo({ top: 0, behavior: 'auto' });
+  // Al volver con "atras" la posicion la repone el historial; subir antes la pisaria, porque la
+  // hoja de estilos anima el desplazamiento.
+  if (!deHistorial) window.scrollTo({ top: 0, behavior: 'instant' });
 }
 window.rmGoToExam = () => showSection('examen');
 
@@ -148,7 +169,7 @@ async function selectTopic(id, { reflectUrl = true } = {}) {
   if (reflectUrl) {
     const url = new URL(location.href);
     url.searchParams.set('tema', id);
-    history.replaceState(null, '', url);
+    history.replaceState(history.state, '', url); // conserva la entrada de engine/historial.js
   }
 }
 
@@ -405,6 +426,11 @@ function entradasDeTemas() {
 // nombre de siempre.
 function aliasDeEscala(nombre) { return /CHA₂DS₂-VA/.test(nombre) ? 'CHA2DS2-VASc' : ''; }
 
+// Lo que la ficha dice de tratamiento, para encontrar un farmaco por su nombre.
+function textoDeTratamiento(c) {
+  return [c.tx_farmacologico, c.tx_medico].flat().filter(x => typeof x === 'string').join(' ').replace(/<[^>]+>/g, ' ');
+}
+
 async function buildAndSetGlobalIndex() {
   const index = entradasDeTemas();
   for (const t of registry) {
@@ -413,7 +439,7 @@ async function buildAndSetGlobalIndex() {
     const D = topic.content || {};
     const itemLabel = (topic.modalLabels && topic.modalLabels.itemName) || 'Complicación';
     (D.complicaciones || []).forEach((c, i) => {
-      index.push({ label: c.nombre, type: itemLabel, scope: t.titulo, section: 'estudio', topicId: t.id, action: () => window.openModal(i) });
+      index.push({ label: c.nombre, texto: textoDeTratamiento(c), type: itemLabel, scope: t.titulo, section: 'estudio', topicId: t.id, action: () => window.openModal(i) });
     });
     (topic.estigmas || []).forEach((e, i) => {
       index.push({ label: normalizeEstigma(e).s, type: 'Estigma clásico', scope: t.titulo, section: 'estudio', topicId: t.id, action: () => window.openStigma(i) });
@@ -474,6 +500,7 @@ function vigilarFocoDeModales() {
   let focoPrevio = null;
   new MutationObserver(() => {
     const abierto = ov.classList.contains('active');
+    if (abierto && !ov.classList.contains('auth-page')) historial.alAbrirModal();
     if (abierto && !focoPrevio) {
       focoPrevio = document.activeElement;
       modal.setAttribute('tabindex', '-1');
@@ -508,6 +535,8 @@ async function init() {
       selectTopic(initial, { reflectUrl: hasValidTemaParam }),
       maybeShowSplash()
     ]);
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    historial.iniciar({ sec: 'inicio' });
     showSection('inicio');
 
     // Service worker (PWA): solo bajo http/https, no en file://

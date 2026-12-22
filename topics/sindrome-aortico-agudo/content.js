@@ -85,6 +85,9 @@ export const definicionText = `<p style="margin:0 0 14px;">El síndrome aórtico
 <p style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Clasificación anatómica compartida.</strong>${figBlock('Imagen 1', 'Clasificación Stanford / De Bakey', clasificacionHtml)} Esta clasificación por localización, no por el tipo específico de lesión (disección vs. hematoma vs. úlcera), es la que determina el manejo: cualquier compromiso de la aorta ascendente (Stanford A) es una emergencia quirúrgica, mientras que el compromiso exclusivo de la aorta descendente (Stanford B) se maneja médicamente salvo que se complique.</p>
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama de complicaciones.</strong> La hipertensión arterial no controlada es el factor de riesgo más frecuente para las 4 entidades; las complicaciones (rotura, taponamiento, malperfusión de órganos, insuficiencia aórtica aguda) son las que determinan la mortalidad temprana y requieren reconocimiento inmediato, desarrolladas en Complicaciones.</p>`;
 
+// Pasajes leidos el 22 dic 2026. Isselbacher 2022, p. 14 (las tres entidades; la diseccion, la mas frecuente) y 17 (hematoma intramural).
+export const definicionCite = [1];
+
 export const bibliografia = [
   'Isselbacher EM, Preventza O, Hamilton Black J 3rd, et al. 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease. Circulation. 2022;146(24):e334-e482.',
   'Erbel R, Aboyans V, Boileau C, et al. 2014 ESC Guidelines on the diagnosis and treatment of aortic diseases. Eur Heart J. 2014;35(41):2873-2926.',

@@ -78,6 +78,9 @@ export const definicionText = `<p style="margin:0 0 14px;">Una valvulopatía se 
 <p style="margin:0 0 14px;">La indicación de intervenir llega por dos caminos. Uno son los <strong>síntomas</strong>, que en el anciano pueden estar escondidos detrás de una actividad reducida y que la prueba de esfuerzo desenmascara. El otro son los <strong>marcadores de daño en el asintomático</strong>: la FEVI, los diámetros del ventrículo, la aurícula, la presión pulmonar y la FA. Cómo intervenir (cirugía, TAVI, reparación borde a borde, comisurotomía) lo decide un Heart Team con la edad, el riesgo quirúrgico y la anatomía.</p>
 <p style="margin:0;">El tema sigue la <strong>ESC/EACTS 2021</strong> (existe una edición de 2025 que no está en la bibliografía del sitio) y, para la fiebre reumática, la <strong>OMS 2024</strong>. Cierra con las prótesis: cuál elegir, cómo anticoagularlas y qué complicaciones dan.</p>`;
 
+// Pasajes leidos el 22 dic 2026. Vahanian 2021, p. 6 (Heart Team), 14 (preguntas esenciales y ecocardiograma) y 15 (prueba de esfuerzo).
+export const definicionCite = [1];
+
 export const bibliografia = [
   'Vahanian A, Beyersdorf F, Praz F, Milojevic M, Baldus S, Bauersachs J, et al. 2021 ESC/EACTS Guidelines for the management of valvular heart disease. Developed by the Task Force for the management of valvular heart disease of the European Society of Cardiology (ESC) and the European Association for Cardio-Thoracic Surgery (EACTS). Eur Heart J. 2022;43(7):561-632. doi:10.1093/eurheartj/ehab395.',
   'World Health Organization. WHO guideline on the prevention and diagnosis of rheumatic fever and rheumatic heart disease. Geneva: World Health Organization; 2024. Licence: CC BY-NC-SA 3.0 IGO.'

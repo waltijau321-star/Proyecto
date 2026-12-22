@@ -45,7 +45,7 @@ export const calculators = [
     incompleteMsg: 'Marca los ítems que cumple el paciente. Si no cumple ninguno, la puntuación es 0.',
     fields: [
       { name: 's', id: 'ap-sb-s', type: 'checkbox', label: 'Ronca fuerte (se oye a través de una puerta cerrada)', row: 'r1' },
-      { name: 't', id: 'ap-sb-t', type: 'checkbox', label: 'Se siente cansado o somnoliento durante el dia', row: 'r1' },
+      { name: 't', id: 'ap-sb-t', type: 'checkbox', label: 'Se siente cansado o somnoliento durante el día', row: 'r1' },
       { name: 'o', id: 'ap-sb-o', type: 'checkbox', label: 'Alguien ha observado que deja de respirar mientras duerme', row: 'r2' },
       { name: 'p', id: 'ap-sb-p', type: 'checkbox', label: 'Tiene o esta en tratamiento por hipertensión arterial', row: 'r2' },
       { name: 'b', id: 'ap-sb-b', type: 'checkbox', label: 'Índice de masa corporal mayor de 35 kg/m2', row: 'r3' },
@@ -111,7 +111,7 @@ export const calculators = [
     format: r => {
       let s = `<strong>${r.total} de 24 puntos: somnolencia ${r.grado}.</strong> `;
       if (r.grado === 'NORMAL') {
-        s += '<span style="color:#3f6b52;">Por debajo del umbral de somnolencia diurna excesiva</span>, que se situa por encima de 10. Ojo: esto NO descarta una apnea grave. Muchos pacientes, y sobre todo muchas MUJERES, consultan por fatiga, insomnio, ánimo bajo o cefalea matutina en lugar de por somnolencia, y puntuan bajo teniendo la enfermedad.';
+        s += '<span style="color:#3f6b52;">Por debajo del umbral de somnolencia diurna excesiva</span>, que se situa por encima de 10. Ojo: esto NO descarta una apnea grave. Muchos pacientes, y sobre todo muchas MUJERES, consultan por fatiga, insomnio, ánimo bajo o cefalea matutina en lugar de por somnolencia, y puntúan bajo teniendo la enfermedad.';
       } else {
         s += `<span style="color:${r.grado === 'GRAVE' ? '#8c3a34' : '#8a6a1f'};">Somnolencia diurna excesiva</span>, por encima del umbral de 10. Obliga a completar el estudio del sueño y a preguntar por la conducción. Antes de atribuirla toda a la apnea hay que descartar la causa más frecuente de somnolencia, que es el SUEÑO INSUFICIENTE por hábitos, además de fármacos sedantes, alcohol, turnos, depresión y narcolepsia.`;
       }
@@ -179,7 +179,7 @@ export const calculators = [
       if (r.t90 != null && r.t90 >= 10) s += `<br><strong style="color:#8c3a34;">Carga hipóxica elevada</strong>: ${r.t90}% del registro por debajo del 90% de saturación. Si ese tiempo no se explica por los eventos, hay que pensar en HIPOVENTILACIÓN o en enfermedad pulmonar asociada, y medir el bicarbonato o hacer una gasometría diurna.`;
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `IAH ${r.iah.toFixed(1)}, apnea ${r.grav.toLowerCase()}`
+    fragment: r => r.invalido ? 'valores no válidos' : `IAH ${r.iah.toFixed(1)}, apnea ${r.grav.toLowerCase()}`
   },
 
   {
@@ -238,11 +238,11 @@ export const calculators = [
           return `Índice de masa corporal de ${r.imc}. Falta el dato que define el síndrome: hace falta el <strong>bicarbonato sérico</strong> como cribado o, mejor, la <strong>PaCO2 arterial con el paciente DESPIERTO</strong>. Sin uno de los dos, el diagnóstico no se puede hacer ni descartar.`;
       }
       s += ' <strong style="color:#8c3a34;">Nunca oxígeno en solitario</strong>: corrige el número del pulsioximetro sin corregir la ventilación y puede agravar la hipercapnia.';
-      if (r.acidosis) s += `<br><strong style="color:#8c3a34;">Además hay ACIDOSIS (pH de ${r.ph}).</strong> No es una hipercapnia crónica compensada sino una agudizacion: corresponde ventilación no invasiva precoz, vigilancia del nivel de conciencia y valoración de ingreso en una unidad con capacidad de escalar.`;
+      if (r.acidosis) s += `<br><strong style="color:#8c3a34;">Además hay ACIDOSIS (pH de ${r.ph}).</strong> No es una hipercapnia crónica compensada sino una agudización: corresponde ventilación no invasiva precoz, vigilancia del nivel de conciencia y valoración de ingreso en una unidad con capacidad de escalar.`;
       return s + cola;
     },
     fragment: r => {
-      if (r.invalido) return 'valores no validos';
+      if (r.invalido) return 'valores no válidos';
       const m = { 'no-obeso': 'no cumple el criterio de obesidad', improbable: 'muy improbable (bicarbonato normal)', 'pedir-gasometria': 'pedir gasometría diurna', descartado: 'descartado (sin hipercapnia diurna)', 'hipercapnia-otra-causa': 'hipercapnia con otra causa posible', confirmado: 'criterios cumplidos', 'faltan-datos': 'faltan bicarbonato o PaCO2' };
       return m[r.veredicto];
     }

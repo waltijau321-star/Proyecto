@@ -31,14 +31,14 @@ function categoriaTirads(p) {
 export const calculators = [
   {
     key: 'ti-rads', title: 'TI-RADS del ACR: categoría y umbral de punción', accent: '#5b4a86',
-    subtitle: 'Cinco características ecográficas cruzadas con el tamano del nódulo',
-    incompleteMsg: 'Elige composición, ecogenicidad, forma y margen, e introduce el tamano.',
+    subtitle: 'Cinco características ecográficas cruzadas con el tamaño del nódulo',
+    incompleteMsg: 'Elige composición, ecogenicidad, forma y margen, e introduce el tamaño.',
     fields: [
       { name: 'composicion', id: 'nct-tr-comp', type: 'select', label: 'Composicion', options: [
         { value: '', label: 'Selecciona' },
-        { value: '0', label: 'Quistico o casi por completo quistico (0)' },
+        { value: '0', label: 'Quístico o casi por completo quístico (0)' },
         { value: '0e', label: 'Espongiforme (0)' },
-        { value: '1', label: 'Mixto quistico y sólido (1)' },
+        { value: '1', label: 'Mixto quístico y sólido (1)' },
         { value: '2', label: 'Sólido o casi por completo sólido (2)' } ] },
       { name: 'ecogenicidad', id: 'nct-tr-eco', type: 'select', label: 'Ecogenicidad', options: [
         { value: '', label: 'Selecciona' },
@@ -55,7 +55,7 @@ export const calculators = [
         { value: '0', label: 'Liso o mal definido (0)' },
         { value: '2', label: 'Lobulado o irregular (2)' },
         { value: '3', label: 'Extensión extratiroidea (3)' } ], row: 'r1' },
-      { type: 'note', text: 'Los focos ecogenicos que siguen SUMAN entre si: marca todos los presentes. Los artefactos en cola de cometa grandes no puntuan (son signo de benignidad, típico del coloide).' },
+      { type: 'note', text: 'Los focos ecogenicos que siguen SUMAN entre si: marca todos los presentes. Los artefactos en cola de cometa grandes no puntúan (son signo de benignidad, típico del coloide).' },
       { name: 'macrocalcio', id: 'nct-tr-macro', type: 'checkbox', label: 'Macrocalcificaciones (1)' },
       { name: 'calcioPeriferico', id: 'nct-tr-peri', type: 'checkbox', label: 'Calcificaciones periféricas en anillo (2)' },
       { name: 'puntiformes', id: 'nct-tr-punt', type: 'checkbox', label: 'Focos ecogenicos puntiformes o microcalcificaciones (3)' },
@@ -80,14 +80,14 @@ export const calculators = [
       return { total, cat, etiqueta: c.txt, conducta, tamano: v.tamano, pComp, pEco, pForma, pMargen, pFocos, espongiforme };
     },
     format: r => {
-      if (r.invalido) return 'Revisa el tamano del nódulo (en centimetros).';
+      if (r.invalido) return 'Revisa el tamaño del nódulo (en centimetros).';
       let s = `<strong>${r.total} puntos: ${r.cat} (${r.etiqueta}).</strong> Desglose: composición ${r.pComp}, ecogenicidad ${r.pEco}, forma ${r.pForma}, margen ${r.pMargen}, focos ecogenicos ${r.pFocos}. Con un diámetro de ${r.tamano} cm: <strong>${r.conducta}</strong>.`;
       if (r.espongiforme) s += ' El patrón espongiforme puntúa 0 y es prácticamente sinónimo de benignidad.';
-      if (r.cat === 'TR5') s += ' Seguimiento anual si no se punciona; TR4 a los 1 a 2 anos y TR3 a los 2 a 3 anos.';
+      if (r.cat === 'TR5') s += ' Seguimiento anual si no se punciona; TR4 a los 1 a 2 años y TR3 a los 2 a 3 años.';
       s += ' Recuerda: si la TSH esta suprimida, primero gammagrafía, porque un nódulo caliente no se punciona. Y valora siempre las cadenas ganglionares: una adenopatía sospechosa cambia la conducta al margen de la puntuación.';
       return s;
     },
-    fragment: r => r.invalido ? 'tamano no valido' : `${r.cat} (${r.total} puntos), ${r.tamano} cm`
+    fragment: r => r.invalido ? 'tamaño no valido' : `${r.cat} (${r.total} puntos), ${r.tamano} cm`
   },
   {
     key: 'riesgo-recurrencia-ata', title: 'Riesgo de recurrencia de la ATA y objetivo de TSH', accent: '#6b4a2e',
@@ -97,7 +97,7 @@ export const calculators = [
       { name: 'extension', id: 'nct-ata-ext', type: 'select', label: 'Extensión y resección', options: [
         { value: '', label: 'Selecciona' },
         { value: 'intratiroideo', label: 'Intratiroideo, resección macroscópica completa' },
-        { value: 'micro', label: 'Invasión MICROSCOPICA de partes blandas peritiroideas' },
+        { value: 'micro', label: 'Invasión MICROSCÓPICA de partes blandas peritiroideas' },
         { value: 'macro', label: 'Invasión MACROSCÓPICA de partes blandas peritiroideas' },
         { value: 'incompleta', label: 'Resección tumoral incompleta (resto macroscópico)' } ] },
       { name: 'histologia', id: 'nct-ata-hist', type: 'select', label: 'Histología e invasión vascular', options: [
@@ -124,14 +124,14 @@ export const calculators = [
         { value: 'indeterminada', label: 'Indeterminada: hallazgos inespecíficos o tiroglobulina limite' },
         { value: 'bioquimica', label: 'Bioquímica incompleta: tiroglobulina elevada sin lesión visible' },
         { value: 'estructural', label: 'Estructural incompleta: enfermedad visible en imagen' } ] },
-      { type: 'note', text: 'Esta clasificación predice la RECURRENCIA y se aplica al carcinoma DIFERENCIADO (papilar, folicular y oncocitico). No sirve para el medular, que se sigue con calcitonina y antígeno carcinoembrionario, ni para el anaplasico, que es estadio IV por definición. La estadificación TNM es otra cosa: predice la MORTALIDAD y usa la edad de 55 anos como punto de corte. La respuesta al tratamiento reclasifica al paciente con el tiempo y ha desplazado en gran medida al riesgo inicial para decidir el objetivo de TSH y la intensidad del seguimiento.' }
+      { type: 'note', text: 'Esta clasificación predice la RECURRENCIA y se aplica al carcinoma DIFERENCIADO (papilar, folicular y oncocitico). No sirve para el medular, que se sigue con calcitonina y antígeno carcinoembrionario, ni para el anaplasico, que es estadio IV por definición. La estadificación TNM es otra cosa: predice la MORTALIDAD y usa la edad de 55 años como punto de corte. La respuesta al tratamiento reclasifica al paciente con el tiempo y ha desplazado en gran medida al riesgo inicial para decidir el objetivo de TSH y la intensidad del seguimiento.' }
     ],
     compute(v) {
       if (!v.extension || !v.histologia || !v.ganglios || !v.metastasis) return null;
       const motivosAlto = [], motivosInter = [];
       if (v.extension === 'macro') motivosAlto.push('invasión macroscópica de partes blandas peritiroideas');
       if (v.extension === 'incompleta') motivosAlto.push('resección tumoral incompleta');
-      if (v.extension === 'micro') motivosInter.push('invasión microscopica de partes blandas peritiroideas');
+      if (v.extension === 'micro') motivosInter.push('invasión microscópica de partes blandas peritiroideas');
       if (v.histologia === 'vascExtensa') motivosAlto.push('invasión vascular extensa en un carcinoma folicular');
       if (v.histologia === 'agresiva') motivosInter.push('histología agresiva o invasión vascular');
       if (v.ganglios === 'grande') motivosAlto.push('ganglio metastásico de 3 cm o más');
@@ -164,7 +164,7 @@ export const calculators = [
       if (r.motivos.length) s += ` Lo determina: ${r.motivos.join('; ')}.`;
       else s += ' Ningún criterio de riesgo intermedio ni alto presente.';
       s += ` <strong>Yodo radiactivo:</strong> ${r.rai} <strong>Objetivo de TSH:</strong> ${r.tsh}`;
-      if (!r.resp) s += ' Reevalua a los 6 a 12 meses con tiroglobulina (siempre junto con anticuerpos antitiroglobulina) y ecografía cervical, y reclasifica por la RESPUESTA: es lo que gobierna el seguimiento a partir de ese momento.';
+      if (!r.resp) s += ' Reevalúa a los 6 a 12 meses con tiroglobulina (siempre junto con anticuerpos antitiroglobulina) y ecografía cervical, y reclasifica por la RESPUESTA: es lo que gobierna el seguimiento a partir de ese momento.';
       if (r.resp === 'excelente') s += ' Con respuesta excelente se pueden espaciar los controles a intervalos anuales o mayores.';
       if (r.resp === 'estructural') s += ' Ante enfermedad estructural, valorar cirugía de rescate si es resecable; si es refractaria al yodo y progresa, inhibidores multicinasa (lenvatinib, sorafenib) o terapia dirigida según la diana molecular.';
       s += ' Vigila el coste de la supresión mantenida de TSH sobre el corazón y el hueso.';

@@ -277,8 +277,8 @@ export const calculators = [
       { name: 'cerebro', id: 'mel-pl-cer', type: 'select', label: 'Metástasis cerebrales', options: [
         { value: 'no', label: 'No hay' },
         { value: 'asint', label: 'Si, asintomáticas' },
-        { value: 'sint10', label: 'Si, sintomáticas con menos de 10 mg de prednisolona al dia' },
-        { value: 'sintmas', label: 'Si, sintomáticas con más de 10 mg de prednisolona al dia' }
+        { value: 'sint10', label: 'Si, sintomáticas con menos de 10 mg de prednisolona al día' },
+        { value: 'sintmas', label: 'Si, sintomáticas con más de 10 mg de prednisolona al día' }
       ] },
       { name: 'toxicidadPreocupa', id: 'mel-pl-tox', type: 'checkbox', label: 'La toxicidad preocupa: edad, comorbilidad o antecedente autoinmune' },
       { type: 'note', text: 'El ensayo clínico es la opción preferida en todos los escenarios de esta calculadora (nivel V, grado A).' }
@@ -306,10 +306,10 @@ export const calculators = [
         motivo = 'Metástasis cerebrales asintomáticas: la combinación de entrada es la preferida (nivel II, grado A), con respuestas intracraneales del 51 al 54%. Todo paciente con afectación del sistema nervioso central debe valorarse para radiocirugía, y es mejor pronto y concurrente que como rescate.';
       } else if (cerebro === 'sint10') {
         principal = dirigidaPosible ? 'Inhibidor de BRAF con inhibidor de MEK, o nivolumab con ipilimumab' : 'Nivolumab con ipilimumab';
-        motivo = 'Metástasis cerebrales sintomáticas con menos de 10 mg de prednisolona al dia: las dos vías están recomendadas con nivel III y grado A. Hay que discutir neurocirugía si una lesión accesible explica los síntomas, porque dejar al paciente asintomático abre la puerta a la inmunoterapia combinada.';
+        motivo = 'Metástasis cerebrales sintomáticas con menos de 10 mg de prednisolona al día: las dos vías están recomendadas con nivel III y grado A. Hay que discutir neurocirugía si una lesión accesible explica los síntomas, porque dejar al paciente asintomático abre la puerta a la inmunoterapia combinada.';
       } else if (cerebro === 'sintmas') {
         principal = 'Ensayo clínico; terapia dirigida si hay mutación de BRAF';
-        motivo = 'Metástasis cerebrales sintomáticas con MÁS de 10 mg de prednisolona al dia y sin opción de tratamiento local: la eficacia de la inmunoterapia cae en este escenario. Caben el ensayo clínico, la terapia dirigida si hay mutación, nivolumab con ipilimumab, o quimioterapia si no hay mutación.';
+        motivo = 'Metástasis cerebrales sintomáticas con MÁS de 10 mg de prednisolona al día y sin opción de tratamiento local: la eficacia de la inmunoterapia cae en este escenario. Caben el ensayo clínico, la terapia dirigida si hay mutación, nivolumab con ipilimumab, o quimioterapia si no hay mutación.';
       } else if (v.urge && dirigidaPosible) {
         principal = 'Inducción con inhibidor de BRAF y de MEK 8 a 12 semanas, y después inmunoterapia';
         motivo = 'Enfermedad agresiva que necesita respuesta rápida, con mutación de BRAF: la combinación de inmunoterapia tarda en responder. La inducción dirigida corta seguida de ipilimumab con nivolumab (esquema de SECOMBIT brazo C o EBIN brazo B) es la salida (nivel II, grado C).';
@@ -333,7 +333,7 @@ export const calculators = [
       let s = `<strong style="color:#7a3a6b;font-size:14.5px;">${r.principal}</strong>`;
       s += `<br><span style="opacity:.9;">${r.motivo}</span>`;
       if (r.extras.length) s += `<div style="margin-top:10px;font-size:12.5px;opacity:.9;">${r.extras.map(e => '&bull; ' + e).join('<br>')}</div>`;
-      s += '<br><span style="opacity:.75;font-size:12.5px;">En todos los escenarios, el ensayo clínico es la opción preferida cuando existe, y la decisión final se toma en comite considerando el tratamiento neoadyuvante o adyuvante previo y cuando aparecio la recidiva.</span>';
+      s += '<br><span style="opacity:.75;font-size:12.5px;">En todos los escenarios, el ensayo clínico es la opción preferida cuando existe, y la decisión final se toma en comite considerando el tratamiento neoadyuvante o adyuvante previo y cuando apareció la recidiva.</span>';
       return s;
     },
     fragment: r => `primera línea: ${r.principal.toLowerCase()}`

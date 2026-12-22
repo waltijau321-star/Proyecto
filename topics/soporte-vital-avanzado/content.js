@@ -70,9 +70,9 @@ export const content = {
       nombre: 'Reconocer la inestabilidad antes de la parada',
       color: '#8a5a2e',
       definicion: 'Situación de perfusión insuficiente de los órganos que precede a la parada y en la que una intervención a tiempo puede evitarla.',
-      fisiopatologia: 'El gasto cardiaco cae por debajo de lo necesario para mantener la perfusión. El organismo compensa con taquicardia y vasoconstricción, y por eso la tensión arterial puede ser lo ÚLTIMO que se altere: cuando cae, la compensación ya ha fallado. De ahi que la guía de 2025 insista en buscar la mala perfusión en los órganos (cerebro, piel, riñón) y no solo en el tensiometro.',
+      fisiopatologia: 'El gasto cardiaco cae por debajo de lo necesario para mantener la perfusión. El organismo compensa con taquicardia y vasoconstricción, y por eso la tensión arterial puede ser lo ÚLTIMO que se altere: cuando cae, la compensación ya ha fallado. De ahí que la guía de 2025 insista en buscar la mala perfusión en los órganos (cerebro, piel, riñón) y no solo en el tensiometro.',
       epidemiologia: 'La parada intrahospitalaria ocurre en aproximadamente 1 de cada 100 ingresados, y en la mayoría de los casos hay signos de deterioro en las horas previas. Ese es todo el fundamento de los sistemas de alerta temprana.',
-      factores_riesgo: ['Deterioro progresivo de las constantes en las horas previas', 'Alteración nueva del estado mental', 'Insuficiencia respiratoria', 'Sepsis', 'Alteraciones electrolíticas', 'Cardiopatía estructural o isquémica', 'Fármacos con efecto sobre la conducción', 'Preocupación del personal de enfermeria, que por si sola es criterio de escalada'],
+      factores_riesgo: ['Deterioro progresivo de las constantes en las horas previas', 'Alteración nueva del estado mental', 'Insuficiencia respiratoria', 'Sepsis', 'Alteraciones electrolíticas', 'Cardiopatía estructural o isquémica', 'Fármacos con efecto sobre la conducción', 'Preocupación del personal de enfermería, que por si sola es criterio de escalada'],
       clinica: 'Alteración del estado mental, piel fría y moteada con relleno capilar lento, oliguria, dolor torácico isquémico, disnea con signos de congestión e hipotensión. La guía describe con detalle estas manifestaciones porque son lo que de verdad define la inestabilidad.',
       criterios_dx: 'No hay un umbral único. Es una valoración global de la perfusión de órgano, apoyada en las constantes y en la tendencia, no en un valor aislado.',
       laboratorio: 'Gasometría, potasio, glucemia, lactato y hemograma, orientados a las causas corregibles.',
@@ -81,7 +81,7 @@ export const content = {
       dx_diferencial: 'Distinguir si la arritmia que se ve es la CAUSA de la inestabilidad o su CONSECUENCIA. Una taquicardia sinusal a 140 en una sepsis no se trata con cardioversión.',
       tx_medico: 'Tratar la causa proximal de la inestabilidad: oxígeno si hay hipoxemia, volumen si hay hipovolemia, antibiótico si hay sepsis, sangre si hay hemorragia. Y avisar pronto, que es lo que más cambia el resultado.',
       tx_farmacologico: 'Depende de la causa. Si la arritmia es la causa y el paciente esta inestable, cardioversión sincronizada. Si es la consecuencia, tratar lo de debajo.',
-      tx_intervencionista: 'Marcapasos transcutaneo en la bradicardia inestable que no responde. Cardioversión sincronizada en la taquiarritmia inestable.',
+      tx_intervencionista: 'Marcapasos transcutáneo en la bradicardia inestable que no responde. Cardioversión sincronizada en la taquiarritmia inestable.',
       criterios_uci: 'Prácticamente toda inestabilidad mantenida: necesidad de vasopresores, de ventilación o de monitorización invasiva.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
@@ -104,7 +104,7 @@ export const content = {
       complementarios: 'Dióxido de carbono espirado para vigilar la calidad de las compresiones y detectar la recuperación de la circulación.',
       dx_diferencial: 'Artefacto por movimiento, desconexión de electrodos y fibrilación fina que puede confundirse con asistolia. Ante la duda, comprobar derivaciones y ganancia antes de dar por sentado que es asistolia.',
       tx_medico: 'DESFIBRILAR de inmediato y reanudar compresiones sin comprobar el pulso. Minimizar las interrupciones: la fracción de tiempo con compresiones es lo que más se asocia al resultado.',
-      tx_farmacologico: 'Adrenalina 1 mg cada 3 a 5 minutos, y en el ritmo desfibrilable es razonable administrarla DESPUÉS de los intentos iniciales de desfibrilacion. Amiodarona o lidocaina pueden considerarse en la fibrilación ventricular o taquicardia ventricular sin pulso que no responde a la desfibrilacion (recomendación débil). El uso de betabloqueantes, bretilio, procainamida o sotalol en ese contexto es de beneficio incierto.',
+      tx_farmacologico: 'Adrenalina 1 mg cada 3 a 5 minutos, y en el ritmo desfibrilable es razonable administrarla DESPUÉS de los intentos iniciales de desfibrilacion. Amiodarona o lidocaína pueden considerarse en la fibrilación ventricular o taquicardia ventricular sin pulso que no responde a la desfibrilacion (recomendación débil). El uso de betabloqueantes, bretilio, procainamida o sotalol en ese contexto es de beneficio incierto.',
       tx_intervencionista: 'La utilidad del CAMBIO DE VECTOR y de la DESFIBRILACION SECUENCIAL DOBLE en la fibrilación refractaria NO esta establecida según la guía de 2025, aunque señala que merecen más investigación. La reanimación con soporte extracorpóreo se plantea en centros con programa y en pacientes seleccionados.',
       criterios_uci: 'Todo paciente que recupera circulación tras una parada.',
       criterios_tips: 'No aplica.',
@@ -112,7 +112,7 @@ export const content = {
       seguimiento_hospitalario: 'Cuidados posparada: oxigenación y ventilación controladas, hemodinámica, búsqueda de la causa y valoración de coronariografía.',
       seguimiento_ambulatorio: 'Valoración de desfibrilador implantable y estudio de la cardiopatía de base.',
       pronostico: 'El mejor de los ritmos de parada, y mejora mucho con reanimación por testigos y desfibrilacion precoz.',
-      algoritmo: ['Confirmar el ritmo en el monitor', 'DESFIBRILAR de inmediato', 'Reanudar compresiones sin comprobar pulso', 'Adrenalina 1 mg tras los intentos iniciales de descarga, y cada 3 a 5 min', 'Valorar amiodarona o lidocaina si no responde', 'Buscar causas reversibles sin interrumpir', 'Taquicardia ventricular polimorfa: desfibrilar SIEMPRE y ya']
+      algoritmo: ['Confirmar el ritmo en el monitor', 'DESFIBRILAR de inmediato', 'Reanudar compresiones sin comprobar pulso', 'Adrenalina 1 mg tras los intentos iniciales de descarga, y cada 3 a 5 min', 'Valorar amiodarona o lidocaína si no responde', 'Buscar causas reversibles sin interrumpir', 'Taquicardia ventricular polimorfa: desfibrilar SIEMPRE y ya']
     },
     {
       nombre: 'Ritmos no desfibrilables: la causa es el tratamiento',
@@ -152,7 +152,7 @@ export const content = {
       complementarios: 'Registro del momento de cada dosis, que después es imprescindible para el análisis del caso.',
       dx_diferencial: 'No aplica.',
       tx_medico: 'La guía de 2025 mantiene el acceso INTRAVENOSO como primera elección para administrar fármacos durante la parada, y considera el INTRAOSEO una alternativa razonable si el intravenoso no es viable o se retrasa. Es el orden inverso al que muchos han interiorizado.',
-      tx_farmacologico: 'Adrenalina: recomendada, 1 mg cada 3 a 5 minutos, con el matiz de momento según el ritmo. Amiodarona o lidocaina: pueden considerarse en fibrilación ventricular o taquicardia ventricular sin pulso que no responde a la desfibrilacion. Betabloqueantes, bretilio, procainamida y sotalol: beneficio incierto en ese contexto. Calcio, bicarbonato sódico y magnesio: NO se recomienda su administración de rutina. Corticoides: beneficio incierto.',
+      tx_farmacologico: 'Adrenalina: recomendada, 1 mg cada 3 a 5 minutos, con el matiz de momento según el ritmo. Amiodarona o lidocaína: pueden considerarse en fibrilación ventricular o taquicardia ventricular sin pulso que no responde a la desfibrilacion. Betabloqueantes, bretilio, procainamida y sotalol: beneficio incierto en ese contexto. Calcio, bicarbonato sódico y magnesio: NO se recomienda su administración de rutina. Corticoides: beneficio incierto.',
       tx_intervencionista: 'La guía de 2025 ha RETIRADO las recomendaciones sobre procedimientos obsoletos que ya tienen equivalentes modernos más eficaces, entre ellos la administración de fármacos por un tubo endotraqueal ya colocado. Y DESACONSEJA la reanimación con la cabeza elevada fuera de ensayos clínicos rigurosos con las protecciones adecuadas.',
       criterios_uci: 'No aplica.',
       criterios_tips: 'No aplica.',
@@ -160,7 +160,7 @@ export const content = {
       seguimiento_hospitalario: 'Revisión del caso con el equipo, que es donde se detectan los retrasos evitables.',
       seguimiento_ambulatorio: 'No aplica.',
       pronostico: 'Ningún fármaco de la parada ha demostrado mejorar el resultado neurológico a largo plazo de forma clara. Lo que si lo mejora son las compresiones de calidad y la desfibrilacion precoz.',
-      algoritmo: ['Intentar acceso INTRAVENOSO primero', 'Intraoseo si el intravenoso no es viable o se retrasa', 'No usar el tubo endotraqueal como vía de fármacos', 'Adrenalina 1 mg cada 3 a 5 min', 'Ritmo no desfibrilable: adrenalina cuanto antes', 'Ritmo desfibrilable: adrenalina tras los primeros intentos de descarga', 'Valorar amiodarona o lidocaina si no responde a la descarga', 'No dar calcio, bicarbonato ni magnesio de rutina']
+      algoritmo: ['Intentar acceso INTRAVENOSO primero', 'Intraoseo si el intravenoso no es viable o se retrasa', 'No usar el tubo endotraqueal como vía de fármacos', 'Adrenalina 1 mg cada 3 a 5 min', 'Ritmo no desfibrilable: adrenalina cuanto antes', 'Ritmo desfibrilable: adrenalina tras los primeros intentos de descarga', 'Valorar amiodarona o lidocaína si no responde a la descarga', 'No dar calcio, bicarbonato ni magnesio de rutina']
     },
     {
       nombre: 'Vía aérea, monitorización y causas reversibles',
@@ -177,7 +177,7 @@ export const content = {
       dx_diferencial: 'Las causas reversibles: hipoxia, hipovolemia, acidosis, alteraciones del potasio, hipotermia, neumotórax a tensión, taponamiento, tóxicos, trombosis coronaria y trombosis pulmonar.',
       tx_medico: 'Ventilación con bolsa y mascarilla bien hecha mientras no haya indicación clara de vía aérea avanzada. Evitar la hiperventilación, que aumenta la presión intratorácica y reduce el retorno venoso.',
       tx_farmacologico: 'El correspondiente a la causa que se identifique.',
-      tx_intervencionista: 'La guía recomienda que los profesionales que intuban en la parada tengan EXPERIENCIA FRECUENTE o entrenamiento frecuente. La elección entre dispositivo supraglotico y tubo endotraqueal depende de la experiencia disponible. Y las intervenciones dirigidas a la causa: descompresión del neumotórax, pericardiocentesis, transfusión o fibrinólisis.',
+      tx_intervencionista: 'La guía recomienda que los profesionales que intuban en la parada tengan EXPERIENCIA FRECUENTE o entrenamiento frecuente. La elección entre dispositivo supraglótico y tubo endotraqueal depende de la experiencia disponible. Y las intervenciones dirigidas a la causa: descompresión del neumotórax, pericardiocentesis, transfusión o fibrinólisis.',
       criterios_uci: 'Todo paciente que recupera circulación.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
@@ -267,7 +267,7 @@ export const compGroups = [
   { title: 'Cuando parar', items: ['Cuando parar: terminar la reanimación'] }
 ];
 
-export const complicacionesIntro = 'La primera ficha es la que más vidas salva y la que menos se estudia: reconocer la inestabilidad ANTES de la parada, que la edicion de 2025 pone por delante del algoritmo. Las dos siguientes son las dos ramas del algoritmo, separadas por la única pregunta que importa al principio: si el ritmo se desfibrila o no. Las dos que vienen después son el como, y ahi están casi todos los cambios de 2025, varios de los cuales contradicen lo que mucha gente aprendió. Y la última es la decisión que nadie enseña a tomar: cuando parar.';
+export const complicacionesIntro = 'La primera ficha es la que más vidas salva y la que menos se estudia: reconocer la inestabilidad ANTES de la parada, que la edicion de 2025 pone por delante del algoritmo. Las dos siguientes son las dos ramas del algoritmo, separadas por la única pregunta que importa al principio: si el ritmo se desfibrila o no. Las dos que vienen después son el como, y ahí están casi todos los cambios de 2025, varios de los cuales contradicen lo que mucha gente aprendió. Y la última es la decisión que nadie enseña a tomar: cuando parar.';
 
 export const categories = [
   { id: 'definicion', label: 'Definición' },
@@ -336,7 +336,7 @@ export const figuras = {
             <tr><td class="figure-org">Ritmos</td><td>Fibrilación ventricular, taquicardia ventricular sin pulso</td><td>Asistolia, actividad eléctrica sin pulso</td></tr>
             <tr><td class="figure-org">Prioridad</td><td><span class="figure-tag fail">DESCARGA</span> inmediata</td><td>Compresiones de calidad y <strong>buscar la causa</strong></td></tr>
             <tr><td class="figure-org">Adrenalina</td><td>1 mg <strong>después</strong> de los intentos iniciales de desfibrilacion, y cada 3 a 5 min</td><td>1 mg <strong>cuanto antes</strong>, y cada 3 a 5 min</td></tr>
-            <tr><td class="figure-org">Antiarrítmico</td><td>Amiodarona o lidocaina pueden considerarse si no responde a la descarga</td><td>No tiene papel</td></tr>
+            <tr><td class="figure-org">Antiarrítmico</td><td>Amiodarona o lidocaína pueden considerarse si no responde a la descarga</td><td>No tiene papel</td></tr>
             <tr><td class="figure-org">Trampa frecuente</td><td>Confundir una fibrilación fina con asistolia: comprobar derivaciones y ganancia</td><td>Seudoactividad sin pulso: hay contracción en la ecografía, y su pronóstico es mejor</td></tr>
           </tbody>
         </table>
@@ -352,7 +352,7 @@ export const figuras = {
           <thead><tr><th>Fármaco</th><th>Que dice la guía</th></tr></thead>
           <tbody>
             <tr><td class="figure-org">Adrenalina</td><td><span class="figure-tag fail">Recomendada</span> 1 mg cada 3 a 5 min, con el momento ajustado al ritmo</td></tr>
-            <tr><td class="figure-org">Amiodarona o lidocaina</td><td><span class="figure-tag dys">Pueden considerarse</span> en fibrilación ventricular o taquicardia sin pulso que no responde a la desfibrilacion</td></tr>
+            <tr><td class="figure-org">Amiodarona o lidocaína</td><td><span class="figure-tag dys">Pueden considerarse</span> en fibrilación ventricular o taquicardia sin pulso que no responde a la desfibrilacion</td></tr>
             <tr><td class="figure-org">Betabloqueantes, bretilio, procainamida, sotalol</td><td>Beneficio <strong>incierto</strong> en ese contexto</td></tr>
             <tr><td class="figure-org">Corticoides</td><td>Beneficio <strong>incierto</strong></td></tr>
             <tr><td class="figure-org">Calcio</td><td><strong>No se recomienda</strong> su administración de rutina</td></tr>

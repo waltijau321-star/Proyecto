@@ -15,7 +15,7 @@ const TUMORES = {
     tumor: 'TERATOMA DE OVARIO en la mujer joven, y de forma mucho más rara teratoma testicular en el varón',
     prueba: 'ecografía o resonancia PÉLVICA dirigida, porque el teratoma puede ser pequeño y no verse en la tomografía; ecografía testicular en el varón joven',
     meses: 6, anos: 2,
-    nota: 'La asociación con teratoma es alta en la mujer joven y disminuye en la niña y en la mujer de más edad. Su EXTIRPACION forma parte del tratamiento: mejora el pronóstico y reduce las recaídas.'
+    nota: 'La asociación con teratoma es alta en la mujer joven y disminuye en la niña y en la mujer de más edad. Su EXTIRPACIÓN forma parte del tratamiento: mejora el pronóstico y reduce las recaídas.'
   },
   lgi1: {
     nombre: 'Anticuerpos anti-LGI1', clase: 'superficie',
@@ -54,7 +54,7 @@ const TUMORES = {
   },
   ma2: {
     nombre: 'Anticuerpos anti-Ma2', clase: 'intracelular',
-    tumor: 'TUMOR DE CÉLULAS GERMINALES DEL TESTICULO en el varón joven; en otros perfiles, pulmón o mama',
+    tumor: 'TUMOR DE CÉLULAS GERMINALES DEL TESTÍCULO en el varón joven; en otros perfiles, pulmón o mama',
     prueba: 'ECOGRAFÍA TESTICULAR en el varón joven aunque la exploración sea normal, más tomografía de tórax, abdomen y pelvis; tomografía con emision de positrones si todo es negativo',
     meses: 4, anos: 2,
     nota: 'Son características la afectación diencefálica con narcolepsia y la paresia de la mirada VERTICAL. En el varón joven con exploración testicular normal, la ecografía es obligada y a veces hay que llegar a la orquiectomia diagnóstica.'
@@ -64,7 +64,7 @@ const TUMORES = {
     tumor: 'carcinoma microcitico de pulmón o timoma',
     prueba: 'tomografía de TÓRAX y, si es negativa, tomografía con emision de positrones',
     meses: 4, anos: 2,
-    nota: 'Puede dar corea, neuropatía, uveitis y neuritis óptica además de la encefalitis, y esa combinación de niveles es en sí misma una pista de origen paraneoplásico.'
+    nota: 'Puede dar corea, neuropatía, uveítis y neuritis óptica además de la encefalitis, y esa combinación de niveles es en sí misma una pista de origen paraneoplásico.'
   },
   anfifisina: {
     nombre: 'Anticuerpos anti-anfifisina', clase: 'intracelular',
@@ -190,14 +190,14 @@ export const calculators = [
       s += `<br><strong>Con que:</strong> ${d.prueba}.`;
       s += `<br><strong style="color:#8a6a1f;">Repetir el cribado cada ${d.meses} meses durante al menos ${d.anos} años</strong> si el inicial es negativo, dejandolo escrito en el plan de seguimiento.`;
       s += `<br><span style="opacity:.75;">${d.nota}</span>`;
-      if (r.avisos.indexOf('teratomaOvario') >= 0) s += `<br><strong style="color:#6b4a8c;">Mujer de ${r.edad} años con anticuerpos anti-receptor de NMDA:</strong> el teratoma de ovario puede ser MUY pequeño y pasar desapercibido en la tomografía. Hace falta una prueba pélvica dirigida, y su extirpacion forma parte del tratamiento.`;
+      if (r.avisos.indexOf('teratomaOvario') >= 0) s += `<br><strong style="color:#6b4a8c;">Mujer de ${r.edad} años con anticuerpos anti-receptor de NMDA:</strong> el teratoma de ovario puede ser MUY pequeño y pasar desapercibido en la tomografía. Hace falta una prueba pélvica dirigida, y su extirpación forma parte del tratamiento.`;
       if (r.avisos.indexOf('testicular') >= 0) s += `<br><strong style="color:#6b4a8c;">Varón de ${r.edad} años con anticuerpos anti-Ma2:</strong> ecografía testicular OBLIGADA aunque la exploración sea normal. En casos muy sugestivos con imagen negativa puede llegar a plantearse la orquiectomia diagnóstica.`;
-      if (r.avisos.indexOf('intracelular') >= 0) s += '<br><strong style="color:#8c3a34;">Anticuerpo INTRACELULAR:</strong> es un marcador y no el agente del daño, que lo hacen linfocitos T y es poco reversible. La respuesta a la inmunoterapia suele ser pobre y lo que más cambia el curso es TRATAR EL TUMOR. Conviene implicar a oncología desde el primer dia.';
+      if (r.avisos.indexOf('intracelular') >= 0) s += '<br><strong style="color:#8c3a34;">Anticuerpo INTRACELULAR:</strong> es un marcador y no el agente del daño, que lo hacen linfocitos T y es poco reversible. La respuesta a la inmunoterapia suele ser pobre y lo que más cambia el curso es TRATAR EL TUMOR. Conviene implicar a oncología desde el primer día.';
       else if (d.clase === 'superficie') s += '<br><span style="color:#3f6b52;">Anticuerpo de SUPERFICIE:</span> es patogénico y su efecto es reversible, de modo que responde a la inmunoterapia y el pronóstico es bueno si se trata pronto. Eso no exime del cribado tumoral ni de repetirlo.';
       if (r.avisos.indexOf('microcitico') >= 0) s += '<br><span style="opacity:.75;">Paciente fumador con un anticuerpo asociado a carcinoma MICROCITICO: si la tomografía de tórax es negativa, hay que ampliar con tomografía con emision de positrones antes de dar el cribado por concluido.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `cribado tumoral cada ${r.d.meses} meses durante ${r.d.anos * 12} meses`
+    fragment: r => r.invalido ? 'valores no válidos' : `cribado tumoral cada ${r.d.meses} meses durante ${r.d.anos * 12} meses`
   },
 
   {

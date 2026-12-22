@@ -46,10 +46,10 @@ export const calculators = [
       ] },
       { name: 'ingreso', id: 'br-bsi-ing', type: 'checkbox', label: 'INGRESO hospitalario por bronquiectasias en los últimos 2 años', row: 'r3' },
       { name: 'exac', id: 'br-bsi-ex', type: 'checkbox', label: '3 o más exacerbaciones en los últimos 12 meses', row: 'r3' },
-      { name: 'pseudo', id: 'br-bsi-ps', type: 'checkbox', label: 'Colonizacion por Pseudomonas aeruginosa', row: 'r4' },
-      { name: 'otros', id: 'br-bsi-ot', type: 'checkbox', label: 'Colonizacion por otros microorganismos', row: 'r4' },
+      { name: 'pseudo', id: 'br-bsi-ps', type: 'checkbox', label: 'Colonización por Pseudomonas aeruginosa', row: 'r4' },
+      { name: 'otros', id: 'br-bsi-ot', type: 'checkbox', label: 'Colonización por otros microorganismos', row: 'r4' },
       { name: 'radio', id: 'br-bsi-rx', type: 'checkbox', label: 'Afectación de 3 o más lóbulos, o bronquiectasias quísticas' },
-      { type: 'note', text: 'Los dos elementos de mayor peso son el ingreso previo (5 puntos) y la colonizacion por Pseudomonas (3 puntos), lo que refleja que la historia reciente del paciente y su microbiologia pesan más que cualquier cifra aislada. El índice predice mortalidad, ingresos y exacerbaciones, y sirve para priorizar el seguimiento y la intensidad del tratamiento, no para sustituir el juicio clínico.' }
+      { type: 'note', text: 'Los dos elementos de mayor peso son el ingreso previo (5 puntos) y la colonización por Pseudomonas (3 puntos), lo que refleja que la historia reciente del paciente y su microbiología pesan más que cualquier cifra aislada. El índice predice mortalidad, ingresos y exacerbaciones, y sirve para priorizar el seguimiento y la intensidad del tratamiento, no para sustituir el juicio clínico.' }
     ],
     compute(v) {
       if (v.edad == null || v.imc == null || v.fev1 == null) return null;
@@ -67,8 +67,8 @@ export const calculators = [
       if (v.exac) { p += 2; det.push('3 o más exacerbaciones en el último año (+2)'); }
       const pm = puntosMrcBsi(v.mrc);
       if (pm) { p += pm; det.push(`disnea de grado ${v.mrc} (+${pm})`); }
-      if (v.pseudo) { p += 3; det.push('colonizacion por Pseudomonas (+3)'); }
-      if (v.otros) { p += 1; det.push('colonizacion por otros microorganismos (+1)'); }
+      if (v.pseudo) { p += 3; det.push('colonización por Pseudomonas (+3)'); }
+      if (v.otros) { p += 1; det.push('colonización por otros microorganismos (+1)'); }
       if (v.radio) { p += 1; det.push('3 o más lóbulos afectados o forma quística (+1)'); }
       let grav;
       if (p <= 4) grav = 'LEVE';
@@ -84,11 +84,11 @@ export const calculators = [
       else s += '<span style="color:#8c3a34;">Riesgo alto de mortalidad, ingresos y exacerbaciones.</span> Seguimiento estrecho en consulta especializada, revisión completa del tratamiento y valoración de escalada terapéutica. En la enfermedad muy avanzada, valorar la remisión a una unidad de trasplante antes de que sea tarde.';
       if (r.det.length) s += `<br><span style="opacity:.75;">Aportan: ${r.det.join(', ')}.</span>`;
       if (r.exac) s += '<br><strong style="color:#8a6a1f;">Con 3 o más exacerbaciones al año</strong>, esta indicado valorar un MACROLIDO a largo plazo, siempre tras DESCARTAR micobacterias no tuberculosas con cultivos de esputo y comprobar el QT y la audición.';
-      if (r.pseudo) s += '<br><strong style="color:#8c3a34;">Con colonizacion por Pseudomonas</strong> y exacerbaciones frecuentes, esta indicado valorar un ANTIBIÓTICO INHALADO a largo plazo, con la primera dosis supervisada por el riesgo de broncoespasmo.';
+      if (r.pseudo) s += '<br><strong style="color:#8c3a34;">Con colonización por Pseudomonas</strong> y exacerbaciones frecuentes, esta indicado valorar un ANTIBIÓTICO INHALADO a largo plazo, con la primera dosis supervisada por el riesgo de broncoespasmo.';
       if (r.imc < 18.5) s += '<br><strong style="color:#8a6a1f;">El bajo peso puntúa y además es modificable</strong>: la valoración nutricional forma parte del tratamiento y no es un complemento.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `${r.p}/26 puntos, gravedad ${r.grav.toLowerCase()}`
+    fragment: r => r.invalido ? 'valores no válidos' : `${r.p}/26 puntos, gravedad ${r.grav.toLowerCase()}`
   },
 
   {
@@ -167,7 +167,7 @@ export const calculators = [
       ] },
       { name: 'cultivo', id: 'br-ex-cu', type: 'checkbox', label: 'Ya se ha recogido cultivo de esputo (antes de iniciar el antibiótico)', row: 'r4' },
       { name: 'pseudo', id: 'br-ex-ps', type: 'checkbox', label: 'El paciente tiene aislamientos previos de Pseudomonas aeruginosa', row: 'r4' },
-      { type: 'note', text: 'La definición de consenso evita tratar como exacerbación cualquier empeoramiento de un dia. La ausencia de fiebre NO descarta una exacerbación, y de hecho es frecuente que falte, lo que hace que se infravalore. La radiografía sirve para descartar neumonía u otra complicación, no para diagnosticar la exacerbación.' }
+      { type: 'note', text: 'La definición de consenso evita tratar como exacerbación cualquier empeoramiento de un día. La ausencia de fiebre NO descarta una exacerbación, y de hecho es frecuente que falte, lo que hace que se infravalore. La radiografía sirve para descartar neumonía u otra complicación, no para diagnosticar la exacerbación.' }
     ],
     compute(v) {
       const claves = [
@@ -199,8 +199,8 @@ export const calculators = [
       else s += '<strong style="color:#8c3a34;">RECOGER CULTIVO DE ESPUTO AHORA, antes del antibiótico.</strong> Es el paso que más se omite. Sin el, el paciente se queda sin mapa microbiológico para la próxima exacerbación.';
       s += '<br><strong>2.</strong> Antibiótico dirigido al ÚLTIMO AISLAMIENTO del propio paciente mientras llega el cultivo actual';
       s += r.pseudo ? ', y en este caso <strong style="color:#8c3a34;">cubriendo Pseudomonas desde el inicio</strong> por sus aislamientos previos.' : '. Revisar el histórico de cultivos antes de elegir.';
-      s += '<br><strong>3. DURACIÓN: 14 DÍAS</strong>, no 5 ni 7. La biopelicula y la carga bacteriana alta de una vía aérea dañada no se resuelven con pautas cortas, y acortarlas deja al paciente recayendo a las pocas semanas.';
-      s += '<br><strong>4.</strong> INTENSIFICAR la fisioterapia respiratoria, que en la exacerbación se hace más veces al dia, no menos. Y radiografía de tórax para descartar neumonía u otra complicación.';
+      s += '<br><strong>3. DURACIÓN: 14 DÍAS</strong>, no 5 ni 7. La biopelícula y la carga bacteriana alta de una vía aérea dañada no se resuelven con pautas cortas, y acortarlas deja al paciente recayendo a las pocas semanas.';
+      s += '<br><strong>4.</strong> INTENSIFICAR la fisioterapia respiratoria, que en la exacerbación se hace más veces al día, no menos. Y radiografía de tórax para descartar neumonía u otra complicación.';
       if (r.hemoptisis) s += '<br><strong style="color:#8c3a34;">Con hemoptisis</strong>: valorar su magnitud y, si es amenazante, contactar con radiología intervencionista para embolización de arterias bronquiales.';
       s += '<br><span style="opacity:.75;">Y después: contar esta exacerbación. Si es la tercera del año, cambia el plan crónico y hay que valorar macrolido a largo plazo, siempre tras descartar micobacterias.</span>';
       return s;
@@ -210,7 +210,7 @@ export const calculators = [
 
   {
     key: 'pseudomonas-bronquiectasias', title: 'Pseudomonas: erradicar o suprimir', accent: '#7a2f5c',
-    subtitle: 'El primer aislamiento no se maneja igual que la colonizacion crónica',
+    subtitle: 'El primer aislamiento no se maneja igual que la colonización crónica',
     incompleteMsg: 'Indica cuantos cultivos positivos hay y como están separados en el tiempo.',
     fields: [
       { name: 'cultivos', id: 'br-ps-cu', type: 'number', step: '1', label: 'Cultivos positivos para Pseudomonas en los últimos 12 meses', placeholder: 'ej. 2', row: 'r1' },
@@ -226,7 +226,7 @@ export const calculators = [
       ] },
       { name: 'exac', id: 'br-ps-ex', type: 'checkbox', label: '3 o más exacerbaciones en el último año', row: 'r2' },
       { name: 'inhalado', id: 'br-ps-in', type: 'checkbox', label: 'Ya recibe antibiótico inhalado a largo plazo', row: 'r2' },
-      { type: 'note', text: 'Pseudomonas forma biopelicula sobre el epitelio dañado, una matriz que la protege de los antibióticos y del sistema inmunitario. Por eso, una vez establecida la colonizacion crónica, eliminarla resulta prácticamente imposible y el objetivo pasa a ser suprimir la carga bacteriana. El PRIMER aislamiento es una oportunidad terapéutica que no se repite.' }
+      { type: 'note', text: 'Pseudomonas forma biopelícula sobre el epitelio dañado, una matriz que la protege de los antibióticos y del sistema inmunitario. Por eso, una vez establecida la colonización crónica, eliminarla resulta prácticamente imposible y el objetivo pasa a ser suprimir la carga bacteriana. El PRIMER aislamiento es una oportunidad terapéutica que no se repite.' }
     ],
     compute(v) {
       if (v.cultivos == null) return null;
@@ -244,25 +244,25 @@ export const calculators = [
       const cola = '<br><span style="opacity:.75;">Y en cualquier escenario: reforzar el aclaramiento de secreciones, que es lo que más condiciona el éxito de toda estrategia antibiótica, y tratar el reflujo o la rinosinusitis si contribuyen.</span>';
       switch (r.estado) {
         case 'sin-aislamiento':
-          return 'Sin aislamientos de Pseudomonas. Mantener el <strong>cultivo de esputo periódico también en fase estable</strong>, no solo en las exacerbaciones: detectar el PRIMER aislamiento a tiempo es lo que permite intentar erradicarla, y esa oportunidad no se repite una vez establecida la biopelicula.' + cola;
+          return 'Sin aislamientos de Pseudomonas. Mantener el <strong>cultivo de esputo periódico también en fase estable</strong>, no solo en las exacerbaciones: detectar el PRIMER aislamiento a tiempo es lo que permite intentar erradicarla, y esa oportunidad no se repite una vez establecida la biopelícula.' + cola;
         case 'primer-aislamiento':
           return `<strong style="color:#8c3a34;">PRIMER AISLAMIENTO: intentar la ERRADICACIÓN.</strong> Es la situación con más impacto potencial de todo el manejo microbiológico. La pauta habitual es una fluoroquinolona oral con actividad frente a Pseudomonas durante varias semanas, sola o combinada con un antibiótico inhalado, seguida de <strong>cultivos de control</strong> para comprobar si ha funcionado. ${r.erradicacion === 'fallido' ? 'Consta un intento previo fallido: valorar una segunda estrategia con el equipo de referencia antes de darla por crónica.' : ''}` + cola;
         case 'cronica':
           {
-            let s = `<strong style="color:#7a2f5c;">COLONIZACION CRÓNICA</strong> (${r.cultivos} cultivos positivos separados 3 meses o más en 12 meses). Aporta 3 puntos en el índice de gravedad y se asocia a más exacerbaciones, peor función pulmonar y mayor mortalidad. El objetivo ya no es erradicar sino SUPRIMIR la carga bacteriana. `;
+            let s = `<strong style="color:#7a2f5c;">COLONIZACIÓN CRÓNICA</strong> (${r.cultivos} cultivos positivos separados 3 meses o más en 12 meses). Aporta 3 puntos en el índice de gravedad y se asocia a más exacerbaciones, peor función pulmonar y mayor mortalidad. El objetivo ya no es erradicar sino SUPRIMIR la carga bacteriana. `;
             if (r.exac && !r.inhalado) s += '<br><strong style="color:#8c3a34;">Con 3 o más exacerbaciones al año y sin antibiótico inhalado: esta indicado iniciarlo</strong> (colistina, tobramicina o gentamicina), con la <strong>PRIMERA DOSIS SUPERVISADA</strong> por el riesgo de broncoespasmo y con broncodilatador previo.';
             else if (r.exac && r.inhalado) s += '<br>Ya recibe antibiótico inhalado y sigue con 3 o más exacerbaciones al año: revisar la ADHERENCIA y la técnica antes de cambiar nada, y después valorar cambio de antibiótico inhalado, añadir un macrolido a largo plazo (tras descartar micobacterias) o remitir a una unidad especializada.';
-            else s += '<br>Sin exacerbaciones frecuentes por ahora, la indicación de antibiótico inhalado no esta establecida: se mantiene el aclaramiento, la vacunación y el seguimiento con cultivos, y se reevalua si aumentan las exacerbaciones.';
+            else s += '<br>Sin exacerbaciones frecuentes por ahora, la indicación de antibiótico inhalado no esta establecida: se mantiene el aclaramiento, la vacunación y el seguimiento con cultivos, y se reevalúa si aumentan las exacerbaciones.';
             s += '<br>En cada exacerbación, <strong>cubrir Pseudomonas desde el inicio</strong> y tratar 14 días.';
             return s + cola;
           }
         default:
-          return `<strong style="color:#8a6a1f;">Hay ${r.cultivos} cultivos positivos, pero no cumplen el criterio de colonizacion crónica</strong>, que exige 2 o más separados al menos 3 meses en un periodo de 12. Puede tratarse de una infección persistente en el contexto de una exacerbación o de aislamientos agrupados en el tiempo. Corresponde repetir cultivos separados para definir el estado real, y valorar un intento de erradicación si todavía no se ha hecho ninguno, porque la ventana sigue abierta.` + cola;
+          return `<strong style="color:#8a6a1f;">Hay ${r.cultivos} cultivos positivos, pero no cumplen el criterio de colonización crónica</strong>, que exige 2 o más separados al menos 3 meses en un periodo de 12. Puede tratarse de una infección persistente en el contexto de una exacerbación o de aislamientos agrupados en el tiempo. Corresponde repetir cultivos separados para definir el estado real, y valorar un intento de erradicación si todavía no se ha hecho ninguno, porque la ventana sigue abierta.` + cola;
       }
     },
     fragment: r => {
-      if (r.invalido) return 'valores no validos';
-      const m = { 'sin-aislamiento': 'sin aislamientos: cultivos periódicos', 'primer-aislamiento': 'primer aislamiento: intentar erradicar', cronica: 'colonizacion crónica: valorar antibiótico inhalado', 'repetido-no-cronico': 'aislamientos repetidos sin criterio de cronicidad' };
+      if (r.invalido) return 'valores no válidos';
+      const m = { 'sin-aislamiento': 'sin aislamientos: cultivos periódicos', 'primer-aislamiento': 'primer aislamiento: intentar erradicar', cronica: 'colonización crónica: valorar antibiótico inhalado', 'repetido-no-cronico': 'aislamientos repetidos sin criterio de cronicidad' };
       return m[r.estado];
     }
   }

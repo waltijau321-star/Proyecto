@@ -20,10 +20,10 @@ export const calculators = [
       { name: 'neumonia', id: 'ba-ab-neu', type: 'checkbox', label: 'Constantes alteradas o auscultación FOCAL (sospecha de neumonía)', row: 'r1' },
       { name: 'epoc', id: 'ba-ab-epoc', type: 'checkbox', label: 'EPOC con aumento de disnea, volumen y purulencia del esputo', row: 'r2' },
       { name: 'ferina', id: 'ba-ab-tf', type: 'checkbox', label: 'Sospecha de tos ferina: paroxismos, gallo, vómito postusigeno o contacto', row: 'r2' },
-      { name: 'inmuno', id: 'ba-ab-inm', type: 'checkbox', label: 'Inmunodepresion relevante', row: 'r3' },
+      { name: 'inmuno', id: 'ba-ab-inm', type: 'checkbox', label: 'Inmunodepresión relevante', row: 'r3' },
       { name: 'anciano', id: 'ba-ab-anc', type: 'checkbox', label: 'Anciano frágil o comorbilidad cardiorrespiratoria significativa', row: 'r3' },
       { name: 'esputo', id: 'ba-ab-esp', type: 'checkbox', label: 'El esputo es purulento (verde o amarillo)' },
-      { type: 'note', text: 'En la bronquitis aguda del adulto sano los ensayos muestran una reducción de aproximadamente medio dia de tos, a costa de efectos adversos, de selección de resistencias y de reforzar la expectativa de recibir antibiótico la próxima vez. La purulencia del esputo NO es un criterio: el color se debe a la mieloperoxidasa de los neutrófilos, que llegan igual en una infección virica.' }
+      { type: 'note', text: 'En la bronquitis aguda del adulto sano los ensayos muestran una reducción de aproximadamente medio día de tos, a costa de efectos adversos, de selección de resistencias y de reforzar la expectativa de recibir antibiótico la próxima vez. La purulencia del esputo NO es un criterio: el color se debe a la mieloperoxidasa de los neutrófilos, que llegan igual en una infección virica.' }
     ],
     compute(v) {
       if (v.dias == null) return null;
@@ -32,7 +32,7 @@ export const calculators = [
       if (v.neumonia) razones.push('sospecha de NEUMONÍA por constantes alteradas o auscultación focal');
       if (v.epoc) razones.push('exacerbación de EPOC que cumple los criterios de Anthonisen');
       if (v.ferina) razones.push('sospecha de TOS FERINA');
-      if (v.inmuno) razones.push('inmunodepresion relevante');
+      if (v.inmuno) razones.push('inmunodepresión relevante');
       const cautela = !!v.anciano;
       const subaguda = v.dias >= 21;
       return { razones, indicado: razones.length > 0, cautela, subaguda, dias: v.dias, esputo: !!v.esputo, ferina: !!v.ferina, neumonia: !!v.neumonia };
@@ -43,9 +43,9 @@ export const calculators = [
       if (r.indicado) {
         s += `<strong style="color:#8c3a34;">SI hay una razón para tratar</strong>: ${r.razones.join('; ')}. Esto ya no es una bronquitis aguda de adulto sano y no se le aplica la regla general. `;
         if (r.neumonia) s += 'Ante sospecha de neumonía, lo primero es la RADIOGRAFÍA y después el antibiótico según gravedad y factores de riesgo. ';
-        if (r.ferina) s += 'En la tos ferina el macrolido corta la TRANSMISIÓN más que el curso clínico, y hay que añadir aislamiento durante 5 días, declaracion y profilaxis de los contactos de riesgo. ';
+        if (r.ferina) s += 'En la tos ferina el macrolido corta la TRANSMISIÓN más que el curso clínico, y hay que añadir aislamiento durante 5 días, declaración y profilaxis de los contactos de riesgo. ';
       } else {
-        s += '<strong style="color:#3f6b52;">NO esta indicado el antibiótico.</strong> Se trata de una bronquitis aguda de adulto sano, virica en más del 90% de los casos. El beneficio del antibiótico aquí es de aproximadamente medio dia menos de tos, a costa de efectos adversos y de resistencias. ';
+        s += '<strong style="color:#3f6b52;">NO esta indicado el antibiótico.</strong> Se trata de una bronquitis aguda de adulto sano, virica en más del 90% de los casos. El beneficio del antibiótico aquí es de aproximadamente medio día menos de tos, a costa de efectos adversos y de resistencias. ';
         s += '<br><strong>Lo que si se hace:</strong> nombrar el diagnóstico (decir "es una bronquitis virica" funciona mejor que decir "no es nada"), explicar la duración esperable, ofrecer tratamiento sintomático y dejar una red de seguridad explícita sobre cuando volver. Valorar RECETA DIFERIDA si la presión es alta: reduce el consumo frente a la prescripcion inmediata sin empeorar la satisfaccion.';
       }
       if (r.esputo) {
@@ -74,7 +74,7 @@ export const calculators = [
       { name: 'fr', id: 'ba-rx-fr', type: 'number', step: '1', label: 'Frecuencia respiratoria (por minuto)', placeholder: 'ej. 18', row: 'r2' },
       { name: 'spo2', id: 'ba-rx-sp', type: 'number', step: '1', required: false, label: 'Saturación de oxígeno (%, opcional)', placeholder: 'ej. 97', row: 'r2' },
       { name: 'focal', id: 'ba-rx-fo', type: 'checkbox', label: 'Auscultación FOCAL: crepitantes o soplo localizados', row: 'r3' },
-      { name: 'riesgo', id: 'ba-rx-ri', type: 'checkbox', label: 'Edad avanzada, inmunodepresion, EPOC o insuficiencia cardiaca', row: 'r3' },
+      { name: 'riesgo', id: 'ba-rx-ri', type: 'checkbox', label: 'Edad avanzada, inmunodepresión, EPOC o insuficiencia cardiaca', row: 'r3' },
       { name: 'alarma', id: 'ba-rx-al', type: 'checkbox', label: 'Signos de alarma: hemoptisis, pérdida de peso, disnea progresiva o disfonia' },
       { type: 'note', text: 'La frecuencia respiratoria es el dato que mejor discrimina y a la vez el que menos se mide: hay que contarla, no estimarla. En el anciano la fiebre y la taquipnea pueden faltar por completo y la neumonía puede presentarse solo como confusión o caídas, de modo que su ausencia no tranquiliza igual que en un adulto joven.' }
     ],
@@ -113,7 +113,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Si la radiografía confirma neumonía, se maneja como tal: evaluación de la gravedad y antibiótico según el escenario, que ya es otro tema.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.pedir ? 'radiografía indicada' : 'sin indicación de radiografía')
+    fragment: r => r.invalido ? 'valores no válidos' : (r.pedir ? 'radiografía indicada' : 'sin indicación de radiografía')
   },
 
   {
@@ -161,12 +161,12 @@ export const calculators = [
         s += `con ${r.semanas} semanas de tos, la reacción en cadena de la polimerasa ya ha perdido rendimiento: corresponde <strong style="color:#8a6a1f;">SEROLOGÍA</strong>, teniendo en cuenta el antecedente vacunal, que complica su interpretación en vacunados recientes.`;
       }
       if (r.prob !== 'BAJA') {
-        s += '<br><strong>Tratamiento:</strong> MACROLIDO (azitromicina, claritromicina o eritromicina) sin esperar el resultado si la sospecha es alta. Hay que explicar que corta la TRANSMISIÓN pero apenas modifica el curso clínico si se da tarde, y que la tos puede durar semanas o meses porque se debe al daño ya causado. Aislamiento respiratorio durante los primeros 5 días de tratamiento y DECLARACION del caso.';
+        s += '<br><strong>Tratamiento:</strong> MACROLIDO (azitromicina, claritromicina o eritromicina) sin esperar el resultado si la sospecha es alta. Hay que explicar que corta la TRANSMISIÓN pero apenas modifica el curso clínico si se da tarde, y que la tos puede durar semanas o meses porque se debe al daño ya causado. Aislamiento respiratorio durante los primeros 5 días de tratamiento y DECLARACIÓN del caso.';
       } else {
         s += '<br>Con probabilidad baja, antes de etiquetar el cuadro conviene revisar el resto de causas de tos en esta franja: postinfecciosa, que es la más frecuente, asma, síndrome de tos de vía aérea superior, reflujo y tos por inhibidor de la enzima convertidora.';
       }
       if (r.lactantes) {
-        s += '<br><strong style="color:#8c3a34;">Convive con lactantes o con una embarazada en el tercer trimestre.</strong> Aquí esta el verdadero riesgo: el adulto pasa la enfermedad como una tos molesta, pero el lactante no vacunado puede tener apneas, hipertensión pulmonar e insuficiencia respiratoria. Corresponde PROFILAXIS POSEXPOSICION con macrolido a los contactos de riesgo y comprobar la vacunación, incluida la dosis del tercer trimestre del embarazo, que protege al recién nacido.';
+        s += '<br><strong style="color:#8c3a34;">Convive con lactantes o con una embarazada en el tercer trimestre.</strong> Aquí esta el verdadero riesgo: el adulto pasa la enfermedad como una tos molesta, pero el lactante no vacunado puede tener apneas, hipertensión pulmonar e insuficiencia respiratoria. Corresponde PROFILAXIS POSEXPOSICIÓN con macrolido a los contactos de riesgo y comprobar la vacunación, incluida la dosis del tercer trimestre del embarazo, que protege al recién nacido.';
       }
       if (r.cronica) {
         s += `<br><span style="opacity:.8;">Con ${r.semanas} semanas, la tos ya es CRÓNICA y el enfoque cambia: retirar tabaco e inhibidor de la enzima convertidora, hacer radiografía de tórax y estudiar las tres causas principales.</span>`;

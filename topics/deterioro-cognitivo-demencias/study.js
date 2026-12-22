@@ -52,9 +52,9 @@ export const quiz = [
     steps: [
       { q: 'Que diagnóstico explica todo el cuadro?', options: ['Demencia con cuerpos de Lewy', 'Enfermedad de Alzheimer', 'Demencia vascular', 'Degeneración frontotemporal'], correct: 0 },
       { q: 'Que error se ha cometido en urgencias?', options: ['Retrasar el anticolinesterasico', 'No pedir una neuroimagen urgente', 'Dar un antipsicótico típico', 'No tratar antes el parkinsonismo'], correct: 2 },
-      { q: 'Que síntoma precedio años al resto y es un marcador prodrómico?', options: ['Las alucinaciones visuales recurrentes', 'El trastorno del sueño REM', 'La fluctuación del nivel de alerta', 'El parkinsonismo espontáneo'], correct: 1 }
+      { q: 'Que síntoma precedió años al resto y es un marcador prodrómico?', options: ['Las alucinaciones visuales recurrentes', 'El trastorno del sueño REM', 'La fluctuación del nivel de alerta', 'El parkinsonismo espontáneo'], correct: 1 }
     ],
-    explanation: 'Los cuatro rasgos centrales están: fluctuación de la alerta, alucinaciones visuales bien formadas, trastorno de conducta del sueño REM y parkinsonismo. El haloperidol es el error: la sensibilidad a los antipsicóticos puede producir rigidez grave, deterioro del nivel de conciencia y un cuadro parecido al síndrome neuroléptico maligno, y por eso conviene marcarla de forma visible en la historia. El trastorno de conducta del sueño REM, que empezo 6 años antes, es hoy el marcador prodrómico más útil de las sinucleinopatias y hay que preguntarlo siempre a la pareja de cama.' },
+    explanation: 'Los cuatro rasgos centrales están: fluctuación de la alerta, alucinaciones visuales bien formadas, trastorno de conducta del sueño REM y parkinsonismo. El haloperidol es el error: la sensibilidad a los antipsicóticos puede producir rigidez grave, deterioro del nivel de conciencia y un cuadro parecido al síndrome neuroléptico maligno, y por eso conviene marcarla de forma visible en la historia. El trastorno de conducta del sueño REM, que empezó 6 años antes, es hoy el marcador prodrómico más útil de las sinucleinopatias y hay que preguntarlo siempre a la pareja de cama.' },
 
   { type: 'cascade', dificultad: 'dificil',
     vignette: 'Varón de 58 años traído por su mujer. Desde hace 3 años hace comentarios groseros en publico, se rie ante desgracias ajenas, come dulces sin parar y ha ganado 12 kg. Ha sido diagnosticado sucesivamente de depresión y de trastorno bipolar. Recuerda bien las citas, no se pierde y obtiene 25 puntos en el MoCA.',
@@ -86,11 +86,11 @@ export const quiz = [
   { type: 'cascade', dificultad: 'facil',
     vignette: 'Mujer de 84 años con enfermedad de Alzheimer moderada, ingresada por una infección urinaria. La segunda noche esta agitada, intenta salir de la cama y grita. El equipo de guardia pide "algo para calmarla".',
     steps: [
-      { q: 'Que es lo primero que hay que hacer?', options: ['Pautar haloperidol intramuscular', 'Buscar dolor, retención o fármacos', 'Colocar sujecion mecánica', 'Administrar una benzodiacepina'], correct: 1 },
-      { q: 'Que medidas van antes que el fármaco?', options: ['Sedación nocturna programada', 'Restricción de visitas', 'Luz, orientación, gafas y audifonos', 'Sonda vesical para evitar levantarse'], correct: 2 },
+      { q: 'Que es lo primero que hay que hacer?', options: ['Pautar haloperidol intramuscular', 'Buscar dolor, retención o fármacos', 'Colocar sujeción mecánica', 'Administrar una benzodiacepina'], correct: 1 },
+      { q: 'Que medidas van antes que el fármaco?', options: ['Sedación nocturna programada', 'Restricción de visitas', 'Luz, orientación, gafas y audífonos', 'Sonda vesical para evitar levantarse'], correct: 2 },
       { q: 'Si finalmente hace falta un antipsicótico, que corresponde?', options: ['Dosis mínima y el menor tiempo posible', 'Pauta fija durante todo el ingreso', 'Asociarlo a una benzodiacepina', 'Mantenerlo al alta de forma indefinida'], correct: 0 }
     ],
-    explanation: 'La agitación en un paciente con demencia ingresado es casi siempre un delirium superpuesto, y tiene una causa buscable: dolor, retención urinaria, estreñimiento, la propia infección, un fármaco nuevo o el entorno. Las medidas no farmacológicas van primero: orientación, luz natural, gafas y audifonos puestos, movilización, sueño protegido y retirada de sondas y sujeciones, que empeoran el cuadro en lugar de resolverlo. Si al final hace falta un antipsicótico, se usa a la dosis mínima y el menor tiempo posible, sabiendo que aumentan la mortalidad en esta población, y se retira antes del alta.' }
+    explanation: 'La agitación en un paciente con demencia ingresado es casi siempre un delirium superpuesto, y tiene una causa buscable: dolor, retención urinaria, estreñimiento, la propia infección, un fármaco nuevo o el entorno. Las medidas no farmacológicas van primero: orientación, luz natural, gafas y audífonos puestos, movilización, sueño protegido y retirada de sondas y sujeciones, que empeoran el cuadro en lugar de resolverlo. Si al final hace falta un antipsicótico, se usa a la dosis mínima y el menor tiempo posible, sabiendo que aumentan la mortalidad en esta población, y se retira antes del alta.' }
 ];
 
 export const flashcards = [

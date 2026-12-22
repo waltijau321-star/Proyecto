@@ -71,7 +71,7 @@ export const calculators = [
       else if (r.bhbOk === false) s += ` Beta-hidroxibutirato ${r.bhb} mmol/L: aun por encima de 0.6, la cetosis persiste.`;
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `anión gap ${r.agCorr.toFixed(1)}${r.delta != null ? `, cociente delta ${r.delta.toFixed(2)}` : ''}`
+    fragment: r => r.invalido ? 'valores no válidos' : `anión gap ${r.agCorr.toFixed(1)}${r.delta != null ? `, cociente delta ${r.delta.toFixed(2)}` : ''}`
   },
   {
     key: 'osmolalidad-deficit', title: 'Osmolalidad efectiva, sodio corregido y déficit de agua', accent: '#6b3a5a',
@@ -117,7 +117,7 @@ export const calculators = [
       s += ` Elegir el suero por el sodio corregido: si esta normal o alto, salino 0.45%; si esta bajo, salino 0.9%.`;
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `osmolalidad efectiva ${r.osmEf.toFixed(0)} mOsm/kg, déficit de agua ${r.deficit.toFixed(1)} L`
+    fragment: r => r.invalido ? 'valores no válidos' : `osmolalidad efectiva ${r.osmEf.toFixed(0)} mOsm/kg, déficit de agua ${r.deficit.toFixed(1)} L`
   },
   {
     key: 'insulina-iv-cad', title: 'Insulina intravenosa: potasio, bolo y tasa', accent: '#3f6b52',
@@ -139,7 +139,7 @@ export const calculators = [
       const ehh = v.cuadro === 'ehh';
       let kAccion, kBloquea = false;
       if (v.potasio < 3.3) { kBloquea = true; kAccion = 'NO iniciar la insulina. Reponer potasio a 10 a 20 mmol/h (hasta 20 a 30 en situación crítica y con monitorización) hasta superar 3.3 mmol/L, y solo entonces empezar.'; }
-      else if (v.potasio <= 5.2) { kAccion = 'Iniciar la insulina y anadir 20 a 30 mmol de potasio a cada litro de fluido, con objetivo de mantenerlo entre 4 y 5 mmol/L.'; }
+      else if (v.potasio <= 5.2) { kAccion = 'Iniciar la insulina y añadir 20 a 30 mmol de potasio a cada litro de fluido, con objetivo de mantenerlo entre 4 y 5 mmol/L.'; }
       else { kAccion = 'Iniciar la insulina y los fluidos sin reponer potasio todavía; repetir el potasio a las 2 h y empezar a reponerlo cuando baje de 5.2 mmol/L.'; }
       const bolo = 0.1 * v.peso;
       const infusionConBolo = 0.1 * v.peso;
@@ -160,11 +160,11 @@ export const calculators = [
         s += ` Insulina regular intravenosa: bolo de <strong>${r.bolo.toFixed(1)} U</strong> seguido de <strong>${r.infusionConBolo.toFixed(1)} U/h</strong>, o bien <strong>${r.infusionSinBolo.toFixed(1)} U/h</strong> sin bolo (equivalentes).`;
       }
       s += ` Objetivo a la hora: glucosa de ${Math.max(0, r.objetivoMin).toFixed(0)} a ${Math.max(0, r.objetivoMax).toFixed(0)} mg/dL (descenso de 50 a 75 mg/dL/h); si no baja al menos un 10%, dar un bolo de rescate de ${r.infusionSinBolo.toFixed(1)} U (0.14 U/kg) y continuar.`;
-      if (r.yaBajo) s += ` <strong>La glucosa ya esta en el umbral de dextrosa (${r.umbral} mg/dL) o por debajo:</strong> anadir suero glucosado desde el inicio y reducir la infusión a 0.02 a 0.05 U/kg/h. Con glucemia normal y cetoacidosis, sospechar una cetoacidosis euglucémica por inhibidor de SGLT2.`;
-      else s += ` Al llegar a ${r.umbral} mg/dL, anadir dextrosa al 5 o al 10% y bajar la infusión a 0.02 a 0.05 U/kg/h; no suspender la insulina hasta cerrar el anión gap.`;
+      if (r.yaBajo) s += ` <strong>La glucosa ya esta en el umbral de dextrosa (${r.umbral} mg/dL) o por debajo:</strong> añadir suero glucosado desde el inicio y reducir la infusión a 0.02 a 0.05 U/kg/h. Con glucemia normal y cetoacidosis, sospechar una cetoacidosis euglucémica por inhibidor de SGLT2.`;
+      else s += ` Al llegar a ${r.umbral} mg/dL, añadir dextrosa al 5 o al 10% y bajar la infusión a 0.02 a 0.05 U/kg/h; no suspender la insulina hasta cerrar el anión gap.`;
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.kBloquea ? 'potasio menor de 3.3: reponer antes de la insulina' : `insulina ${r.ehh ? r.infusionEhhBaja.toFixed(1) + ' a ' + r.infusionConBolo.toFixed(1) : r.infusionConBolo.toFixed(1)} U/h`)
+    fragment: r => r.invalido ? 'valores no válidos' : (r.kBloquea ? 'potasio menor de 3.3: reponer antes de la insulina' : `insulina ${r.ehh ? r.infusionEhhBaja.toFixed(1) + ' a ' + r.infusionConBolo.toFixed(1) : r.infusionConBolo.toFixed(1)} U/h`)
   },
   {
     key: 'transicion-insulina-sc', title: 'Transición de insulina intravenosa a subcutánea', accent: '#3d5a73',
@@ -177,7 +177,7 @@ export const calculators = [
         { value: '', label: 'Selecciona' },
         { value: 'si', label: 'Ya usaba insulina antes del ingreso' },
         { value: 'no', label: 'No usaba insulina (inicio de novo)' } ] },
-      { type: 'note', text: 'Solo se hace la transición con la crisis RESUELTA y el paciente capaz de comer. La insulina regular intravenosa tiene una vida media de unos 7 minutos: la insulina basal subcutánea debe administrarse 1 a 2 horas ANTES de parar la infusión, o la cetosis reaparece. Estimación a partir de la infusión: tasa por 24 y de eso el 70 al 80%. Alternativa por peso: 0.5 a 0.8 U/kg/dia. Reparto habitual: 50% basal y 50% en bolos con las comidas.' }
+      { type: 'note', text: 'Solo se hace la transición con la crisis RESUELTA y el paciente capaz de comer. La insulina regular intravenosa tiene una vida media de unos 7 minutos: la insulina basal subcutánea debe administrarse 1 a 2 horas ANTES de parar la infusión, o la cetosis reaparece. Estimación a partir de la infusión: tasa por 24 y de eso el 70 al 80%. Alternativa por peso: 0.5 a 0.8 U/kg/día. Reparto habitual: 50% basal y 50% en bolos con las comidas.' }
     ],
     compute(v) {
       if (v.tasa == null || v.peso == null || !v.previa) return null;
@@ -190,13 +190,13 @@ export const calculators = [
     },
     format: r => {
       if (r.invalido) return 'Revisa los valores: tasa de infusión y peso dentro de rangos plausibles.';
-      let s = `<strong>Requerimiento diario estimado ${r.porInfusionBajo.toFixed(0)} a ${r.porInfusion.toFixed(0)} U/dia</strong> a partir de la infusión (70 al 80% de la tasa por 24 h); por peso serían ${r.pesoBajo.toFixed(0)} a ${r.pesoAlto.toFixed(0)} U/dia. `;
+      let s = `<strong>Requerimiento diario estimado ${r.porInfusionBajo.toFixed(0)} a ${r.porInfusion.toFixed(0)} U/día</strong> a partir de la infusión (70 al 80% de la tasa por 24 h); por peso serían ${r.pesoBajo.toFixed(0)} a ${r.pesoAlto.toFixed(0)} U/día. `;
       if (r.previa === 'si') s += 'Como ya usaba insulina, lo habitual es <strong>reanudar su pauta previa</strong> y usar estas cifras solo para comprobar que no se queda corta. ';
       else s += `Pauta basal-bolo orientativa: <strong>${r.basal.toFixed(0)} U de basal</strong> y unas <strong>${r.bolo.toFixed(0)} U por comida</strong>. `;
-      s += '<strong>Administrar la basal subcutánea 1 a 2 horas antes de parar la infusión intravenosa</strong>, y solo con la crisis resuelta y el paciente comiendo. Anadir una pauta de corrección y revisar la glucemia antes de cada comida y al acostarse.';
+      s += '<strong>Administrar la basal subcutánea 1 a 2 horas antes de parar la infusión intravenosa</strong>, y solo con la crisis resuelta y el paciente comiendo. Añadir una pauta de corrección y revisar la glucemia antes de cada comida y al acostarse.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `dosis diaria estimada ${r.porInfusionBajo.toFixed(0)} a ${r.porInfusion.toFixed(0)} U/dia`
+    fragment: r => r.invalido ? 'valores no válidos' : `dosis diaria estimada ${r.porInfusionBajo.toFixed(0)} a ${r.porInfusion.toFixed(0)} U/día`
   }
 ];
 

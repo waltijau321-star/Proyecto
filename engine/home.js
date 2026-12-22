@@ -579,6 +579,7 @@ export function mountHome(root, opts = {}) {
     ${buscadorHTML('home-')}
 
     <div class="sec-body">
+      ${accionDelDiaHTML(accionDelDia(topics, temarioBlocks, mazo))}
       <div class="grid home-dash-row">
         <div class="home-dash-card">
           <h2 class="home-subhead">Tu progreso <button class="home-help-btn" onclick="rmOpenHelp('progreso')" aria-label="Cómo funciona tu progreso" title="Cómo funciona">?</button></h2>
@@ -608,7 +609,6 @@ export function mountHome(root, opts = {}) {
 
         <div class="home-dash-card">
           <h2 class="home-subhead">Repasa y practica</h2>
-          ${accionDelDiaHTML(accionDelDia(topics, temarioBlocks, mazo))}
           <div class="home-study-box">
             <div class="home-study-col">
               <h3 class="home-study-col-title">Fichas de repaso <button class="home-help-btn" onclick="rmOpenHelp('fichas')" aria-label="Cómo funcionan las fichas de repaso" title="Cómo funciona">?</button></h3>

@@ -93,7 +93,7 @@ export const calculators = [
       }
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.restriccion ? `restricción ${r.tipo}` : `patrón ${r.patron}`)
+    fragment: r => r.invalido ? 'valores no válidos' : (r.restriccion ? `restricción ${r.tipo}` : `patrón ${r.patron}`)
   },
   {
     key: 'patron-tcar', title: 'Patrón de la tomografía de alta resolución', accent: '#6b4a7a',
@@ -173,7 +173,7 @@ export const calculators = [
       { name: 'sintomas', id: 'ei-fp-sin', type: 'checkbox', label: 'Empeoramiento de los síntomas respiratorios' },
       { name: 'radiologia', id: 'ei-fp-rad', type: 'checkbox', label: 'Progresión radiológica: más reticulacion o bronquiectasias de tracción, panal nuevo o más extenso, o pérdida de volumen' },
       { name: 'alternativa', id: 'ei-fp-alt', type: 'checkbox', label: 'Descartadas otras explicaciones del deterioro: infección, insuficiencia cardiaca, embolia pulmonar y progresión de la enfermedad de base' },
-      { type: 'note', text: 'Los criterios se aplican solo a EPID fibrosantes DISTINTAS de la fibrosis pulmonar idiopática, porque esta ya se considera progresiva por definición y se trata con antifibrotico desde el diagnóstico. La progresión fisiológica es una caída ABSOLUTA del porcentaje del predicho: de una FVC del 74% a una del 67% son 7 puntos absolutos, no un 9% relativo.' }
+      { type: 'note', text: 'Los criterios se aplican solo a EPID fibrosantes DISTINTAS de la fibrosis pulmonar idiopática, porque esta ya se considera progresiva por definición y se trata con antifibrótico desde el diagnóstico. La progresión fisiológica es una caída ABSOLUTA del porcentaje del predicho: de una FVC del 74% a una del 67% son 7 puntos absolutos, no un 9% relativo.' }
     ],
     compute(v) {
       if (!v.base || v.fvcPrev == null || v.fvcAct == null || v.dlcoPrev == null || v.dlcoAct == null) return null;
@@ -198,7 +198,7 @@ export const calculators = [
       if (r.n) s += `${r.criterios.join('; ')}. `;
       s += `Caída absoluta de la FVC de ${r.caidaFvc.toFixed(0)} puntos (umbral 5) y de la DLCO de ${r.caidaDlco.toFixed(0)} puntos (umbral 10)${r.meses !== null ? `, en ${r.meses} meses` : ''}. `;
       if (r.base === 'fpi') {
-        s += '<strong>El paciente tiene fibrosis pulmonar idiopática</strong>, de modo que estos criterios no se le aplican: se considera progresiva por definición y lleva antifibrotico desde el diagnóstico. Lo que si informan estos datos es la VELOCIDAD de progresión, que es el mejor predictor pronóstico y uno de los criterios para incluir en lista de trasplante: una caída de la FVC del 10% o más, o de la DLCO del 15% o más, en 6 meses.';
+        s += '<strong>El paciente tiene fibrosis pulmonar idiopática</strong>, de modo que estos criterios no se le aplican: se considera progresiva por definición y lleva antifibrótico desde el diagnóstico. Lo que si informan estos datos es la VELOCIDAD de progresión, que es el mejor predictor pronóstico y uno de los criterios para incluir en lista de trasplante: una caída de la FVC del 10% o más, o de la DLCO del 15% o más, en 6 meses.';
         return s;
       }
       if (r.cumple) {
@@ -210,7 +210,7 @@ export const calculators = [
       }
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.base === 'fpi' ? 'FPI: criterios no aplicables' : `${r.n}/3 criterios, ${r.cumple ? 'fibrosis progresiva' : 'no cumple'}`)
+    fragment: r => r.invalido ? 'valores no válidos' : (r.base === 'fpi' ? 'FPI: criterios no aplicables' : `${r.n}/3 criterios, ${r.cumple ? 'fibrosis progresiva' : 'no cumple'}`)
   },
   {
     key: 'gap', title: 'Índice GAP (fibrosis pulmonar idiopática)', accent: '#6b4a2e',
@@ -245,11 +245,11 @@ export const calculators = [
       let s = `<strong>GAP ${r.total} de 8 puntos: estadio ${r.estadio}.</strong> Mortalidad estimada al año ${r.mort1} y a los 3 años ${r.mort3}. Desglose: sexo ${r.pSexo}, edad ${r.pEdad}, FVC ${r.pFvc}, DLCO ${r.pDlco}. `;
       if (r.sinDlco) s += '<strong>La DLCO no se ha introducido</strong> y se ha puntuado como no realizable, que son 3 puntos: si el paciente si puede hacerla, conviene medirla, porque puede bajar el estadio de forma sustancial. ';
       if (r.estadio === 'III') s += 'Estadio de máximo riesgo: asegurar que el paciente ya esta remitido a trasplante, valorar la inclusion en lista y plantear cuidados paliativos en paralelo, no como alternativa. Conviene hablar de objetivos de cuidado antes de la primera exacerbación aguda, porque en ese momento la ventilación invasiva rara vez cambia el desenlace.';
-      else if (r.estadio === 'II') s += 'Riesgo intermedio: antifibrotico, rehabilitación respiratoria, oxígeno si procede y seguimiento funcional cada 3 a 6 meses. Si no se ha hecho, remitir a trasplante ahora.';
+      else if (r.estadio === 'II') s += 'Riesgo intermedio: antifibrótico, rehabilitación respiratoria, oxígeno si procede y seguimiento funcional cada 3 a 6 meses. Si no se ha hecho, remitir a trasplante ahora.';
       else s += 'Riesgo bajo en el momento actual. El índice es una foto, no una predicción individual: lo que más informa del pronóstico es la VELOCIDAD de caída de la FVC en los siguientes 6 a 12 meses, de modo que la derivación a trasplante se hace igualmente en el diagnóstico y no se aplaza por un estadio favorable.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `GAP ${r.total}: estadio ${r.estadio}`
+    fragment: r => r.invalido ? 'valores no válidos' : `GAP ${r.total}: estadio ${r.estadio}`
   }
 ];
 

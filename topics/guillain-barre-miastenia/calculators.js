@@ -66,11 +66,11 @@ export const calculators = [
       else if (r.riesgo === 'INTERMEDIO') s += '<span style="color:#8a6a1f;">Riesgo intermedio.</span> Ingreso en planta con vigilancia respiratoria seriada y umbral bajo para trasladar a una unidad de críticos si la tendencia empeora.';
       else s += '<span style="color:#3f6b52;">Riesgo bajo</span> según la escala. Eso NO autoriza a relajar la vigilancia: la escala predice al ingreso, pero la progresión del síndrome es impredecible y hay que seguir midiendo la capacidad vital.';
       if (r.det.length) s += `<br><span style="opacity:.75;">Aportan: ${r.det.join(', ')}.</span>`;
-      if (r.bulbar) s += '<br><strong style="color:#8c3a34;">Hay debilidad facial o bulbar.</strong> Además de puntuar en la escala, tiene valor propio: la incapacidad para manejar las secreciones indica intubación aunque los numeros respiratorios todavía no la cumplan, porque el riesgo aquí es la ASPIRACIÓN y no la fatiga.';
+      if (r.bulbar) s += '<br><strong style="color:#8c3a34;">Hay debilidad facial o bulbar.</strong> Además de puntuar en la escala, tiene valor propio: la incapacidad para manejar las secreciones indica intubación aunque los números respiratorios todavía no la cumplan, porque el riesgo aquí es la ASPIRACIÓN y no la fatiga.';
       s += '<br><span style="opacity:.75;">Esta escala NO sustituye a la vigilancia seriada: capacidad vital y presiones máximas cada 4 a 6 horas durante la fase de progresión, valorando la TENDENCIA por encima del valor aislado. Y monitorización electrocardiográfica, porque la disautonomía es la otra causa de muerte.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `EGRIS ${r.p}/7, riesgo ${r.riesgo.toLowerCase()}`
+    fragment: r => r.invalido ? 'valores no válidos' : `EGRIS ${r.p}/7, riesgo ${r.riesgo.toLowerCase()}`
   },
 
   {
@@ -108,7 +108,7 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: capacidad vital de 50 a 8000 mL, peso de 20 a 250 kg y presiones de 0 a 200 cmH2O.';
       let s = `<strong>Capacidad vital de ${r.cvKg.toFixed(1)} mL/kg.</strong> `;
       if (r.bulbar) {
-        s += '<strong style="color:#8c3a34;">Hay DEBILIDAD BULBAR: indicación de intubación aunque los numeros no la cumplan.</strong> El riesgo aquí no es la fatiga respiratoria sino la ASPIRACIÓN, y por eso este criterio adelanta la decisión. La ventilación no invasiva no protege la vía aérea y no es la respuesta en este escenario. ';
+        s += '<strong style="color:#8c3a34;">Hay DEBILIDAD BULBAR: indicación de intubación aunque los números no la cumplan.</strong> El riesgo aquí no es la fatiga respiratoria sino la ASPIRACIÓN, y por eso este criterio adelanta la decisión. La ventilación no invasiva no protege la vía aérea y no es la respuesta en este escenario. ';
       }
       if (r.criterios.length) {
         s += `<strong style="color:#8c3a34;">Se cumple${r.criterios.length > 1 ? 'n' : ''} ${r.criterios.length} criterio${r.criterios.length > 1 ? 's' : ''} de la regla de 20, 30 y 40</strong>: ${r.criterios.join('; ')}. Corresponde ingreso en unidad de críticos y valorar intubación electiva, que siempre es mejor que la urgente en un paciente que claudica. `;
@@ -116,7 +116,7 @@ export const calculators = [
         s += '<span style="color:#3f6b52;">No se cumple ninguno de los criterios numéricos por ahora.</span> ';
       }
       if (r.clinica) {
-        s += '<br><strong style="color:#8c3a34;">Y hay signos clínicos de claudicación</strong>, que valen tanto como los numeros y están siempre disponibles: no contar hasta 20 de corrido, habla entrecortada, uso de musculatura accesoria o respiración paradójica. Con esos signos no se espera a repetir la espirometría.';
+        s += '<br><strong style="color:#8c3a34;">Y hay signos clínicos de claudicación</strong>, que valen tanto como los números y están siempre disponibles: no contar hasta 20 de corrido, habla entrecortada, uso de musculatura accesoria o respiración paradójica. Con esos signos no se espera a repetir la espirometría.';
       }
       if (r.descenso) {
         s += '<br><strong style="color:#8a6a1f;">La capacidad vital esta DESCENDIENDO.</strong> La tendencia importa más que el valor absoluto: una caída rápida obliga a actuar aunque la cifra actual todavía parezca aceptable. Hay que acortar el intervalo entre mediciones y avisar a la unidad de críticos.';
@@ -130,7 +130,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Y en ningún caso esperar a la gasometría: la hipercapnia es un signo tardío. Si hay que intubar, no usar succinilcolina en estos pacientes por el riesgo de hiperpotasemia grave.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.indicado ? `capacidad vital ${r.cvKg.toFixed(1)} mL/kg: criterios de intubación` : `capacidad vital ${r.cvKg.toFixed(1)} mL/kg: seguir vigilando`)
+    fragment: r => r.invalido ? 'valores no válidos' : (r.indicado ? `capacidad vital ${r.cvKg.toFixed(1)} mL/kg: criterios de intubación` : `capacidad vital ${r.cvKg.toFixed(1)} mL/kg: seguir vigilando`)
   },
 
   {
@@ -214,7 +214,7 @@ export const calculators = [
     },
     format: r => {
       const desenc = {
-        infeccion: 'una INFECCIÓN intercurrente, que es el desencadenante más frecuente: hay que buscarla y tratarla, eligiendo el antibiótico con cuidado porque las fluoroquinolonas, los macrolidos y los aminoglucósidos pueden agravar la crisis',
+        infeccion: 'una INFECCIÓN intercurrente, que es el desencadenante más frecuente: hay que buscarla y tratarla, eligiendo el antibiótico con cuidado porque las fluoroquinolonas, los macrólidos y los aminoglucósidos pueden agravar la crisis',
         farmaco: 'un FÁRMACO de la lista de contraindicados: hay que retirarlo de inmediato y dejarlo registrado, porque una proporción relevante de las crisis es iatrogénica y por tanto evitable',
         cirugia: 'una cirugía o procedimiento reciente, situación de riesgo alto que exige vigilancia respiratoria prolongada en el posoperatorio',
         retirada: 'la reducción o retirada rápida de la inmunosupresión, que es un desencadenante clásico y que obliga a bajar el corticoide mucho más despacio en el futuro',
@@ -223,7 +223,7 @@ export const calculators = [
 
       let s = '';
       if (r.respiratorio) {
-        s += '<strong style="color:#8c3a34;">ANTES DE NADA: hay compromiso respiratorio o debilidad bulbar.</strong> Medir capacidad vital y presiones máximas de inmediato, aplicar la regla de 20, 30 y 40 y trasladar a una unidad de críticos. Con debilidad bulbar que impide manejar las secreciones, la indicación de intubar no espera a los numeros. Distinguir el tipo de crisis viene DESPUÉS de asegurar la vía aérea.<br>';
+        s += '<strong style="color:#8c3a34;">ANTES DE NADA: hay compromiso respiratorio o debilidad bulbar.</strong> Medir capacidad vital y presiones máximas de inmediato, aplicar la regla de 20, 30 y 40 y trasladar a una unidad de críticos. Con debilidad bulbar que impide manejar las secreciones, la indicación de intubar no espera a los números. Distinguir el tipo de crisis viene DESPUÉS de asegurar la vía aérea.<br>';
       }
       if (r.tipo === 'colinergica') {
         s += `<strong style="color:#5a6b2e;">El perfil apunta a CRISIS COLINÉRGICA</strong> (${r.colinergicos.join(', ')}). Es hoy una situación rara, porque las dosis de anticolinesterasico son menores que hace décadas. Conducta: SUSPENDER la piridostigmina y observar. Si el paciente mejora, se confirma; si empeora, era miastenica. En ambos casos el soporte respiratorio es la prioridad y no cambia.`;

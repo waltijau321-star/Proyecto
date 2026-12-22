@@ -9,6 +9,7 @@ import { updateQuizSRS, dueQuestionIndices, isQuizCompleted, remainingToComplete
 import { registrarDiaDeEstudio } from './racha.js';
 import { trackEvent } from './usage-tracking.js';
 import { setCalcTopic } from './calculators.js';
+import { palabras } from './texto-busqueda.js';
 import { sesionDeQuiz, restaurarQuiz, leerQuizEnCurso, guardarQuizEnCurso, borrarQuizEnCurso } from './en-curso.js';
 
 // Datos del tema activo (poblados por mountStudy)
@@ -902,7 +903,7 @@ const CAJAS_BUSQUEDA = ['', 'home-'];
 export function buscadorHTML(pre = '') {
   return `<div class="searchbar-wrap">
       <div class="searchbar">
-        <input type="text" id="${pre}search-input" placeholder="Buscar temas, escalas, calculadoras, VPO…" aria-label="Buscar en toda la app" autocomplete="off" onfocus="rmPrepararBuscador()" oninput="runSearch(this.value, '${pre}')" onkeydown="if (event.key === 'Enter') { const r = document.querySelector('#${pre}search-results .search-item'); if (r) r.click(); }">
+        <input type="text" id="${pre}search-input" placeholder="Buscar temas, escalas, fármacos…" aria-label="Buscar en toda la app" autocomplete="off" onfocus="rmPrepararBuscador()" oninput="runSearch(this.value, '${pre}')" onkeydown="if (event.key === 'Enter') { const r = document.querySelector('#${pre}search-results .search-item'); if (r) r.click(); }">
         <div class="search-results" id="${pre}search-results"></div>
       </div>
     </div>`;
@@ -914,17 +915,23 @@ export function setGlobalSearchLoader(fn) { PEDIR_INDICE = fn || null; }
 // perfil), asi que se olvida y se vuelve a pedir cuando alguien busque.
 export function resetGlobalSearch() { GLOBAL_INDEX = []; NAVIGATE = null; indiceListo = false; }
 export function prepararBuscador() { if (!indiceListo && PEDIR_INDICE) PEDIR_INDICE(); }
-// NFKD y no NFD: separa la tilde y ademas convierte los subindices en cifras, de modo que
-// "cha2ds2" encuentra "CHA₂DS₂-VA".
-function palabras(s) {
-  return (s || '').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-}
 const VACIAS = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'y', 'e', 'o', 'en', 'con', 'por', 'para', 'a', 'al', 'un', 'una']);
 
 // Cada palabra buscada tiene que ser el INICIO de alguna del resultado (asi "SOFA" no sale dentro
 // de "esofágicas"), en cualquier orden, y vale que este en el titulo, en el tema al que pertenece
 // o en sus otros nombres (`alias`). Primero el tema, luego lo que lo lleva en su propio titulo.
+// Al final van las fichas que solo lo mencionan en su tratamiento (`texto`): asi "meropenem"
+// lleva a las fichas donde se usa, sin tapar lo que se llama como lo buscado.
 // Si nada cumple todas las palabras se ofrece lo que cumpla alguna, antes que un "sin resultados".
+const GENERICAS = new Set(['tratamiento', 'manejo', 'dosis', 'farmaco', 'farmacos']);
+const PARTIDAS = new WeakMap(); // cada entrada se parte una vez, no en cada tecla
+function partir(item) {
+  if (!PARTIDAS.has(item)) PARTIDAS.set(item, {
+    label: palabras(item.label), alias: palabras(item.alias), scope: palabras(item.scope),
+    cuerpo: [...new Set(palabras(item.texto))]
+  });
+  return PARTIDAS.get(item);
+}
 export function buscarEnIndice(index, query, max = 8) {
   const todas = palabras(query);
   if (!todas.length) return [];
@@ -932,11 +939,20 @@ export function buscarEnIndice(index, query, max = 8) {
   const q = utiles.length ? utiles : todas;
   const frase = todas.join(' ');
   const empieza = (lista, p) => lista.some(w => w.startsWith(p));
-  const completos = [], parciales = [];
+  const enTexto = q.filter(p => !GENERICAS.has(p));
+  const buscaTexto = enTexto.length > 0 && enTexto.every(p => p.length >= 4 || /\d/.test(p));
+  const completos = [], mencionan = [], parciales = [];
   index.forEach((item, orden) => {
-    const label = palabras(item.label), alias = palabras(item.alias), scope = palabras(item.scope);
+    const { label, alias, scope, cuerpo } = partir(item);
     const enLabel = q.filter(p => empieza(label, p)).length;
     const hallados = q.filter(p => empieza(label, p) || empieza(alias, p) || empieza(scope, p)).length;
+    if (hallados < q.length && buscaTexto && item.texto) {
+      const directas = enTexto.filter(p => empieza(cuerpo, p)).length;
+      if (directas && enTexto.every(p => empieza(cuerpo, p) || empieza(label, p) || empieza(scope, p))) {
+        mencionan.push({ item: { ...item, type: 'En su tratamiento' }, puntos: directas, orden });
+        return;
+      }
+    }
     if (!hallados) return;
     const texto = label.join(' ');
     let puntos = enLabel * 10;
@@ -947,8 +963,12 @@ export function buscarEnIndice(index, query, max = 8) {
     if (hallados === q.length) completos.push({ item, puntos, orden });
     else if (q.some(p => p.length >= 4 && empieza(label, p))) parciales.push({ item, puntos: puntos + hallados * 10, orden });
   });
-  return (completos.length ? completos : parciales)
-    .sort((a, b) => b.puntos - a.puntos || a.orden - b.orden).slice(0, max).map(r => r.item);
+  const ordenar = l => l.sort((a, b) => b.puntos - a.puntos || a.orden - b.orden);
+  // "sepsis tratamiento" sin nada que lleve las dos palabras es, en la practica, "sepsis".
+  if (!completos.length && enTexto.length && enTexto.length < q.length) return buscarEnIndice(index, enTexto.join(' '), max);
+  const lista = completos.length ? [...ordenar(completos), ...ordenar(mencionan)]
+    : [...ordenar(mencionan).slice(0, max - 2), ...ordenar(parciales)];
+  return lista.slice(0, max).map(r => r.item);
 }
 function runSearch(query, pre = '') {
   const box = document.getElementById(pre + 'search-results');

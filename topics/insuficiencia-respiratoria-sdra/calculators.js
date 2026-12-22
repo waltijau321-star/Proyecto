@@ -55,14 +55,14 @@ export const calculators = [
       s += r.alto ? '<strong style="color:#8c3a34;">Gradiente ALTO</strong>: hay alteración del intercambio en el pulmón. ' : '<strong style="color:#3f6b52;">Gradiente NORMAL</strong> para la edad: el intercambio pulmonar esta conservado. ';
       s += `Mecanismo más probable: <strong>${r.mecanismo}</strong>. `;
       if (!r.alto && r.hipercapnia) s += 'Buscar la causa en el estímulo central (opioides, sedantes, lesión del tronco) o en la bomba (enfermedad neuromuscular, cifoescoliosis, obesidad extrema, fatiga del diafragma). El tratamiento es ventilar, no oxigenar.';
-      else if (r.responde === 'no') s += '<strong style="color:#8c3a34;">Subir la fracción inspirada no va a servir de nada.</strong> Lo que hace falta es abrir alvéolos: presión positiva teleespiratoria, maniobras de reclutamiento prudentes y decúbito prono si se trata de una SDRA. Buscar consolidación, edema, atelectasia o cortocircuito intracardiaco.';
+      else if (r.responde === 'no') s += '<strong style="color:#8c3a34;">Subir la fracción inspirada no va a servir de nada.</strong> Lo que hace falta es abrir alvéolos: presión positiva teleespiratoria, maniobras de reclutamiento prudentes y decúbito prono si se trata de una SDRA. Buscar consolidación, edema, atelectasia o cortocircuito intracardíaco.';
       else if (r.responde === 'si') s += 'Responde al oxígeno, de modo que basta con ajustar la fracción inspirada mientras se trata la causa: EPOC, asma, neumonía, embolia pulmonar o atelectasia en el desequilibrio ventilación-perfusión, y enfermedad intersticial o enfisema en la alteración de la difusión, que suele hacerse evidente con el ejercicio.';
       else s += 'Comprobar la respuesta al oxígeno es la maniobra que cierra el diagnóstico y no requiere ningún aparato adicional.';
       if (r.fio2 > 21) s += ' <strong>Ojo:</strong> el gradiente calculado con fracción inspirada alta pierde fiabilidad y tiende a sobreestimarse; en ese escenario la relación PaO2/FiO2 es más práctica para seguir la evolución.';
       if (r.pb !== 760) s += ` Calculado con una presión barometrica de ${r.pb} mmHg.`;
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `gradiente ${r.gradiente.toFixed(0)} mmHg (esperado ${r.esperado.toFixed(0)})`
+    fragment: r => r.invalido ? 'valores no válidos' : `gradiente ${r.gradiente.toFixed(0)} mmHg (esperado ${r.esperado.toFixed(0)})`
   },
   {
     key: 'escalada-oxigeno', title: 'Escalada del soporte respiratorio', accent: '#3d5a73',
@@ -97,7 +97,7 @@ export const calculators = [
         detalle = 'El descenso del nivel de conciencia y la inestabilidad hemodinámica son indicaciones directas: no son candidatos a una prueba de soporte no invasivo.';
       } else if (v.escenario === 'epoc' && acidosis) {
         recomendacion = 'VENTILACIÓN NO INVASIVA';
-        detalle = 'Acidosis respiratoria en un paciente hipercapnico: es la indicación con mejor evidencia de toda la medicina respiratoria, y reduce intubación, estancia y mortalidad. Gasometría de control en 30 a 60 minutos.';
+        detalle = 'Acidosis respiratoria en un paciente hipercápnico: es la indicación con mejor evidencia de toda la medicina respiratoria, y reduce intubación, estancia y mortalidad. Gasometría de control en 30 a 60 minutos.';
       } else if (v.escenario === 'edema') {
         recomendacion = 'CPAP o VENTILACIÓN NO INVASIVA';
         detalle = 'La presión positiva reduce la precarga y la poscarga y mejora el reclutamiento alveolar: junto con el tratamiento farmacológico del edema, reduce la necesidad de intubación.';
@@ -128,7 +128,7 @@ export const calculators = [
       s += 'Todo soporte no invasivo por insuficiencia respiratoria aguda exige un entorno con vigilancia continua y capacidad de intubar de inmediato.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `${r.recomendacion}, ROX ${r.rox.toFixed(2)}`
+    fragment: r => r.invalido ? 'valores no válidos' : `${r.recomendacion}, ROX ${r.rox.toFixed(2)}`
   },
   {
     key: 'hipercapnia-temporal', title: 'Hipercapnia aguda, crónica o agudizada', accent: '#8a6a1f',
@@ -170,7 +170,7 @@ export const calculators = [
       if (r.acidemia) s += ' <strong>Hay acidemia</strong>: es lo que marca la urgencia, más que la cifra absoluta de PaCO2. Repetir la gasometría 30 a 60 minutos después de cualquier cambio de soporte, porque la respuesta del pH en esa primera hora es el mejor predictor de éxito.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : r.sinHipercapnia ? 'sin hipercapnia' : `hipercapnia ${r.patron}`
+    fragment: r => r.invalido ? 'valores no válidos' : r.sinHipercapnia ? 'sin hipercapnia' : `hipercapnia ${r.patron}`
   },
   {
     key: 'criterios-ecmo', title: 'Criterios EOLIA de oxigenación extracorpórea', accent: '#7a1f3d',
@@ -226,7 +226,7 @@ export const calculators = [
       }
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `${r.cumple ? 'cumple' : 'no cumple'} criterios EOLIA${r.optimizado ? '' : ' (ventilación sin optimizar)'}`
+    fragment: r => r.invalido ? 'valores no válidos' : `${r.cumple ? 'cumple' : 'no cumple'} criterios EOLIA${r.optimizado ? '' : ' (ventilación sin optimizar)'}`
   }
 ];
 

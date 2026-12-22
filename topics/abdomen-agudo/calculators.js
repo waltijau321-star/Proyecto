@@ -58,7 +58,7 @@ export const calculators = [
         else s += '<br><strong>Grado I (leve):</strong> sin criterios de grado II ni III.';
       }
       if (!r.A) s += '<br><span style="opacity:.85;">El signo de Murphy tuvo una sensibilidad del 20.5% y una especificidad del 87.5%: su ausencia no descarta la colecistitis.</span>';
-      s += '<br><span style="opacity:.75;">La gravedad se reevalua: un grado I puede progresar.</span>';
+      s += '<br><span style="opacity:.75;">La gravedad se reevalúa: un grado I puede progresar.</span>';
       return s;
     },
     fragment: r => (r.dx === 'no' ? 'no se cumplen los criterios de Tokio de colecistitis' : `colecistitis, diagnóstico ${r.dx === 'definitivo' ? 'definitivo' : 'de sospecha'}, grado ${r.grado}`)
@@ -107,7 +107,7 @@ export const calculators = [
         else s += `<br><strong>Grado I (leve)</strong>${r.g2.length === 1 ? ': un solo criterio de grado II, y hacen falta dos' : ''}.`;
         s += '<br>En todos los grados: antibiótico, y drenaje biliar precoz o tratamiento de la causa si no responde al tratamiento inicial.';
       }
-      if (!r.charcot) s += '<br><span style="opacity:.85;">La triada de Charcot solo aparecio en el 21% al 26% de los pacientes en series recientes: que falte no descarta la colangitis.</span>';
+      if (!r.charcot) s += '<br><span style="opacity:.85;">La triada de Charcot solo apareció en el 21% al 26% de los pacientes en series recientes: que falte no descarta la colangitis.</span>';
       return s;
     },
     fragment: r => (r.dx === 'no' ? 'no se cumplen los criterios de Tokio de colangitis' : `colangitis, diagnóstico ${r.dx === 'definitivo' ? 'definitivo' : 'de sospecha'}, grado ${r.grado}`)
@@ -135,7 +135,7 @@ export const calculators = [
       let principal, extra = [];
       if (v.embarazo === 'si') {
         principal = 'ECOGRAFÍA como primera prueba. Evitar la radiación ionizante siempre que sea posible.';
-        extra.push('La ecografía pélvica o transvaginal es la mejor para la patología ginecológica (absceso tuboovarico, quiste complicado, ectópico roto).');
+        extra.push('La ecografía pélvica o transvaginal es la mejor para la patología ginecológica (absceso tuboovárico, quiste complicado, ectópico roto).');
       } else if (v.embarazo === 'posible') {
         principal = 'Prueba de embarazo antes de decidir. Ecografía pélvica o transvaginal para el dolor pélvico; resonancia o tomografía con contraste si hacen falta.';
       } else if (v.biliar || v.apendice) {

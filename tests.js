@@ -5144,6 +5144,81 @@ async function run() {
       studyView.resetGlobalSearch(); studyView.setGlobalSearchLoader(null); studyView.setTopicSearch([], null);
     }
   });
+  test('buscador: un farmaco lleva a las fichas que lo usan, detras de lo que se llama asi', () => {
+    const idx = [
+      { label: 'Neumonía grave', texto: 'Cefepima o meropenem 1 g cada 8 h', type: 'Ficha', scope: 'Neumonía' },
+      { label: 'Meropenem', type: 'Fármaco' },
+      { label: 'Sepsis', type: 'Tema' }
+    ];
+    const r = studyView.buscarEnIndice(idx, 'meropenem');
+    assertEqual(r.map(x => x.label), ['Meropenem', 'Neumonía grave']);
+    assertEqual(r[1].type, 'En su tratamiento');
+    assertEqual(studyView.buscarEnIndice(idx, 'neumonia meropenem').map(x => x.label)[0], 'Neumonía grave');
+    assertEqual(studyView.buscarEnIndice(idx, 'penem'), []);
+    assertEqual(studyView.buscarEnIndice(idx, 'tratamiento sepsis')[0].label, 'Sepsis');
+  });
+
+  // Boton "atras" del telefono. Un historial de mentira con la misma semantica que el del navegador.
+  const { crearHistorial } = await import('./engine/historial.js');
+  const historialDePrueba = () => {
+    const pila = [null]; let i = 0, modal = false, fuera = false; const vistas = [];
+    const historia = {
+      pushState(s) { pila.splice(i + 1); pila.push(s); i++; },
+      replaceState(s) { pila[i] = s; },
+      back() { if (i === 0) { fuera = true; return; } i--; h.alVolver(pila[i]); }
+    };
+    const h = crearHistorial({ historia, mostrar: v => vistas.push(v.sec + (v.tema ? ':' + v.tema : '')), hayModal: () => modal, cerrarModal: () => { modal = false; } });
+    h.iniciar({ sec: 'inicio' });
+    return { h, vistas, atras: () => historia.back(), abrir: () => { modal = true; h.alAbrirModal(); }, cerrar: () => { modal = false; }, get modal() { return modal; }, get fuera() { return fuera; } };
+  };
+  test('atras: vuelve a la vista anterior y desde Inicio sale de la app', () => {
+    const p = historialDePrueba();
+    p.h.navegar({ sec: 'estudio', tema: 'sepsis' });
+    p.h.navegar({ sec: 'estudio', tema: 'neumonia' });
+    p.atras(); p.atras();
+    assertEqual(p.vistas, ['estudio:sepsis', 'inicio']);
+    assert(!p.fuera); p.atras(); assert(p.fuera, 'en Inicio, atras tiene que salir');
+  });
+  test('atras: con una ventana abierta la cierra y no cambia de vista', () => {
+    const p = historialDePrueba();
+    p.h.navegar({ sec: 'estudio', tema: 'sepsis' });
+    p.abrir(); p.atras();
+    assert(!p.modal); assertEqual(p.vistas, []);
+    p.atras(); assertEqual(p.vistas, ['inicio']);
+  });
+  test('atras: una ventana cerrada con la ✕ no deja una pulsacion muerta', () => {
+    const p = historialDePrueba();
+    p.h.navegar({ sec: 'estudio', tema: 'sepsis' });
+    p.abrir(); p.cerrar(); p.abrir(); p.cerrar();
+    p.atras(); assertEqual(p.vistas, ['inicio']);
+    p.abrir(); p.cerrar(); p.h.navegar({ sec: 'calc' });
+    p.atras(); assertEqual(p.vistas, ['inicio', 'inicio']);
+  });
+
+  const { areasDeExamen } = await import('./engine/exam-mode.js');
+  const bloquesTemario = (await import('./topics/temario-index.js')).temarioBlocks;
+  test('examen: todos los temas del registro caben en alguna area', () => {
+    const ids = registry.map(t => t.id);
+    const areas = areasDeExamen(bloquesTemario, ids);
+    const cubiertos = new Set(areas.flatMap(a => a.ids));
+    assertEqual(ids.filter(id => !cubiertos.has(id)), [], 'temas que ningun area incluye');
+    assert(areas.every(a => a.ids.length && !/^[IVXLC]+\./.test(a.titulo)));
+  });
+
+  const calcMod = await import('./engine/calculators.js');
+  test('calculadoras: el filtro busca por nombre y por tema, y esconde los grupos vacios', () => {
+    const raiz = document.createElement('div');
+    raiz.innerHTML = '<div id="calc-filtro-aviso"></div>'
+      + '<section class="calc-grupo"><h3>Fibrilación Auricular</h3><div class="comp-card"><h4>CHA₂DS₂-VA</h4><p>x</p></div><div class="comp-card"><h4>HAS-BLED</h4><p>y</p></div></section>'
+      + '<section class="calc-grupo"><h3>Sepsis</h3><div class="comp-card"><h4>SOFA</h4><p>z</p></div></section>';
+    assertEqual(calcMod.filtrarCalculadoras(raiz, 'cha2ds2'), 1);
+    assertEqual(raiz.querySelectorAll('.calc-grupo')[1].style.display, 'none');
+    assertEqual(calcMod.filtrarCalculadoras(raiz, 'fibrilacion'), 2);
+    assertEqual(calcMod.filtrarCalculadoras(raiz, 'zzz'), 0);
+    assert(/Ninguna/.test(raiz.textContent));
+    assertEqual(calcMod.filtrarCalculadoras(raiz, ''), 3);
+  });
+
   // En la ficha la bibliografia queda detras del modal: la fuente tiene que abrirse alli mismo.
   test('citas: dentro de una ficha el numero abre su fuente bajo el campo y al repetir la cierra', () => {
     const modal = document.createElement('div'); modal.id = 'modal';
@@ -5175,6 +5250,7 @@ async function run() {
     // que es el modulo del tema. Si falla al anadir preguntas, lo que hay que corregir es el
     // numero en topics/registry.js, no esta prueba.
     test(`esquema[${entry.id}]: accent y preguntas del registro coinciden con el modulo`, () => {
+      assertEqual(entry.titulo, topic.meta && topic.meta.titulo, 'titulo');
       assertEqual(entry.accent, topic.meta && topic.meta.accent);
       assert(typeof entry.preguntas === 'number', `preguntas debe ser un numero en el registro, es ${typeof entry.preguntas}`);
       const real = ((topic.study && topic.study.quiz) || []).length;
@@ -5689,7 +5765,12 @@ async function run() {
     // 10/12/2026: los titulos de seccion (`categories[].label`) eran una sola palabra y esta prueba
     // solo miraba cadenas con espacios, asi que 57 temas pintaban "Definicion", "Autoevaluacion"
     // y "Bibliografia" en el menu y en los encabezados. Ahora `label` se mira aunque sea una palabra.
-    'autoevaluacion', 'bibliografia', 'evaluacion', 'estadificacion'
+    'autoevaluacion', 'bibliografia', 'evaluacion', 'estadificacion',
+    // 22/12/2026: la limpieza de noviembre miraba acentos y no la eñe. "anos" salia 366 veces.
+    'anos', 'dano', 'danos', 'tamano', 'tamanos', 'sueno', 'nino', 'ninos', 'anadir', 'anade', 'anaden',
+    'pequeno', 'pequena', 'pequenos', 'pequenas', 'senal', 'senales', 'rinon', 'rinones', 'acompana',
+    'estrenimiento', 'muneca', 'manana', 'migrana', 'dia', 'ahi', 'papulas', 'numeros', 'medula',
+    'valvula', 'valvulas', 'colonizacion', 'trombolisis', 'topica', 'aparecio', 'empezo'
   ];
   const LETRA = 'A-Za-zÁÉÍÓÚÜÑáéíóúüñ';
   const RX_TILDE = new RegExp(
@@ -5711,6 +5792,15 @@ async function run() {
 
   for (const entry of registry) {
     const topic = await loadTopic(entry.id);
+    test(`campos[${entry.id}]: los nombres de campo de las calculadoras son ASCII`, () => {
+      // El 22 dic 2026 una limpieza de eñes paso diez `name: 'nino'` a `'niño'`: compute() lee
+      // v.nino, asi que el dato se perdia sin error y ninguna otra prueba lo vio.
+      for (const c of topic.calculators || []) {
+        for (const f of c.fields || []) {
+          for (const k of [c.key, f.name, f.id]) assert(!k || /^[\x20-\x7e]+$/.test(k), `${c.key}: ${k}`);
+        }
+      }
+    });
     test(`tildes[${entry.id}]: ninguna palabra que exige tilde aparece sin ella`, () => {
       const textos = [];
       textosVisiblesDe(topic, null, textos);

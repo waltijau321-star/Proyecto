@@ -65,7 +65,7 @@ export const calculators = [
         s = '<strong style="color:#3f6b52;">No se cumplen los criterios de alto riesgo</strong> con los datos introducidos. ';
         if (r.menores.length === 1) s += `Hay un criterio menor (${r.menores[0]}), que por si solo no clasifica como alto riesgo pero justifica prudencia y control analítico. `;
       }
-      s += `<br><strong>Pauta de inicio: en torno a ${r.kcalKg} kcal/kg al dia, es decir unas ${r.kcalIni} kcal para ${r.peso} kg</strong>, con progresión lenta a lo largo de 4 a 7 días.`;
+      s += `<br><strong>Pauta de inicio: en torno a ${r.kcalKg} kcal/kg al día, es decir unas ${r.kcalIni} kcal para ${r.peso} kg</strong>, con progresión lenta a lo largo de 4 a 7 días.`;
       if (r.extremo) s += ' <span style="color:#8c3a34;">Se ha usado el aporte inicial más conservador</span> por tratarse de un caso extremo, con índice de masa corporal muy bajo o ayuno muy prolongado.';
       s += '<br><strong style="color:#8a6a1f;">TIAMINA a dosis alta ANTES de administrar cualquier glucosa</strong>, y mantenida varios días, junto con el resto de vitaminas y oligoelementos. Darla después de la glucosa puede precipitar una encefalopatía de Wernicke en un paciente ya deplecionado.';
       if (r.ionesBajos) s += '<br><strong style="color:#8c3a34;">Ya hay iones bajos antes de empezar.</strong> Hay que reponer fósforo, potasio y magnesio ahora, pero eso NO justifica retrasar el inicio de la nutrición: se repone y se empieza despacio a la vez.';
@@ -74,7 +74,7 @@ export const calculators = [
       if (r.sinPerdida) s += '<br><span style="opacity:.75;">No se ha introducido la pérdida de peso reciente, que es uno de los criterios y que el paciente o la familia suelen poder estimar.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `${r.alto ? 'ALTO riesgo' : 'riesgo no alto'} de realimentación, iniciar a ${r.kcalKg} kcal/kg`
+    fragment: r => r.invalido ? 'valores no válidos' : `${r.alto ? 'ALTO riesgo' : 'riesgo no alto'} de realimentación, iniciar a ${r.kcalKg} kcal/kg`
   },
 
   {
@@ -90,10 +90,10 @@ export const calculators = [
       ] },
       { name: 'fase', id: 'nu-rq-f', type: 'select', label: 'Fase de la enfermedad', row: 'r2', options: [
         { v: 'aguda', t: 'Aguda: primeros días, o con vasoactivos' },
-        { v: 'tardia', t: 'Tardía: estabilizado, a partir del 3.er o 4.o dia' }
+        { v: 'tardia', t: 'Tardía: estabilizado, a partir del 3.er o 4.o día' }
       ] },
-      { name: 'propofol', id: 'nu-rq-pr', type: 'number', step: '1', required: false, label: 'Propofol al 1% (mL al dia)', placeholder: 'ej. 480', row: 'r3' },
-      { name: 'glucosado', id: 'nu-rq-g', type: 'number', step: '1', required: false, label: 'Suero glucosado al 5% (mL al dia)', placeholder: 'ej. 1000', row: 'r3' },
+      { name: 'propofol', id: 'nu-rq-pr', type: 'number', step: '1', required: false, label: 'Propofol al 1% (mL al día)', placeholder: 'ej. 480', row: 'r3' },
+      { name: 'glucosado', id: 'nu-rq-g', type: 'number', step: '1', required: false, label: 'Suero glucosado al 5% (mL al día)', placeholder: 'ej. 1000', row: 'r3' },
       { name: 'edemas', id: 'nu-rq-e', type: 'checkbox', label: 'Edemas, ascitis o sobrecarga que falsean el peso de la bascula' },
       { type: 'note', text: 'Dos ajustes cambian mucho el resultado y casi nadie los hace. El primero, usar el PESO correcto: en la obesidad el peso real sobreestima las necesidades de forma grosera y se emplea el peso ideal o el ajustado. El segundo, DESCONTAR las calorías no nutricionales: el propofol al 1% aporta alrededor de 1.1 kcal por mL, y un litro de suero glucosado al 5% aporta unas 200 kcal. Y en la fase aguda no hay que alcanzar el objetivo: se progresa despacio, porque el organismo ya produce energía endógena.' }
     ],
@@ -131,7 +131,7 @@ export const calculators = [
     },
     format: r => {
       if (r.invalido) return 'Revisa los valores: peso de 25 a 300 kg, talla de 120 a 230 cm, propofol de 0 a 3000 mL y glucosado de 0 a 5000 mL.';
-      let s = `<strong>Objetivo orientativo: ${r.kcalObjetivo} kcal y ${r.protObjetivo} g de proteína al dia.</strong>`;
+      let s = `<strong>Objetivo orientativo: ${r.kcalObjetivo} kcal y ${r.protObjetivo} g de proteína al día.</strong>`;
       s += `<br><span style="opacity:.85;">Calculado sobre el peso ${r.tipoPeso} de ${r.pesoCalc.toFixed(1)} kg (índice de masa corporal ${r.imc.toFixed(1)}).</span>`;
       if (r.obesidad) s += `<br><strong style="color:#6b4a8c;">Hay obesidad, de modo que se ha usado el peso AJUSTADO</strong> (${r.ajustado.toFixed(1)} kg) y no el real. Calcular con el peso de la bascula habría dado un objetivo groseramente excesivo, y es un error aritmetico muy frecuente.`;
       else if (r.edemas) s += `<br><span style="color:#6b4a8c;">Con edemas o ascitis, el peso de la bascula no sirve:</span> se ha usado el peso ideal de ${r.ideal.toFixed(1)} kg.`;
@@ -139,7 +139,7 @@ export const calculators = [
         const partes = [];
         if (r.kcalPropofol > 0) partes.push(`propofol ${r.kcalPropofol} kcal`);
         if (r.kcalGlucosado > 0) partes.push(`suero glucosado ${r.kcalGlucosado} kcal`);
-        s += `<br><strong style="color:#8a6a1f;">Calorías NO nutricionales: ${r.kcalNoNutri} kcal al dia</strong> (${partes.join(' y ')}), que suponen un ${r.pctNoNutri.toFixed(0)}% del objetivo. Descontandolas, la nutrición debería aportar en torno a <strong>${r.kcalNutricion} kcal</strong>. No contarlas es una causa frecuente de sobrealimentacion en pautas que parecian bien calculadas.`;
+        s += `<br><strong style="color:#8a6a1f;">Calorías NO nutricionales: ${r.kcalNoNutri} kcal al día</strong> (${partes.join(' y ')}), que suponen un ${r.pctNoNutri.toFixed(0)}% del objetivo. Descontandolas, la nutrición debería aportar en torno a <strong>${r.kcalNutricion} kcal</strong>. No contarlas es una causa frecuente de sobrealimentacion en pautas que parecían bien calculadas.`;
       } else if (r.sinNoNutri) {
         s += '<br><span style="opacity:.75;">No se han introducido el propofol ni el suero glucosado. Conviene mirarlos: el propofol al 1% aporta alrededor de 1.1 kcal por mL y un litro de glucosado al 5% unas 200 kcal.</span>';
       }
@@ -149,7 +149,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Lo ideal sería medir el gasto con calorimetria indirecta en lugar de estimarlo, pero esta disponible en muy pocos sitios. Y conviene comparar siempre lo prescrito con lo que el paciente RECIBE de verdad.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `${r.kcalObjetivo} kcal y ${r.protObjetivo} g de proteína, peso ${r.tipoPeso}`
+    fragment: r => r.invalido ? 'valores no válidos' : `${r.kcalObjetivo} kcal y ${r.protObjetivo} g de proteína, peso ${r.tipoPeso}`
   },
 
   {
@@ -208,7 +208,7 @@ export const calculators = [
       if (r.invalido) return 'Revisa los días: se admite de 0 a 200.';
       let s = `<strong>Vía recomendada: ${r.via}.</strong> Cuando: ${r.cuando}.`;
       if (r.via === 'ENTERAL' || r.parcial) s += '<br><span style="opacity:.8;">Elevar el cabecero entre 30 y 45 grados, confirmar la posición de la sonda antes de usarla si el nivel de conciencia esta bajo, y progresar según tolerancia CLÍNICA. No hay que medir el residuo gástrico de rutina para decidir si se sigue: interrumpe la nutrición sin mejorar los resultados.</span>';
-      if (r.noUtilizable) s += '<br><span style="opacity:.8;">Aun con vía parenteral, conviene mantener un aporte enteral MÍNIMO en cuanto sea posible, para preservar el trofismo de la mucosa. Y revisar cada dia si el catéter central sigue haciendo falta, porque es una puerta de entrada de infección.</span>';
+      if (r.noUtilizable) s += '<br><span style="opacity:.8;">Aun con vía parenteral, conviene mantener un aporte enteral MÍNIMO en cuanto sea posible, para preservar el trofismo de la mucosa. Y revisar cada día si el catéter central sigue haciendo falta, porque es una puerta de entrada de infección.</span>';
       if (r.inestable) s += '<br><strong style="color:#8c3a34;">Con el choque no controlado, la prioridad es la reanimación.</strong> Iniciar nutrición enteral a pleno ritmo en un paciente con vasoactivos en aumento se asocia a complicaciones digestivas graves, incluida la isquemia intestinal. Estabilizar primero, y después empezar.';
       if (r.ruidos) s += '<br><strong style="color:#8a6a1f;">La ausencia de ruidos intestinales NO contraindica la nutrición enteral.</strong> Es uno de los mitos más persistentes del tema y esperar a que aparezcan retrasa el inicio sin ningún fundamento.';
       if (r.prolongado) s += `<br><strong style="color:#8c3a5c;">Lleva ${r.dias} días sin cubrir sus requerimientos:</strong> antes de iniciar el aporte hay que valorar el riesgo de SÍNDROME DE REALIMENTACIÓN, mirar fósforo, potasio y magnesio, y dar tiamina antes que glucosa.`;

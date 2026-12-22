@@ -77,7 +77,7 @@ export const calculators = [
         { value: '', label: 'Selecciona' },
         { value: '0', label: 'No identificado (0)' },
         { value: '10', label: 'Identificado (10)' } ], row: 'r2' },
-      { type: 'note', text: 'La tormenta tiroidea es un DIAGNÓSTICO CLÍNICO: los niveles de T4 y T3 de un paciente en tormenta no difieren de los de un hipertiroideo grave estable, y una T3 normal por enfermedad aguda concomitante no la descarta. Esta escala es sensible y poco específica: sirve para no pasarla por alto, no para etiquetar. Precipitantes que puntuan: infección (el más frecuente), cirugía, traumatismo, parto, cetoacidosis, contraste yodado o amiodarona, retirada del antitiroideo, yodo radiactivo sin cobertura, infarto y embolia pulmonar. NUNCA se retrasa el tratamiento para completar la escala ni para esperar el perfil hormonal.' }
+      { type: 'note', text: 'La tormenta tiroidea es un DIAGNÓSTICO CLÍNICO: los niveles de T4 y T3 de un paciente en tormenta no difieren de los de un hipertiroideo grave estable, y una T3 normal por enfermedad aguda concomitante no la descarta. Esta escala es sensible y poco específica: sirve para no pasarla por alto, no para etiquetar. Precipitantes que puntúan: infección (el más frecuente), cirugía, traumatismo, parto, cetoacidosis, contraste yodado o amiodarona, retirada del antitiroideo, yodo radiactivo sin cobertura, infarto y embolia pulmonar. NUNCA se retrasa el tratamiento para completar la escala ni para esperar el perfil hormonal.' }
     ],
     compute(v) {
       if (v.temp == null || v.fc == null || !v.snc || !v.gi || !v.ic || !v.fa || !v.precip) return null;
@@ -103,7 +103,7 @@ export const calculators = [
       s += ' Recuerda que se extrae muestra para TSH, T4 libre, T3 y cortisol antes de tratar, pero sin esperar el resultado.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `Burch-Wartofsky ${r.total}: ${r.categoria}`
+    fragment: r => r.invalido ? 'valores no válidos' : `Burch-Wartofsky ${r.total}: ${r.categoria}`
   },
   {
     key: 'coma-mixedematoso', title: 'Puntuación diagnóstica del coma mixedematoso', accent: '#4a6fa5',
@@ -122,7 +122,7 @@ export const calculators = [
       { name: 'gi', id: 'ut-cm-gi', type: 'select', label: 'Aparato digestivo', options: [
         { value: '', label: 'Selecciona' },
         { value: '0', label: 'Sin alteración (0)' },
-        { value: '5', label: 'Anorexia, dolor abdominal o estrenimiento (5)' },
+        { value: '5', label: 'Anorexia, dolor abdominal o estreñimiento (5)' },
         { value: '15', label: 'Motilidad intestinal disminuida (15)' },
         { value: '20', label: 'Íleo paralítico (20)' } ] },
       { name: 'precip', id: 'ut-cm-prec', type: 'select', label: 'Precipitante identificado', options: [
@@ -163,7 +163,7 @@ export const calculators = [
       if (r.invalido) return 'Revisa la temperatura central (20 a 43 grados) y la frecuencia cardiaca (10 a 250 lpm).';
       let s = `<strong>${r.total} puntos: ${r.categoria}.</strong> Desglose: termorregulación ${r.pTemp}, sistema nervioso central ${r.pSnc}, digestivo ${r.pGi}, cardiovascular ${r.cardio} (de los que ${r.pBradi} por bradicardia), metabólico ${r.metab}, precipitante ${r.pPre}. `;
       if (r.total >= 25) {
-        s += '<strong>Iniciar tratamiento sin esperar al perfil tiroideo.</strong> El orden importa: <strong>HIDROCORTISONA 100 mg intravenosos cada 8 horas ANTES o a la vez que la hormona</strong>, tras extraer cortisol, porque la levotiroxina acelera el aclaramiento del cortisol y puede precipitar una crisis addisoniana. Después, levotiroxina 200 a 400 microgramos intravenosos de carga (dosis menor en el anciano, el bajo peso o la cardiopatía) y 50 a 100 microgramos al dia; la vía oral no es fiable por el íleo y el edema de mucosa. Recalentamiento <strong>PASIVO</strong> con mantas, nunca activo. Umbral bajo para intubar. Restricción hídrica para la hiponatremia y glucosa intravenosa. Antibioterapia empírica con umbral bajo aunque no haya fiebre ni leucocitosis.';
+        s += '<strong>Iniciar tratamiento sin esperar al perfil tiroideo.</strong> El orden importa: <strong>HIDROCORTISONA 100 mg intravenosos cada 8 horas ANTES o a la vez que la hormona</strong>, tras extraer cortisol, porque la levotiroxina acelera el aclaramiento del cortisol y puede precipitar una crisis addisoniana. Después, levotiroxina 200 a 400 microgramos intravenosos de carga (dosis menor en el anciano, el bajo peso o la cardiopatía) y 50 a 100 microgramos al día; la vía oral no es fiable por el íleo y el edema de mucosa. Recalentamiento <strong>PASIVO</strong> con mantas, nunca activo. Umbral bajo para intubar. Restricción hídrica para la hiponatremia y glucosa intravenosa. Antibioterapia empírica con umbral bajo aunque no haya fiebre ni leucocitosis.';
         if (r.total < 60) s += ' En el rango intermedio la escala no confirma el diagnóstico, pero en un paciente compatible el balance de riesgos favorece tratar: la mortalidad del cuadro no tratado es muy alta.';
       } else {
         s += 'Por debajo de 25 puntos el cuadro es improbable, pero la escala <strong>no lo descarta</strong>: si el juicio clínico lo sugiere, tratar. Comprobar que la temperatura medida es central.';
@@ -172,7 +172,7 @@ export const calculators = [
       if (r.hipotension) s += ' <strong>Hay hipotensión:</strong> la respuesta vascular a los vasopresores es pobre hasta que la hormona hace efecto, y es un factor de mal pronóstico.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `puntuación ${r.total}: ${r.categoria}`
+    fragment: r => r.invalido ? 'valores no válidos' : `puntuación ${r.total}: ${r.categoria}`
   }
 ];
 

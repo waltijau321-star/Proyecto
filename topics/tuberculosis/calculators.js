@@ -56,7 +56,7 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: peso de 20 a 250 kg y filtrado glomerular de 1 a 200 mL/min.';
       let s = `<strong>Para ${r.peso} kg, pauta diaria de la fase intensiva:</strong><br>`;
       s += `<strong style="color:#8c3a34;">Isoniazida ${r.h} mg</strong> <span style="opacity:.8;">(5 mg/kg = ${r.hTeorica} mg, tope 300; ajustado a comprimidos de 100 y 300 mg, quedan ${r.hkg.toFixed(1)} mg/kg)</span><br>`;
-      s += `<strong style="color:#8c5a2e;">Rifampicina ${r.r} mg</strong> <span style="opacity:.8;">(10 mg/kg = ${r.rTeorica} mg, tope 600; ajustado a capsulas de 150 y 300 mg, quedan ${r.rkg.toFixed(1)} mg/kg)</span><br>`;
+      s += `<strong style="color:#8c5a2e;">Rifampicina ${r.r} mg</strong> <span style="opacity:.8;">(10 mg/kg = ${r.rTeorica} mg, tope 600; ajustado a cápsulas de 150 y 300 mg, quedan ${r.rkg.toFixed(1)} mg/kg)</span><br>`;
       if (r.bajoPeso) {
         s += '<strong style="color:#8a6a1f;">Pirazinamida y etambutol</strong>: por debajo de 40 kg las franjas habituales no aplican y hay que dosificar por peso (pirazinamida en torno a 25 mg/kg y etambutol en torno a 15 mg/kg), consultando la pauta pediátrica o de bajo peso.';
       } else {
@@ -66,7 +66,7 @@ export const calculators = [
         s += `<br><strong style="color:#8c3a34;">Ajuste RENAL necesario</strong> ${r.dialisis ? '(en hemodiálisis)' : `(filtrado de ${r.fg} mL/min)`}: la isoniazida y la rifampicina NO se ajustan, pero la <strong>pirazinamida y el etambutol pasan a TRES VECES POR SEMANA</strong> a la dosis calculada, porque se acumulan. En hemodiálisis, administrar después de la sesión. El riesgo más relevante de no ajustar el etambutol es la neuritis óptica.`;
       }
       if (r.piridoxina) {
-        s += '<br><strong style="color:#3f6b52;">Añadir PIRIDOXINA</strong> (25 a 50 mg al dia) para prevenir la neuropatía periférica por isoniazida, que en este paciente tiene riesgo aumentado.';
+        s += '<br><strong style="color:#3f6b52;">Añadir PIRIDOXINA</strong> (25 a 50 mg al día) para prevenir la neuropatía periférica por isoniazida, que en este paciente tiene riesgo aumentado.';
       } else {
         s += '<br><span style="opacity:.8;">Sin factores marcados para la neuropatía. Aun así, muchos protocolos añaden piridoxina de forma sistemática: es barata, segura y evita una toxicidad que puede dejar secuelas.</span>';
       }
@@ -76,7 +76,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Y en todos: revisar las INTERACCIONES de la rifampicina, que es un potente inductor enzimático (antirretrovirales, anticoagulantes, anticonceptivos, inmunosupresores, antiepilépticos), y avisar de que tiñe la orina de naranja.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `H ${r.h} mg, R ${r.r} mg${r.bajoPeso ? '' : `, Z ${r.z} mg, E ${r.e} mg`}${r.renal ? ' (ajuste renal)' : ''}`
+    fragment: r => r.invalido ? 'valores no válidos' : `H ${r.h} mg, R ${r.r} mg${r.bajoPeso ? '' : `, Z ${r.z} mg, E ${r.e} mg`}${r.renal ? ' (ajuste renal)' : ''}`
   },
 
   {
@@ -144,7 +144,7 @@ export const calculators = [
       return s;
     },
     fragment: r => {
-      if (r.invalido) return 'valores no validos';
+      if (r.invalido) return 'valores no válidos';
       if (r.indeterminado) return 'IGRA indeterminado';
       const base = r.esIgra ? `IGRA ${r.positiva ? 'positivo' : 'negativo'}` : `${r.mm} mm frente a umbral de ${r.umbral}: ${r.positiva ? 'positiva' : 'negativa'}`;
       return base + (r.sintomas ? ' (con síntomas: descartar activa)' : '');
@@ -180,7 +180,7 @@ export const calculators = [
       if (r.suspender) {
         s += '<strong style="color:#8c3a34;">SUSPENDER los fármacos hepatotóxicos</strong> (isoniazida, rifampicina y pirazinamida). ';
         s += 'Se cumple el umbral: por encima de 3 veces con síntomas o ictericia, o por encima de 5 veces sin síntomas. ';
-        s += 'Mientras el paciente esta sin tratamiento, si la enfermedad es extensa o el paciente esta grave se puede mantener una pauta puente con fármacos NO hepatotóxicos (etambutol junto con una fluoroquinolona, y en algunos esquemas un aminoglucosido), decidida con la unidad de referencia. ';
+        s += 'Mientras el paciente esta sin tratamiento, si la enfermedad es extensa o el paciente esta grave se puede mantener una pauta puente con fármacos NO hepatotóxicos (etambutol junto con una fluoroquinolona, y en algunos esquemas un aminoglucósido), decidida con la unidad de referencia. ';
         s += 'Cuando las transaminasas bajen por debajo de 2 veces el limite y los síntomas desaparezcan, se REINTRODUCEN DE UNO EN UNO, con analítica de control entre uno y otro, para identificar al responsable. La pirazinamida es el más hepatotóxico y con frecuencia es la que no vuelve a la pauta.';
       } else {
         s += '<strong style="color:#3f6b52;">NO se cumple el umbral de suspensión.</strong> Se puede continuar el tratamiento con control analítico más estrecho y con instrucciones claras al paciente para que consulte de inmediato si aparecen náuseas, vómitos, dolor en hipocondrio derecho, orina oscura o ictericia. ';
@@ -193,7 +193,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Antes de atribuir el cuadro al tratamiento: descartar hepatitis virica aguda, otros fármacos hepatotóxicos, alcohol y obstrucción biliar.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.suspender ? 'suspender los hepatotóxicos' : 'continuar con control estrecho')
+    fragment: r => r.invalido ? 'valores no válidos' : (r.suspender ? 'suspender los hepatotóxicos' : 'continuar con control estrecho')
   },
 
   {
@@ -233,11 +233,11 @@ export const calculators = [
         s += `<strong style="color:#8c3a34;">NO se cumplen todavía los criterios.</strong> Falta: ${r.faltan.join('; ')}. Mantener el aislamiento respiratorio en habitación con presión negativa si se dispone, con mascarilla de protección respiratoria para el personal y mascarilla quirúrgica para el paciente cuando salga de la habitación.`;
       }
       if (r.resistencia) {
-        s += '<br><strong style="color:#8c3a34;">Con resistencia demostrada o sospechada los criterios son más estrictos</strong>: se exige la negativizacion del CULTIVO y no solo de la baciloscopia, y el aislamiento suele prolongarse semanas o meses. Una baciloscopia negativa con cultivo positivo sigue siendo un paciente potencialmente contagioso, y en la multirresistencia el coste de equivocarse es mucho mayor.';
+        s += '<br><strong style="color:#8c3a34;">Con resistencia demostrada o sospechada los criterios son más estrictos</strong>: se exige la negativización del CULTIVO y no solo de la baciloscopia, y el aislamiento suele prolongarse semanas o meses. Una baciloscopia negativa con cultivo positivo sigue siendo un paciente potencialmente contagioso, y en la multirresistencia el coste de equivocarse es mucho mayor.';
       }
-      s += '<br><span style="opacity:.75;">Y en paralelo, dos cosas que no dependen del aislamiento: la DECLARACION obligatoria del caso y el ESTUDIO DE CONTACTOS, que forman parte del tratamiento y no son un trámite administrativo.</span>';
+      s += '<br><span style="opacity:.75;">Y en paralelo, dos cosas que no dependen del aislamiento: la DECLARACIÓN obligatoria del caso y el ESTUDIO DE CONTACTOS, que forman parte del tratamiento y no son un trámite administrativo.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.puede ? 'puede retirarse el aislamiento' : `mantener el aislamiento (${r.faltan.length} criterio${r.faltan.length > 1 ? 's' : ''} sin cumplir)`)
+    fragment: r => r.invalido ? 'valores no válidos' : (r.puede ? 'puede retirarse el aislamiento' : `mantener el aislamiento (${r.faltan.length} criterio${r.faltan.length > 1 ? 's' : ''} sin cumplir)`)
   }
 ];

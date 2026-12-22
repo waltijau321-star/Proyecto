@@ -40,7 +40,7 @@ export const calculators = [
         { v: 'proximal', t: 'Proximal y simétrica: escaleras, silla, peinarse' },
         { v: 'distal', t: 'Distal: pie caído, torpeza de manos' },
         { v: 'asimetrica', t: 'Asimétrica o focal, con atrofia de un segmento' },
-        { v: 'fluctuante', t: 'Fluctuante a lo largo del dia, ocular o bulbar' }
+        { v: 'fluctuante', t: 'Fluctuante a lo largo del día, ocular o bulbar' }
       ] },
       { name: 'sensitivo', id: 'em-pd-s', type: 'select', label: 'Alteración sensitiva en la exploración', row: 'r1', options: [
         { v: 'no', t: 'Ausente' },
@@ -109,7 +109,7 @@ export const calculators = [
       if (r.top === 'musculo') s += 'Debilidad proximal y simétrica, reflejos conservados hasta fases avanzadas y sin alteración sensitiva. Toca pedir creatina cinasa, función tiroidea e iones, revisar la lista de fármacos y valorar electromiograma, autoanticuerpos de miositis y resonancia muscular.';
       else if (r.top === 'nervio') s += 'La ALTERACIÓN SENSITIVA junto con el patrón distal y la arreflexia es lo que más delata al nervio periférico. Toca estudio de conducción nerviosa y búsqueda de las causas frecuentes: diabetes, alcohol, déficit de vitamina B12, fármacos, disproteinemia y causas inflamatorias.';
       else if (r.top === 'motoneurona') s += 'Toca estudio neurofisiologico en varias regiones y resonancia cervical, que es obligada antes de plantear una enfermedad de motoneurona porque la mielopatía espondilotica imita el cuadro y se OPERA.';
-      else s += 'La fluctuación a lo largo del dia con predominio ocular y bulbar, reflejos normales, sin alteración sensitiva y con creatina cinasa normal orienta a la unión neuromuscular: miastenia gravis o síndrome de Lambert-Eaton. Toca anticuerpos y estimulación repetitiva.';
+      else s += 'La fluctuación a lo largo del día con predominio ocular y bulbar, reflejos normales, sin alteración sensitiva y con creatina cinasa normal orienta a la unión neuromuscular: miastenia gravis o síndrome de Lambert-Eaton. Toca anticuerpos y estimulación repetitiva.';
       if (r.empate) s += `<br><span style="opacity:.75;">Los datos introducidos no separan bien el ${r.nombre.toLowerCase()} del ${r.segundo.toLowerCase()}. Con un patrón mixto, lo que decide es el estudio neurofisiologico.</span>`;
       if (r.sinCk) s += '<br><span style="opacity:.75;">No se ha introducido la creatina cinasa, que es la primera prueba ante una debilidad proximal y una de las que más orienta.</span>';
       if (r.banderas.includes('ela')) s += '<br><strong style="color:#8c3a34;">Fasciculaciones con reflejos vivos y sin alteración sensitiva.</strong> Esa combinación de motoneurona inferior y superior en el mismo paciente no ocurre en ninguna otra enfermedad y es la firma de la esclerosis lateral amiotrófica. Antes de decirlo, resonancia cervical y estudio neurofisiologico en varias regiones.';
@@ -120,7 +120,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Esta herramienta ordena la sospecha inicial. NO sustituye al electromiograma, que es lo que separa de verdad miopatía, neuropatía y enfermedad de motoneurona.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `patrón de ${r.nombre.toLowerCase()}`
+    fragment: r => r.invalido ? 'valores no válidos' : `patrón de ${r.nombre.toLowerCase()}`
   },
 
   {
@@ -167,7 +167,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">La escala mide función, no biología: no sustituye a las medidas respiratorias ni al peso, que se registran en cada visita.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `ALSFRS-R ${r.total}/48${r.ritmo ? ', progresión ' + r.ritmo.toLowerCase() : ''}`
+    fragment: r => r.invalido ? 'valores no válidos' : `ALSFRS-R ${r.total}/48${r.ritmo ? ', progresión ' + r.ritmo.toLowerCase() : ''}`
   },
 
   {
@@ -216,7 +216,7 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: capacidad vital de 1 a 150%, presión nasal de 0 a 150 cmH2O y pérdida de peso de 0 a 80%.';
       let s = '';
       if (r.vni) {
-        s += `<strong style="color:#8c3a34;">Corresponde OFRECER ventilación no invasiva</strong>, por ${r.razones.join(', ')}. Prolonga la supervivencia y mejora la calidad de vida, y se ofrece ante SÍNTOMAS aunque los numeros todavía no lo exijan. `;
+        s += `<strong style="color:#8c3a34;">Corresponde OFRECER ventilación no invasiva</strong>, por ${r.razones.join(', ')}. Prolonga la supervivencia y mejora la calidad de vida, y se ofrece ante SÍNTOMAS aunque los números todavía no lo exijan. `;
       } else {
         s += `<span style="color:#3f6b52;">Por ahora no se cumplen criterios de ventilación no invasiva</span> con una capacidad vital forzada del ${r.cvf}% y sin síntomas nocturnos. Hay que repetir las medidas cada 2 o 3 meses y preguntar de forma activa por ortopnea, cefalea matutina y sueño no reparador, porque el paciente no siempre los refiere. `;
       }
@@ -233,7 +233,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Y hay dos cosas que no salen en ningún número: la atención en una unidad MULTIDISCIPLINAR, que es lo que más se asocia a mayor supervivencia, y la conversación sobre voluntades anticipadas, que se abre PRONTO y no cuando el paciente ya no puede comunicarse.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `${r.vni ? 'ofrecer ventilación' : 'sin criterios de ventilación'}, ventana de gastrostomía ${r.ventana}`
+    fragment: r => r.invalido ? 'valores no válidos' : `${r.vni ? 'ofrecer ventilación' : 'sin criterios de ventilación'}, ventana de gastrostomía ${r.ventana}`
   },
 
   {
@@ -306,6 +306,6 @@ export const calculators = [
       if (r.lsnPorDefecto) s += '<br><span style="opacity:.75;">Se ha usado 200 U/L como limite alto de normalidad. Cada laboratorio tiene el suyo y conviene introducirlo.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `${r.x.toFixed(1)}x el limite alto, ${r.rabdo ? 'rabdomiólisis con riesgo renal ' + r.riesgoRenal.toLowerCase() : 'sin criterios de rabdomiólisis'}`
+    fragment: r => r.invalido ? 'valores no válidos' : `${r.x.toFixed(1)}x el limite alto, ${r.rabdo ? 'rabdomiólisis con riesgo renal ' + r.riesgoRenal.toLowerCase() : 'sin criterios de rabdomiólisis'}`
   }
 ];

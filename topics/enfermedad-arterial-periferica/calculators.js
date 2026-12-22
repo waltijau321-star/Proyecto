@@ -59,7 +59,7 @@ export const calculators = [
       { name: 'w', id: 'eap-wifi-w', type: 'select', label: 'Herida (Wound)', options: [
         { value: '', label: 'Selecciona' },
         { value: '0', label: '0: sin úlcera ni gangrena (solo dolor isquémico de reposo)' },
-        { value: '1', label: '1: úlcera pequena y superficial, sin gangrena' },
+        { value: '1', label: '1: úlcera pequeña y superficial, sin gangrena' },
         { value: '2', label: '2: úlcera más profunda o gangrena limitada a los dedos' },
         { value: '3', label: '3: úlcera extensa o gangrena que afecta el antepie o el mediopie' }
       ] },
@@ -77,7 +77,7 @@ export const calculators = [
         { value: '2', label: '2: infección local más extensa (mayor de 2 cm) sin repercusión sistémica' },
         { value: '3', label: '3: respuesta inflamatoria sistémica (infección grave)' }
       ] },
-      { type: 'note', text: 'Ejes de la clasificación WIfI de la Society for Vascular Surgery (Mills, 2014). El estadio de riesgo de amputación a 1 ano (1 a 4) se obtiene de la matriz original; el valor que se muestra abajo es una lectura orientativa. Regla práctica: a mayor grado en cualquiera de los tres ejes, mayor riesgo de amputación y mayor beneficio esperado de la revascularización.' }
+      { type: 'note', text: 'Ejes de la clasificación WIfI de la Society for Vascular Surgery (Mills, 2014). El estadio de riesgo de amputación a 1 año (1 a 4) se obtiene de la matriz original; el valor que se muestra abajo es una lectura orientativa. Regla práctica: a mayor grado en cualquiera de los tres ejes, mayor riesgo de amputación y mayor beneficio esperado de la revascularización.' }
     ],
     compute(v) {
       if ([v.w, v.i, v.fi].some(x => x == null || x === '')) return null;
@@ -95,14 +95,14 @@ export const calculators = [
       const isq = r.i >= 1
         ? `La isquemia grado ${r.i} indica que la revascularización puede mejorar la cicatrización.`
         : 'La isquemia grado 0 es leve; prioriza el cuidado de la herida y el control de la infección.';
-      return `<strong>WIfI ${r.w}-${r.i}-${r.fi}</strong> (herida ${r.w}, isquemia ${r.i}, infección ${r.fi}). Riesgo de amputación a 1 ano orientativo: <strong>${r.riesgo}</strong>. ${isq} El estadio formal de 1 a 4 procede de la matriz de Mills (2014).`;
+      return `<strong>WIfI ${r.w}-${r.i}-${r.fi}</strong> (herida ${r.w}, isquemia ${r.i}, infección ${r.fi}). Riesgo de amputación a 1 año orientativo: <strong>${r.riesgo}</strong>. ${isq} El estadio formal de 1 a 4 procede de la matriz de Mills (2014).`;
     },
     fragment: r => `WIfI ${r.w}-${r.i}-${r.fi} (riesgo ${r.riesgo})`
   },
   {
     key: 'rutherford-iaa', title: 'Rutherford de la isquemia arterial aguda', accent: '#7a1f3d',
     subtitle: 'Categoría de viabilidad y conducta en la isquemia aguda de la extremidad',
-    incompleteMsg: 'Responde los 4 campos (sensibilidad, fuerza y las dos senales Doppler).',
+    incompleteMsg: 'Responde los 4 campos (sensibilidad, fuerza y las dos señales Doppler).',
     fields: [
       { name: 'sens', id: 'eap-riaa-sens', type: 'select', label: 'Pérdida sensitiva', options: [
         { value: '', label: 'Selecciona' },
@@ -117,12 +117,12 @@ export const calculators = [
         { value: '1', label: 'Leve o parcial' },
         { value: '2', label: 'Profunda: parálisis con rigidez' }
       ] },
-      { name: 'art', id: 'eap-riaa-art', type: 'select', label: 'Senal Doppler arterial (tobillo)', options: [
+      { name: 'art', id: 'eap-riaa-art', type: 'select', label: 'Señal Doppler arterial (tobillo)', options: [
         { value: '', label: 'Selecciona' },
         { value: 'si', label: 'Audible' },
         { value: 'no', label: 'Inaudible' }
       ] },
-      { name: 'ven', id: 'eap-riaa-ven', type: 'select', label: 'Senal Doppler venosa', options: [
+      { name: 'ven', id: 'eap-riaa-ven', type: 'select', label: 'Señal Doppler venosa', options: [
         { value: '', label: 'Selecciona' },
         { value: 'si', label: 'Audible' },
         { value: 'no', label: 'Inaudible' }
@@ -143,8 +143,8 @@ export const calculators = [
       const M = {
         'I': ['I: viable', 'No hay amenaza inmediata. Anticoagular con heparina, completar la imagen y revascularizar de forma programada-urgente.'],
         'IIa': ['IIa: marginalmente amenazada', 'Salvable si se trata pronto. Heparina y revascularización sin demora: trombólisis dirigida por catéter o trombectomía según la anatomía y el tiempo de evolución.'],
-        'IIb': ['IIb: inmediatamente amenazada', 'Salvable solo con revascularización inmediata. Heparina y quirófano sin retrasarse por la imagen (embolectomia con Fogarty, tromboendarterectomia o bypass). Anticipar el síndrome de reperfusión y valorar fasciotomia.'],
-        'III': ['III: irreversible', 'Pérdida tisular mayor o dano nervioso permanente inevitables. Amputación primaria: revascularizar puede ser mortal por el síndrome de reperfusión.']
+        'IIb': ['IIb: inmediatamente amenazada', 'Salvable solo con revascularización inmediata. Heparina y quirófano sin retrasarse por la imagen (embolectomía con Fogarty, tromboendarterectomia o bypass). Anticipar el síndrome de reperfusión y valorar fasciotomia.'],
+        'III': ['III: irreversible', 'Pérdida tisular mayor o daño nervioso permanente inevitables. Amputación primaria: revascularizar puede ser mortal por el síndrome de reperfusión.']
       };
       const [t, txt] = M[r.cat];
       return `<strong>Categoría ${t}</strong>. ${txt}`;

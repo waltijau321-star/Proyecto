@@ -143,9 +143,9 @@ export const calculators = [
         { value: '', label: 'Elegir...' },
         { value: 'vih', label: 'Infección por VIH' },
         { value: 'trasplante', label: 'Receptor de trasplante de órgano sólido' },
-        { value: 'mayor', label: 'Persona de edad media o avanzada, sin inmunodepresion conocida' },
+        { value: 'mayor', label: 'Persona de edad media o avanzada, sin inmunodepresión conocida' },
         { value: 'africa', label: 'Procedente del África subsahariana, sin VIH' },
-        { value: 'hsh', label: 'Hombre que tiene sexo con hombres, sin VIH ni inmunodepresion' }
+        { value: 'hsh', label: 'Hombre que tiene sexo con hombres, sin VIH ni inmunodepresión' }
       ] },
       { name: 'esNino', id: 'cc-ks-nino', type: 'checkbox', label: 'Es un niño' },
       { name: 'biopsiado', id: 'cc-ks-bx', type: 'checkbox', label: 'Ya hay confirmación por biopsia' },
@@ -178,8 +178,8 @@ export const calculators = [
       if (!v.biopsiado) avisos.push('BIOPSIAR antes de tratar: el diagnóstico visual aislado tuvo un valor predictivo positivo de solo el 80%, y el error que más importa es confundirlo con una angiomatosis bacilar, que se cura con antibiótico.');
       avisos.push('Mirar la CAVIDAD ORAL: es con frecuencia la primera localización del Kaposi asociado al sida y la que el paciente no se ve.');
       if (!v.sintomasViscerales) avisos.push('NO pedir TC, broncoscopia ni endoscopia sin síntomas que las sugieran: solo el 15% de 469 pacientes tenia lesiones viscerales al diagnóstico, y es raro que las haya sin lesiones visibles en piel o mucosas.');
-      else avisos.push('Hay síntomas respiratorios o digestivos: ahi si procede estudiar el territorio correspondiente, porque es la situación que justifica la endoscopia o la imagen.');
-      if (c === 'vih' && v.artReciente) avisos.push('ATENCIÓN a las 12 primeras semanas de antirretroviral: es la ventana del síndrome inflamatorio de reconstitución inmunitaria, en el que el Kaposi empeora o se desenmascara a la vez que la inmunidad se recupera. Su frecuencia va de menos del 10% a casi el 40% según la definición. Empeorar ahi NO significa que el tratamiento haya fracasado.');
+      else avisos.push('Hay síntomas respiratorios o digestivos: ahí si procede estudiar el territorio correspondiente, porque es la situación que justifica la endoscopia o la imagen.');
+      if (c === 'vih' && v.artReciente) avisos.push('ATENCIÓN a las 12 primeras semanas de antirretroviral: es la ventana del síndrome inflamatorio de reconstitución inmunitaria, en el que el Kaposi empeora o se desenmascara a la vez que la inmunidad se recupera. Su frecuencia va de menos del 10% a casi el 40% según la definición. Empeorar ahí NO significa que el tratamiento haya fracasado.');
       if (v.avanzado) avisos.push('En enfermedad avanzada, la quimioterapia más habitual es la doxorubicina liposomal pegilada o el paclitaxel, aunque rara vez es curativa.');
       if (c === 'vih') avisos.push('Clasificar con el ACTG TIS: tumor, estado inmunitario y enfermedad sistémica. Es la única estadificación con uso extendido, y solo para esta forma.');
       return { forma, primero, detalle, avisos, contexto: c };

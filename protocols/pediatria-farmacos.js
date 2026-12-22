@@ -182,7 +182,7 @@ export const indicaciones = [
     contexto: 'Urgencia de vía aérea. El antibiótico es solo una parte: la prioridad es la vía aérea y el manejo no se decide en una tabla de dosis.' },
 
   { id: 'edema-via-aerea-extubacion', area: 'respiratorio', nombre: 'Edema de vía aérea y extubación',
-    alias: ['extubacion', 'estridor posextubacion', 'edema laringeo'],
+    alias: ['extubacion', 'estridor posextubacion', 'edema laríngeo'],
     contexto: 'Prevención y tratamiento del edema de vía aérea alrededor de la extubación programada. No incluye al recién nacido: ni NeoFax ni el Harriet Lane dan una dosis neonatal de dexametasona para esto.' },
 
   { id: 'infeccion-piel-tejidos-blandos', area: 'piel', nombre: 'Infecciones de piel y tejidos blandos',
@@ -215,7 +215,7 @@ export const indicaciones = [
     contexto: 'Tratamiento empírico del recién nacido con sospecha de sepsis de inicio precoz. NeoFax indica combinar ampicilina con gentamicina, y prefiere cefotaxima, ceftazidima o cefepima cuando hay sospecha de meningitis.' },
 
   { id: 'lactante-febril-sin-foco', area: 'neonatal', nombre: 'Lactante febril de buen aspecto',
-    alias: ['fiebre sin foco', 'febril', 'menor de 28 dias'],
+    alias: ['fiebre sin foco', 'febril', 'menor de 28 días'],
     contexto: 'Tratamiento empírico del lactante febril de buen aspecto en el primer mes de vida, donde el esquema cambia por semanas de vida. Quién necesita ingreso y punción lumbar no se decide aquí.' },
 
   { id: 'oftalmia-neonatal', area: 'neonatal', nombre: 'Oftalmía neonatal',
@@ -279,7 +279,7 @@ export const indicaciones = [
     contexto: 'Amebiasis intestinal o hepática por Entamoeba histolytica. Después del tratamiento hace falta un amebicida luminal, que no está en esta lista.' },
 
   { id: 'colitis-c-difficile', area: 'digestivo', nombre: 'Colitis por Clostridioides difficile',
-    alias: ['C difficile', 'colitis pseudomembranosa', 'diarrea por antibiotico'],
+    alias: ['C difficile', 'colitis pseudomembranosa', 'diarrea por antibiótico'],
     contexto: 'Colitis por Clostridioides difficile. Lo primero es suspender el antibiótico que la desencadenó cuando sea posible; el tratamiento de esta lista se da por vía oral porque actúa en la luz del colon.' },
 
   { id: 'estado-epileptico', area: 'neurologia', nombre: 'Estado epiléptico refractario',
@@ -307,7 +307,7 @@ export const indicaciones = [
     contexto: 'Bradicardia o asistolia con compromiso hemodinámico durante la reanimación, incluida la del recién nacido. La dosis va aquí para no tener que buscarla, pero la secuencia de reanimación no se sigue desde una tabla de dosis.' },
 
   { id: 'anafilaxia', area: 'urgencias', nombre: 'Anafilaxia y reacción de hipersensibilidad grave',
-    alias: ['alergia', 'choque anafilactico', 'adrenalina', 'urticaria grave'],
+    alias: ['alergia', 'choque anafiláctico', 'adrenalina', 'urticaria grave'],
     contexto: 'Reacción alérgica sistémica grave. La adrenalina intramuscular en la cara anterolateral del muslo es el tratamiento, y no hay dosis que sustituya a administrarla pronto.' },
 
   { id: 'artritis-idiopatica-juvenil', area: 'reumatologia', nombre: 'Artritis idiopática juvenil',
@@ -742,7 +742,7 @@ export const farmacos = [
     id: 'amoxicilina-clavulanato',
     grupo: 'betalactamicos',
     farmaco: 'Amoxicilina con ácido clavulánico',
-    alias: ['amoxiclav', 'Augmentin', 'clavulanato', 'amoxicilina clavulanico'],
+    alias: ['amoxiclav', 'Augmentin', 'clavulanato', 'amoxicilina clavulánico'],
     resumen: 'Amoxicilina con inhibidor de betalactamasas: otitis o sinusitis con fracaso previo.',
     presentaciones: [
       { id: 'susp-600', etiqueta: 'suspensión 600 mg de amoxicilina/5 mL', mg: 600, mL: 5 },

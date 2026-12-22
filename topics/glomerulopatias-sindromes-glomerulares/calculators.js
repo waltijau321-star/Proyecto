@@ -53,7 +53,7 @@ export const calculators = [
         detalle = 'Una caída del filtrado del ' + caida + '% en ' + meses + ' meses cumple la definición: 50% o más en 3 meses o menos. Antes de aceptarla hay que excluir las otras causas de ese cuadro (vasculitis asociada a ANCA, enfermedad anti-membrana basal) y las REVERSIBLES: toxicidad por fármacos y causas pre y posrenales.';
         pasos = [
           'Excluir hoy lo reversible: fármacos, depleción de volumen, obstrucción',
-          'Pedir ANCA y anticuerpos anti-membrana basal glomerular el mismo dia',
+          'Pedir ANCA y anticuerpos anti-membrana basal glomerular el mismo día',
           'Biopsia renal, que aquí es ESENCIAL y no opcional',
           'El diagnóstico de enfermedad anti-MBG debe hacerse SIN DEMORA ante toda sospecha de rápidamente progresiva',
           'Buscar hemorragia alveolar: puede presentarse como síndrome pulmón-riñón'
@@ -78,7 +78,7 @@ export const calculators = [
         color = C_ROJO;
         detalle = 'El filtro se inflama. ' + (sed === 'cilindros'
           ? 'Los cilindros hemáticos y los acantocitos por encima del 5% indican habitualmente enfermedad glomerular inflamatoria.'
-          : 'Los hematies dismorficos apuntan al glomerulo; en la glomerulonefritis lo son en el 50 al 80% de los casos.');
+          : 'Los hematies dismorficos apuntan al glomérulo; en la glomerulonefritis lo son en el 50 al 80% de los casos.');
         pasos = [
           'Pedir ANCA, anti-membrana basal y estudio de lupus según el contexto',
           'Vigilar la velocidad de caída del filtrado: si llega al 50% en 3 meses, cambia de categoría',
@@ -92,7 +92,7 @@ export const calculators = [
         detalle = 'Proteinuria de ' + pu + ' g/d pero albúmina de ' + alb + ' g/dl: falta la HIPOALBUMINEMIA, de modo que no es un síndrome nefrótico. La guía señala este escenario expresamente y lo asocia sobre todo a la glomeruloesclerosis focal y segmentaria SECUNDARIA y a la nefropatía IgA.';
         pasos = [
           'No tratarlo como un síndrome nefrótico: el pronóstico y la conducta son distintos',
-          'Comprobar con que método se midio la albúmina: el verde de bromocresol lee unos 5,5 g/l por encima',
+          'Comprobar con que método se midió la albúmina: el verde de bromocresol lee unos 5,5 g/l por encima',
           'Buscar causas de forma secundaria antes de pensar en inmunosupresión',
           'Soporte y objetivo de proteinuria igualmente'
         ];
@@ -143,7 +143,7 @@ export const calculators = [
       { name: 'otros', id: 'gl-mh-ot', type: 'checkbox', label: 'Otros factores de riesgo de carcinoma urotelial', row: true },
       { name: 'repetido', id: 'gl-mh-re', type: 'checkbox', label: 'Es un análisis REPETIDO en paciente de bajo riesgo que no se había estudiado' },
       { name: 'renal', id: 'gl-mh-rn', type: 'checkbox', label: 'Hay datos de enfermedad renal médica: proteinuria, dismorficos, cilindros o insuficiencia renal', row: true },
-      { type: 'note', text: 'Reproduce la tabla publicada. La definición de microhematuria es más de 3 hematies por campo en microscopia, nunca una tira reactiva positiva.' }
+      { type: 'note', text: 'Reproduce la tabla publicada. La definición de microhematuria es más de 3 hematies por campo en microscopía, nunca una tira reactiva positiva.' }
     ],
     compute(v) {
       const num = x => (x === null || x === undefined || x === '' || isNaN(x)) ? null : Number(x);
@@ -197,7 +197,7 @@ export const calculators = [
       if (r.noEsMH) {
         let s = `<strong style="color:${C_VERDE};font-size:14.5px;">Con ${r.he} hematies por campo no se cumple la definición de microhematuria.</strong>`;
         s += '<br><span style="opacity:.95;">La guía define microhematuria como MÁS de 3 hematies por campo de gran aumento en el examen microscópico de una muestra única y bien recogida. Por debajo de esa cifra no procede la estratificación de riesgo urológico.</span>';
-        if (r.renal) s += `<br><br><span style="color:${C_AZUL};">Has marcado datos de enfermedad renal médica. Esos hallazgos se estudian por su cuenta aunque no haya microhematuria: la proteinuria, los hematies dismorficos y los cilindros celulares apuntan al glomerulo.</span>`;
+        if (r.renal) s += `<br><br><span style="color:${C_AZUL};">Has marcado datos de enfermedad renal médica. Esos hallazgos se estudian por su cuenta aunque no haya microhematuria: la proteinuria, los hematies dismorficos y los cilindros celulares apuntan al glomérulo.</span>`;
         return s;
       }
       let s = `<strong style="color:${r.color};font-size:14.5px;">Riesgo ${r.nivel} de neoplasia genitourinaria.</strong>`;
@@ -245,7 +245,7 @@ export const calculators = [
         corregido = Math.round(val / 0.8 * 100) / 100;
         nota = 'La primera orina de la mañana equivale a una recogida nocturna y tiende a SUBESTIMAR la excreción de 24 horas en torno a un 20% por el efecto del decúbito. Corrigiendo ese sesgo, ' + val + ' equivale aproximadamente a ' + corregido + ' g/d. El efecto es menor si la proteinuria es de rango nefrótico.';
       } else if (v.metodo === 'aislada') {
-        nota = 'El cociente en muestra AISLADA al azar esta desaconsejado en glomerulopatía, porque tanto la proteína como la creatinina varian a lo largo del dia. Solo es interpretable si se recoge siempre a la misma hora y en condiciones comparables de actividad, con el paciente estable. El valor de abajo se da tal cual, sin corregir, porque el sesgo no tiene una dirección fija.';
+        nota = 'El cociente en muestra AISLADA al azar esta desaconsejado en glomerulopatía, porque tanto la proteína como la creatinina varían a lo largo del día. Solo es interpretable si se recoge siempre a la misma hora y en condiciones comparables de actividad, con el paciente estable. El valor de abajo se da tal cual, sin corregir, porque el sesgo no tiene una dirección fija.';
       } else if (v.metodo === 'intencionada') {
         nota = 'Es el compromiso que propone la guía cuando no se puede completar una recogida de 24 horas: medir el cociente proteína-creatinina en una aliquota de una recogida intencionada de 12 a 24 horas.';
       } else {

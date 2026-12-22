@@ -39,7 +39,7 @@ export const calculators = [
       } else if (r.soloPiel) {
         s = '<strong>No se cumplen criterios: afectación cutánea aislada.</strong> La urticaria aislada tras un alérgeno puede responder a antihistamínicos, pero vigila la aparición de otros dominios.';
       } else {
-        s = '<strong>No se cumplen los criterios con estos datos.</strong> Reevalua: la anafilaxia evoluciona en minutos.';
+        s = '<strong>No se cumplen los criterios con estos datos.</strong> Reevalúa: la anafilaxia evoluciona en minutos.';
       }
       if (!r.probable && r.sinAgudo && r.dominios >= 2) {
         s += '<br><span style="opacity:.85;">El criterio 1 exige un inicio agudo, en minutos u horas.</span>';

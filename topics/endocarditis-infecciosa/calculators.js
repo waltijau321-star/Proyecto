@@ -259,7 +259,7 @@ export const calculators = [
       { type: 'note', text: 'Contraindicaciones del OPAT (III C): márcalas si están presentes.' },
       { name: 'cirrosis', id: 'ei-po-ci', type: 'checkbox', label: 'Cirrosis Child-Pugh B o C' },
       { name: 'emboliaSnc', id: 'ei-po-es', type: 'checkbox', label: 'Embolia grave del sistema nervioso central', row: true },
-      { name: 'abscesoGrande', id: 'ei-po-ag', type: 'checkbox', label: 'Absceso extracardiaco grande no tratado, complicación valvular u otra situación grave que requiera cirugía' },
+      { name: 'abscesoGrande', id: 'ei-po-ag', type: 'checkbox', label: 'Absceso extracardíaco grande no tratado, complicación valvular u otra situación grave que requiera cirugía' },
       { name: 'udi', id: 'ei-po-ud', type: 'checkbox', label: 'Endocarditis relacionada con el uso de drogas inyectadas', row: true },
       { name: 'postqx', id: 'ei-po-pq', type: 'checkbox', label: 'Complicaciones postquirúrgicas graves' }
     ],
@@ -281,13 +281,13 @@ export const calculators = [
       if (germen === 'dificil') contra.push('microorganismo muy difícil de tratar');
       if (v.cirrosis) contra.push('cirrosis Child-Pugh B o C');
       if (v.emboliaSnc) contra.push('embolia grave del sistema nervioso central');
-      if (v.abscesoGrande) contra.push('absceso extracardiaco grande no tratado o situación que requiere cirugía');
+      if (v.abscesoGrande) contra.push('absceso extracardíaco grande no tratado o situación que requiere cirugía');
       if (v.udi) contra.push('endocarditis del usuario de drogas inyectadas');
       if (v.postqx) contra.push('complicaciones postquirúrgicas graves');
 
       let veredicto;
       if (contra.length) veredicto = 'contraindicado';
-      else if (faltan.length) veredicto = 'todavia no';
+      else if (faltan.length) veredicto = 'todavía no';
       else veredicto = 'puede';
       return { veredicto, faltan, contra, germen };
     },

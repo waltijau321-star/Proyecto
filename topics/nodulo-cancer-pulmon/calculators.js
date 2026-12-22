@@ -35,7 +35,7 @@ export const calculators = [
       ] },
       { name: 'densidad', id: 'ncp-fl-den', type: 'select', label: 'Densidad del nódulo', row: 'r1', options: [
         { v: 'solido', t: 'Solido' },
-        { v: 'parcial', t: 'Parcialmente sólido (subsolido con nucleo)' },
+        { v: 'parcial', t: 'Parcialmente sólido (subsolido con núcleo)' },
         { v: 'vidrio', t: 'Vidrio deslustrado puro' }
       ] },
       { name: 'numero', id: 'ncp-fl-num', type: 'select', label: 'Número de nódulos', row: 'r1', options: [
@@ -76,7 +76,7 @@ export const calculators = [
           matiz = 'La franja de 6 a 8 mm es de vigilancia: ni se ignora ni se biopsia de entrada.';
         } else {
           plan = multiple
-            ? 'Tomografía a los 3 a 6 meses y después a los 18 a 24 meses, guiandose por el nódulo más sospechoso.'
+            ? 'Tomografía a los 3 a 6 meses y después a los 18 a 24 meses, guiándose por el nódulo más sospechoso.'
             : 'Tomografía a los 3 meses, tomografía por emision de positrones o TOMA DE MUESTRA, según la probabilidad de malignidad.';
           matiz = 'Por encima de 8 mm ya no basta con vigilar: hay que estimar la probabilidad y actuar en consecuencia.';
         }
@@ -117,7 +117,7 @@ export const calculators = [
         return `<strong style="color:#8c3a34;">Este paciente queda FUERA del ambito de las guías de Fleischner</strong>: ${causas[r.fueraAmbito]}. Aplicarlas aquí puede retrasar un diagnóstico. El manejo se decide por el contexto clínico, no por esta tabla.`;
       }
       if (r.previos === 'estable') {
-        return `<strong style="color:#3f6b52;">Estabilidad documentada.</strong> Un nódulo ${r.densidad === 'solido' ? 'sólido estable 2 años' : 'subsolido estable 5 años'} se considera benigno y NO necesita más seguimiento. Este es el gesto que más casos resuelve, y por eso se hace antes que cualquier tabla: buscar imagenes antiguas, incluidas las de otros centros y las de tomografías abdominales que incluyan las bases pulmonares.`;
+        return `<strong style="color:#3f6b52;">Estabilidad documentada.</strong> Un nódulo ${r.densidad === 'solido' ? 'sólido estable 2 años' : 'subsolido estable 5 años'} se considera benigno y NO necesita más seguimiento. Este es el gesto que más casos resuelve, y por eso se hace antes que cualquier tabla: buscar imágenes antiguas, incluidas las de otros centros y las de tomografías abdominales que incluyan las bases pulmonares.`;
       }
       if (r.masa) {
         return `<strong style="color:#8c3a34;">${r.tam} mm es una MASA, no un nódulo.</strong> Por encima de 30 mm no hay periodo de observación ni algoritmo de vigilancia: se estudia como un cáncer hasta que se demuestre lo contrario, con tomografía por emision de positrones y toma de muestra.`;
@@ -130,7 +130,7 @@ export const calculators = [
       s += ' Sea cual sea el plan, dejalo REGISTRADO y con cita cerrada: el nódulo perdido en el seguimiento es uno de los fallos de sistema más frecuentes y más evitables.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.fueraAmbito ? 'fuera del ambito de Fleischner' : (r.previos === 'estable' ? 'estable: sin más seguimiento' : (r.masa ? 'masa: estudiar como cáncer' : `nódulo de ${r.tam} mm`)))
+    fragment: r => r.invalido ? 'valores no válidos' : (r.fueraAmbito ? 'fuera del ambito de Fleischner' : (r.previos === 'estable' ? 'estable: sin más seguimiento' : (r.masa ? 'masa: estudiar como cáncer' : `nódulo de ${r.tam} mm`)))
   },
 
   {
@@ -208,7 +208,7 @@ export const calculators = [
       if (r.densidad === 'vidrio' && r.tam >= 6) s += '<br>En el vidrio deslustrado puro, más que la probabilidad global importa vigilar la <strong>aparición de un componente sólido</strong>, que es lo que traduce invasión.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.benigno ? 'signo de benignidad' : (r.estableSolido ? 'estable: se considera benigno' : `${r.p} puntos, probabilidad ${r.banda.toLowerCase()}`))
+    fragment: r => r.invalido ? 'valores no válidos' : (r.benigno ? 'signo de benignidad' : (r.estableSolido ? 'estable: se considera benigno' : `${r.p} puntos, probabilidad ${r.banda.toLowerCase()}`))
   },
 
   {
@@ -257,7 +257,7 @@ export const calculators = [
       s += 'Y en cada visita del programa se ofrece <strong>deshabituacion tabaquica</strong>, cuyo beneficio se suma al del cribado y no lo sustituye. El cribado se interrumpe al cumplir 15 años sin fumar o cuando aparece una condición que impida un tratamiento curativo.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.faltaAnos ? 'faltan años desde el abandono' : (r.cumple ? (r.limita ? 'cumple criterios pero no procede cribar' : 'candidato a cribado anual') : 'no candidato a cribado'))
+    fragment: r => r.invalido ? 'valores no válidos' : (r.faltaAnos ? 'faltan años desde el abandono' : (r.cumple ? (r.limita ? 'cumple criterios pero no procede cribar' : 'candidato a cribado anual') : 'no candidato a cribado'))
   },
 
   {
@@ -298,13 +298,13 @@ export const calculators = [
       }
       if (r.vo2 != null) {
         s += '<br>';
-        if (r.vo2 > 20) s += `<strong style="color:#3f6b52;">Consumo máximo de oxígeno de ${r.vo2} mL/kg/min</strong>, por encima de 20: tolera la resección prevista, incluida la neumonectomia.`;
+        if (r.vo2 > 20) s += `<strong style="color:#3f6b52;">Consumo máximo de oxígeno de ${r.vo2} mL/kg/min</strong>, por encima de 20: tolera la resección prevista, incluida la neumonectomía.`;
         else if (r.vo2 >= 10) s += `<strong style="color:#8a6a1f;">Consumo máximo de oxígeno de ${r.vo2} mL/kg/min</strong>, en zona intermedia: la decisión se individualiza según la extensión de la resección, los valores predichos posoperatorios y la comorbilidad, y se toma en comite.`;
         else s += `<strong style="color:#8c3a34;">Consumo máximo de oxígeno de ${r.vo2} mL/kg/min</strong>, por debajo de 10: riesgo muy alto de mortalidad perioperatoria. La resección mayor esta desaconsejada y hay que ofrecer alternativas no quirúrgicas.`;
       }
-      s += '<br><span style="opacity:.75;">Los valores predichos posoperatorios estiman la función, no el estado funcional global ni la voluntad del paciente. Alguien con numeros aceptables pero encamado o desnutrido sigue siendo de riesgo alto.</span>';
+      s += '<br><span style="opacity:.75;">Los valores predichos posoperatorios estiman la función, no el estado funcional global ni la voluntad del paciente. Alguien con números aceptables pero encamado o desnutrido sigue siendo de riesgo alto.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `FEV1 ${r.ppoFev1.toFixed(0)}% y DLCO ${r.ppoDlco.toFixed(0)}% predichos, riesgo ${r.riesgo.toLowerCase()}`
+    fragment: r => r.invalido ? 'valores no válidos' : `FEV1 ${r.ppoFev1.toFixed(0)}% y DLCO ${r.ppoDlco.toFixed(0)}% predichos, riesgo ${r.riesgo.toLowerCase()}`
   }
 ];

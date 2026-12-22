@@ -69,7 +69,7 @@ export const calculators = [
       s += ' <strong>Recordatorio:</strong> toda toracocentesis se hace guiada por ecografía, y las biopsias pleurales a ciegas no deben realizarse.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : r.rescatable ? 'exudado por Light, reclasificado como trasudado por el gradiente' : (r.exudado ? 'exudado' : 'trasudado')
+    fragment: r => r.invalido ? 'valores no válidos' : r.rescatable ? 'exudado por Light, reclasificado como trasudado por el gradiente' : (r.exudado ? 'exudado' : 'trasudado')
   },
   {
     key: 'derrame-paraneumonico', title: 'Derrame paraneumonico: estadio y drenaje', accent: '#8c3a34',
@@ -87,7 +87,7 @@ export const calculators = [
       { name: 'tamano', id: 'pp-dp-tam', type: 'number', step: '1', required: false, label: 'Separación pleural máxima en la ecografía (mm, opcional)', placeholder: 'ej. 25', row: 'r2' },
       { name: 'germen', id: 'pp-dp-ger', type: 'checkbox', label: 'Tinción de Gram o cultivo positivos en el líquido' },
       { name: 'tabiques', id: 'pp-dp-tab', type: 'checkbox', label: 'Tabiques o loculaciones en la ecografía' },
-      { type: 'note', text: 'El pH es la variable que más decide y la que peor se maneja: se recoge en JERINGA DE GASOMETRÍA, sin burbujas de aire (que lo elevan falsamente) y sin anestésico local dentro de la muestra (que lo baja), y se procesa pronto. En el pus franco no se mide, porque estropea el gasometro y no cambia la conducta: el pus se drena. Un pH mayor de 7.2 pero menor de 7.4 es zona intermedia y se decide con la clínica, el tamaño y la presencia de tabiques.' }
+      { type: 'note', text: 'El pH es la variable que más decide y la que peor se maneja: se recoge en JERINGA DE GASOMETRÍA, sin burbujas de aire (que lo elevan falsamente) y sin anestésico local dentro de la muestra (que lo baja), y se procesa pronto. En el pus franco no se mide, porque estropea el gasómetro y no cambia la conducta: el pus se drena. Un pH mayor de 7.2 pero menor de 7.4 es zona intermedia y se decide con la clínica, el tamaño y la presencia de tabiques.' }
     ],
     compute(v) {
       if (!v.aspecto) return null;
@@ -117,7 +117,7 @@ export const calculators = [
       if (r.drenar) {
         s += `Criterios de drenaje presentes: ${r.razones.join('; ')}. `;
         s += '<strong style="color:#8c3a34;">Colocar tubo de drenaje guiado por ecografía.</strong> Un calibre fino de 10 a 14 French es tan eficaz como uno grueso y mucho menos doloroso. El antibiótico solo no resuelve un derrame complicado ni un empiema, por muchos días que se prolongue. Antibiótico prolongado con cobertura anaerobia, ajustado a los cultivos. ';
-        s += 'Si el drenaje cesa y queda colección residual: <strong>activador tisular del plasminógeno 10 mg más DNasa 5 mg, dos veces al dia durante 3 días</strong>; los dos juntos, porque por separado no funcionan, y nunca estreptoquinasa. Sin respuesta a los 5 a 7 días, con sepsis persistente o con pulmón atrapado: cirugía toracoscopica con desbridamiento y decorticación.';
+        s += 'Si el drenaje cesa y queda colección residual: <strong>activador tisular del plasminógeno 10 mg más DNasa 5 mg, dos veces al día durante 3 días</strong>; los dos juntos, porque por separado no funcionan, y nunca estreptoquinasa. Sin respuesta a los 5 a 7 días, con sepsis persistente o con pulmón atrapado: cirugía toracoscopica con desbridamiento y decorticación.';
       } else if (r.intermedio) {
         s += `Con un pH de ${r.ph}, por encima de 7.2 pero por debajo de 7.4, el derrame queda en ZONA INTERMEDIA: no hay criterio automático de drenaje y la decisión se individualiza con la evolución clínica, el tamaño del derrame y la presencia de tabiques. `;
         s += 'Mantener el antibiótico, repetir la ecografía y no perder de vista al paciente: si no mejora en 24 a 48 horas, repuncionar y drenar.';
@@ -129,7 +129,7 @@ export const calculators = [
       s += ' Calcular además la escala RAPID para estratificar el riesgo de mala evolución.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `${r.estadio}: ${r.drenar ? 'drenar' : (r.intermedio ? 'zona intermedia' : 'antibiótico solo')}`
+    fragment: r => r.invalido ? 'valores no válidos' : `${r.estadio}: ${r.drenar ? 'drenar' : (r.intermedio ? 'zona intermedia' : 'antibiótico solo')}`
   },
   {
     key: 'rapid', title: 'Escala RAPID (infección pleural)', accent: '#6b4a2e',
@@ -176,7 +176,7 @@ export const calculators = [
       s += ' La escala estratifica el riesgo, no sustituye a la decisión clínica: el drenaje se decide por el análisis del líquido y la cirugía por la respuesta al tratamiento.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `RAPID ${r.total}: riesgo ${r.riesgo}`
+    fragment: r => r.invalido ? 'valores no válidos' : `RAPID ${r.total}: riesgo ${r.riesgo}`
   },
   {
     key: 'neumotorax-manejo', title: 'Manejo del neumotórax (guía BTS 2023)', accent: '#3d5a73',
@@ -230,20 +230,20 @@ export const calculators = [
         s += '<strong style="color:#8c3a34;">El neumotórax a tensión es un diagnóstico CLÍNICO y no espera a la radiografía.</strong> Descompresión inmediata con aguja y, en el adulto, en el 4.o o 5.o espacio intercostal de la línea axilar media, donde la pared es más fina que en el 2.o espacio de la línea medioclavicular. Después, tubo de drenaje y confirmación radiológica. ';
       } else if (r.altoRiesgo.length) {
         s += `Características de alto riesgo presentes: ${r.altoRiesgo.join('; ')}. Con cualquiera de ellas se coloca tubo de drenaje e ingresa el paciente. `;
-        if (r.tipo === 'secundario') s += 'El neumotórax secundario se tolera mucho peor por la escasa reserva pulmonar y tiene mayor mortalidad: prácticamente siempre requiere drenaje e ingreso, aunque sea pequeno. ';
+        if (r.tipo === 'secundario') s += 'El neumotórax secundario se tolera mucho peor por la escasa reserva pulmonar y tiene mayor mortalidad: prácticamente siempre requiere drenaje e ingreso, aunque sea pequeño. ';
       } else if (r.tipo === 'traumatico') {
         s += 'El neumotórax traumático o iatrogénico se drena, sobre todo si el paciente va a recibir ventilación con presión positiva o va a ser trasladado, porque puede evolucionar a tensión con rapidez. ';
       } else if (r.conducta === 'MANEJO CONSERVADOR') {
         s += '<strong style="color:#3f6b52;">Sin características de alto riesgo y poco sintomático: se puede manejar de forma conservadora con independencia del TAMAÑO.</strong> Observación, analgesia y control clínico y radiológico, con instrucciones escritas de cuando volver a consultar. Es el cambio principal de la guía de 2023 respecto al viejo umbral de 2 cm. ';
       } else {
-        s += 'Sin características de alto riesgo pero sintomático: <strong>dispositivo ambulatorio</strong> con valvula unidireccional donde haya experiencia y seguimiento, que acorta el ingreso, o bien aspiración con aguja o drenaje si no procede. Comentar las opciones con el paciente y priorizar la menos invasiva. ';
+        s += 'Sin características de alto riesgo pero sintomático: <strong>dispositivo ambulatorio</strong> con válvula unidireccional donde haya experiencia y seguimiento, que acorta el ingreso, o bien aspiración con aguja o drenaje si no procede. Comentar las opciones con el paciente y priorizar la menos invasiva. ';
       }
       if (r.cirugia) {
         const motivos = [];
         if (r.segundoIpsi) motivos.push('segundo episodio ipsilateral o primero contralateral');
         if (r.profesion) motivos.push('profesion de riesgo');
         if (r.tension) motivos.push('neumotórax a tensión de inicio');
-        s += `<strong>Valorar cirugía de prevención de recurrencias</strong> (${motivos.join('; ')}): toracoscopia con pleurodesis quirúrgica y bullectomia, o toracotomia cuando se busca la tasa de recurrencia más baja posible. `;
+        s += `<strong>Valorar cirugía de prevención de recurrencias</strong> (${motivos.join('; ')}): toracoscopia con pleurodesis quirúrgica y bullectomia, o toracotomía cuando se busca la tasa de recurrencia más baja posible. `;
       }
       s += '<strong>Al alta, siempre</strong>: abandono del tabaco, que reduce de forma marcada la recurrencia; NO volar hasta la resolución completa comprobada; y buceo contraindicado de por vida salvo cirugía definitiva bilateral.';
       return s;

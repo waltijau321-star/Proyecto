@@ -159,7 +159,7 @@ export const calculators = [
       ] },
       { name: 'plq', id: 'do-sf-pl', type: 'number', step: '1', label: 'Plaquetas (x1000/microL)', placeholder: 'ej. 90', row: 'r6' },
       { name: 'trs', id: 'do-sf-t', type: 'checkbox', label: 'Recibe depuración extrarrenal, o cumple criterios para iniciarla' },
-      { type: 'note', text: 'Se usan los PEORES valores de las últimas 24 horas. En el paciente sedado hay que introducir el último Glasgow ANTERIOR a la sedación, y si no se conoce se puntúa 0. Los datos que faltan el primer dia se puntuan 0; a partir del segundo, se arrastra el último valor conocido. La conversión de vasoactivos a la escala clásica es una APROXIMACIÓN, porque aquella se construyo alrededor de la dopamina.' }
+      { type: 'note', text: 'Se usan los PEORES valores de las últimas 24 horas. En el paciente sedado hay que introducir el último Glasgow ANTERIOR a la sedación, y si no se conoce se puntúa 0. Los datos que faltan el primer día se puntúan 0; a partir del segundo, se arrastra el último valor conocido. La conversión de vasoactivos a la escala clásica es una APROXIMACIÓN, porque aquella se construyo alrededor de la dopamina.' }
     ],
     compute(v) {
       if (v.gcs == null || v.pafi == null || v.pam == null || v.bili == null || v.creat == null || v.plq == null) return null;
@@ -215,7 +215,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Lo que más informa NO es esta cifra sino su TENDENCIA: hay que repetirla cada 24 horas y comparar.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `SOFA-2 ${r.t2}/24 (clásico ${r.t1}/24)`
+    fragment: r => r.invalido ? 'valores no válidos' : `SOFA-2 ${r.t2}/24 (clásico ${r.t1}/24)`
   },
 
   {
@@ -270,7 +270,7 @@ export const calculators = [
       if (r.banda === 'ALTO') s += '<br><strong style="color:#8c3a34;">Respuesta de emergencia:</strong> valoración inmediata por un equipo con competencias en cuidados críticos, monitorización continua y traslado a un área de mayor nivel de vigilancia.';
       else if (r.banda === 'MEDIO') s += '<br><strong style="color:#8a6a1f;">Respuesta urgente:</strong> valoración por un médico con capacidad de decisión, aumento de la frecuencia de constantes a cada hora y umbral bajo para escalar.';
       else if (r.banda === 'BAJO A MEDIO') s += `<br><strong style="color:#8a6a1f;">Hay un parámetro aislado en rango rojo (${r.rojo.join(', ')}).</strong> Aunque el total sea bajo, un solo parámetro extremo obliga a valoración clínica urgente: ese es el motivo de que la escala tenga esta categoría propia.`;
-      else s += '<br><span style="color:#3f6b52;">Riesgo bajo por ahora.</span> Continuar la monitorización habitual y repetir. Una puntuación baja en un paciente que impresiona mal NO cierra nada: la preocupación del personal de enfermeria es por si sola un criterio de escalada.';
+      else s += '<br><span style="color:#3f6b52;">Riesgo bajo por ahora.</span> Continuar la monitorización habitual y repetir. Una puntuación baja en un paciente que impresiona mal NO cierra nada: la preocupación del personal de enfermería es por si sola un criterio de escalada.';
       if (r.discordante) {
         s += '<br><strong style="color:#3d5a73;">Las dos herramientas discrepan,</strong> y eso es exactamente lo que la evidencia predice. La guía de sepsis de 2026 recomienda de forma FUERTE usar NEWS, NEWS2, MEWS o los criterios de respuesta inflamatoria sistémica por encima de qSOFA como cribado único, porque qSOFA tiene sensibilidad baja y deja escapar pacientes.';
       } else if (r.qPositivo) {
@@ -279,7 +279,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Ninguna de las dos diagnóstica nada: detectan DETERIORO. La causa puede ser infección, hemorragia, tromboembolia, arritmia, dolor o deprivación. Y su utilidad real depende del sistema de respuesta que las acompañe, no del número.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `NEWS2 ${r.news}, riesgo ${r.banda.toLowerCase()}; qSOFA ${r.q}/3`
+    fragment: r => r.invalido ? 'valores no válidos' : `NEWS2 ${r.news}, riesgo ${r.banda.toLowerCase()}; qSOFA ${r.q}/3`
   },
 
   {
@@ -302,7 +302,7 @@ export const calculators = [
       { name: 'leu', id: 'do-ap-l', type: 'number', step: '0.1', label: 'Leucocitos (x1000/microL)', placeholder: 'ej. 18.5', row: 'r7' },
       { name: 'gcs', id: 'do-ap-g', type: 'number', step: '1', label: 'Escala de coma de Glasgow (3 a 15)', placeholder: 'ej. 12', row: 'r7' },
       { name: 'edad', id: 'do-ap-e', type: 'number', step: '1', label: 'Edad (años)', placeholder: 'ej. 71', row: 'r8' },
-      { name: 'cronica', id: 'do-ap-cr', type: 'select', label: 'Insuficiencia orgánica crónica grave o inmunodepresion', row: 'r8', options: [
+      { name: 'cronica', id: 'do-ap-cr', type: 'select', label: 'Insuficiencia orgánica crónica grave o inmunodepresión', row: 'r8', options: [
         { v: 'no', t: 'No' },
         { v: 'urgente', t: 'Si, ingreso médico o posoperatorio urgente' },
         { v: 'electivo', t: 'Si, posoperatorio electivo' }
@@ -360,6 +360,6 @@ export const calculators = [
       if (r.edad >= 65) s += `<br><span style="opacity:.75;">La edad aporta ${r.pEdad} puntos, que es una parte relevante del total. Conviene tenerlo presente al comparar pacientes de edades muy distintas.</span>`;
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `APACHE II ${r.total}/71, gravedad ${r.banda.toLowerCase()}`
+    fragment: r => r.invalido ? 'valores no válidos' : `APACHE II ${r.total}/71, gravedad ${r.banda.toLowerCase()}`
   }
 ];

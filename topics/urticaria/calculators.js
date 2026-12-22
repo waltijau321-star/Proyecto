@@ -15,7 +15,7 @@ const PICOR = [
   { value: '3', label: '3 &middot; Intenso, impide dormir' }
 ];
 
-const DIAS = ['Dia 1', 'Dia 2', 'Dia 3', 'Dia 4', 'Dia 5', 'Dia 6', 'Dia 7'];
+const DIAS = ['Día 1', 'Día 2', 'Día 3', 'Día 4', 'Día 5', 'Día 6', 'Día 7'];
 const uasFields = [];
 DIAS.forEach((d, i) => {
   uasFields.push({ name: 'h' + i, id: 'ur-h' + i, type: 'select', numeric: true, label: d + ': habones', row: 'd' + i, options: HABONES });
@@ -35,7 +35,7 @@ export const calculators = [
     key: 'uas7', title: 'UAS7', accent: '#b05a2e',
     subtitle: 'Actividad de la urticaria durante siete días &middot; 0 a 42',
     fields: [
-      { type: 'note', text: 'Lo rellena el PACIENTE cada dia, no el médico en la consulta de memoria. Mide ACTIVIDAD (cuanta enfermedad hay ahora), no control.' },
+      { type: 'note', text: 'Lo rellena el PACIENTE cada día, no el médico en la consulta de memoria. Mide ACTIVIDAD (cuanta enfermedad hay ahora), no control.' },
       ...uasFields,
       { type: 'note', text: 'Ojo con su punto ciego: el UAS7 punt&uacute;a habones y picor, de modo que un paciente cuyo problema principal sea el ANGIOEDEMA puede tener una puntuación engañosamente baja.' }
     ],
@@ -59,7 +59,7 @@ export const calculators = [
     },
     format(r) {
       let s = `<strong>UAS7 ${r.total} / 42: ${r.banda}.</strong>`;
-      s += `<br><span style="opacity:.85;">Con síntomas ${r.conSintomas} de los 7 días; el peor dia sumo ${r.peor} de 6.</span>`;
+      s += `<br><span style="opacity:.85;">Con síntomas ${r.conSintomas} de los 7 días; el peor día sumo ${r.peor} de 6.</span>`;
       if (r.total === 0) {
         s += '<br><span style="color:#3f6b52;">Libre de enfermedad.</span> Si lleva meses así, es momento de intentar BAJAR el tratamiento: la urticaria crónica remite sola con el tiempo en la mayoría de los pacientes.';
       } else if (r.total <= 6) {
@@ -81,7 +81,7 @@ export const calculators = [
       { type: 'note', text: 'Es retrospectivo y no necesita diario, lo que lo hace cómodo para la consulta. Mide CONTROL, es decir, si el tratamiento esta funcionando.' },
       { name: 'q1', id: 'ur-c1', type: 'select', numeric: true, label: 'En las últimas 4 semanas, ¿cuántos síntomas físicos ha tenido (picor, habones, hinchazón)?', options: UCT_OPC('Muchisimos', 'Muchos', 'Algunos', 'Pocos', 'Ninguno') },
       { name: 'q2', id: 'ur-c2', type: 'select', numeric: true, label: '¿Cuánto ha afectado a su calidad de vida?', options: UCT_OPC('Muchisimo', 'Mucho', 'Algo', 'Poco', 'Nada') },
-      { name: 'q3', id: 'ur-c3', type: 'select', numeric: true, label: '¿Con que frecuencia el tratamiento no ha sido suficiente?', options: UCT_OPC('Muy a menudo', 'A menudo', 'A veces', 'Rara vez', 'Nunca') },
+      { name: 'q3', id: 'ur-c3', type: 'select', numeric: true, label: '¿Con qué frecuencia el tratamiento no ha sido suficiente?', options: UCT_OPC('Muy a menudo', 'A menudo', 'A veces', 'Rara vez', 'Nunca') },
       { name: 'q4', id: 'ur-c4', type: 'select', numeric: true, label: 'En conjunto, ¿cómo de controlada ha estado su urticaria?', options: UCT_OPC('Nada controlada', 'Poco', 'Moderadamente', 'Bastante', 'Muy controlada') }
     ],
     compute(v) {
@@ -163,7 +163,7 @@ export const calculators = [
       if (r.invalido) return 'Las semanas de tratamiento tienen que ser un número razonable. Revisa el valor.';
       let s = `<strong>${r.paso}.</strong>`;
       if (r.aviso === 'primera') {
-        s += '<br><strong style="color:#8c3a34;">Los antihistamínicos de primera generación se desaconsejan</strong> como primera línea: sedan, alteran el sueño REM y el rendimiento al dia siguiente, y se han descrito sobredosis mortales. Astemizol y terfenadina no deben usarse.';
+        s += '<br><strong style="color:#8c3a34;">Los antihistamínicos de primera generación se desaconsejan</strong> como primera línea: sedan, alteran el sueño REM y el rendimiento al día siguiente, y se han descrito sobredosis mortales. Astemizol y terfenadina no deben usarse.';
       }
       if (r.pronto && !r.controlada) {
         s += '<br><span style="opacity:.85;">Lleva menos de dos semanas. Con un antihistamínico la mejoría aparece pronto o no aparece, pero conviene dar ese margen antes de subir.</span>';
@@ -177,14 +177,14 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Dos reglas de la guía: subir la dosis del MISMO antihistamínico es preferible a mezclar moleculas distintas, y no se pasa de cuadruplicar, porque por encima de cuatro veces no se ha probado.</span>';
       return s;
     },
-    fragment: r => (r.invalido ? 'valores no validos' : `siguiente paso: ${r.paso.toLowerCase()}`)
+    fragment: r => (r.invalido ? 'valores no válidos' : `siguiente paso: ${r.paso.toLowerCase()}`)
   },
 
   {
     key: 'banderas-urticaria', title: 'Banderas rojas', accent: '#8c3a34',
     subtitle: 'Lo que dice que no es una urticaria común',
     fields: [
-      { type: 'note', text: 'Las tres primeras preguntas son sobre UNA lesión concreta, no sobre el brote. Un paciente con habones a diario durante meses sigue teniendo urticaria común si cada habón dura menos de un dia.' },
+      { type: 'note', text: 'Las tres primeras preguntas son sobre UNA lesión concreta, no sobre el brote. Un paciente con habones a diario durante meses sigue teniendo urticaria común si cada habón dura menos de un día.' },
       { name: 'dura', id: 'ur-b1', type: 'checkbox', label: 'Un habón concreto dura MÁS de 24 horas en el mismo sitio' },
       { name: 'duele', id: 'ur-b2', type: 'checkbox', label: 'La lesión duele o escuece más de lo que pica' },
       { name: 'purpura', id: 'ur-b3', type: 'checkbox', label: 'Al resolverse deja púrpura o pigmentación' },

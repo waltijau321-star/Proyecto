@@ -35,7 +35,7 @@ export const calculators = [
       if (r.cuadro === 'neumonia') {
         return `<strong>Orienta a NEUMONÍA por aspiración</strong> (${r.b} rasgos frente a ${r.a}).<br><strong>Antibiótico indicado</strong>, con cobertura de gramnegativos según el lugar de adquisición; sin anaerobios de rutina salvo absceso, empiema, periodontitis grave o esputo putrido. Valorar la deglución.<br><span style="opacity:.75;">El diagnóstico se infiere: la aspiración casi nunca se presencia.</span>`;
       }
-      return '<strong>Rasgos de ambos cuadros:</strong> se solapan. Trata la lesión química con soporte y reevalua a las 48 horas; si el cuadro evoluciona como una neumonía, antibiótico.';
+      return '<strong>Rasgos de ambos cuadros:</strong> se solapan. Trata la lesión química con soporte y reevalúa a las 48 horas; si el cuadro evoluciona como una neumonía, antibiótico.';
     },
     fragment: r => (r.cuadro === 'mixto' ? 'rasgos mixtos de neumonitis y neumonía' : `orienta a ${r.cuadro === 'neumonitis' ? 'neumonitis química' : 'neumonía por aspiración'}`)
   },
@@ -79,7 +79,7 @@ export const calculators = [
       if (r.espectro) s += `<br>Espectro: ${r.espectro}.`;
       if (r.anaerobios && !r.sinAb) s += '<br><strong style="color:#8c3a34;">Añadir cobertura anaerobia</strong> (piperacilina-tazobactam o carbapenem, o asociar clindamicina o metronidazol): hay absceso, empiema, necrosis, periodontitis grave o esputo putrido.';
       else if (!r.sinAb) s += '<br><span style="opacity:.85;">Sin cobertura anaerobia de rutina: la guía ATS/IDSA de 2019 la reserva a la sospecha de absceso o empiema. Penicilina y clindamicina solas son insuficientes para la mayoría.</span>';
-      if (r.anaerobios && r.sinAb) s += '<br><span style="opacity:.85;">Si ya hay absceso o empiema no se trata de una neumonitis de pocas horas: reevalua el escenario.</span>';
+      if (r.anaerobios && r.sinAb) s += '<br><span style="opacity:.85;">Si ya hay absceso o empiema no se trata de una neumonitis de pocas horas: reevalúa el escenario.</span>';
       if (r.intubado) s += '<br><span style="opacity:.85;">En el intubado, cepillo protegido o lavado broncoalveolar con cultivo cuantitativo para dirigir el tratamiento y suspenderlo si es negativo.</span>';
       s += '<br><span style="opacity:.75;">Los fármacos son ejemplos de la revisión; la elección final depende del antibiograma local y de la función renal.</span>';
       return s;

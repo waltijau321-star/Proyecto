@@ -339,7 +339,7 @@ export const calculators = [
         { value: '2', label: 'Reacción incluida en ficha técnica' }, { value: '1', label: 'Reacción publicada, no en ficha técnica' }, { value: '0', label: 'Desconocida' }] },
       { name: 'rechallenge', id: 'ru-rechallenge', type: 'select', numeric: true, label: 'Respuesta a reexposición', options: [
         { value: '3', label: 'Positiva (fármaco solo, duplica enzimas)' }, { value: '1', label: 'Compatible (con otros fármacos presentes también)' }, { value: '0', label: 'Negativa o no realizada' }] },
-      { type: 'note', text: 'Versión simplificada del patrón hepatocelular (Danan &amp; Benichou); para uso medicolegal/publicación usar el formulario RUCAM oficial completo.' }
+      { type: 'note', text: 'Versión simplificada del patrón hepatocelular (Dañan &amp; Benichou); para uso medicolegal/publicación usar el formulario RUCAM oficial completo.' }
     ],
     compute(v) {
       const score = v.time + v.course + v.risk + v.concom + v.exclusion + v.info + v.rechallenge;

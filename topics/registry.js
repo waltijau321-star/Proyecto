@@ -557,7 +557,7 @@ export const registry = [
     ])
   },
   {
-    id: 'nodulo-cancer-pulmon', titulo: 'Nodulo Pulmonar y Cancer de Pulmon', accent: '#8c5a2e', preguntas: 36,
+    id: 'nodulo-cancer-pulmon', titulo: 'Nódulo Pulmonar y Cáncer de Pulmón', accent: '#8c5a2e', preguntas: 36,
     load: () => Promise.all([
       import('./nodulo-cancer-pulmon/content.js'),
       import('./nodulo-cancer-pulmon/calculators.js'),
@@ -613,7 +613,7 @@ export const registry = [
     ])
   },
   {
-    id: 'neuropatias-perifericas', titulo: 'Neuropatias Perifericas y Disautonomia', accent: '#2e6b6b', preguntas: 36,
+    id: 'neuropatias-perifericas', titulo: 'Neuropatías Periféricas y Disautonomía', accent: '#2e6b6b', preguntas: 36,
     load: () => Promise.all([
       import('./neuropatias-perifericas/content.js'),
       import('./neuropatias-perifericas/calculators.js'),
@@ -621,7 +621,7 @@ export const registry = [
     ])
   },
   {
-    id: 'guillain-barre-miastenia', titulo: 'Guillain-Barre y Miastenia Gravis', accent: '#8c3a5c', preguntas: 36,
+    id: 'guillain-barre-miastenia', titulo: 'Guillain-Barré y Miastenia Gravis', accent: '#8c3a5c', preguntas: 36,
     load: () => Promise.all([
       import('./guillain-barre-miastenia/content.js'),
       import('./guillain-barre-miastenia/calculators.js'),
@@ -629,7 +629,7 @@ export const registry = [
     ])
   },
   {
-    id: 'ela-miopatias', titulo: 'ELA y Enfermedades del Musculo', accent: '#5c5a2e', preguntas: 36,
+    id: 'ela-miopatias', titulo: 'ELA y Enfermedades del Músculo', accent: '#5c5a2e', preguntas: 36,
     load: () => Promise.all([
       import('./ela-miopatias/content.js'),
       import('./ela-miopatias/calculators.js'),
@@ -653,7 +653,7 @@ export const registry = [
     ])
   },
   {
-    id: 'vertigo-sindrome-vestibular', titulo: 'Vertigo y Sindrome Vestibular', accent: '#4a7a5c', preguntas: 36,
+    id: 'vertigo-sindrome-vestibular', titulo: 'Vértigo y Síndrome Vestibular', accent: '#4a7a5c', preguntas: 36,
     load: () => Promise.all([
       import('./vertigo-sindrome-vestibular/content.js'),
       import('./vertigo-sindrome-vestibular/calculators.js'),
@@ -661,7 +661,7 @@ export const registry = [
     ])
   },
   {
-    id: 'disfuncion-organica-multiple', titulo: 'Disfuncion Organica Multiple', accent: '#5a4a8c', preguntas: 36,
+    id: 'disfuncion-organica-multiple', titulo: 'Disfunción Orgánica Múltiple', accent: '#5a4a8c', preguntas: 36,
     load: () => Promise.all([
       import('./disfuncion-organica-multiple/content.js'),
       import('./disfuncion-organica-multiple/calculators.js'),
@@ -677,7 +677,7 @@ export const registry = [
     ])
   },
   {
-    id: 'lesion-renal-aguda', titulo: 'Lesion Renal Aguda', accent: '#3a6b7a', preguntas: 36,
+    id: 'lesion-renal-aguda', titulo: 'Lesión Renal Aguda', accent: '#3a6b7a', preguntas: 36,
     load: () => Promise.all([
       import('./lesion-renal-aguda/content.js'),
       import('./lesion-renal-aguda/calculators.js'),
@@ -685,7 +685,7 @@ export const registry = [
     ])
   },
   {
-    id: 'soporte-nutricional-critico', titulo: 'Soporte Nutricional del Critico', accent: '#7a6b2e', preguntas: 36,
+    id: 'soporte-nutricional-critico', titulo: 'Soporte Nutricional del Crítico', accent: '#7a6b2e', preguntas: 36,
     load: () => Promise.all([
       import('./soporte-nutricional-critico/content.js'),
       import('./soporte-nutricional-critico/calculators.js'),
@@ -717,7 +717,7 @@ export const registry = [
     ])
   },
   {
-    id: 'eccemas', titulo: 'Eccemas: dermatitis atopica y de contacto', accent: '#5c7a3a', preguntas: 36,
+    id: 'eccemas', titulo: 'Eccemas: dermatitis atópica y de contacto', accent: '#5c7a3a', preguntas: 36,
     load: () => Promise.all([
       import('./eccemas/content.js'),
       import('./eccemas/calculators.js'),
@@ -749,7 +749,7 @@ export const registry = [
     ])
   },
   {
-    id: 'eritemas-reactivos', titulo: 'Eritemas reactivos, paniculitis y dermatosis neutrofilicas', accent: '#9c3a52', preguntas: 34,
+    id: 'eritemas-reactivos', titulo: 'Eritemas reactivos, paniculitis y dermatosis neutrofílicas', accent: '#9c3a52', preguntas: 34,
     load: () => Promise.all([
       import('./eritemas-reactivos/content.js'),
       import('./eritemas-reactivos/calculators.js'),
@@ -757,7 +757,7 @@ export const registry = [
     ])
   },
   {
-    id: 'cancer-cutaneo-no-melanoma', titulo: 'Cancer cutaneo no melanoma y sarcoma de Kaposi', accent: '#4a6b7a', preguntas: 34,
+    id: 'cancer-cutaneo-no-melanoma', titulo: 'Cáncer cutáneo no melanoma y sarcoma de Kaposi', accent: '#4a6b7a', preguntas: 34,
     load: () => Promise.all([
       import('./cancer-cutaneo-no-melanoma/content.js'),
       import('./cancer-cutaneo-no-melanoma/calculators.js'),
@@ -765,7 +765,7 @@ export const registry = [
     ])
   },
   {
-    id: 'manifestaciones-cutaneas-sistemicas', titulo: 'Manifestaciones cutaneas de enfermedad sistemica', accent: '#6b5a8c', preguntas: 40,
+    id: 'manifestaciones-cutaneas-sistemicas', titulo: 'Manifestaciones cutáneas de enfermedad sistémica', accent: '#6b5a8c', preguntas: 40,
     load: () => Promise.all([
       import('./manifestaciones-cutaneas-sistemicas/content.js'),
       import('./manifestaciones-cutaneas-sistemicas/calculators.js'),
@@ -797,7 +797,7 @@ export const registry = [
     ])
   },
   {
-    id: 'supresion-alcoholica', titulo: 'Sindrome de supresion alcoholica', accent: '#6b4a8c', preguntas: 36,
+    id: 'supresion-alcoholica', titulo: 'Síndrome de supresión alcohólica', accent: '#6b4a8c', preguntas: 36,
     load: () => Promise.all([
       import('./supresion-alcoholica/content.js'),
       import('./supresion-alcoholica/calculators.js'),
@@ -821,7 +821,7 @@ export const registry = [
     ])
   },
   {
-    id: 'broncoaspiracion', titulo: 'Broncoaspiracion', accent: '#6b5a2e', preguntas: 36,
+    id: 'broncoaspiracion', titulo: 'Broncoaspiración', accent: '#6b5a2e', preguntas: 36,
     load: () => Promise.all([
       import('./broncoaspiracion/content.js'),
       import('./broncoaspiracion/calculators.js'),

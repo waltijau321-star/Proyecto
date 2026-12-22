@@ -8,13 +8,13 @@
 
 export const meta = {
   id: 'broncoaspiracion',
-  titulo: 'Broncoaspiracion',
+  titulo: 'Broncoaspiración',
   subtitulo: 'Módulo 88 &middot; Medicina Crítica',
   accent: '#6b5a2e',
   accentDim: '#8a784a'
 };
 
-export const definicionText = `<p style="margin:0 0 14px;">La aspiración es la <strong>inhalacion de contenido orofaringeo o gástrico</strong> hacia la laringe y la vía aérea inferior. De ella salen varios síndromes según la cantidad y la naturaleza del material, la frecuencia y la respuesta del paciente, pero dos dominan la práctica y se confunden todo el tiempo: la <strong>neumonitis por aspiración</strong>, una lesión QUÍMICA por contenido gástrico estéril, y la <strong>neumonía por aspiración</strong>, una INFECCIÓN por secreciones orofaringeas colonizadas. Se solapan, pero son entidades distintas y se tratan distinto.</p>
+export const definicionText = `<p style="margin:0 0 14px;">La aspiración es la <strong>inhalacion de contenido orofaríngeo o gástrico</strong> hacia la laringe y la vía aérea inferior. De ella salen varios síndromes según la cantidad y la naturaleza del material, la frecuencia y la respuesta del paciente, pero dos dominan la práctica y se confunden todo el tiempo: la <strong>neumonitis por aspiración</strong>, una lesión QUÍMICA por contenido gástrico estéril, y la <strong>neumonía por aspiración</strong>, una INFECCIÓN por secreciones orofaringeas colonizadas. Se solapan, pero son entidades distintas y se tratan distinto.</p>
 <p style="margin:0 0 14px;">Marik señalaba cuatro errores frecuentes: no distinguir la neumonitis de la neumonía, considerar infecciosa toda complicación de la aspiración, no reconocer el espectro real de gérmenes, y creer que la aspiración tiene que ser <strong>presenciada</strong> para diagnosticarla. La consecuencia práctica de los dos primeros es la más visible: antibióticos a pacientes con una quemadura química que no los necesitan, y que seleccionan gérmenes resistentes.</p>
 <p style="margin:0 0 14px;">Para dimensionarla: entre el <strong>5% y el 15%</strong> de las neumonías comunitarias son por aspiración, y es la causa de muerte más frecuente en los pacientes con disfagia neurológica. La neumonitis aparece en alrededor del <strong>10%</strong> de los ingresados por sobredosis y en 1 de cada 3.000 anestesias, donde explica entre el 10% y el 30% de las muertes atribuibles a la anestesia. Este tema se centra en el paciente agudo y crítico; la neumonía comunitaria y nosocomial en general se tratan en el tema de Neumonía.</p>`;
 
@@ -56,10 +56,10 @@ export const content = {
     ]
   },
   clasificacion: {
-    compensada_descompensada: `La distinción que decide el tratamiento es <strong>neumonitis frente a neumonía</strong>. La neumonitis es una lesión química por contenido gástrico estéril, en el paciente con la conciencia muy alterada, a menudo presenciada, de cualquier edad pero más en jóvenes, que se manifiesta en horas. La neumonía es una infección por secreción orofaringea colonizada, en el paciente con disfagia o dismotilidad gástrica, habitualmente anciano, casi nunca presenciada, que se manifiesta en días. Otros síndromes de aspiración son la obstrucción de la vía aérea, el absceso pulmonar, la neumonía lipoidea exogena, la fibrosis intersticial crónica y la neumonía por Mycobacterium fortuitum.`,
+    compensada_descompensada: `La distinción que decide el tratamiento es <strong>neumonitis frente a neumonía</strong>. La neumonitis es una lesión química por contenido gástrico estéril, en el paciente con la conciencia muy alterada, a menudo presenciada, de cualquier edad pero más en jóvenes, que se manifiesta en horas. La neumonía es una infección por secreción orofaríngea colonizada, en el paciente con disfagia o dismotilidad gástrica, habitualmente anciano, casi nunca presenciada, que se manifiesta en días. Otros síndromes de aspiración son la obstrucción de la vía aérea, el absceso pulmonar, la neumonía lipoidea exogena, la fibrosis intersticial crónica y la neumonía por Mycobacterium fortuitum.`,
     escalas: [
       { nombre: 'Neumonitis o neumonía (calculadora disponible)', componentes: 'Mecanismo, material, factor predisponente, edad, si fue presenciada, tiempo de evolución y clínica.', formula: 'Comparación de rasgos de la tabla de Marik.', interpretacion: 'La neumonitis no lleva antibiótico de entrada; la neumonía si. Hay solapamiento, y la neumonitis puede sobreinfectarse más tarde.' },
-      { nombre: 'Antibiótico según el escenario (calculadora disponible)', componentes: 'Neumonitis de menos o más de 48 horas, colonizacion gástrica, neumonía comunitaria o de residencia, y datos de anaerobios.', formula: 'Indicaciones de la revisión, con la cobertura anaerobia según la guía ATS/IDSA de 2019.', interpretacion: 'La penicilina y la clindamicina, consideradas clásicamente el estándar, son insuficientes para la mayoría. Lo que suele hacer falta es cobertura frente a gramnegativos.' },
+      { nombre: 'Antibiótico según el escenario (calculadora disponible)', componentes: 'Neumonitis de menos o más de 48 horas, colonización gástrica, neumonía comunitaria o de residencia, y datos de anaerobios.', formula: 'Indicaciones de la revisión, con la cobertura anaerobia según la guía ATS/IDSA de 2019.', interpretacion: 'La penicilina y la clindamicina, consideradas clásicamente el estándar, son insuficientes para la mayoría. Lo que suele hacer falta es cobertura frente a gramnegativos.' },
       { nombre: 'Riesgo de aspiración en el crítico (calculadora disponible)', componentes: 'Decúbito supino, gastroparesia, sonda nasogástrica, nutrición enteral, sedación, nivel de conciencia y extubación reciente.', formula: 'Recuento de factores.', interpretacion: 'Hasta un 30% de los pacientes en decúbito supino tienen reflujo gastroesofágico incluso sin sonda. La sonda pospilorica puede tener ventajas si hay gastroparesia.' },
       { nombre: 'Dieta tras la extubación (calculadora disponible)', componentes: 'Horas desde la extubación, intubación traumática y alteraciones de la vía aérea superior.', formula: 'Pauta escalonada.', interpretacion: 'La disfunción de la deglución aparece incluso tras 24 horas de intubación y suele resolverse en 48. Valoración formal si la intubación fue traumática o hay alteraciones anatómicas o funcionales.' },
       { nombre: 'Condiciones de la neumonitis grave', componentes: 'pH del aspirado y volumen.', formula: 'pH menor de 2.5 y volumen mayor de 0.3 mL/kg (20 a 25 mL en el adulto).', interpretacion: 'Son los umbrales que la mayoría de los autores aceptan. Pero el material particulado puede causar lesión grave aunque el pH sea mayor de 2.5.' },
@@ -94,10 +94,10 @@ export const content = {
     {
       nombre: 'Neumonía por aspiración: una infección',
       color: '#8c3a34',
-      definicion: 'Infiltrado radiológico en un paciente con riesgo de aspiración orofaringea, por inhalacion de secreciones colonizadas por bacterias patogenas.',
-      fisiopatologia: 'Aproximadamente la mitad de los adultos sanos aspira pequeñas cantidades de secreción orofaringea durante el sueño, y la baja carga bacteriana, la tos, el aclaramiento ciliar y la inmunidad lo resuelven. Si esos mecanismos fallan o el volumen es grande, aparece la neumonía. Cualquier condición que aumente el volumen o la carga bacteriana de las secreciones en un paciente con defensas alteradas la favorece.',
+      definicion: 'Infiltrado radiológico en un paciente con riesgo de aspiración orofaríngea, por inhalacion de secreciones colonizadas por bacterias patógenas.',
+      fisiopatologia: 'Aproximadamente la mitad de los adultos sanos aspira pequeñas cantidades de secreción orofaríngea durante el sueño, y la baja carga bacteriana, la tos, el aclaramiento ciliar y la inmunidad lo resuelven. Si esos mecanismos fallan o el volumen es grande, aparece la neumonía. Cualquier condición que aumente el volumen o la carga bacteriana de las secreciones en un paciente con defensas alteradas la favorece.',
       epidemiologia: 'Entre el 5% y el 15% de las neumonías comunitarias. En un estudio, el 18% de las neumonías de residencia frente al 5% de las comunitarias. En el ictus, la disfagia afecta al 40% a 70% y la neumonía es 7 veces más probable si se confirma la aspiración.',
-      factores_riesgo: ['Disfagia neurológica (ictus, enfermedad neurodegenerativa)', 'Alteración de la unión gastroesofágica', 'Anomalías de la vía aerodigestiva superior', 'Edad avanzada y reflujo', 'Mala higiene oral y colonizacion', 'Institucionalizacion'],
+      factores_riesgo: ['Disfagia neurológica (ictus, enfermedad neurodegenerativa)', 'Alteración de la unión gastroesofágica', 'Anomalías de la vía aerodigestiva superior', 'Edad avanzada y reflujo', 'Mala higiene oral y colonización', 'Institucionalizacion'],
       clinica: 'La de una neumonía aguda: taquipnea, tos, fiebre y signos de consolidación, en un paciente de riesgo. La aspiración casi nunca se presencia.',
       criterios_dx: 'Se infiere: paciente con riesgo de aspiración e infiltrado en un segmento declive característico.',
       laboratorio: 'Hemograma, hemocultivos en la grave, y cultivo de vía aérea inferior en el intubado.',
@@ -105,7 +105,7 @@ export const content = {
       complementarios: 'Valoración de la deglución.',
       dx_diferencial: 'Neumonía comunitaria sin aspiración (aunque se solapan: los ancianos sanos con neumonía tienen más aspiración silente que los controles), neumonitis química, neoplasia con obstrucción.',
       tx_medico: 'Tratar la neumonía y la causa: valorar la deglución, adaptar la dieta y cuidar la higiene oral.',
-      tx_farmacologico: 'El antibiótico esta INEQUIVOCAMENTE indicado, elegido según donde se produjo la aspiración y el estado del paciente. Suele hacer falta actividad frente a gramnegativos (cefalosporinas de tercera generación, fluoroquinolonas, piperacilina). La penicilina y la clindamicina, consideradas clásicamente el estándar, son insuficientes para la mayoría. La guía ATS/IDSA de 2019 recomienda no añadir de rutina cobertura anaerobia en la sospecha de neumonía por aspiración salvo que se sospeche absceso o empiema.',
+      tx_farmacologico: 'El antibiótico esta INEQUÍVOCAMENTE indicado, elegido según donde se produjo la aspiración y el estado del paciente. Suele hacer falta actividad frente a gramnegativos (cefalosporinas de tercera generación, fluoroquinolonas, piperacilina). La penicilina y la clindamicina, consideradas clásicamente el estándar, son insuficientes para la mayoría. La guía ATS/IDSA de 2019 recomienda no añadir de rutina cobertura anaerobia en la sospecha de neumonía por aspiración salvo que se sospeche absceso o empiema.',
       tx_intervencionista: 'Drenaje si hay empiema o absceso que no responde.',
       criterios_uci: 'Los de cualquier neumonía grave.',
       criterios_tips: 'No aplica.',
@@ -119,8 +119,8 @@ export const content = {
       nombre: 'Gérmenes: lo que muestran los estudios modernos',
       color: '#5a4a8c',
       definicion: 'Espectro bacteriano real de la neumonía por aspiración y de la neumonitis sobreinfectada, que difiere del que se enseñaba clásicamente.',
-      fisiopatologia: 'Los estudios de los años setenta, con muestras transtraqueales tomadas tarde y en pacientes con complicaciones (abscesos, neumonía necrotizante, empiema), a menudo alcohólicos con esputo putrido, encontraron sobre todo anaerobios. Pero esas muestras podian estar contaminadas por flora orofaringea. Con el cepillo protegido y cultivo cuantitativo en los años noventa, el panorama fue otro.',
-      epidemiologia: 'En 52 pacientes de críticos con neumonía por aspiración, solo 19 tuvieron patógenos en cantidad significativa, y NINGUNO anaerobios. En otro estudio de 25 aspiraciones gástricas, 12 tuvieron patógenos, 8 de ellos con factores de colonizacion gástrica, y tampoco hubo anaerobios patógenos.',
+      fisiopatologia: 'Los estudios de los años setenta, con muestras transtraqueales tomadas tarde y en pacientes con complicaciones (abscesos, neumonía necrotizante, empiema), a menudo alcohólicos con esputo putrido, encontraron sobre todo anaerobios. Pero esas muestras podian estar contaminadas por flora orofaríngea. Con el cepillo protegido y cultivo cuantitativo en los años noventa, el panorama fue otro.',
+      epidemiologia: 'En 52 pacientes de críticos con neumonía por aspiración, solo 19 tuvieron patógenos en cantidad significativa, y NINGUNO anaerobios. En otro estudio de 25 aspiraciones gástricas, 12 tuvieron patógenos, 8 de ellos con factores de colonización gástrica, y tampoco hubo anaerobios patógenos.',
       factores_riesgo: ['Antiácidos, antagonistas H2 o inhibidores de la bomba de protones', 'Nutrición enteral', 'Gastroparesia u obstrucción de intestino delgado', 'Mala higiene oral en el anciano', 'Origen hospitalario'],
       clinica: 'No aplica.',
       criterios_dx: 'No aplica.',
@@ -128,7 +128,7 @@ export const content = {
       imagen: 'No aplica.',
       complementarios: 'No aplica.',
       dx_diferencial: 'No aplica.',
-      tx_medico: 'Elegir el espectro por el lugar de adquisición y los factores de colonizacion, y conocer el antibiograma local.',
+      tx_medico: 'Elegir el espectro por el lugar de adquisición y los factores de colonización, y conocer el antibiograma local.',
       tx_farmacologico: 'Comunitaria: Streptococcus pneumoniae, Staphylococcus aureus, Haemophilus influenzae y enterobacterias. Hospitalaria: gramnegativos, incluida Pseudomonas aeruginosa. Los anaerobios, rara vez. Al subir el pH gástrico con antiácidos o antisecretores, o con nutrición enteral y gastroparesia, el estómago se coloniza por gramnegativos y el contenido aspirado deja de ser estéril.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'No aplica.',
@@ -295,7 +295,7 @@ export const arbol = {
     ] },
     { title: 'Neumonia', sub: 'Infección, días', color: '#8c3a34', target: 'complicaciones', leaves: [
       { title: 'Gramnegativos', sub: 'Sin anaerobios de rutina', color: '#5a4a8c', target: 'complicaciones' },
-      { title: 'Absceso', sub: 'Ahi si anaerobios', color: '#7a4363', target: 'complicaciones' }
+      { title: 'Absceso', sub: 'Ahí si anaerobios', color: '#7a4363', target: 'complicaciones' }
     ] },
     { title: 'Donde ocurre', sub: 'Crítico y disfagia', color: '#3d5a73', target: 'complicaciones', leaves: [
       { title: 'Tras extubar', sub: '6 h sin boca, 48 h blanda', color: '#3d5a73', target: 'complicaciones' },
@@ -319,8 +319,8 @@ export const figuras = {
         <table>
           <thead><tr><th></th><th>Neumonitis</th><th>Neumonía</th></tr></thead>
           <tbody>
-            <tr><td class="figure-org">Mecanismo</td><td>Contenido gástrico estéril</td><td>Secreción orofaringea colonizada</td></tr>
-            <tr><td class="figure-org">Proceso</td><td>Lesión química por ácido y particulas</td><td>Respuesta inflamatoria a bacterias</td></tr>
+            <tr><td class="figure-org">Mecanismo</td><td>Contenido gástrico estéril</td><td>Secreción orofaríngea colonizada</td></tr>
+            <tr><td class="figure-org">Proceso</td><td>Lesión química por ácido y partículas</td><td>Respuesta inflamatoria a bacterias</td></tr>
             <tr><td class="figure-org">Bacteriologia</td><td>Estéril al principio; posible sobreinfección después</td><td>Cocos grampositivos, bacilos gramnegativos y, rara vez, anaerobios</td></tr>
             <tr><td class="figure-org">Factor principal</td><td>Conciencia marcadamente disminuida</td><td>Disfagia y dismotilidad gástrica</td></tr>
             <tr><td class="figure-org">Edad</td><td>Cualquiera, más en jóvenes</td><td>Habitualmente ancianos</td></tr>
@@ -368,6 +368,6 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">El contenido gástrico es <strong>estéril</strong> en condiciones normales porque el ácido impide el crecimiento bacteriano, y por eso la neumonitis no es una infección al principio. Esa esterilidad se pierde cuando sube el pH (antiácidos, antagonistas H2, inhibidores de la bomba de protones) o con la nutrición enteral, la gastroparesia y la obstrucción intestinal: ahi el estómago se coloniza por gramnegativos y el antibiótico de entrada si tiene sentido.</div>`
+      <div class="figure-grade-box">El contenido gástrico es <strong>estéril</strong> en condiciones normales porque el ácido impide el crecimiento bacteriano, y por eso la neumonitis no es una infección al principio. Esa esterilidad se pierde cuando sube el pH (antiácidos, antagonistas H2, inhibidores de la bomba de protones) o con la nutrición enteral, la gastroparesia y la obstrucción intestinal: ahí el estómago se coloniza por gramnegativos y el antibiótico de entrada si tiene sentido.</div>`
   }
 };

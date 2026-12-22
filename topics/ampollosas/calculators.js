@@ -17,7 +17,7 @@ export const calculators = [
       ] },
       { name: 'nikolsky', id: 'am-n', type: 'checkbox', label: 'Signo de Nikolsky positivo (la piel sana se despega al frotar)' },
       { name: 'mucosas', id: 'am-m', type: 'checkbox', label: 'Hay afectación de mucosas' },
-      { name: 'primeroBoca', id: 'am-b', type: 'checkbox', label: 'Empezo por la boca, antes que por la piel' },
+      { name: 'primeroBoca', id: 'am-b', type: 'checkbox', label: 'Empezó por la boca, antes que por la piel' },
       { name: 'anciano', id: 'am-a', type: 'checkbox', label: 'Paciente mayor de 70 años' },
       { name: 'prurito', id: 'am-p', type: 'checkbox', label: 'Prurito intenso, que domina el cuadro' },
       { name: 'simetrico', id: 'am-s', type: 'checkbox', label: 'Excoriaciones simétricas en codos, rodillas y nalgas' },
@@ -69,7 +69,7 @@ export const calculators = [
     subtitle: 'El patrón del depósito es lo que diagnóstica',
     incompleteMsg: 'Elige el patrón observado.',
     fields: [
-      { name: 'sitio', id: 'am-if-s', type: 'select', label: '¿De donde se tomo la muestra para la inmunofluorescencia directa?', options: [
+      { name: 'sitio', id: 'am-if-s', type: 'select', label: '¿De dónde se tomo la muestra para la inmunofluorescencia directa?', options: [
         { value: '', label: 'Elegir...' },
         { value: 'peri', label: 'Piel PERILESIONAL sana' },
         { value: 'ampolla', label: 'De dentro de la ampolla' },
@@ -101,12 +101,12 @@ export const calculators = [
       if (r.dx) s = `<strong>El patrón corresponde a: ${r.dx}.</strong>`;
       else s = '<strong style="color:#8a6a1f;">Sin depósito: no confirma ninguna ampollosa autoinmune.</strong>';
       if (r.malSitio) {
-        s += '<br><strong style="color:#8c3a34;">La muestra se tomo de DENTRO de la ampolla, y eso invalida el resultado.</strong> Ahi el tejido esta destruido y los inmunorreactantes degradados, de modo que un negativo no significa nada. Hay que repetir la biopsia de piel PERILESIONAL sana.';
+        s += '<br><strong style="color:#8c3a34;">La muestra se tomo de DENTRO de la ampolla, y eso invalida el resultado.</strong> Ahí el tejido esta destruido y los inmunorreactantes degradados, de modo que un negativo no significa nada. Hay que repetir la biopsia de piel PERILESIONAL sana.';
       } else if (r.sinConstar) {
-        s += '<br><span style="color:#8a6a1f;">No consta de donde se tomo.</span> Antes de dar por buena una inmunofluorescencia negativa, conviene comprobarlo: tomarla de dentro de la ampolla es el error tecnico que más resultados arruina.';
+        s += '<br><span style="color:#8a6a1f;">No consta de donde se tomo.</span> Antes de dar por buena una inmunofluorescencia negativa, conviene comprobarlo: tomarla de dentro de la ampolla es el error técnico que más resultados arruina.';
       }
       if (r.corticoide) {
-        s += '<br><span style="opacity:.85;">El corticoide previo atenua o negativiza los hallazgos. Un resultado negativo en un paciente ya tratado no descarta la enfermedad.</span>';
+        s += '<br><span style="opacity:.85;">El corticoide previo atenúa o negativiza los hallazgos. Un resultado negativo en un paciente ya tratado no descarta la enfermedad.</span>';
       }
       const extra = {
         red: 'Confirma con <strong>ELISA de desmogleína 1 y 3</strong>. El perfil separa las formas: 3 en el vulgar mucoso, 1 y 3 en el mucocutáneo, y 1 sola en el foliaceo.',
@@ -182,7 +182,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Y en un paciente anciano hay que medir también lo otro: la toxicidad acumulada del corticoide, que en esta enfermedad hace tanto daño como la propia enfermedad.</span>';
       return s;
     },
-    fragment: r => (r.invalido ? 'valores no validos' : `BPDAI ${r.total}/360 (${r.banda})`)
+    fragment: r => (r.invalido ? 'valores no válidos' : `BPDAI ${r.total}/360 (${r.banda})`)
   },
 
   {

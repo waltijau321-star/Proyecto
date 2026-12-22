@@ -153,7 +153,7 @@ export const calculators = [
       if (!r.vasopresor && r.noRespondedor) s += '<br><span style="opacity:.75;">Si persiste la hipotensión y el paciente no responde a volumen, corresponde iniciar NORADRENALINA sin esperar, incluso por vía periférica con vigilancia mientras se canaliza una central.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `índice de choque ${r.indice.toFixed(2)}${r.respondedor ? ', respondedor' : r.noRespondedor ? ', no respondedor' : ''}`
+    fragment: r => r.invalido ? 'valores no válidos' : `índice de choque ${r.indice.toFixed(2)}${r.respondedor ? ', respondedor' : r.noRespondedor ? ', no respondedor' : ''}`
   },
 
   {
@@ -219,6 +219,6 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">La hemoglobina inicial puede ser NORMAL en la hemorragia aguda, porque aun no ha habido hemodilución: un valor normal no descarta un sangrado importante.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `hemorragia grado ${r.etiqueta}, pérdida ${r.perdida}`
+    fragment: r => r.invalido ? 'valores no válidos' : `hemorragia grado ${r.etiqueta}, pérdida ${r.perdida}`
   }
 ];

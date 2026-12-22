@@ -4,7 +4,7 @@
 // Nassau S, Fonacier L. Allergic Contact Dermatitis. Med Clin North Am 2020;104(1):61-76.
 
 const DIAS = [
-  { value: '0', label: '0 &middot; Ningún dia' },
+  { value: '0', label: '0 &middot; Ningún día' },
   { value: '1', label: '1 &middot; De 1 a 2 días' },
   { value: '2', label: '2 &middot; De 3 a 4 días' },
   { value: '3', label: '3 &middot; De 5 a 6 días' },
@@ -61,7 +61,7 @@ export const calculators = [
     subtitle: 'Medida de síntomas referida por el paciente &middot; 0 a 28',
     incompleteMsg: 'Responde las siete preguntas.',
     fields: [
-      { type: 'note', text: 'Lo responde el PACIENTE sobre la ÚLTIMA SEMANA. Su virtud es que recoge lo que el vive, no lo que el médico ve el dia de la consulta.' },
+      { type: 'note', text: 'Lo responde el PACIENTE sobre la ÚLTIMA SEMANA. Su virtud es que recoge lo que el vive, no lo que el médico ve el día de la consulta.' },
       poemItem('picor', 'ec-p1', '¿Cuántos días ha tenido PICOR?'),
       poemItem('sueno', 'ec-p2', '¿Cuántos días le ha alterado el SUEÑO?'),
       poemItem('exuda', 'ec-p3', '¿Cuántos días le ha SUPURADO o exudado la piel?'),
@@ -173,7 +173,7 @@ export const calculators = [
         { value: '', label: 'Elegir...' },
         { value: 'nada', label: 'Nada' },
         { value: 'eritema', label: 'Solo eritema leve, sin relieve' },
-        { value: 'papulas', label: 'Eritema con infiltración y papulas' },
+        { value: 'papulas', label: 'Eritema con infiltración y pápulas' },
         { value: 'vesiculas', label: 'Lo anterior, más vesiculas' },
         { value: 'ampollas', label: 'Ampollas o ulceracion' },
         { value: 'quemadura', label: 'Eritema brillante de borde neto, tipo quemadura' }
@@ -213,7 +213,7 @@ export const calculators = [
       let s = `<strong>Lectura: ${r.grado}.</strong>`;
       if (r.morfo === 'nada') s += '<br><span style="opacity:.85;">Una lectura negativa no descarta el diagnóstico: puede faltar el alérgeno en la bateria usada, o tratarse de una dermatitis irritativa.</span>';
       if (r.irritativa) {
-        s += '<br><strong style="color:#8a5a2e;">El comportamiento sugiere una reacción IRRITATIVA,</strong> no alérgica: el eritema brillante de borde neto y, sobre todo, una reacción que se APAGA entre las dos lecturas apuntan ahi. Una reacción alérgica tiende a crecer con el tiempo.';
+        s += '<br><strong style="color:#8a5a2e;">El comportamiento sugiere una reacción IRRITATIVA,</strong> no alérgica: el eritema brillante de borde neto y, sobre todo, una reacción que se APAGA entre las dos lecturas apuntan ahí. Una reacción alérgica tiende a crecer con el tiempo.';
       } else if (r.positiva && r.curso === 'crece') {
         s += '<br><span style="color:#8c3a34;">Crece en la lectura diferida, que es el comportamiento propio de una reacción alérgica de tipo IV.</span>';
       }

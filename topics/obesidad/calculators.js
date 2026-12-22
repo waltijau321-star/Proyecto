@@ -21,11 +21,11 @@ const CLASES_IMC = [
 ];
 
 const FARMACOS = {
-  'estilo-vida':  { nombre: 'Estilo de vida estructurado', pct: 4,  nota: 'Déficit de 500 a 750 kcal/dia, 150 min/semana de actividad y terapia conductual intensiva. Es la base de todo lo demás.' },
-  'orlistat':     { nombre: 'Orlistat 120 mg tres veces al dia', pct: 4, nota: 'Inhibidor de la lipasa intestinal. Efectos digestivos por la grasa no absorbida; vigilar vitaminas liposolubles.' },
+  'estilo-vida':  { nombre: 'Estilo de vida estructurado', pct: 4,  nota: 'Déficit de 500 a 750 kcal/día, 150 min/semana de actividad y terapia conductual intensiva. Es la base de todo lo demás.' },
+  'orlistat':     { nombre: 'Orlistat 120 mg tres veces al día', pct: 4, nota: 'Inhibidor de la lipasa intestinal. Efectos digestivos por la grasa no absorbida; vigilar vitaminas liposolubles.' },
   'naltrexona':   { nombre: 'Naltrexona-bupropion 32/360 mg', pct: 6, nota: 'Útil si coexiste ansia por la comida. Evitar con hipertensión no controlada, epilepsia o uso de opioides.' },
   'liraglutida':  { nombre: 'Liraglutida 3.0 mg diaria', pct: 8, nota: 'Agonista del receptor de GLP-1, inyección diaria. Escalado semanal para limitar las náuseas.' },
-  'fentermina':   { nombre: 'Fentermina-topiramato 15/92 mg', pct: 10, nota: 'Teratogeno: exige anticoncepción eficaz. Vigilar frecuencia cardiaca, parestesias y deterioro cognitivo.' },
+  'fentermina':   { nombre: 'Fentermina-topiramato 15/92 mg', pct: 10, nota: 'Teratógeno: exige anticoncepción eficaz. Vigilar frecuencia cardiaca, parestesias y deterioro cognitivo.' },
   'semaglutida':  { nombre: 'Semaglutida 2.4 mg semanal', pct: 15, nota: 'Redujo además un 20% los eventos cardiovasculares en obesidad sin diabetes (SELECT). Evitar con antecedente de carcinoma medular de tiroides o MEN2.' },
   'tirzepatida':  { nombre: 'Tirzepatida 15 mg semanal', pct: 21, nota: 'Agonista dual de GIP y GLP-1; la mayor pérdida de peso lograda con fármacos hasta la fecha (SURMOUNT-1).' },
   'cirugia':      { nombre: 'Cirugía metabólica', pct: 28, nota: 'Manga gástrica o bypass en Y de Roux. Exige suplementación y seguimiento nutricional de por vida.' }
@@ -34,7 +34,7 @@ const FARMACOS = {
 const UMBRALES_PESO = [
   { pct: 3,  texto: 'mejoran la glucemia y los triglicéridos' },
   { pct: 5,  texto: 'mejoran la presión arterial y la esteatosis hepática' },
-  { pct: 10, texto: 'mejoran la apnea del sueno y la esteatohepatitis' },
+  { pct: 10, texto: 'mejoran la apnea del sueño y la esteatohepatitis' },
   { pct: 15, texto: 'aparecen la remisión de la diabetes tipo 2 y el beneficio cardiovascular' }
 ];
 
@@ -95,24 +95,24 @@ export const calculators = [
         s += ` Perímetro de cintura ${c.valor} cm: ${c.altoClasico ? 'por encima del umbral clásico de ' + c.uClasico + ' cm' : (c.altoIdf ? 'por debajo del umbral clásico de ' + c.uClasico + ' cm pero en el rango de riesgo de la IDF (' + c.uIdf + ' cm), aplicable a población latinoamericana y asiática' : 'por debajo de los dos umbrales de riesgo')}.`;
         s += ` <strong>Índice cintura-talla ${c.ict.toFixed(2)}</strong>: ${c.ict >= 0.5 ? 'por encima de 0.5, indica adiposidad central con independencia del IMC' : 'por debajo de 0.5, sin adiposidad central por este criterio'}.`;
       } else {
-        s += ' Anade el perímetro de cintura: hace falta al menos una medida de adiposidad central para confirmar el exceso de adiposidad, salvo con un IMC mayor de 40.';
+        s += ' Añade el perímetro de cintura: hace falta al menos una medida de adiposidad central para confirmar el exceso de adiposidad, salvo con un IMC mayor de 40.';
       }
       if (r.imc >= 30 || (r.asiatica && r.imc >= 25)) s += ' Con exceso de adiposidad confirmado, el siguiente paso es determinar si es preclinica o clínica y estadificarla con el sistema de Edmonton.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `IMC ${r.imc.toFixed(1)} (${r.clase})${r.cint ? `, cintura-talla ${r.cint.ict.toFixed(2)}` : ''}`
+    fragment: r => r.invalido ? 'valores no válidos' : `IMC ${r.imc.toFixed(1)} (${r.clase})${r.cint ? `, cintura-talla ${r.cint.ict.toFixed(2)}` : ''}`
   },
   {
     key: 'eoss', title: 'Estadificación de Edmonton (EOSS)', accent: '#8a6a1f',
-    subtitle: 'Gradua la obesidad por el dano real, no por el IMC',
+    subtitle: 'Gradúa la obesidad por el daño real, no por el IMC',
     incompleteMsg: 'Responde los cuatro dominios.',
     fields: [
       { name: 'medico', id: 'ob-eo-med', type: 'select', label: 'Comorbilidad médica', options: [
         { value: '', label: 'Selecciona' },
         { value: '0', label: 'Sin factores de riesgo relacionados con la obesidad' },
         { value: '1', label: 'Factores subclínicos (glucemia alterada, presión limítrofe, enzimas hepáticas altas)' },
-        { value: '2', label: 'Enfermedad crónica establecida (diabetes, hipertensión, apnea, artrosis, ovario poliquistico)' },
-        { value: '3', label: 'Dano de órgano establecido (infarto, insuficiencia cardiaca, complicaciones de la diabetes)' },
+        { value: '2', label: 'Enfermedad crónica establecida (diabetes, hipertensión, apnea, artrosis, ovario poliquístico)' },
+        { value: '3', label: 'Daño de órgano establecido (infarto, insuficiencia cardiaca, complicaciones de la diabetes)' },
         { value: '4', label: 'Enfermedad terminal o gravemente discapacitante' } ] },
       { name: 'sintomas', id: 'ob-eo-sin', type: 'select', label: 'Síntomas físicos', options: [
         { value: '', label: 'Selecciona' },
@@ -144,10 +144,10 @@ export const calculators = [
       const estadio = Math.max(...vals);
       const dominios = { medico: vals[0], sintomas: vals[1], psico: vals[2], funcional: vals[3] };
       const CONDUCTA = {
-        0: 'Sin dano atribuible: prevenir la ganancia de peso e identificar y tratar los factores modificables. Evitar el sobretratamiento.',
+        0: 'Sin daño atribuible: prevenir la ganancia de peso e identificar y tratar los factores modificables. Evitar el sobretratamiento.',
         1: 'Factores subclínicos o síntomas leves: intervención sobre el estilo de vida, vigilancia estrecha y tratamiento de los factores de riesgo para frenar la progresión.',
         2: 'Enfermedad establecida: iniciar tratamiento activo de la obesidad (estilo de vida más fármaco) junto con el de cada comorbilidad, y valorar cirugía metabólica si se cumplen los criterios.',
-        3: 'Dano de órgano establecido: tratamiento intensivo y multidisciplinar; el objetivo es limitar la progresión y recuperar función, y la cirugía metabólica suele estar indicada si es viable.',
+        3: 'Daño de órgano establecido: tratamiento intensivo y multidisciplinar; el objetivo es limitar la progresión y recuperar función, y la cirugía metabólica suele estar indicada si es viable.',
         4: 'Situación grave o terminal: el objetivo pasa a ser el alivio sintomático, la función y la calidad de vida; las intervenciones agresivas rara vez aportan.'
       };
       return { estadio, dominios, conducta: CONDUCTA[estadio] };
@@ -171,7 +171,7 @@ export const calculators = [
         { value: 'semaglutida', label: 'Semaglutida 2.4 mg (15%)' },
         { value: 'tirzepatida', label: 'Tirzepatida 15 mg (21%)' },
         { value: 'cirugia', label: 'Cirugía metabólica (25 a 30%)' } ], row: 'r1' },
-      { type: 'note', text: 'Porcentajes medios de pérdida de peso corporal total en los ensayos a 68 a 72 semanas; la respuesta individual varia mucho y una parte de los pacientes no responde. Todos los fármacos se anaden al tratamiento de base, no lo sustituyen, y el efecto se mantiene solo mientras se mantiene el tratamiento: al suspenderlo se recupera alrededor de dos tercios de lo perdido.' }
+      { type: 'note', text: 'Porcentajes medios de pérdida de peso corporal total en los ensayos a 68 a 72 semanas; la respuesta individual varia mucho y una parte de los pacientes no responde. Todos los fármacos se añaden al tratamiento de base, no lo sustituyen, y el efecto se mantiene solo mientras se mantiene el tratamiento: al suspenderlo se recupera alrededor de dos tercios de lo perdido.' }
     ],
     compute(v) {
       if (v.peso == null || !v.farmaco) return null;
@@ -200,7 +200,7 @@ export const calculators = [
     fields: [
       { name: 'peso', id: 'ob-cx-peso', type: 'number', step: '0.1', label: 'Peso (kg)', placeholder: 'ej. 98', row: 'r1' },
       { name: 'talla', id: 'ob-cx-talla', type: 'number', step: '0.5', label: 'Talla (cm)', placeholder: 'ej. 170', row: 'r1' },
-      { name: 'metabolica', id: 'ob-cx-met', type: 'checkbox', label: 'Enfermedad metabólica (diabetes tipo 2, hipertensión, dislipidemia, apnea del sueno, esteatohepatitis)' },
+      { name: 'metabolica', id: 'ob-cx-met', type: 'checkbox', label: 'Enfermedad metabólica (diabetes tipo 2, hipertensión, dislipidemia, apnea del sueño, esteatohepatitis)' },
       { name: 'asiatica', id: 'ob-cx-asi', type: 'checkbox', label: 'Ascendencia asiática (umbrales más bajos)' },
       { name: 'fracaso', id: 'ob-cx-fra', type: 'checkbox', label: 'Sin respuesta duradera al tratamiento no quirúrgico bien realizado' },
       { type: 'note', text: 'Los criterios de 2022 sustituyeron a los del panel de los NIH de 1991: la cirugía se indica desde un IMC de 35 con o sin comorbilidad, y desde 30 a 34.9 si hay enfermedad metabólica. En ascendencia asiática se considera obesidad clínica desde 27.5 y la cirugía se valora desde ese umbral. No hay limite superior de edad: la decisión se individualiza según el riesgo quirúrgico y la situación funcional.' }
@@ -223,10 +223,10 @@ export const calculators = [
       if (r.invalido) return 'Revisa el peso y la talla: la talla va en centimetros.';
       let s = `<strong>IMC ${r.imc.toFixed(1)} kg/m2. Cirugía metabólica: ${r.indicada ? 'INDICADA' : 'no indicada por ahora'}</strong> (${r.motivo}).`;
       if (r.asiatica) s += ' Se han aplicado los umbrales para ascendencia asiática.';
-      if (r.indicada) s += ' Antes de operar: valoración multidisciplinar (nutrición, salud mental, anestesia), cribado de apnea del sueno y de déficits nutricionales, y compromiso explícito con la suplementación y el seguimiento de por vida.';
+      if (r.indicada) s += ' Antes de operar: valoración multidisciplinar (nutrición, salud mental, anestesia), cribado de apnea del sueño y de déficits nutricionales, y compromiso explícito con la suplementación y el seguimiento de por vida.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `IMC ${r.imc.toFixed(1)}: cirugía ${r.indicada ? 'indicada' : 'no indicada'}`
+    fragment: r => r.invalido ? 'valores no válidos' : `IMC ${r.imc.toFixed(1)}: cirugía ${r.indicada ? 'indicada' : 'no indicada'}`
   }
 ];
 

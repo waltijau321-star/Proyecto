@@ -23,7 +23,7 @@ export const calculators = [
       { name: 'duracion', id: 'dm-mh-dur', type: 'select', label: 'Duración de la diabetes', options: [
         { value: '', label: 'Selecciona' },
         { value: '-1', label: 'Corta (diagnóstico reciente)' },
-        { value: '1', label: 'Larga (más de 10 anos)' } ], row: 'r1' },
+        { value: '1', label: 'Larga (más de 10 años)' } ], row: 'r1' },
       { name: 'expectativa', id: 'dm-mh-exp', type: 'select', label: 'Expectativa de vida', options: [
         { value: '', label: 'Selecciona' },
         { value: '-1', label: 'Larga' },
@@ -84,7 +84,7 @@ export const calculators = [
       if (r.modo === 'a1c') return `<strong>Glucosa media estimada ${Math.round(r.mgdl)} mg/dL</strong> (${r.mmol.toFixed(1)} mmol/L) para una HbA1c del ${r.hba1c}%.`;
       return `<strong>HbA1c estimada ${r.a1c.toFixed(1)}%</strong> para una glucosa media de ${Math.round(r.glucosa)} mg/dL.`;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.modo === 'a1c' ? `glucosa media aprox. ${Math.round(r.mgdl)} mg/dL` : `HbA1c aprox. ${r.a1c.toFixed(1)}%`)
+    fragment: r => r.invalido ? 'valores no válidos' : (r.modo === 'a1c' ? `glucosa media aprox. ${Math.round(r.mgdl)} mg/dL` : `HbA1c aprox. ${r.a1c.toFixed(1)}%`)
   },
   {
     key: 'dosis-insulina', title: 'Dosis inicial de insulina, factor de corrección y ratio', accent: '#8a6a1f',
@@ -94,9 +94,9 @@ export const calculators = [
       { name: 'peso', id: 'dm-di-peso', type: 'number', step: '0.5', label: 'Peso (kg)', placeholder: 'ej. 75', row: 'r1' },
       { name: 'sensib', id: 'dm-di-sens', type: 'select', label: 'Sensibilidad a la insulina', options: [
         { value: '', label: 'Selecciona' },
-        { value: '0.3', label: 'Sensible (delgado, anciano, filtrado bajo): 0.3 U/kg/dia' },
-        { value: '0.4', label: 'Habitual: 0.4 U/kg/dia' },
-        { value: '0.5', label: 'Resistente (obesidad, corticoides, infección): 0.5 U/kg/dia' } ], row: 'r1' },
+        { value: '0.3', label: 'Sensible (delgado, anciano, filtrado bajo): 0.3 U/kg/día' },
+        { value: '0.4', label: 'Habitual: 0.4 U/kg/día' },
+        { value: '0.5', label: 'Resistente (obesidad, corticoides, infección): 0.5 U/kg/día' } ], row: 'r1' },
       { type: 'note', text: 'Régimen basal-bolo: alrededor del 50% como basal y el 50% repartido en los bolos de las comidas. Regla del 1800: 1 U de análogo rápido baja la glucosa unos 1800/dosis total mg/dL (regla del 1500 para insulina regular). Regla del 500: 1 U de análogo rápido cubre unos 500/dosis total gramos de carbohidrato. En la DM2, un inicio prudente solo con basal es de 10 U o 0.1 a 0.2 U/kg, titulando por la glucosa en ayuno.' }
     ],
     compute(v) {
@@ -111,21 +111,21 @@ export const calculators = [
     },
     format: r => {
       if (r.invalido) return 'Introduce un peso plausible.';
-      return `<strong>Dosis total diaria aproximada ${Math.round(r.tdd)} U/dia</strong>. Basal alrededor de ${Math.round(r.basal)} U; bolo de unas ${Math.round(r.boloComida)} U por comida. Factor de corrección (regla del 1800): 1 U de análogo rápido baja unos ${Math.round(r.fc)} mg/dL. Ratio insulina/carbohidratos (regla del 500): 1 U cubre unos ${Math.round(r.ratio)} g de carbohidrato. Inicio solo con basal en la DM2: ${Math.round(r.basalDm2Bajo)} a ${Math.round(r.basalDm2Alto)} U (o 10 U). Ajustar según los controles.`;
+      return `<strong>Dosis total diaria aproximada ${Math.round(r.tdd)} U/día</strong>. Basal alrededor de ${Math.round(r.basal)} U; bolo de unas ${Math.round(r.boloComida)} U por comida. Factor de corrección (regla del 1800): 1 U de análogo rápido baja unos ${Math.round(r.fc)} mg/dL. Ratio insulina/carbohidratos (regla del 500): 1 U cubre unos ${Math.round(r.ratio)} g de carbohidrato. Inicio solo con basal en la DM2: ${Math.round(r.basalDm2Bajo)} a ${Math.round(r.basalDm2Alto)} U (o 10 U). Ajustar según los controles.`;
     },
-    fragment: r => r.invalido ? 'peso no valido' : `dosis total aprox. ${Math.round(r.tdd)} U/dia (basal ${Math.round(r.basal)} U)`
+    fragment: r => r.invalido ? 'peso no valido' : `dosis total aprox. ${Math.round(r.tdd)} U/día (basal ${Math.round(r.basal)} U)`
   },
   {
-    key: 'findrisc', title: 'FINDRISC (riesgo de diabetes tipo 2 a 10 anos)', accent: '#3d5a73',
+    key: 'findrisc', title: 'FINDRISC (riesgo de diabetes tipo 2 a 10 años)', accent: '#3d5a73',
     subtitle: 'Cuestionario de 8 ítems; sin analítica',
     incompleteMsg: 'Responde los ocho apartados.',
     fields: [
       { name: 'edad', id: 'dm-fr-edad', type: 'select', label: 'Edad', options: [
         { value: '', label: 'Selecciona' },
-        { value: '0', label: 'Menos de 45 anos (0)' },
-        { value: '2', label: '45 a 54 anos (2)' },
-        { value: '3', label: '55 a 64 anos (3)' },
-        { value: '4', label: 'Más de 64 anos (4)' } ], row: 'r1' },
+        { value: '0', label: 'Menos de 45 años (0)' },
+        { value: '2', label: '45 a 54 años (2)' },
+        { value: '3', label: '55 a 64 años (3)' },
+        { value: '4', label: 'Más de 64 años (4)' } ], row: 'r1' },
       { name: 'imc', id: 'dm-fr-imc', type: 'select', label: 'Índice de masa corporal', options: [
         { value: '', label: 'Selecciona' },
         { value: '0', label: 'Menor de 25 kg/m2 (0)' },
@@ -136,7 +136,7 @@ export const calculators = [
         { value: '0', label: 'Varón menor de 94 / mujer menor de 80 cm (0)' },
         { value: '3', label: 'Varón 94 a 102 / mujer 80 a 88 cm (3)' },
         { value: '4', label: 'Varón mayor de 102 / mujer mayor de 88 cm (4)' } ] },
-      { name: 'actividad', id: 'dm-fr-act', type: 'select', label: 'Al menos 30 minutos de actividad física al dia', options: [
+      { name: 'actividad', id: 'dm-fr-act', type: 'select', label: 'Al menos 30 minutos de actividad física al día', options: [
         { value: '', label: 'Selecciona' },
         { value: '0', label: 'Si (0)' },
         { value: '2', label: 'No (2)' } ], row: 'r2' },
@@ -157,7 +157,7 @@ export const calculators = [
         { value: '0', label: 'No (0)' },
         { value: '3', label: 'Abuelos, tíos o primos (3)' },
         { value: '5', label: 'Padres, hermanos o hijos (5)' } ] },
-      { type: 'note', text: 'Puntuación total de 0 a 26. Estima el riesgo de desarrollar diabetes tipo 2 en los proximos 10 anos. Una puntuación de 15 o más apoya realizar una glucemia en ayuno o una prueba de tolerancia oral a la glucosa.' }
+      { type: 'note', text: 'Puntuación total de 0 a 26. Estima el riesgo de desarrollar diabetes tipo 2 en los próximos 10 años. Una puntuación de 15 o más apoya realizar una glucemia en ayuno o una prueba de tolerancia oral a la glucosa.' }
     ],
     compute(v) {
       const ks = ['edad', 'imc', 'cintura', 'actividad', 'vegetales', 'antihta', 'glucemia', 'familia'];
@@ -171,7 +171,7 @@ export const calculators = [
       else { cat = 'muy alto'; riesgo = 'alrededor del 50% (1 de cada 2)'; }
       return { total, cat, riesgo };
     },
-    format: r => `<strong>FINDRISC ${r.total} puntos: riesgo ${r.cat}</strong>. Probabilidad estimada de diabetes tipo 2 a 10 anos: ${r.riesgo}. ${r.total >= 15 ? 'Solicitar glucemia en ayuno o prueba de tolerancia oral a la glucosa y reforzar el estilo de vida.' : r.total >= 12 ? 'Reforzar el estilo de vida y valorar una glucemia de cribado.' : 'Mantener hábitos saludables y repetir el cribado de forma periódica.'}`,
+    format: r => `<strong>FINDRISC ${r.total} puntos: riesgo ${r.cat}</strong>. Probabilidad estimada de diabetes tipo 2 a 10 años: ${r.riesgo}. ${r.total >= 15 ? 'Solicitar glucemia en ayuno o prueba de tolerancia oral a la glucosa y reforzar el estilo de vida.' : r.total >= 12 ? 'Reforzar el estilo de vida y valorar una glucemia de cribado.' : 'Mantener hábitos saludables y repetir el cribado de forma periódica.'}`,
     fragment: r => `FINDRISC ${r.total} (riesgo ${r.cat})`
   }
 ];

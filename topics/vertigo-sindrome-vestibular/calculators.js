@@ -50,7 +50,7 @@ export const calculators = [
     },
     format: r => {
       if (r.tipo === 'SISTEMICO') {
-        let s = '<strong style="color:#3d5a73;">Antes de clasificar nada: hay una enfermedad general que puede explicar el mareo.</strong> Ese escenario no entra en la clasificación vestibular y buscar alli un nistagmo es perder el tiempo. Toca glucemia capilar, hemograma, iones, función renal, electrocardiograma y revisión de la lista de FÁRMACOS, que rinde más que muchas pruebas.';
+        let s = '<strong style="color:#3d5a73;">Antes de clasificar nada: hay una enfermedad general que puede explicar el mareo.</strong> Ese escenario no entra en la clasificación vestibular y buscar allí un nistagmo es perder el tiempo. Toca glucemia capilar, hemograma, iones, función renal, electrocardiograma y revisión de la lista de FÁRMACOS, que rinde más que muchas pruebas.';
         if (r.marcha) s += '<br><strong style="color:#8c3a34;">Aun así, la incapacidad para sentarse o caminar sin ayuda es una bandera roja</strong> que hay que explicar por sí misma y no atribuir sin más a la enfermedad de base.';
         return s;
       }

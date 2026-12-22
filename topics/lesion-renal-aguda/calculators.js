@@ -93,7 +93,7 @@ export const calculators = [
       if (r.sinHoras) s += '<br><span style="opacity:.75;">No se ha indicado el tiempo transcurrido desde el basal. Los criterios tienen plazo: 48 horas para el ascenso de 0.3 mg/dL y 7 días para el cociente de 1.5.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.diagnostico ? `lesión renal aguda estadio ${r.estadio} (C${r.c} U${r.u}), ${r.dur.toLowerCase()}` : 'sin criterios de lesión renal aguda')
+    fragment: r => r.invalido ? 'valores no válidos' : (r.diagnostico ? `lesión renal aguda estadio ${r.estadio} (C${r.c} U${r.u}), ${r.dur.toLowerCase()}` : 'sin criterios de lesión renal aguda')
   },
 
   {
@@ -169,11 +169,11 @@ export const calculators = [
       let s = `<strong>La orientación apunta a una causa ${r.nombre}.</strong> `;
       if (r.top === 'prerrenal') s += 'El riñón esta sano pero mal perfundido. Toca corregir la causa, restaurar la perfusión sin sobrecargar y retirar los fármacos que anulan la autorregulación. Es REVERSIBLE si se actúa pronto.';
       else if (r.top === 'renal') s += 'Hay daño del parénquima. Toca retirar nefrotóxicos, ajustar dosis, dar soporte y tiempo, porque el epitelio tubular se regenera. Dar más volumen ya no lo resuelve.';
-      else s += 'Hay obstrucción, que es lo que más rápido se resuelve de todo el tema. Sondaje si hay globo, y desobstruccion urgente (catéter o nefrostomia) según el nivel.';
+      else s += 'Hay obstrucción, que es lo que más rápido se resuelve de todo el tema. Sondaje si hay globo, y desobstrucción urgente (catéter o nefrostomía) según el nivel.';
 
       if (r.eco === 'globo') s += '<br><strong style="color:#6b4a8c;">Hay GLOBO VESICAL: sondar es diagnóstico y terapéutico a la vez, y se hace ahora.</strong> Después hay que vigilar la POLIURIA POSOBSTRUCTIVA, que puede ser masiva y producir deshidratación y alteraciones electrolíticas si no se repone.';
       else if (r.eco === 'dilatacion') s += '<br><strong style="color:#6b4a8c;">Dilatación del sistema colector: desobstruir es la prioridad,</strong> y cuanto antes mejor, porque la recuperación empeora con la duración. Vigilar después la poliuria posobstructiva.';
-      if (r.sedimento === 'glomerular') s += '<br><strong style="color:#8c3a34;">Sedimento GLOMERULAR: esto cambia todo el estudio.</strong> Hay que pedir inmunologia sin demora (anticuerpos antinucleares, ANCA, anti-membrana basal, complemento y proteinograma) y plantear biopsia, porque hay glomerulonefritis rápidamente progresivas que se tratan y en las que cada dia cuesta nefronas.';
+      if (r.sedimento === 'glomerular') s += '<br><strong style="color:#8c3a34;">Sedimento GLOMERULAR: esto cambia todo el estudio.</strong> Hay que pedir inmunología sin demora (anticuerpos antinucleares, ANCA, anti-membrana basal, complemento y proteinograma) y plantear biopsia, porque hay glomerulonefritis rápidamente progresivas que se tratan y en las que cada día cuesta nefronas.';
       if (r.sedimento === 'leucocitos') s += '<br><span style="color:#8a6a1f;">Sedimento con leucocitos:</span> valorar NEFRITIS INTERSTICIAL por fármacos, cuya triada de fiebre, exantema y eosinofilia esta completa en una minoría. El tratamiento empieza por retirar el sospechoso.';
       if (r.cronico) s += '<br><strong style="color:#8a6a1f;">Riñones pequeños e hiperecogénicos:</strong> eso sugiere enfermedad renal CRÓNICA de base y obliga a replantear si lo que se esta viendo es agudo, crónico o agudo sobre crónico. Cambia el pronóstico y el plan.';
       if (r.sinEco) s += '<br><strong style="color:#8c3a34;">No se ha hecho la ecografía.</strong> Es la primera prueba del tema: descarta la obstrucción, que es la causa más rápidamente reversible y la que más se pasa por alto. Y hay que medir la vejiga.';
@@ -185,7 +185,7 @@ export const calculators = [
         } else {
           s += `<br><span style="opacity:.85;">Excreción fraccional de sodio ${r.fena.toFixed(1)}%.</span> `;
           if (r.fena < 1) s += 'Por debajo del 1% orienta a prerrenal, aunque hay causas renales que también cursan con sodio bajo: contraste, rabdomiólisis y síndrome hepatorrenal.';
-          else if (r.fena > 2) s += 'Por encima del 2% orienta a necrosis tubular, porque el tubulo dañado ya no puede retener sodio.';
+          else if (r.fena > 2) s += 'Por encima del 2% orienta a necrosis tubular, porque el túbulo dañado ya no puede retener sodio.';
           else s += 'En zona intermedia, que no discrimina. El sedimento y la ecografía aportan más que cualquier índice.';
         }
       } else {
@@ -194,7 +194,7 @@ export const calculators = [
       if (r.empate) s += `<br><span style="opacity:.75;">Los datos no separan bien la causa ${r.nombre.toLowerCase()} de la ${r.segundo.toLowerCase()}, y en el hospital lo habitual es que coexistan varias. Encontrar una no autoriza a dejar de buscar las demás.</span>`;
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `orientación ${r.nombre.toLowerCase()}${r.fena != null && !r.diureticos ? ', excreción fraccional ' + r.fena.toFixed(1) + '%' : ''}`
+    fragment: r => r.invalido ? 'valores no válidos' : `orientación ${r.nombre.toLowerCase()}${r.fena != null && !r.diureticos ? ', excreción fraccional ' + r.fena.toFixed(1) + '%' : ''}`
   },
 
   {
@@ -247,7 +247,7 @@ export const calculators = [
         s += '<br><strong>Lo que si hay que hacer ahora,</strong> que rinde más que cualquier técnica: RETIRAR nefrotóxicos, AJUSTAR todos los fármacos a la función renal empezando por antibióticos y heparinas, optimizar la perfusión sin sobrecargar, descartar obstrucción, tratar la causa y vigilar el potasio de forma estrecha.';
       }
       if (r.reversible) s += '<br><strong style="color:#8a6a1f;">Hay un insulto activo todavía corregible.</strong> Ese es el argumento más fuerte para actuar sobre la causa antes que sobre la consecuencia: mientras el insulto siga, ninguna técnica de depuración va a permitir que el riñón se recupere.';
-      s += '<br><span style="opacity:.75;">Y una vez iniciada, hay que reevaluar cada dia si sigue siendo necesaria: saber retirarla forma parte del tratamiento.</span>';
+      s += '<br><span style="opacity:.75;">Y una vez iniciada, hay que reevaluar cada día si sigue siendo necesaria: saber retirarla forma parte del tratamiento.</span>';
       return s;
     },
     fragment: r => r.indicado ? `${r.n} indicación${r.n > 1 ? 'es' : ''} de depuración` : 'sin indicación establecida de depuración'

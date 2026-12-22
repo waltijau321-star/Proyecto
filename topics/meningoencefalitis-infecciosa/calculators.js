@@ -13,7 +13,7 @@ export const calculators = [
     subtitle: 'Cuando hace falta la imagen, y por que nunca justifica retrasar el antibiótico',
     incompleteMsg: 'Marca los datos presentes. Si no hay ninguno, la herramienta lo indicara igualmente: pulsa sobre cualquier casilla para calcular.',
     fields: [
-      { name: 'inmuno', id: 'mn-tc-i', type: 'checkbox', label: 'Inmunodepresion: VIH, trasplante, inmunosupresores o neoplasia en tratamiento', row: 'r1' },
+      { name: 'inmuno', id: 'mn-tc-i', type: 'checkbox', label: 'Inmunodepresión: VIH, trasplante, inmunosupresores o neoplasia en tratamiento', row: 'r1' },
       { name: 'snc', id: 'mn-tc-s', type: 'checkbox', label: 'Enfermedad previa del sistema nervioso central: lesión ocupante, ictus o infección focal', row: 'r1' },
       { name: 'crisis', id: 'mn-tc-c', type: 'checkbox', label: 'Crisis comicial en la semana previa', row: 'r2' },
       { name: 'papiledema', id: 'mn-tc-p', type: 'checkbox', label: 'Papiledema en el fondo de ojo', row: 'r2' },
@@ -64,7 +64,7 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Una tomografía normal NO descarta hipertensión intracraneal ni autoriza a puncionar si la clínica sugiere herniación inminente.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : (r.tc ? `tomografía previa indicada (${r.n} criterio${r.n > 1 ? 's' : ''})` : 'punción directa sin tomografía')
+    fragment: r => r.invalido ? 'valores no válidos' : (r.tc ? `tomografía previa indicada (${r.n} criterio${r.n > 1 ? 's' : ''})` : 'punción directa sin tomografía')
   },
 
   {
@@ -134,8 +134,8 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: células de 0 a 100000, polimorfonucleares de 0 a 100%, glucosas dentro de rango fisiológico y presión de 0 a 80 cmH2O.';
       let s = `<strong>Cociente de glucosa ${r.cociente.toFixed(2)}. Perfil ${r.perfil}.</strong> `;
       if (r.nota === 'bacteriano') s += '<span style="color:#8c3a34;">Predominio de polimorfonucleares con cociente por debajo de 0.4.</span> Apoya con fuerza una meningitis bacteriana: Gram, cultivo y prueba molecular, y tratamiento empírico ya iniciado sin esperar a estos resultados.';
-      else if (r.nota === 'tbHongo') s += '<strong style="color:#8a6a1f;">Predominio linfocitario con glucosa BAJA: esto NO es una meningitis virica.</strong> Obliga a pensar en tuberculosis, criptococo, Listeria, Brucella, sífilis y carcinomatosis meníngea. Toca antígeno criptococico, prueba molecular y cultivo para tuberculosis con VOLUMEN ALTO de líquido, adenosina desaminasa y citología.';
-      else if (r.nota === 'virico') s += '<span style="color:#3f6b52;">Predominio linfocitario con glucosa conservada</span>, compatible con meningitis virica. Prueba molecular para enterovirus y virus herpes, y SEROLOGÍA DE VIH, porque la primoinfeccion se presenta así y se pasa por alto con facilidad.';
+      else if (r.nota === 'tbHongo') s += '<strong style="color:#8a6a1f;">Predominio linfocitario con glucosa BAJA: esto NO es una meningitis virica.</strong> Obliga a pensar en tuberculosis, criptococo, Listeria, Brucella, sífilis y carcinomatosis meníngea. Toca antígeno criptocócico, prueba molecular y cultivo para tuberculosis con VOLUMEN ALTO de líquido, adenosina desaminasa y citología.';
+      else if (r.nota === 'virico') s += '<span style="color:#3f6b52;">Predominio linfocitario con glucosa conservada</span>, compatible con meningitis virica. Prueba molecular para enterovirus y virus herpes, y SEROLOGÍA DE VIH, porque la primoinfección se presenta así y se pasa por alto con facilidad.';
       else if (r.nota === 'precozOParcial') s += '<span style="color:#8a6a1f;">Polimorfonucleares con glucosa conservada.</span> Puede ser una meningitis virica en su fase MUY precoz, una bacteriana incipiente o una bacteriana PARCIALMENTE TRATADA si ya había recibido antibiótico. No es un perfil para tranquilizarse: se mantiene el tratamiento empírico y se repite la punción si la evolución no aclara el cuadro.';
       else s += '<span style="color:#3f6b52;">Sin pleocitosis y con glucosa conservada.</span> Un líquido normal no descarta una infección muy precoz ni una encefalitis, cuyo líquido puede ser casi normal: si la clínica es sugestiva, se mantiene el tratamiento y se repite el estudio.';
 
@@ -146,11 +146,11 @@ export const calculators = [
       else if (r.protAltas) s += `<br><span style="opacity:.75;">Proteínas de ${r.proteinas} mg/dL, elevadas.</span>`;
       else if (r.sinProteinas) s += '<br><span style="opacity:.75;">No se han introducido las proteínas, que completan el perfil y son especialmente altas en la meningitis tuberculosa.</span>';
 
-      if (r.presionAlta) s += `<br><strong style="color:#6b4a8c;">Presión de apertura de ${r.presion} cmH2O, elevada.</strong> En la meningitis criptococica la hipertensión intracraneal es la principal causa de muerte precoz y su tratamiento son PUNCIONES EVACUADORAS repetidas, que forman parte del tratamiento y no son un gesto diagnóstico.`;
-      else if (r.sinPresion) s += '<br><span style="opacity:.75;">No se ha registrado la presión de apertura. Se mide con el manometro, no cuesta nada y es la que dicta el tratamiento en la criptococica.</span>';
+      if (r.presionAlta) s += `<br><strong style="color:#6b4a8c;">Presión de apertura de ${r.presion} cmH2O, elevada.</strong> En la meningitis criptocócica la hipertensión intracraneal es la principal causa de muerte precoz y su tratamiento son PUNCIONES EVACUADORAS repetidas, que forman parte del tratamiento y no son un gesto diagnóstico.`;
+      else if (r.sinPresion) s += '<br><span style="opacity:.75;">No se ha registrado la presión de apertura. Se mide con el manómetro, no cuesta nada y es la que dicta el tratamiento en la criptocócica.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `cociente ${r.cociente.toFixed(2)}, perfil ${r.perfil.toLowerCase()}`
+    fragment: r => r.invalido ? 'valores no válidos' : `cociente ${r.cociente.toFixed(2)}, perfil ${r.perfil.toLowerCase()}`
   },
 
   {
@@ -168,12 +168,12 @@ export const calculators = [
         { v: 'neuroqx', t: 'Neurocirugía, traumatismo penetrante o derivación ventricular' }
       ] },
       { name: 'huesped', id: 'mn-em-h', type: 'select', label: 'Situación del huésped', row: 'r2', options: [
-        { v: 'normal', t: 'Sin inmunodepresion ni embarazo' },
-        { v: 'inmuno', t: 'Inmunodepresion celular, VIH, trasplante o inmunosupresores' },
+        { v: 'normal', t: 'Sin inmunodepresión ni embarazo' },
+        { v: 'inmuno', t: 'Inmunodepresión celular, VIH, trasplante o inmunosupresores' },
         { v: 'embarazo', t: 'Embarazo' }
       ] },
       { name: 'alergia', id: 'mn-em-a', type: 'checkbox', label: 'Alergia grave documentada a betalactámicos' },
-      { type: 'note', text: 'El error más repetido de este apartado es olvidar la AMPICILINA: las cefalosporinas NO cubren Listeria monocytogenes, que aparece por encima de los 50 años, en el embarazo y en la inmunodepresion. La dexametasona se administra ANTES o CON la primera dosis de antibiótico y se suspende si el germen no resulta ser neumococo.' }
+      { type: 'note', text: 'El error más repetido de este apartado es olvidar la AMPICILINA: las cefalosporinas NO cubren Listeria monocytogenes, que aparece por encima de los 50 años, en el embarazo y en la inmunodepresión. La dexametasona se administra ANTES o CON la primera dosis de antibiótico y se suspende si el germen no resulta ser neumococo.' }
     ],
     compute(v) {
       if (v.edad == null || !v.sindrome || !v.origen || !v.huesped) return null;
@@ -207,9 +207,9 @@ export const calculators = [
       if (r.listeria) {
         s += `<br><strong style="color:#8c3a34;">AMPICILINA obligada</strong> por ${r.motivos.join(' y ')}. Las cefalosporinas NO cubren Listeria monocytogenes, y esa omisión es el error más repetido de este apartado: deja al paciente sin tratamiento frente al germen que su perfil hace más probable.`;
       } else {
-        s += '<br><span style="opacity:.75;">Sin criterios para cubrir Listeria por ahora. Conviene revisarlo si aparecen datos de inmunodepresion no conocidos, que es una situación frecuente en el paciente que ingresa por este cuadro.</span>';
+        s += '<br><span style="opacity:.75;">Sin criterios para cubrir Listeria por ahora. Conviene revisarlo si aparecen datos de inmunodepresión no conocidos, que es una situación frecuente en el paciente que ingresa por este cuadro.</span>';
       }
-      if (r.neuroqx) s += '<br><strong style="color:#3d5a73;">Origen neuroquirúrgico o asociado a dispositivo:</strong> la flora cambia a estafilococos y bacilos gramnegativos, incluida Pseudomonas, de ahi la cobertura antipseudomónica. Y hay una parte no farmacológica sin la cual el tratamiento suele fracasar: RETIRAR el dispositivo infectado.';
+      if (r.neuroqx) s += '<br><strong style="color:#3d5a73;">Origen neuroquirúrgico o asociado a dispositivo:</strong> la flora cambia a estafilococos y bacilos gramnegativos, incluida Pseudomonas, de ahí la cobertura antipseudomónica. Y hay una parte no farmacológica sin la cual el tratamiento suele fracasar: RETIRAR el dispositivo infectado.';
       if (r.encefalitis) s += '<br><strong style="color:#6b4a8c;">Perfil encefalitico: ACICLOVIR de inmediato</strong>, sin esperar a la prueba molecular ni a la resonancia, porque el pronóstico depende del tiempo hasta la primera dosis. Hidratar bien para evitar la cristalizacion renal, y NO suspenderlo por una prueba negativa en las primeras 72 horas si la sospecha sigue alta.';
       if (r.dexa) s += '<br><strong style="color:#3f6b52;">DEXAMETASONA</strong> antes o con la primera dosis de antibiótico, durante 4 días, y se SUSPENDE si el germen no resulta ser neumococo. Fuera de esa ventana ya no aporta: administrada después del antibiótico, no modula la respuesta inflamatoria que causa el daño.';
       else if (r.neuroqx) s += '<br><span style="opacity:.75;">El beneficio de la dexametasona esta demostrado en la meningitis bacteriana adquirida en la comunidad, no en la asociada a neurocirugía o a dispositivo, donde no se recomienda de rutina.</span>';
@@ -218,6 +218,6 @@ export const calculators = [
       s += '<br><span style="opacity:.75;">Antes de todo esto: HEMOCULTIVOS. Y después, desescalar en cuanto se conozca el germen y su sensibilidad.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `${r.farmacos.length} fármacos${r.listeria ? ', con ampicilina' : ''}${r.dexa ? ' y dexametasona' : ''}`
+    fragment: r => r.invalido ? 'valores no válidos' : `${r.farmacos.length} fármacos${r.listeria ? ', con ampicilina' : ''}${r.dexa ? ' y dexametasona' : ''}`
   }
 ];

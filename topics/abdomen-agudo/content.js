@@ -15,7 +15,7 @@ export const meta = {
 };
 
 export const definicionText = `<p style="margin:0 0 14px;">El dolor abdominal agudo es uno de los motivos de consulta más frecuentes en urgencias: supone entre el <strong>5% y el 10%</strong> de todas las visitas. La mayoría de sus causas son benignas, pero varias son <strong>dependientes del tiempo</strong>, y los procesos que acaban en cirugía se reducen a cuatro mecanismos: <strong>obstrucción, hemorragia, isquemia y perforación</strong>. La necesidad de cirugía general urgente es por sí misma un factor de riesgo independiente de complicaciones y muerte.</p>
-<p style="margin:0 0 14px;">En 1921 Zachary Cope escribio su tratado sobre el diagnóstico precoz del abdomen agudo porque demasiados pacientes sufrian un retraso en el diagnóstico y el tratamiento. Un siglo después, la revisión de Rogers y Kirton de 2024 constata que, pese a la ecografía, la tomografía y la resonancia, <strong>los errores y los retrasos siguen ocurriendo</strong>, y los atribuye a cuatro puntos: la analgesia que se retrasa sin motivo, el uso de la imagen, la consulta quirúrgica tardía y los <strong>sesgos cognitivos</strong>.</p>
+<p style="margin:0 0 14px;">En 1921 Zachary Cope escribió su tratado sobre el diagnóstico precoz del abdomen agudo porque demasiados pacientes sufrian un retraso en el diagnóstico y el tratamiento. Un siglo después, la revisión de Rogers y Kirton de 2024 constata que, pese a la ecografía, la tomografía y la resonancia, <strong>los errores y los retrasos siguen ocurriendo</strong>, y los atribuye a cuatro puntos: la analgesia que se retrasa sin motivo, el uso de la imagen, la consulta quirúrgica tardía y los <strong>sesgos cognitivos</strong>.</p>
 <p style="margin:0 0 14px;">Hoy el primero en ver al paciente casi nunca es un cirujano: es el médico de urgencias, el de atención primaria o el internista. Ese primer clínico decide la analgesia, la imagen y el momento de llamar al cirujano, y de esas tres decisiones depende buena parte del resultado. Este tema esta escrito para ese clínico.</p>`;
 
 export const bibliografia = [
@@ -38,7 +38,7 @@ export const content = {
       { prueba: 'Amilasa y lipasa', utilidad: 'Apoyan la pancreatitis, pero son un ejemplo clásico de sesgo: una amilasa elevada en un paciente con consumo de alcohol lleva a diagnosticar pancreatitis, y una perforación de intestino delgado también puede elevarla. Un dato aislado no cierra el diagnóstico.' },
       { prueba: 'Bilirrubina y pruebas hepáticas', utilidad: 'La colestasis (ictericia, elevación de fosfatasa alcalina, GGT y transaminasas) es uno de los dominios de los criterios de Tokio de colangitis. Una bilirrubina de 5 mg/dL o más es criterio de colangitis moderada.' },
       { prueba: 'Lactato y gasometría', utilidad: 'Orientan sobre la hipoperfusión y la isquemia. Un lactato normal no descarta la isquemia mesentérica en su fase inicial.' },
-      { prueba: 'Función renal, coagulación y plaquetas', utilidad: 'Definen la disfunción de órgano que gradua como grave una colecistitis o una colangitis: creatinina mayor de 2 mg/dL, INR mayor de 1.5 o plaquetas por debajo de 100.000.' },
+      { prueba: 'Función renal, coagulación y plaquetas', utilidad: 'Definen la disfunción de órgano que gradúa como grave una colecistitis o una colangitis: creatinina mayor de 2 mg/dL, INR mayor de 1.5 o plaquetas por debajo de 100.000.' },
       { prueba: 'Prueba de embarazo', utilidad: 'En toda mujer en edad fértil antes de decidir la imagen, porque cambia la técnica de primera elección y el diagnóstico diferencial (embarazo ectópico roto).' }
     ],
     no_invasivos: [
@@ -106,7 +106,7 @@ export const content = {
       imagen: 'Tomografía de abdomen y pelvis con contraste intravenoso en el adulto no gestante. Ecografía en la sospecha biliar y en la apendicitis cuando es posible, y como primera prueba en la embarazada. Radiografía simple solo ante una peritonitis franca, para buscar aire libre.',
       complementarios: 'Lectura prioritaria de la tomografía del dolor abdominal por radiología, que acorta el tiempo hasta la intervención.',
       dx_diferencial: 'No aplica.',
-      tx_medico: 'Que la imagen no detenga todo lo demás: transmitir las imagenes y conciliar la lectura entre especialistas con rapidez. Esperar 2 horas o más al informe definitivo se asocia a más complicaciones sistémicas y muertes por el retraso en la consulta y el control del foco.',
+      tx_medico: 'Que la imagen no detenga todo lo demás: transmitir las imágenes y conciliar la lectura entre especialistas con rapidez. Esperar 2 horas o más al informe definitivo se asocia a más complicaciones sistémicas y muertes por el retraso en la consulta y el control del foco.',
       tx_farmacologico: 'No aplica.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'No aplica.',
@@ -129,7 +129,7 @@ export const content = {
       laboratorio: 'Los recuentos y reactantes pueden ser normales pese a un proceso grave.',
       imagen: 'La tomografía con contraste tiene aquí un beneficio particular: detectar aire libre, inflamación o isquemia puede adelantar la laparotomía y el control del foco.',
       complementarios: 'Lactato y gasometría si hay sospecha de isquemia o hipoperfusión.',
-      dx_diferencial: 'Isquemia mesentérica, perforación contenida, colecistitis alitiasica, diverticulitis complicada y causas extraabdominales.',
+      dx_diferencial: 'Isquemia mesentérica, perforación contenida, colecistitis alitiásica, diverticulitis complicada y causas extraabdominales.',
       tx_medico: 'Umbral bajo para la imagen y para la consulta quirúrgica.',
       tx_farmacologico: 'Analgesia a dosis moderadas, igual que en el joven.',
       tx_intervencionista: 'Control precoz del foco cuando la imagen lo indica.',
@@ -145,7 +145,7 @@ export const content = {
       nombre: 'Consulta quirúrgica precoz y control del foco',
       color: '#8c2e2e',
       definicion: 'Decisión de solicitar la valoración del cirujano sin esperar a completar todo el estudio, porque el retraso se asocia a complicaciones y muerte.',
-      fisiopatologia: 'Lo que mejora el resultado es la intervención a tiempo y el control del foco. Cada eslabon que se retrasa (imagen, informe, consulta) aplaza ese control.',
+      fisiopatologia: 'Lo que mejora el resultado es la intervención a tiempo y el control del foco. Cada eslabón que se retrasa (imagen, informe, consulta) aplaza ese control.',
       epidemiologia: 'La consulta quirúrgica precoz se ha asociado de forma constante a menos complicaciones y muertes, y la consulta con cirujanos presentes en el hospital reduce la mortalidad en los cuadros que requieren cirugía general urgente. Pero la disponibilidad de cirujanos las 24 horas no es real en muchos entornos rurales o desatendidos.',
       factores_riesgo: ['Esperar al informe de la tomografía', 'Desacuerdos sobre la lectura de la imagen', 'Falta de cirujano presente', 'Sesgos cognitivos del primer clínico', 'Disparidades raciales en el acceso a la consulta'],
       clinica: 'Cualquier sospecha de obstrucción, hemorragia, isquemia o perforación, signos de peritonitis o inestabilidad.',
@@ -178,7 +178,7 @@ export const content = {
       imagen: 'Un hallazgo de imagen puede anclar el razonamiento igual que un dato analítico.',
       complementarios: 'Analizar los errores después, que es la sexta estrategia de Croskerry.',
       dx_diferencial: 'Mantener abierto el diferencial hasta que los datos encajen.',
-      tx_medico: 'Obligarse a ir más despacio en la incertidumbre. Como en el trauma, cuando no se avanza en la estabilización se para, se reevalua y se vuelve al ABC. Descartar lo peor es la estrategia de seguridad.',
+      tx_medico: 'Obligarse a ir más despacio en la incertidumbre. Como en el trauma, cuando no se avanza en la estabilización se para, se reevalúa y se vuelve al ABC. Descartar lo peor es la estrategia de seguridad.',
       tx_farmacologico: 'No aplica.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'No aplica.',
@@ -194,7 +194,7 @@ export const content = {
       color: '#3f6b52',
       definicion: 'Colecistitis, colangitis y pancreatitis agudas, tres causas frecuentes de abdomen agudo que cuentan con criterios diagnósticos o recomendaciones de manejo propios.',
       fisiopatologia: 'La obstrucción del cístico produce la colecistitis; la obstrucción de la vía biliar con infección produce la colangitis, que puede progresar a sepsis; la pancreatitis es una inflamación que puede ser leve o necrotizante.',
-      epidemiologia: 'La triada de Charcot, clásica para la colangitis, solo aparecio en el 21% al 26% de los pacientes en series multicentricas recientes. El signo de Murphy tuvo una sensibilidad del 20.5% en la validación de los criterios de colecistitis.',
+      epidemiologia: 'La triada de Charcot, clásica para la colangitis, solo apareció en el 21% al 26% de los pacientes en series multicentricas recientes. El signo de Murphy tuvo una sensibilidad del 20.5% en la validación de los criterios de colecistitis.',
       factores_riesgo: ['Litiasis biliar', 'Procedimientos biliares previos', 'Prótesis biliar', 'Consumo de alcohol en la pancreatitis', 'Edad avanzada en la colangitis grave'],
       clinica: 'Colecistitis: dolor en hipocondrio derecho, Murphy, fiebre. Colangitis: fiebre o escalofríos, ictericia, dolor. Pancreatitis: dolor epigástrico con elevación de enzimas pancreáticas.',
       criterios_dx: 'Colecistitis (Tokio 2018): sospecha con un signo local y uno sistémico; definitiva si además hay imagen característica. Colangitis (Tokio 2018): sospecha con inflamación sistémica más colestasis o imagen; definitiva con los tres.',
@@ -366,6 +366,6 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">Dos detalles que explican el diseño. El <strong>signo de Murphy</strong> es específico pero solo tuvo un 20.5% de sensibilidad, de modo que su ausencia no descarta la colecistitis. Y el <strong>dolor abdominal</strong> se excluyo de los criterios de colangitis porque al incluirlo la especificidad caia al 66% por los falsos positivos de colecistitis; sin el, la sensibilidad fue del 91.8% y la especificidad del 77.7%. La triada de Charcot completa solo aparecio en el 21% al 26% de los pacientes.</div>`
+      <div class="figure-grade-box">Dos detalles que explican el diseño. El <strong>signo de Murphy</strong> es específico pero solo tuvo un 20.5% de sensibilidad, de modo que su ausencia no descarta la colecistitis. Y el <strong>dolor abdominal</strong> se excluyo de los criterios de colangitis porque al incluirlo la especificidad caia al 66% por los falsos positivos de colecistitis; sin el, la sensibilidad fue del 91.8% y la especificidad del 77.7%. La triada de Charcot completa solo apareció en el 21% al 26% de los pacientes.</div>`
   }
 };

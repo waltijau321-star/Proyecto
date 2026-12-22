@@ -82,7 +82,7 @@ export const calculators = [
         s += '<br><span style="opacity:.8;">Con 30 sobre 30 no se aplica el punto de ajuste, porque la escala no supera su máximo.</span>';
       }
       if (r.sensorial) {
-        s += '<br><strong style="color:#8c3a34;">Cuidado: había hipoacusia, mala visión o barrera idiomatica durante la prueba.</strong> Eso invalida buena parte del resultado, porque el paciente puede fallar ítems que no ha oído o no ha visto bien. Hay que repetir la prueba con audifonos y gafas puestos, en un entorno silencioso y en su idioma, antes de darla por valida. Es una de las causas más frecuentes de falso positivo.';
+        s += '<br><strong style="color:#8c3a34;">Cuidado: había hipoacusia, mala visión o barrera idiomatica durante la prueba.</strong> Eso invalida buena parte del resultado, porque el paciente puede fallar ítems que no ha oído o no ha visto bien. Hay que repetir la prueba con audífonos y gafas puestos, en un entorno silencioso y en su idioma, antes de darla por valida. Es una de las causas más frecuentes de falso positivo.';
       }
       s += '<br><span style="opacity:.75;">Ninguna de las dos escalas distingue la CAUSA del deterioro, y ambas se distorsionan con el nivel educativo. La prueba del reloj añade información ejecutiva y visuoespacial en menos de dos minutos.</span>';
       return s;
@@ -111,7 +111,7 @@ export const calculators = [
         { v: 'agudo', t: 'Inicio agudo, curso fluctuante y alteración de la ATENCIÓN' },
         { v: 'rapido', t: 'Progresión evidente en semanas o pocos meses' }
       ] },
-      { type: 'note', text: 'Las actividades INSTRUMENTALES (dinero, medicación, transporte, telefono, casa) se pierden ANTES que las básicas, y por eso son las que marcan la transición a demencia. Preguntar por hechos concretos y no por impresiones, y preguntarselo al informante: el paciente con anosognosia minimiza y el que tiene depresión exagera.' }
+      { type: 'note', text: 'Las actividades INSTRUMENTALES (dinero, medicación, transporte, telefono, casa) se pierden ANTES que las básicas, y por eso son las que marcan la transición a demencia. Preguntar por hechos concretos y no por impresiones, y preguntárselo al informante: el paciente con anosognosia minimiza y el que tiene depresión exagera.' }
     ],
     compute(v) {
       const perdidas = [];
@@ -186,8 +186,8 @@ export const calculators = [
       } else {
         s += '<span style="color:#8a6a1f;">Entre 5 y 6 la escala NO discrimina.</span> Es la zona compatible con forma MIXTA, que en el paciente mayor es probablemente la situación más frecuente: patología de Alzheimer y patología vascular conviviendo. La conducta práctica no cambia mucho, porque conviene tratar las dos cosas a la vez.';
       }
-      if (r.presentes.length) s += `<br><span style="opacity:.75;">Puntuan: ${r.presentes.join(', ')}.</span>`;
-      if (r.focal) s += '<br><strong style="color:#8c3a34;">Hay focalidad neurológica o antecedente de ictus.</strong> Esto obliga a completar el estudio etiológico del evento cerebrovascular: electrocardiograma y monitorización prolongada para buscar fibrilación auricular, estudio de troncos supraaorticos y ecocardiograma, porque de ahi sale la prevención secundaria.';
+      if (r.presentes.length) s += `<br><span style="opacity:.75;">Puntúan: ${r.presentes.join(', ')}.</span>`;
+      if (r.focal) s += '<br><strong style="color:#8c3a34;">Hay focalidad neurológica o antecedente de ictus.</strong> Esto obliga a completar el estudio etiológico del evento cerebrovascular: electrocardiograma y monitorización prolongada para buscar fibrilación auricular, estudio de troncos supraaorticos y ecocardiograma, porque de ahí sale la prevención secundaria.';
       s += '<br><span style="opacity:.75;">Recordatorio de perfil clínico: en la demencia vascular la memoria MEJORA al dar pistas y la marcha se altera pronto; en el Alzheimer la pista no ayuda y la marcha se afecta tarde.</span>';
       return s;
     },
@@ -233,7 +233,7 @@ export const calculators = [
       if (r.olvidos.length) {
         s += `<br><strong style="color:#8a6a1f;">Y queda pendiente lo que no sale en ninguna analítica:</strong><br>${r.olvidos.map(x => '&nbsp;· ' + x).join('<br>')}`;
       } else {
-        s += '<br><span style="color:#3f6b52;">Además se han cubierto las causas contribuyentes que no aparecen en la analítica: medicación, depresión, audición, visión y sueño. Ahi es donde más se gana con menos esfuerzo.</span>';
+        s += '<br><span style="color:#3f6b52;">Además se han cubierto las causas contribuyentes que no aparecen en la analítica: medicación, depresión, audición, visión y sueño. Ahí es donde más se gana con menos esfuerzo.</span>';
       }
       if (r.precoz) {
         s += '<br><strong style="color:#6b2d4a;">Inicio precoz, presentación atípica o progresión rápida: hay que AMPLIAR el estudio.</strong> Serología de VIH y de sífilis, autoinmunidad y anticuerpos onconeuronales y de superficie neuronal, análisis de líquido cefalorraquídeo, búsqueda de neoplasia oculta y valoración de estudio genético con consejo previo. Los biomarcadores de amiloide y tau, que en un caso típico no aportan, aquí si tienen indicación. Y si la progresión es de semanas, el estudio se hace EN PARALELO y con urgencia.';

@@ -53,14 +53,14 @@ export const calculators = [
       let s = '';
       if (r.p === 'asimetrica') {
         s += '<strong style="color:#8c3a34;">MONONEURITIS MÚLTIPLE. Es el único patrón URGENTE del tema.</strong> Varios nervios afectados de forma sucesiva y asimétrica significa infartos del tronco nervioso por inflamación de los vasa nervorum: es una VASCULITIS hasta que se demuestre lo contrario. ';
-        s += 'Corresponde estudio SIN DEMORA: velocidad de sedimentación, proteína C reactiva, ANCA, factor reumatoide, crioglobulinas, complemento, anticuerpos antinucleares, serologías de hepatitis B y C, y VIH. Si la sospecha es alta, no se espera a la biopsia para iniciar corticoides e inmunosupresor, porque cada dia de retraso son axones que no se recuperan. ';
+        s += 'Corresponde estudio SIN DEMORA: velocidad de sedimentación, proteína C reactiva, ANCA, factor reumatoide, crioglobulinas, complemento, anticuerpos antinucleares, serologías de hepatitis B y C, y VIH. Si la sospecha es alta, no se espera a la biopsia para iniciar corticoides e inmunosupresor, porque cada día de retraso son axones que no se recuperan. ';
         if (r.sistemicos) s += '<br><strong style="color:#8c3a34;">Además hay síntomas sistémicos</strong>, lo que refuerza mucho la sospecha de vasculitis sistémica y obliga a buscar afectación de otros órganos: riñón, pulmón y piel.';
         else s += '<br>La ausencia de síntomas sistémicos no descarta nada: existe la vasculitis NO sistémica limitada al nervio periférico, cuyo diagnóstico se apoya en la biopsia de nervio sural.';
         return s;
       }
       if (r.p === 'unnervio') {
         s += '<strong style="color:#3d5a73;">MONONEUROPATIA.</strong> Casi siempre por atrapamiento o compresión en un punto anatómico estrecho: mediano en el túnel carpiano, cubital en el codo, radial en la canaladura humeral, peroneo en la cabeza del perone. ';
-        s += 'Corresponde localizar la lesión con electroneurograma y, si esta disponible, con ecografía de nervio. Tratamiento conservador con ferula y modificación de la actividad, y cirugía si hay déficit motor, atrofia o fracaso del tratamiento conservador. ';
+        s += 'Corresponde localizar la lesión con electroneurograma y, si esta disponible, con ecografía de nervio. Tratamiento conservador con férula y modificación de la actividad, y cirugía si hay déficit motor, atrofia o fracaso del tratamiento conservador. ';
         s += '<br><strong style="color:#8a6a1f;">Dos comprobaciones que se olvidan</strong>: buscar una causa que aumente la susceptibilidad del nervio (diabetes, hipotiroidismo, embarazo, acromegalia, amiloidosis) y, si aparecen más nervios después, replantear el diagnóstico hacia una mononeuritis múltiple.';
         return s;
       }
@@ -71,7 +71,7 @@ export const calculators = [
         else s += `Con ${r.semanas} semanas esta en la zona intermedia entre la forma aguda y la crónica. Hay que vigilar la evolución: si sigue progresando más allá de las 8 semanas, se comporta como forma crónica.`;
         return s;
       }
-      s += `<strong style="color:#3f6b52;">POLINEUROPATÍA DISTAL SIMÉTRICA</strong>, el patrón más frecuente y dependiente de la longitud del axon. Diferencial: diabetes y prediabetes, alcohol, déficit de vitamina B12, uremia, hipotiroidismo, fármacos y tóxicos, paraproteinemia y las formas hereditarias. `;
+      s += `<strong style="color:#3f6b52;">POLINEUROPATÍA DISTAL SIMÉTRICA</strong>, el patrón más frecuente y dependiente de la longitud del axón. Diferencial: diabetes y prediabetes, alcohol, déficit de vitamina B12, uremia, hipotiroidismo, fármacos y tóxicos, paraproteinemia y las formas hereditarias. `;
       s += 'Estudio: glucemia con SOBRECARGA ORAL, vitamina B12 con ácido metilmalónico e inmunofijación en suero. Y revisar la lista completa de fármacos y tóxicos, incluido el óxido nitroso inhalado en pacientes jóvenes.';
       if (r.fibraFina) {
         s += '<br><strong style="color:#6b4a8c;">Con predominio de dolor quemante y fuerza y reflejos normales, hay que pensar en NEUROPATÍA DE FIBRA FINA.</strong> El electroneurograma explora la fibra gruesa y por eso saldra NORMAL, lo que no descarta nada. La confirmación es la biopsia cutánea con densidad de fibras intraepidérmicas, y la causa más frecuente que se pasa por alto es la PREDIABETES, que solo aparece con sobrecarga oral de glucosa.';
@@ -121,10 +121,10 @@ export const calculators = [
       if (r.completo) {
         s += '<strong style="color:#3f6b52;">Las tres pruebas de mayor rendimiento están hechas.</strong> Glucemia, vitamina B12 e inmunofijación en suero concentran casi todo el rendimiento diagnóstico en la polineuropatía distal simétrica. ';
       } else {
-        s += `<strong style="color:#8c3a34;">Faltan pruebas del nucleo del estudio</strong>: ${r.faltan.join('; ')}. La inmunofijación es la que más se olvida y es más sensible que la electroforesis sola: busca una gammapatía monoclonal que puede ser la causa y que abre un estudio hematológico propio. `;
+        s += `<strong style="color:#8c3a34;">Faltan pruebas del núcleo del estudio</strong>: ${r.faltan.join('; ')}. La inmunofijación es la que más se olvida y es más sensible que la electroforesis sola: busca una gammapatía monoclonal que puede ser la causa y que abre un estudio hematológico propio. `;
       }
       if (!r.farmacos) {
-        s += '<br><strong style="color:#8c3a34;">Falta la revisión de FÁRMACOS y TÓXICOS</strong>, que no cuesta nada y explica muchos casos: quimioterapicos, amiodarona, metronidazol y nitrofurantoína prolongados, linezolid, isoniazida sin piridoxina, alcohol, plomo, arsénico y el ÓXIDO NITROSO inhalado con fines recreativos, que produce un cuadro por déficit funcional de B12 en jóvenes y que solo aparece si se pregunta.';
+        s += '<br><strong style="color:#8c3a34;">Falta la revisión de FÁRMACOS y TÓXICOS</strong>, que no cuesta nada y explica muchos casos: quimioterápicos, amiodarona, metronidazol y nitrofurantoína prolongados, linezolid, isoniazida sin piridoxina, alcohol, plomo, arsénico y el ÓXIDO NITROSO inhalado con fines recreativos, que produce un cuadro por déficit funcional de B12 en jóvenes y que solo aparece si se pregunta.';
       }
       if (!r.enmg) {
         s += '<br><strong style="color:#8a6a1f;">Falta el electroneurograma</strong>, que separa lo AXONAL (la gran mayoría, de origen tóxico, metabólico o carencial) de lo DESMIELINIZANTE (mucho menos frecuente pero potencialmente tratable con inmunoterapia). Esa distinción cambia el pronóstico y el tratamiento. Recordar que sale NORMAL en la neuropatía de fibra fina.';
@@ -132,14 +132,14 @@ export const calculators = [
       if (r.dirigido.length) {
         s += `<br><strong style="color:#8a6a1f;">Ampliaciones que sugieren las pistas presentes:</strong><br>${r.dirigido.map(x => '&nbsp;· ' + x).join('<br>')}`;
       } else if (r.completo) {
-        s += '<br>Sin pistas que orienten hacia una ampliación concreta. Si el estudio completo resulta negativo, una parte de las polineuropatías se queda como criptogénica, y esa es una conclusion legitima siempre que el nucleo del estudio se haya hecho.';
+        s += '<br>Sin pistas que orienten hacia una ampliación concreta. Si el estudio completo resulta negativo, una parte de las polineuropatías se queda como criptogénica, y esa es una conclusion legitima siempre que el núcleo del estudio se haya hecho.';
       }
       return s;
     },
     fragment: r => {
       const base = r.completo
-        ? 'nucleo del estudio completo'
-        : (r.faltan.length > 1 ? `faltan ${r.faltan.length} pruebas del nucleo` : 'falta 1 prueba del nucleo');
+        ? 'núcleo del estudio completo'
+        : (r.faltan.length > 1 ? `faltan ${r.faltan.length} pruebas del núcleo` : 'falta 1 prueba del núcleo');
       const amp = r.dirigido.length > 1 ? `, ${r.dirigido.length} ampliaciones sugeridas` : (r.dirigido.length === 1 ? ', 1 ampliación sugerida' : '');
       return base + amp;
     }
@@ -187,7 +187,7 @@ export const calculators = [
       if (r.dentro72) s += `con ${r.horas} horas de evolución se esta DENTRO de la ventana de 72 horas. Corticoide oral cuanto antes, que es la intervención con mejor respaldo y la que más mejora la probabilidad de recuperación completa.`;
       else s += `con ${r.horas} horas ya se ha superado la ventana óptima de 72 horas, donde el beneficio esta mejor demostrado. Aun así, en la práctica se suele pautar si el paciente consulta poco después, valorando el balance individual. Lo que no cambia es el resto del manejo.`;
       s += '<br><strong>2. Protección ocular: </strong>';
-      if (!r.cierraOjo) s += '<strong style="color:#8c3a34;">el ojo NO cierra por completo en este grado, y ahi esta la única secuela realmente grave del cuadro.</strong> Lágrimas artificiales frecuentes durante el dia, pomada lubricante y OCLUSIÓN del ojo por la noche, más gafas de sol en el exterior. Sin cierre palpebral, la cornea se deseca y se úlcera. Es lo que más se olvida al alta.';
+      if (!r.cierraOjo) s += '<strong style="color:#8c3a34;">el ojo NO cierra por completo en este grado, y ahí esta la única secuela realmente grave del cuadro.</strong> Lágrimas artificiales frecuentes durante el día, pomada lubricante y OCLUSIÓN del ojo por la noche, más gafas de sol en el exterior. Sin cierre palpebral, la cornea se deseca y se úlcera. Es lo que más se olvida al alta.';
       else s += 'el ojo cierra en este grado, pero conviene pautar lágrimas artificiales igualmente y advertir al paciente de que consulte si nota sequedad, dolor o enrojecimiento ocular.';
       if (r.vesiculas) {
         s += '<br><strong style="color:#8c3a34;">3. Hay VESICULAS: es un síndrome de RAMSAY HUNT</strong>, por reactivación del virus varicela-zóster en el ganglio geniculado. Recupera peor que la parálisis de Bell, y aquí el ANTIVIRAL si esta claramente indicado junto con el corticoide. Explorar también la audición y el equilibrio, porque puede asociar afectación del octavo par.';
@@ -198,7 +198,7 @@ export const calculators = [
         s += '<br><strong style="color:#8c3a34;">Y hay datos que hacen que esto NO se comporte como una parálisis de Bell';
         if (r.bilateral) s += ' (bilateral, recurrente o con otros pares afectados)';
         if (r.lenta) s += ' (instauración progresiva en más de 3 semanas, cuando la de Bell alcanza su máximo en 72 horas)';
-        s += '.</strong> Corresponde neuroimagen y estudio dirigido: síndrome de Guillain-Barré, enfermedad de Lyme, sarcoidosis, VIH, linfoma, tumor de parótida o del angulo pontocerebeloso.';
+        s += '.</strong> Corresponde neuroimagen y estudio dirigido: síndrome de Guillain-Barré, enfermedad de Lyme, sarcoidosis, VIH, linfoma, tumor de parótida o del ángulo pontocerebeloso.';
       }
       s += '<br><span style="opacity:.75;">Revisión a las 2 o 3 semanas y a los 3 meses. Si NO ha empezado a mejorar a los 3 o 4 meses, hay que replantear el diagnóstico y pedir imagen.</span>';
       return s;
@@ -247,7 +247,7 @@ export const calculators = [
         if (r.pots) {
           s += `<br><strong style="color:#3d5a73;">Pero la frecuencia cardiaca ha subido ${r.dFc} latidos SIN caída tensional que cumpla criterio.</strong> Eso apunta a un SÍNDROME DE TAQUICARDIA POSTURAL, que es una entidad distinta: exige un aumento de 30 latidos o más en los 10 primeros minutos de bipedestación y síntomas de al menos 3 meses. Antes de etiquetarlo hay que descartar deshidratación, anemia, hipertiroidismo, feocromocitoma, fármacos y desacondicionamiento. El tratamiento es sal, líquidos, medias de compresión y EJERCICIO PROGRESIVO, no reposo, que empeora el cuadro.`;
         } else {
-          s += 'Si el paciente tiene síntomas ortostáticos claros, conviene repetir la medición en otro momento del dia, preferentemente por la MAÑANA y en ayunas, o tras una comida, que es cuando la hipotensión postprandial se hace evidente.';
+          s += 'Si el paciente tiene síntomas ortostáticos claros, conviene repetir la medición en otro momento del día, preferentemente por la MAÑANA y en ayunas, o tras una comida, que es cuando la hipotensión postprandial se hace evidente.';
         }
         return s;
       }
@@ -270,7 +270,7 @@ export const calculators = [
       return s;
     },
     fragment: r => {
-      if (r.invalido) return 'valores no validos';
+      if (r.invalido) return 'valores no válidos';
       if (!r.ho) return r.pots ? `sin hipotensión ortostática, aumento de ${r.dFc} lpm: valorar taquicardia postural` : 'sin criterio de hipotensión ortostática';
       return `hipotensión ortostática, origen ${r.neurogenica ? 'neurogenico' : 'no neurogenico'}`;
     }

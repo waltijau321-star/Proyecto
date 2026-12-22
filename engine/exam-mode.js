@@ -5,6 +5,7 @@
 // existente; el examen en sí corre en su propia página (sección "examen"), con cronómetro,
 // para que se sienta como un examen real y no como un modal más.
 import { registry, loadTopic } from '../topics/registry.js';
+import { temarioBlocks } from '../topics/temario-index.js';
 import { syncGet, syncSet } from './cloud-sync.js';
 import { updateQuizSRS, dueQuestionIndices } from './quiz-srs.js';
 import { trackEvent } from './usage-tracking.js';
@@ -163,6 +164,15 @@ function exitExam() {
 }
 
 /* ---------------- Configuración (modal) ---------------- */
+// Las areas son los bloques del temario que ya tienen algun tema con preguntas. Un tema puede
+// estar en dos (la falla renal, en Nefrologia y en Medicina Critica) y cuenta en las dos.
+export function areasDeExamen(bloques, idsDisponibles) {
+  return bloques.map(b => {
+    const clusters = b.groups ? b.groups.flatMap(g => g.clusters) : b.clusters;
+    const ids = [...new Set(clusters.flatMap(c => c.items.map(it => it.topicId)).filter(id => idsDisponibles.includes(id)))];
+    return { titulo: b.title.replace(/^[IVXLC]+\.\s*/, ''), ids };
+  }).filter(a => a.ids.length);
+}
 function formHTML(pool) {
   const maxQ = pool.reduce((a, t) => a + t.quiz.length, 0);
   const topicChecks = pool.map(t => `
@@ -179,10 +189,19 @@ function formHTML(pool) {
           <option value="dificil">Difícil</option>
         </select>
       </div>
+      <div class="calc-field field-full"><label for="exam-area">Área</label>
+        <select id="exam-area">
+          <option value="">Todas las áreas</option>
+          ${areasDeExamen(temarioBlocks, pool.map(t => t.id)).map((a, i) => `<option value="${i}">${a.titulo} (${a.ids.length})</option>`).join('')}
+        </select>
+      </div>
       <div class="calc-field field-full"><label>Temas a incluir</label>
         <div class="exam-topic-checks">${topicChecks}</div>
+        <div class="exam-topic-pie"><span id="exam-cuantas" role="status"></span>
+          <button type="button" class="calc-copy" id="exam-todos">Marcar todos</button>
+          <button type="button" class="calc-copy" id="exam-ninguno">Quitar todos</button></div>
       </div>
-      <button type="submit" class="field-full">Comenzar examen simulado</button>
+      <button type="submit" class="field-full home-hoy-btn">Comenzar examen simulado</button>
     </form>`;
 }
 
@@ -229,15 +248,42 @@ async function openExamConfigModal() {
   document.body.style.overflow = 'hidden';
 
   const form = m.querySelector('#exam-form');
+  if (form) conectarTemas(m, pool);
   if (form) form.addEventListener('submit', (e) => {
     e.preventDefault();
     const n = Math.max(1, parseInt(m.querySelector('#exam-numq').value, 10) || 20);
     const difficulty = m.querySelector('#exam-difficulty').value;
-    const topicIds = [...m.querySelectorAll('.exam-topic-check input:checked')].map(el => el.value);
+    const topicIds = temasMarcados(m);
     if (!topicIds.length) return;
     window.closeModal();
     startExam(n, difficulty, topicIds);
   });
+}
+
+// Solo cuentan los temas a la vista: elegir un area oculta y desmarca los demas.
+function temasMarcados(m) { return [...m.querySelectorAll('.exam-topic-check input:checked')].map(el => el.value); }
+function conectarTemas(m, pool) {
+  const areas = areasDeExamen(temarioBlocks, pool.map(t => t.id));
+  const filas = [...m.querySelectorAll('.exam-topic-check')];
+  const boton = m.querySelector('#exam-form button[type="submit"]');
+  const contar = () => {
+    const ids = temasMarcados(m);
+    const n = buildPool(pool, m.querySelector('#exam-difficulty').value, ids).length;
+    m.querySelector('#exam-cuantas').textContent = !ids.length ? 'Marca al menos un tema.'
+      : `${ids.length} tema${ids.length === 1 ? '' : 's'}, ${n} pregunta${n === 1 ? '' : 's'} disponible${n === 1 ? '' : 's'}`;
+    boton.disabled = !n;
+  };
+  const marcar = v => { filas.forEach(f => { f.querySelector('input').checked = v && f.style.display !== 'none'; }); contar(); };
+  m.querySelector('#exam-area').addEventListener('change', e => {
+    const area = e.target.value === '' ? null : areas[+e.target.value];
+    filas.forEach(f => { f.style.display = !area || area.ids.includes(f.querySelector('input').value) ? '' : 'none'; });
+    marcar(true);
+  });
+  m.querySelector('#exam-todos').addEventListener('click', () => marcar(true));
+  m.querySelector('#exam-ninguno').addEventListener('click', () => marcar(false));
+  m.querySelector('#exam-difficulty').addEventListener('change', contar);
+  filas.forEach(f => f.addEventListener('change', contar));
+  contar();
 }
 
 function startExam(numQuestions, difficulty, topicIds) {

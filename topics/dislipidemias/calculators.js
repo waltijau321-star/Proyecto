@@ -21,9 +21,9 @@ const OBJETIVOS = {
   extremo:  { esc: 'menor de 40', escRed: true,  ahaLdl: 'menor de 55', ahaNoHdl: 'menor de 85',
               ejemplo: 'Eventos cardiovasculares recurrentes pese a tratamiento, o enfermedad polivascular.' },
   muyalto:  { esc: 'menor de 55', escRed: true,  ahaLdl: 'menor de 55', ahaNoHdl: 'menor de 85',
-              ejemplo: 'ECV ateroesclerótica establecida, diabetes con dano de órgano, o SCORE2 20% o mayor.' },
+              ejemplo: 'ECV ateroesclerótica establecida, diabetes con daño de órgano, o SCORE2 20% o mayor.' },
   alto:     { esc: 'menor de 70', escRed: true,  ahaLdl: 'menor de 70', ahaNoHdl: 'menor de 100',
-              ejemplo: 'SCORE2 de 10 a 20%, hipercolesterolemia familiar, diabetes sin dano de órgano, ERC moderada.' },
+              ejemplo: 'SCORE2 de 10 a 20%, hipercolesterolemia familiar, diabetes sin daño de órgano, ERC moderada.' },
   moderado: { esc: 'menor de 100', escRed: false, ahaLdl: 'menor de 100', ahaNoHdl: 'menor de 130',
               ejemplo: 'SCORE2 de 5 a 10% (o PREVENT de 5 a menos de 10%).' },
   bajo:     { esc: 'menor de 116', escRed: false, ahaLdl: 'estilo de vida', ahaNoHdl: 'estilo de vida',
@@ -112,7 +112,7 @@ export const calculators = [
       { name: 'exam', id: 'dl-hf-exam', type: 'select', label: 'Exploración física (elige la de mayor puntuación)', options: [
         { value: '', label: 'Selecciona' },
         { value: '0', label: 'Sin xantomas ni arco corneal (0)' },
-        { value: '4', label: 'Arco corneal antes de los 45 anos (4)' },
+        { value: '4', label: 'Arco corneal antes de los 45 años (4)' },
         { value: '6', label: 'Xantomas tendinosos (6)' } ] },
       { name: 'ldl', id: 'dl-hf-ldl', type: 'number', label: 'cLDL sin tratamiento (mg/dL)', placeholder: 'ej. 260' },
       { name: 'dna', id: 'dl-hf-dna', type: 'select', label: 'Estudio genético', options: [
@@ -151,9 +151,9 @@ export const calculators = [
         { value: 'ninguna', label: 'Ninguna' },
         { value: 'moderada', label: 'Moderada intensidad (reducción del 35%)' },
         { value: 'alta', label: 'Alta intensidad (reducción del 50%)' } ] },
-      { name: 'ezetimiba', id: 'dl-dc-eze', type: 'checkbox', label: 'Anadir ezetimiba (20% adicional)' },
-      { name: 'bempedoico', id: 'dl-dc-bemp', type: 'checkbox', label: 'Anadir ácido bempedoico (18% adicional)' },
-      { name: 'pcsk9', id: 'dl-dc-pcsk9', type: 'checkbox', label: 'Anadir inhibidor de PCSK9 o inclisiran (55% adicional)' },
+      { name: 'ezetimiba', id: 'dl-dc-eze', type: 'checkbox', label: 'Añadir ezetimiba (20% adicional)' },
+      { name: 'bempedoico', id: 'dl-dc-bemp', type: 'checkbox', label: 'Añadir ácido bempedoico (18% adicional)' },
+      { name: 'pcsk9', id: 'dl-dc-pcsk9', type: 'checkbox', label: 'Añadir inhibidor de PCSK9 o inclisiran (55% adicional)' },
       { type: 'note', text: 'Estimación orientativa: cada fármaco reduce un porcentaje relativo del cLDL restante. La respuesta individual varia; el valor real se comprueba con un perfil de control a las 4 a 12 semanas.' }
     ],
     compute(v) {

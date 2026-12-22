@@ -67,10 +67,10 @@ export const calculators = [
     format(r) {
       const txt = {
         'eritema-nodoso': '<strong style="color:#9c3a52;">Encaja con ERITEMA NODOSO</strong>, la paniculitis septal sin vasculitis y la más frecuente de todas. Lo que hay que hacer ahora no es tratar la piel: es buscar la causa.',
-        'paniculitis-lobulillar': '<strong style="color:#7a5a3a;">NO encaja con eritema nodoso</strong>, porque este no se úlcera ni deja atrofia. Hay que pensar en una paniculitis LOBULILLAR: lupica, pancreática, por déficit de alfa-1-antitripsina, facticia, o la histiocitica citofagica, que en realidad es un linfoma T subcutáneo.',
+        'paniculitis-lobulillar': '<strong style="color:#7a5a3a;">NO encaja con eritema nodoso</strong>, porque este no se úlcera ni deja atrofia. Hay que pensar en una paniculitis LOBULILLAR: lúpica, pancreática, por déficit de alfa-1-antitripsina, facticia, o la histiocitica citofagica, que en realidad es un linfoma T subcutáneo.',
         'sweet': '<strong style="color:#8a5a2e;">Encaja con SÍNDROME DE SWEET</strong> si hay fiebre y neutrofilia: es la dermatosis neutrofílica febril aguda, con placas dolorosas en miembros superiores, cara y cuello.',
-        'eritema-multiforme': '<strong style="color:#b05a2e;">Encaja con ERITEMA MULTIFORME</strong>. Comprueba que la diana sea PAPULAR y que todas las lesiones hayan salido en las primeras 72 horas: si son maculas y predominan en el tronco, se trata de otra enfermedad.',
-        'pioderma': '<strong style="color:#8c3a34;">Encaja con PIODERMA GANGRENOSO</strong>, sobre todo si el dolor es desproporcionado y la úlcera crecio rápido desde una papula o pústula estéril.'
+        'eritema-multiforme': '<strong style="color:#b05a2e;">Encaja con ERITEMA MULTIFORME</strong>. Comprueba que la diana sea PAPULAR y que todas las lesiones hayan salido en las primeras 72 horas: si son máculas y predominan en el tronco, se trata de otra enfermedad.',
+        'pioderma': '<strong style="color:#8c3a34;">Encaja con PIODERMA GANGRENOSO</strong>, sobre todo si el dolor es desproporcionado y la úlcera crecio rápido desde una pápula o pústula estéril.'
       }[r.sospecha];
       let s = `<span style="opacity:.85;">Capa afectada: ${r.capa}.</span><br>${txt}`;
       s += `<br><strong>Biopsia:</strong> ${r.biopsia}.`;
@@ -111,8 +111,8 @@ export const calculators = [
       const dirigido = [];
       const pistas = [];
       if (v.faringitis) { dirigido.push('El estudio de estreptococo pasa a ser prioritario: el eritema nodoso aparece 2 a 3 semanas después de la faringitis'); pistas.push({ causa: 'Faringitis estreptocócica', frec: '44% de los adultos y 48% de los niños' }); }
-      if (v.digestivo) { dirigido.push('Coprocultivo y estudio de huevos y parásitos, y valoración de enfermedad inflamatoria intestinal'); pistas.push({ causa: 'Enteropatia inflamatoria', frec: '1 a 4%' }); }
-      if (v.respiratorio || v.adenopatias) { dirigido.push('Radiografía de tórax leida buscando adenopatías hiliares bilaterales; si están, sarcoidosis'); pistas.push({ causa: 'Sarcoidosis', frec: '11 a 25%' }); }
+      if (v.digestivo) { dirigido.push('Coprocultivo y estudio de huevos y parásitos, y valoración de enfermedad inflamatoria intestinal'); pistas.push({ causa: 'Enteropatía inflamatoria', frec: '1 a 4%' }); }
+      if (v.respiratorio || v.adenopatias) { dirigido.push('Radiografía de tórax leída buscando adenopatías hiliares bilaterales; si están, sarcoidosis'); pistas.push({ causa: 'Sarcoidosis', frec: '11 a 25%' }); }
       if (v.farmaco) { dirigido.push('Revisar y, si se puede, retirar el fármaco sospechoso'); pistas.push({ causa: 'Farmacos', frec: '3 a 10%' }); }
       if (v.embarazo) { dirigido.push('Embarazo como causa posible; si hay coccidioidomicosis, el eritema nodoso es un signo de BUEN pronóstico porque la diseminación es menos probable'); pistas.push({ causa: 'Embarazo', frec: '2 a 5%' }); }
       if (v.riesgoTb) dirigido.push('Tuberculina, radiografía y baciloscopia de esputo. Con tuberculina positiva se recomienda tratamiento antituberculoso, con foco identificado o sin el');
@@ -127,7 +127,7 @@ export const calculators = [
       else s += '<br><br><span style="opacity:.85;">Sin datos dirigidos en la historia: el estudio básico es lo que corresponde, y la anamnesis hay que repetirla, porque es lo que más rinde.</span>';
       if (r.pistas.length) s += '<br><br><strong>Frecuencia de las causas que la historia sugiere</strong><br>' + r.pistas.map(p => `&bull; ${p.causa}: ${p.frec}`).join('<br>');
       if (r.lofgren) s += '<br><br><strong style="color:#3f6b52;">Posible síndrome de Lofgren.</strong> Es la forma de sarcoidosis de mejor pronóstico: la mayoría remite sola en meses y el tratamiento suele limitarse a antiinflamatorios y reposo.';
-      s += '<br><br><span style="opacity:.75;font-size:12.5px;">Y el orden del tratamiento: tratar la CAUSA es el paso más importante; antiinflamatorios no esteroideos para el dolor; y corticoide a 1 mg/kg/dia solo después de excluir infección, riesgo de diseminación bacteriana o sepsis, y neoplasia.</span>';
+      s += '<br><br><span style="opacity:.75;font-size:12.5px;">Y el orden del tratamiento: tratar la CAUSA es el paso más importante; antiinflamatorios no esteroideos para el dolor; y corticoide a 1 mg/kg/día solo después de excluir infección, riesgo de diseminación bacteriana o sepsis, y neoplasia.</span>';
       return s;
     },
     fragment: r => `estudio de eritema nodoso${r.dirigido.length ? ' con ' + r.dirigido.length + ' pruebas dirigidas' : ' basico'}`
@@ -183,8 +183,8 @@ export const calculators = [
         s = '<strong style="color:#8a6a1f;">Los rasgos no separan bien las dos entidades.</strong><br>Las dos preguntas que más discriminan son si la lesión es papular o macular y si predomina en zonas acrales o en el tronco. Ante la duda, se trata como la posibilidad más grave: buscar y retirar fármacos y valorar como Stevens-Johnson.';
       }
       if (r.despegamiento) s += '<br><strong style="color:#8c3a34;">Hay despegamiento cutáneo:</strong> eso saca el caso de este tema. Va al módulo de Farmacodermias y eritrodermia.';
-      if (r.recurrente) s += `<br><strong style="color:#b05a2e;">Más de seis episodios en un año (${r.episodios}): es un eritema multiforme RECURRENTE.</strong> Cambia el tratamiento: prueba de seis meses de antiviral continuo (aciclovir 400 mg dos veces al dia, valaciclovir 500 mg dos veces al dia o famciclovir 250 mg dos veces al dia), y se ofrece AUNQUE no se identifique el herpes, porque en las formas idiopáticas se ha detectado ADN viral en la piel hasta en el 50% de los casos.`;
-      if (r.mucosa && r.dx === 'em') s += '<br><span style="opacity:.85;">Si la mucositis impide la ingesta, valorar ingreso por el desequilibrio hidroelectrolítico, y prednisona 40-60 mg al dia con descenso en 2 a 4 semanas. Si hay afectación ocular, consulta a oftalmologia.</span>';
+      if (r.recurrente) s += `<br><strong style="color:#b05a2e;">Más de seis episodios en un año (${r.episodios}): es un eritema multiforme RECURRENTE.</strong> Cambia el tratamiento: prueba de seis meses de antiviral continuo (aciclovir 400 mg dos veces al día, valaciclovir 500 mg dos veces al día o famciclovir 250 mg dos veces al día), y se ofrece AUNQUE no se identifique el herpes, porque en las formas idiopáticas se ha detectado ADN viral en la piel hasta en el 50% de los casos.`;
+      if (r.mucosa && r.dx === 'em') s += '<br><span style="opacity:.85;">Si la mucositis impide la ingesta, valorar ingreso por el desequilibrio hidroelectrolítico, y prednisona 40-60 mg al día con descenso en 2 a 4 semanas. Si hay afectación ocular, consulta a oftalmología.</span>';
       return s;
     },
     fragment: r => r.dx === 'em' ? `eritema multiforme ${r.mucosa ? 'mayor' : 'menor'}` : (r.dx === 'sjs' ? 'perfil de Stevens-Johnson, no de eritema multiforme' : 'frontera no resuelta entre eritema multiforme y Stevens-Johnson')
@@ -223,11 +223,11 @@ export const calculators = [
       if (v.sinRespuesta) { a_favor++; pros.push('falta de respuesta al antibiótico'); }
       if (v.histologia === 'neutro') { a_favor += 2; pros.push('infiltrado neutrofílico dérmico sin vasculitis'); }
       if (v.histologia === 'vasculitis') { en_contra += 2; contras.push('la vasculitis leucocitoclástica NO debe verse en el Sweet'); }
-      if (v.histologia === 'otro') { en_contra++; contras.push('el nombre Sweet no debe usarse para infiltrados eosinofilicos o linfocíticos, aunque imiten la clínica'); }
+      if (v.histologia === 'otro') { en_contra++; contras.push('el nombre Sweet no debe usarse para infiltrados eosinofílicos o linfocíticos, aunque imiten la clínica'); }
       const perfil = en_contra > 0 ? 'replantear' : (a_favor >= 4 ? 'probable' : (a_favor >= 2 ? 'posible' : 'debil'));
       const buscar = [];
       if (v.farmacoHemato) buscar.push('El fármaco es el primer sospechoso: el factor estimulante de colonias de granulocitos, el ATRA y los inhibidores de tirosina cinasa son desencadenantes yatrogenos frecuentes, y su mecanismo esta bien explicado. Retirarlo puede ser todo el tratamiento, y para atribuirlo hay que cumplir TODOS los criterios de Walker y Cohen');
-      if (v.citopenias) buscar.push('Las citopenias o las formas anormales obligan a estudio de medula ósea: en la leucemia mieloide aguda la incidencia de Sweet fue del 1% en una serie de 2178 pacientes y del 5,5% en otra de 216');
+      if (v.citopenias) buscar.push('Las citopenias o las formas anormales obligan a estudio de médula ósea: en la leucemia mieloide aguda la incidencia de Sweet fue del 1% en una serie de 2178 pacientes y del 5,5% en otra de 216');
       buscar.push('Hemograma con diferencial y frotis en todos, y marcadores inflamatorios');
       buscar.push('Revisión completa de los fármacos de las últimas semanas');
       buscar.push('Buscar infección, con las micobacterias no tuberculosas en mente: el Sweet fue la dermatosis reactiva más frecuente en una serie de infección por micobacterias no tuberculosas, con una prevalencia del 3,4%');
@@ -264,11 +264,11 @@ export const calculators = [
         { value: 'plano', label: 'Plano o con fondo de granulación' },
         { value: 'necrotico', label: 'Necrótico o con esfacelos' }
       ] },
-      { name: 'inicioPustula', id: 'er-pg-pus', type: 'checkbox', label: 'Empezo como una papula o pústula estéril' },
+      { name: 'inicioPustula', id: 'er-pg-pus', type: 'checkbox', label: 'Empezó como una pápula o pústula estéril' },
       { name: 'rapida', id: 'er-pg-rap', type: 'checkbox', label: 'Crecio rápidamente' },
       { name: 'dolorDespro', id: 'er-pg-dol', type: 'checkbox', label: 'Dolor desproporcionado al tamaño' },
       { name: 'patergia', id: 'er-pg-pat', type: 'checkbox', label: 'Empeoró después de un desbridamiento, una cura o una cirugía' },
-      { name: 'vascular', id: 'er-pg-vas', type: 'checkbox', label: 'Hay insuficiencia venosa o arteriopatia conocidas' },
+      { name: 'vascular', id: 'er-pg-vas', type: 'checkbox', label: 'Hay insuficiencia venosa o arteriopatía conocidas' },
       { name: 'edad', id: 'er-pg-eda', type: 'number', required: false, label: 'Edad en años (dejar vacio si no se conoce)', placeholder: 'ej. 58' },
       { name: 'eii', id: 'er-pg-eii', type: 'checkbox', label: 'Enfermedad inflamatoria intestinal conocida o clínica digestiva' },
       { type: 'note', text: 'El diagnóstico del pioderma es CLÍNICO. La biopsia se hace para excluir otras causas de úlcera, no para confirmarlo: la histología es inespecífica.' }
@@ -278,7 +278,7 @@ export const calculators = [
       let pts = 0;
       const pros = [];
       if (v.borde === 'socavado') { pts += 3; pros.push('borde elevado, socavado y violaceo'); }
-      if (v.inicioPustula) { pts += 2; pros.push('inicio como papula o pústula estéril'); }
+      if (v.inicioPustula) { pts += 2; pros.push('inicio como pápula o pústula estéril'); }
       if (v.rapida) { pts += 1; pros.push('crecimiento rápido'); }
       if (v.dolorDespro) { pts += 2; pros.push('dolor desproporcionado'); }
       if (v.patergia) { pts += 3; pros.push('patergia'); }
@@ -295,7 +295,7 @@ export const calculators = [
       } else {
         busqueda.push('Enfermedad inflamatoria intestinal (17,6% agrupado; 26 a 41% en bases de datos), artritis (12,8%), neoplasia hematológica (8,9%) y tumor sólido (7,4%)');
       }
-      busqueda.push('Proteinograma e inmunofijación en TODOS: gammapatía monoclonal en el 27% de una cohorte, IgA el subtipo más frecuente, y neoplasia en el 28% de los que la tenian frente al 6% de los que no');
+      busqueda.push('Proteinograma e inmunofijación en TODOS: gammapatía monoclonal en el 27% de una cohorte, IgA el subtipo más frecuente, y neoplasia en el 28% de los que la tenían frente al 6% de los que no');
       busqueda.push('Función renal: riesgo aumentado de insuficiencia renal crónica (HR 3,68) y de diálisis (HR 27,79), y la relación es bidireccional');
       busqueda.push('Glucemia y valoración cardiaca: diabetes sin complicaciones (OR 1,92) e insuficiencia cardiaca (OR 2,01)');
       return { perfil, pts, pros, busqueda, patergia: !!v.patergia, vascular: !!v.vascular, eii: !!v.eii, edad, borde: v.borde };

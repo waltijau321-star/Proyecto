@@ -13,8 +13,8 @@ export const meta = {
   accentDim: '#4f7f9a'
 };
 
-export const definicionText = `<p style="margin:0 0 14px;">El Congreso Mundial sobre Ahogamiento de 2002 lo definio como <strong>el proceso de sufrir un deterioro respiratorio por sumersion o inmersion en un líquido</strong>, y admite solo tres desenlaces: con morbilidad, sin morbilidad o muerte. Los términos antiguos (casi ahogamiento, ahogamiento húmedo o seco, activo o pasivo, en agua dulce o salada, secundario) <strong>no deben usarse</strong>: los datos de décadas muestran que no tienen relevancia fisiológica, porque la vía final común es siempre la misma, la <strong>hipoxemia</strong> que acaba en parada cardiorrespiratoria.</p>
-<p style="margin:0 0 14px;">Esa idea lo ordena todo. Como la lesión primaria es la <strong>hipoxia cerebral</strong>, la reanimación del ahogado no sigue el orden de la parada cardiaca habitual: aquí se recupera el modelo <strong>A-B-C</strong>, con la vía aérea y las ventilaciones por delante, porque la RCP solo con compresiones no sirve para un problema que empezo en el pulmón. La fibrilación ventricular es rara (menos del 10%), y el ritmo típico es taquicardia, luego bradicardia, actividad eléctrica sin pulso y asistolia.</p>
+export const definicionText = `<p style="margin:0 0 14px;">El Congreso Mundial sobre Ahogamiento de 2002 lo definio como <strong>el proceso de sufrir un deterioro respiratorio por sumersion o inmersión en un líquido</strong>, y admite solo tres desenlaces: con morbilidad, sin morbilidad o muerte. Los términos antiguos (casi ahogamiento, ahogamiento húmedo o seco, activo o pasivo, en agua dulce o salada, secundario) <strong>no deben usarse</strong>: los datos de décadas muestran que no tienen relevancia fisiológica, porque la vía final común es siempre la misma, la <strong>hipoxemia</strong> que acaba en parada cardiorrespiratoria.</p>
+<p style="margin:0 0 14px;">Esa idea lo ordena todo. Como la lesión primaria es la <strong>hipoxia cerebral</strong>, la reanimación del ahogado no sigue el orden de la parada cardiaca habitual: aquí se recupera el modelo <strong>A-B-C</strong>, con la vía aérea y las ventilaciones por delante, porque la RCP solo con compresiones no sirve para un problema que empezó en el pulmón. La fibrilación ventricular es rara (menos del 10%), y el ritmo típico es taquicardia, luego bradicardia, actividad eléctrica sin pulso y asistolia.</p>
 <p style="margin:0 0 14px;">Se estiman unas <strong>372.000 muertes al año</strong> en el mundo. El grupo de mayor riesgo son los niños de 1 a 4 años en piscinas domésticas, seguidos de adolescentes y adultos jóvenes en aguas naturales. Hasta un 10% de los ahogamientos pueden deberse a quedar atrapado en un vehiculo sumergido, y el alcohol aparece en el 30% al 70% de las muertes. La prevención salva más vidas que cualquier rescate o tratamiento.</p>`;
 
 export const bibliografia = [
@@ -124,7 +124,7 @@ export const content = {
       criterios_dx: 'No aplica.',
       laboratorio: 'Gasometría arterial si hay hipoxemia o dificultad respiratoria.',
       imagen: 'Radiografía para seguir la evolución, no para pronosticar.',
-      complementarios: 'Pulsioximetría y capnografia continuas.',
+      complementarios: 'Pulsioximetría y capnografía continuas.',
       dx_diferencial: 'Neumonía precoz frente a neumonitis inflamatoria por el agua: la fiebre y la leucocitosis pueden deberse al estrés y a la irritación, sin infección.',
       tx_medico: 'Ventilación mecánica según los protocolos de SDRA: volumen corriente de 6 a 8 mL/kg, ajustando volumen y frecuencia para una presión meseta menor de 30, y PEEP y FiO2 para una PaO2 de 55 a 80 mmHg. La ventilación no invasiva puede usarse en el paciente ALERTA con síntomas leves o moderados; precaución si hay alteración mental o vómitos, por el riesgo de aspiración.',
       tx_farmacologico: 'Corticoides: NO de rutina; una revisión de 35 años no encontró ensayos aleatorizados. Antibióticos: NO de forma empírica; solo si hay neumonía tras la reanimación inicial, guiados por los cultivos.',
@@ -317,7 +317,7 @@ export const figuras = {
         <table>
           <thead><tr><th>Se usa</th><th>Ya no se usa</th></tr></thead>
           <tbody>
-            <tr><td class="figure-org">Ahogamiento: deterioro respiratorio por sumersion o inmersion en un líquido</td><td>Casi ahogamiento</td></tr>
+            <tr><td class="figure-org">Ahogamiento: deterioro respiratorio por sumersion o inmersión en un líquido</td><td>Casi ahogamiento</td></tr>
             <tr><td class="figure-org">Ahogamiento con morbilidad</td><td>Ahogamiento húmedo o seco</td></tr>
             <tr><td class="figure-org">Ahogamiento sin morbilidad</td><td>Ahogamiento activo o pasivo</td></tr>
             <tr><td class="figure-org">Ahogamiento con resultado de muerte</td><td>Ahogamiento en agua dulce o salada; ahogamiento secundario</td></tr>
@@ -344,7 +344,7 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">Dos datos de exploración hacen todo el trabajo: la <strong>auscultación</strong> y la <strong>tensión</strong>. Quien solo tiene tos leve y pulmones limpios tuvo una mortalidad del 0% y puede liberarse en el lugar. La aparición de estertores marca el limite para evacuar, y la caída de la tensión (sistólica menor de 90 o media menor de 60) produce el siguiente gran salto. En niños con síntomas leves y Glasgow de 13 o más, todo deterioro ocurrió en las primeras 4 horas, y de ahi la observación de 4 a 6 horas antes del alta.</div>`
+      <div class="figure-grade-box">Dos datos de exploración hacen todo el trabajo: la <strong>auscultación</strong> y la <strong>tensión</strong>. Quien solo tiene tos leve y pulmones limpios tuvo una mortalidad del 0% y puede liberarse en el lugar. La aparición de estertores marca el limite para evacuar, y la caída de la tensión (sistólica menor de 90 o media menor de 60) produce el siguiente gran salto. En niños con síntomas leves y Glasgow de 13 o más, todo deterioro ocurrió en las primeras 4 horas, y de ahí la observación de 4 a 6 horas antes del alta.</div>`
   },
   'ahogamiento-recomendaciones': {
     titulo: 'Recomendaciones clave y su grado',
@@ -355,7 +355,7 @@ export const figuras = {
           <thead><tr><th>Recomendación</th><th>Grado</th></tr></thead>
           <tbody>
             <tr><td class="figure-org">Usar el desfibrilador si esta disponible; no esta contraindicado en un entorno mojado</td><td>1A</td></tr>
-            <tr><td class="figure-org">Sin antibiótico empírico; tratar la neumonía guiandose por cultivos</td><td>1A</td></tr>
+            <tr><td class="figure-org">Sin antibiótico empírico; tratar la neumonía guiándose por cultivos</td><td>1A</td></tr>
             <tr><td class="figure-org"><span class="figure-tag fail">No</span> maniobra de Heimlich</td><td>1B</td></tr>
             <tr><td class="figure-org">Vía aérea y oxígeno como prioridad; modelo A-B-C</td><td>1C</td></tr>
             <tr><td class="figure-org">Ventilación mecánica según protocolos de SDRA</td><td>1C</td></tr>

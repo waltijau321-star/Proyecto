@@ -98,7 +98,7 @@ export const calculators = [
       return { veredicto, organos, sintomas, deterioro, sinBasal };
     },
     format: r => {
-      const cola = '<br><span style="opacity:.75;">Con corticoides: profilaxis de osteoporosis y vigilancia de glucemia, presión arterial y peso desde el primer dia. Y antes de un antagonista del factor de necrosis tumoral, cribado obligatorio de tuberculosis latente.</span>';
+      const cola = '<br><span style="opacity:.75;">Con corticoides: profilaxis de osteoporosis y vigilancia de glucemia, presión arterial y peso desde el primer día. Y antes de un antagonista del factor de necrosis tumoral, cribado obligatorio de tuberculosis latente.</span>';
       switch (r.veredicto) {
         case 'organo':
           return `<strong style="color:#8c3a34;">TRATAR, sin esperar a ver la evolución.</strong> Hay afectación de órgano de riesgo: ${r.organos.join(', ')}. En estas localizaciones el daño que se establece no se recupera, de modo que no se aplica la lógica de observar por si remite sola. Corticoides como primera línea, con un ahorrador (metotrexato el más usado) añadido pronto porque el tratamiento va a ser prolongado, y escalada a un antagonista del factor de necrosis tumoral en la enfermedad refractaria.` + cola;
@@ -157,7 +157,7 @@ export const calculators = [
         s += '<span style="color:#3f6b52;">Calcio dentro de la normalidad.</span> ';
       }
       if (r.patron === 'compatible') {
-        s += 'Con la parathormona SUPRIMIDA, el patrón es el típico de la sarcoidosis: producción no regulada de 1,25-dihidroxivitamina D en los macrófagos del granuloma. Conviene confirmarlo midiendo la vitamina D activa, que estara elevada con una 25-hidroxivitamina D baja o normal.';
+        s += 'Con la parathormona SUPRIMIDA, el patrón es el típico de la sarcoidosis: producción no regulada de 1,25-dihidroxivitamina D en los macrófagos del granuloma. Conviene confirmarlo midiendo la vitamina D activa, que estará elevada con una 25-hidroxivitamina D baja o normal.';
       } else if (r.patron === 'hiperpara') {
         s += '<strong style="color:#8c3a34;">Pero la parathormona esta ELEVADA</strong>, lo que NO encaja con el mecanismo de la sarcoidosis: apunta a un hiperparatiroidismo primario coincidente, que es una causa frecuente de hipercalcemia y que se trata de otra manera. Los corticoides no lo resolveran.';
       } else if (r.patron === 'dudoso') {
@@ -177,7 +177,7 @@ export const calculators = [
       if (r.hiperca) s += '<br><strong>Manejo:</strong> hidratación abundante, evitar la exposición solar intensa y las tiazidas, y CORTICOIDES, que cortan la producción de vitamina D activa en el granuloma y suelen normalizar el calcio en semanas. Los bisfosfonatos se reservan a la hipercalcemia grave, porque no atacan el mecanismo principal.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `calcio corregido ${r.corr.toFixed(1)} mg/dL${r.hiperca ? (r.grave ? ', hipercalcemia grave' : ', hipercalcemia') : ''}${r.hipercalciuria ? ' con hipercalciuria' : ''}`
+    fragment: r => r.invalido ? 'valores no válidos' : `calcio corregido ${r.corr.toFixed(1)} mg/dL${r.hiperca ? (r.grave ? ', hipercalcemia grave' : ', hipercalcemia') : ''}${r.hipercalciuria ? ' con hipercalciuria' : ''}`
   },
 
   {

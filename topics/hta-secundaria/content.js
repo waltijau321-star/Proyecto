@@ -90,6 +90,9 @@ export const definicionText = `<p style="margin:0 0 14px;">La HTA secundaria es 
 <p style="margin:0 0 14px;">El estudio no se hace a ciegas. Se busca ante <strong>pistas</strong>: HTA resistente, inicio antes de los 40 años, inicio brusco o pérdida del control, hipopotasemia, daño de órgano desproporcionado, crisis paroxísticas, ronquido. Cada causa tiene su <strong>prueba de cribado</strong> y su <strong>prueba de confirmación</strong>, y casi todas acaban en manos de un especialista. Cuanto antes se encuentra la causa, más probable es curar la HTA: un diagnóstico tardío deja remodelado vascular y HTA residual.</p>
 <p style="margin:0;">El tema sigue la <strong>ESC 2024</strong> y la <strong>AHA/ACC 2025</strong> de hipertensión y, para el hiperaldosteronismo, la <strong>Endocrine Society 2016</strong> (existe una edición de 2025 que no está en la bibliografía del sitio). La HTA esencial, resistente y las crisis están en Hipertensión arterial; la apnea del sueño, la ERC, la tiroides y la paratiroides, en sus propios temas.</p>`;
 
+// Pasajes leidos el 22 dic 2026. McEvoy 2024, p. 39: 10 a 35% de los hipertensos y hasta 50% de los resistentes.
+export const definicionCite = [1];
+
 export const bibliografia = [
   'McEvoy JW, McCarthy CP, Bruno RM, Brouwers S, Canavan MD, Ceconi C, et al. 2024 ESC Guidelines for the management of elevated blood pressure and hypertension. Eur Heart J. 2024;45(38):3912-4018. doi:10.1093/eurheartj/ehae178.',
   'Jones DW, Ferdinand KC, Taler SJ, Johnson HM, Shimbo D, Abdalla M, et al. 2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults. J Am Coll Cardiol. 2025;86(18):1567-1678. doi:10.1016/j.jacc.2025.05.007.',

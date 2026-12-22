@@ -54,7 +54,7 @@ export const calculators = [
       s += ' Las guías prefieren el PSI para decidir el alta, porque identifica mejor al paciente de bajo riesgo.';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `CURB-65 ${r.total}: ${r.destino}`
+    fragment: r => r.invalido ? 'valores no válidos' : `CURB-65 ${r.total}: ${r.destino}`
   },
   {
     key: 'psi', title: 'Índice de gravedad de la neumonía (PSI o PORT)', accent: '#3d5a73',
@@ -127,11 +127,11 @@ export const calculators = [
       if (r.clase === 'I' || r.clase === 'II') s += 'El PSI es especialmente bueno identificando al paciente de bajo riesgo, y ese es el motivo por el que las guías lo prefieren al CURB-65 para decidir el alta. Aun así, no valora la tolerancia oral, el soporte social ni la comorbilidad descompensada.';
       else if (r.clase === 'III') s += 'Zona intermedia: observación en urgencias o ingreso corto, según la evolución en las primeras horas y el contexto social.';
       else s += 'Ingreso hospitalario. Aplicar además los criterios ATS/IDSA de neumonía grave para decidir cuidados intensivos, cultivos completos y corticoide sistémico.';
-      if (r.edad <= 50 && !r.claseI) s += ' <strong>Ojo con el paciente joven:</strong> el PSI puntúa sobre todo la edad y la comorbilidad, de modo que puede infravalorar a un adulto joven sin antecedentes que llega realmente grave. Ahi mandan los criterios de gravedad y el juicio clínico.';
+      if (r.edad <= 50 && !r.claseI) s += ' <strong>Ojo con el paciente joven:</strong> el PSI puntúa sobre todo la edad y la comorbilidad, de modo que puede infravalorar a un adulto joven sin antecedentes que llega realmente grave. Ahí mandan los criterios de gravedad y el juicio clínico.';
       if (r.faltan.length) s += ` <strong>Calculado sin ${r.faltan.join(', ')}</strong>: esos valores se han asumido normales, de modo que la clase real puede ser superior. Completarlos antes de usar el resultado para decidir un alta.`;
       return s;
     },
-    fragment: r => r.invalido ? 'valores no validos' : `PSI clase ${r.clase}${r.claseI ? '' : ` (${r.p} puntos)`}`
+    fragment: r => r.invalido ? 'valores no válidos' : `PSI clase ${r.clase}${r.claseI ? '' : ` (${r.p} puntos)`}`
   },
   {
     key: 'nac-grave', title: 'Criterios de neumonía grave (ATS/IDSA)', accent: '#8c3a34',
