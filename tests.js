@@ -2964,7 +2964,8 @@ async function run() {
   // Las escalas que VPO enlaza de otros temas se resuelven aquí, fuera del test: el runner es
   // síncrono y una promesa rechazada dentro de un test() pasaría inadvertida.
   const vpoEngineLinks = await import('./engine/vpo.js');
-  const generalesApp = (await import('./engine/general-calc.js')).generalCalculators;
+  const generalCalcMod = await import('./engine/general-calc.js');
+  const generalesApp = generalCalcMod.generalCalculators;
   const enlacesVpo = vpoEngineLinks.ESCALAS_DE_TEMAS.filter(e => !e.general).map(e => [e.topicId, e.key]);
   const registroVpo = await import('./topics/registry.js');
   const temasEnlazados = {};
@@ -3028,6 +3029,70 @@ async function run() {
     assert(/considerar/.test(ch.compute({ sexo: true, hta: true }).rec), 'mujer con un solo factor además del sexo: considerar, no recomendar');
     assert(/recomendada/.test(ch.compute({ sexo: true, hta: true, dm: true }).rec), 'mujer con 3 puntos: recomendada');
     assert(/recomendada/.test(ch.compute({ hta: true, dm: true }).rec), 'varón con 2 puntos: recomendada');
+  });
+
+  test('General descenso de corticoides: equivalencias, filas de la tabla 4 y tramos', () => {
+    const gc = generalCalcMod;
+    assert(generalesApp.some(c => c.key === 'descensoCorticoides'), 'la calculadora debería estar entre las generales');
+    // Tabla 1 de Beuschlein 2024: 5 prednisona = 4 metilprednisolona = 20 hidrocortisona = 0,5 dexametasona = 7,5 deflazacort.
+    assertEqual(gc.prednisonaEquivalente('metilprednisolona', 32), 40);
+    assertEqual(gc.prednisonaEquivalente('dexametasona', 4), 40);
+    assertEqual(gc.prednisonaEquivalente('hidrocortisona', 20), 5);
+    assertEqual(gc.prednisonaEquivalente('deflazacort', 30), 20);
+    assertEqual(gc.prednisonaEquivalente('nada', 30), null);
+    // Las filas se tocan en 40, 20 y 10: gana la más lenta.
+    assertEqual(gc.filaDescensoGc(41).bajaMax, 10);
+    assertEqual(gc.filaDescensoGc(40).bajaMax, 5, '40 mg va a la fila de 20 a 40');
+    assertEqual(gc.filaDescensoGc(20).bajaMax, 2.5, '20 mg va a la fila de 10 a 20');
+    assertEqual(gc.filaDescensoGc(10).bajaMax, 1, '10 mg va a la fila de 5 a 10');
+    assertEqual(gc.filaDescensoGc(5).semMin, 4, 'en 5 mg, 1 mg cada 4 semanas');
+    // Desde 60: 2-4 semanas (de 10 o de 5 en 5 hasta 40), 4 (hasta 20), 4-16 (hasta 10) y 5-20 (hasta 5).
+    const t = gc.tramosDescensoGc(60);
+    assertEqual(t.map(x => x.hasta), [40, 20, 10, 5]);
+    assertEqual(t.reduce((s, x) => s + x.semMin, 0), 15);
+    assertEqual(t.reduce((s, x) => s + x.semMax, 0), 44);
+    // Un tramo fuera de la rejilla cuenta su último escalón entero: de 37 a 20 son 4 bajadas.
+    assertEqual(gc.tramosDescensoGc(37)[0].escMin, 4);
+    assertEqual(gc.tramosDescensoGc(5).length, 0);
+  });
+
+  test('General descenso de corticoides: las ramas de la guía', () => {
+    const d = generalCalcMod.descensoCorticoides;
+    const base = { farmaco: 'prednisona', duracion: 'larga', controlada: true, cortisol: null };
+    assertEqual(d({ farmaco: 'prednisona', dosis: null, duracion: 'larga' }), null, 'sin dosis no calcula');
+    assertEqual(d({ farmaco: '', dosis: 20, duracion: 'larga' }), null, 'sin fármaco no calcula');
+    assertEqual(d({ farmaco: 'prednisona', dosis: 20, duracion: '' }), null, 'sin duración no calcula');
+    assert(d({ ...base, dosis: 0 }).error, 'dosis 0 es un error');
+    assert(d({ ...base, dosis: 5, cortisol: 80 }).error, 'un cortisol de 80 µg/dL es un error');
+    // R 2.1: ciclo corto, se suspende sin descenso; R 2.10: con Cushing, no.
+    assert(/suspender sin descenso/.test(d({ ...base, duracion: 'corta', dosis: 50 }).titulo));
+    assert(!/suspender sin descenso/.test(d({ ...base, duracion: 'corta', dosis: 50, cushing: true }).titulo), 'con rasgos de Cushing no se suspende de golpe');
+    // R 2.2: sin la enfermedad controlada no hay descenso endocrino.
+    assert(/enfermedad de base/.test(d({ ...base, controlada: false, dosis: 30 }).titulo));
+    // Tabla 4 en la dosis de la fila.
+    assert(/Bajar 5 mg de prednisona cada semana/.test(d({ ...base, dosis: 30 }).titulo));
+    assert(/Bajar 2,5 mg de prednisona cada 1 a 4 semanas/.test(d({ ...base, dosis: 15 }).titulo));
+    assert(/4 mg de metilprednisolona/.test(d({ ...base, farmaco: 'metilprednisolona', dosis: 24 }).titulo), '30 de prednisona en metilprednisolona: escalón de 4 mg');
+    assert(d({ ...base, farmaco: 'dexametasona', dosis: 4 }).pasos.some(p => /R 2\.5/.test(p)), 'la dexametasona se pasa a acción corta');
+    // R 2.4: el cortisol no se interpreta con dosis suprafisiológica.
+    const supra = d({ ...base, dosis: 20, cortisol: 12 });
+    assert(!/recuperado/i.test(supra.titulo) && supra.pasos.some(p => /no se interpreta/.test(p)));
+    // R 2.7: los tres tramos del cortisol en dosis fisiológica.
+    assert(/recuperado/.test(d({ ...base, dosis: 5, cortisol: 12 }).titulo));
+    assert(/repetir el cortisol/.test(d({ ...base, dosis: 5, cortisol: 10 }).titulo), '10 µg/dL justos no es recuperación');
+    assert(/repetir el cortisol/.test(d({ ...base, dosis: 5, cortisol: 5 }).titulo));
+    assert(/no suspender/.test(d({ ...base, dosis: 5, cortisol: 4.9 }).titulo));
+    assert(/dos caminos|vigilancia/.test(d({ ...base, dosis: 5 }).titulo), 'sin cortisol, los dos caminos de R 2.6');
+    assert(d({ ...base, farmaco: 'dexametasona', dosis: 0.5, cortisol: 12 }).pasos.some(p => /no se interpreta/.test(p)), 'con dexametasona el cortisol no vale');
+    // Tabla 8: umbrales de 10 mg (estrés menor) y 50 mg (moderado o mayor).
+    assert(/subir a 10 mg de prednisona/.test(d({ ...base, dosis: 7.5 }).estres[0]));
+    assert(/no suele hacer falta subir/.test(d({ ...base, dosis: 10 }).estres[0]));
+    assert(/no suele hacer falta subir/.test(d({ ...base, dosis: 50 }).estres[1]));
+    assert(/equivalente a 20 mg de prednisona/.test(d({ ...base, farmaco: 'hidrocortisona', dosis: 80 }).estres[0]), 'con otro fármaco, el umbral se dice en equivalente');
+    assert(/hidrocortisona 100 mg/.test(d({ ...base, dosis: 40 }).estres[1]));
+    assert(/40 mg de hidrocortisona/.test(d({ ...base, farmaco: 'hidrocortisona', dosis: 20 }).estres[0]));
+    // R 2.3: la abstinencia con dosis alta no es insuficiencia.
+    assert(d({ ...base, dosis: 20, abstinencia: true }).pasos.some(p => /5 a 7,5 mg/.test(p)));
   });
 
   test('VPO: las escalas que VPO enlaza de otros temas siguen existiendo ahí', () => {
@@ -4929,6 +4994,36 @@ async function run() {
       `campos que pintan "undefined": ${selectsQuePintanUndefined.slice(0, 5).join(', ')}`);
   });
 
+  /* La etiqueta de un campo número, texto o select va en mayúsculas por CSS, y la mayúscula de
+     "µ" se ve como una M latina: "µmol/L" se leía "MMOL/L" en 12 etiquetas de 10 temas (20 dic
+     2026). El DOM y los datos decían "µ" y estaban bien; solo una captura lo mostraba. */
+  test('fieldHTML: la µ de una etiqueta en mayúsculas conserva su forma', () => {
+    const num = fieldHTML({ type: 'number', id: 'mu1', label: 'Homocisteína (µmol/L)' });
+    assert(num.includes('<span style="text-transform:none">µ</span>mol/L'), 'la µ de un campo numérico no va protegida');
+    const sel = fieldHTML({ type: 'select', id: 'mu2', label: 'Dímero D (\u03BCg/L)', options: [{ value: '', label: 'Elige' }] });
+    assert(sel.includes('<span style="text-transform:none">\u03BC</span>g/L'), 'la mu griega de un select no va protegida');
+    assert(fieldHTML({ type: 'number', id: 'mu3', label: 'Creatinina (mg/dL)' }).includes('<label>Creatinina (mg/dL)</label>'), 'una etiqueta sin µ no debería cambiar');
+  });
+
+  const { generalCalculators: generalesMu } = await import('./engine/general-calc.js');
+  const { calculators: vpoMu } = await import('./protocols/vpo-calc.js');
+  const etiquetasConMu = [], muSinProteger = [];
+  const revisarMu = (donde, calcs) => (calcs || []).forEach(c => (c.fields || []).forEach(f => {
+    if (!['number', 'select', 'text', undefined].includes(f.type) || !/[\u00B5\u03BC]/.test(f.label || '')) return;
+    etiquetasConMu.push(`${donde}/${c.key}/${f.name || f.id}`);
+    const m = fieldHTML(f).match(/<label>(.*?)<\/label>/);
+    const resto = m ? m[1].replace(/<span style="text-transform:none">[\u00B5\u03BC]<\/span>/g, '') : '';
+    if (!m || /[\u00B5\u03BC]/.test(resto)) muSinProteger.push(`${donde}/${c.key}/${f.name || f.id}`);
+  }));
+  for (const entry of reg2) revisarMu(entry.id, (await load2(entry.id)).calculators);
+  revisarMu('general', generalesMu);
+  revisarMu('vpo', vpoMu);
+
+  test('fieldHTML: ninguna etiqueta de ningún tema pinta una µ que se lea M', () => {
+    assert(etiquetasConMu.length >= 12, `el barrido solo ve ${etiquetasConMu.length} etiquetas con µ; debería ver las 13 conocidas`);
+    assertEqual(muSinProteger.length, 0, `etiquetas con la µ sin proteger: ${muSinProteger.slice(0, 5).join(', ')}`);
+  });
+
   /* ---------------- Integridad de esquema: temas registrados (topics/registry.js) ----------------
      Cada tema nuevo que se agregue a topics/registry.js pasa automáticamente por estas pruebas la
      próxima vez que se abra tests.html — atrapa campos faltantes/vacíos antes de que lleguen al
@@ -5351,7 +5446,37 @@ async function run() {
   // de los CDC de tratamiento de las ITS 2021 (Workowski) y la de doxiciclina posexposición 2024 (Bachmann).
   // 13/12/2026: +28 al nacer `infecciones-piel-tejidos-blandos`, a cero huecos: 12 fichas citadas contra la
   // guía de la IDSA 2014 (Stevens) y, en el absceso drenado, los ensayos con placebo de Talan 2016 y Daum 2017.
-  const ATRIB_TOTAL_MINIMO = 2930;
+  // 13/12/2026: +36 al nacer `candidosis`, a cero huecos: 14 fichas citadas contra la guía de la IDSA de
+  // candidiasis 2016 (Pappas) y, en la boca, el esófago y la vagina, la guía de oportunistas en el VIH de 2024.
+  // 13/12/2026: +39 al nacer `enfermedades-transmitidas-vectores`, a cero huecos: 13 fichas citadas contra la
+  // guía de arbovirosis de la OMS 2025, las guías de paludismo de la OMS 2024, la guía de leishmaniasis de la
+  // OPS 2022 y, para la clínica y el diagnóstico de la leishmaniasis, la guía de oportunistas en el VIH de 2024.
+  // 14/12/2026: +36 al nacer `zoonosis-bacterianas-clasicas`, a cero huecos: 12 fichas citadas contra la revisión de
+  // brucelosis de Qureshi 2023 y el consenso de Ioannina 2007, el Primer de fiebre tifoidea de Meiring 2023, la
+  // revisión de leptospirosis de Lee 2026 con el ensayo de McClain 1984, y la de tétanos de Sudarshan 2025 con Duong 2020.
+  // 15/12/2026: +42 al nacer `parasitosis-intestinales-tisulares`, a cero huecos: 14 fichas citadas contra la revisión de
+  // amibiasis de Haque 2003, las de giardiasis de Hemphill 2019 y Lalle 2018, la guía de geohelmintos de la OMS 2017, la
+  // revisión de Strongyloides de Czeresnia 2022, la guía IDSA/ASTMH de neurocisticercosis 2018 y la de triquinosis de Mitic 2026.
+  // 16/12/2026: +24 al nacer `lepra`, a cero huecos: 8 fichas citadas contra la guía de la OMS de 2018 (diagnóstico,
+  // poliquimioterapia, resistencia y profilaxis), las revisiones de Chen 2022 y Froes Junior 2025 (reacciones, pruebas y
+  // efectos adversos) y el resumen de la revisión Cochrane de Van Veen 2016 sobre los corticoides en el daño neural.
+  // 16/12/2026: +27 al nacer `infecciones-tracto-urinario`, a cero huecos: 9 fichas citadas contra la guía IDSA/ESCMID de
+  // 2011, la guía coreana de la ITU comunitaria de Kang 2018, la guía IDSA 2024 de gramnegativos resistentes, la guía de
+  // guías de la ITU recurrente de Kwok 2022 y la guía APSIC 2023 de la ITU asociada a sonda.
+  // 19/12/2026: +27 al nacer `infecciones-osteoarticulares`, a cero huecos: 9 fichas citadas contra la guía IDSA 2015 de la
+  // osteomielitis vertebral nativa, la guía práctica IWGDF 2023, la definición EBJIS 2021, las revisiones de Izakovicova
+  // 2019 y Li 2018 de la infección protésica, el consenso de la infección relacionada con fractura (Metsemakers 2020 y
+  // Depypere 2020) y los resúmenes de los ensayos de Bernard, DATIPO, OVIVA, Tone y Gariani.
+  // 20/12/2026: +30 al nacer `infecciones-neutropenico-trasplantado`, a cero huecos: 10 fichas citadas contra la guía IDSA
+  // de fiebre y neutropenia (Freifeld 2011), la guía de prevención en el trasplante hematopoyético de Tomblyn 2009, la serie
+  // ASTCT 2 de aspergilosis (Dadwal 2021), el consenso GETH-TC de citomegalovirus (Piñana 2024), la guía AST de neumonía en
+  // el órgano sólido (Dulek 2019) y la revisión de Guenette y Husain 2019.
+  // 20/12/2026: +21 al nacer `citomegalovirus-toxoplasmosis`, a cero huecos: 7 fichas citadas (Kotton 2025, ECCI 2024, Peyron 2019).
+  // 20/12/2026: +33 al nacer `micosis-endemicas-oportunistas`, a cero huecos: 11 fichas citadas contra la guía IDSA 2016
+  // de coccidioidomicosis (Galgiani), la revisión abierta de la histoplasmosis pulmonar de Barros 2023 y los capítulos de
+  // histoplasmosis y coccidioidomicosis de la guía de oportunistas del VIH. La actualización IDSA 2025 de histoplasmosis
+  // quedó fuera por su cláusula contra el software.
+  const ATRIB_TOTAL_MINIMO = 3245;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -5579,7 +5704,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['infecciones-piel-tejidos-blandos', 'infecciones-transmision-sexual', 'miopatias-inflamatorias', 'fibromialgia-partes-blandas', 'espondiloartritis', 'artritis-reumatoide', 'lumbalgia-hernia-canal-estrecho', 'osteoartritis-artritis-septica', 'fiebre-origen-desconocido', 'esclerosis-sistemica', 'antifosfolipido-sjogren', 'vasculitis-sistemicas', 'cardiopatias-congenitas-adulto', 'gota-cristales', 'valoracion-geriatrica-integral', 'caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['citomegalovirus-toxoplasmosis', 'micosis-endemicas-oportunistas', 'infecciones-neutropenico-trasplantado', 'infecciones-osteoarticulares', 'infecciones-tracto-urinario', 'lepra', 'parasitosis-intestinales-tisulares', 'zoonosis-bacterianas-clasicas', 'enfermedades-transmitidas-vectores', 'candidosis', 'infecciones-piel-tejidos-blandos', 'infecciones-transmision-sexual', 'miopatias-inflamatorias', 'fibromialgia-partes-blandas', 'espondiloartritis', 'artritis-reumatoide', 'lumbalgia-hernia-canal-estrecho', 'osteoartritis-artritis-septica', 'fiebre-origen-desconocido', 'esclerosis-sistemica', 'antifosfolipido-sjogren', 'vasculitis-sistemicas', 'cardiopatias-congenitas-adulto', 'gota-cristales', 'valoracion-geriatrica-integral', 'caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',

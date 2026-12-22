@@ -1,7 +1,7 @@
 # Infectología: plan de fuentes
 
-Bloque **X del temario, 20 ítems**. Cuando se escribió este plan había 0 construidos; hoy van 5
-(121, 122, 123, 124 y 129, ver Estado). Este documento es el paso previo a escribir:
+Bloque **X del temario, 20 ítems**. Cuando se escribió este plan había 0 construidos; hoy van 13
+(121, 122, 123, 124, 125, 126, 128, 129, 130, 131, 132, 134 y 136, ver Estado). Este documento es el paso previo a escribir:
 qué módulos se hacen, qué fuente sostiene cada uno, qué solapa con lo que ya existe y **qué falta
 por conseguir**.
 
@@ -33,18 +33,18 @@ porque un `find` dentro de la carpeta de Infectología no las encuentra:
 | 122 | VIH/SIDA e infecciones oportunistas | VIH/SIDA e infecciones oportunistas | **HHS 2026** de antirretrovirales + **NIH/CDC/HIVMA-IDSA 2024** de oportunistas |
 | 123 | Infecciones de transmisión sexual | ITS (sífilis, uretritis) | **CDC 2021** (Workowski, *MMWR Recomm Rep* 70(4)) |
 | 124 | Infecciones de piel y tejidos blandos | Piel y tejidos blandos | **IDSA 2014** (Stevens, *Clin Infect Dis* 59(2):e10) |
-| 125 | Infecciones del tracto urinario | ITU | **IDSA/ESCMID 2011** (Gupta), cistitis y pielonefritis NO complicadas en la mujer |
-| 126 | Infecciones osteoarticulares | Infecciones osteoarticulares | **IDSA 2015** de osteomielitis vertebral (Berbari) + **EBJIS/SANJO 2023** de artritis séptica |
+| 125 | Infecciones del tracto urinario | ITU | **IDSA/ESCMID 2011** (Gupta), cistitis y pielonefritis NO complicadas en la mujer; construido con Kang 2018, Tamma 2024, Kwok 2022, APSIC 2023 y Smaill 2019 para la parte complicada (ver Estado) |
+| 126 | Infecciones osteoarticulares | Infecciones osteoarticulares | **IDSA 2015** de osteomielitis vertebral (Berbari) + **EBJIS/SANJO 2023** de artritis séptica; construido con IWGDF 2023, EBJIS 2021, Izakovicova 2019, Li 2018 y el consenso de fractura para el pie diabético, la prótesis y la fractura (ver Estado) |
 | 127 | Infecciones por herpesvirus | Herpesvirus (HSV, zóster, mononucleosis) | Cohen 2013 del zóster (*NEJM*) + Luzuriaga 2010 de la mononucleosis (*NEJM*) |
-| 128 | Infecciones en el neutropénico y el trasplantado | Neutropénico y trasplantado | **IDSA 2011** de neutropenia febril (Freifeld) + Tomblyn 2009 del trasplante hematopoyético |
+| 128 | Infecciones en el neutropénico y el trasplantado | Neutropénico y trasplantado | **IDSA 2011** de neutropenia febril (Freifeld) + Tomblyn 2009 del trasplante hematopoyético; construido además con Dadwal 2021 (ASTCT, aspergilosis), Piñana 2024 (GETH-TC, CMV con letermovir), Dulek 2019 (AST, neumonía en el órgano sólido) y Guenette 2019 (ver Estado) |
 | 129 | Vacunación en el adulto | Vacunación en el adulto | **CDC/ACIP 2025**, calendario del adulto |
 | 130 | Enfermedades transmitidas por vectores | Dengue, paludismo, leishmaniasis | **WHO 2025** de arbovirosis + **WHO 2024** de malaria + **PAHO 2022** de leishmaniasis en las Américas |
-| 131 | Zoonosis y bacterianas clásicas | Brucelosis, tifoidea, leptospirosis, tétanos | Qureshi 2024 (brucelosis) + Meiring 2023 (*Nat Rev Dis Primers*, tifoidea) + Lee 2026 (leptospirosis) + Sudarshan 2025 (*Lancet Infect Dis*, tétanos) |
-| 132 | Parasitosis intestinales y tisulares | Amibiasis, giardiasis, helmintiasis, cisticercosis, triquinosis | Haque 2003 (*NEJM*, amibiasis) + **WHO 2017** de helmintos + **IDSA/ASTMH 2018** de neurocisticercosis (White) + Mitic 2026 (triquinosis) |
-| 133 | Micosis endémicas y oportunistas | Histoplasmosis, coccidioidomicosis, criptococosis, neumocistosis | **IDSA 2016** de coccidioidomicosis (Galgiani) + **IDSA 2025** de histoplasmosis (Arnold) + la guía de oportunistas del 122 para criptococosis (cap. H) y neumocistosis (cap. Y) |
+| 131 | Zoonosis y bacterianas clásicas | Brucelosis, tifoidea, leptospirosis, tétanos | Qureshi 2023 (brucelosis) + Meiring 2023 (*Nat Rev Dis Primers*, tifoidea) + Lee 2026 (leptospirosis) + Sudarshan 2025 (*Lancet Infect Dis*, tétanos) |
+| 132 | Parasitosis intestinales y tisulares | Amibiasis, giardiasis, helmintiasis, cisticercosis, triquinosis | Haque 2003 (*NEJM*, amibiasis) + Hemphill 2019 y Lalle 2018 (giardiasis) + **WHO 2017** de helmintos + Czeresnia 2022 (Strongyloides) + **IDSA/ASTMH 2018** de neurocisticercosis (White) + Mitic 2026 (triquinosis) |
+| 133 | Micosis endémicas y oportunistas | Histoplasmosis, coccidioidomicosis, criptococosis, neumocistosis | **IDSA 2016** de coccidioidomicosis (Galgiani) + Barros 2023 (histoplasmosis pulmonar, CC BY) + la guía de oportunistas (caps. O y F); criptococosis y neumocistosis remiten a las fichas del 122. La **IDSA 2025** de histoplasmosis quedó **fuera** por su cláusula contra el software (ver Estado) |
 | 134 | Candidosis mucocutánea e invasiva | Candidosis | **IDSA 2016** (Pappas) |
 | 135 | Citomegalovirus y toxoplasmosis | Citomegalovirus + Toxoplasmosis | Griffiths-Reeves 2021 (CMV) + Daher 2021 (toxoplasmosis) + Kalogeropoulos 2022 (ocular) + la guía de oportunistas |
-| 136 | Lepra | Lepra | **WHO 2018** de diagnóstico, tratamiento y prevención |
+| 136 | Lepra | Lepra | **WHO 2018** de diagnóstico, tratamiento y prevención, más Chen 2022, Froes Junior 2025 y Van Veen 2016 para las reacciones |
 | 137 | Shigelosis y diarreas bacterianas invasivas | Shigelosis y otras diarreas invasivas | Williams-Berkley 2018, revisión sistemática del tratamiento de la disentería |
 | 138 | Micosis superficiales | Tiña, pitiriasis versicolor, onicomicosis | Leung 2020, revisión de **tinea corporis** solamente |
 | 139 | Uso racional de antimicrobianos y resistencia | Uso racional y resistencia | **IDSA 2024** de gramnegativos resistentes (Tamma) + WHO 2026, plan de acción |
@@ -105,7 +105,8 @@ comprobados abriendo la carpeta y no suponiendo:
   "Treatment of Asymptomatic Histoplasma Pulmonary Nodules and Mild or Moderate Acute Pulmonary
   Histoplasmosis". La histoplasmosis diseminada y grave, que es la que importa en el VIH, no está
   ahí; la cubre la guía de oportunistas del 122, que le dedica su capítulo O. Hay que citar cada parte a su fuente, no la
-  actualización entera.
+  actualización entera. **Resuelto el 20/12/2026 de otra manera**: la IDSA 2025 no se usó (su nota de derechos exige
+  autorización para incorporarla a cualquier software) y la histoplasmosis entera la sostiene Barros 2023, abierta.
 - **135, CMV.** Griffiths-Reeves 2021 es de **patogenia**, no de manejo. Sirve para
   `fisiopatologia`, no para `tx_farmacologico`. El CMV del paciente con VIH lo cubre la guía de
   oportunistas en su capítulo K, y la toxoplasmosis cerebral tiene capítulo propio; el CMV del trasplantado de órgano sólido no lo cubre nada en el repo.
@@ -222,6 +223,235 @@ drenado, porque corrigen la frase de la guía de que el antibiótico no mejora l
 - el motor **no pinta citas en `factores_riesgo`** (`listFieldHTML` no recibe citas), en este tema ni
   en ninguno: las citas de ese campo están en `compCites` pero el lector no las ve.
 
+**134, candidosis mucocutánea e invasiva: CONSTRUIDO el 13/12/2026.** `topics/candidosis/`, 40 entradas
+de quiz (4 en cascada), 32 fichas de memoria, un caso de 5 pasos (la candiduria), 14 fichas de contenido
+en cuatro grupos (candidemia y candidiasis invasiva, focos profundos, Candida que casi nunca se trata,
+mucosas), 5 escalas y 3 calculadoras (`candidemia`, `empiricoUci`, `candiduria`), con **cero huecos** en
+la regla mínima de citas (`ATRIB_TOTAL_MINIMO` pasa de 2930 a 2966) y la suite en 3949/3949. Fuentes: la
+**IDSA 2016** (Pappas, en el repo, sin cláusula de minería, 140 recomendaciones leídas) para todo, y el
+capítulo de candidiasis mucocutánea de la **guía de oportunistas en el VIH de 2024**, también en el repo,
+solo donde Pappas calla: el aspecto de la candidiasis oral y esofágica, su diagnóstico (leucoplasia
+vellosa, endoscopia definitiva), la endoscopia si no responde en 7 días, las ITS en el diferencial de la
+vaginitis y el embarazo en las mucosas. Antes de tocarlo:
+
+- **la guía se contradice en dos sitios** y el header de `content.js` dice cómo se resolvió: la ventana
+  de niveles de voriconazol (1 a 5,5 mg/L en la monitorización, 2 a 5 µg/mL en el ojo; se escribe 2 a 5
+  solo en la ficha del ojo) y los corticoides de la hepatoesplénica (1 a 2 semanas en la rec. 27,
+  "several weeks" en la evidencia; manda la recomendación);
+- **fuera a propósito**: la candidiasis neonatal, las dosis pediátricas, la candidiasis cutánea (Pappas
+  no la trata) y los antifúngicos nuevos que la guía del VIH añade para la vulvovaginal recurrente. La
+  candidiasis de las mucosas de la persona con VIH tiene su ficha en `vih-oportunistas`, y la definición
+  y la ficha orofaríngea remiten a ella con texto (no es un enlace) en lugar de repetirla;
+- **la guía es de 2016**: no trae un manejo propio de las especies multirresistentes que hoy se buscan
+  aparte; el tema no lo inventa;
+- en la UCI la calculadora no fija cuántos factores de riesgo hacen falta, porque la guía no lo fija, y
+  lo dice en pantalla. La frase de que la colonización sola no basta sale del texto ("Empiric therapy
+  based solely on colonization with Candida species appears inadequate").
+
+**130, enfermedades transmitidas por vectores: CONSTRUIDO el 13/12/2026.** `topics/enfermedades-transmitidas-vectores/`,
+40 entradas de quiz (4 en cascada), 32 fichas de memoria, un caso de 5 pasos (la fiebre del viajero que
+vuelve de África), 13 fichas en tres grupos (dengue y otras arbovirosis, paludismo, leishmaniasis), 6
+escalas y 4 calculadoras (`dengue`, `paludismo`, `curaRadical`, `leishmaniasis`), con **cero huecos** en
+la regla mínima de citas (`ATRIB_TOTAL_MINIMO` pasa de 2966 a 3005). Fuentes, las cuatro en el repo y con
+licencia CC BY-NC-SA 3.0 IGO o abiertas, sin cláusula de minería: la **guía de arbovirosis de la OMS 2025**
+(16 recomendaciones leídas), las **guías de paludismo de la OMS del 30/11/2024**, la **guía de la OPS 2022**
+de leishmaniasis en las Américas y el capítulo de leishmaniasis de la **guía de oportunistas en el VIH
+2024**, que se usa solo para la clínica, el diagnóstico y la persona con VIH. Antes de tocarlo:
+
+- **la OPS 2022 no trata el diagnóstico** ("This guideline does not address diagnosis or follow-up"): por
+  eso el diagnóstico de la leishmaniasis sale de la guía del VIH, y las fichas lo dicen cuando la frase de
+  esa guía está escrita para la persona con VIH;
+- **límites declarados en el header de `content.js`**: la OMS no da volúmenes de líquidos para el dengue
+  (remite a los algoritmos de la OPS, que no están en el repo), remite a la definición de dengue grave de
+  2009 sin reproducirla, y el texto de paludismo leído no da el intervalo entre dosis de artesunato ni la
+  dosis de la tafenoquina. Nada de eso se escribe;
+- **las dos guías discrepan en la profilaxis secundaria** de la visceral con VIH (OPS: CD4 menor de 350;
+  guía del VIH: menor de 200). Se escribe el de la OPS, por ser la de las Américas, y la guía del VIH solo
+  para cuándo suspenderla;
+- **fuera a propósito**: las dosis pediátricas, la leishmaniasis cutánea pediátrica, la quimioprofilaxis
+  del viajero y la quimioprevención estacional y perenne del niño.
+
+**131, zoonosis y bacterianas clásicas: CONSTRUIDO el 14/12/2026.** `topics/zoonosis-bacterianas-clasicas/`,
+40 entradas de quiz (4 en cascada), 32 fichas de memoria, un caso de 5 pasos (la brucelosis con espondilitis),
+12 fichas en cuatro grupos de tres (brucelosis, fiebre tifoidea, leptospirosis, tétanos), 6 escalas y 4
+calculadoras (`brucelosis`, `tifoidea`, `leptospirosis`, `tetanos`), con **cero huecos** en la regla mínima de
+citas (`ATRIB_TOTAL_MINIMO` pasa de 3005 a 3041). Ninguna fuente es una guía: son revisiones (Qureshi 2023, Ann
+Med, CC BY; Meiring 2023, Primer de Nat Rev Dis Primers; Lee 2026, Lancet Infect Dis; Sudarshan 2025, Lancet
+Infect Dis), las cuatro en el repo, más tres abiertas que se leyeron fuera: el **consenso de Ioannina 2007**
+(PLoS Med, PMC2222927) para los esquemas de la brucelosis, el **ensayo de McClain 1984** (resumen en PubMed)
+para la dosis de doxiciclina de la leptospirosis y **Duong 2020** (Am J Trop Med Hyg, PMC7008337) para los
+grados III y IV de Ablett y los criterios de disautonomía. Antes de tocarlo:
+
+- **tres dosis de las fuentes no se usan**, y el header de `content.js` dice por qué: la tabla 4 de Qureshi
+  imprime para la doxiciclina "500 mg every six hours" (es la dosis de la tetraciclina); la tabla 2 de Lee da
+  la doxiciclina como "200 mg loading dose followed by 100 mg/day", que no coincide con el ensayo que cita
+  (100 mg cada 12 horas, que es lo que se escribe), y da "IV Dexamethasone 200 mg OD" en las complicaciones
+  pulmonares, sin ensayo a mano para comprobarlo;
+- **Meiring y Sudarshan no dan dosis de antibiótico**: la fiebre tifoidea se escribe sin dosis (la calculadora
+  elige el fármaco por resistencia, región y gravedad, y lo dice) y el tétanos sin la del metronidazol ni la
+  de la penicilina. La tabla 2 de Ioannina es una imagen ilegible, así que no se escriben sus grados;
+- **ninguna fuente define los grados I y II de Ablett**, y el tema no los escribe;
+- **fuera a propósito**: las dosis pediátricas de la brucelosis (el niño menor de 8 años sale de la
+  calculadora remitido a pediatría), la profilaxis tras la exposición a Brucella (la fila de Qureshi no se
+  sostiene en su texto) y la profilaxis de las heridas para el tétanos, que ya calcula el tema de vacunación
+  del adulto (`vac-tetanos-herida`) y aquí solo se remite a él.
+
+**132, parasitosis intestinales y tisulares: CONSTRUIDO el 15/12/2026.** `topics/parasitosis-intestinales-tisulares/`,
+40 entradas de quiz (4 en cascada), 32 fichas de memoria, un caso de 5 pasos (la neurocisticercosis parenquimatosa con
+quistes viables), 14 fichas en cinco grupos (amibiasis, giardiasis, helmintos intestinales, neurocisticercosis,
+triquinosis), 7 escalas y 4 calculadoras (`neurocisticercosis`, `triquinosis`, `strongyloides`, `amibiasis`), con
+**cero huecos** en la regla mínima de citas (`ATRIB_TOTAL_MINIMO` pasa de 3041 a 3083). Siete fuentes, una por
+enfermedad salvo la giardiasis: Haque 2003 (NEJM, en el repo, uso personal, sin cláusula contra la IA: se cita, no se
+copia), Hemphill 2019 (Pathogens, CC BY, PMC6789772), Lalle y Hanevik 2018 (Infect Drug Resist, PMC6207226), la guía de
+geohelmintos de la **OMS 2017** (CC BY-NC-SA, en el repo), Czeresnia y Weiss 2022 (Lung, PMC8994069), la guía
+**IDSA/ASTMH 2018** de neurocisticercosis (White, CC BY, en el repo; la única con grados GRADE, que se escriben tal
+cual) y Mitic 2026 (PLoS Negl Trop Dis, CC BY, en el repo). Antes de tocarlo:
+
+- **tres dosis no se escriben**, y el header de `content.js` dice por qué: el tinidazol de la tabla 2 de Haque (su
+  fuente, la Medical Letter de 2002, no se pudo leer) y el metronidazol de la giardiasis, porque Hemphill y Lalle dan
+  dosis distintas (la de Hemphill es la de la amibiasis);
+- **las dosis de la triquinosis** (albendazol, mebendazol, prednisona) las toma Mitic de la guía FAO/OMS/OIE de 2007,
+  que no se pudo leer: se escriben, y la calculadora remite al formulario local;
+- **la OMS 2017 se contradice** en las cifras por especie (tricocéfalo y uncinarias cambian de sitio entre el resumen
+  y el fondo): solo se usa la de áscaris, que coincide en los dos;
+- la dosis del corticoide en la neurocisticercosis "has not been defined" en White: se dan las de los ensayos
+  (dexametasona 0,1 mg/kg/día o 6 a 8 mg al día) diciendo que son eso;
+- **fuera a propósito, sin ficha propia**: la teniasis intestinal, la esquistosomiasis, la hidatidosis, la toxocariasis, la
+  oxiuriasis y la criptosporidiosis, que el ítem no nombra.
+
+**136, lepra: CONSTRUIDO el 16/12/2026.** `topics/lepra/`, 40 entradas de quiz (4 en cascada), 32 fichas de memoria, un
+caso de 5 pasos (la lepra paucibacilar, de la mancha anestésica a la rifampicina en dosis única para el hijo), 8 fichas
+en tres grupos (enfermedad de Hansen, reacciones y daño neural, tratamiento difícil), 7 escalas y 3 calculadoras
+(`lepraPqt`, `reaccionLepra`, `rifampicinaContactos`), con **cero huecos** en la regla mínima de citas
+(`ATRIB_TOTAL_MINIMO` pasa de 3083 a 3107). Cuatro fuentes: la guía de la **OMS 2018** (CC BY-NC-SA, en el repo, la única
+con grados GRADE), Chen 2022 (J Trop Med, CC BY, PMC9273393), Froes Junior 2025 (Rev Inst Med Trop Sao Paulo, CC BY,
+PMC12591272) y el **resumen** de Van Veen 2016 (Cochrane, PMC8520738, sin texto completo). Antes de tocarlo:
+
+- **la guía de la OMS no trata las reacciones**: el corticoide de la tipo 1, la profilaxis de Strongyloides y la
+  talidomida de la tipo 2 vienen de Froes Junior, que los toma del protocolo brasileño; la dosis del corticoide y de la
+  pentoxifilina en la tipo 2 no la da nadie, y la pantalla lo dice;
+- **Froes Junior contradice a la OMS dos veces** y esas frases no se usan: atribuye a la OMS "a uniform six-month
+  regimen" (son 6 meses la PB y 12 la MB) y define la PB con un solo tronco nervioso (es la clasificación brasileña);
+- **las dosis pediátricas de Chen no coinciden con las tablas 3 y 5 de la OMS** (su clofazimina de 6 mg/kg al mes y su
+  rifampicina profiláctica de 25 mg/kg): se usan solo las de la OMS;
+- la sensibilidad de la PCR y de la serología de la tabla 2 de Chen son los **intervalos de confianza** de las cifras
+  resumen (75,3 % y 63,8 %): se escriben las cifras resumen;
+- la tabla 5 de la OMS deja sin fila al niño de 2 a 5 años con 20 kg o más: la calculadora lo dice en vez de inventar;
+- el redondeo de la prednisona a múltiplos de 5 mg es del tema, no de la fuente, y se declara en pantalla;
+- **fuera, declarado en el header**: el grado de discapacidad de la OMS (0, 1, 2), que ninguna fuente abierta define
+  (una búsqueda en PubMed dio 0), la rehabilitación y la cirugía de las secuelas.
+
+**125, infecciones del tracto urinario: CONSTRUIDO el 16/12/2026.** `topics/infecciones-tracto-urinario/`, 40 entradas
+de quiz (4 en cascada), 32 fichas de memoria, un caso de 5 pasos (la ITU recurrente en la mujer, de la definición a la
+profilaxis poscoital), 9 fichas en tres grupos (ITU no complicada; ITU complicada; bacteriuria, sonda y recurrencias),
+7 escalas y 3 calculadoras (`cistitisEmpirica`, `pielonefritisItu`, `bacteriuriaAsintomatica`), con **cero huecos** en la
+regla mínima de citas (`ATRIB_TOTAL_MINIMO` pasa de 3107 a 3134). El límite que señalaba el punto 3 de arriba se cerró
+buscando fuentes para la mitad complicada: Gupta 2011 (IDSA/ESCMID, en el repo), **Kang 2018** (guía coreana de la ITU
+comunitaria, Infect Chemother, PMC5895837, sin cláusula contra la IA: bacteriuria asintomática, obstrucción, enfisematosa
+y prostatitis aguda), **Tamma 2024** (guía IDSA de gramnegativos resistentes, doi 10.1093/cid/ciae403, en el repo),
+**Kwok 2022** (guía de guías de la ITU recurrente, BJU Int, PMC9790742), **APSIC 2023** (Ling, ITU asociada a sonda, Antimicrob Resist
+Infect Control, PMC10227961) y el **resumen** de Smaill 2019 (Cochrane, bacteriuria en el embarazo, PMC6953361). Antes de tocarlo:
+
+- **tres fuentes se excluyeron por cláusula contra la IA o la minería de texto**: la guía IDSA 2025 de la ITU complicada,
+  la guía AUA 2026 de litiasis y, por prudencia, la IDSA 2019 de bacteriuria asintomática. No se usó nada de ellas;
+- **Gupta es de 2011 y solo de la mujer**; las cifras de resistencia de Kang son coreanas (su urocultivo en toda cistitis
+  es por eso, y la pantalla lo dice);
+- **no hay esquema para la embarazada**: Smaill dice que tratar la bacteriuria sirve, no con qué; la ficha y las
+  calculadoras remiten a la guía obstétrica;
+- **no hay dosis de la profilaxis de la ITU recurrente**: Kwok compara guías y no las da;
+- la dosis de fosfomicina de Tamma para la prostatitis viene de la crónica: no se escribe para la aguda;
+- **fuera, declarado en el header**: la ITU pediátrica, la candiduria y la prostatitis crónica.
+
+**126, infecciones osteoarticulares: CONSTRUIDO el 19/12/2026.** `topics/infecciones-osteoarticulares/`, 40 entradas
+de quiz (4 en cascada), 32 fichas de memoria, un caso de 5 pasos (la infección crónica de una prótesis de cadera, del
+aflojamiento temprano a las 12 semanas de antibiótico), 9 fichas en cuatro grupos (osteomielitis vertebral, pie
+diabético, infección de prótesis articular, infección relacionada con fractura), 7 escalas y 3 calculadoras
+(`osteomielitisVertebral`, `ebjisProtesis`, `estrategiaProtesis`), con **cero huecos** en la regla mínima de citas
+(`ATRIB_TOTAL_MINIMO` pasa de 3134 a 3161). El límite que señalaba el punto 3 de arriba (la prótesis sin fuente) se
+cerró así: Berbari 2015 (IDSA, en el repo, leída entera), Schaper 2024 (guía práctica IWGDF 2023, en el repo),
+**McNally 2021** (definición EBJIS, Bone Joint J, PMC7954183), **Izakovicova 2019** (EFORT Open Rev, PMC6667982),
+**Li 2018** (Hip Pelvis, PMC6123506, de su tabla 3 salen las dosis por germen), **Metsemakers 2020** (principios de la
+infección relacionada con fractura, PMC7351827) y **Depypere 2020** (su antibiótico, PMC6903362), más los **resúmenes**
+de los ensayos de Bernard 2015, DATIPO 2021, OVIVA 2019, Tone 2015 y Gariani 2021. Antes de tocarlo:
+
+- **la guía IWGDF/IDSA 2023 de la infección del pie (Senneville) no se leyó**: no está en PMC y su sitio solo da PDF,
+  que no se descargó. La duración en el pie diabético sale de los ensayos de Tone y Gariani, y la ficha lo dice;
+- **las figuras y tablas que son imágenes no se usaron**: la figura 1 de la EBJIS (los criterios salen del texto), las
+  tablas de antibióticos de Izakovicova y la tabla 1 de dosis de Depypere (sus dosis son las del texto);
+- la tabla 2 de Li usa la definición anterior de la infección protésica (2000 leucocitos/µL, 70 %): manda la EBJIS;
+- la artritis séptica nativa, la artrocentesis y la artritis tuberculosa ya estaban en el 110
+  (`osteoartritis-artritis-septica`) y aquí solo se remite a ellas;
+- **fuera, declarado en el header**: la osteomielitis hematógena de huesos largos en el niño, la infección de implantes
+  espinales y las dosis antituberculosas y antifúngicas.
+
+**128, infecciones en el neutropénico y el trasplantado: CONSTRUIDO el 20/12/2026.**
+`topics/infecciones-neutropenico-trasplantado/`, 40 entradas de quiz (4 en cascada), 32 fichas de memoria, un caso de 5
+pasos (la bacteriemia por catéter tras un autólogo, de la vancomicina al retiro y las 4 a 6 semanas), 10 fichas en tres
+grupos (neutropenia febril, trasplante hematopoyético, órgano sólido), 8 escalas y 3 calculadoras (`mascc`,
+`rutaNeutropeniaFebril`, `cateterNeutropenico`), con **cero huecos** en la regla mínima de citas (`ATRIB_TOTAL_MINIMO`
+pasa de 3161 a 3191). Mapea también el ítem de Oncología "Neutropenia febril". El plan decía "sobre todo enlazar": se
+cambió porque la ficha de `alteraciones-serie-blanca` es breve y la app no tenía MASCC, ni el bajo riesgo oral, ni el
+catéter, ni la fiebre persistente; las otras fichas (serie blanca, anemia aplásica, piel del inmunodeprimido, cáncer de
+piel del trasplantado, candidemia) se enlazan desde la definición y el seguimiento. Fuentes: Freifeld 2011 y Tomblyn 2009
+(en el repo, leídas), **Dadwal 2021** (ASTCT serie 2, PMC9088165), **Piñana 2024** (GETH-TC, PMC11385272), **Dulek 2019**
+(AST, PMC7162188) y **Guenette 2019** (PMC7127653). Antes de tocarlo:
+
+- Tomblyn es anterior al letermovir: la profilaxis de CMV sale del GETH-TC, que **no da la dosis del letermovir**, y la
+  pantalla tampoco;
+- Dadwal corrige a Freifeld: la piperacilina-tazobactam ya no da falsos positivos del galactomanano;
+- el órgano sólido se apoya en una guía sin dosis (Dulek) y una revisión (Guenette); las guías AST 2019 de CMV,
+  Pneumocystis, vacunas y hongos no están en PMC, así que **no hay duraciones de profilaxis de CMV por órgano**;
+- las figuras de Dulek y Guenette (incluida la línea de tiempo) son imágenes y no se usaron;
+- **fuera, declarado en el header**: la neutropenia febril pediátrica, el CAR-T y el tratamiento de la tuberculosis.
+
+**133, micosis endémicas y oportunistas: CONSTRUIDO el 20/12/2026.** `topics/micosis-endemicas-oportunistas/`, 40
+entradas de quiz (4 en cascada), 32 fichas de memoria, un caso de 5 pasos (la meningitis coccidioidal, de la IgG en LCR a
+la derivación y el azol de por vida), 11 fichas en tres grupos (5 de histoplasmosis, 4 de coccidioidomicosis, 2 de
+coccidioidomicosis en huéspedes especiales), 5 escalas y 3 calculadoras (`cocciPrimaria`, `histoplasmosisTratamiento`,
+`micosisVihSuspender`), con **cero huecos** en la regla mínima de citas (`ATRIB_TOTAL_MINIMO` pasa de 3191 a 3224).
+Fuentes: **Galgiani 2016** (IDSA, en el repo, leída entera), **Barros 2023** (*J Fungi*, PMC9964986, CC BY 4.0) y los
+capítulos O (histoplasmosis) y F (coccidioidomicosis) de la guía de oportunistas. Antes de tocarlo:
+
+- **la IDSA 2025 de histoplasmosis (Arnold) está en el repo y NO se usó**: su nota exige autorización escrita de la IDSA
+  para "incorporate the guidelines into any product, including ... clinical decision support software", el mismo motivo
+  por el que el 125 dejó fuera la IDSA 2025 de ITU complicada. Galgiani 2016 y Pappas 2016 no tienen esa cláusula;
+- criptococosis y neumocistosis **no tienen ficha aquí**: el 122 ya tiene "Criptococosis meníngea" (con la criptococosis
+  fuera del SNC y la antigenemia aislada) y "Neumonía por Pneumocystis"; este tema remite con texto;
+- Barros se contradice en la diseminada leve a moderada (tabla: 6 a 12 semanas; texto: al menos 1 año): manda el texto,
+  que coincide con la guía de oportunistas. Y en la edad de la mediastinitis fibrosante (20 a 40 en el texto, 20 a 30 en
+  la tabla 4): manda el texto;
+- antirretroviral en la coccidioidomicosis: la IDSA 2016 no lo retrasa (rec. 52); la guía de oportunistas considera
+  diferirlo 4 a 6 semanas con CD4 menor de 100 y enfermedad diseminada o del SNC (BIII). En el VIH manda la de
+  oportunistas;
+- la rec. 30 de Galgiani (anfotericina B en la enfermedad muy grave) está en el apartado del trasplante; la guía no tiene
+  una recomendación propia para la neumonía muy grave del inmunocompetente, y la calculadora lo dice en vez de suplirla;
+- **fuera, declarado en el header**: la dosis neonatal de fluconazol, la exposición en el laboratorio, la criptococosis y
+  la neumocistosis fuera del VIH, la blastomicosis y la paracoccidioidomicosis.
+
+**135, citomegalovirus y toxoplasmosis: CONSTRUIDO el 20/12/2026.** `topics/citomegalovirus-toxoplasmosis/`, 40
+entradas de quiz (4 en cascada), 32 fichas de memoria, un caso de 5 pasos (el trasplante cardiaco con doble discordancia
+D+/R− para CMV y Toxoplasma, de la profilaxis al valganciclovir ajustado y la toxoplasmosis diseminada), 7 fichas en tres
+grupos (3 de CMV en el órgano sólido, 1 de CMV en el embarazo, 3 de toxoplasmosis), 6 escalas y 3 calculadoras
+(`cmvPrevencionTos`, `ganciclovirRenal`, `toxoEmbarazo`), con **cero huecos** en la regla mínima de citas
+(`ATRIB_TOTAL_MINIMO` pasa de 3224 a 3245). Suite 4187/4187. **El plan de la tabla de arriba cambió**: la fuente de
+manejo del CMV no es la guía de oportunistas sino el **cuarto consenso internacional de CMV en el órgano sólido**
+(Kotton 2025, *Transplantation*, doi 10.1097/TP.0000000000005374), y se añadieron el consenso europeo del CMV congénito
+(Leruez-Ville 2024, ECCI, PMC10999471, CC BY), las recomendaciones francesas de toxoplasmosis materna y congénita (Peyron
+2019, PMC6470622, CC BY) y el registro europeo de toxoplasmosis en el trasplante (Robert-Gangneux 2018, *Emerg Infect
+Dis*, dominio público). Griffiths-Reeves 2021 solo sostiene patogenia, epidemiología y pronóstico. Antes de tocarlo:
+
+- **la guía de oportunistas no se usó**: el CMV y la encefalitis toxoplásmica del VIH ya son fichas del 122, y este tema
+  remite a ellas con texto; el CMV del hematopoyético y la prevención de Toxoplasma en el alogénico remiten al 128;
+- conflictos resueltos: en el embarazo manda Peyron sobre Kalogeropoulos; la profilaxis secundaria del CMV dura 8 a 12
+  semanas (Kotton dice también 1 a 3 meses en otro apartado); las cifras de transmisión por trimestre de Daher no se usan
+  porque Peyron trae la tabla 1 con PCR;
+- **límites declarados**: no hay guía abierta de tratamiento de la toxoplasmosis del trasplante (Dunay 2018 no se pudo
+  leer por ninguna vía, y el CAPTCHA de PMC no se salta), así que esa ficha remite las dosis a la encefalitis del 122; no
+  hay dosis de maribavir en las fuentes; la toxoplasmosis aguda del inmunocompetente no tiene ficha propia porque ninguna
+  fuente trata su manejo;
+- la calculadora de toxoplasmosis declara su convención de trimestres (menos de 14, 14 a 27, 28 o más), que la guía no
+  define, y dice que la guía no da pauta para el segundo trimestre sin amniocentesis en vez de inventarla.
+
 ## Por dónde seguir
 
 El 121 ya está. Se eligió **por cuatro razones** que siguen valiendo como criterio para el
@@ -233,14 +463,18 @@ nacer cumpliendo la regla mínima de citas sin depender de ninguna fuente que no
 
 Después, por orden de fuente disponible y de rendimiento:
 
-1. ~~**123 (ITS)**~~ (hecho el 13/12/2026), ~~**124 (piel y blandos)**~~ (hecho el 13/12/2026), **134 (candidosis)**: guías completas, de una sola fuente, sin
-   huecos declarados. Son los más rápidos. El 134 debe enlazar la ficha de candidiasis
-   mucocutánea del 122.
-2. **130, 131, 132, 136**: el bloque tropical, que es donde la app está literalmente vacía, y
+1. ~~**123 (ITS)**~~ (hecho el 13/12/2026), ~~**124 (piel y blandos)**~~ (hecho el 13/12/2026), ~~**134 (candidosis)**~~ (hecho el 13/12/2026, remite a
+   la ficha de candidiasis mucocutánea del 122): guías completas, de una sola fuente, sin
+   huecos declarados. Eran los más rápidos.
+2. ~~**130**~~ (hecho el 13/12/2026), ~~**131**~~ (hecho el 14/12/2026), ~~**132**~~ (hecho el 15/12/2026), ~~**136**~~ (hecho el 16/12/2026): el bloque tropical, que es donde la app está literalmente vacía, y
    donde cada enfermedad del ítem tiene su propia fuente (una por enfermedad, cuatro en el 131).
-3. **125 y 126**, declarando el límite en la cabecera.
-4. **128**, que es sobre todo enlazar las cuatro fichas que ya existen y añadir el trasplantado.
+   Para el 136: la guía de la OMS 2018 no trata las reacciones leprosas; la revisión Cochrane abierta sobre ellas es
+   Van Veen 2016 (PMC8520738, doi 10.1002/14651858.CD005491.pub3).
+3. ~~**125**~~ (hecho el 16/12/2026) y ~~**126**~~ (hecho el 19/12/2026), declarando el límite en la cabecera.
+4. ~~**128**~~ (hecho el 20/12/2026; al final no solo enlaza: profundiza la neutropenia febril, ver Estado).
 5. ~~**129**~~ (hecho el 6/12/2026), el calendario del adulto, que es un módulo de tablas más que de fichas.
+6. ~~**133**~~ (hecho el 20/12/2026, sin la IDSA 2025 de histoplasmosis) y ~~**135**~~ (hecho el 20/12/2026, con el
+   consenso de Kotton 2025 para el CMV del órgano sólido). Solo quedan los tres que esperan fuente.
 
 **Dejar para cuando haya fuente**: el 138 (micosis superficiales), el 139 (uso racional) y el 137
 (diarreas invasivas). Escribirlos hoy obligaría a citar una fuente que no cubre lo que el campo

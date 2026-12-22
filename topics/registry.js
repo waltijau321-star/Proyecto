@@ -1060,6 +1060,116 @@ export const registry = [
     ])
   },
   {
+    id: 'candidosis',
+    titulo: 'Candidosis mucocutánea e invasiva',
+    accent: '#5e6b2e',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./candidosis/content.js'),
+      import('./candidosis/calculators.js'),
+      import('./candidosis/study.js')
+    ])
+  },
+  {
+    id: 'enfermedades-transmitidas-vectores',
+    titulo: 'Enfermedades transmitidas por vectores',
+    accent: '#2e5e6b',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./enfermedades-transmitidas-vectores/content.js'),
+      import('./enfermedades-transmitidas-vectores/calculators.js'),
+      import('./enfermedades-transmitidas-vectores/study.js')
+    ])
+  },
+  {
+    id: 'zoonosis-bacterianas-clasicas',
+    titulo: 'Brucelosis, fiebre tifoidea, leptospirosis y tétanos',
+    accent: '#6b4e2e',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./zoonosis-bacterianas-clasicas/content.js'),
+      import('./zoonosis-bacterianas-clasicas/calculators.js'),
+      import('./zoonosis-bacterianas-clasicas/study.js')
+    ])
+  },
+  {
+    id: 'parasitosis-intestinales-tisulares',
+    titulo: 'Parasitosis intestinales y tisulares',
+    accent: '#4f6b3a',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./parasitosis-intestinales-tisulares/content.js'),
+      import('./parasitosis-intestinales-tisulares/calculators.js'),
+      import('./parasitosis-intestinales-tisulares/study.js')
+    ])
+  },
+  {
+    id: 'lepra',
+    titulo: 'Lepra',
+    accent: '#7a4a3a',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./lepra/content.js'),
+      import('./lepra/calculators.js'),
+      import('./lepra/study.js')
+    ])
+  },
+  {
+    id: 'infecciones-tracto-urinario',
+    titulo: 'Infecciones del tracto urinario',
+    accent: '#8a6d1f',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./infecciones-tracto-urinario/content.js'),
+      import('./infecciones-tracto-urinario/calculators.js'),
+      import('./infecciones-tracto-urinario/study.js')
+    ])
+  },
+  {
+    id: 'infecciones-osteoarticulares',
+    titulo: 'Infecciones osteoarticulares',
+    accent: '#4a5d7a',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./infecciones-osteoarticulares/content.js'),
+      import('./infecciones-osteoarticulares/calculators.js'),
+      import('./infecciones-osteoarticulares/study.js')
+    ])
+  },
+  {
+    id: 'infecciones-neutropenico-trasplantado',
+    titulo: 'Infecciones en el neutropénico y el trasplantado',
+    accent: '#4f4a7a',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./infecciones-neutropenico-trasplantado/content.js'),
+      import('./infecciones-neutropenico-trasplantado/calculators.js'),
+      import('./infecciones-neutropenico-trasplantado/study.js')
+    ])
+  },
+  {
+    id: 'micosis-endemicas-oportunistas',
+    titulo: 'Micosis endémicas y oportunistas',
+    accent: '#8a5a3a',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./micosis-endemicas-oportunistas/content.js'),
+      import('./micosis-endemicas-oportunistas/calculators.js'),
+      import('./micosis-endemicas-oportunistas/study.js')
+    ])
+  },
+  {
+    id: 'citomegalovirus-toxoplasmosis',
+    titulo: 'Citomegalovirus y toxoplasmosis',
+    accent: '#3a6b5a',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./citomegalovirus-toxoplasmosis/content.js'),
+      import('./citomegalovirus-toxoplasmosis/calculators.js'),
+      import('./citomegalovirus-toxoplasmosis/study.js')
+    ])
+  },
+  {
     id: 'antifosfolipido-sjogren', titulo: 'Síndrome antifosfolípido y síndrome de Sjögren', accent: '#3d6470', preguntas: 40,
     load: () => Promise.all([
       import('./antifosfolipido-sjogren/content.js'),

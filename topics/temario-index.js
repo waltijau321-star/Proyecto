@@ -192,26 +192,26 @@ export const temarioBlocks = [
     title: 'IX. Oncología',
     intro: 'Principios oncológicos esenciales para el internista: urgencias oncológicas, cuidados de soporte, y complicaciones del tratamiento.',
     clusters: [
-      { name: 'Principios oncológicos generales', items: ['Urgencias oncológicas (síndrome de lisis tumoral, compresión medular, síndrome de vena cava superior)', 'Neutropenia febril', 'Cuidados de soporte y control de síntomas en cáncer', 'Síndromes paraneoplásicos y metástasis de primario desconocido', 'Complicaciones de quimioterapia y radioterapia'] }
+      { name: 'Principios oncológicos generales', items: ['Urgencias oncológicas (síndrome de lisis tumoral, compresión medular, síndrome de vena cava superior)', { label: 'Neutropenia febril', topicId: 'infecciones-neutropenico-trasplantado' }, 'Cuidados de soporte y control de síntomas en cáncer', 'Síndromes paraneoplásicos y metástasis de primario desconocido', 'Complicaciones de quimioterapia y radioterapia'] }
     ]
   },
   {
     title: 'X. Enfermedades Infecciosas',
     intro: 'Diagnóstico sindrómico, uso racional de antimicrobianos y manejo del huésped inmunocomprometido.',
     clusters: [
-      { name: 'Infecciones frecuentes por sistema', items: ['Infecciones del tracto urinario', { label: 'Infecciones de piel y tejidos blandos', topicId: 'infecciones-piel-tejidos-blandos' }, 'Micosis superficiales (tiña, pitiriasis versicolor, onicomicosis)', 'Infecciones osteoarticulares', { label: 'Endocarditis infecciosa', topicId: 'endocarditis-infecciosa' }, { label: 'Infecciones de transmisión sexual (sífilis, uretritis)', topicId: 'infecciones-transmision-sexual' }, 'Infecciones por herpesvirus (herpes simple, herpes zóster, mononucleosis infecciosa)'] },
-      { name: 'Huésped inmunocomprometido', items: [{ label: 'VIH/SIDA e infecciones oportunistas', topicId: 'vih-oportunistas' }, 'Infecciones en el paciente neutropénico y trasplantado'] },
+      { name: 'Infecciones frecuentes por sistema', items: [{ label: 'Infecciones del tracto urinario', topicId: 'infecciones-tracto-urinario' }, { label: 'Infecciones de piel y tejidos blandos', topicId: 'infecciones-piel-tejidos-blandos' }, 'Micosis superficiales (tiña, pitiriasis versicolor, onicomicosis)', { label: 'Infecciones osteoarticulares', topicId: 'infecciones-osteoarticulares' }, { label: 'Endocarditis infecciosa', topicId: 'endocarditis-infecciosa' }, { label: 'Infecciones de transmisión sexual (sífilis, uretritis)', topicId: 'infecciones-transmision-sexual' }, 'Infecciones por herpesvirus (herpes simple, herpes zóster, mononucleosis infecciosa)'] },
+      { name: 'Huésped inmunocomprometido', items: [{ label: 'VIH/SIDA e infecciones oportunistas', topicId: 'vih-oportunistas' }, { label: 'Infecciones en el paciente neutropénico y trasplantado', topicId: 'infecciones-neutropenico-trasplantado' }] },
       { name: 'Principios generales', items: ['Uso racional de antimicrobianos y resistencia antimicrobiana', { label: 'Vacunación en el adulto', topicId: 'vacunacion-adulto' }] },
       { name: 'Infecciones tropicales, zoonosis y parasitosis', items: [
-        'Enfermedades transmitidas por vectores (dengue, paludismo, leishmaniasis)',
-        'Zoonosis y enfermedades bacterianas clásicas (brucelosis, fiebre tifoidea, leptospirosis, tétanos)',
-        'Parasitosis intestinales y tisulares (amibiasis, giardiasis, helmintiasis, cisticercosis, triquinosis)',
-        'Micosis endémicas e infecciones oportunistas (histoplasmosis, coccidioidomicosis, criptococosis, neumocistosis)',
-        'Infección por citomegalovirus',
+        { label: 'Enfermedades transmitidas por vectores (dengue, paludismo, leishmaniasis)', topicId: 'enfermedades-transmitidas-vectores' },
+        { label: 'Zoonosis y enfermedades bacterianas clásicas (brucelosis, fiebre tifoidea, leptospirosis, tétanos)', topicId: 'zoonosis-bacterianas-clasicas' },
+        { label: 'Parasitosis intestinales y tisulares (amibiasis, giardiasis, helmintiasis, cisticercosis, triquinosis)', topicId: 'parasitosis-intestinales-tisulares' },
+        { label: 'Micosis endémicas e infecciones oportunistas (histoplasmosis, coccidioidomicosis, criptococosis, neumocistosis)', topicId: 'micosis-endemicas-oportunistas' },
+        { label: 'Infección por citomegalovirus', topicId: 'citomegalovirus-toxoplasmosis' },
         'Shigelosis y otras diarreas bacterianas invasivas',
-        'Toxoplasmosis',
-        'Lepra',
-        'Candidosis mucocutánea e invasiva'
+        { label: 'Toxoplasmosis', topicId: 'citomegalovirus-toxoplasmosis' },
+        { label: 'Lepra', topicId: 'lepra' },
+        { label: 'Candidosis mucocutánea e invasiva', topicId: 'candidosis' }
       ] }
     ]
   },

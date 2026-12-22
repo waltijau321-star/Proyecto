@@ -75,6 +75,15 @@ window.closeModal = closeModal;
 // Exportada solo para poder probarla desde tests.js (no cambia el comportamiento de la app):
 // el fallo de los <option> "undefined" vivia aqui, en el pintado, y no en los datos, de modo
 // que una prueba sobre los descriptores de los temas no lo habria detectado nunca.
+// La etiqueta de un campo número, texto o select va en mayúsculas por CSS (.calc-field label), y
+// la mayúscula de "µ" es la mu griega "Μ", idéntica a una M latina: "Homocisteína (µmol/L)" se
+// leía "HOMOCISTEÍNA (MMOL/L)", mil veces más, y "µg/dL" salía "MG/DL". El 20 dic 2026 eran 12
+// etiquetas en 10 temas. La µ (y la mu griega, por si alguien la escribe) se envuelve para que no
+// cambie de forma; el resto de la etiqueta sigue en mayúsculas.
+export function etiquetaCampo(label) {
+  return String(label).replace(/[\u00B5\u03BC]/g, m => `<span style="text-transform:none">${m}</span>`);
+}
+
 export function fieldHTML(f) {
   if (f.type === 'note') return `<div class="calc-note">${f.text}</div>`;
   const sharedAttr = f.shared ? ` data-shared="${f.shared}"` : '';
@@ -88,7 +97,7 @@ export function fieldHTML(f) {
       const label = o.label !== undefined ? o.label : o.t;
       return `<option value="${value}"${o.selected ? ' selected' : ''}>${label}</option>`;
     }).join('');
-    return `<div class="calc-field"><label>${f.label}</label><select id="${f.id}"${sharedAttr}>${opts}</select></div>`;
+    return `<div class="calc-field"><label>${etiquetaCampo(f.label)}</label><select id="${f.id}"${sharedAttr}>${opts}</select></div>`;
   }
   if (f.type === 'checkbox') {
     // `checked: true` deja la casilla marcada al abrir. Sin esto, el unico estado inicial
@@ -100,7 +109,7 @@ export function fieldHTML(f) {
   // number | text
   const step = f.step ? ` step="${f.step}"` : '';
   const ph = f.placeholder ? ` placeholder="${f.placeholder}"` : '';
-  return `<div class="calc-field"><label>${f.label}</label><input type="${f.type || 'number'}"${step} id="${f.id}"${ph}${sharedAttr}></div>`;
+  return `<div class="calc-field"><label>${etiquetaCampo(f.label)}</label><input type="${f.type || 'number'}"${step} id="${f.id}"${ph}${sharedAttr}></div>`;
 }
 
 // Agrupa campos marcados con row:'x' en filas de dos columnas (.calc-row2)
