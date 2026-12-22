@@ -13,6 +13,11 @@ export const meta = {
 
 export const definicionText = 'La cefalea es uno de los motivos de consulta más frecuentes en medicina, y su evaluación descansa sobre una sola pregunta central: ¿es primaria o secundaria? Las cefaleas primarias (migraña, cefalea tensional, cefalea en racimos, entre otras) son la cefalea en sí misma la enfermedad, sin una lesión estructural que la explique, y se diagnostican por el reconocimiento de un fenotipo clínico característico según los criterios de la Clasificación Internacional de Cefaleas (ICHD-3). Las cefaleas secundarias, en cambio, son el síntoma de una enfermedad subyacente, a veces benigna y a veces potencialmente letal (hemorragia subaracnoidea, meningitis, arteritis de células gigantes, entre otras), y su reconocimiento depende casi por completo del contexto clínico (edad, forma de inicio, síntomas asociados) más que de las características del dolor en sí mismo, resumido en la mnemotecnia de señales de alarma SNNOOP10. Ese tamizaje sistemático, antes de clasificar cualquier fenotipo primario, es la habilidad clínica más importante de todo el capítulo.';
 
+// Leido el 22 dic 2026. ICHD-3 en ichd-3.org, "How to use the classification" (Primary or secondary headache or both) e introduccion a las secundarias:
+// la cefalea nueva en relacion temporal con un trastorno que la causa es secundaria aunque tenga rasgos de primaria. Do 2019, resumen: SNNOOP10 como
+// tamizaje sistematico de causas secundarias. Sin fuente: que sea "la habilidad mas importante del capitulo" (criterio del autor).
+export const definicionCite = [2, 3];
+
 export const bibliografia = [
   'Ailani J, Burch RC, Robbins MS; Board of Directors of the American Headache Society. The American Headache Society Consensus Statement: Update on integrating new migraine treatments into clinical practice. Headache. 2021;61(7):1021-1039.',
   'Headache Classification Committee of the International Headache Society (IHS). The International Classification of Headache Disorders, 3rd edition (ICHD-3). Cephalalgia. 2018;38(1):1-211.',

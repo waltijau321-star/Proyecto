@@ -60,7 +60,7 @@ export const calculators = [
       }
       if (r.p === 'unnervio') {
         s += '<strong style="color:#3d5a73;">MONONEUROPATÍA.</strong> Casi siempre por atrapamiento o compresión en un punto anatómico estrecho: mediano en el túnel carpiano, cubital en el codo, radial en la canaladura humeral, peroneo en la cabeza del perone. ';
-        s += 'Corresponde localizar la lesión con electroneurograma y, si esta disponible, con ecografía de nervio. Tratamiento conservador con férula y modificación de la actividad, y cirugía si hay déficit motor, atrofia o fracaso del tratamiento conservador. ';
+        s += 'Corresponde localizar la lesión con electroneurograma y, si está disponible, con ecografía de nervio. Tratamiento conservador con férula y modificación de la actividad, y cirugía si hay déficit motor, atrofia o fracaso del tratamiento conservador. ';
         s += '<br><strong style="color:#8a6a1f;">Dos comprobaciones que se olvidan</strong>: buscar una causa que aumente la susceptibilidad del nervio (diabetes, hipotiroidismo, embarazo, acromegalia, amiloidosis) y, si aparecen más nervios después, replantear el diagnóstico hacia una mononeuritis múltiple.';
         return s;
       }
@@ -68,7 +68,7 @@ export const calculators = [
         s += '<strong style="color:#8a6a1f;">POLIRADICULONEUROPATÍA</strong>: la afectación proximal y distal con arreflexia difusa rompe el patrón dependiente de la longitud y apunta a raíces y troncos nerviosos. ';
         if (r.agudo) s += `Con ${r.semanas} semanas de evolución, es un <strong style="color:#8c3a34;">SÍNDROME DE GUILLAIN-BARRÉ</strong> mientras no se demuestre lo contrario: hay que vigilar la función respiratoria y la deglución desde el primer momento e ingresar al paciente.`;
         else if (r.cronico) s += `Con ${r.semanas} semanas, la progresión supera las 8 semanas y corresponde a una <strong>forma inflamatoria CRÓNICA</strong>, que es TRATABLE con corticoides, inmunoglobulinas o plasmaféresis. Hay que confirmar los criterios de desmielinización en el electroneurograma y pedir inmunofijación en suero, que es obligada.`;
-        else s += `Con ${r.semanas} semanas esta en la zona intermedia entre la forma aguda y la crónica. Hay que vigilar la evolución: si sigue progresando más allá de las 8 semanas, se comporta como forma crónica.`;
+        else s += `Con ${r.semanas} semanas está en la zona intermedia entre la forma aguda y la crónica. Hay que vigilar la evolución: si sigue progresando más allá de las 8 semanas, se comporta como forma crónica.`;
         return s;
       }
       s += `<strong style="color:#3f6b52;">POLINEUROPATÍA DISTAL SIMÉTRICA</strong>, el patrón más frecuente y dependiente de la longitud del axón. Diferencial: diabetes y prediabetes, alcohol, déficit de vitamina B12, uremia, hipotiroidismo, fármacos y tóxicos, paraproteinemia y las formas hereditarias. `;
@@ -148,10 +148,10 @@ export const calculators = [
   {
     key: 'house-brackmann', title: 'Parálisis facial: grado y manejo', accent: '#8a6a1f',
     subtitle: 'Primero la frente, después el grado y las primeras 72 horas',
-    incompleteMsg: 'Indica si la frente esta afectada, el grado de House-Brackmann y las horas de evolución.',
+    incompleteMsg: 'Indica si la frente está afectada, el grado de House-Brackmann y las horas de evolución.',
     fields: [
       { name: 'frente', id: 'np-hb-fr', type: 'select', label: 'La FRENTE del lado afectado', options: [
-        { v: 'afectada', t: 'Esta afectada: no arruga la frente' },
+        { v: 'afectada', t: 'Está afectada: no arruga la frente' },
         { v: 'conservada', t: 'Esta conservada: arruga la frente con normalidad' }
       ] },
       { name: 'grado', id: 'np-hb-gr', type: 'select', label: 'Grado de House-Brackmann', row: 'r1', options: [
@@ -165,7 +165,7 @@ export const calculators = [
       { name: 'vesiculas', id: 'np-hb-ve', type: 'checkbox', label: 'Vesículas en el pabellon auricular o en el conducto', row: 'r2' },
       { name: 'bilateral', id: 'np-hb-bi', type: 'checkbox', label: 'Es bilateral, recurrente o hay otros pares craneales afectados', row: 'r2' },
       { name: 'lenta', id: 'np-hb-le', type: 'checkbox', label: 'Se instauro de forma progresiva en más de 3 semanas' },
-      { type: 'note', text: 'La escala de House-Brackmann va de I (normal) a VI (parálisis total). Lo que decide el manejo inmediato no es tanto el grado como dos cosas: si la frente esta afectada, que separa lo periférico de lo central, y si el ojo cierra, que determina el riesgo de úlcera corneal.' }
+      { type: 'note', text: 'La escala de House-Brackmann va de I (normal) a VI (parálisis total). Lo que decide el manejo inmediato no es tanto el grado como dos cosas: si la frente está afectada, que separa lo periférico de lo central, y si el ojo cierra, que determina el riesgo de úlcera corneal.' }
     ],
     compute(v) {
       if (v.horas == null) return null;
@@ -212,7 +212,7 @@ export const calculators = [
 
   {
     key: 'ortostatismo', title: 'Hipotensión ortostática y su origen', accent: '#3d5a73',
-    subtitle: 'El dato no esta en la presión, esta en el pulso',
+    subtitle: 'El dato no está en la presión, está en el pulso',
     incompleteMsg: 'Introduce la presión arterial y la frecuencia cardiaca en decúbito y a los 3 minutos de pie.',
     fields: [
       { name: 'pasD', id: 'np-or-pasd', type: 'number', step: '1', label: 'Presión sistólica EN DECÚBITO (mmHg)', placeholder: 'ej. 138', row: 'r1' },
@@ -222,7 +222,7 @@ export const calculators = [
       { name: 'padP', id: 'np-or-padp', type: 'number', step: '1', label: 'Presión diastólica de pie (mmHg)', placeholder: 'ej. 66', row: 'r3' },
       { name: 'fcP', id: 'np-or-fcp', type: 'number', step: '1', label: 'Frecuencia cardiaca de pie (lpm)', placeholder: 'ej. 74', row: 'r3' },
       { name: 'farmacos', id: 'np-or-fa', type: 'checkbox', label: 'Toma antihipertensivos, diuréticos, alfabloqueantes, antidepresivos o agonistas dopaminérgicos' },
-      { type: 'note', text: 'La medición se hace tras 5 minutos en decúbito y a los 3 minutos de bipedestación ACTIVA. Lo que separa la hipotensión ortostática neurogénica de la que no lo es no es la magnitud de la caída sino la respuesta del PULSO: si el reflejo simpático esta intacto, la frecuencia cardiaca sube para compensar; si esta dañado, no lo hace.' }
+      { type: 'note', text: 'La medición se hace tras 5 minutos en decúbito y a los 3 minutos de bipedestación ACTIVA. Lo que separa la hipotensión ortostática neurogénica de la que no lo es no es la magnitud de la caída sino la respuesta del PULSO: si el reflejo simpático esta intacto, la frecuencia cardiaca sube para compensar; si está dañado, no lo hace.' }
     ],
     compute(v) {
       const req = ['pasD', 'padD', 'fcD', 'pasP', 'padP', 'fcP'];

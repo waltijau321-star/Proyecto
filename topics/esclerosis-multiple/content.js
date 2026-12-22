@@ -98,6 +98,10 @@ export const definicionText = `<p style="margin:0 0 14px;">La esclerosis múltip
 <p style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Localización de las lesiones.</strong>${figBlock('Imagen 1', 'Localización típica de las lesiones desmielinizantes en RM', lesionesHtml)} El reconocimiento de este patrón de distribución (periventricular, yuxtacortical, infratentorial, medular) es la base tanto del diagnóstico por imagen como de los criterios de McDonald 2017 (calculadora más abajo).</p>
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama de manejo.</strong> El brote agudo se trata con corticoides en dosis altas; el curso a largo plazo se modifica con terapias modificadoras de la enfermedad (TME), cuya elección depende de la actividad de la enfermedad y, crucialmente, del diagnóstico correcto (una TME de EM puede empeorar el NMOSD). El desarrollo completo de las 4 manifestaciones/complicaciones se detalla en Complicaciones.</p>`;
 
+// Leido el 22 dic 2026. Filippi 2018, resumen: enfermedad desmielinizante inflamatoria cronica mas frecuente del SNC, con brotes al inicio y progresion despues.
+// Carnero Contentti 2021, introduccion: interferon beta, fingolimod, natalizumab y alemtuzumab son ineficaces en NMOSD y pueden aumentar los brotes.
+export const definicionCite = [13, 16];
+
 export const bibliografia = [
   'Thompson AJ, Banwell BL, Barkhof F, et al. Diagnosis of multiple sclerosis: 2017 revisions of the McDonald criteria. Lancet Neurol. 2018;17(2):162-173.',
   'Wingerchuk DM, Banwell B, Bennett JL, et al. International consensus diagnostic criteria for neuromyelitis optica spectrum disorders. Neurology. 2015;85(2):177-189.',
@@ -113,7 +117,8 @@ export const bibliografia = [
   'Pohl D, Alper G, Van Haren K, et al. Acute disseminated encephalomyelitis: Updates on an inflammatory CNS syndrome. Neurology. 2016;87(9 Suppl 2):S38-45.',
   'Filippi M, Bar-Or A, Piehl F, et al. Multiple sclerosis. Nat Rev Dis Primers. 2018;4:43.',
   'Beck RW, Cleary PA, Anderson MM Jr, et al. A randomized, controlled trial of corticosteroids in the treatment of acute optic neuritis. N Engl J Med. 1992;326(9):581-588.',
-  'Bove R, Chitnis T. Sexual disparities in the incidence and course of MS. Clin Immunol. 2013;149(2):201-210.'
+  'Bove R, Chitnis T. Sexual disparities in the incidence and course of MS. Clin Immunol. 2013;149(2):201-210.',
+  'Carnero Contentti E, Correale J. Neuromyelitis optica spectrum disorders: from pathophysiology to therapeutic strategies. J Neuroinflammation. 2021;18(1):208.'
 ];
 
 export const content = {

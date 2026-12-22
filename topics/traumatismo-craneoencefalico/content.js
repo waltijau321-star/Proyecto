@@ -78,7 +78,7 @@ const herniacionHtml = `
   <div style="color:var(--ink-dim);text-align:center;">La midriasis unilateral arreactiva ("pupila que se dilata") es el signo de alarma clásico que obliga a actuar de inmediato, antes de que progrese a herniación central o amigdalina.</div>
 </div>`;
 
-export const definicionText = `<p style="margin:0 0 14px;">El traumatismo craneoencefálico (TCE) es una de las principales causas de muerte y discapacidad relacionadas con trauma en todos los grupos de edad, con 2 picos característicos de incidencia: adultos jóvenes (colisiones vehiculares, violencia) y adultos mayores (caídas, con frecuencia sobre un cerebro ya atrófico y en el contexto de anticoagulación). La gravedad se clasifica según la Escala de Coma de Glasgow (GCS, ver el tema de Exploración Neurológica para la escala completa): leve (13-15), moderado (9-12), y severo (≤8), una clasificación que determina directamente la vía de manejo inicial.</p>
+export const definicionText = `<p style="margin:0 0 14px;">El traumatismo craneoencefálico (TCE) es una de las principales causas de muerte y discapacidad, y la primera de muerte en los primeros 40 años de vida, con 2 grupos de mayor riesgo: adultos jóvenes (colisiones vehiculares, violencia) y adultos mayores (caídas, con frecuencia sobre un cerebro ya atrófico y en el contexto de anticoagulación). La gravedad se clasifica según la Escala de Coma de Glasgow (GCS, ver el tema de Exploración Neurológica para la escala completa): leve (13-15), moderado (9-12), y severo (≤8), una clasificación que determina directamente la vía de manejo inicial.</p>
 <p style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Lesión primaria vs. secundaria.</strong> La lesión primaria ocurre en el momento del impacto (contusión, laceración, cizallamiento axonal) y es irreversible; la lesión secundaria se desarrolla en las horas y días siguientes por hipoxia, hipotensión, hipertensión intracraneal, o isquemia, y es potencialmente prevenible con un manejo oportuno. Analogía: la lesión primaria es como el daño de un choque de auto en el instante mismo del impacto (ya ocurrió, no se puede deshacer), mientras que la lesión secundaria es como el incendio que puede iniciarse después del choque si no se controla a tiempo: el objetivo de todo el manejo agudo del TCE es apagar ese "incendio" antes de que cause más daño que el impacto original.</p>
 <div style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Los 4 patrones de lesión intracraneal.</strong>
   <ul style="margin:6px 0 0;padding-left:20px;color:var(--ink);font-size:14.5px;line-height:1.7;">
@@ -89,6 +89,11 @@ export const definicionText = `<p style="margin:0 0 14px;">El traumatismo craneo
   </ul>
 </div>
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama de complicaciones.</strong> El manejo agudo se centra en prevenir y tratar la lesión secundaria (particularmente la hipertensión intracraneal y la herniación cerebral, la complicación más temida), mientras que las secuelas a mediano y largo plazo (crisis convulsivas postraumáticas, síndrome poscontusional) requieren seguimiento longitudinal; el desarrollo completo de cada patrón de lesión y sus complicaciones específicas se desarrolla en Diagnóstico y Complicaciones.</p>`;
+
+// Leido el 22 dic 2026. Andriessen 2010: gravedad por GCS (13-15, 9-12, 8 o menos) y lesion primaria y secundaria. Popescu 2015: causa mayor de muerte y
+// discapacidad, primera de muerte en los primeros 40 años, adultos jovenes y mayores como grupos de riesgo, y caidas como causa principal en mayores.
+// Sin fuente: la anticoagulacion y el cerebro atrofico, y la violencia como mecanismo propio del joven.
+export const definicionCite = [16, 17];
 
 export const bibliografia = [
   'Carney N, Totten AM, O\'Reilly C, et al. Guidelines for the Management of Severe Traumatic Brain Injury, 4th Edition. Neurosurgery. 2017;80(1):6-15.',
@@ -105,7 +110,9 @@ export const bibliografia = [
   'Rickels E, von Wild K, Wenzlaff P. Head injury in Germany: A population-based prospective study on epidemiology, causes, treatment and outcome. Brain Inj. 2010;24(12):1491-1504.',
   'Posti JP, Dickman E, Oestreicher-Kedem Y, et al. Skull base fractures and cerebrospinal fluid leaks. J Neurotrauma. Review 2020.',
   'Rosenfeld JV, Maas AI, Bragge P, et al. Early management of severe traumatic brain injury. Lancet. 2012;380(9847):1088-1098.',
-  'Greenberg MS. Handbook of Neurosurgery. 9th ed. Thieme; 2019.'
+  'Greenberg MS. Handbook of Neurosurgery. 9th ed. Thieme; 2019.',
+  'Andriessen TMJC, Jacobs B, Vos PE. Clinical characteristics and pathophysiological mechanisms of focal and diffuse traumatic brain injury. J Cell Mol Med. 2010;14(10):2381-2392.',
+  'Popescu C, Anghelescu A, Daia C, Onose G. Actual data on epidemiological evolution and prevention endeavours regarding traumatic brain injury. J Med Life. 2015;8(3):272-277.'
 ];
 
 export const content = {

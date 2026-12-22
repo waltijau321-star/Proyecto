@@ -99,7 +99,7 @@ const miasteniaHtml = `
     </div>
     <div style="border:1.5px solid #8a6a1f;border-radius:8px;padding:6px 8px;background:#8a6a1f08;">
       <div style="font-weight:700;color:#8a6a1f;text-align:center;margin-bottom:4px;">LA TOMOGRAFÍA DE TÓRAX ES OBLIGADA</div>
-      <div style="color:var(--ink-dim);line-height:1.6;">A <strong style="color:var(--ink);">TODO</strong> paciente con miastenia, para buscar <strong>TIMOMA</strong>. Si lo hay, la timectomía esta indicada siempre, por el propio tumor. Y en la miastenia generalizada con anticuerpos frente al receptor de acetilcolina y de inicio precoz, la timectomía mejora los resultados aunque NO haya timoma.</div>
+      <div style="color:var(--ink-dim);line-height:1.6;">A <strong style="color:var(--ink);">TODO</strong> paciente con miastenia, para buscar <strong>TIMOMA</strong>. Si lo hay, la timectomía está indicada siempre, por el propio tumor. Y en la miastenia generalizada con anticuerpos frente al receptor de acetilcolina y de inicio precoz, la timectomía mejora los resultados aunque NO haya timoma.</div>
     </div>
   </div>
   <div style="border:1.5px solid #8c3a34;border-radius:8px;padding:6px 9px;background:#8c3a3410;margin-bottom:6px;">
@@ -147,9 +147,9 @@ const crisisHtml = `
 
 export const definicionText = `<p style="margin:0 0 14px;">Este tema reúne dos enfermedades que se estudian juntas porque comparten el mismo peligro: una <strong>debilidad que puede llegar a los músculos respiratorios</strong>. El síndrome de Guillain-Barré ataca el nervio y la raíz; la miastenia gravis ataca la unión neuromuscular. Y alrededor de ambas hay dos cuadros más que entran en el mismo diferencial y que conviene tener presentes: el síndrome de Lambert-Eaton y el botulismo.</p>
 
-<p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Primero: donde esta la lesión.</strong></p>
+<p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Primero: dónde está la lesión.</strong></p>
 <p style="margin:0 0 12px;">Cuatro cuadros con el mismo síntoma y ningún tratamiento en común. Se separan con tres datos que se obtienen en la exploración inicial: los <strong>reflejos</strong> (abolidos en Guillain-Barré y en Lambert-Eaton, normales en la miastenia), las <strong>pupilas</strong> (midriáticas y arreactivas solo en el botulismo) y la <strong>dirección</strong> de la debilidad (ascendente, descendente o fluctuante). Y una regla que vale para los cuatro: lo que decide el pronóstico no es acertar la etiqueta sino vigilar la respiración.</p>
-${figBlock('Figura 1', 'Donde esta la lesión: cuatro cuadros y tres datos que los separan', localizarHtml)}
+${figBlock('Figura 1', 'Dónde está la lesión: cuatro cuadros y tres datos que los separan', localizarHtml)}
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Segundo: el síndrome de Guillain-Barré.</strong></p>
 <p style="margin:0 0 12px;">Debilidad ascendente, simétrica y arrefléxica que alcanza su máximo en menos de cuatro semanas, con frecuencia precedida de una infección y, muy a menudo, de <strong>dolor de espalda</strong> que despista. Conviene saber que el líquido cefalorraquídeo y el electroneurograma <strong>pueden ser normales en los primeros días</strong> y no descartan nada. El tratamiento son inmunoglobulinas o plasmaféresis, que no se combinan, y hay un dato que se pregunta siempre: los <strong>corticoides no son eficaces</strong> aquí, al revés que en la forma crónica.</p>
@@ -165,6 +165,10 @@ ${figBlock('Figura 4', 'La regla de 20, 30 y 40, y las dos crisis', crisisHtml)}
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Lo que no hay que hacer.</strong></p>
 <p style="margin:0 0 12px;">No descartar un Guillain-Barré porque el líquido cefalorraquídeo o el electroneurograma sean normales en los primeros días. No mandar a casa a un paciente con debilidad ascendente para reevaluarlo en una semana. No dar corticoides como tratamiento del Guillain-Barré. No combinar inmunoglobulinas con plasmaféresis. No esperar a la gasometría para decidir la intubación. No hacer maniobras vagales ni dar fármacos bradicardizantes sin monitorización en un paciente disautonómico. No prescribir una fluoroquinolona, un aminoglucósido o magnesio intravenoso a un miasténico sin comprobarlo antes. No iniciar el corticoide a dosis alta en una miastenia sin prever el empeoramiento transitorio. No dejar de pedir tomografía de tórax a todo paciente con miastenia. Y no olvidar el cribado tumoral repetido en el síndrome de Lambert-Eaton, donde el tumor puede aparecer después del cuadro neurológico.</p>`;
+
+// Leido el 22 dic 2026. van Doorn 2023: polirradiculoneuropatia aguda con riesgo de insuficiencia respiratoria. Dresser 2021: la miastenia afecta a la union
+// neuromuscular, con debilidad fatigable que puede llegar a los musculos respiratorios. Sin comprobar aqui: Lambert-Eaton y botulismo.
+export const definicionCite = [1, 17];
 
 export const bibliografia = [
   'van Doorn PA, Van den Bergh PYK, Hadden RDM, et al. European Academy of Neurology/Peripheral Nerve Society guideline on diagnosis and treatment of Guillain-Barre syndrome. Eur J Neurol. 2023;30(12):3646-3674.',
@@ -182,7 +186,8 @@ export const bibliografia = [
   'Titulaer MJ, Lang B, Verschuuren JJ. Lambert-Eaton myasthenic syndrome: from clinical characteristics to therapeutic strategies. Lancet Neurol. 2011;10(12):1098-1107.',
   'Rabinstein AA, Wijdicks EFM. Warning signs of imminent respiratory failure in neurological patients. Semin Neurol. 2003;23(1):97-104.',
   'Sobel J. Botulism. Clin Infect Dis. 2005;41(8):1167-1173.',
-  'Sheikh KA. Guillain-Barre syndrome. Continuum (Minneap Minn). 2020;26(5):1184-1204.'
+  'Sheikh KA. Guillain-Barre syndrome. Continuum (Minneap Minn). 2020;26(5):1184-1204.',
+  'Dresser L, Wlodarski R, Rezania K, Soliven B. Myasthenia gravis: epidemiology, pathophysiology and clinical manifestations. J Clin Med. 2021;10(11):2235.'
 ];
 
 export const content = {
@@ -307,7 +312,7 @@ export const content = {
     {
       nombre: 'Miastenia gravis: tratamiento',
       color: '#3f6b52',
-      definicion: 'Estrategia terapéutica escalonada que combina tratamiento sintomático, inmunosupresión, timectomía cuando esta indicada y terapias dirigidas en la enfermedad refractaria.',
+      definicion: 'Estrategia terapéutica escalonada que combina tratamiento sintomático, inmunosupresión, timectomía cuando está indicada y terapias dirigidas en la enfermedad refractaria.',
       fisiopatologia: 'La piridostigmina inhibe la acetilcolinesterasa y prolonga la permanencia de la acetilcolina en la hendidura sináptica, lo que compensa en parte la reducción del margen de seguridad; es puramente sintomática y no modifica la enfermedad. Los corticoides y los ahorradores actúan sobre la producción de autoanticuerpos, con un retardo de meses en el caso de los ahorradores. El rituximab depleciona linfocitos B. Los inhibidores del complemento bloquean la vía final que destruye la membrana posináptica, y los bloqueantes del receptor Fc neonatal aceleran la degradación de la inmunoglobulina G circulante, incluidos los autoanticuerpos.',
       epidemiologia: 'La mayoría de los pacientes alcanza un control aceptable con corticoide y un ahorrador. Una minoría queda como refractaria y es el grupo en el que se han incorporado los tratamientos dirigidos de los últimos años.',
       factores_riesgo: ['Anticuerpos frente a MuSK, con peor respuesta a la piridostigmina', 'Timoma asociado', 'Inicio tardío', 'Predominio bulbar y respiratorio', 'Crisis previa', 'Comorbilidad que limita el uso de corticoides', 'Mala adherencia', 'Infecciones de repetición', 'Retirada rápida de la inmunosupresión', 'Prescripción de fármacos contraindicados'],
@@ -319,7 +324,7 @@ export const content = {
       dx_diferencial: 'Ante falta de respuesta: mala adherencia, dosis insuficiente, fármaco desencadenante no identificado, infección intercurrente, diagnóstico erróneo y coexistencia de otra enfermedad neuromuscular.',
       tx_medico: 'Educación sobre desencadenantes. Evitar el calor extremo y el sobreesfuerzo. Planificación de la cirugía y del embarazo con el equipo. Rehabilitación adaptada, sin llegar a la fatiga.',
       tx_farmacologico: 'PIRIDOSTIGMINA sintomática, ajustando dosis según síntomas. CORTICOIDE, empezando a dosis BAJA y subiendo despacio, porque el inicio a dosis alta puede producir un empeoramiento transitorio grave en las primeras semanas. AHORRADORES: azatioprina, micofenolato o tacrolimus, que tardan meses en actuar y permiten bajar el corticoide. REFRACTARIA: rituximab, de elección si los anticuerpos son frente a MuSK; inhibidores del complemento y bloqueantes del receptor Fc neonatal en la forma con anticuerpos frente al receptor de acetilcolina.',
-      tx_intervencionista: 'TIMECTOMÍA: indicada siempre si hay TIMOMA, por el propio tumor. Y en la miastenia generalizada con anticuerpos frente al receptor de acetilcolina y de inicio precoz sin timoma, un ensayo aleatorizado demostró que mejora los resultados clínicos y reduce la necesidad de corticoide. No esta indicada en la forma puramente ocular ni en la asociada a MuSK.',
+      tx_intervencionista: 'TIMECTOMÍA: indicada siempre si hay TIMOMA, por el propio tumor. Y en la miastenia generalizada con anticuerpos frente al receptor de acetilcolina y de inicio precoz sin timoma, un ensayo aleatorizado demostró que mejora los resultados clínicos y reduce la necesidad de corticoide. No está indicada en la forma puramente ocular ni en la asociada a MuSK.',
       criterios_uci: 'Crisis miasténica.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',

@@ -5641,7 +5641,8 @@ async function run() {
   // de coccidioidomicosis (Galgiani), la revisión abierta de la histoplasmosis pulmonar de Barros 2023 y los capítulos de
   // histoplasmosis y coccidioidomicosis de la guía de oportunistas del VIH. La actualización IDSA 2025 de histoplasmosis
   // quedó fuera por su cláusula contra el software.
-  const ATRIB_TOTAL_MINIMO = 3245;
+  // 22/12/2026: +3 por la ficha de la miocardiopatía no dilatada del ventrículo izquierdo (ESC 2023, Arbelo), a cero huecos.
+  const ATRIB_TOTAL_MINIMO = 3248;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;

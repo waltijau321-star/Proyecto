@@ -162,7 +162,7 @@ export const calculators = [
       else if (r.ritmo === 'LENTA') s += `<br><span style="color:#3f6b52;">Progresión LENTA</span>: ${r.pendiente.toFixed(2)} puntos al mes en ${r.meses} meses de evolución. Mejor pronóstico relativo, pero no cambia el plan de vigilancia respiratoria ni nutricional.`;
       else s += '<br><span style="opacity:.75;">Sin los meses de evolución no puede estimarse la velocidad de progresión, que es lo que más pronóstico aporta. Conviene repetir la escala en cada visita y comparar.</span>';
       if (r.resp <= 8) s += '<br><strong style="color:#8c3a34;">La subescala respiratoria esta ya afectada.</strong> Toca medir capacidad vital forzada y presión inspiratoria nasal, hacer oximetría nocturna y OFRECER ventilación no invasiva, que prolonga la supervivencia y mejora la calidad de vida.';
-      if (r.bulbar <= 8) s += '<br><strong style="color:#8a6a1f;">La subescala bulbar esta afectada.</strong> Toca valoración de la deglución, plantear la gastrostomía mientras la función respiratoria lo permite, y empezar a introducir sistemas de comunicación ANTES de que se pierda el habla.';
+      if (r.bulbar <= 8) s += '<br><strong style="color:#8a6a1f;">La subescala bulbar está afectada.</strong> Toca valoración de la deglución, plantear la gastrostomía mientras la función respiratoria lo permite, y empezar a introducir sistemas de comunicación ANTES de que se pierda el habla.';
       if (r.peor.v < 12) s += `<br><span style="opacity:.75;">El dominio más afectado es el ${r.peor.n} (${r.peor.v} de 12).</span>`;
       s += '<br><span style="opacity:.75;">La escala mide función, no biología: no sustituye a las medidas respiratorias ni al peso, que se registran en cada visita.</span>';
       return s;

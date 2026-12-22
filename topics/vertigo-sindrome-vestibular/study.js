@@ -46,7 +46,7 @@ export const quiz = [
     type: 'cascade', dificultad: 'facil',
     vignette: 'Mujer de 62 años con episodios de vértigo de unos 20 a 30 segundos que aparecen al girarse en la cama y al incorporarse, desde hace cinco días. Entre los episodios se encuentra bien. No tiene hipoacusia, acúfeno, cefalea ni ninguna focalidad. Al hacer el Dix-Hallpike derecho aparece, tras cuatro segundos, un nistagmo hacia arriba y torsional que dura unos 25 segundos y que disminuye al repetir la maniobra.',
     steps: [
-      { q: 'Que canal semicircular esta afectado?', options: ['El horizontal izquierdo', 'El superior derecho', 'El horizontal derecho', 'El posterior derecho'], correct: 3 },
+      { q: '¿Qué canal semicircular está afectado?', options: ['El horizontal izquierdo', 'El superior derecho', 'El horizontal derecho', 'El posterior derecho'], correct: 3 },
       { q: 'Cual es el tratamiento indicado?', options: ['Sedantes vestibulares', 'Maniobra de Epley', 'Reposo en cama', 'Corticoides orales'], correct: 1 },
       { q: 'Que prueba de imagen corresponde pedir?', options: ['Resonancia craneal', 'Tomografía de peñasco', 'Ninguna', 'Angiografía cerebral'], correct: 2 }
     ],
@@ -77,9 +77,9 @@ export const quiz = [
     steps: [
       { q: 'Que sugiere ese nistagmo?', options: ['Canal posterior derecho', 'Canal horizontal bilateral', 'Cupulolitiasis del superior', 'Un origen central'], correct: 3 },
       { q: 'Que corresponde hacer?', options: ['Repetir la maniobra otro día', 'Pedir imagen de fosa posterior', 'Iniciar sedantes vestibulares', 'Derivar a rehabilitación'], correct: 1 },
-      { q: 'Sería útil la maniobra de Epley aquí?', options: ['Si, si se repite tres veces', 'Si, pero del lado contrario', 'Solo con collarin posterior', 'No, no esta indicada'], correct: 3 }
+      { q: 'Sería útil la maniobra de Epley aquí?', options: ['Si, si se repite tres veces', 'Si, pero del lado contrario', 'Solo con collarin posterior', 'No, no está indicada'], correct: 3 }
     ],
-    explanation: 'Cuatro rasgos lo alejan a la vez del vértigo posicional benigno: el nistagmo bate HACIA ABAJO, aparece SIN LATENCIA, dura más de un minuto y NO SE AGOTA al repetir. Cualquiera de ellos por separado ya obligaría a desconfiar, y los cuatro juntos definen un nistagmo posicional CENTRAL, que se asocia a lesiones de la fosa posterior y de la unión craneocervical. Lo que corresponde es pedir imagen dirigida a esa región, no insistir con maniobras de reposición. La maniobra de Epley no esta indicada porque no hay otoconios que reposicionar: repetirla solo retrasa el diagnóstico y refuerza una etiqueta equivocada.'
+    explanation: 'Cuatro rasgos lo alejan a la vez del vértigo posicional benigno: el nistagmo bate HACIA ABAJO, aparece SIN LATENCIA, dura más de un minuto y NO SE AGOTA al repetir. Cualquiera de ellos por separado ya obligaría a desconfiar, y los cuatro juntos definen un nistagmo posicional CENTRAL, que se asocia a lesiones de la fosa posterior y de la unión craneocervical. Lo que corresponde es pedir imagen dirigida a esa región, no insistir con maniobras de reposición. La maniobra de Epley no está indicada porque no hay otoconios que reposicionar: repetirla solo retrasa el diagnóstico y refuerza una etiqueta equivocada.'
   },
   { q: 'Que prueba de imagen corresponde en un vértigo posicional típico?', options: ['Ninguna', 'Tomografía craneal urgente', 'Resonancia con contraste', 'Angiografía de troncos'], correct: 0, explanation: 'El diagnóstico es de exploración y el tratamiento es una maniobra. La imagen se reserva para los casos atípicos: nistagmo que bate hacia abajo, sin latencia, sin agotamiento o prolongado.', dificultad: 'intermedio' },
   { q: 'Que hay que sospechar ante un vértigo agudo con cefalea o cervicalgia bruscas?', options: ['Una crisis hipertensiva', 'Una otitis complicada', 'Una disección arterial', 'Una migraña con aura'], correct: 2, explanation: 'Sobre todo en pacientes jóvenes o tras un traumatismo o una manipulación cervical. Obliga a pedir estudio de los vasos y no solo imagen del parénquima.', dificultad: 'dificil' },

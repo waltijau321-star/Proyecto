@@ -141,12 +141,12 @@ const ckHtml = `
 
 export const definicionText = `<p style="margin:0 0 14px;">Este tema agrupa las enfermedades que producen debilidad <strong>crónica y progresiva</strong> por lesión de la motoneurona o del propio músculo. El punto de partida es el mismo para todas: un paciente que refiere que ha perdido fuerza. Lo que ordena el trabajo no es la lista de enfermedades posibles sino un método corto para localizar el problema.</p>
 
-<p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Primero: donde esta el problema.</strong></p>
+<p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Primero: dónde está el problema.</strong></p>
 <p style="margin:0 0 12px;">Cuatro localizaciones y cuatro patrones, que se separan con cuatro datos: la <strong>distribución</strong> (proximal en el músculo, distal en el nervio, fluctuante en la unión), los <strong>reflejos</strong>, la presencia o ausencia de <strong>alteración sensitiva</strong> (que es lo que más delata al nervio) y la <strong>creatina cinasa</strong>. Y conviene conocer dos excepciones que rompen la regla: la miopatía por cuerpos de inclusión, que es distal y asimétrica, y la miopatía por corticoides, que cursa con enzima normal.</p>
 ${figBlock('Figura 1', 'Músculo, nervio, motoneurona o unión: cuatro datos que los separan', dondeHtml)}
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Segundo: la esclerosis lateral amiotrófica.</strong></p>
-<p style="margin:0 0 12px;">Se reconoce por una combinación que no se da en ninguna otra enfermedad: signos de motoneurona <strong>superior e inferior a la vez</strong>, que progresan, sin alteración sensitiva y sin otra explicación. La hiperreflexia en un miembro atrófico es su firma. Y hay una lista de datos que <strong>no encajan</strong> y obligan a buscar otra cosa, entre ellos un patrón puramente de motoneurona inferior con bloqueos de conducción, que puede ser una neuropatía motora multifocal y que si tiene tratamiento.</p>
+<p style="margin:0 0 12px;">Se reconoce por una combinación que no se da en ninguna otra enfermedad: signos de motoneurona <strong>superior e inferior a la vez</strong>, que progresan, sin alteración sensitiva y sin otra explicación. La hiperreflexia en un miembro atrófico es su firma. Y hay una lista de datos que <strong>no encajan</strong> y obligan a buscar otra cosa, entre ellos un patrón puramente de motoneurona inferior con bloqueos de conducción, que puede ser una neuropatía motora multifocal y que sí tiene tratamiento.</p>
 ${figBlock('Figura 2', 'ELA: la combinación que la define y lo que no encaja', elaHtml)}
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Tercero: lo que de verdad cambia el curso de la ELA.</strong></p>
@@ -159,6 +159,10 @@ ${figBlock('Figura 4', 'Rabdomiólisis y elevación asintomática: dos problemas
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Lo que no hay que hacer.</strong></p>
 <p style="margin:0 0 12px;">No diagnosticar una ELA sin haber descartado la mielopatía cervical y la neuropatía motora multifocal, que son tratables. No dar por buena una debilidad proximal sin pedir creatina cinasa. No descartar una miopatía porque la enzima sea normal, porque la de corticoides y la de cuerpos de inclusión cursan así. No etiquetar de polimiositis resistente al tratamiento lo que puede ser una miopatía por cuerpos de inclusión. No retirar la estatina y olvidarse, porque la miopatía necrotizante inmunomediada persiste y necesita inmunosupresión. No pedir cribado cardiaco solo a las distrofias con debilidad avanzada: en la distrofia miotónica la muerte súbita puede preceder a la incapacidad. No esperar a que el paciente con ELA deje de comer para plantear la gastrostomía. No posponer la conversación sobre voluntades anticipadas. Y no tratar una rabdomiólisis mirando solo la creatina cinasa: lo que mata en las primeras horas es el <strong>potasio</strong>.</p>`;
+
+// Leido el 22 dic 2026. Van Damme 2024, p. 1-2: perdida progresiva de motoneuronas en corteza, tronco y medula. Barohn 2014, introduccion: la miopatia afecta
+// al musculo y "the first goal ... is to determine the correct site of the lesion", con seis preguntas y diez patrones.
+export const definicionCite = [1, 16];
 
 export const bibliografia = [
   'Van Damme P, Al-Chalabi A, Andersen PM, et al. European Academy of Neurology guideline on the management of amyotrophic lateral sclerosis. Eur J Neurol. 2024;31(6):e16264.',
@@ -239,7 +243,7 @@ export const content = {
       complementarios: 'ELECTROMIOGRAMA Y ELECTRONEUROGRAMA, que documentan denervación activa y crónica en varias regiones y, sobre todo, BUSCAN BLOQUEOS DE CONDUCCIÓN que apunten a una neuropatía motora multifocal. Cribado cognitivo y conductual. Estudio genético con consejo previo en las formas familiares o de inicio precoz.',
       dx_diferencial: 'NEUROPATÍA MOTORA MULTIFOCAL con bloqueos de conducción, que es tratable con inmunoglobulinas y es el error más costoso; mielopatía cervical espondilótica, que se opera; miastenia gravis de predominio bulbar; miopatía por cuerpos de inclusión; enfermedad de Kennedy; neuropatía asociada a gammapatía monoclonal; hipertiroidismo e hiperparatiroidismo; linfoma; y síndrome pospolio.',
       tx_medico: 'Comunicación del diagnóstico de forma cuidadosa y en varias visitas, no en una sola. Derivación inmediata a una UNIDAD MULTIDISCIPLINAR, que es la intervención que más se asocia a mayor supervivencia. Información sobre asociaciones de pacientes y sobre recursos sociales.',
-      tx_farmacologico: 'RILUZOL, que prolonga la supervivencia de forma modesta pero real y se inicia al diagnóstico. En algunos países esta disponible la edaravona. La mayor parte del beneficio terapéutico, sin embargo, viene del manejo de soporte y no del fármaco.',
+      tx_farmacologico: 'RILUZOL, que prolonga la supervivencia de forma modesta pero real y se inicia al diagnóstico. En algunos países está disponible la edaravona. La mayor parte del beneficio terapéutico, sin embargo, viene del manejo de soporte y no del fármaco.',
       tx_intervencionista: 'Se detalla en la ficha de manejo. Nada en la fase diagnóstica.',
       criterios_uci: 'Excepcional y siempre con la voluntad del paciente conocida de antemano. Una insuficiencia respiratoria en un paciente sin decisiones anticipadas documentadas es la peor situación posible, y prevenirla es parte del trabajo clínico.',
       criterios_tips: 'No aplica.',

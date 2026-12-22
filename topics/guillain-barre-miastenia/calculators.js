@@ -138,7 +138,7 @@ export const calculators = [
     subtitle: 'Impacto de la miastenia sobre la vida diaria y respuesta al tratamiento',
     incompleteMsg: 'Puntúa los ocho ítems de 0 a 3 según como haya estado el paciente en la última semana.',
     fields: [
-      { type: 'note', text: 'Se pregunta al paciente por como ha estado en la ÚLTIMA SEMANA, no por como esta en ese momento. Es la escala más usada para seguir la respuesta al tratamiento, y un cambio de 2 puntos o más se considera clínicamente relevante. Conviene recordar que el título de anticuerpos NO sirve para este fin, porque no se correlaciona con la gravedad.' },
+      { type: 'note', text: 'Se pregunta al paciente por como ha estado en la ÚLTIMA SEMANA, no por cómo está en ese momento. Es la escala más usada para seguir la respuesta al tratamiento, y un cambio de 2 puntos o más se considera clínicamente relevante. Conviene recordar que el título de anticuerpos NO sirve para este fin, porque no se correlaciona con la gravedad.' },
       ...camposMgAdl
     ],
     compute(v) {
@@ -170,7 +170,7 @@ export const calculators = [
         s += `<br><strong style="color:#8c3a34;">Predominio BULBAR (${r.bulbar} de 9 puntos entre habla, masticación y deglución).</strong> Es el perfil de mayor riesgo de crisis y de aspiración, y el que más adelanta la decisión de intubar si el cuadro empeora. Conviene valorar formalmente la deglución.`;
       }
       if (r.soloOcular) {
-        s += '<br><span style="opacity:.8;">Toda la puntuación procede de los ítems oculares. En la forma puramente ocular hay que vigilar la generalización durante los dos primeros años, que es cuando ocurre en la mayoría de los que generalizan, y recordar que la timectomía no esta indicada en esta forma.</span>';
+        s += '<br><span style="opacity:.8;">Toda la puntuación procede de los ítems oculares. En la forma puramente ocular hay que vigilar la generalización durante los dos primeros años, que es cuando ocurre en la mayoría de los que generalizan, y recordar que la timectomía no está indicada en esta forma.</span>';
       }
       s += '<br><span style="opacity:.75;">Un cambio de 2 puntos o más entre visitas se considera clínicamente relevante. Hay que usar siempre el mismo instrumento para poder comparar.</span>';
       return s;

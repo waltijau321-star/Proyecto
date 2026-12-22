@@ -74,7 +74,7 @@ const gangliosHtml = `
   <div style="color:var(--ink-dim);text-align:center;">Parkinson (↓dopamina): predomina la vía indirecta sin freno → hipocinesia, rigidez.<br>Corea/discinesias (dopamina relativamente excesiva o vía directa hiperactiva): predomina la vía directa → hipercinesia, movimientos excesivos.</div>
 </div>`;
 
-export const definicionText = `<p style="margin:0 0 14px;">Los trastornos del movimiento se clasifican en 2 grandes categorías según el circuito de los ganglios basales que predomina: hipocinéticos (menos movimiento del esperado, dominados por la enfermedad de Parkinson) e hipercinéticos (movimiento involuntario excesivo, que incluye el temblor esencial, la distonía, y la corea).</p>
+export const definicionText = `<p style="margin:0 0 14px;">Los trastornos del movimiento se clasifican en 2 grandes categorías según falte o sobre movimiento: hipocinéticos (menos movimiento del esperado, dominados por la enfermedad de Parkinson) e hipercinéticos (movimiento involuntario excesivo, que incluye el temblor esencial, la distonía, y la corea).</p>
 <div style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Los 4 patrones principales.</strong>
   <ul style="margin:6px 0 0;padding-left:20px;color:var(--ink);font-size:14.5px;line-height:1.7;">
     <li><strong>Enfermedad de Parkinson</strong>: el trastorno hipocinético más frecuente, por pérdida de neuronas dopaminérgicas de la sustancia negra; bradicinesia, rigidez, temblor de reposo, e inestabilidad postural.</li>
@@ -85,6 +85,11 @@ export const definicionText = `<p style="margin:0 0 14px;">Los trastornos del mo
 </div>
 <p style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Fisiopatología compartida.</strong>${figBlock('Imagen 2', 'El circuito de los ganglios basales: vía directa e indirecta', gangliosHtml)} La dopamina de la sustancia negra modula 2 vías con efectos opuestos sobre el movimiento: la vía directa (que facilita el movimiento) y la indirecta (que lo frena); el equilibrio entre ambas explica por qué la pérdida dopaminérgica produce hipocinesia (Parkinson) mientras que un exceso relativo de actividad dopaminérgica o de la vía directa produce hipercinesia (corea, discinesias).</p>
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama de complicaciones.</strong> La enfermedad de Parkinson concentra la mayoría de la morbilidad tratable a largo plazo de este tema: las complicaciones motoras del tratamiento dopaminérgico, el deterioro cognitivo asociado, la disfunción autonómica, y la psicosis inducida por fármacos dopaminérgicos, desarrolladas en Complicaciones.</p>`;
+
+// Leido el 22 dic 2026. Yanagisawa 2018: trastornos hipocineticos (parkinsonismo) e hipercineticos (corea, balismo) en el modelo de los ganglios basales, y
+// temblor y distonia entre los movimientos involuntarios de sus enfermedades. No trata el temblor esencial, asi que el texto ya no atribuye toda la
+// clasificacion a ese circuito.
+export const definicionCite = [16];
 
 export const bibliografia = [
   'Postuma RB, Berg D, Stern M, et al. MDS clinical diagnostic criteria for Parkinson\'s disease. Mov Disord. 2015;30(12):1591-1601.',
@@ -101,7 +106,8 @@ export const bibliografia = [
   'Ffytche DH, Creese B, Politis M, et al. The psychosis spectrum in Parkinson disease. Nat Rev Neurol. 2017;13(2):81-95.',
   'Espay AJ, Morgante F, Merola A, et al. Levodopa-induced dyskinesia in Parkinson disease: current and evolving concepts. Ann Neurol. 2018;84(6):797-811.',
   'Olanow CW, Kieburtz K, Rascol O, et al. Factors predictive of the development of Levodopa-induced dyskinesia and wearing-off in Parkinson\'s disease. Mov Disord. 2013;28(8):1064-1071.',
-  'Poewe W, Seppi K, Tanner CM, et al. Parkinson disease. Nat Rev Dis Primers. 2017;3:17013.'
+  'Poewe W, Seppi K, Tanner CM, et al. Parkinson disease. Nat Rev Dis Primers. 2017;3:17013.',
+  'Yanagisawa N. Functions and dysfunctions of the basal ganglia in humans. Proc Jpn Acad Ser B Phys Biol Sci. 2018;94(7):275-304.'
 ];
 
 export const content = {

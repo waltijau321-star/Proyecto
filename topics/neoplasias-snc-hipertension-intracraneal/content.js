@@ -69,6 +69,10 @@ export const definicionText = `<p style="margin:0 0 14px;">Las neoplasias del si
 <p style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Epidemiología comparativa.</strong> Las metástasis son, en conjunto, más frecuentes que todos los tumores primarios del SNC combinados (el pulmón, la mama, y el melanoma son las fuentes primarias más frecuentes); entre los tumores primarios, el meningioma es el más frecuente en general pero el glioblastoma es el más letal.</p>
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama de complicaciones.</strong> El manejo de cualquier proceso expansivo intracraneal comparte principios comunes (control del edema peritumoral, prevención y tratamiento de crisis convulsivas, vigilancia de hidrocefalia obstructiva) mientras se define el tratamiento oncológico específico dirigido a la causa; el desarrollo completo de cada entidad y sus complicaciones se detalla en Diagnóstico y Complicaciones.</p>`;
 
+// Leido el 22 dic 2026. Julayanont 2016, resumen e introduccion: presion elevada sin patologia intracraneal demostrable. Wilson 2016: craneo rigido, suma de
+// volumenes constante y una masa añadida que agota la compensacion. Sin comprobar aqui: las frecuencias de los tumores.
+export const definicionCite = [15, 16];
+
 export const bibliografia = [
   'Ostrom QT, Price M, Neff C, et al. CBTRUS Statistical Report: Primary Brain and Other Central Nervous System Tumors Diagnosed in the United States in 2016-2020. Neuro Oncol. 2023;25(Supplement_4):iv1-iv99.',
   'Wen PY, Weller M, Lee EQ, et al. Glioblastoma in adults: a Society for Neuro-Oncology (SNO) and European Society of Neuro-Oncology (EANO) consensus review. Neuro Oncol. 2020;22(8):1073-1113.',
@@ -84,7 +88,8 @@ export const bibliografia = [
   'Karnofsky DA, Burchenal JH. The Clinical Evaluation of Chemotherapeutic Agents in Cancer. In: Evaluation of Chemotherapeutic Agents. Columbia Univ Press; 1949.',
   'Oken MM, Creech RH, Tormey DC, et al. Toxicity and response criteria of the Eastern Cooperative Oncology Group. Am J Clin Oncol. 1982;5(6):649-655.',
   'Freilich RJ, Krol G, DeAngelis LM. Neuroimaging and treatment implications of patients with multiple epidural spinal metastases. Cancer. 1995;76(3):521-526.',
-  'Julayanont P, Ruthirago D, DeToledo JC. Idiopathic intracranial hypertension: ongoing clinical challenges and future prospects. J Pain Res. 2016;9:87-99.'
+  'Julayanont P, Ruthirago D, DeToledo JC. Idiopathic intracranial hypertension: ongoing clinical challenges and future prospects. J Pain Res. 2016;9:87-99.',
+  'Wilson MH. Monro-Kellie 2.0: the dynamic vascular and venous pathophysiological components of intracranial pressure. J Cereb Blood Flow Metab. 2016;36(8):1338-1350.'
 ];
 
 export const content = {

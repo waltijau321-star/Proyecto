@@ -67,7 +67,7 @@ const comaHtml = `
   <div style="flex:1 1 100%;color:var(--ink-dim);font-size:10.5px;">La preservación SIMÉTRICA de los reflejos de tronco, con pupilas reactivas, favorece una causa metabólica/tóxica sobre una estructural; la pérdida progresiva de reflejos en sentido rostro-caudal sugiere herniación.</div>
 </div>`;
 
-export const definicionText = `<p style="margin:0 0 14px;">Este tema agrupa 3 síndromes de alteración aguda de la función cerebral, extremadamente frecuentes en el paciente hospitalizado, que comparten un principio central: ninguno es un diagnóstico final por sí mismo, sino la manifestación de una causa subyacente que debe buscarse y tratarse activamente.</p>
+export const definicionText = `<p style="margin:0 0 14px;">Este tema agrupa 4 síndromes de alteración aguda de la función cerebral, extremadamente frecuentes en el paciente hospitalizado, que comparten un principio central: ninguno es un diagnóstico final por sí mismo, sino la manifestación de una causa subyacente que debe buscarse y tratarse activamente.</p>
 <div style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Las 4 entidades de este tema.</strong>
   <ul style="margin:6px 0 0;padding-left:20px;color:var(--ink);font-size:14.5px;line-height:1.7;">
     <li><strong>Delirium</strong>: síndrome confusional agudo y fluctuante, extremadamente frecuente en el hospitalizado y con frecuencia subdiagnosticado en su forma hipoactiva.</li>
@@ -78,6 +78,11 @@ export const definicionText = `<p style="margin:0 0 14px;">Este tema agrupa 3 s�
 </div>
 <p style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Evaluación del paciente con alteración de conciencia.</strong>${figBlock('Imagen 1', 'Evaluación del paciente comatoso: reflejos de tronco y patrón respiratorio por nivel', comaHtml)} El examen sistemático de los reflejos de tronco encefálico y el patrón respiratorio permite localizar el nivel de disfunción y distinguir una causa estructural (asimétrica, con pérdida progresiva rostro-caudal) de una metabólica (simétrica, con reflejos pupilares preservados).</p>
 <p style="margin:0;"><strong style="color:var(--accent-fg);">Panorama de manejo.</strong> El delirium se diagnostica con el CAM (calculadora más abajo) y se maneja primariamente con medidas no farmacológicas; el coma requiere descartar de inmediato causas rápidamente reversibles (hipoglucemia, opioides, deficiencia de tiamina) antes de completar el estudio estructural y metabólico. El desarrollo completo de las 4 complicaciones se detalla en Complicaciones.</p>`;
+
+// Leido el 22 dic 2026. Wilson 2020, resumen: el delirium "is caused by a medical condition". Schmidt 2019, resumen: 1027 comas de origen desconocido en
+// urgencias, causas muy diversas que exigen tratamiento dirigido. Wijdicks 2022, p. 1: encefalopatia por trastorno metabolico agudo.
+// Sin comprobar aqui: Wernicke y la distincion entre causa estructural y metabolica de los parrafos siguientes.
+export const definicionCite = [2, 16, 17];
 
 export const bibliografia = [
   'Inouye SK, van Dyck CH, Alessi CA, et al. Clarifying confusion: the confusion assessment method. Ann Intern Med. 1990;113(12):941-948.',
@@ -94,7 +99,9 @@ export const bibliografia = [
   'Sutter R, Kaplan PW. Electroencephalographic criteria for nonconvulsive status epilepticus. Epilepsia. 2012;53 Suppl 3:1-51.',
   'Girard TD, Exline MC, Carson SS, et al. Haloperidol and Ziprasidone for Treatment of Delirium in Critical Illness. N Engl J Med. 2018;379(26):2506-2516.',
   'Ely EW, Inouye SK, Bernard GR, et al. Delirium in mechanically ventilated patients: validity and reliability of the confusion assessment method for the intensive care unit (CAM-ICU). JAMA. 2001;286(21):2703-2710.',
-  'Chandrasekhar R, Tsai AN, Girard TD. Metabolic and endocrine causes of delirium. Neurol Clin. 2011;29(4):879-894.'
+  'Chandrasekhar R, Tsai AN, Girard TD. Metabolic and endocrine causes of delirium. Neurol Clin. 2011;29(4):879-894.',
+  'Schmidt WU, Ploner CJ, Lutz M, et al. Causes of brain dysfunction in acute coma: a cohort study of 1027 patients in the emergency department. Scand J Trauma Resusc Emerg Med. 2019;27(1):101.',
+  'Wijdicks EFM. Identifying encephalopathies from acute metabolic derangements. J Intern Med. 2022;292(6):846-857.'
 ];
 
 export const content = {
