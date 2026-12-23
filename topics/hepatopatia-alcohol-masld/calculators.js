@@ -155,7 +155,7 @@ export function farmacoMash(v) {
     : v.clopidogrel ? `Resmetirom con clopidogrel: ${dosisRed} mg al día en lugar de ${dosis}.` : `Resmetirom: ${dosis} mg al día por vía oral.`;
   const det = [res, ...(v.estatina ? ['Tope de estatina con resmetirom: 20 mg de rosuvastatina o simvastatina, 40 mg de atorvastatina o pravastatina.'] : []),
     'Semaglutida: hasta 2,4 mg por semana, subcutánea, con aumento gradual. Orientan a ella la obesidad y la diabetes.',
-    'Elegir uno: la combinación no se ha estudiado. Revisar la aprobación y la disponibilidad local.', 'Repetir la elastografía al año.'];
+    'No iniciar los dos a la vez: falta un ensayo de la combinación. Quien ya toma un agonista de GLP-1 en dosis estable y conserva fibrosis F2 a F3 puede recibir resmetirom.', 'Revisar la aprobación y la disponibilidad local.', 'Repetir la elastografía al año.'];
   if (v.kpa > 15) return r('individualizar', 'Individualizar: descartar cirrosis antes', C_AMBAR, ['Confirmar con resonancia, ELF o biopsia, y revisar plaquetas, INR y albúmina.', ...det]);
   if (v.kpa < 10) return r('limite', 'Candidato en el límite inferior', C_AMBAR, ['La AASLD acepta desde 8 kPa. La guía europea y un panel de expertos piden 10 kPa para el resmetirom: apoyarse en otra prueba.', ...det]);
   return r('candidato', 'Candidato a un fármaco para la MASH', C_AZUL, ['Antes, descartar cirrosis: plaquetas, INR, albúmina y ultrasonido.', ...det]);
@@ -171,8 +171,8 @@ export const calculators = [
     incompleteMsg: 'Elige el sexo y escribe el consumo (0 si no bebe).',
     fields: [
       { name: 'sexo', id: 'nhg-sexo', type: 'select', label: 'Sexo', options: SEXO },
-      n('gramos', 'nhg-gramos', 'Alcohol (g al día)', 'ej. 25', 'a', '1'),
-      n('bebidas', 'nhg-bebidas', 'O bebidas por semana', 'ej. 12', 'a', '1'),
+      { ...n('gramos', 'nhg-gramos', 'Alcohol (g al día)', 'ej. 25', 'a', '1'), required: false },
+      { ...n('bebidas', 'nhg-bebidas', 'O bebidas por semana', 'ej. 12', 'a', '1'), required: false },
       { type: 'note', text: 'Una bebida estándar tiene 14 g: 350 mL de cerveza, 150 mL de vino o 45 mL de destilado. Si se llenan las dos casillas, se usan los gramos.' },
       chk('peso', 'nhg-peso', 'IMC ≥25, o cintura ≥94 cm (varón) o ≥80 cm (mujer)'),
       chk('glucosa', 'nhg-glucosa', 'Glucosa en ayuno ≥100, HbA1c ≥5,7 %, diabetes o tratamiento'),
@@ -192,7 +192,7 @@ export const calculators = [
     fields: [
       n('edad', 'fhg-edad', 'Edad (años)', 'ej. 58', 'a', '1'), n('plaq', 'fhg-plaq', 'Plaquetas (×10³/µL)', 'ej. 190', 'a', '1'),
       n('ast', 'fhg-ast', 'AST (U/L)', 'ej. 48', 'b', '1'), n('alt', 'fhg-alt', 'ALT (U/L)', 'ej. 52', 'b', '1'),
-      n('kpa', 'fhg-kpa', 'Elastografía (kPa), si la hay', 'ej. 9,5'),
+      { ...n('kpa', 'fhg-kpa', 'Elastografía (kPa), si la hay', 'ej. 9,5'), required: false },
       chk('alta6', 'fhg-alta6', 'Enzimas elevadas por más de 6 meses'),
       chk('agudo', 'fhg-agudo', 'Enfermedad aguda en este momento')
     ],

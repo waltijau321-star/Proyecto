@@ -126,7 +126,7 @@ export const content = {
       tx_farmacologico: 'Dos opciones, sin comparación directa entre ellas. Resmetirom oral: 80 mg al día con menos de 100 kg y 100 mg con 100 kg o más; con clopidogrel baja a 60 y 80 mg, y no se da con gemfibrozilo. Con resmetirom, topes de estatina: 20 mg de rosuvastatina o simvastatina y 40 mg de atorvastatina o pravastatina. Semaglutida subcutánea: hasta 2,4 mg por semana, preferible si hay obesidad o diabetes. La vitamina E y la pioglitazona son discutidas: la guía AASLD de 2023 las valora en casos elegidos y la europea de 2024 no las recomienda para la MASH.',
       tx_intervencionista: 'Cirugía bariátrica si la obesidad la indica y no hay hipertensión portal.',
       criterios_uci: 'Suspender el resmetirom si la ALT o la AST pasan de 5 veces el límite normal con sospecha de daño por el fármaco. Con semaglutida, vigilar pancreatitis, vesícula, lesión renal por vómito y retinopatía.',
-      criterios_tips: 'Ninguno de los dos está aprobado en la cirrosis. Corregir la función tiroidea antes del resmetirom. No se ha estudiado la combinación de ambos. La aprobación es condicionada: resmetirom en Estados Unidos y Europa, semaglutida para MASH en Estados Unidos. Revisar la disponibilidad local.',
+      criterios_tips: 'Ninguno de los dos está aprobado en la cirrosis. Corregir la función tiroidea antes del resmetirom. No iniciar los dos a la vez: falta un ensayo de la combinación. Quien ya toma un agonista de GLP-1 en dosis estable y conserva fibrosis F2 a F3 puede recibir resmetirom: cerca de 14 % de los participantes de su ensayo ya tomaba uno. La aprobación es condicionada: resmetirom en Estados Unidos y Europa, semaglutida para MASH en Estados Unidos. Revisar la disponibilidad local.',
       criterios_trasplante: 'Valorar la respuesta al año con la misma prueba. Apuntan a respuesta una ALT que baja 17 U/L o 20 %, y una elastografía que baja 30 %. Si empeora, se suspende.',
       pronostico: 'Resmetirom a 52 semanas: resolución de la MASH en 26 a 30 % (placebo 10 %) y mejoría de la fibrosis en 24 a 26 % (placebo 14 %). Semaglutida a 72 semanas: 63 % (placebo 34 %) y 37 % (placebo 22 %). Son ensayos distintos y no se comparan entre sí. Falta saber si evitan la cirrosis.',
       algoritmo: ['Elastografía de 8 a 15 kPa, o equivalente', 'Descartar cirrosis: plaquetas, INR, albúmina y ultrasonido', 'Confirmar consumo bajo de alcohol y función tiroidea', 'Revisar interacciones: clopidogrel, gemfibrozilo y estatina', 'Elegir: obesidad o diabetes orientan a semaglutida', 'Enzimas a los 3, 6 y 12 meses con resmetirom', 'Repetir la elastografía al año y decidir']
@@ -167,7 +167,7 @@ export const content = {
       tx_intervencionista: 'No aplica',
       criterios_uci: 'Convulsiones, delirio por abstinencia o estado mental que empeora.',
       criterios_tips: 'Abstinencia y encefalopatía hepática juntas: se tratan las dos, con la menor dosis de benzodiacepina. Descartar siempre la encefalopatía de Wernicke y dar tiamina.',
-      criterios_trasplante: 'La recaída no es un fracaso moral: se ajusta el plan. Cerca de 30 % recae en los 2 años siguientes a un cuadro grave.',
+      criterios_trasplante: 'La recaída no es un fracaso moral: se ajusta el plan. Tras un trasplante hepático, cerca de 30 % vuelve a beber, una vez o de forma sostenida, en los 2 años siguientes.',
       pronostico: 'La abstinencia mejora la supervivencia en cualquier etapa, también en la cirrosis.',
       algoritmo: ['AUDIT-C en todos', 'Contar los criterios del DSM-5', 'Vigilar la abstinencia en las primeras 24 horas', 'Tiamina', 'Elegir el fármaco según el hígado y el riñón', 'Terapia conductual y seguimiento conjunto', 'Biomarcador en el control']
     },
@@ -236,7 +236,7 @@ export const content = {
       nombre: 'Infección y lesión renal en la hepatitis por alcohol', color: '#8c3a34',
       definicion: 'Las dos complicaciones que más pesan durante el ingreso. Se buscan el primer día y se vuelven a buscar cada vez que el paciente empeora.',
       fisiopatologia: 'La inflamación sistémica y la hipertensión portal reducen el flujo al riñón, que queda cerca del síndrome hepatorrenal. La inmunidad está deprimida, y el corticoide la deprime más.',
-      epidemiologia: 'Entre 12 y 26 % ya tiene una infección al ingreso. Otra cuarta parte se infecta durante el tratamiento.',
+      epidemiologia: 'Entre 12 y 26 % ya tiene una infección al ingreso. Otra cuarta parte se infecta durante el tratamiento en un ensayo de 1 092 pacientes; la guía AASLD habla de hasta la mitad en algún momento con corticoide.',
       factores_riesgo: ['Corticoide sin respuesta', 'Desnutrición: menos de 21,5 kcal/kg al día', 'Contraste, aminoglucósidos y AINE', 'Exceso de diuréticos', 'Respuesta inflamatoria sistémica al ingreso'],
       clinica: 'Fiebre, o solo encefalopatía, hipotensión o empeoramiento sin explicación. La orina disminuye. La respuesta inflamatoria sistémica al ingreso, con o sin infección, anuncia falla de órganos.',
       criterios_dx: 'Infección: cultivos, paracentesis si hay ascitis y radiografía de tórax. La leucocitosis y la fiebre pueden deberse a la propia hepatitis: no confirman ni descartan. Riñón: aumento de la creatinina sobre su valor basal.',
@@ -373,7 +373,7 @@ export const content = {
 
 export const compCites = {
   'MASLD: hígado graso metabólico': { definicion: [4, 5], fisiopatologia: [3], epidemiologia: [3], factores_riesgo: [3, 4], criterios_dx: [4, 5], laboratorio: [3, 4], imagen: [3, 4], dx_diferencial: [3, 4], tx_medico: [3, 4], tx_farmacologico: [3, 4], tx_intervencionista: [3, 4], criterios_uci: [3], criterios_tips: [3], criterios_trasplante: [3], pronostico: [3], algoritmo: [3, 4] },
-  'MASH con fibrosis F2 a F3': { definicion: [3, 4], fisiopatologia: [3, 4], factores_riesgo: [3, 4], criterios_dx: [3, 6, 7], laboratorio: [4, 7], tx_medico: [3, 4], tx_farmacologico: [3, 4, 6, 13], criterios_uci: [6, 7], criterios_tips: [6, 7, 8], criterios_trasplante: [6, 7], pronostico: [6, 7], algoritmo: [6, 7, 8] },
+  'MASH con fibrosis F2 a F3': { definicion: [3, 4], fisiopatologia: [3, 4], factores_riesgo: [3, 4], criterios_dx: [3, 6, 7], laboratorio: [4, 7], tx_medico: [3, 4], tx_farmacologico: [3, 4, 6, 13], criterios_uci: [6, 7], criterios_tips: [4, 6, 7, 8], criterios_trasplante: [6, 7], pronostico: [6, 7], algoritmo: [6, 7, 8] },
   'MetALD: metabólico más alcohol': { definicion: [4, 5], factores_riesgo: [1], clinica: [5], criterios_dx: [4, 5], laboratorio: [1, 3], tx_medico: [1, 4], tx_farmacologico: [2, 7] },
   'Trastorno por consumo de alcohol en la hepatopatía': { definicion: [1, 2], epidemiologia: [2], clinica: [2], criterios_dx: [1, 2], laboratorio: [1, 2], tx_medico: [2], tx_farmacologico: [1, 2], criterios_tips: [2], criterios_trasplante: [2], pronostico: [1, 2] },
   'Esteatosis y fibrosis por alcohol': { definicion: [1], epidemiologia: [2], factores_riesgo: [1, 2], criterios_dx: [1, 2], laboratorio: [1, 2], imagen: [1, 2], tx_medico: [1, 2], tx_farmacologico: [2], criterios_tips: [2], criterios_trasplante: [2], pronostico: [1] },
