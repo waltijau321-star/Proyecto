@@ -5225,7 +5225,33 @@ async function run() {
     p.atras(); assertEqual(p.vistas, ['inicio', 'inicio']);
   });
 
-  const { areasDeExamen } = await import('./engine/exam-mode.js');
+  const { areasDeExamen, bloquesDe, armarMazo, limitesDelCaso } = await import('./engine/exam-mode.js');
+  const casoEx = { type: 'cascade', vignette: 'V', explanation: 'E', steps: [1, 2, 3].map(n => ({ q: 'p' + n, options: ['a', 'b'], correct: 0 })) };
+  const sueltaEx = i => bloquesDe({ q: 's' + i, options: ['a', 'b'], correct: 1 }, { topicId: 't', srsIndex: 10 + i });
+  const bloqueEx = i => bloquesDe(casoEx, { topicId: 't', srsIndex: i });
+  test('examen: un caso entra con todos sus pasos y conserva su identidad de repaso', () => {
+    const b = bloqueEx(0);
+    assertEqual(b.map(q => q.q), ['p1', 'p2', 'p3']);
+    assert(b.every(q => questionId(q) === questionId(casoEx)), 'un paso cambio de id de repaso');
+    assertEqual(bloquesDe({ q: 'sin opciones' }), []);
+  });
+  test('examen: el mazo tiene exactamente el numero pedido y nunca separa un caso', () => {
+    const m = armarMazo([sueltaEx(0), bloqueEx(0), bloqueEx(1), sueltaEx(1)], 5);
+    assertEqual(m.map(q => q.q), ['s0', 'p1', 'p2', 'p3', 's1'], 'el segundo caso no cabia y se salta');
+    assertEqual(armarMazo([bloqueEx(0), bloqueEx(1)], 5).map(q => q.q), ['p1', 'p2', 'p3', 'p1', 'p2']);
+    assertEqual(armarMazo([sueltaEx(0)], 20).length, 1);
+    assertEqual(limitesDelCaso(m, 2), { ini: 1, fin: 3 });
+    assertEqual(limitesDelCaso(m, 4), { ini: 4, fin: 4 });
+    const dos = [...bloqueEx(0), ...bloqueEx(1)];
+    assertEqual(limitesDelCaso(dos, 3), { ini: 3, fin: 5 }, 'dos casos seguidos no se mezclan');
+  });
+  test('examen: guardar y rehacer conserva los pasos, y un examen viejo sigue valiendo', () => {
+    const cand = [...bloqueEx(0), ...sueltaEx(1)];
+    const items = JSON.parse(JSON.stringify(enCurso.itemsDeExamen(cand)));
+    assertEqual(enCurso.reconstruirMazo(items, cand).map(q => q.q), ['p1', 'p2', 'p3', 's1']);
+    const viejo = [items[0].slice(0, 3), items[3]];
+    assertEqual(enCurso.reconstruirMazo(viejo, cand).map(q => q.q), ['p1', 's1']);
+  });
   const bloquesTemario = (await import('./topics/temario-index.js')).temarioBlocks;
   test('examen: todos los temas del registro caben en alguna area', () => {
     const ids = registry.map(t => t.id);

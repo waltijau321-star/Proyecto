@@ -75,20 +75,22 @@ export function restaurarQuiz(s, banco) {
   };
 }
 
-// Examen simulado: cada pregunta se guarda como [tema, indice en el banco del tema, huella].
+// Examen simulado: cada pregunta se guarda como [tema, indice en el banco del tema, huella], y las
+// de un caso clinico llevan ademas su paso. Un examen guardado antes de que los casos entraran
+// completos no lo trae: vale 0, que es el unico paso que entonces salia.
 export function itemsDeExamen(deck) {
-  return deck.map(q => [q.topicId, q.srsIndex, huella(q)]);
+  return deck.map(q => q.paso === undefined ? [q.topicId, q.srsIndex, huella(q)] : [q.topicId, q.srsIndex, huella(q), q.paso]);
 }
 
 // Rehace el mazo a partir de los items guardados y de las preguntas disponibles hoy (el mazo
 // 'mixta' completo de los temas implicados). null si alguna ya no existe o cambio de texto.
 export function reconstruirMazo(items, candidatas) {
   if (!Array.isArray(items) || !items.length) return null;
-  const porClave = new Map((candidatas || []).map(q => [q.topicId + ':' + q.srsIndex, q]));
+  const porClave = new Map((candidatas || []).map(q => [q.topicId + ':' + q.srsIndex + ':' + (q.paso || 0), q]));
   const deck = [];
   for (const it of items) {
     if (!Array.isArray(it) || it.length < 3) return null;
-    const q = porClave.get(it[0] + ':' + it[1]);
+    const q = porClave.get(it[0] + ':' + it[1] + ':' + (it[3] || 0));
     if (!q || huella(q) !== it[2]) return null;
     deck.push(q);
   }

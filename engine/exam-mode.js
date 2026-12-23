@@ -20,7 +20,8 @@ let TOPIC_POOL = null; // [{id, titulo, accent, quiz:[...]}]
 // `elapsedMs` es el tiempo con el examen A LA VISTA: el cronometro se pausa mientras el residente
 // esta en otra seccion o con la app en segundo plano, y asi se puede reanudar otro dia sin que
 // cuente la noche entera.
-let examState = { deck: [], qIndex: 0, score: 0, answered: false, elapsedMs: 0, selected: null, falladas: [] };
+// `respuestas` guarda lo elegido por posicion del mazo, para calificar un caso al cerrarlo.
+let examState = { deck: [], qIndex: 0, score: 0, answered: false, elapsedMs: 0, selected: null, falladas: [], respuestas: {} };
 let timerInterval = null;
 let EXAM_ROOT = null;
 
@@ -53,6 +54,22 @@ function pushExamHistory(record) {
 
 function shuffle(arr) { return arr.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(([, v]) => v); }
 
+// Cada elemento es un BLOQUE de preguntas que viajan juntas: una pregunta suelta es un bloque de
+// una, y un caso clinico es un bloque con todos sus pasos en orden, porque el segundo y el tercero
+// no se entienden sin el primero. Cada paso conserva `type`, `vignette` y `steps` del caso a
+// proposito: questionId() de quiz-srs.js identifica una cascada por su vineta y su primer paso, y
+// asi el repaso espaciado apunta al MISMO item que el quiz del tema. `paso` es su posicion.
+export function bloquesDe(item, comun = {}) {
+  const usable = p => p && Array.isArray(p.options) && p.options.length && typeof p.correct === 'number';
+  if (item.type !== 'cascade') return usable(item) ? [{ ...item, ...comun }] : [];
+  const bloque = [];
+  for (const [paso, p] of (item.steps || []).entries()) {
+    if (!usable(p)) break;
+    bloque.push({ ...item, ...comun, paso, q: p.q, options: p.options, correct: p.correct });
+  }
+  return bloque;
+}
+
 function buildPool(pool, difficulty, topicIds) {
   const bag = [];
   pool.filter(t => topicIds.includes(t.id)).forEach(t => {
@@ -63,31 +80,38 @@ function buildPool(pool, difficulty, topicIds) {
         : difficulty === 'inteligente' ? dueIdx.has(qIndex)
         : difficulty === lvl;
       if (!include) return;
-      const comun = { topicId: t.id, topicTitulo: t.titulo, topicAccent: t.accent, srsIndex: qIndex };
-      // Un caso en cascada NO tiene `options` (las tienen sus `steps`), y renderExamPage pinta
-      // `q.options.map(...)`: entraban al mazo tal cual y el examen se quedaba EN BLANCO en
-      // cuanto salia uno, con un TypeError en consola y sin forma de seguir. Son 565 de 3823
-      // entradas (15%), asi que un examen de 20 preguntas se rompia el 96% de las veces.
-      // Entran por su PRIMER paso, que es el unico que no depende de haber contestado los
-      // anteriores, con la vineta delante para que el escenario viaje con la pregunta. Se
-      // conservan `type` y `steps` a proposito: questionId() de quiz-srs.js identifica una
-      // cascada por su vineta y su primer paso, de modo que el repaso espaciado sigue apuntando
-      // al MISMO item que el quiz del tema. Mejora posible: repartir tambien los pasos 2 y 3.
-      if (q.type === 'cascade') {
-        const paso = (q.steps || [])[0];
-        if (!paso || !Array.isArray(paso.options) || typeof paso.correct !== 'number') return;
-        bag.push({ ...q, ...comun, options: paso.options, correct: paso.correct,
-                   q: (q.vignette ? q.vignette + '<br><br>' : '') + paso.q });
-        return;
-      }
-      // Cinturon: nada sin opciones utilizables llega a la pantalla.
-      if (!Array.isArray(q.options) || !q.options.length || typeof q.correct !== 'number') return;
-      bag.push({ ...q, ...comun });
+      const bloque = bloquesDe(q, { topicId: t.id, topicTitulo: t.titulo, topicAccent: t.accent, srsIndex: qIndex });
+      if (bloque.length) bag.push(bloque);
     });
   });
   // Si nadie ha respondido nada todavía (o no hay vencidas), cae a "mixta" completo en vez de un examen vacío.
   if (difficulty === 'inteligente' && !bag.length) return buildPool(pool, 'mixta', topicIds);
   return bag;
+}
+
+// Llena el examen con EXACTAMENTE `n` preguntas (o todas, si hay menos). Un caso que ya no cabe
+// entero se salta y se busca otro bloque que quepa; solo si no queda ninguno se recorta el primero
+// de los saltados, siempre por el final, que es lo unico que no deja un paso sin su antecedente.
+export function armarMazo(bloques, n) {
+  const mazo = [], saltados = [];
+  for (const b of bloques) {
+    if (mazo.length >= n) break;
+    if (mazo.length + b.length <= n) mazo.push(...b);
+    else saltados.push(b);
+  }
+  if (mazo.length < n && saltados.length) mazo.push(...saltados[0].slice(0, n - mazo.length));
+  return mazo;
+}
+
+// Primera y ultima posicion, dentro del mazo, del caso al que pertenece la pregunta `i`.
+export function limitesDelCaso(mazo, i) {
+  const q = mazo[i];
+  if (!q || q.type !== 'cascade') return { ini: i, fin: i };
+  const mismo = o => o && o.type === 'cascade' && o.topicId === q.topicId && o.srsIndex === q.srsIndex;
+  let ini = i, fin = i;
+  while (mismo(mazo[ini - 1])) ini--;
+  while (mismo(mazo[fin + 1])) fin++;
+  return { ini, fin };
 }
 
 function formatElapsed(ms) {
@@ -146,19 +170,24 @@ async function continuarExamen() {
   if (!s) { openExamConfigModal(); return; }
   const pool = await loadTopicPool();
   const ids = [...new Set(s.items.map(it => it[0]))];
-  const deck = reconstruirMazo(s.items, buildPool(pool, 'mixta', ids));
+  const deck = reconstruirMazo(s.items, buildPool(pool, 'mixta', ids).flat());
   // Si el banco cambio desde que se empezo, los indices ya no apuntan a la misma pregunta.
   if (!deck) { borrarExamenEnCurso(); openExamConfigModal(); return; }
   examState = {
     deck, qIndex: s.qIndex, score: s.score || 0, answered: false, difficulty: s.difficulty,
-    elapsedMs: s.elapsedMs || 0, selected: null, falladas: Array.isArray(s.falladas) ? s.falladas : []
+    elapsedMs: s.elapsedMs || 0, selected: null, falladas: Array.isArray(s.falladas) ? s.falladas : [], respuestas: {}
   };
   if (window.rmGoToExam) window.rmGoToExam();
 }
 
 function exitExam() {
   stopTimer();
-  if (enCurso()) guardarAvanceExamen(examState.qIndex + (examState.answered ? 1 : 0));
+  // Un caso a medias se guarda por su primera pregunta: sus pasos se califican juntos, asi que al
+  // volver desde otra sesion se retoma entero (si la app sigue abierta, sigue donde iba).
+  if (enCurso()) {
+    const { ini, fin } = limitesDelCaso(examState.deck, examState.qIndex);
+    guardarAvanceExamen(examState.answered && examState.qIndex === fin ? fin + 1 : ini);
+  }
   const navInicio = document.getElementById('nav-inicio');
   if (navInicio) navInicio.click();
 }
@@ -174,7 +203,7 @@ export function areasDeExamen(bloques, idsDisponibles) {
   }).filter(a => a.ids.length);
 }
 function formHTML(pool) {
-  const maxQ = pool.reduce((a, t) => a + t.quiz.length, 0);
+  const maxQ = buildPool(pool, 'mixta', pool.map(t => t.id)).flat().length;
   const topicChecks = pool.map(t => `
     <label class="exam-topic-check"><input type="checkbox" value="${t.id}" checked>${t.titulo}</label>`).join('');
   return `
@@ -268,7 +297,7 @@ function conectarTemas(m, pool) {
   const boton = m.querySelector('#exam-form button[type="submit"]');
   const contar = () => {
     const ids = temasMarcados(m);
-    const n = buildPool(pool, m.querySelector('#exam-difficulty').value, ids).length;
+    const n = buildPool(pool, m.querySelector('#exam-difficulty').value, ids).flat().length;
     m.querySelector('#exam-cuantas').textContent = !ids.length ? 'Marca al menos un tema.'
       : `${ids.length} tema${ids.length === 1 ? '' : 's'}, ${n} pregunta${n === 1 ? '' : 's'} disponible${n === 1 ? '' : 's'}`;
     boton.disabled = !n;
@@ -287,9 +316,8 @@ function conectarTemas(m, pool) {
 }
 
 function startExam(numQuestions, difficulty, topicIds) {
-  const bag = shuffle(buildPool(TOPIC_POOL, difficulty, topicIds));
-  const deck = bag.slice(0, numQuestions);
-  examState = { deck, qIndex: 0, score: 0, answered: false, difficulty, elapsedMs: 0, selected: null, falladas: [] };
+  const deck = armarMazo(shuffle(buildPool(TOPIC_POOL, difficulty, topicIds)), numQuestions);
+  examState = { deck, qIndex: 0, score: 0, answered: false, difficulty, elapsedMs: 0, selected: null, falladas: [], respuestas: {} };
   guardarAvanceExamen(0);
   trackEvent('examStart');
   if (window.rmGoToExam) window.rmGoToExam();
@@ -363,8 +391,11 @@ function renderExamPage() {
   }
 
   const q = deck[examState.qIndex];
+  const { ini, fin } = limitesDelCaso(deck, examState.qIndex);
+  const caso = fin > ini ? ` · Caso clínico, ${examState.qIndex - ini + 1} de ${fin - ini + 1}` : '';
   EXAM_ROOT.innerHTML = pageShellHTML(`
-    <span class="modal-tag" style="color:#3d5a73;">Pregunta ${examState.qIndex + 1} / ${deck.length} · ${q.topicTitulo} · Puntaje: ${examState.score}</span>
+    <span class="modal-tag" style="color:#3d5a73;">Pregunta ${examState.qIndex + 1} / ${deck.length} · ${q.topicTitulo}${caso} · Puntaje: ${examState.score}</span>
+    ${q.type === 'cascade' && q.vignette ? `<div class="case-vignette">${q.vignette}</div>` : ''}
     <h2 style="font-size:1.3rem;">${q.q}</h2>
     <div class="quiz-options" id="exam-options">${q.options.map((opt, i) => `<button class="quiz-opt" onclick="rmSelectExamOption(${i})">${opt}</button>`).join('')}</div>
     <button class="calc-copy" id="exam-confirm-btn" disabled onclick="rmConfirmExamAnswer()">Confirmar elección</button>
@@ -387,31 +418,65 @@ function confirmExamAnswer() {
 function answerExam(i) {
   if (examState.answered) return;
   examState.answered = true;
-  const q = examState.deck[examState.qIndex];
-  const correct = i === q.correct;
-  if (correct) examState.score++;
-  // Se guarda la fallada para el resumen final: la pantalla de cierre solo decia "repasa los
-  // temas donde fallaste", sin decir cuales, y la revision del error es donde ocurre el
-  // aprendizaje de un simulacro.
-  else examState.falladas.push({
-    q: q.q, elegida: q.options[i], correcta: q.options[q.correct],
-    explanation: q.explanation, topicId: q.topicId, topicTitulo: q.topicTitulo
-  });
-  recordExamProgress(q.topicId, correct);
-  updateQuizSRS(q.topicId, q, correct);
-  guardarAvanceExamen(examState.qIndex + 1);
-  if (examState.qIndex + 1 >= examState.deck.length) { stopTimer(); registrarExamenTerminado(); }
+  const { deck, qIndex } = examState;
+  const { ini, fin } = limitesDelCaso(deck, qIndex);
+  const esCaso = deck[qIndex].type === 'cascade';
+  examState.respuestas[qIndex] = i;
   document.querySelectorAll('#exam-options .quiz-opt').forEach((btn, idx) => {
     btn.disabled = true;
     btn.classList.remove('selected');
-    if (idx === q.correct) btn.classList.add('correct');
+    if (esCaso) return;
+    if (idx === deck[qIndex].correct) btn.classList.add('correct');
     else if (idx === i) btn.classList.add('incorrect');
   });
   const confirmBtn = document.getElementById('exam-confirm-btn');
   if (confirmBtn) confirmBtn.remove();
-  document.getElementById('exam-feedback').innerHTML = `
-    <div class="quiz-feedback-box ${correct ? 'correct' : 'incorrect'}"><strong>${correct ? 'Correcto.' : 'Incorrecto.'}</strong> ${q.explanation}</div>
-    <button class="calc-copy" style="margin-top:14px;" onclick="rmNextExam()">${examState.qIndex + 1 < examState.deck.length ? 'Siguiente →' : 'Ver resultado →'}</button>`;
+  const feedback = document.getElementById('exam-feedback');
+  // Igual que en el banco del tema: un caso no se corrige paso a paso, sino junto al terminarlo.
+  // Tampoco se toca el puntaje hasta entonces, porque se ve en la cabecera y delataria la respuesta.
+  if (qIndex < fin) {
+    feedback.innerHTML = '<button class="calc-copy" style="margin-top:14px;" onclick="rmNextExam()">Continuar caso →</button>';
+    return;
+  }
+  const pasos = deck.slice(ini, fin + 1);
+  const elegidas = pasos.map((_, k) => examState.respuestas[ini + k]);
+  const aciertos = pasos.filter((p, k) => elegidas[k] === p.correct).length;
+  const q = pasos[0];
+  examState.score += aciertos;
+  // Las falladas se guardan para el resumen final: la pantalla de cierre solo decia "repasa los
+  // temas donde fallaste", sin decir cuales, y la revision del error es donde ocurre el
+  // aprendizaje de un simulacro. La vineta va solo con la primera fallada de su caso.
+  let conVineta = esCaso && q.vignette;
+  pasos.forEach((p, k) => {
+    if (elegidas[k] === p.correct) return;
+    examState.falladas.push({
+      q: (conVineta ? q.vignette + '<br><br>' : '') + p.q, elegida: p.options[elegidas[k]], correcta: p.options[p.correct],
+      explanation: explicacionDelPaso(p) || p.explanation || '', topicId: p.topicId, topicTitulo: p.topicTitulo
+    });
+    conVineta = false;
+  });
+  // El caso cuenta una vez en el progreso y en el repaso espaciado, como en el banco del tema.
+  const correct = aciertos === pasos.length;
+  recordExamProgress(q.topicId, correct);
+  updateQuizSRS(q.topicId, q, correct);
+  guardarAvanceExamen(fin + 1);
+  if (fin + 1 >= deck.length) { stopTimer(); registrarExamenTerminado(); }
+  const revision = !esCaso ? '' : pasos.map((p, k) => {
+    const ok = elegidas[k] === p.correct;
+    const porque = explicacionDelPaso(p);
+    return `<div class="quiz-feedback-box ${ok ? 'correct' : 'incorrect'}" style="margin-bottom:8px;">
+      <strong>${k + 1}. ${p.q}</strong><br>Tu respuesta: ${p.options[elegidas[k]]}${ok ? '' : ` · Correcta: ${p.options[p.correct]}`}${porque ? `<br><span class="step-why">${porque}</span>` : ''}
+    </div>`;
+  }).join('');
+  const veredicto = esCaso ? `${aciertos} / ${pasos.length} correctas en este caso.` : correct ? 'Correcto.' : 'Incorrecto.';
+  feedback.innerHTML = `
+    ${revision}
+    <div class="quiz-feedback-box ${correct ? 'correct' : 'incorrect'}"><strong>${veredicto}</strong> ${q.explanation || ''}</div>
+    <button class="calc-copy" style="margin-top:14px;" onclick="rmNextExam()">${fin + 1 < deck.length ? 'Siguiente →' : 'Ver resultado →'}</button>`;
+}
+// Muchos temas explican el caso paso a paso; otros, solo entero (`explanation` del caso).
+function explicacionDelPaso(q) {
+  return (q.type === 'cascade' && q.steps[q.paso] && q.steps[q.paso].explanation) || '';
 }
 function nextExam() { examState.qIndex++; examState.answered = false; examState.selected = null; renderExamPage(); }
 
