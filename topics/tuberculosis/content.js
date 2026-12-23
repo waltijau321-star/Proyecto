@@ -175,7 +175,8 @@ export const bibliografia = [
   'Torok ME, Yen NT, Chau TT, et al. Timing of initiation of antiretroviral therapy in human immunodeficiency virus-associated tuberculous meningitis. Clin Infect Dis. 2011;52(11):1374-1383.',
   'Getahun H, Matteelli A, Chaisson RE, Raviglione M. Latent Mycobacterium tuberculosis infection. N Engl J Med. 2015;372(22):2127-2135.',
   'Furin J, Cox H, Pai M. Tuberculosis. Lancet. 2019;393(10181):1642-1656.',
-  'World Health Organization. Global tuberculosis report. Geneva: WHO; 2023.'
+  'World Health Organization. Global tuberculosis report. Geneva: WHO; 2023.',
+  'Schulz-Menger J, Collini V, Gröschel J, Adler Y, Brucato A, Christian V, et al. 2025 ESC Guidelines for the management of myocarditis and pericarditis. Developed by the task force for the management of myocarditis and pericarditis of the European Society of Cardiology (ESC). Eur Heart J. 2025;00:1-90. doi:10.1093/eurheartj/ehaf192.'
 ];
 
 export const content = {
@@ -310,7 +311,7 @@ export const content = {
       complementarios: 'BIOPSIA de la lesión: ganglionar, pleural, peritoneal, sinovial, medular o hepática según el caso. El hallazgo de granulomas con necrosis caseosa apoya con fuerza el diagnóstico, aunque no es específico y hay que enviar siempre muestra para cultivo.',
       dx_diferencial: 'Linfoma y otras neoplasias, sarcoidosis, micosis, brucelosis, enfermedad de Crohn en la forma intestinal, carcinomatosis peritoneal, meningitis por criptococo o carcinomatosa, y espondilodiscitis bacteriana.',
       tx_medico: 'Además del tratamiento antimicrobiano, valoración por las especialidades implicadas. En la afectación pulmonar concomitante, aislamiento respiratorio. La tuberculosis extrapulmonar aislada NO es contagiosa por vía aérea.',
-      tx_farmacologico: 'La misma pauta de primera línea, con dos particularidades. Duración: 9 a 12 meses en la MENINGITIS y pautas prolongadas en la osteoarticular. CORTICOIDES: indicados en la meningitis, donde reducen la mortalidad, y en la pericarditis, donde reducen la evolución a constricción. En la meningitis el tratamiento se inicia ante la sospecha, sin esperar confirmación.',
+      tx_farmacologico: 'La misma pauta de primera línea, con dos particularidades. Duración: 9 a 12 meses en la MENINGITIS y pautas prolongadas en la osteoarticular. CORTICOIDES: indicados en la meningitis, donde reducen la mortalidad (dexametasona o prednisolona, con descenso en 6 a 8 semanas). En la pericarditis NO se dan de rutina: la guía ATS/CDC/IDSA 2016 los deja para casos seleccionados con más riesgo de complicación inflamatoria, como un derrame grande o signos tempranos de constricción. La ESC 2025 considera razonable usarlos si no hay VIH y aconseja evitarlos si lo hay, porque se asociaron a más neoplasias relacionadas con el virus. En la meningitis el tratamiento se inicia ante la sospecha, sin esperar confirmación.',
       tx_intervencionista: 'Drenaje de abscesos, pericardiocentesis en el taponamiento, ventriculostomía o derivación en la hidrocefalia de la meningitis, y cirugía en la espondilitis con inestabilidad o compresión medular.',
       criterios_uci: 'Meningitis con deterioro del nivel de conciencia o hidrocefalia aguda, taponamiento cardiaco, forma miliar con insuficiencia respiratoria y sepsis tuberculosa.',
       criterios_tips: 'No aplica.',
@@ -318,7 +319,7 @@ export const content = {
       seguimiento_hospitalario: 'En la meningitis, vigilancia neurológica estrecha, control de la hidrocefalia y pauta descendente de corticoides. La reacción paradójica, con empeoramiento durante un tratamiento correcto, es frecuente y NO indica fracaso.',
       seguimiento_ambulatorio: 'Prolongado, con valoración de secuelas: neurológicas en la meningitis, funcionales en la osteoarticular y constrictivas en la pericarditis.',
       pronostico: 'Muy variable según la localización. La ganglionar y la pleural tienen excelente pronóstico. La meníngea sigue teniendo mortalidad alta y secuelas frecuentes, y su desenlace depende sobre todo del grado neurológico al iniciar el tratamiento, es decir, de cuanto se tardo en sospecharla.',
-      algoritmo: ['Sospecharla ante fiebre prolongada o afectación de órgano sin explicación', 'Buscar siempre afectación pulmonar concomitante', 'Obtener muestra DEL ÓRGANO afectado, con biopsia si hace falta', 'Enviar la muestra para histología Y para cultivo', 'Pedir adenosina desaminasa en líquido pleural, ascítico o pericárdico', 'En la meningitis, iniciar el tratamiento ante la SOSPECHA', 'Añadir CORTICOIDES en meningitis y pericarditis', 'Prolongar a 9 a 12 meses en la meningitis', 'Valorar drenaje o cirugía según la localización', 'Advertir de la reacción paradójica, que no significa fracaso']
+      algoritmo: ['Sospecharla ante fiebre prolongada o afectación de órgano sin explicación', 'Buscar siempre afectación pulmonar concomitante', 'Obtener muestra DEL ÓRGANO afectado, con biopsia si hace falta', 'Enviar la muestra para histología Y para cultivo', 'Pedir adenosina desaminasa en líquido pleural, ascítico o pericárdico', 'En la meningitis, iniciar el tratamiento ante la SOSPECHA', 'Añadir CORTICOIDES en la meningitis; en la pericarditis, solo en casos seleccionados y sin VIH', 'Prolongar a 9 a 12 meses en la meningitis', 'Valorar drenaje o cirugía según la localización', 'Advertir de la reacción paradójica, que no significa fracaso']
     },
     {
       nombre: 'Tuberculosis resistente a fármacos',
@@ -390,7 +391,7 @@ export const compCites = {
   'Tuberculosis pulmonar: sospecha y diagnóstico': { definicion: [11, 15, 16], criterios_dx: [11, 15, 16], laboratorio: [11, 15, 16], tx_farmacologico: [11, 15, 16] },
   'Tratamiento de la tuberculosis sensible y su toxicidad': { definicion: [1, 3], criterios_dx: [1, 3], laboratorio: [1, 3], tx_farmacologico: [1, 3] },
   'Infección tuberculosa latente': { definicion: [4, 5, 14], criterios_dx: [4, 5, 14], laboratorio: [4, 5, 14], tx_farmacologico: [4, 5, 14] },
-  'Tuberculosis extrapulmonar': { definicion: [8, 9], criterios_dx: [8, 9], laboratorio: [8, 9], tx_farmacologico: [8, 9] },
+  'Tuberculosis extrapulmonar': { definicion: [8, 9], criterios_dx: [8, 9], laboratorio: [8, 9], tx_farmacologico: [1, 8, 9, 17] },
   'Tuberculosis resistente a fármacos': { definicion: [2, 6, 7], criterios_dx: [2, 6], laboratorio: [2, 6], tx_farmacologico: [2, 6, 7] },
   'Poblaciones especiales y control de la transmisión': { definicion: [10, 12, 13], criterios_dx: [10, 12, 13], laboratorio: [10, 12, 13], tx_farmacologico: [10, 12, 13] }
 };
