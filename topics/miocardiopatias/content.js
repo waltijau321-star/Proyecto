@@ -62,7 +62,9 @@ export const bibliografia = [
   'Sliwa K, Hilfiker-Kleiner D, Petrie MC, et al. Current state of knowledge on aetiology, diagnosis, management, and therapy of peripartum cardiomyopathy: a position statement from the ESC Working Group on peripartum cardiomyopathy. Eur J Heart Fail. 2010;12(8):767-778.',
   'Bauersachs J, König T, van der Meer P, et al. 2019 ESC HFA position statement on peripartum cardiomyopathy. Eur J Heart Fail. 2019;21(7):827-843.',
   'Priori SG, Blomström-Lundqvist C, Mazzanti A, et al. 2015 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death. Eur Heart J. 2015;36(41):2793-2867.',
-  'Al-Khatib SM, Stevenson WG, Ackerman MJ, et al. 2017 AHA/ACC/HRS Guideline for Management of Patients With Ventricular Arrhythmias and the Prevention of Sudden Cardiac Death. Circulation. 2018;138(13):e272-e391.'
+  'Al-Khatib SM, Stevenson WG, Ackerman MJ, et al. 2017 AHA/ACC/HRS Guideline for Management of Patients With Ventricular Arrhythmias and the Prevention of Sudden Cardiac Death. Circulation. 2018;138(13):e272-e391.',
+  'Dusi V, Angelini F, Gravinese C, et al. Electrical storm management in structural heart disease. Eur Heart J Suppl. 2023;25(Suppl C):C242-C248.',
+  'Laghlam D, Benghanem S, Ortuno S, et al. Management of cardiogenic shock: a narrative review. Ann Intensive Care. 2024;14(1):45.'
 ];
 
 // Reproduce el marcado de .modal-figure (mismo helper que ECV/sepsis) para insertar tablas EN
@@ -494,10 +496,12 @@ export const compCites = {
   // clase IIb), 41 (anticoagulacion) y 80-81 (ejercicio). El tratamiento por FEVI remite a la ESC 2021 (fuente 6). Sin cita, por ser criterio general y no
   // de esa seccion: criterios de UCI, trasplante y seguimiento hospitalario.
   // criterios_trasplante: Arbelo 2023, p. 38, tabla de recomendaciones 9: "recommended for eligible cardiomyopathy patients with advanced heart
-  // failure (NYHA class III-IV) or intractable ventricular arrhythmia refractory to medical/invasive/device therapy". Sin cita criterios_uci
-  // (McDonagh 2021, p. 51, remite a un suplemento que no está en el repo) ni seguimiento_hospitalario (Zeppenfeld 2022, p. 70, pide ingreso y
-  // vigilancia continua con arritmia ventricular o bloqueo, pero solo en la miocarditis).
-  'Miocardiopatía no dilatada del ventrículo izquierdo': { criterios_trasplante: [1], definicion: [1], fisiopatologia: [1], epidemiologia: [1], clinica: [1], criterios_dx: [1], laboratorio: [1], imagen: [1], complementarios: [1], tx_medico: [1], tx_farmacologico: [1, 6], tx_intervencionista: [1], seguimiento_ambulatorio: [1], pronostico: [1] },
+  // failure (NYHA class III-IV) or intractable ventricular arrhythmia refractory to medical/invasive/device therapy".
+  // criterios_uci, comprobado el 22 dic 2026 en el texto completo: tormenta eléctrica en cardiopatía estructural (16), "Patients at risk for cardiogenic
+  // shock or showing signs of hypoperfusion ... must be triaged to critical care units"; choque cardiogénico (17), "early admission to intensive care".
+  // Sin cubrir: arritmia sostenida bien tolerada, paro recuperado y bloqueo AV avanzado. Sin cita seguimiento_hospitalario: Zeppenfeld 2022, p. 70,
+  // pide ingreso y vigilancia continua con arritmia ventricular o bloqueo, pero solo en la miocarditis; no hay fuente abierta para la no dilatada.
+  'Miocardiopatía no dilatada del ventrículo izquierdo': { criterios_uci: [16, 17], criterios_trasplante: [1], definicion: [1], fisiopatologia: [1], epidemiologia: [1], clinica: [1], criterios_dx: [1], laboratorio: [1], imagen: [1], complementarios: [1], tx_medico: [1], tx_farmacologico: [1, 6], tx_intervencionista: [1], seguimiento_ambulatorio: [1], pronostico: [1] },
   'Miocardiopatía restrictiva': { imagen: [11], tx_farmacologico: [11], criterios_dx: [11], laboratorio: [11] },
   'Miocardiopatía arritmogénica del ventrículo derecho': { criterios_dx: [8, 9], tx_intervencionista: [10], laboratorio: [8, 9], tx_farmacologico: [10] },
   'Miocardiopatía periparto': { definicion: [12], tx_farmacologico: [12, 13], criterios_dx: [12], laboratorio: [12, 13] },
