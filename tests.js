@@ -1417,6 +1417,37 @@ async function run() {
   /* Índice sTfR/log ferritina (anemia de enfermedad crónica), hallado en la misma revisión: con
      ferritina de 1 el logaritmo es 0 y el índice salía "Infinity"; por debajo de 1 salía negativo y
      caía en la banda que lee "AEC pura", justo con los depósitos vacíos. */
+  const sodioCalcs = (await import('./topics/sodio-potasio-acido-base/calculators.js')).calculators;
+  const calcDe = (lista, key) => { const c = lista.find(x => x.key === key); return v => c.format(c.compute(v)); };
+  test('sodio: pasar de 130 demasiado rapido sigue siendo una sobrecorreccion', () => {
+    const f = calcDe(sodioCalcs, 'correccion-sodio');
+    const con = (inicial, actual, horas, extra) => f({ inicial, actual, horas, cronica: 'cronica', ...extra });
+    assert(/superado en 9.0/.test(con(112, 131, 10)), '112 a 131 en 10 h');
+    assert(/superado en 5.0/.test(con(110, 125, 23.5)) && /superado en 5.0/.test(con(110, 125, 24)), 'la hora 24 no regala margen');
+    assert(/margen de 2.0/.test(con(112, 120, 12)) && /margen de <strong>4.0/.test(con(112, 118, 12)));
+    assert(/alcanzó/.test(con(122, 131, 20)) && !/superado/.test(con(122, 131, 20)));
+    assert(/Falta el/.test(con(110, 124, 30)) && !/margen de <strong>/.test(con(110, 124, 30)), 'pasadas 24 h pide el sodio del periodo');
+    assert(/superado en 3.0/.test(con(110, 125, 40, { naPeriodo: 114 })), 'subio 11 en el periodo');
+    assert(/margen de <strong>4.0/.test(con(110, 122, 40, { naPeriodo: 118 })));
+    assert(/superado/.test(con(110, 131, 40)) && !/superado/.test(con(110, 136, 90)), 'el techo acumulado rige hasta 130');
+  });
+  test('sodio: no indica salino hipertonico si la glucosa explica el sodio bajo', () => {
+    const f = calcDe(sodioCalcs, sodioCalcs.find(c => c.fields.some(x => x.id === 'sp-h-s')).key);
+    const alta = f({ na: 125, glu: 700, sintomas: 'graves', peso: 70 });
+    assert(/No está indicado el salino al 3%/.test(alta) && !/Infundir/.test(alta));
+    assert(/Infundir <strong>140 mL/.test(f({ na: 112, glu: 100, sintomas: 'graves', peso: 70 })));
+    assert(/Infundir/.test(f({ na: 120, glu: 300, sintomas: 'graves', peso: 70 })), 'corregido 124.8 sigue siendo hiponatremia');
+  });
+  const svaCalcs = (await import('./topics/soporte-vital-avanzado/calculators.js')).calculators;
+  test('descarga: las compresiones inmediatas solo se piden en la parada', () => {
+    const f = calcDe(svaCalcs, 'energia-descarga');
+    assert(/reanudar las compresiones inmediatamente/.test(f({ esc: 'parada' })));
+    ['fa', 'flutter', 'tsv', 'tvmono'].forEach(esc => {
+      assert(/tiene pulso/.test(f({ esc })) && !/sin comprobar el pulso/.test(f({ esc })), esc);
+    });
+    assert(/si el paciente no tiene pulso/.test(f({ esc: 'tvpoli' })));
+  });
+
   const stfrCalc = (await import('./topics/anemia-enfermedad-cronica/calculators.js')).calculators.find(c => c.key === 'stfrferritina');
 
   test('sTfR/log ferritina: con ferritina de 1 ng/mL o menos no da índice y dice ferropenia', () => {

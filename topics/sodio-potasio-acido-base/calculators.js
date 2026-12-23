@@ -54,6 +54,11 @@ export const calculators = [
         html += `Con un sodio de ${r.na} no hay hiponatremia. `;
         return html;
       }
+      // El hipertonico es para la hiponatremia hipotonica: si la glucosa la explica, no se indica.
+      if (r.corregido >= 135) {
+        html += `<strong>No está indicado el salino al 3%.</strong> El algoritmo de la guía es para la hiponatremia hipotónica, y aquí la glucosa explica el sodio bajo: se trata la crisis hiperglucémica.${r.sintomas === 'ninguno' ? '' : ' Los síntomas no se explican por hiponatremia: hay que valorar la osmolalidad efectiva y buscar otra causa.'}`;
+        return html;
+      }
       if (r.sintomas === 'graves') {
         html += `<strong>Síntomas graves: es una urgencia.</strong> Infundir <strong>${r.dosis ? r.dosis + ' mL' : '150 mL'} de salino al 3%</strong> en 20 minutos${r.dosis ? ' (2 mL/kg)' : ''}, recontrolar el sodio a los 20 minutos mientras se repite una segunda infusión igual, y repetir hasta un <strong>ascenso de 5 mmol/L</strong>. No se espera a completar el estudio etiológico.`;
       } else if (r.sintomas === 'moderados') {
@@ -78,6 +83,7 @@ export const calculators = [
         { v: 'cronica', t: 'Crónica o de duración desconocida' },
         { v: 'aguda', t: 'Aguda, de menos de 48 horas documentadas' }
       ] },
+      { name: 'naPeriodo', id: 'sp-c-p', type: 'number', step: '0.1', required: false, label: 'Sodio al empezar las 24 h en curso (si ya pasaron más de 24)', placeholder: 'ej. el de la hora 24' },
       { name: 'riesgo', id: 'sp-c-r', type: 'checkbox', label: 'Factores de riesgo añadidos (alcoholismo, desnutrición, hepatopatía, hipopotasemia)' },
       { type: 'note', text: 'Límites de la guía europea: 10 mmol/L como máximo en las primeras 24 horas y 8 mmol/L en cada periodo de 24 horas siguiente, hasta que el sodio alcance 130 mmol/L. Recordar que corregir una hipopotasemia sube el sodio por sí misma y cuenta dentro del límite.' }
     ],
@@ -86,21 +92,36 @@ export const calculators = [
       if (!(v.inicial > 70 && v.inicial < 200)) return { invalido: true };
       if (!(v.actual > 70 && v.actual < 200)) return { invalido: true };
       if (!(v.horas >= 0 && v.horas <= 240)) return { invalido: true };
+      if (v.naPeriodo != null && !(v.naPeriodo > 70 && v.naPeriodo < 200)) return { invalido: true };
       const subida = v.actual - v.inicial;
-      const periodo = Math.floor(v.horas / 24);        // 0 = primeras 24 h
-      const limite = periodo === 0 ? 10 : 10 + 8 * periodo;
-      const margen = limite - subida;
-      return { subida, horas: v.horas, periodo, limite, margen, actual: v.actual, cronica: v.cronica === 'cronica', riesgo: !!v.riesgo };
+      // 0 = primeras 24 h, con la hora 24 INCLUIDA: el margen del periodo siguiente no se gana en
+      // el instante en que se cumplen, que convertia una sobrecorreccion en "queda margen".
+      const periodo = Math.max(0, Math.ceil(v.horas / 24) - 1);
+      const limite = 10 + 8 * periodo;
+      // Pasadas 24 h los limites rigen hasta alcanzar 130, asi que solo cuenta lo subido hasta ahi.
+      const tope = periodo === 0 ? v.actual : Math.min(v.actual, 130);
+      let margen = limite - (tope - v.inicial);
+      // El techo acumulado no ve una subida brusca dentro del periodo en curso: hace falta su
+      // sodio de partida para comprobar los 8 mmol/L.
+      const subidaPeriodo = periodo > 0 && v.naPeriodo != null ? v.actual - v.naPeriodo : null;
+      if (subidaPeriodo != null) margen = Math.min(margen, 8 - (tope - v.naPeriodo));
+      margen = Math.round(margen * 10) / 10;
+      return { subida, subidaPeriodo, faltaPeriodo: periodo > 0 && v.naPeriodo == null, horas: v.horas, periodo, limite, margen, actual: v.actual, cronica: v.cronica === 'cronica', riesgo: !!v.riesgo };
     },
     format(r) {
       if (r.invalido) return '<span class="cr-warn">Revisa los valores: sodios entre 70 y 200 y horas entre 0 y 240.</span>';
       const ventana = r.periodo === 0 ? 'las primeras 24 horas' : `las primeras ${(r.periodo + 1) * 24} horas`;
-      const cab = `Ascenso de <strong>${r.subida.toFixed(1)} mmol/L</strong> en ${r.horas} horas. El techo acumulado para ${ventana} es de <strong>${r.limite} mmol/L</strong>.`;
-      if (r.actual >= 130) {
-        return `${cab}<div style="margin-top:10px;">El sodio ya alcanzó <strong>130 mmol/L</strong>, que es el punto en que los límites de la guía dejan de aplicarse: a partir de aquí la corrección deja de ser el problema.</div>`;
-      }
+      const cab = `Ascenso de <strong>${r.subida.toFixed(1)} mmol/L</strong> en ${r.horas} horas. El techo acumulado para ${ventana} es de <strong>${r.limite} mmol/L</strong>.${r.subidaPeriodo != null ? ` En las 24 horas en curso subió <strong>${r.subidaPeriodo.toFixed(1)}</strong>, con un máximo de 8.` : ''}`;
+      // El exceso se mira ANTES que los 130: llegar a 130 demasiado rapido es el problema.
       if (r.margen < 0) {
         return `${cab}<div style="margin-top:10px;"><strong style="color:#8c3a34;">Límite superado en ${(-r.margen).toFixed(1)} mmol/L.</strong> ${r.cronica ? 'En una hiponatremia crónica esto expone al síndrome de desmielinización osmótica. ' : ''}Detener el aporte de sodio y consultar de inmediato: existen medidas de rescate para volver a bajar el sodio, y la decisión no debe demorarse.</div>`;
+      }
+      const pideSodio = 'Falta el <strong>sodio al empezar las 24 horas en curso</strong>: no debe haber subido más de 8 mmol/L desde entonces, y sin ese dato no se puede dar un margen.';
+      if (r.actual >= 130) {
+        return `${cab}<div style="margin-top:10px;">El sodio ya alcanzó <strong>130 mmol/L</strong> sin superar el límite${r.faltaPeriodo ? ' acumulado' : ''}: a partir de aquí los límites de la guía dejan de aplicarse.${r.faltaPeriodo ? ' ' + pideSodio : ''}</div>`;
+      }
+      if (r.faltaPeriodo) {
+        return `${cab}<div style="margin-top:10px;">No supera el techo acumulado. ${pideSodio}</div>`;
       }
       if (r.margen <= 2) {
         return `${cab}<div style="margin-top:10px;"><strong>Queda un margen de ${r.margen.toFixed(1)} mmol/L</strong>, que es muy estrecho. Parar el aporte activo de sodio, revisar si hay una diuresis acuosa que esté subiéndolo sola y recontrolar pronto.${r.riesgo ? ' Con factores de riesgo añadidos, conviene ser aún más conservador.' : ''}</div>`;

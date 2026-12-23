@@ -192,7 +192,13 @@ export const calculators = [
       if (r.onda === 'desconocida' && r.esc === 'parada') {
         s += '<br><span style="opacity:.85;">Si no se conoce la recomendación del fabricante, se usa la <strong>máxima energía disponible</strong>. La guía recomienda equipos de onda bifásica o monofásica para tratar las taquiarritmias que requieren descarga.</span>';
       }
-      s += '<br><span style="opacity:.75;">Y lo que no depende de la energía: reanudar las compresiones inmediatamente después de la descarga, sin comprobar el pulso.</span>';
+      // Las compresiones inmediatas son de la parada: quien se cardiovierte tiene pulso.
+      const despues = r.esc === 'parada'
+        ? 'Y lo que no depende de la energía: reanudar las compresiones inmediatamente después de la descarga, sin comprobar el pulso.'
+        : r.esc === 'tvpoli'
+          ? 'Después de la descarga: si el paciente no tiene pulso, reanudar las compresiones de inmediato; si lo tenía, revalorar ritmo, pulso y presión.'
+          : 'Este paciente tiene pulso: después de la descarga se revaloran el ritmo, el pulso y la presión. Si pierde el pulso, se trata como una parada: compresiones y desfibrilación no sincronizada.';
+      s += `<br><span style="opacity:.75;">${despues}</span>`;
       return s;
     },
     fragment: r => `${r.sincronizada ? 'cardioversión sincronizada' : 'desfibrilación no sincronizada'}. ${r.energia}`
