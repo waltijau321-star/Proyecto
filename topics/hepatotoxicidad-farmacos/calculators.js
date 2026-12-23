@@ -109,7 +109,8 @@ export const lineaParacetamol = h => 150 * Math.pow(2, -(h - 4) / 4);
 
 export function paracetamolNac(v) {
   if (!v.tipo || !num(v.peso)) return null;
-  const pc = Math.min(v.peso, 110);
+  // [5], cuadro 7: en el adulto el peso se redondea hacia arriba a la decena, con tope de 110 kg.
+  const pc = Math.min(Math.ceil(v.peso / 10) * 10, 110);
   const conc = cero(v.conc) ? v.conc : null, alt = num(v.alt) ? v.alt : null, h = cero(v.horas) ? v.horas : null, g = num(v.gramos) ? v.gramos : null;
   const toxica = g !== null && (g >= 10 || g * 1000 / v.peso >= 200);
   const masiva = g !== null && (g >= 30 || g * 1000 / v.peso >= 500);
@@ -117,12 +118,12 @@ export function paracetamolNac(v) {
   const doble = (linea !== null && conc !== null && conc > 2 * linea) || (v.tipo === 'prolongada' && masiva);
   const dosis = [`Bolsa 1: ${miles(200 * pc)} mg IV en 4 horas (200 mg/kg).`, doble
     ? `Bolsa 2, al doble: ${miles(200 * pc)} mg en 16 horas (200 mg/kg).` : `Bolsa 2: ${miles(100 * pc)} mg en 16 horas (100 mg/kg).`,
-    ...(v.peso > 110 ? ['Dosis calculada con el tope de 110 kg.'] : []),
+    ...(v.peso > 110 ? ['Dosis calculada con el tope de 110 kg.'] : pc !== v.peso ? [`Dosis calculada con ${pc} kg: el peso se redondea hacia arriba a la decena.`] : []),
     'Repetir la ALT 2 horas antes de terminar' + (doble || v.tipo === 'prolongada' ? ', junto con el paracetamol.' : '.')];
   const consulta = g !== null && (g > 50 || g * 1000 / v.peso > 1000) ? ['Más de 50 g o 1 g/kg: consultar con toxicología.'] : [];
   const cab = [];
   if (linea !== null && v.tipo === 'aguda') cab.push(`Línea a las ${coma(h, h % 1 ? 1 : 0)} horas: ${coma(linea, 0)} mg/L.` + (conc !== null ? ` Paciente: ${coma(conc, 0)} mg/L.` : ''));
-  const carbon = v.tipo !== 'repetida' && h !== null && (toxica || masiva) && (h < 2 || (h < 4 && (g >= 30 || v.tipo === 'prolongada'))) ? ['Carbón activado, 50 g, si está despierto y coopera.'] : [];
+  const carbon = v.tipo !== 'repetida' && h !== null && (toxica || masiva) && (h < 2 || (h < 4 && (g >= 30 || v.tipo === 'prolongada'))) ? ['Carbón activado, 50 g, si está despierto y coopera.'] : v.tipo === 'prolongada' && masiva && h !== null && h >= 4 && h <= 24 ? ['Carbón activado: puede servir aún después de 4 horas, porque la absorción dura hasta 24. Consultar con toxicología.'] : [];
   const si = (clave, titulo, d) => ({ clave, titulo, color: C_ROJO, doble, linea, detalle: [...cab, ...carbon, ...d, ...dosis, ...consulta] });
   const no = (clave, titulo, color, d) => ({ clave, titulo, color, doble: false, linea, detalle: [...cab, ...carbon, ...d, ...consulta] });
   const vuelve = 'Volver si aparece dolor abdominal, náusea o vómito. Si fue deliberada, valoración de salud mental.';

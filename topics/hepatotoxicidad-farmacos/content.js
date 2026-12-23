@@ -4,7 +4,7 @@
 //   [2] Fontana 2023, guía AASLD: criterios de DILI significativo, tablas 9 y 10 (tratamiento y NAC), vigilancia y suplementos.
 //   [3] Danan 2016, RUCAM actualizado: tablas 2 y 3, puntaje completo. [4] Brahmer 2021, SITC: hepatitis por inmunoterapia.
 //   [5] Chiew 2020, Australia y Nueva Zelanda: cuadros 1 a 8 (dosis tóxicas, nomograma, NAC en dos bolsas, trasplante).
-//   [6] Nahid 2016, ATS/CDC/IDSA, página e170: cuándo suspender y cómo reintroducir los antituberculosos.
+//   [6] Nahid 2016, ATS/CDC/IDSA, página e169: cuándo suspender y cómo reintroducir los antituberculosos.
 //   [7] Fontana 2026, registro DILIN 2004-2024: SOLO EL RESUMEN es accesible.
 // Discrepancias que el tema dice en voz alta o resuelve así:
 //   - RUCAM: la tabla de [1] imprime «edad de 50 años o más»; el RUCAM actualizado [3] usa 55, y es el que se sigue.
@@ -152,7 +152,7 @@ export const content = {
       imagen: 'No es necesaria para decidir el tratamiento.',
       dx_diferencial: 'Isquemia hepática, hepatitis viral aguda, hepatitis autoinmune, otros fármacos e intoxicación por setas.',
       tx_medico: 'Preguntar por la intención y valorar el riesgo suicida en toda toma deliberada. No esperar la concentración si pasaron más de 8 horas: iniciar la acetilcisteína. Vigilar glucosa.',
-      tx_farmacologico: 'Carbón activado, 50 g, en las primeras 2 horas (hasta 4 si fueron 30 g o más, o liberación prolongada), con el paciente despierto. Acetilcisteína IV en dos bolsas: 200 mg/kg en 4 horas y 100 mg/kg en 16 horas, con peso máximo de 110 kg. Alternativa en tres bolsas: 150 mg/kg en 1 hora, 50 mg/kg en 4 horas y 100 mg/kg en 16 horas. Si la concentración es de más del doble de la línea, la bolsa de 16 horas sube a 200 mg/kg.',
+      tx_farmacologico: 'Carbón activado, 50 g, en las primeras 2 horas (hasta 4 si fueron 30 g o más, o liberación prolongada), con el paciente despierto. En la liberación prolongada de 30 g o 500 mg/kg o más puede servir aún después: la absorción dura hasta 24 horas. Acetilcisteína IV en dos bolsas: 200 mg/kg en 4 horas y 100 mg/kg en 16 horas. El peso se redondea hacia arriba a la decena, con máximo de 110 kg. Alternativa en tres bolsas: 150 mg/kg en 1 hora, 50 mg/kg en 4 horas y 100 mg/kg en 16 horas. Si la concentración es de más del doble de la línea, la bolsa de 16 horas sube a 200 mg/kg.',
       tx_intervencionista: 'Trasplante hepático en la falla que no se recupera.',
       criterios_uci: 'Acidosis, encefalopatía, hipoglucemia, hipotensión o lesión renal.',
       criterios_tips: 'Liberación prolongada, 10 g o más: ciclo completo sin importar la concentración, y doble segunda bolsa desde 30 g o 500 mg/kg. Más de 50 g o 1 g/kg: consultar con toxicología.',
