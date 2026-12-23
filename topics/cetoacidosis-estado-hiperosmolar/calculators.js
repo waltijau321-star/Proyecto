@@ -131,16 +131,16 @@ export const calculators = [
         { value: '', label: 'Selecciona' },
         { value: 'cad', label: 'Cetoacidosis diabética' },
         { value: 'ehh', label: 'Estado hiperosmolar hiperglucémico' } ], row: 'r2' },
-      { type: 'note', text: 'Regla de seguridad: con potasio menor de 3.3 mmol/L NO se inicia la insulina hasta reponerlo, porque la insulina lo desplaza al interior de la célula y puede provocar arritmia mortal y parálisis respiratoria. Insulina regular intravenosa: bolo de 0.1 U/kg seguido de 0.1 U/kg/h, o bien 0.14 U/kg/h sin bolo (equivalentes). En el estado hiperosmolar se inicia después de la reposición inicial de volumen y a 0.05 a 0.1 U/kg/h. Objetivo de descenso: 50 a 75 mg/dL/h.' }
+      { type: 'note', text: 'Regla de seguridad: con potasio menor de 3.5 mmol/L NO se inicia la insulina hasta reponerlo, porque la insulina lo desplaza al interior de la célula y puede provocar arritmia mortal y parálisis respiratoria. Insulina regular intravenosa: bolo de 0.1 U/kg seguido de 0.1 U/kg/h, o bien 0.14 U/kg/h sin bolo (equivalentes). En el estado hiperosmolar se inicia después de la reposición inicial de volumen y a 0.05 a 0.1 U/kg/h. Objetivo de descenso: 50 a 75 mg/dL/h.' }
     ],
     compute(v) {
       if ([v.peso, v.potasio, v.glucosa].some(x => x == null) || !v.cuadro) return null;
       if (!(v.peso > 0 && v.peso < 400) || !(v.potasio > 0 && v.potasio < 12) || !(v.glucosa > 0 && v.glucosa < 3000)) return { invalido: true };
       const ehh = v.cuadro === 'ehh';
       let kAccion, kBloquea = false;
-      if (v.potasio < 3.3) { kBloquea = true; kAccion = 'NO iniciar la insulina. Reponer potasio a 10 a 20 mmol/h (hasta 20 a 30 en situación crítica y con monitorización) hasta superar 3.3 mmol/L, y solo entonces empezar.'; }
-      else if (v.potasio <= 5.2) { kAccion = 'Iniciar la insulina y añadir 20 a 30 mmol de potasio a cada litro de fluido, con objetivo de mantenerlo entre 4 y 5 mmol/L.'; }
-      else { kAccion = 'Iniciar la insulina y los fluidos sin reponer potasio todavía; repetir el potasio a las 2 h y empezar a reponerlo cuando baje de 5.2 mmol/L.'; }
+      if (v.potasio < 3.5) { kBloquea = true; kAccion = 'NO iniciar la insulina. Reponer potasio a 10 a 20 mmol/h (hasta 20 a 30 en situación crítica y con monitorización) hasta superar 3.5 mmol/L, y solo entonces empezar.'; }
+      else if (v.potasio <= 5.0) { kAccion = 'Iniciar la insulina y añadir 20 a 30 mmol de potasio a cada litro de fluido, con objetivo de mantenerlo entre 4 y 5 mmol/L.'; }
+      else { kAccion = 'Iniciar la insulina y los fluidos sin reponer potasio todavía; repetir el potasio a las 2 h y empezar a reponerlo cuando baje de 5.0 mmol/L.'; }
       const bolo = 0.1 * v.peso;
       const infusionConBolo = 0.1 * v.peso;
       const infusionSinBolo = 0.14 * v.peso;
@@ -164,7 +164,7 @@ export const calculators = [
       else s += ` Al llegar a ${r.umbral} mg/dL, añadir dextrosa al 5 o al 10% y bajar la infusión a 0.02 a 0.05 U/kg/h; no suspender la insulina hasta cerrar el anión gap.`;
       return s;
     },
-    fragment: r => r.invalido ? 'valores no válidos' : (r.kBloquea ? 'potasio menor de 3.3: reponer antes de la insulina' : `insulina ${r.ehh ? r.infusionEhhBaja.toFixed(1) + ' a ' + r.infusionConBolo.toFixed(1) : r.infusionConBolo.toFixed(1)} U/h`)
+    fragment: r => r.invalido ? 'valores no válidos' : (r.kBloquea ? 'potasio menor de 3.5: reponer antes de la insulina' : `insulina ${r.ehh ? r.infusionEhhBaja.toFixed(1) + ' a ' + r.infusionConBolo.toFixed(1) : r.infusionConBolo.toFixed(1)} U/h`)
   },
   {
     key: 'transicion-insulina-sc', title: 'Transición de insulina intravenosa a subcutánea', accent: '#3d5a73',
