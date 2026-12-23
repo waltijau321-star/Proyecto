@@ -60,7 +60,7 @@ export const calculators = [
         return html;
       }
       if (r.sintomas === 'graves') {
-        html += `<strong>Síntomas graves: es una urgencia.</strong> Infundir <strong>${r.dosis ? r.dosis + ' mL' : '150 mL'} de salino al 3%</strong> en 20 minutos${r.dosis ? ' (2 mL/kg)' : ''}, recontrolar el sodio a los 20 minutos mientras se repite una segunda infusión igual, y repetir hasta un <strong>ascenso de 5 mmol/L</strong>. No se espera a completar el estudio etiológico.`;
+        html += `<strong>Síntomas graves: es una urgencia.</strong> Infundir <strong>${r.dosis ? r.dosis + ' mL' : '150 mL'} de salino al 3%</strong> en 20 minutos${r.dosis ? ' (2 mL/kg)' : ''}, recontrolar el sodio a los 20 minutos mientras se repite una segunda infusión igual, y repetir ambas medidas dos veces o hasta un <strong>ascenso de 5 mmol/L</strong>. No se espera a completar el estudio etiológico.`;
       } else if (r.sintomas === 'moderados') {
         html += '<strong>Síntomas moderados:</strong> iniciar el tratamiento específico de la causa sin demora, con una única infusión de salino al 3% si se considera necesario, y respetando desde el principio el límite de 10 mmol/L en 24 horas.';
       } else {
@@ -169,7 +169,7 @@ export const calculators = [
         pasos.push('<strong>Proteger:</strong> sin cambios electrocardiográficos no está indicado el calcio. Repetir el trazado si la cifra sube o aparecen síntomas.');
       }
       if (r.grado !== 'leve') {
-        pasos.push('<strong>Desplazar:</strong> 10 unidades de insulina soluble con 25 g de glucosa por vía intravenosa, con el protocolo de dos fases para evitar la hipoglucemia, y vigilancia de la glucemia durante 6 horas.');
+        pasos.push('<strong>Desplazar:</strong> 10 unidades de insulina soluble con 25 g de glucosa por vía intravenosa, seguidos de <strong>glucosa al 10% a 50 mL/h durante 5 horas</strong> si la glucemia previa es menor de 126 mg/dL (7 mmol/L), para evitar la hipoglucemia, y vigilancia de la glucemia durante 6 horas.');
         pasos.push(r.grado === 'grave'
           ? '<strong>Desplazar (adyuvante):</strong> salbutamol nebulizado de 10 a 20 mg.'
           : '<strong>Desplazar (adyuvante):</strong> puede usarse salbutamol nebulizado de 10 a 20 mg.');

@@ -102,7 +102,7 @@ export const content = {
       {
         nombre: 'Protocolo del salino hipertónico al 3%',
         componentes: 'Infusiones de 150 mL en 20 minutos, repetidas.',
-        formula: '150 mL de salino al 3% en 20 minutos; recontrolar el sodio a los 20 minutos mientras se repite otra infusión igual; repetir hasta un ascenso de 5 mmol/L.',
+        formula: '150 mL de salino al 3% en 20 minutos; recontrolar el sodio a los 20 minutos mientras se repite otra infusión igual; repetir ambas medidas dos veces o hasta un ascenso de 5 mmol/L.',
         interpretacion: 'Alternativa por peso: 2 mL/kg en lugar de los 150 mL fijos cuando la composición corporal se desvía mucho de la media. La guía aconseja que la farmacia tenga bolsas de 150 mL ya preparadas, porque prepararlas a mano lleva tiempo y se cometen errores de cálculo.'
       },
       {
@@ -147,12 +147,12 @@ export const content = {
       factores_riesgo: ['Instauración en menos de 48 horas', 'Polidipsia asociada a ejercicio extremo', 'Posoperatorio con sueros hipotónicos', 'Consumo de éxtasis', 'Uso reciente de tiazidas'],
       clinica: 'Vómitos, somnolencia profunda, convulsiones y coma. La guía advierte de que no hay que esperar una recuperación completa inmediata: el cerebro tarda en recuperarse, y en el paciente intubado y sedado puede no ser posible valorar la mejoría.',
       criterios_dx: 'La presencia de síntomas graves, no una cifra concreta de sodio.',
-      tx_medico: 'Infusión intravenosa rápida de <strong>150 mL de salino al 3%</strong> en 20 minutos (o 2 mL/kg si la composición corporal se desvía mucho). Recontrolar el sodio a los 20 minutos mientras se repite una segunda infusión igual. Repetir esas dos medidas hasta un ascenso de 5 mmol/L.',
+      tx_medico: 'Infusión intravenosa rápida de <strong>150 mL de salino al 3%</strong> en 20 minutos (o 2 mL/kg si la composición corporal se desvía mucho). Recontrolar el sodio a los 20 minutos mientras se repite una segunda infusión igual. Repetir esas dos medidas dos veces o hasta un ascenso de 5 mmol/L.',
       tx_farmacologico: 'Si los síntomas mejoran tras el ascenso de 5 mmol/L: se detiene el hipertónico, se deja la vía permeable con salino al 0.9% al mínimo y se inicia el tratamiento específico de la causa. Si NO mejoran: se continúa el hipertónico buscando 1 mmol/L por hora adicional, y se para cuando mejoren los síntomas, el ascenso total llegue a 10 mmol/L o el sodio alcance 130, lo que ocurra primero. En ese escenario hay que buscar además otras causas de los síntomas.',
       dx_diferencial: 'Si los síntomas no mejoran tras elevar el sodio 5 mmol/L, la guía indica explorar otras causas neurológicas: la hiponatremia puede ser un hallazgo acompañante y no el origen del cuadro.',
       seguimiento_hospitalario: 'Sodio cada 4 horas mientras se mantenga la infusión de hipertónico. Y respetar los límites de 24 horas aunque el paciente haya estado sintomático.',
       pronostico: 'El riesgo se desplaza de la enfermedad al tratamiento en cuanto pasan las primeras horas: a partir de ahí, lo que hay que vigilar es no pasarse.',
-      algoritmo: ['150 mL de salino al 3% en 20 minutos, o 2 mL/kg', 'Recontrolar el sodio a los 20 minutos y repetir la infusión', 'Objetivo inicial: ascenso de 5 mmol/L, no la normalización', 'Si mejora: parar el hipertónico y tratar la causa', 'Si no mejora: seguir a 1 mmol/L por hora y buscar otras causas de los síntomas']
+      algoritmo: ['150 mL de salino al 3% en 20 minutos, o 2 mL/kg', 'Recontrolar el sodio a los 20 minutos y repetir la infusión; ambas medidas, dos veces o hasta el objetivo', 'Objetivo inicial: ascenso de 5 mmol/L, no la normalización', 'Si mejora: parar el hipertónico y tratar la causa', 'Si no mejora: seguir a 1 mmol/L por hora y buscar otras causas de los síntomas']
     },
     {
       nombre: 'Corrección excesiva y desmielinización osmótica',
@@ -181,7 +181,7 @@ export const content = {
       criterios_dx: 'Confirmar que no es una pseudohiperpotasemia por hemólisis de la muestra, torniquete prolongado o trombocitosis extrema, antes de tratar a un paciente asintomático con electrocardiograma normal.',
       laboratorio: 'Potasio, función renal, glucosa, bicarbonato y calcio. Vigilar la glucemia durante 6 horas tras el tratamiento con insulina.',
       tx_medico: 'Tres acciones con objetivos distintos, y en este orden: <strong>proteger</strong> la membrana (calcio, si hay cambios electrocardiográficos), <strong>desplazar</strong> el potasio al interior de la célula (insulina con glucosa, salbutamol) y <strong>eliminarlo</strong> del cuerpo (quelantes, diuréticos, diálisis). Las dos primeras son transitorias: si no se hace la tercera, el potasio vuelve.',
-      tx_farmacologico: 'Calcio ante cambios electrocardiográficos: <strong>30 mL de gluconato cálcico al 10% en 10 minutos</strong>, o 10 mL de cloruro cálcico al 10% en el contexto de reanimación. Insulina-glucosa: <strong>10 unidades de insulina soluble con 25 g de glucosa</strong> intravenosa, con protocolo de dos fases para evitar la hipoglucemia. Salbutamol nebulizado 10 a 20 mg como adyuvante. Ciclosilicato de sodio y circonio 10 g tres veces al día hasta 72 horas en la grave, a considerar en la moderada; patirómero 8.4 g en la moderada o grave.',
+      tx_farmacologico: 'Calcio ante cambios electrocardiográficos: <strong>30 mL de gluconato cálcico al 10% en 10 minutos</strong>, o 10 mL de cloruro cálcico al 10% en el contexto de reanimación. Insulina-glucosa: <strong>10 unidades de insulina soluble con 25 g de glucosa</strong> intravenosa. Si la glucemia previa es menor de 126 mg/dL (7 mmol/L), se sigue con <strong>glucosa al 10% a 50 mL/h durante 5 horas</strong> para evitar la hipoglucemia. Salbutamol nebulizado 10 a 20 mg como adyuvante. Ciclosilicato de sodio y circonio 10 g tres veces al día hasta 72 horas en la grave, a considerar en la moderada; patirómero 8.4 g en la moderada o grave.',
       dx_diferencial: 'El <strong>resonium cálcico ya no se recomienda de rutina</strong> en el tratamiento agudo, y ese es uno de los cambios de la versión de 2023 que más tarda en llegar a la práctica.',
       seguimiento_hospitalario: 'Glucemia durante 6 horas tras la insulina, que es la complicación yatrogénica más frecuente de este tratamiento.',
       seguimiento_ambulatorio: 'Una hiperpotasemia grave detectada en la comunidad es criterio de valoración hospitalaria urgente. En la moderada, la guía recomienda valoración el mismo día.',

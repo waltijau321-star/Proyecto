@@ -42,7 +42,7 @@ export const quiz = [
 
   { q: '¿Cuál es la pauta de gluconato cálcico recomendada en 2023?', options: ['10 mL al 10% en 2 minutos', '30 mL al 10% en 15 minutos, como en 2014', '20 mL al 10% en 30 minutos', '30 mL al 10% en 10 minutos'], correct: 3, explanation: 'La versión de 2023 acortó el tiempo de administración a 10 minutos. El cloruro cálcico se reserva para el contexto de reanimación.', dificultad: 'dificil' },
 
-  { q: '¿Cuál es la pauta de insulina-glucosa para la hiperpotasemia?', options: ['10 unidades con 25 g de glucosa', '5 unidades con 50 g de glucosa', '20 unidades con 25 g de glucosa', '10 unidades sin glucosa'], correct: 0, explanation: 'La guía recomienda 10 unidades de insulina soluble con 25 g de glucosa por vía intravenosa, con un protocolo de dos fases para evitar la hipoglucemia.', dificultad: 'intermedio' },
+  { q: '¿Cuál es la pauta de insulina-glucosa para la hiperpotasemia?', options: ['10 unidades con 25 g de glucosa', '5 unidades con 50 g de glucosa', '20 unidades con 25 g de glucosa', '10 unidades sin glucosa'], correct: 0, explanation: 'La guía recomienda 10 unidades de insulina soluble con 25 g de glucosa por vía intravenosa, seguidos de glucosa al 10% a 50 mL/h durante 5 horas si la glucemia previa es menor de 126 mg/dL, para evitar la hipoglucemia.', dificultad: 'intermedio' },
 
   { q: '¿Durante cuánto tiempo hay que vigilar la glucemia tras la insulina?', options: ['24 horas', '6 horas', '2 horas', '12 horas'], correct: 1, explanation: 'La versión de 2023 redujo la vigilancia de 12 a 6 horas. La hipoglucemia es la complicación yatrogénica más frecuente de este tratamiento.', dificultad: 'dificil' },
 
@@ -157,7 +157,7 @@ export const flashcards = [
   { front: 'Clasificación de la hiperpotasemia', back: 'Leve 5.5 a 5.9; moderada 6.0 a 6.4; grave 6.5 o más.' },
   { front: '¿Qué decide dar calcio en la hiperpotasemia?', back: 'Los cambios electrocardiográficos, no la cifra.' },
   { front: 'Pauta de gluconato cálcico (2023)', back: '30 mL al 10% en 10 minutos. Cloruro cálcico 10 mL al 10% en el contexto de reanimación.' },
-  { front: 'Pauta de insulina-glucosa', back: '10 unidades de insulina soluble con 25 g de glucosa intravenosa, con protocolo de dos fases.' },
+  { front: 'Pauta de insulina-glucosa', back: '10 unidades de insulina soluble con 25 g de glucosa intravenosa. Con glucemia previa menor de 126 mg/dL, seguir con glucosa al 10% a 50 mL/h durante 5 horas.' },
   { front: '¿Cuánto se vigila la glucemia después?', back: '6 horas. Es la complicación yatrogénica más frecuente de este tratamiento.' },
   { front: 'Salbutamol en la hiperpotasemia', back: 'Nebulizado 10 a 20 mg como adyuvante: una dosis muy superior a la broncodilatadora habitual.' },
   { front: '¿Qué pasó con el resonium cálcico?', back: 'Dejó de recomendarse de rutina en el tratamiento agudo en la guía de 2023.' },

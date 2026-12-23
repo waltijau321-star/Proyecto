@@ -52,7 +52,7 @@ export const calculators = [
       const score = v.i1a + v.i1b + v.i1c + v.gaze + v.visual + v.facial + v.arml + v.armr + v.legl + v.legr + v.ataxia + v.sensory + v.language + v.dysarthria + v.extincion;
       return { score, b: banda(score) };
     },
-    format: r => `<strong>NIHSS ${r.score}/42</strong>: gravedad ${r.b}. NIHSS ≥6 se asocia a mayor probabilidad de oclusión de gran vaso (evaluar candidatura a trombectomía); puntajes muy altos (&gt;25) son criterio relativo de exclusión para trombólisis IV.`,
+    format: r => `<strong>NIHSS ${r.score}/42</strong>: gravedad ${r.b}. NIHSS ≥6 se asocia a mayor probabilidad de oclusión de gran vaso (evaluar candidatura a trombectomía); con puntajes muy altos (&gt;25) la trombólisis IV está indicada en las primeras 3 h, y su beneficio es incierto entre las 3 y las 4.5 h.`,
     fragment: r => `NIHSS ${r.score} (${r.b})`
   },
   {
