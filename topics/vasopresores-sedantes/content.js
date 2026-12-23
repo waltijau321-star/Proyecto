@@ -23,7 +23,9 @@ export const bibliografia = [
   'Kotani Y, Di Gioia A, Landoni G, Belletti A, Khanna AK. An updated "norepinephrine equivalent" score in intensive care as a marker of shock severity. Crit Care. 2023;27(1):29.',
   'Kurdi MS, Theerth KA, Deva RS. Ketamine: Current applications in anesthesia, pain, and critical care. Anesth Essays Res. 2014;8(3):283-290.',
   'Wieruszewski PM, Leone M, Kaas-Hansen BS, et al. Position Paper on the Reporting of Norepinephrine Formulations in Critical Care. Crit Care Med. 2024;52(4):521-530.',
-  'Katzung BG, Vanderah TW. Basic & Clinical Pharmacology. 16th ed. McGraw Hill; 2024.'
+  'Katzung BG, Vanderah TW. Basic & Clinical Pharmacology. 16th ed. McGraw Hill; 2024.',
+  'Vincent JL, De Backer D. Circulatory shock. N Engl J Med. 2013;369(18):1726-1734.',
+  'Bauer SR, Sacha GL, Lam SW, et al. Hemodynamic Response to Vasopressin Dosage of 0.03 Units/Min vs. 0.04 Units/Min in Patients With Septic Shock. J Intensive Care Med. 2022;37(1):92-99.'
 ];
 
 export const content = {
@@ -45,7 +47,7 @@ export const content = {
       { nombre: 'Adrenalina', componentes: 'Catecolamina, agonista α1+β1+β2', formula: '0.01-0.5 mcg/kg/min (choque); 1 mg c/3-5min (paro)', interpretacion: 'Paro cardiaco, anafilaxia, choque con disfunción cardiaca' },
       { nombre: 'Dopamina', componentes: 'Catecolamina, efecto dosis-dependiente', formula: '2-10(-20) mcg/kg/min', interpretacion: 'Alternativa si no hay noradrenalina disponible' },
       { nombre: 'Dobutamina', componentes: 'Catecolamina sintética, agonista β1', formula: '2-20 mcg/kg/min', interpretacion: 'Inotrópico en choque cardiogénico / disfunción miocárdica' },
-      { nombre: 'Vasopresina', componentes: 'Análogo de ADH, receptores V1', formula: '0.01-0.07 U/min (dosis fija)', interpretacion: 'Segundo vasopresor, ahorrador de catecolaminas' },
+      { nombre: 'Vasopresina', componentes: 'Análogo de ADH, receptores V1', formula: '0.03 U/min (dosis fija, sin pasar de 0.04)', interpretacion: 'Segundo vasopresor, ahorrador de catecolaminas' },
       { nombre: 'Midazolam', componentes: 'Benzodiacepina', formula: '0.02-0.1 mg/kg/h', interpretacion: 'Sedación (2ª línea); de elección en estado epiléptico/abstinencia' },
       { nombre: 'Propofol', componentes: 'Sedante-hipnótico GABAérgico', formula: '5-85 mcg/kg/min (0.3-5 mg/kg/h)', interpretacion: 'Sedación de elección en VM' },
       { nombre: 'Dexmedetomidina', componentes: 'Agonista α2 selectivo', formula: '0.2-0.7 mcg/kg/h', interpretacion: 'Sedación ligera "cooperativa", sin depresión respiratoria' },
@@ -131,7 +133,7 @@ export const content = {
       clinica: 'Vasoconstricción sistémica sin efecto inotrópico ni cronotrópico directo; puede reducir el gasto cardiaco por aumento de la poscarga; efecto antidiurético (retención de agua libre).',
       laboratorio: 'Perfusión periférica y digital (riesgo de isquemia), sodio sérico (efecto antidiurético), presión arterial invasiva.',
       tx_medico: 'Choque séptico con dosis crecientes de noradrenalina — se agrega como segundo vasopresor para reducir la dosis de catecolamina requerida (SSC 2026: iniciar típicamente con equivalente de noradrenalina ≈0.3 mcg/kg/min).',
-      tx_farmacologico: '0.01-0.07 U/min IV, dosis FIJA — NO se ajusta por peso ni se titula al alza como las catecolaminas (dosis mayores no mejoran el efecto y aumentan el riesgo de isquemia). Presentación: ampolla 20 UI/mL; dilución habitual 100 U en 100 mL de solución salina (1 U/mL). Si se conoce el peso del paciente, puede calcularse el equivalente informativo en U/kg/min para documentación, aunque no guía el ajuste de dosis.',
+      tx_farmacologico: '0.03 U/min IV, dosis FIJA, sin pasar de 0.04 U/min: NO se ajusta por peso ni se titula al alza como las catecolaminas (dosis mayores no mejoran el efecto y aumentan el riesgo de isquemia). Presentación: ampolla 20 UI/mL; dilución habitual 100 U en 100 mL de solución salina (1 U/mL). Si se conoce el peso del paciente, puede calcularse el equivalente informativo en U/kg/min para documentación, aunque no guía el ajuste de dosis.',
       criterios_uci: 'Isquemia digital/periférica y mesentérica (la más temida), hiponatremia por retención de agua libre, disminución del gasto cardiaco.',
       criterios_tips: 'A diferencia de las catecolaminas, la dosis es fija y no se titula al alza; si el efecto es insuficiente se agrega otro agente (adrenalina) en vez de aumentar la dosis de vasopresina.',
       algoritmo: ['Se añade a noradrenalina en dosis crecientes, no se usa como monoterapia de primera línea', 'Dosis fija en U/min — NO se ajusta por peso ni se titula al alza como los demás vasopresores', 'Vigilar isquemia digital/mesentérica de forma estrecha']
@@ -319,7 +321,8 @@ export const compCites = {
   'Adrenalina (Epinefrina)': { tx_medico: [2], criterios_tips: [2], laboratorio: [2], tx_farmacologico: [2] },
   'Dopamina': { tx_medico: [2, 3] },
   'Dobutamina': { criterios_tips: [2] },
-  'Vasopresina': { tx_medico: [2], laboratorio: [2] },
+  // Vincent 2013: no más de 0.04 U/min. Bauer 2022: las guías recomiendan hasta 0.03 y 0.04 no dio mejor respuesta.
+  'Vasopresina': { tx_medico: [2], laboratorio: [2], tx_farmacologico: [9, 10] },
   'Midazolam': { tx_medico: [1], criterios_tips: [1], laboratorio: [1] },
   'Propofol': { tx_medico: [1] },
   'Dexmedetomidina': { tx_medico: [1], laboratorio: [1] },

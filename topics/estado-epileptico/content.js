@@ -12,7 +12,7 @@ export const meta = {
 };
 
 export const definicionText = `<p style="margin:0 0 14px;">La crisis epiléptica es una descarga neuronal excesiva y sincrónica que produce signos o síntomas transitorios, motores, sensitivos, autonómicos o cognitivos. El estado epiléptico es la emergencia neurológica en la que esa crisis se prolonga (5 minutos o más en su forma convulsiva) o se repite sin recuperación completa de la consciencia entre episodios, un punto operacional a partir del cual es poco probable que ceda espontáneamente y debe iniciarse tratamiento sin demora. La epilepsia, en cambio, es una enfermedad crónica definida por la tendencia persistente a generar crisis no provocadas (al menos dos separadas por más de 24 horas, o una crisis con alto riesgo de recurrencia, o un síndrome epiléptico reconocido), distinta de un episodio agudo aislado. Las tres entidades comparten un marco de clasificación común (ILAE) y una premisa clínica central: la semiología del evento (cómo empieza, cómo evoluciona y qué queda después) es la herramienta diagnóstica más valiosa, muchas veces más que cualquier estudio complementario.</p>
-<p style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Epidemiología.</strong> La epilepsia afecta a cerca de 50 millones de personas en el mundo (prevalencia 0.5-1%), una de las enfermedades neurológicas crónicas más frecuentes. El estado epiléptico tiene una incidencia de 10-40 casos por 100,000 habitantes al año, con distribución bimodal por edad (pico en la infancia y otro en el adulto mayor) y una mortalidad global de 10-20%, mayor en el estado refractario y en causas estructurales agudas que en la subdosificación de un fármaco antiepiléptico en un paciente ya epiléptico. Tras una primera crisis no provocada, el riesgo de recurrencia a 2 años es de 40-50% en conjunto, variable según los factores de riesgo presentes.</p>
+<p style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Epidemiología.</strong> La epilepsia afecta a cerca de 50 millones de personas en el mundo (prevalencia 0.5-1%), una de las enfermedades neurológicas crónicas más frecuentes. El estado epiléptico tiene una incidencia de 10-40 casos por 100,000 habitantes al año, con distribución bimodal por edad (pico en la infancia y otro en el adulto mayor) y una mortalidad global de 10-20%, mayor en el estado refractario y en causas estructurales agudas que en la subdosificación de un fármaco antiepiléptico en un paciente ya epiléptico. Tras una primera crisis no provocada, el riesgo de recurrencia en los 2 primeros años es del 21 al 45%, variable según los factores de riesgo presentes.</p>
 <p style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Etiología y clasificación.</strong> El marco de la ILAE clasifica en tres niveles jerárquicos: el tipo de crisis (focal, generalizada, o de inicio desconocido), el tipo de epilepsia (focal, generalizada, combinada, o desconocida), y el síndrome epiléptico específico cuando es reconocible. En cada nivel se busca la etiología, en 6 categorías: estructural, genética, infecciosa, metabólica, inmune, o desconocida, con frecuencia superpuestas en un mismo paciente. El estado epiléptico, por su parte, se clasifica operacionalmente por el tiempo transcurrido (T1 y T2) y por la respuesta al tratamiento escalonado (refractario, superrefractario).</p>
 <div style="margin:0 0 14px;"><strong style="color:var(--accent-fg);">Factores de riesgo.</strong>
   <p style="margin:6px 0 4px;color:var(--ink-dim);font-size:13.5px;">Modificables:</p>
@@ -52,7 +52,9 @@ export const bibliografia = [
   'Kwan P, Arzimanoglou A, Berg AT, et al. Definition of drug resistant epilepsy: consensus proposal by the ad hoc Task Force of the ILAE Commission on Therapeutic Strategies. Epilepsia. 2010;51(6):1069-1077.',
   'LaFrance WC Jr, Baker GA, Duncan R, Goldstein LH, Reuber M. Minimum requirements for the diagnosis of psychogenic nonepileptic seizures: a staged approach, a report from the International League Against Epilepsy Nonepileptic Seizures Task Force. Epilepsia. 2013;54(11):2005-2018.',
   'Engel J Jr. Approaches to refractory epilepsy. Ann Indian Acad Neurol. 2014;17(Suppl 1):S12-S17.',
-  'Silbergleit R, Durkalski V, Lowenstein D, et al. Intramuscular versus intravenous therapy for prehospital status epilepticus (RAMPART). N Engl J Med. 2012;366(7):591-600.'
+  'Silbergleit R, Durkalski V, Lowenstein D, et al. Intramuscular versus intravenous therapy for prehospital status epilepticus (RAMPART). N Engl J Med. 2012;366(7):591-600.',
+  'Berg AT, Shinnar S. The risk of seizure recurrence following a first unprovoked seizure: a quantitative review. Neurology. 1991;41(7):965-972.',
+  'Kim LG, Johnson TL, Marson AG, Chadwick DW; MRC MESS Study Group. Prediction of risk of seizure recurrence after a single seizure and early epilepsy: further results from the MESS trial. Lancet Neurol. 2006;5(4):317-322.'
 ];
 
 // Reproduce el marcado de .modal-figure (mismo helper que ya usan sepsis/enfermedad-cerebrovascular)
@@ -236,8 +238,8 @@ export const content = {
       color: '#966b35',
       definicion: 'Primer episodio de crisis epiléptica sin un factor precipitante agudo identificable, a diferencia de la crisis provocada o sintomática aguda, secundaria a un insulto agudo como hipoglucemia, abstinencia o trauma reciente.',
       fisiopatologia: 'Refleja la presencia de un umbral epileptogénico anormal, ya sea por una lesión estructural preexistente, una canalopatía o predisposición genética, o un proceso subyacente aún no identificado; una sola crisis no provocada no equivale automáticamente al diagnóstico de epilepsia.',
-      epidemiologia: 'El riesgo de recurrencia a 2 años tras una primera crisis no provocada es de aproximadamente 40-50% en conjunto, pero varía ampliamente según los factores de riesgo presentes.',
-      factores_riesgo: ['Anomalía epileptiforme en el EEG', 'Lesión estructural relevante en la neuroimagen', 'Examen neurológico anormal', 'Crisis de inicio nocturno', 'Antecedente familiar de epilepsia'],
+      epidemiologia: 'El riesgo de recurrencia tras una primera crisis no provocada es máximo en los 2 primeros años (21 al 45%), sobre todo en el primero, y varía según los factores de riesgo presentes.',
+      factores_riesgo: ['Daño cerebral previo (ictus, traumatismo, infección del sistema nervioso central)', 'Anomalía epileptiforme en el EEG', 'Lesión estructural relevante en la neuroimagen', 'Crisis durante el sueño'],
       clinica: 'Evento único, con semiología variable según el foco de origen; el interrogatorio del testigo es fundamental para reconstruir el inicio (focal frente a generalizado) y el estado postictal.',
       criterios_dx: 'Diagnóstico clínico basado en la semiología del evento, con estudio complementario dirigido a identificar una causa estructural o electroencefalográfica que modifique el riesgo de recurrencia.',
       laboratorio: 'Panel metabólico completo para excluir causa provocada (glucosa, electrolitos, función renal/hepática, tóxicos).',
@@ -245,15 +247,15 @@ export const content = {
       complementarios: 'EEG, idealmente dentro de las primeras 24-48 horas (aumenta el rendimiento diagnóstico), para buscar actividad epileptiforme que eleve el riesgo de recurrencia.',
       dx_diferencial: 'Síncope convulsivo, crisis psicógena no epiléptica, migraña con aura, amnesia global transitoria, trastorno del movimiento paroxístico no epiléptico.',
       tx_medico: 'Educación sobre factores precipitantes a evitar (privación de sueño, alcohol, fotoestimulación si aplica) y sobre seguridad (restricciones de conducción según la normativa local, precauciones al nadar o bañarse).',
-      tx_farmacologico: 'No se recomienda iniciar un FAE de rutina tras una primera crisis no provocada de bajo riesgo, ya que el tratamiento inmediato reduce el riesgo de recurrencia a corto plazo pero no mejora el pronóstico a largo plazo (remisión a 3 años); sí se considera iniciar un FAE si hay factores de alto riesgo de recurrencia (EEG epileptiforme, lesión estructural, examen anormal), discutido con el paciente sopesando riesgos y beneficios.',
+      tx_farmacologico: 'No se recomienda iniciar un FAE de rutina tras una primera crisis no provocada de bajo riesgo, ya que el tratamiento inmediato reduce el riesgo de recurrencia a corto plazo pero no mejora el pronóstico a largo plazo (remisión a 3 años); sí se considera iniciar un FAE si hay factores de alto riesgo de recurrencia (daño cerebral previo, EEG epileptiforme, lesión estructural en la imagen, crisis nocturna), discutido con el paciente sopesando riesgos y beneficios.',
       tx_intervencionista: 'No aplica en este punto.',
       criterios_uci: 'No aplica salvo complicación asociada (estado epiléptico, causa estructural que requiera manejo neurocrítico).',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'No suele requerir hospitalización salvo por la causa subyacente o si no hay recuperación completa del estado basal.',
       seguimiento_ambulatorio: 'Seguimiento en clínica de neurología o epilepsia, EEG y/o RM diferidos si no se realizaron de forma aguda, reevaluación del riesgo de recurrencia.',
-      pronostico: 'La mayoría de los pacientes de bajo riesgo no vuelve a presentar crisis; la presencia de factores de alto riesgo aumenta la probabilidad de recurrencia hasta 65-70% a 2 años.',
-      algoritmo: ['Primera crisis → descartar causa provocada aguda (metabólica, tóxica, estructural aguda)', 'EEG dentro de 24-48 horas si es posible', 'RM cerebral con protocolo de epilepsia', 'Estratificar el riesgo de recurrencia según EEG, imagen y examen', 'Bajo riesgo → observación, educación, sin FAE de rutina', 'Alto riesgo → discutir el inicio de FAE de forma individualizada']
+      pronostico: 'La mayoría de los pacientes de bajo riesgo no vuelve a presentar crisis; en un metaanálisis, el riesgo de recurrencia fue desde el 24% hasta el 65% según la causa de la crisis y el EEG.',
+      algoritmo: ['Primera crisis → descartar causa provocada aguda (metabólica, tóxica, estructural aguda)', 'EEG dentro de 24-48 horas si es posible', 'RM cerebral con protocolo de epilepsia', 'Estratificar el riesgo de recurrencia según el daño cerebral previo, el EEG, la imagen y si la crisis fue nocturna', 'Bajo riesgo → observación, educación, sin FAE de rutina', 'Alto riesgo → discutir el inicio de FAE de forma individualizada']
     },
     {
       nombre: 'Crisis focales',
@@ -415,7 +417,9 @@ export const compCites = {
   'Estado epiléptico convulsivo': { criterios_dx: [3], tx_farmacologico: [1, 8, 14], laboratorio: [3] },
   'Estado epiléptico no convulsivo': { criterios_dx: [10], laboratorio: [10], tx_farmacologico: [10] },
   'Estado epiléptico refractario y superrefractario': { definicion: [2], criterios_dx: [2], laboratorio: [2], tx_farmacologico: [2] },
-  'Primera crisis epiléptica no provocada': { epidemiologia: [7], tx_farmacologico: [7], criterios_dx: [7], laboratorio: [7] },
+  // Krumholz 2015 (AAN/AES), texto completo: 21-45 % en los 2 primeros años; factores: daño cerebral previo, EEG, imagen y crisis
+  // nocturna. No nombra el examen neurológico, y el antecedente familiar no se asoció de forma constante. Berg 1991: 24 a 65 %.
+  'Primera crisis epiléptica no provocada': { epidemiologia: [7], pronostico: [15], tx_farmacologico: [7], criterios_dx: [7], laboratorio: [7] },
   'Crisis focales': { definicion: [4], criterios_dx: [4], laboratorio: [4], tx_farmacologico: [4] },
   'Crisis generalizadas': { definicion: [4], criterios_dx: [4], laboratorio: [4], tx_farmacologico: [4] },
   'Crisis psicógenas no epilépticas (pseudocrisis)': { criterios_dx: [12], laboratorio: [12], tx_farmacologico: [12] },

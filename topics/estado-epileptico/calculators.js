@@ -27,22 +27,23 @@ export const calculators = [
   },
   {
     key: 'recurrencia1cx', title: 'Riesgo de recurrencia tras 1ª crisis', accent: '#966b35',
-    subtitle: 'Ayuda clínica basada en los factores de riesgo del panel AAN/AES 2015 (no es un score numérico validado)',
+    subtitle: 'Orientación según los factores de la guía AAN/AES 2015 y los grupos del estudio MESS (no es un score validado)',
     incompleteMsg: 'Marca los factores presentes (puede dejar todos sin marcar).',
     fields: [
+      { name: 'dano', id: 'ee-rec-dano', type: 'checkbox', label: 'Daño cerebral previo (ictus, traumatismo, infección del sistema nervioso central)' },
       { name: 'eeg', id: 'ee-rec-eeg', type: 'checkbox', label: 'Anomalía epileptiforme en el EEG' },
       { name: 'lesion', id: 'ee-rec-lesion', type: 'checkbox', label: 'Lesión estructural relevante en la neuroimagen' },
-      { name: 'examen', id: 'ee-rec-examen', type: 'checkbox', label: 'Examen neurológico anormal' },
-      { name: 'nocturna', id: 'ee-rec-nocturna', type: 'checkbox', label: 'Crisis de inicio nocturno' },
-      { type: 'note', text: 'Herramienta cualitativa: agrupa los factores de riesgo descritos por la guía AAN/AES 2015 para orientar la discusión sobre iniciar o no un FAE, no reemplaza el juicio clínico.' }
+      { name: 'examen', id: 'ee-rec-examen', type: 'checkbox', label: 'Trastorno neurológico o examen anormal' },
+      { name: 'nocturna', id: 'ee-rec-nocturna', type: 'checkbox', label: 'Crisis durante el sueño' },
+      { type: 'note', text: 'El daño cerebral previo, el EEG, la imagen y la crisis nocturna son los factores de la guía AAN/AES 2015. El trastorno neurológico viene del estudio MESS (2006). El daño previo, la lesión en la imagen y el trastorno neurológico cuentan como uno solo, porque suelen reflejar la misma causa. No existe una fórmula validada para sumar factores: el resultado orienta la conversación sobre iniciar o no un FAE.' }
     ],
     compute(v) {
-      const factores = ['eeg', 'lesion', 'examen', 'nocturna'].filter(f => v[f]).length;
-      const riesgo = factores === 0 ? 'bajo (aproximadamente 25-30% a 2 años)' : factores === 1 ? 'moderado (aproximadamente 40-50% a 2 años)' : 'alto (60% o más a 2 años)';
+      const factores = [v.dano || v.lesion || v.examen, v.eeg, v.nocturna].filter(Boolean).length;
+      const riesgo = factores === 0 ? 'bajo' : factores === 1 ? 'intermedio' : 'alto';
       return { factores, riesgo };
     },
-    format: r => `<strong>${r.factores} factor(es) de riesgo presentes</strong>: riesgo de recurrencia a 2 años ${r.riesgo}. Con riesgo alto, discutir de forma individualizada el inicio de un FAE.`,
-    fragment: r => `${r.factores} factor(es), riesgo ${r.riesgo.split(' ')[0]}`
+    format: r => `<strong>Riesgo de recurrencia ${r.riesgo}</strong> (grupos de factores presentes: ${r.factores} de 3). Con riesgo intermedio o alto, discutir de forma individualizada el inicio de un FAE.<br><span style="opacity:.8;">Referencia publicada, no un cálculo para este paciente: 21 al 45% de recurrencia en los 2 primeros años (AAN/AES 2015); del 24 al 65% según la causa y el EEG (Berg y Shinnar, 1991).</span>`,
+    fragment: r => `riesgo ${r.riesgo} (${r.factores} de 3 grupos de factores)`
   }
 ];
 

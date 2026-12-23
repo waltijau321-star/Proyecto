@@ -43,7 +43,7 @@ const DRUGS = {
   },
   vasopresina: {
     label: 'Vasopresina', unit: 'U/min', weightBased: false, perMin: true, weightInfoOnly: true,
-    doseRange: '0.01-0.07 U/min (dosis FIJA, no se ajusta por peso)', amountUnit: 'U',
+    doseRange: '0.03 U/min (dosis FIJA, sin pasar de 0.04; no se ajusta por peso)', amountUnit: 'U',
     dilutions: [{ label: '100 U en 100 mL (1 U/mL)', amount: 100, ml: 100 }]
   },
   midazolam: {
