@@ -151,7 +151,7 @@ export const temarioBlocks = [
       { name: 'Hepatología', items: [
         { label: 'Hepatitis virales', topicId: 'hepatitis-virales' },
         { label: 'Enfermedad hepática por alcohol y MASLD', topicId: 'hepatopatia-alcohol-masld' },
-        'Hepatitis tóxica y lesión hepática inducida por fármacos (DILI)',
+        { label: 'Hepatitis tóxica y lesión hepática inducida por fármacos (DILI)', topicId: 'hepatotoxicidad-farmacos' },
         { label: 'Cirrosis y sus complicaciones (ascitis, PBE, encefalopatía, síndrome hepatorrenal, hemorragia variceal)', topicId: 'cirrosis-hepatica' },
         'Tumores hepáticos y carcinoma hepatocelular',
         'Enfermedades hepáticas por depósito (hemocromatosis, enfermedad de Wilson) y amiloidosis',

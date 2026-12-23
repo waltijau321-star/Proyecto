@@ -21,6 +21,17 @@ export const registry = [
     ])
   },
   {
+    id: 'hepatotoxicidad-farmacos',
+    titulo: 'Daño hepático por fármacos (DILI)',
+    accent: '#8a4a2e',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./hepatotoxicidad-farmacos/content.js'),
+      import('./hepatotoxicidad-farmacos/calculators.js'),
+      import('./hepatotoxicidad-farmacos/study.js')
+    ])
+  },
+  {
     id: 'hepatopatia-alcohol-masld',
     titulo: 'Hepatopatía por alcohol y MASLD',
     accent: '#7a5c2e',
