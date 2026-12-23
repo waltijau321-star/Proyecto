@@ -37,6 +37,12 @@ export const definicionText = 'La exploración de las extremidades integra 3 sis
 // a un tema de técnica de exploración física (mismo criterio ya usado en historia-clinica/).
 export const diagnosticoIntro = '';
 
+// Definición, comprobada en las fuentes el 22 dic 2026, capítulos completos, una por cada examen. Vilella 2023 (10): "observation, palpation, and manipulation"
+// y rango de movimiento. Goyal 2025 (11): "Unilateral edema usually suggests a localized cause, such as DVT"; el bilateral, "systemic conditions".
+// Zemaitis 2026 (12): "Loss of palpable pulses", índice tobillo-brazo y signos de isquemia.
+// Sin cubrir: que ninguno de los tres exámenes sustituya a los otros.
+export const definicionCite = [10, 11, 12];
+
 export const bibliografia = [
   "Bickley LS, Szilagyi PG, Hoffman RM. Bates' Guide to Physical Examination and History Taking. 13th ed. Philadelphia: Wolters Kluwer; 2021.",
   'Argente HA, Álvarez ME. Semiología Médica: Fisiopatología, Semiotecnia y Propedéutica. 2nd ed. Buenos Aires: Editorial Médica Panamericana; 2013.',
@@ -46,7 +52,10 @@ export const bibliografia = [
   'Wells PS, Anderson DR, Rodger M, et al. Value of assessment of pretest probability of deep-vein thrombosis in clinical management. Lancet. 1997;350(9094):1795-1798.',
   'McGee S, Boyko EJ. Physical examination and chronic lower-extremity ischemia: a critical review. Arch Intern Med. 1998;158(12):1357-1364.',
   'Kahn SR. The clinical diagnosis of deep venous thrombosis: integrating incidence, risk factors, and symptoms and signs. Arch Intern Med. 1998;158(21):2315-2323.',
-  'Eberhardt RT, Raffetto JD. Chronic venous insufficiency. Circulation. 2014;130(4):333-346.'
+  'Eberhardt RT, Raffetto JD. Chronic venous insufficiency. Circulation. 2014;130(4):333-346.',
+  'Vilella RC, Reddivari AKR. Musculoskeletal Examination. StatPearls. Treasure Island (FL): StatPearls Publishing; 2023.',
+  'Goyal A, Singh B, Singh B, Afzal M. Peripheral Edema. StatPearls. Treasure Island (FL): StatPearls Publishing; 2025.',
+  'Zemaitis MR, Boll JM, Kato M, Golla MSG. Peripheral Arterial Disease. StatPearls. Treasure Island (FL): StatPearls Publishing; 2026.'
 ];
 
 // Reetiqueta los 4 campos genéricos del motor para que encajen con contenido semiológico
