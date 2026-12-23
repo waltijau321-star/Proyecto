@@ -21,6 +21,17 @@ export const registry = [
     ])
   },
   {
+    id: 'hemorragia-digestiva',
+    titulo: 'Hemorragia digestiva alta y baja',
+    accent: '#9a3b2f',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./hemorragia-digestiva/content.js'),
+      import('./hemorragia-digestiva/calculators.js'),
+      import('./hemorragia-digestiva/study.js')
+    ])
+  },
+  {
     id: 'sepsis', titulo: 'Sepsis / Choque séptico', accent: '#8c3a34', preguntas: 36,
     load: () => Promise.all([
       import('./sepsis/content.js'),

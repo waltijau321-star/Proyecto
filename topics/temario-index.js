@@ -146,7 +146,7 @@ export const temarioBlocks = [
     title: 'V. Gastroenterología y Hepatología',
     intro: 'Enfermedades del tubo digestivo, hígado y vía biliar, con énfasis en las complicaciones agudas que definen el ingreso hospitalario.',
     clusters: [
-      { name: 'Tubo digestivo alto y bajo', items: ['ERGE y trastornos esofágicos', 'Enfermedad ácido-péptica y H. pylori', 'Enfermedad inflamatoria intestinal y síndrome de intestino irritable', 'Hemorragia digestiva alta y baja', 'Enfermedad diverticular del colon', 'Enfermedad vascular del intestino (isquemia mesentérica)', 'Neoplasias del esófago, estómago y colon-recto', 'Síndrome diarreico crónico y malabsorción intestinal', 'Constipación', 'Disfagia'] },
+      { name: 'Tubo digestivo alto y bajo', items: ['ERGE y trastornos esofágicos', 'Enfermedad ácido-péptica y H. pylori', 'Enfermedad inflamatoria intestinal y síndrome de intestino irritable', { label: 'Hemorragia digestiva alta y baja', topicId: 'hemorragia-digestiva' }, 'Enfermedad diverticular del colon', 'Enfermedad vascular del intestino (isquemia mesentérica)', 'Neoplasias del esófago, estómago y colon-recto', 'Síndrome diarreico crónico y malabsorción intestinal', 'Constipación', 'Disfagia'] },
       { name: 'Páncreas y vía biliar', items: ['Pancreatitis aguda y crónica', 'Colestasis y enfermedades de la vía biliar', 'Neoplasias del páncreas y vía biliar'] },
       { name: 'Hepatología', items: [
         'Hepatitis virales',

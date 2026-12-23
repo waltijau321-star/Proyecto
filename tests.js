@@ -5655,7 +5655,10 @@ async function run() {
   // histoplasmosis y coccidioidomicosis de la guía de oportunistas del VIH. La actualización IDSA 2025 de histoplasmosis
   // quedó fuera por su cláusula contra el software.
   // 22/12/2026: +3 por la ficha de la miocardiopatía no dilatada del ventrículo izquierdo (ESC 2023, Arbelo), a cero huecos.
-  const ATRIB_TOTAL_MINIMO = 3248;
+  // 22/12/2026: +27 al nacer `hemorragia-digestiva`, a cero huecos: 12 fichas citadas contra las guías ACG de la hemorragia
+  // alta (Laine 2021) y la baja (Sengupta 2023), la ACG-CAG de antitrombóticos (Abraham 2022), el consenso internacional
+  // de Barkun 2019, la guía AASLD de hipertensión portal (Kaplan 2024) y la ACG de H. pylori (Chey 2024).
+  const ATRIB_TOTAL_MINIMO = 3275;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -5905,7 +5908,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['citomegalovirus-toxoplasmosis', 'micosis-endemicas-oportunistas', 'infecciones-neutropenico-trasplantado', 'infecciones-osteoarticulares', 'infecciones-tracto-urinario', 'lepra', 'parasitosis-intestinales-tisulares', 'zoonosis-bacterianas-clasicas', 'enfermedades-transmitidas-vectores', 'candidosis', 'infecciones-piel-tejidos-blandos', 'infecciones-transmision-sexual', 'miopatias-inflamatorias', 'fibromialgia-partes-blandas', 'espondiloartritis', 'artritis-reumatoide', 'lumbalgia-hernia-canal-estrecho', 'osteoartritis-artritis-septica', 'fiebre-origen-desconocido', 'esclerosis-sistemica', 'antifosfolipido-sjogren', 'vasculitis-sistemicas', 'cardiopatias-congenitas-adulto', 'gota-cristales', 'valoracion-geriatrica-integral', 'caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['hemorragia-digestiva', 'citomegalovirus-toxoplasmosis', 'micosis-endemicas-oportunistas', 'infecciones-neutropenico-trasplantado', 'infecciones-osteoarticulares', 'infecciones-tracto-urinario', 'lepra', 'parasitosis-intestinales-tisulares', 'zoonosis-bacterianas-clasicas', 'enfermedades-transmitidas-vectores', 'candidosis', 'infecciones-piel-tejidos-blandos', 'infecciones-transmision-sexual', 'miopatias-inflamatorias', 'fibromialgia-partes-blandas', 'espondiloartritis', 'artritis-reumatoide', 'lumbalgia-hernia-canal-estrecho', 'osteoartritis-artritis-septica', 'fiebre-origen-desconocido', 'esclerosis-sistemica', 'antifosfolipido-sjogren', 'vasculitis-sistemicas', 'cardiopatias-congenitas-adulto', 'gota-cristales', 'valoracion-geriatrica-integral', 'caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',
