@@ -322,9 +322,9 @@ function buildSeguimiento() {
     <h3 class="study-subhead study-subhead--tight">${(TOPIC.modalLabels && TOPIC.modalLabels.monitorizacionTitulo) || 'Monitorización diaria intrahospitalaria'}</h3>
     <div class="grid" style="margin-bottom:30px;">${(S.parametros || []).map(p => `<div class="card"><p>${p}</p></div>`).join('')}</div>
     ${rejilla([
-      tarjeta((TOPIC.modalLabels && TOPIC.modalLabels.criterios_uci) || 'Criterios de UCI', S.criterios_uci_general),
-      tarjeta((TOPIC.modalLabels && TOPIC.modalLabels.criterios_tips) || 'Criterios de intervención', S.criterios_tips_general),
-      tarjeta((TOPIC.modalLabels && TOPIC.modalLabels.criterios_trasplante) || 'Referencia a trasplante', S.criterios_trasplante_general),
+      tarjeta((TOPIC.modalLabels && TOPIC.modalLabels.criterios_uci) || 'Criterios de UCI', esNoAplica(S.criterios_uci_general) ? null : S.criterios_uci_general),
+      tarjeta((TOPIC.modalLabels && TOPIC.modalLabels.criterios_tips) || 'Criterios de intervención', esNoAplica(S.criterios_tips_general) ? null : S.criterios_tips_general),
+      tarjeta((TOPIC.modalLabels && TOPIC.modalLabels.criterios_trasplante) || 'Referencia a trasplante', esNoAplica(S.criterios_trasplante_general) ? null : S.criterios_trasplante_general),
       tarjeta((TOPIC.modalLabels && TOPIC.modalLabels.prevencion) || 'Prevención', S.prevencion)
     ])}
     ${ambulatorioHTML(D.seguimiento_ambulatorio_general)}
@@ -392,8 +392,16 @@ function blockHTML(...parts) { return parts.join(''); }
 function joinBlocks(blocks) {
   return blocks.filter(b => b && b.trim()).join('<hr class="modal-divider">');
 }
+// Un campo que solo dice "No aplica" no informa de nada y se pintaba con su título: 1 700 campos
+// en toda la app. Se ocultan SOLO las fórmulas vacías; si la frase explica algo ("No aplica en la
+// fase aguda; ver...", "No aplica salvo estado epiléptico") se sigue pintando.
+const FORMULA_VACIA = /^no aplica( de forma (directa|específica|habitual))?( (a|en) (este|esta) (tema|complicación|episodio|entidad|enfoque|manifestación))?( en sí)?\s*\.?$/i;
+export function esNoAplica(v) { return typeof v === 'string' && FORMULA_VACIA.test(v.trim()); }
+export function fichaSinVacios(c) {
+  return Object.fromEntries(Object.entries(c).filter(([, v]) => !esNoAplica(v)));
+}
 function openModal(i) {
-  const c = D.complicaciones[i];
+  const c = fichaSinVacios(D.complicaciones[i]);
   // c.modalLabels permite que UN ítem puntual reetiquete un campo genérico para su propio caso
   // (además del reetiquetado global de TOPIC.modalLabels), sin que el resto de ítems del mismo
   // tema se vean afectados — necesario cuando un tema mezcla ítems de naturaleza distinta bajo

@@ -1082,6 +1082,23 @@ async function run() {
     assert(!fallosGrupos.length, fallosGrupos.join('; '));
   });
 
+  /* ---------------- Campos "No aplica" de la ficha (engine/study-view.js) ---------------- */
+  const { esNoAplica, fichaSinVacios } = await import('./engine/study-view.js');
+  test('ficha: un campo que solo dice "No aplica" no se pinta', () => {
+    ['No aplica', 'No aplica.', ' no aplica ', 'No aplica de forma directa.', 'No aplica a este tema.',
+      'No aplica de forma directa a esta complicación en sí.'].forEach(v => assert(esNoAplica(v), `"${v}" se debe ocultar`));
+  });
+  test('ficha: un "No aplica" que explica algo se sigue pintando', () => {
+    ['No aplica en la fase aguda.', 'No aplica salvo estado epiléptico asociado.', 'No aplica: es prevención. Ver la figura 3.',
+      'No aplica de forma directa; la biopsia es diagnóstica, no terapéutica.', '', undefined, null, ['No aplica']]
+      .forEach(v => assert(!esNoAplica(v), `"${v}" no se debe ocultar`));
+  });
+  test('ficha: quitar los vacíos no modifica la ficha original', () => {
+    const c = { nombre: 'X', imagen: 'No aplica', clinica: 'Dolor', algoritmo: ['a'] };
+    assertEqual(Object.keys(fichaSinVacios(c)).join(), 'nombre,clinica,algoritmo');
+    assertEqual(c.imagen, 'No aplica');
+  });
+
   /* ---------------- Lugar de la cita de la definición (engine/study-view.js) ---------------- */
   const { citaTrasPrimerParrafo } = await import('./engine/study-view.js');
   test('cita de la definición: en un texto de varios párrafos cierra el primero, no el último', () => {
