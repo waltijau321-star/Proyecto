@@ -149,7 +149,7 @@ export const temarioBlocks = [
       { name: 'Tubo digestivo alto y bajo', items: ['ERGE y trastornos esofágicos', 'Enfermedad ácido-péptica y H. pylori', 'Enfermedad inflamatoria intestinal y síndrome de intestino irritable', { label: 'Hemorragia digestiva alta y baja', topicId: 'hemorragia-digestiva' }, 'Enfermedad diverticular del colon', 'Enfermedad vascular del intestino (isquemia mesentérica)', 'Neoplasias del esófago, estómago y colon-recto', 'Síndrome diarreico crónico y malabsorción intestinal', 'Constipación', 'Disfagia'] },
       { name: 'Páncreas y vía biliar', items: ['Pancreatitis aguda y crónica', 'Colestasis y enfermedades de la vía biliar', 'Neoplasias del páncreas y vía biliar'] },
       { name: 'Hepatología', items: [
-        'Hepatitis virales',
+        { label: 'Hepatitis virales', topicId: 'hepatitis-virales' },
         'Enfermedad hepática por alcohol y MASLD',
         'Hepatitis tóxica y lesión hepática inducida por fármacos (DILI)',
         { label: 'Cirrosis y sus complicaciones (ascitis, PBE, encefalopatía, síndrome hepatorrenal, hemorragia variceal)', topicId: 'cirrosis-hepatica' },

@@ -21,6 +21,17 @@ export const registry = [
     ])
   },
   {
+    id: 'hepatitis-virales',
+    titulo: 'Hepatitis virales',
+    accent: '#8a6420',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./hepatitis-virales/content.js'),
+      import('./hepatitis-virales/calculators.js'),
+      import('./hepatitis-virales/study.js')
+    ])
+  },
+  {
     id: 'hemorragia-digestiva',
     titulo: 'Hemorragia digestiva alta y baja',
     accent: '#9a3b2f',
