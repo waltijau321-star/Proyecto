@@ -169,7 +169,7 @@ export const calculators = [
       } else {
         s += ` Insulina regular intravenosa: bolo de <strong>${r.bolo.toFixed(1)} U</strong> seguido de <strong>${r.infusionConBolo.toFixed(1)} U/h</strong>, o bien <strong>${r.infusionSinBolo.toFixed(1)} U/h</strong> sin bolo (equivalentes).`;
       }
-      s += ` Objetivo a la hora: glucosa de ${Math.max(0, r.objetivoMin).toFixed(0)} a ${Math.max(0, r.objetivoMax).toFixed(0)} mg/dL (descenso de 50 a 75 mg/dL/h); si no baja al menos un 10%, dar un bolo de rescate de ${r.infusionSinBolo.toFixed(1)} U (0.14 U/kg) y continuar.`;
+      s += ` Objetivo a la hora: glucosa de ${Math.max(0, r.objetivoMin).toFixed(0)} a ${Math.max(0, r.objetivoMax).toFixed(0)} mg/dL (descenso de 50 a 75 mg/dL/h)${r.ehh ? '; si no baja, revisar primero la reposición de volumen y la infusión' : `; si no baja al menos un 10%, dar un bolo de rescate de ${r.infusionSinBolo.toFixed(1)} U (0.14 U/kg) y continuar`}.`;
       if (r.yaBajo) s += ` <strong>La glucosa ya esta en el umbral de dextrosa (${r.umbral} mg/dL) o por debajo:</strong> añadir suero glucosado desde el inicio y ${r.ehh ? 'mantener' : 'reducir'} la infusión ${r.ehh ? 'en' : 'a'} 0.05 U/kg/h.${r.ehh ? '' : ' Con glucemia normal y cetoacidosis, sospechar una cetoacidosis euglucémica por inhibidor de SGLT2.'}`;
       else s += ` Al llegar a ${r.umbral} mg/dL, añadir dextrosa al 5 o al 10% y ${r.ehh ? 'mantener la infusión en' : 'bajar la infusión a'} 0.05 U/kg/h; no suspender la insulina hasta que la crisis esté resuelta.`;
       return s;

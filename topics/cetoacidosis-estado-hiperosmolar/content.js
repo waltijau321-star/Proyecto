@@ -121,11 +121,11 @@ const protocoloHtml = `
     <div style="flex:1;min-width:270px;border:1px solid #3f6b52;border-radius:8px;padding:7px 10px;background:#3f6b5210;">
       <div style="font-weight:700;color:#3f6b52;margin-bottom:3px;">3. INSULINA</div>
       <ul style="margin:0;padding-left:15px;line-height:1.55;color:var(--ink-dim);">
-        <li><strong>Insulina regular intravenosa:</strong> bolo de 0.1 U/kg seguido de 0.1 U/kg/h, o bien <strong>sin bolo</strong> a 0.14 U/kg/h (equivalentes).</li>
-        <li><strong>Objetivo:</strong> bajar la glucosa 50 a 75 mg/dL/h. Si no cae al menos un 10% en la primera hora, dar un bolo de 0.14 U/kg y seguir.</li>
+        <li><strong>Insulina regular intravenosa en la CAD:</strong> bolo de 0.1 U/kg seguido de 0.1 U/kg/h, o bien <strong>sin bolo</strong> a 0.14 U/kg/h (equivalentes).</li>
+        <li><strong>Objetivo:</strong> bajar la glucosa 50 a 75 mg/dL/h. En la CAD y en el cuadro mixto, si no cae al menos un 10% en la primera hora, dar un bolo de 0.14 U/kg y seguir.</li>
         <li>Al añadir la dextrosa, <strong>reducir a 0.05 U/kg/h</strong> y mantener la glucosa en 150 a 200 (CAD) o 200 a 250 (EHH).</li>
         <li><strong>No suspender la insulina al normalizar la glucosa:</strong> se mantiene con dextrosa hasta resolver la cetosis.</li>
-        <li>En el EHH, iniciar la insulina <strong>después</strong> de la reposición inicial de volumen y a dosis más baja.</li>
+        <li>En el EHH, iniciar la insulina <strong>después</strong> de la reposición inicial de volumen y sin bolo: <strong>0.05 U/kg/h</strong> si es puro, 0.1 U/kg/h si es mixto con CAD.</li>
       </ul>
     </div>
     <div style="flex:1;min-width:270px;border:1px solid #8c3a34;border-radius:8px;padding:7px 10px;background:#8c3a3410;">
@@ -319,7 +319,7 @@ export const content = {
       complementarios: 'Revisión de la medicación para identificar el inhibidor de SGLT2 y retirarlo; en la gestante, monitorización fetal simultánea, porque la cetoacidosis en el embarazo tiene una mortalidad fetal elevada.',
       dx_diferencial: 'Cetoacidosis alcohólica y de ayuno (cetonemia más leve, contexto claro), acidosis láctica (incluida la asociada a metformina), intoxicación por salicilatos, metanol o etilenglicol, acidosis urémica y acidosis hiperclorémica. Un anión gap alto con glucosa normal en un paciente diabético obliga a medir cetonas antes de pensar en otra cosa.',
       tx_medico: 'El mismo esquema de la CAD (ver esa ficha y la Figura 3) con una diferencia esencial: como la glucemia ya es baja, la <strong>dextrosa se administra desde el inicio</strong>, junto con la insulina, para poder mantener la insulina intravenosa el tiempo necesario hasta resolver la cetosis sin provocar hipoglucemia. Suspender el inhibidor de SGLT2.',
-      tx_farmacologico: 'Suero glucosado al 5 o al 10% desde el principio más insulina regular intravenosa a 0.05 a 0.1 U/kg/h, ajustando la dextrosa (no la insulina) para mantener la glucemia entre 150 y 200 mg/dL hasta que se normalice el beta-hidroxibutirato. Reponer potasio con las mismas reglas. No reintroducir el inhibidor de SGLT2 hasta la recuperación completa y con una indicación revisada.',
+      tx_farmacologico: 'Suero glucosado al 5 o al 10% desde el principio más insulina regular intravenosa a 0.05 a 0.1 U/kg/h (el consenso de 2024 no fija una dosis específica: indica tratarla como la CAD), ajustando la dextrosa (no la insulina) para mantener la glucemia entre 150 y 200 mg/dL hasta que se normalice el beta-hidroxibutirato. Reponer potasio con las mismas reglas. No reintroducir el inhibidor de SGLT2 hasta la recuperación completa y con una indicación revisada.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'Los mismos de la CAD: acidosis grave, inestabilidad, alteración del sensorio o embarazo. La necesidad de perfusión simultánea de dextrosa e insulina con controles horarios suele justificar cuidados intermedios.',
       criterios_tips: 'No aplica.',
