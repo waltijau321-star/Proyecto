@@ -144,7 +144,7 @@ export const flashcards = [
   { front: 'Osmolalidad urinaria mayor de 100: ¿qué sigue?', back: 'El sodio urinario en muestra simultánea. 30 mmol/L o menos indica volumen arterial efectivo bajo.' },
   { front: '¿Se mide vasopresina para confirmar la secreción inadecuada?', back: 'No: la guía sugiere en contra (2D).' },
   { front: 'Corrección del sodio por la glucosa', back: 'Sumar 2.4 mmol/L por cada 100 mg/dL de glucosa por encima de 100. El clásico 1.6 se queda corto.' },
-  { front: 'Dosis inicial de salino al 3% con síntomas graves', back: '150 mL en 20 minutos, o 2 mL/kg si la composición corporal se desvía. Repetible.' },
+  { front: 'Dosis inicial de salino al 3% con síntomas graves', back: '150 mL en 20 minutos, o 2 mL/kg si la composición corporal se desvía. Se repite dos veces o hasta un ascenso de 5 mmol/L.' },
   { front: 'Objetivo de las primeras horas', back: 'Subir el sodio 5 mmol/L, no normalizarlo. Con eso se reduce el edema cerebral.' },
   { front: '¿Cuándo se recontrola el sodio tras la primera infusión?', back: 'A los 20 minutos, mientras se repite una segunda infusión de 150 mL.' },
   { front: '¿Cuándo se para el hipertónico?', back: 'Cuando mejoran los síntomas, el ascenso total llega a 10 mmol/L o el sodio alcanza 130, lo que ocurra primero.' },

@@ -221,7 +221,7 @@ export const calculators = [
       { name: 'rcpTestigo', id: 'sva-t4', type: 'checkbox', label: 'Hubo reanimación por testigos antes de llegar' },
       { name: 'descarga', id: 'sva-t5', type: 'checkbox', label: 'Se ha administrado alguna descarga' },
       { name: 'rosc', id: 'sva-t6', type: 'checkbox', label: 'Se ha recuperado la circulación en algún momento' },
-      { name: 'prolongar', id: 'sva-t7', type: 'checkbox', label: 'Hipotermia, intoxicación, embarazo, causa reversible en tratamiento o candidato a soporte extracorpóreo' },
+      { name: 'prolongar', id: 'sva-t7', type: 'checkbox', label: 'Hipotermia, intoxicación, traumatismo, embarazo, causa reversible en tratamiento o candidato a soporte extracorpóreo' },
       { name: 'etco2', id: 'sva-t8', type: 'checkbox', label: 'Se esta usando un carbónico espirado bajo como argumento para parar' },
       { type: 'note', text: 'Las reglas están diseñadas para no terminar la reanimación en alguien que todavía podría sobrevivir, de modo que se cumplen TODOS sus criterios o no se aplican.' }
     ],
@@ -268,7 +268,7 @@ export const calculators = [
         s += `<br><span style="opacity:.85;">Falta que se cumpla: ${r.faltan.join('; ')}.</span>`;
       }
       if (r.prolongar) {
-        s += '<br><strong style="color:#8c3a34;">Hay un motivo para PROLONGAR</strong> por encima de cualquier regla: hipotermia, intoxicación, embarazo, causa reversible en tratamiento o candidatura a soporte extracorpóreo.';
+        s += '<br><strong style="color:#8c3a34;">Hay un motivo para PROLONGAR</strong> por encima de cualquier regla, o la regla no está validada para este caso: hipotermia, intoxicación, traumatismo, embarazo, causa reversible en tratamiento o candidatura a soporte extracorpóreo.';
       }
       if (r.etco2) {
         s += '<br><strong style="color:#8c3a34;">El dióxido de carbono espirado NO debe usarse de forma aislada para terminar la reanimación.</strong> Es un aviso expreso de la edición de 2025. Informa de la calidad de las compresiones y del pronóstico, pero no decide por si solo.';

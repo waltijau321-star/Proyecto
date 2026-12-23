@@ -62,9 +62,9 @@ export const calculators = [
       if (r.sintomas === 'graves') {
         html += `<strong>Síntomas graves: es una urgencia.</strong> Infundir <strong>${r.dosis ? r.dosis + ' mL' : '150 mL'} de salino al 3%</strong> en 20 minutos${r.dosis ? ' (2 mL/kg)' : ''}, recontrolar el sodio a los 20 minutos mientras se repite una segunda infusión igual, y repetir ambas medidas dos veces o hasta un <strong>ascenso de 5 mmol/L</strong>. No se espera a completar el estudio etiológico.`;
       } else if (r.sintomas === 'moderados') {
-        html += '<strong>Síntomas moderados:</strong> iniciar el tratamiento específico de la causa sin demora, con una única infusión de salino al 3% si se considera necesario, y respetando desde el principio el límite de 10 mmol/L en 24 horas.';
+        html += '<strong>Síntomas moderados:</strong> iniciar el tratamiento específico de la causa sin demora, con <strong>una única infusión de 150 mL de salino al 3%</strong> en 20 minutos, buscando un ascenso de 5 mmol/L en 24 horas y respetando el límite de 10. Controlar el sodio a la hora, a las 6 y a las 12 horas.';
       } else {
-        html += '<strong>Sin síntomas atribuibles:</strong> no hay urgencia. Se trata la causa y se corrige despacio, con el límite de 10 mmol/L en 24 horas como techo.';
+        html += '<strong>Sin síntomas atribuibles:</strong> no hay urgencia. Se trata la causa y se corrige despacio, con el límite de 10 mmol/L en 24 horas como techo. <strong>Excepción:</strong> si es aguda y el sodio cayó más de 10 mmol/L, la guía sugiere una única infusión de 150 mL de salino al 3% en 20 minutos y control a las 4 horas.';
       }
       if (r.causa) html += `<div style="margin-top:10px;">${r.causa}</div>`;
       return html;

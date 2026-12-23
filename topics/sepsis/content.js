@@ -59,7 +59,7 @@ export const content = {
       { prueba: 'Lactato sérico', utilidad: 'Marcador de hipoperfusión; >2 mmol/L orienta a choque, guía la reanimación (repetir en 2-4 h).' },
       { prueba: 'Biometría hemática', utilidad: 'Leucocitosis/leucopenia, desviación a la izquierda, trombocitopenia (sugiere gravedad/CID).' },
       { prueba: 'Función renal y electrolitos', utilidad: 'Detecta lesión renal aguda y trastornos ácido-base.' },
-      { prueba: 'Hemocultivos (2 sets)', utilidad: 'Antes de antibióticos si no retrasa >45 min; identifican el patógeno y guían la desescalada.' },
+      { prueba: 'Hemocultivos (2 sets)', utilidad: 'Antes de los antibióticos, sin retrasarlos; identifican el patógeno y guían la desescalada.' },
       { prueba: 'Procalcitonina', utilidad: 'Apoya (no define) el origen bacteriano; útil para acortar la duración antibiótica.' },
       { prueba: 'Gasometría arterial', utilidad: 'Evalúa oxigenación, acidosis metabólica y brecha aniónica.' }
     ],
