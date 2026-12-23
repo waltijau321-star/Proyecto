@@ -35,7 +35,7 @@ export const calculators = [
       { name: 'lesion', id: 'ee-rec-lesion', type: 'checkbox', label: 'Lesión estructural relevante en la neuroimagen' },
       { name: 'examen', id: 'ee-rec-examen', type: 'checkbox', label: 'Trastorno neurológico o examen anormal' },
       { name: 'nocturna', id: 'ee-rec-nocturna', type: 'checkbox', label: 'Crisis durante el sueño' },
-      { type: 'note', text: 'El daño cerebral previo, el EEG, la imagen y la crisis nocturna son los factores de la guía AAN/AES 2015. El trastorno neurológico viene del estudio MESS (2006). El daño previo, la lesión en la imagen y el trastorno neurológico cuentan como uno solo, porque suelen reflejar la misma causa. No existe una fórmula validada para sumar factores: el resultado orienta la conversación sobre iniciar o no un FAE.' }
+      { type: 'note', text: 'El daño cerebral previo, el EEG, la imagen y la crisis nocturna son los factores de la guía AAN/AES 2015. El trastorno neurológico viene del estudio MESS (2006). El daño previo, la lesión en la imagen y el trastorno neurológico cuentan como uno solo, porque suelen reflejar la misma causa. Contar la crisis nocturna como un grupo más es una adaptación de esta herramienta: el estudio MESS no la incluye. No existe una fórmula validada para sumar factores: el resultado orienta la conversación sobre iniciar o no un FAE.' }
     ],
     compute(v) {
       const factores = [v.dano || v.lesion || v.examen, v.eeg, v.nocturna].filter(Boolean).length;
