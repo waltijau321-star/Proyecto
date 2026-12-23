@@ -60,7 +60,7 @@ export const calculators = [
       { name: 'grupo', id: 'ana-a2', type: 'select', label: 'Paciente', row: true, options: [
         { value: '', label: 'Elegir...' },
         { value: 'adulto', label: 'Adulto' },
-        { value: 'nino', label: 'Niño' }
+        { value: 'nino', label: 'Niño o adolescente' }
       ] },
       { name: 'dosis', id: 'ana-a3', required: false, type: 'number', step: '1', label: 'Dosis ya administradas en este episodio', placeholder: 'ej. 0' }
     ],
@@ -74,7 +74,7 @@ export const calculators = [
     },
     format(r) {
       let s = `<strong>${r.mg} mg intramuscular = ${r.mL} mL de la solución de 1 mg/mL (1:1000)</strong>, en la cara anterolateral del MUSLO.`;
-      if (r.topado) s += `<br><span style="opacity:.85;">Se aplica el máximo de ${r.techo} mg para ${r.grupo === 'adulto' ? 'el adulto' : 'el niño'}.</span>`;
+      if (r.topado) s += `<br><span style="opacity:.85;">Se aplica el máximo de ${r.techo} mg para ${r.grupo === 'adulto' ? 'el adulto' : 'el niño y el adolescente'}.</span>`;
       s += '<br>Se puede repetir cada <strong>5 a 15 minutos</strong> según la respuesta.';
       if (r.previas >= 1) {
         s += `<br><strong style="color:#8c3a34;">Esta será la dosis número ${r.previas + 1}.</strong> Necesitar más de una es el factor de riesgo de reacción bifásica de más peso (odds ratio 4.82): la guía sugiere observación prolongada.`;

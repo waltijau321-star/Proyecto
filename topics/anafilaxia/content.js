@@ -23,7 +23,8 @@ export const definicionCite = [1];
 export const bibliografia = [
   'Shaker MS, Wallace DV, Golden DBK, et al. Anaphylaxis: a 2020 practice parameter update, systematic review, and Grading of Recommendations, Assessment, Development and Evaluation (GRADE) analysis. J Allergy Clin Immunol. 2020;145(4):1082-1123. doi:10.1016/j.jaci.2020.01.017.',
   'Wigginton JG, Agarwal S, Bartos JA, et al. Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2025;152(suppl 2):S538-S577. doi:10.1161/CIR.0000000000001376.',
-  'Zuberbier T, Abdul Latiff AH, Bernstein JA, et al. The International Guideline for the Definition, Classification, Diagnosis and Management of Urticaria. Allergy. 2026;81(8):2582-2632. doi:10.1111/all.70210.'
+  'Zuberbier T, Abdul Latiff AH, Bernstein JA, et al. The International Guideline for the Definition, Classification, Diagnosis and Management of Urticaria. Allergy. 2026;81(8):2582-2632. doi:10.1111/all.70210.',
+  'Golden DBK, Wang J, Waserman S, et al. Anaphylaxis: a 2023 practice parameter update. Ann Allergy Asthma Immunol. 2024;132(2):124-176. doi:10.1016/j.anai.2023.09.015.'
 ];
 
 export const content = {
@@ -35,7 +36,7 @@ export const content = {
       descompensada: 'La guía subraya que los criterios permiten diagnosticar anafilaxia SIN compromiso hemodinámico, SIN manifestaciones cutáneas y en presentaciones leves, como un exantema con vómitos tras la exposición a un desencadenante probable. También debe diagnosticarse al paciente que llega estable y asintomático pero cuyos síntomas, ya resueltos, cumplían criterios, aunque en ese momento la adrenalina ya no este indicada. Y la hipotensión aislada tras la exposición a un alérgeno conocido para ese paciente basta por si sola.'
     },
     laboratorio: [
-      { prueba: 'Triptasa sérica', utilidad: 'Su valor predictivo positivo es alto (93%) pero el negativo es bajo (17%): una triptasa normal NO descarta la anafilaxia, sobre todo en la desencadenada por alimentos, donde se eleva con menos constancia. Se asocia a la gravedad. Nunca debe retrasar el tratamiento.' },
+      { prueba: 'Triptasa sérica', utilidad: 'Su valor predictivo positivo es alto (93%) pero el negativo es bajo (17%): una triptasa normal NO descarta la anafilaxia, sobre todo en la desencadenada por alimentos, donde se eleva con menos constancia. Se asocia a la gravedad. Conviene extraerla en las primeras 2 horas y repetirla más tarde como basal: un valor agudo que supera el basal en un 20% más 2 ng/mL apoya la activación de mastocitos aunque sea normal. Nunca debe retrasar el tratamiento.' },
       { prueba: 'Histamina, IL-6, IL-10 y receptor 1 del TNF', utilidad: 'Se correlacionan con la hipotensión y con el deterioro tardío en estudios prospectivos de urgencias, lo que apoya que la gravedad inicial esta ligada a los síntomas prolongados. Son herramientas de investigación, no de rutina.' },
       { prueba: 'Factor activador de plaquetas', utilidad: 'En un estudio fue el mediador que mejor se correlaciono con la gravedad: elevado en el 20%, 67% y 100% de las reacciones de grado 1, 2 y 3. Explica en parte por que los antihistamínicos no bastan. No se mide en la práctica.' },
       { prueba: 'Gasometría y lactato', utilidad: 'En la anafilaxia con compromiso respiratorio o choque, para valorar la oxigenación y la perfusión. Sirven para seguir la respuesta, no para diagnosticar.' },
@@ -58,7 +59,7 @@ export const content = {
     ]
   },
   clasificacion: {
-    compensada_descompensada: `La primera clasificación es la que decide el tratamiento: <strong>anafilaxia o reacción alérgica sin anafilaxia</strong>. La urticaria aislada tras un alérgeno puede responder a antihistamínicos; la anafilaxia exige adrenalina inmediata. La segunda es el <strong>curso temporal</strong>: unifásica, <strong>bifásica</strong> (recurrencia tras la mejoría completa, entre 1 y 72 horas después, aunque se ha propuesto un límite de 78) o persistente, que no responde del todo al tratamiento inicial y que <strong>no debe confundirse con la bifásica</strong>. La tercera es la <strong>gravedad</strong>, que junto a la necesidad de más de una dosis de adrenalina es el principal factor de riesgo de reacción bifásica.`,
+    compensada_descompensada: `La primera clasificación es la que decide el tratamiento: <strong>anafilaxia o reacción alérgica sin anafilaxia</strong>. La urticaria aislada tras un alérgeno puede responder a antihistamínicos; la anafilaxia exige adrenalina inmediata. La segunda es el <strong>curso temporal</strong>: unifásica, <strong>bifásica</strong> (recurrencia tras la mejoría completa, entre 1 y 48 horas después en los criterios de la actualización de 2023; la guía de 2020 admitía hasta 72 o 78) o persistente (4 horas o más), que no responde del todo al tratamiento inicial y que <strong>no debe confundirse con la bifásica</strong>. La tercera es la <strong>gravedad</strong>, que junto a la necesidad de más de una dosis de adrenalina es el principal factor de riesgo de reacción bifásica.`,
     escalas: [
       { nombre: 'Criterios clínicos de anafilaxia (calculadora disponible)', componentes: 'Criterio 1: inicio agudo con piel o mucosas MÁS compromiso respiratorio o hipotensión con disfunción de órgano. Criterio 2: dos o más de piel-mucosas, respiratorio, hipotensión o síntomas, y gastrointestinal, tras un alérgeno PROBABLE. Criterio 3: hipotensión tras un alérgeno CONOCIDO.', formula: 'Anafilaxia probable si se cumple al menos uno de los tres.', interpretacion: 'Validados de forma prospectiva en urgencias con sensibilidad del 95% y especificidad del 71%. Son una ayuda y no sustituyen el juicio clínico: la adrenalina no se limita a quien los cumple.' },
       { nombre: 'Dosis de adrenalina intramuscular (calculadora disponible)', componentes: 'Peso, edad y solución de 1 mg/mL.', formula: '0.01 mg/kg, con un máximo de 0.5 mg en el adulto y 0.3 mg en el niño, en la cara anterolateral del muslo.', interpretacion: 'Se puede repetir cada 5 a 15 minutos según la respuesta. La necesidad de más de una dosis es por sí misma un factor de riesgo de reacción bifásica.' },
@@ -107,13 +108,13 @@ export const content = {
       complementarios: 'Monitorización tras cada dosis.',
       dx_diferencial: 'No aplica.',
       tx_medico: 'Vía INTRAMUSCULAR en la cara anterolateral del MUSLO, preferida a la subcutánea y al deltoides. En voluntarios sanos alcanza su efecto máximo en unos 10 minutos y concentraciones máximas más altas que en el deltoides; en niños el muslo reduce además el riesgo de inyección intraósea inadvertida.',
-      tx_farmacologico: '0.01 mg/kg de la solución de 1 mg/mL (1:1000), con un máximo de 0.5 mg en el adulto y 0.3 mg en el niño, repetible cada 5 a 15 minutos según la respuesta. Los autoinyectores incluyen formulaciones de 0.1 mg para lactantes, y la de 0.15 mg es una alternativa razonable si no se dispone de esa.',
+      tx_farmacologico: '0.01 mg/kg de la solución de 1 mg/mL (1:1000), con un máximo de 0.5 mg en el adulto y 0.3 mg en el niño y el adolescente, repetible cada 5 a 15 minutos según la respuesta. En los autoinyectores, por debajo de 15 kg valen el de 0.1 mg o el de 0.15 mg, y varias sociedades apoyan pasar al de 0.3 mg desde los 25 kg.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'Falta de respuesta a dosis repetidas.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Registrar el número de dosis: más de una es factor de riesgo de reacción bifásica (odds ratio 4.82) y obliga a alargar la observación.',
-      seguimiento_ambulatorio: 'Prescribir autoinyector y enseñar a usarlo, incluida la sujeción de niños pequeños para evitar lesiones por la aguja.',
+      seguimiento_ambulatorio: 'Prescribir autoinyector y enseñar a usarlo, incluida la sujeción de niños pequeños para evitar lesiones por la aguja. Más de uno si necesitó varias dosis o tuvo una reacción bifásica.',
       pronostico: 'No existe contraindicación absoluta para la adrenalina en la anafilaxia, aunque en ancianos con comorbilidad, cardiopatías congénitas complejas, hipertensión pulmonar o miocardiopatía previa por adrenalina hay que sopesar sus efectos.',
       algoritmo: ['Diagnosticar o sospechar anafilaxia inminente', 'Adrenalina 0.01 mg/kg intramuscular en el muslo', 'Máximo 0.5 mg en adulto, 0.3 mg en niño', 'Repetir cada 5 a 15 min si no hay respuesta', 'Contar las dosis: más de una alarga la observación', 'No sustituirla por antihistamínicos ni corticoides']
     },
@@ -125,7 +126,7 @@ export const content = {
       epidemiologia: 'En un estudio prospectivo australiano hubo deterioro tardío durante la observación en urgencias en el 17% de las reacciones, y el 69% de los que necesitaron adrenalina por ese deterioro empezó en las primeras 4 horas. El retraso de la adrenalina o una dosis insuficiente se consideran factores de riesgo.',
       factores_riesgo: ['Retraso de la primera dosis de adrenalina', 'Dosis insuficiente', 'Tratamiento con betabloqueantes', 'Cardiopatía de base', 'Mastocitosis', 'Anafilaxia por fármacos o venenos, donde predomina el choque'],
       clinica: 'Hipotensión que persiste pese a adrenalina intramuscular repetida y suero intravenoso, con mala perfusión de órgano.',
-      criterios_dx: 'Respuesta inadecuada a la adrenalina intramuscular y al suero intravenoso.',
+      criterios_dx: 'Anafilaxia que continúa tras 3 o más dosis adecuadas de adrenalina (o tras iniciar la perfusión) y el tratamiento dirigido a los síntomas, como el suero intravenoso. No hay que esperar a cumplir la definición para escalar.',
       laboratorio: 'Gasometría, lactato, electrocardiograma y troponina, sobre todo tras adrenalina intravenosa.',
       imagen: 'Ecografía a pie de cama para orientar volumen y función cardiaca.',
       complementarios: 'Monitorización continua de tensión, frecuencia y saturación.',
@@ -168,12 +169,12 @@ export const content = {
     {
       nombre: 'Reacción bifásica y tiempo de observación',
       color: '#3f6b52',
-      definicion: 'Recurrencia de la anafilaxia tras la mejoría completa del episodio inicial, entre 1 y 72 horas después, aunque se ha propuesto un límite de 78 horas.',
+      definicion: 'Recurrencia de la anafilaxia tras la mejoría completa del episodio inicial, entre 1 y 48 horas después según los criterios que recoge la actualización de 2023 (la guía de 2020 admitía hasta 72 o 78 horas), sin nueva exposición al desencadenante.',
       fisiopatologia: 'No se conoce bien. Los mismos mediadores que se asocian a la gravedad inicial (histamina, triptasa, IL-6, IL-10 y receptor 1 del TNF) se asocian al deterioro tardío, lo que sugiere que la intensidad de la reacción inicial esta ligada a la prolongación de los síntomas.',
       epidemiologia: 'Los estudios antiguos, con pacientes graves y sin criterios uniformes, daban hasta un 20%. Los estudios contemporáneos con los criterios actuales situan la bifásica en torno al 4% a 5% (rango 0.18% a 14.7%).',
       factores_riesgo: ['Anafilaxia inicial grave (odds ratio 2.11)', 'Más de una dosis de adrenalina (odds ratio 4.82)', 'Presión de pulso amplia (odds ratio 2.11)', 'Desencadenante desconocido (odds ratio 1.63)', 'Signos cutáneos (odds ratio 2.54)', 'Fármaco como desencadenante en el niño (odds ratio 2.35)'],
       clinica: 'Reaparición de los síntomas tras una mejoría COMPLETA. Hay que distinguirla de la reacción que no responde del todo al tratamiento y persiste o reaparece enseguida.',
-      criterios_dx: 'Anafilaxia recurrente tras la resolución completa del episodio inicial, en la ventana de 1 a 72 horas.',
+      criterios_dx: 'Anafilaxia recurrente tras la resolución completa del episodio inicial, en la ventana de 1 a 48 horas y sin nueva exposición al desencadenante.',
       laboratorio: 'Ninguno predice la bifásica en la práctica.',
       imagen: 'No aplica.',
       complementarios: 'Observación en un entorno capaz de tratar la anafilaxia.',
@@ -202,14 +203,14 @@ export const content = {
       imagen: 'No aplica.',
       complementarios: 'Estudio alergológico diferido.',
       dx_diferencial: 'Distinguir la reacción inmediata al contraste de la reacción cutánea tardía grave mediada por linfocitos T, en la que la premedicación si puede aportar.',
-      tx_medico: 'Educar a todos los pacientes sobre la anafilaxia, la evitación del desencadenante, los síntomas, la reacción bifásica, la adrenalina y el uso del autoinyector, y derivarlos al alergólogo. En algunas situaciones, como un fármaco desencadenante fácil de evitar, la prescripción de autoinyector puede diferirse con decisión compartida.',
+      tx_medico: 'Educar a todos los pacientes sobre la anafilaxia, la evitación del desencadenante, los síntomas, la reacción bifásica, la adrenalina y el uso del autoinyector, y derivarlos al alergólogo. En algunas situaciones, como un fármaco desencadenante fácil de evitar, la prescripción de autoinyector puede diferirse con decisión compartida. Tras usarlo, debe llamar siempre a emergencias si la reacción es grave, no se resuelve pronto y del todo, o reaparece.',
       tx_farmacologico: 'Premedicación: la guía la SUGIERE en protocolos concretos de quimioterapia (odds ratio 0.49) y en la inmunoterapia rápida con aeroalergenos (riesgo relativo 0.62). Sugiere NO usarla de rutina con infliximab sin reacción previa ni en pacientes con reacción previa al contraste que van a recibir un contraste no iónico de baja osmolaridad o isoosmolar (riesgo relativo 1.07). Puede considerarse si el riesgo percibido es muy alto o hay comorbilidad de riesgo, aunque la evidencia es escasa.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'No aplica.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Comprobar antes del alta que el paciente sabe usar el autoinyector y cuando volver.',
-      seguimiento_ambulatorio: 'Alergología para confirmar el diagnóstico, identificar el desencadenante y reducir el riesgo de reacciones futuras. Identificar el desencadenante tras una reacción grave puede reducir el riesgo de otra grave, incluida la mortal.',
+      seguimiento_ambulatorio: 'Alergología para confirmar el diagnóstico, identificar el desencadenante y reducir el riesgo de reacciones futuras. Triptasa basal si la anafilaxia fue grave, recurrente o sin causa identificada. Identificar el desencadenante tras una reacción grave puede reducir el riesgo de otra grave, incluida la mortal.',
       pronostico: 'La premedicación no sustituye nunca la disponibilidad inmediata de adrenalina, porque puede fallar.',
       algoritmo: ['Educar sobre desencadenante, síntomas y bifásica', 'Prescribir y enseñar el autoinyector', 'Derivar a alergología', 'Premedicar solo donde hay evidencia: quimioterapia concreta e inmunoterapia rápida', 'No premedicar de rutina el contraste de baja osmolaridad', 'Tener siempre adrenalina disponible aunque se premedique']
     }
@@ -233,13 +234,14 @@ export const content = {
   }
 };
 
+// Golden 2023 (4): triptasa p. 130 (rec. 1 y 2) y 126; bifásica y refractaria p. 137, Tabla 8; dosis y autoinyectores p. 127, 130 y 154; emergencias p. 131 (rec. 26).
 export const compCites = {
-  'Reconocer la anafilaxia: el diagnóstico es clínico': { clinica: [1], criterios_dx: [1], epidemiologia: [1], laboratorio: [1], dx_diferencial: [1, 3], tx_farmacologico: [1] },
-  'Adrenalina intramuscular: la primera línea': { tx_medico: [1], tx_farmacologico: [1], pronostico: [1] },
-  'Anafilaxia refractaria y choque': { tx_farmacologico: [1], epidemiologia: [1], tx_medico: [1, 2], criterios_dx: [1], laboratorio: [1] },
+  'Reconocer la anafilaxia: el diagnóstico es clínico': { clinica: [1], criterios_dx: [1], epidemiologia: [1], laboratorio: [1, 4], dx_diferencial: [1, 3], tx_farmacologico: [1] },
+  'Adrenalina intramuscular: la primera línea': { tx_medico: [1], tx_farmacologico: [1, 4], seguimiento_ambulatorio: [4], pronostico: [1] },
+  'Anafilaxia refractaria y choque': { tx_farmacologico: [1], epidemiologia: [1], tx_medico: [1, 2], criterios_dx: [4], laboratorio: [1] },
   'Antihistamínicos y corticoides: segunda línea': { fisiopatologia: [1], tx_farmacologico: [1] },
-  'Reacción bifásica y tiempo de observación': { factores_riesgo: [1], tx_medico: [1], seguimiento_hospitalario: [1], pronostico: [1], criterios_dx: [1], laboratorio: [1], tx_farmacologico: [1] },
-  'Premedicación, alta y prevención': { tx_farmacologico: [1], tx_medico: [1], epidemiologia: [1] }
+  'Reacción bifásica y tiempo de observación': { factores_riesgo: [1], tx_medico: [1], seguimiento_hospitalario: [1], pronostico: [1], definicion: [1, 4], criterios_dx: [4], laboratorio: [1], tx_farmacologico: [1] },
+  'Premedicación, alta y prevención': { tx_farmacologico: [1], tx_medico: [1, 4], seguimiento_ambulatorio: [4], epidemiologia: [1] }
 };
 
 export const estigmasTitulo = 'Lo que hay que buscar en el primer minuto';

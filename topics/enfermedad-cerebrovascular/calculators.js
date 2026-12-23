@@ -52,7 +52,7 @@ export const calculators = [
       const score = v.i1a + v.i1b + v.i1c + v.gaze + v.visual + v.facial + v.arml + v.armr + v.legl + v.legr + v.ataxia + v.sensory + v.language + v.dysarthria + v.extincion;
       return { score, b: banda(score) };
     },
-    format: r => `<strong>NIHSS ${r.score}/42</strong>: gravedad ${r.b}. NIHSS ≥6 se asocia a mayor probabilidad de oclusión de gran vaso (evaluar candidatura a trombectomía); con puntajes muy altos (&gt;25) la trombólisis IV está indicada en las primeras 3 h, y su beneficio es incierto entre las 3 y las 4.5 h.`,
+    format: r => `<strong>NIHSS ${r.score}/42</strong>: gravedad ${r.b}. NIHSS ≥6 se asocia a mayor probabilidad de oclusión de gran vaso (evaluar candidatura a trombectomía); la trombólisis IV en las primeras 4.5 h no depende del puntaje, sino de que el déficit sea incapacitante.`,
     fragment: r => `NIHSS ${r.score} (${r.b})`
   },
   {
@@ -99,7 +99,7 @@ export const calculators = [
       const score = 10 - afectadas;
       return { score, afectadas };
     },
-    format: r => `<strong>ASPECTS ${r.score}/10</strong> (${r.afectadas} región/regiones afectada(s)). ${r.score >= 6 ? 'Candidato razonable a trombectomía si hay oclusión de gran vaso.' : 'Infarto ya extenso: mayor riesgo de transformación hemorrágica y peor respuesta a la reperfusión.'}`,
+    format: r => `<strong>ASPECTS ${r.score}/10</strong> (${r.afectadas} región/regiones afectada(s)). ${r.score >= 6 ? 'Con oclusión de carótida interna o M1, NIHSS ≥6 y sin discapacidad previa, la trombectomía se recomienda hasta las 24 h.' : r.score >= 3 ? 'Infarto extenso, que ya no excluye la trombectomía: con oclusión de carótida interna o M1, NIHSS ≥6 y sin discapacidad previa, se recomienda en las primeras 6 h; entre las 6 y las 24 h, solo en menores de 80 años sin efecto de masa importante.' : 'Infarto muy extenso: la trombectomía solo es razonable en las primeras 6 h, en menores de 80 años seleccionados, con oclusión de carótida interna o M1, NIHSS ≥6, sin discapacidad previa ni efecto de masa importante.'}`,
     fragment: r => `ASPECTS ${r.score}/10`
   },
   {
