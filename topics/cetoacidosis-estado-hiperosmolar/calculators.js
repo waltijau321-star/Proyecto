@@ -30,7 +30,7 @@ export const calculators = [
       { name: 'glucosa', id: 'ce-ag-glu', type: 'number', required: false, label: 'Opcional: glucosa (mg/dL)', placeholder: 'para los criterios de resolución', row: 'r3' },
       { name: 'ph', id: 'ce-ag-ph', type: 'number', step: '0.01', required: false, label: 'Opcional: pH venoso', placeholder: 'ej. 7.32', row: 'r3' },
       { name: 'bhb', id: 'ce-ag-bhb', type: 'number', step: '0.1', required: false, label: 'Opcional: beta-hidroxibutirato (mmol/L)', placeholder: 'ej. 0.4' },
-      { type: 'note', text: 'Anión gap = sodio menos (cloro más bicarbonato); normal 8 a 12. Corregido = anión gap + 2.5 x (4.0 menos albúmina en g/dL): sin corregir se infraestima la acidosis en el paciente hipoalbuminémico. Cociente delta = (anión gap corregido menos 12) / (24 menos bicarbonato). Resolución de la CAD: glucosa menor de 200 mg/dL y al menos 2 de (bicarbonato 15 o mayor, pH venoso mayor de 7.30, anión gap 12 o menor); el consenso ADA/EASD 2024 prefiere el beta-hidroxibutirato menor de 0.6 mmol/L.' }
+      { type: 'note', text: 'Anión gap = sodio menos (cloro más bicarbonato); normal 8 a 12. Corregido = anión gap + 2.5 x (4.0 menos albúmina en g/dL): sin corregir se infraestima la acidosis en el paciente hipoalbuminémico. Cociente delta = (anión gap corregido menos 12) / (24 menos bicarbonato). Resolución de la CAD (ADA/EASD 2024): beta-hidroxibutirato menor de 0.6 mmol/L más pH venoso de 7.30 o mayor o bicarbonato de 18 o mayor; lo ideal es que además la glucosa sea menor de 200 mg/dL. El anión gap no se usa como criterio de resolución.' }
     ],
     compute(v) {
       if ([v.na, v.cl, v.hco3].some(x => x == null)) return null;
@@ -46,15 +46,18 @@ export const calculators = [
         else if (delta <= 2) deltaTxt = 'acidosis con anión gap elevado pura, lo esperable en la cetoacidosis';
         else deltaTxt = 'anión gap elevado con alcalosis metabólica concurrente (vómitos) o acidosis respiratoria crónica compensada';
       }
-      let resol = null;
-      if (v.glucosa != null && v.glucosa > 0) {
-        const crit = [];
-        if (v.hco3 >= 15) crit.push('bicarbonato de 15 o mayor');
-        if (v.ph != null && v.ph > 7.30) crit.push('pH venoso mayor de 7.30');
-        if (agCorr <= 12) crit.push('anión gap de 12 o menor');
-        resol = { glucosaOk: v.glucosa < 200, n: crit.length, crit, resuelta: v.glucosa < 200 && crit.length >= 2 };
-      }
+      // Consenso ADA/EASD 2024, p. 1267: cetonas < 0.6 y (pH >= 7.3 o bicarbonato >= 18); glucosa
+      // < 200 es lo ideal, no un requisito, y el anion gap no debe usarse como criterio.
       const bhbOk = v.bhb != null && v.bhb >= 0 ? v.bhb < 0.6 : null;
+      const glucosa = v.glucosa != null && v.glucosa > 0 ? v.glucosa : null;
+      const tienePh = v.ph != null && v.ph > 0;
+      let resol = null;
+      if (bhbOk != null || tienePh || glucosa != null) {
+        const crit = [];
+        if (tienePh && v.ph >= 7.30) crit.push('pH venoso de 7.30 o mayor');
+        if (v.hco3 >= 18) crit.push('bicarbonato de 18 o mayor');
+        resol = { crit, tienePh, glucosa, resuelta: bhbOk === true && crit.length > 0 };
+      }
       return { ag, agCorr, tieneAlb, delta, deltaTxt, resol, bhb: v.bhb, bhbOk };
     },
     format: r => {
@@ -63,12 +66,15 @@ export const calculators = [
       s += r.tieneAlb ? `; corregido por albúmina <strong>${r.agCorr.toFixed(1)}</strong>.` : ' (sin corregir por albúmina).';
       if (r.delta != null) s += ` Cociente delta ${r.delta.toFixed(2)}: ${r.deltaTxt}.`;
       if (r.resol) {
-        if (r.resol.resuelta) s += ` <strong>Criterios de resolución de la CAD cumplidos</strong> (glucosa menor de 200 y ${r.resol.n} de 3: ${r.resol.crit.join(', ')}): se puede pasar a insulina subcutánea si el paciente come, solapando 1 a 2 h antes de parar la infusión.`;
-        else if (!r.resol.glucosaOk) s += ` CAD <strong>no resuelta</strong>: la glucosa sigue en 200 mg/dL o más.`;
-        else s += ` CAD <strong>no resuelta</strong>: solo ${r.resol.n} de los 3 criterios (hacen falta 2)${r.resol.crit.length ? ': ' + r.resol.crit.join(', ') : ''}.`;
+        if (r.resol.resuelta) {
+          s += ` <strong>Criterios de resolución de la CAD cumplidos</strong> (beta-hidroxibutirato ${r.bhb} mmol/L, menor de 0.6, y ${r.resol.crit.join(', ')}): se puede pasar a insulina subcutánea si el paciente come, solapando 1 a 2 h antes de parar la infusión.`;
+          if (r.resol.glucosa != null && r.resol.glucosa >= 200) s += ' Lo ideal es que además la glucosa sea menor de 200 mg/dL.';
+        }
+        else if (r.bhbOk == null) s += ' <strong>Falta el beta-hidroxibutirato</strong> para decidir si la CAD está resuelta: el anión gap no se usa como criterio de resolución.';
+        else if (!r.bhbOk) s += ` CAD <strong>no resuelta</strong>: beta-hidroxibutirato ${r.bhb} mmol/L, aún sin bajar de 0.6.`;
+        else if (!r.resol.tienePh) s += ` Beta-hidroxibutirato ${r.bhb} mmol/L, menor de 0.6, pero el bicarbonato es menor de 18: <strong>falta el pH venoso</strong> para decidir si la CAD está resuelta.`;
+        else s += ` CAD <strong>no resuelta</strong>: las cetonas ya son menores de 0.6, pero ni el pH llega a 7.30 ni el bicarbonato a 18. Valorar una acidosis hiperclorémica por el suero salino.`;
       }
-      if (r.bhbOk === true) s += ` Beta-hidroxibutirato ${r.bhb} mmol/L: por debajo de 0.6, criterio de resolución preferido en el consenso de 2024.`;
-      else if (r.bhbOk === false) s += ` Beta-hidroxibutirato ${r.bhb} mmol/L: aun por encima de 0.6, la cetosis persiste.`;
       return s;
     },
     fragment: r => r.invalido ? 'valores no válidos' : `anión gap ${r.agCorr.toFixed(1)}${r.delta != null ? `, cociente delta ${r.delta.toFixed(2)}` : ''}`
@@ -145,8 +151,8 @@ export const calculators = [
       const infusionConBolo = 0.1 * v.peso;
       const infusionSinBolo = 0.14 * v.peso;
       const infusionEhhBaja = 0.05 * v.peso;
-      const umbral = ehh ? '250 a 300' : '200 a 250';
-      const yaBajo = ehh ? v.glucosa <= 300 : v.glucosa <= 250;
+      const umbral = '200 a 250';
+      const yaBajo = v.glucosa <= 250;
       const objetivoMin = v.glucosa - 75, objetivoMax = v.glucosa - 50;
       return { kAccion, kBloquea, bolo, infusionConBolo, infusionSinBolo, infusionEhhBaja, ehh, umbral, yaBajo, objetivoMin, objetivoMax, glucosa: v.glucosa };
     },
@@ -160,8 +166,8 @@ export const calculators = [
         s += ` Insulina regular intravenosa: bolo de <strong>${r.bolo.toFixed(1)} U</strong> seguido de <strong>${r.infusionConBolo.toFixed(1)} U/h</strong>, o bien <strong>${r.infusionSinBolo.toFixed(1)} U/h</strong> sin bolo (equivalentes).`;
       }
       s += ` Objetivo a la hora: glucosa de ${Math.max(0, r.objetivoMin).toFixed(0)} a ${Math.max(0, r.objetivoMax).toFixed(0)} mg/dL (descenso de 50 a 75 mg/dL/h); si no baja al menos un 10%, dar un bolo de rescate de ${r.infusionSinBolo.toFixed(1)} U (0.14 U/kg) y continuar.`;
-      if (r.yaBajo) s += ` <strong>La glucosa ya esta en el umbral de dextrosa (${r.umbral} mg/dL) o por debajo:</strong> añadir suero glucosado desde el inicio y reducir la infusión a 0.02 a 0.05 U/kg/h. Con glucemia normal y cetoacidosis, sospechar una cetoacidosis euglucémica por inhibidor de SGLT2.`;
-      else s += ` Al llegar a ${r.umbral} mg/dL, añadir dextrosa al 5 o al 10% y bajar la infusión a 0.02 a 0.05 U/kg/h; no suspender la insulina hasta cerrar el anión gap.`;
+      if (r.yaBajo) s += ` <strong>La glucosa ya esta en el umbral de dextrosa (${r.umbral} mg/dL) o por debajo:</strong> añadir suero glucosado desde el inicio y reducir la infusión a 0.05 U/kg/h. Con glucemia normal y cetoacidosis, sospechar una cetoacidosis euglucémica por inhibidor de SGLT2.`;
+      else s += ` Al llegar a ${r.umbral} mg/dL, añadir dextrosa al 5 o al 10% y bajar la infusión a 0.05 U/kg/h; no suspender la insulina hasta que la crisis esté resuelta.`;
       return s;
     },
     fragment: r => r.invalido ? 'valores no válidos' : (r.kBloquea ? 'potasio menor de 3.5: reponer antes de la insulina' : `insulina ${r.ehh ? r.infusionEhhBaja.toFixed(1) + ' a ' + r.infusionConBolo.toFixed(1) : r.infusionConBolo.toFixed(1)} U/h`)
