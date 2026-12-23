@@ -32,7 +32,7 @@ export const registry = [
     ])
   },
   {
-    id: 'sepsis', titulo: 'Sepsis / Choque séptico', accent: '#8c3a34', preguntas: 36,
+    id: 'sepsis', titulo: 'Sepsis / Choque séptico', accent: '#8c3a34', preguntas: 37,
     load: () => Promise.all([
       import('./sepsis/content.js'),
       import('./sepsis/calculators.js'),
@@ -40,7 +40,7 @@ export const registry = [
     ])
   },
   {
-    id: 'vasopresores-sedantes', titulo: 'Vasopresores y Sedantes', accent: '#3d5a73', preguntas: 41,
+    id: 'vasopresores-sedantes', titulo: 'Vasopresores y Sedantes', accent: '#3d5a73', preguntas: 42,
     load: () => Promise.all([
       import('./vasopresores-sedantes/content.js'),
       import('./vasopresores-sedantes/calculators.js'),
