@@ -30,13 +30,17 @@ export const meta = {
   accentDim: '#c2a35a'
 };
 
-export const definicionText = 'La exploración de piel y faneras evalúa, con inspección y palpación sistemáticas de toda la superficie cutánea (incluyendo mucosas, cuero cabelludo, uñas y pliegues), la morfología de las lesiones elementales (primarias y secundarias), su patrón de distribución y configuración, y las estructuras anexas (uñas y cabello). No es solo un examen "de superficie": la piel es frecuentemente el primer órgano donde se manifiestan enfermedades sistémicas (hepatopatía, cardiopatía, endocrinopatía, enfermedad autoinmune, neoplasia interna), y reconocer el patrón semiológico correcto —más que memorizar nombres de lesiones aisladas— permite localizar el mecanismo subyacente y distinguir un hallazgo benigno de uno que amerita biopsia urgente.';
+export const definicionText = 'La exploración de piel y faneras evalúa, con inspección y palpación sistemáticas de toda la superficie cutánea (incluyendo mucosas, cuero cabelludo, uñas y pliegues), la morfología de las lesiones elementales (primarias y secundarias), su patrón de distribución y configuración, y las estructuras anexas (uñas y cabello). No es solo un examen "de superficie": la piel a veces es el primer órgano donde se manifiestan enfermedades sistémicas (hepatopatía, cardiopatía, endocrinopatía, enfermedad autoinmune, neoplasia interna), y reconocer el patrón semiológico correcto —más que memorizar nombres de lesiones aisladas— permite localizar el mecanismo subyacente y distinguir un hallazgo benigno de uno que amerita biopsia urgente.';
 
 // Se omite el texto genérico del motor para "Abordaje Diagnóstico" ("Historia clínica,
 // laboratorio general, estudios dirigidos, métodos no invasivos e imagen, en orden de
 // invasividad creciente") — pensado para el abordaje diagnóstico de una ENFERMEDAD, no aplica
 // a un tema de técnica de exploración física (mismo criterio ya usado en historia-clinica/).
 export const diagnosticoIntro = '';
+
+// Definición, comprobada en la fuente el 22 dic 2026: texto completo de Vora 2016 (10): "sometimes skin disease may be the only presenting complaint of many
+// of the internal disorders". Sin cubrir: la técnica del examen, las lesiones elementales y las enfermedades sistémicas no neoplásicas una por una.
+export const definicionCite = [10];
 
 export const bibliografia = [
   "Bickley LS, Szilagyi PG, Hoffman RM. Bates' Guide to Physical Examination and History Taking. 13th ed. Philadelphia: Wolters Kluwer; 2021.",
@@ -47,7 +51,8 @@ export const bibliografia = [
   'Friedman RJ, Rigel DS, Kopf AW. Early detection of malignant melanoma: the role of physician examination and self-examination of the skin. CA Cancer J Clin. 1985;35(3):130-151.',
   'Abbasi NR, Shaw HM, Rigel DS, et al. Early diagnosis of cutaneous melanoma: revisiting the ABCD criteria. JAMA. 2004;292(22):2771-2776.',
   "Kang S, Amagai M, Bruckner AL, et al., eds. Fitzpatrick's Dermatology. 9th ed. New York: McGraw-Hill; 2019.",
-  "James WD, Elston DM, Treat JR, Rosenbach MA, Neuhaus IM. Andrews' Diseases of the Skin: Clinical Dermatology. 13th ed. Philadelphia: Elsevier; 2020."
+  "James WD, Elston DM, Treat JR, Rosenbach MA, Neuhaus IM. Andrews' Diseases of the Skin: Clinical Dermatology. 13th ed. Philadelphia: Elsevier; 2020.",
+  'Vora RV, Kota RS, Diwan NG, Jivani NB, Gandhi SS. Skin: A mirror of internal malignancy. Indian J Med Paediatr Oncol. 2016;37(4):214-222.'
 ];
 
 // Reetiqueta los 4 campos genéricos del motor para que encajen con contenido semiológico

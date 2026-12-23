@@ -37,6 +37,11 @@ export const definicionText = 'La exploración respiratoria sigue el orden clás
 // a un tema de técnica de exploración física (mismo criterio ya usado en historia-clinica/).
 export const diagnosticoIntro = '';
 
+// Definición, comprobada en la fuente el 22 dic 2026: texto completo de Sarkar 2015 (7), p. 158: "the time-honored sequence of inspection,
+// palpation, percussion, and auscultation should be considered an essential part of clinical examination".
+// Sin cubrir: qué aporta cada paso, la comparación con la exploración cardiovascular y los 4 síndromes pleuropulmonares.
+export const definicionCite = [7];
+
 export const bibliografia = [
   "Bickley LS, Szilagyi PG, Hoffman RM. Bates' Guide to Physical Examination and History Taking. 13th ed. Philadelphia: Wolters Kluwer; 2021.",
   'Argente HA, Álvarez ME. Semiología Médica: Fisiopatología, Semiotecnia y Propedéutica. 2nd ed. Buenos Aires: Editorial Médica Panamericana; 2013.',

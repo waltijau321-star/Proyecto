@@ -38,6 +38,11 @@ export const definicionText = 'La exploración abdominal sigue un orden que invi
 // a un tema de técnica de exploración física (mismo criterio ya usado en historia-clinica/).
 export const diagnosticoIntro = '';
 
+// Definición, comprobada en la fuente el 22 dic 2026: capítulo completo de Goldin y Sodhani 2025 (10): "a systematic sequence of inspection,
+// auscultation, percussion, and palpation" y "Auscultation precedes palpation to prevent provocation or suppression of bowel activity through mechanical stimulation".
+// Sin cubrir: que la percusión también altere los ruidos y que sea la herramienta de mayor rendimiento y menor costo.
+export const definicionCite = [10];
+
 export const bibliografia = [
   "Bickley LS, Szilagyi PG, Hoffman RM. Bates' Guide to Physical Examination and History Taking. 13th ed. Philadelphia: Wolters Kluwer; 2021.",
   'Argente HA, Álvarez ME. Semiología Médica: Fisiopatología, Semiotecnia y Propedéutica. 2nd ed. Buenos Aires: Editorial Médica Panamericana; 2013.',
@@ -47,7 +52,8 @@ export const bibliografia = [
   'Naylor CD. Physical examination of the liver. JAMA. 1994;271(23):1859-1865.',
   'Wagner JM, McKinney WP, Carpenter JL. Does this patient have appendicitis? JAMA. 1996;276(19):1589-1594.',
   'Cattau EL, Benjamin SB, Knuff TE, Castell DO. The accuracy of the physical examination in the diagnosis of suspected ascites. JAMA. 1982;247(8):1164-1166.',
-  "Barkun AN, Camus M, Meagher T, et al. Splenic enlargement and Traube's space: how useful is percussion? Am J Med. 1989;87(5):562-566."
+  "Barkun AN, Camus M, Meagher T, et al. Splenic enlargement and Traube's space: how useful is percussion? Am J Med. 1989;87(5):562-566.",
+  'Goldin J, Sodhani S. Abdominal Examination. StatPearls. Treasure Island (FL): StatPearls Publishing; 2025.'
 ];
 
 // Reetiqueta los 4 campos genéricos del motor para que encajen con contenido semiológico

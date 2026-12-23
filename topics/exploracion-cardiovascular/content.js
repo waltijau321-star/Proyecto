@@ -40,13 +40,18 @@ export const meta = {
   accentDim: '#c14f61'
 };
 
-export const definicionText = 'La exploración cardiovascular es la evaluación sistemática del sistema circulatorio mediante inspección, palpación y auscultación (la percusión cardiaca cayó en desuso con la difusión del ecocardiograma). Sigue un orden fijo — precordio, pulsos arteriales periféricos, presión venosa yugular y, al final, auscultación en varias posiciones — porque cada maniobra acentúa hallazgos distintos y omitir una posición es la causa más frecuente de pasar por alto un hallazgo real (ej. un soplo diastólico que solo se ausculta sentado e inclinado hacia adelante). Bien ejecutada, sigue teniendo un rendimiento diagnóstico comparable al de muchos estudios de gabinete para valvulopatías, insuficiencia cardiaca y arritmias, y orienta qué estudio complementario (ecocardiograma, ECG, Holter) pedir primero y con qué prioridad.';
+export const definicionText = 'La exploración cardiovascular es la evaluación sistemática del sistema circulatorio mediante inspección, palpación y auscultación (la percusión cardiaca cayó en desuso con la difusión del ecocardiograma). Sigue un orden fijo — precordio, pulsos arteriales periféricos, presión venosa yugular y, al final, auscultación en varias posiciones — porque cada maniobra acentúa hallazgos distintos y omitir una posición puede hacer pasar por alto un hallazgo real (ej. un soplo diastólico que solo se ausculta sentado e inclinado hacia adelante). Bien ejecutada, orienta la sospecha de valvulopatía, insuficiencia cardiaca y arritmias, pero un examen normal no las descarta: la auscultación detecta bien la estenosis aórtica y mucho menos las insuficiencias valvulares. También orienta qué estudio complementario (ecocardiograma, ECG, Holter) pedir primero y con qué prioridad.';
 
 // Se omite el texto genérico del motor para "Abordaje Diagnóstico" ("Historia clínica,
 // laboratorio general, estudios dirigidos, métodos no invasivos e imagen, en orden de
 // invasividad creciente") — pensado para el abordaje diagnóstico de una ENFERMEDAD, no aplica
 // a un tema de técnica de exploración física (mismo criterio ya usado en historia-clinica/).
 export const diagnosticoIntro = '';
+
+// Definición, comprobada en la fuente el 22 dic 2026: texto completo de Davidsen 2025 (9), 2082 adultos con ecocardiograma: sensibilidad del soplo 100 % en la
+// estenosis aórtica, 43 % en la insuficiencia aórtica y 29 % en la mitral; solo 35.5 % de las valvulopatías significativas tenía soplo audible.
+// Sin cubrir: el orden del examen, la percusión en desuso, la insuficiencia cardiaca y las arritmias.
+export const definicionCite = [9];
 
 export const bibliografia = [
   "Bickley LS, Szilagyi PG, Hoffman RM. Bates' Guide to Physical Examination and History Taking. 13th ed. Philadelphia: Wolters Kluwer; 2021.",
@@ -56,7 +61,8 @@ export const bibliografia = [
   'Perloff JK. Physical Examination of the Heart and Circulation. Shelton, CT: People’s Medical Publishing House; 2009.',
   'Constant J. Bedside Cardiology. 5th ed. Philadelphia: Lippincott Williams & Wilkins; 1999.',
   'Cook DJ, Simel DL. Does this patient have abnormal central venous pressure? JAMA. 1996;275(8):630-634.',
-  'Etchells E, Bell C, Robb K. Does this patient have an abnormal systolic murmur? JAMA. 1997;277(7):564-571.'
+  'Etchells E, Bell C, Robb K. Does this patient have an abnormal systolic murmur? JAMA. 1997;277(7):564-571.',
+  'Davidsen AH, Andersen S, Halvorsen PA, et al. Heart murmurs in the general population: diagnostic value and prevalence from the Tromsø Study. Heart. 2025;112(2):103-110.'
 ];
 
 // Reetiqueta los 4 campos genéricos del motor para que encajen con contenido semiológico

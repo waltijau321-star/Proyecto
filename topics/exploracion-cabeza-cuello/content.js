@@ -41,6 +41,12 @@ export const definicionText = 'La exploración cervical integra 3 estructuras an
 // a un tema de técnica de exploración física (mismo criterio ya usado en historia-clinica/).
 export const diagnosticoIntro = '';
 
+// Definición, comprobada en las fuentes el 22 dic 2026, texto completo. Mohseni 2014 (9): las adenopatías localizadas vienen de "a specific pathology in the region of
+// the lymphatic drainage" y el ganglio de Virchow "suggests intra-abdominal malignancies". Taha 2022 (10): masa en la línea media "that moved in response to deglutition
+// and tongue protrusion". Nahata 2016 (11): borde anterior del esternocleidomastoideo, sin moverse con la lengua ni la deglución.
+// Sin cubrir: tiroides, vasos del cuello y "uno de los pocos exámenes".
+export const definicionCite = [9, 10, 11];
+
 export const bibliografia = [
   "Bickley LS, Szilagyi PG, Hoffman RM. Bates' Guide to Physical Examination and History Taking. 13th ed. Philadelphia: Wolters Kluwer; 2021.",
   'Argente HA, Álvarez ME. Semiología Médica: Fisiopatología, Semiotecnia y Propedéutica. 2nd ed. Buenos Aires: Editorial Médica Panamericana; 2013.',
@@ -49,7 +55,10 @@ export const bibliografia = [
   'Surós Batlló A, Surós Batlló J. Semiología Médica y Técnica Exploratoria. 8th ed. Barcelona: Elsevier Masson; 2001.',
   'Pemberton HS. Sign of submerged goitre. Lancet. 1946;2(6432):509.',
   'Haynes J, Arnold KR, Aguirre-Oskins C, Chandra S. Evaluation of neck masses in adults. Am Fam Physician. 2015;91(10):698-706.',
-  'Netter FH. Atlas of Human Anatomy. 8th ed. Philadelphia: Elsevier; 2022.'
+  'Netter FH. Atlas of Human Anatomy. 8th ed. Philadelphia: Elsevier; 2022.',
+  'Mohseni S, Shojaiefard A, Khorgami Z, et al. Peripheral lymphadenopathy: approach and diagnostic tools. Iran J Med Sci. 2014;39(2 Suppl):158-170.',
+  'Taha A, Enodien B, Frey DM, Taha-Mehlitz S. Thyroglossal Duct Cyst, a Case Report and Literature Review. Diseases. 2022;10(1):7.',
+  'Nahata V. Branchial Cleft Cyst. Indian J Dermatol. 2016;61(6):701.'
 ];
 
 // Reetiqueta los 4 campos genéricos del motor para que encajen con contenido semiológico

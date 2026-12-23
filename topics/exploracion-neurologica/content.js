@@ -37,6 +37,11 @@ export const definicionText = 'La exploración neurológica evalúa, en orden, e
 // a un tema de técnica de exploración física (mismo criterio ya usado en historia-clinica/).
 export const diagnosticoIntro = '';
 
+// Definición, comprobada en la fuente el 22 dic 2026: capítulo completo de Sánchez y Asuncion 2025 (10): "should include evaluation of the sensorium, cognition,
+// cranial nerves, motor function, sensory function, cerebellar function, gait, reflexes, meningeal signs, and long-tract signs" y "assists in the localization of neurologic diseases".
+// Sin cubrir: que la conciencia se valore primero cuando está alterada.
+export const definicionCite = [10];
+
 export const bibliografia = [
   "Bickley LS, Szilagyi PG, Hoffman RM. Bates' Guide to Physical Examination and History Taking. 13th ed. Philadelphia: Wolters Kluwer; 2021.",
   'Argente HA, Álvarez ME. Semiología Médica: Fisiopatología, Semiotecnia y Propedéutica. 2nd ed. Buenos Aires: Editorial Médica Panamericana; 2013.',
@@ -46,7 +51,8 @@ export const bibliografia = [
   'Teasdale G, Jennett B. Assessment of coma and impaired consciousness: a practical scale. Lancet. 1974;2(7872):81-84.',
   "Thomas KE, Hasbun R, Jekel J, Quagliarello VJ. The diagnostic accuracy of Kernig's sign, Brudzinski's sign, and nuchal rigidity in adults with suspected meningitis. Clin Infect Dis. 2002;35(1):46-52.",
   "Ropper AH, Samuels MA, Klein JP. Adams and Victor's Principles of Neurology. 11th ed. New York: McGraw-Hill; 2019.",
-  "Campbell WW. DeJong's The Neurologic Examination. 8th ed. Philadelphia: Wolters Kluwer; 2019."
+  "Campbell WW. DeJong's The Neurologic Examination. 8th ed. Philadelphia: Wolters Kluwer; 2019.",
+  'Sánchez JR, Asuncion RMD. Neurologic Exam. StatPearls. Treasure Island (FL): StatPearls Publishing; 2025.'
 ];
 
 // Reetiqueta los 4 campos genéricos del motor para que encajen con contenido semiológico
