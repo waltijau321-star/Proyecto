@@ -21,6 +21,17 @@ export const registry = [
     ])
   },
   {
+    id: 'hepatopatia-alcohol-masld',
+    titulo: 'Hepatopatía por alcohol y MASLD',
+    accent: '#7a5c2e',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./hepatopatia-alcohol-masld/content.js'),
+      import('./hepatopatia-alcohol-masld/calculators.js'),
+      import('./hepatopatia-alcohol-masld/study.js')
+    ])
+  },
+  {
     id: 'hepatitis-virales',
     titulo: 'Hepatitis virales',
     accent: '#8a6420',

@@ -150,7 +150,7 @@ export const temarioBlocks = [
       { name: 'Páncreas y vía biliar', items: ['Pancreatitis aguda y crónica', 'Colestasis y enfermedades de la vía biliar', 'Neoplasias del páncreas y vía biliar'] },
       { name: 'Hepatología', items: [
         { label: 'Hepatitis virales', topicId: 'hepatitis-virales' },
-        'Enfermedad hepática por alcohol y MASLD',
+        { label: 'Enfermedad hepática por alcohol y MASLD', topicId: 'hepatopatia-alcohol-masld' },
         'Hepatitis tóxica y lesión hepática inducida por fármacos (DILI)',
         { label: 'Cirrosis y sus complicaciones (ascitis, PBE, encefalopatía, síndrome hepatorrenal, hemorragia variceal)', topicId: 'cirrosis-hepatica' },
         'Tumores hepáticos y carcinoma hepatocelular',
