@@ -103,7 +103,7 @@ export const flashcards = [
   { front:'Las causas reversibles', back:'Hipoxia, hipovolemia, acidosis, hipo e hiperpotasemia, hipotermia, neumotórax a tensión, taponamiento, tóxicos, trombosis coronaria y trombosis pulmonar.' },
   { front:'Trampa de la asistolia', back:'Una fibrilación ventricular FINA puede parecer una línea plana. Comprobar derivaciones, ganancia y más de una derivación antes de asumirlo.' },
   { front:'Seudoactividad eléctrica sin pulso', back:'Hay contracción en la ecografía aunque no se palpe pulso. Su pronóstico es mejor que el de la ausencia real de actividad.' },
-  { front:'Reglas de terminación', back:'Se aplica la que corresponde al ÁMBITO y al nivel de los intervinientes: soporte vital básico, soporte vital avanzado o regla universal.' },
+  { front:'Reglas de terminación', back:'Se aplica la que corresponde al ÁMBITO y al nivel de los intervinientes: soporte vital básico, soporte vital avanzado o regla universal. No sirven en trauma, sobredosis ni parada intrahospitalaria.' },
   { front:'Supervivencia extrahospitalaria', back:'Incidencia atendida de 83.4 por cada 100.000 habitantes y año. Supervivencia al alta en torno al 10%.' },
   { front:'Supervivencia intrahospitalaria', back:'Ocurre en 1 de cada 100 ingresados. Recuperación de circulación en el 72.2%, supervivencia al alta del 24.2%, y buen resultado neurológico en cerca del 85% de los supervivientes.' },
   { front:'Recuperación de la circulación: los dos términos', back:'Recuperación de la CIRCULACIÓN cuando se consigue por medios mecánicos, como una oxigenación extracorpórea. ESPONTÁNEA cuando se debe a la propia función cardiaca.' },
