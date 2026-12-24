@@ -1357,6 +1357,14 @@ export const registry = [
     ])
   },
   {
+    id: 'sueno-adicciones-suicidio', titulo: 'Sueño, adicciones y riesgo suicida', accent: '#3f5f73', preguntas: 36,
+    load: () => Promise.all([
+      import('./sueno-adicciones-suicidio/content.js'),
+      import('./sueno-adicciones-suicidio/calculators.js'),
+      import('./sueno-adicciones-suicidio/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),

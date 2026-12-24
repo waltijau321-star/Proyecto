@@ -264,7 +264,7 @@ export const temarioBlocks = [
         'Trastornos psicosexuales',
         'Síndromes somatomorfos',
         'Anorexia nerviosa',
-        'Otros trastornos psiquiátricos frecuentes (trastornos del sueño, adicciones y alcoholismo, riesgo suicida)'
+        { label: 'Otros trastornos psiquiátricos frecuentes (trastornos del sueño, adicciones y alcoholismo, riesgo suicida)', topicId: 'sueno-adicciones-suicidio' }
       ] }
     ]
   },
