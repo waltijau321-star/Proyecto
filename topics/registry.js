@@ -1330,6 +1330,14 @@ export const registry = [
     ])
   },
   {
+    id: 'depresion-ansiedad', titulo: 'Depresión y ansiedad', accent: '#4a5d7e', preguntas: 36,
+    load: () => Promise.all([
+      import('./depresion-ansiedad/content.js'),
+      import('./depresion-ansiedad/calculators.js'),
+      import('./depresion-ansiedad/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),

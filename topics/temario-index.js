@@ -259,7 +259,7 @@ export const temarioBlocks = [
     intro: 'Trastornos psiquiátricos frecuentes que el internista debe reconocer y manejar inicialmente en el paciente hospitalizado o ambulatorio.',
     clusters: [
       { name: 'Trastornos psiquiátricos frecuentes', items: [
-        'Trastornos psiquiátricos frecuentes (depresión, ansiedad)',
+        { label: 'Trastornos psiquiátricos frecuentes (depresión, ansiedad)', topicId: 'depresion-ansiedad' },
         'Esquizofrenia',
         'Trastornos psicosexuales',
         'Síndromes somatomorfos',
