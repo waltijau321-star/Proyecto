@@ -32,6 +32,17 @@ export const registry = [
     ])
   },
   {
+    id: 'toxicidad-quimio-radioterapia',
+    titulo: 'Complicaciones de quimioterapia y radioterapia',
+    accent: '#5a3d7a',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./toxicidad-quimio-radioterapia/content.js'),
+      import('./toxicidad-quimio-radioterapia/calculators.js'),
+      import('./toxicidad-quimio-radioterapia/study.js')
+    ])
+  },
+  {
     id: 'urgencias-oncologicas',
     titulo: 'Urgencias oncológicas',
     accent: '#7a2e3d',

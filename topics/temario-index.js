@@ -192,7 +192,7 @@ export const temarioBlocks = [
     title: 'IX. Oncología',
     intro: 'Principios oncológicos esenciales para el internista: urgencias oncológicas, cuidados de soporte, y complicaciones del tratamiento.',
     clusters: [
-      { name: 'Principios oncológicos generales', items: [{ label: 'Urgencias oncológicas (síndrome de lisis tumoral, compresión medular, síndrome de vena cava superior)', topicId: 'urgencias-oncologicas' }, { label: 'Neutropenia febril', topicId: 'infecciones-neutropenico-trasplantado' }, 'Cuidados de soporte y control de síntomas en cáncer', 'Síndromes paraneoplásicos y metástasis de primario desconocido', 'Complicaciones de quimioterapia y radioterapia'] }
+      { name: 'Principios oncológicos generales', items: [{ label: 'Urgencias oncológicas (síndrome de lisis tumoral, compresión medular, síndrome de vena cava superior)', topicId: 'urgencias-oncologicas' }, { label: 'Neutropenia febril', topicId: 'infecciones-neutropenico-trasplantado' }, 'Cuidados de soporte y control de síntomas en cáncer', 'Síndromes paraneoplásicos y metástasis de primario desconocido', { label: 'Complicaciones de quimioterapia y radioterapia', topicId: 'toxicidad-quimio-radioterapia' }] }
     ]
   },
   {
