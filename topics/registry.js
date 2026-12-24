@@ -1325,6 +1325,14 @@ export const registry = [
     ])
   },
   {
+    id: 'uso-racional-antimicrobianos', titulo: 'Uso racional de antimicrobianos y resistencia', accent: '#5a4a7a', preguntas: 36,
+    load: () => Promise.all([
+      import('./uso-racional-antimicrobianos/content.js'),
+      import('./uso-racional-antimicrobianos/calculators.js'),
+      import('./uso-racional-antimicrobianos/study.js')
+    ])
+  },
+  {
     id: 'infecciones-herpesvirus', titulo: 'Infecciones por herpesvirus', accent: '#7a3f63', preguntas: 36,
     load: () => Promise.all([
       import('./infecciones-herpesvirus/content.js'),

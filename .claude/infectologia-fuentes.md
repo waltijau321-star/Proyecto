@@ -121,6 +121,15 @@ comprobados abriendo la carpeta y no suponiendo:
 
 ## Estado
 
+**El 139, uso racional de antimicrobianos y resistencia, está CONSTRUIDO (24/12/2026)**: `topics/uso-racional-antimicrobianos/`,
+14 fichas en 4 grupos, 36 preguntas, 32 tarjetas, 5 calculadoras y 3 figuras. Suma 41 campos citados, sin huecos. Suite 4870/4870 antes de integrar.
+Antes de tocarlo:
+- El hueco de fuente se cerró con **Barlam 2016** (IDSA/SHEA, PMC5006285), **Mo 2025** (duraciones, PMC11775593), **Harvey 2023** (vía oral,
+  PMC10335582 y PMC10058706), **Staicu 2020** (alergia a la penicilina, PMC8019188), **INVIFAR** (PMC7968647 y PMC12002462), Surviving Sepsis 2026 y Tamma 2024.
+- PEN-FAST y PALACE quedaron fuera por la cláusula de JAMA. BALANCE se leyó solo en resumen.
+- Aztreonam: INVIFAR 2024 dice que no está disponible en México. Si eso cambia, se corrige en la ficha de carbapenémicos, la calculadora y el quiz.
+- Staicu no da cifra de reactividad cruzada con cefalosporinas: el tema tampoco.
+
 **El 127, infecciones por herpesvirus, está CONSTRUIDO (24/12/2026)**: `topics/infecciones-herpesvirus/`, 14 fichas en 3 grupos,
 36 preguntas, 32 tarjetas, 4 calculadoras (`zosterAntiviral`, `antiviralRinon`, `herpesSimpleEsquema`, `serologiaVEB`), 4 figuras,
 cero huecos de citas (`ATRIB_TOTAL_MINIMO` 3685), suite 4814/4814. Antes de tocarlo:
