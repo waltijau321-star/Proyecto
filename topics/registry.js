@@ -1284,6 +1284,14 @@ export const registry = [
     ])
   },
   {
+    id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
+    load: () => Promise.all([
+      import('./polifarmacia-deprescripcion/content.js'),
+      import('./polifarmacia-deprescripcion/calculators.js'),
+      import('./polifarmacia-deprescripcion/study.js')
+    ])
+  },
+  {
     id: 'caidas-fragilidad-sarcopenia', titulo: 'Caídas, Fragilidad y Sarcopenia', accent: '#4f6b3a', preguntas: 36,
     load: () => Promise.all([
       import('./caidas-fragilidad-sarcopenia/content.js'),
