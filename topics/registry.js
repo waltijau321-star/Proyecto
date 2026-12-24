@@ -32,6 +32,17 @@ export const registry = [
     ])
   },
   {
+    id: 'tamizaje-oncologico',
+    titulo: 'Tamizaje oncológico',
+    accent: '#3d5f7a',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./tamizaje-oncologico/content.js'),
+      import('./tamizaje-oncologico/calculators.js'),
+      import('./tamizaje-oncologico/study.js')
+    ])
+  },
+  {
     id: 'hepatotoxicidad-farmacos',
     titulo: 'Daño hepático por fármacos (DILI)',
     accent: '#8a4a2e',
