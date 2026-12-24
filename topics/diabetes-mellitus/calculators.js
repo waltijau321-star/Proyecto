@@ -28,7 +28,7 @@ export const calculators = [
         { value: '', label: 'Selecciona' },
         { value: '-1', label: 'Larga' },
         { value: '0', label: 'Intermedia' },
-        { value: '1', label: 'Corta' } ], row: 'r2' },
+        { value: '1', label: 'Corta o salud muy deteriorada' } ], row: 'r2' },
       { name: 'comorbilidad', id: 'dm-mh-com', type: 'select', label: 'Comorbilidad relevante o fragilidad', options: [
         { value: '', label: 'Selecciona' },
         { value: '-1', label: 'Ausente' },
@@ -42,7 +42,7 @@ export const calculators = [
         { value: '', label: 'Selecciona' },
         { value: '-1', label: 'Favorables' },
         { value: '1', label: 'Limitados' } ], row: 'r3' },
-      { type: 'note', text: 'Marco de la ADA: la meta se mueve entre más estricta (HbA1c menor de 6.5%) y menos estricta (menor de 8%, o solo evitar la hiperglucemia sintomática y la hipoglucemia). Preprandial 80 a 130 y posprandial menor de 180 mg/dL para la meta de 7%. La suma de los seis apartados es una adaptación de esta herramienta, no una escala de la ADA. La fragilidad, la comorbilidad grave o una expectativa de vida corta llevan siempre a menor de 8%.' }
+      { type: 'note', text: 'Marco de la ADA: la meta se mueve entre más estricta (HbA1c menor de 6.5%) y menos estricta (menor de 8%, o solo evitar la hiperglucemia sintomática y la hipoglucemia). Preprandial 80 a 130 y posprandial menor de 180 mg/dL para la meta de 7%. La suma de los seis apartados es una adaptación de esta herramienta, no una escala de la ADA. La fragilidad o la comorbilidad grave llevan siempre a menor de 8%, y una expectativa de vida corta a no depender de una cifra.' }
     ],
     compute(v) {
       const ks = ['hipo', 'duracion', 'expectativa', 'comorbilidad', 'vascular', 'apoyo'];
@@ -52,12 +52,13 @@ export const calculators = [
       // Lo que manda sobre la suma: un perfil favorable en lo demas no compensa la fragilidad, la
       // comorbilidad grave ni una expectativa de vida corta, y con riesgo alto de hipoglucemia no
       // se propone la meta estricta. Sin esto, un fragil con el resto favorable salia en 6.5%.
-      const motivos = [];
-      if (+v.comorbilidad === 1) motivos.push('la comorbilidad grave o la fragilidad');
-      if (+v.expectativa === 1) motivos.push('la expectativa de vida corta');
-      if (motivos.length) {
+      if (+v.expectativa === 1) {
+        meta = 'sin cifra fija';
+        detalle = 'con una expectativa de vida corta o la salud muy deteriorada conviene no depender de la HbA1c: el objetivo es evitar la hipoglucemia y la hiperglucemia sintomática.';
+      }
+      else if (+v.comorbilidad === 1) {
         meta = 'menor de 8%';
-        detalle = `${motivos.join(' y ')} ${motivos.length > 1 ? 'deciden' : 'decide'} la meta aunque el resto del perfil sea favorable: prioriza evitar la hipoglucemia y la hiperglucemia sintomática.`;
+        detalle = 'la comorbilidad grave o la fragilidad decide la meta aunque el resto del perfil sea favorable: prioriza evitar la hipoglucemia y la hiperglucemia sintomática.';
       }
       else if (suma <= -3 && +v.hipo === 1) { meta = 'menor de 7%'; detalle = 'el perfil es favorable, pero el riesgo alto de hipoglucemia desaconseja una meta más estricta. Si ya hubo hipoglucemia grave o inadvertida, relájala más.'; }
       else if (suma <= -3) { meta = 'menor de 6.5%'; detalle = 'perfil favorable: una meta más estricta es razonable si se alcanza sin hipoglucemia ni carga de tratamiento excesiva.'; }

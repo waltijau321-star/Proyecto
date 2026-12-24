@@ -1380,7 +1380,8 @@ async function run() {
     const meta = c => metaA1c.compute({ ...fav, ...c }).meta;
     assert(meta({}) === 'menor de 6.5%', 'todo favorable admite la meta estricta');
     assert(meta({ comorbilidad: '1' }) === 'menor de 8%', 'fragil con el resto favorable: menor de 8%');
-    assert(meta({ expectativa: '1' }) === 'menor de 8%', 'vida corta con el resto favorable: menor de 8%');
+    assert(meta({ expectativa: '1' }) === 'sin cifra fija', 'vida corta con el resto favorable: no depender de la HbA1c');
+    assert(meta({ expectativa: '1', comorbilidad: '1' }) === 'sin cifra fija', 'vida corta y fragil: no depender de la HbA1c');
     assert(meta({ hipo: '1' }) === 'menor de 7%', 'riesgo alto de hipoglucemia: sin meta estricta');
     assert(meta({ duracion: '1', vascular: '1' }) === 'menor de 7%', 'perfil mixto: meta estandar');
     assert(meta({ hipo: '1', duracion: '1', vascular: '1', apoyo: '1' }) === 'menor de 8%', 'suma desfavorable: menor de 8%');

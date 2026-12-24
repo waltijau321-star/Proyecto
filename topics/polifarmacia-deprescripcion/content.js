@@ -262,7 +262,7 @@ export const content = {
       epidemiologia: 'La insulina y las sulfonilureas de acción larga son las que más causan hipoglucemia.',
       factores_riesgo: ['Hipoglucemia previa o que no nota', 'Fragilidad o demencia', 'Insuficiencia renal', 'Insulina, glibenclamida o glimepirida', 'Poca esperanza de vida'],
       clinica: 'En el mayor la hipoglucemia se ve como mareo, debilidad o confusión, más que como sudor y temblor.',
-      criterios_dx: 'Bajar el tratamiento si hay hipoglucemia o riesgo de tenerla, efectos adversos, o un beneficio incierto por fragilidad, demencia o poca esperanza de vida. En el frágil se aceptan glucosas de 90 a 216 mg/dL en ayuno y antes de comer, que equivalen a una HbA1c menor de 8,5 %.',
+      criterios_dx: 'Bajar el tratamiento si hay hipoglucemia o riesgo de tenerla, efectos adversos, o un beneficio incierto por fragilidad, demencia o poca esperanza de vida. En el frágil se aceptan glucosas de 90 a 216 mg/dL en ayuno y antes de comer, que equivalen a una HbA1c menor de 8,5 % (el tema de Diabetes mellitus usa menor de 8 %, la meta de la ADA).',
       laboratorio: 'Glucosa más seguida 1 a 2 semanas tras cada cambio. La HbA1c tarda meses en moverse. Creatinina para ajustar las dosis.',
       dx_diferencial: 'Confusión por otra causa. Hipoglucemia por una interacción, o por haber suspendido un fármaco que subía la glucosa sin ajustar la insulina.',
       tx_medico: 'Acordar una meta que evite la hipoglucemia y los síntomas de glucosa alta, no una cifra perfecta.',
