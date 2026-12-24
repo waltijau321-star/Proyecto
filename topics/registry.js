@@ -1284,6 +1284,14 @@ export const registry = [
     ])
   },
   {
+    id: 'depresion-adulto-mayor', titulo: 'Depresión en el adulto mayor', accent: '#5a4e7c', preguntas: 36,
+    load: () => Promise.all([
+      import('./depresion-adulto-mayor/content.js'),
+      import('./depresion-adulto-mayor/calculators.js'),
+      import('./depresion-adulto-mayor/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),

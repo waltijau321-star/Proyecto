@@ -235,7 +235,7 @@ export const temarioBlocks = [
     intro: 'Particularidades fisiológicas y síndromes propios del adulto mayor hospitalizado.',
     clusters: [
       { name: 'Valoración y síndromes geriátricos', items: [{ label: 'Valoración geriátrica integral', topicId: 'valoracion-geriatrica-integral' }, 'Biología del envejecimiento', { label: 'Caídas, fragilidad y sarcopenia', topicId: 'caidas-fragilidad-sarcopenia' }, { label: 'Polifarmacia y deprescripción', topicId: 'polifarmacia-deprescripcion' }, { label: 'Abdomen agudo en el adulto mayor', topicId: 'abdomen-agudo' }] },
-      { name: 'Cognición', items: [{ label: 'Delirium en el adulto mayor', topicId: 'delirium-coma-encefalopatias' }, { label: 'Demencias', topicId: 'deterioro-cognitivo-demencias' }, { label: 'Enfermedad de Alzheimer', topicId: 'deterioro-cognitivo-demencias' }, 'Depresión en el adulto mayor'] }
+      { name: 'Cognición', items: [{ label: 'Delirium en el adulto mayor', topicId: 'delirium-coma-encefalopatias' }, { label: 'Demencias', topicId: 'deterioro-cognitivo-demencias' }, { label: 'Enfermedad de Alzheimer', topicId: 'deterioro-cognitivo-demencias' }, { label: 'Depresión en el adulto mayor', topicId: 'depresion-adulto-mayor' }] }
     ]
   },
   {
