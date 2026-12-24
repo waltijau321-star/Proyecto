@@ -188,9 +188,9 @@ export const calculators = [
     incompleteMsg: 'Escribe las semanas y los dos puntajes del PHQ-9.',
     fields: [
       chk('peligro', 'adp-pel', 'Plan de suicidio, psicosis, o no come ni bebe'),
-      n('semanas', 'adp-sem', 'Semanas con la dosis actual', 'ej. 5'),
-      n('previo', 'adp-pre', 'PHQ-9 al inicio', 'ej. 18', 'a'),
-      n('actual', 'adp-act', 'PHQ-9 de hoy', 'ej. 12', 'a'),
+      { ...n('semanas', 'adp-sem', 'Semanas con la dosis actual', 'ej. 5'), required: false },
+      { ...n('previo', 'adp-pre', 'PHQ-9 al inicio', 'ej. 18', 'a'), required: false },
+      { ...n('actual', 'adp-act', 'PHQ-9 de hoy', 'ej. 12', 'a'), required: false },
       chk('maxima', 'adp-max', 'Ya está en la dosis máxima que tolera'),
       chk('intolerancia', 'adp-int', 'No tolera el fármaco'),
       { ...sel('fallos', 'adp-fal', 'Fármacos previos que fallaron con dosis y tiempo adecuados', [{ value: '0', label: 'Ninguno' }, { value: '1', label: 'Uno' }, { value: '2', label: 'Dos o más' }]), required: false },

@@ -1303,6 +1303,14 @@ export const registry = [
     ])
   },
   {
+    id: 'biologia-envejecimiento', titulo: 'Biología del envejecimiento', accent: '#4a6b5d', preguntas: 36,
+    load: () => Promise.all([
+      import('./biologia-envejecimiento/content.js'),
+      import('./biologia-envejecimiento/calculators.js'),
+      import('./biologia-envejecimiento/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),
