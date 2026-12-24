@@ -121,6 +121,15 @@ comprobados abriendo la carpeta y no suponiendo:
 
 ## Estado
 
+**El 127, infecciones por herpesvirus, está CONSTRUIDO (24/12/2026)**: `topics/infecciones-herpesvirus/`, 14 fichas en 3 grupos,
+36 preguntas, 32 tarjetas, 4 calculadoras (`zosterAntiviral`, `antiviralRinon`, `herpesSimpleEsquema`, `serologiaVEB`), 4 figuras,
+cero huecos de citas (`ATRIB_TOTAL_MINIMO` 3685), suite 4814/4814. Antes de tocarlo:
+- Cohen 2013 es anterior a la vacuna recombinante; esa parte sale de los CDC y coincide con `vacunacion-adulto`.
+- Las fuentes discrepan en famciclovir (500 mg o 250 mg cada 8 horas), en el zóster oftálmico (oral o intravenoso) y en el zóster
+  localizado del inmunodeprimido. El encabezado de `content.js` dice qué se eligió y por qué.
+- De Paor 2016 y Chi 2015 (Cochrane) solo se leyeron en resumen.
+- Los números opcionales de una calculadora necesitan `required: false`, o el motor no deja calcular con un signo de alarma solo.
+
 **121, endocarditis infecciosa: CONSTRUIDO el 3/11/2026.** `topics/endocarditis-infecciosa/`,
 40 preguntas, 32 fichas de memoria, 11 fichas de contenido, 5 calculadoras y 2 figuras, con la
 ESC 2023 como fuente de casi todo y **cero huecos** en la regla mínima de citas (`ATRIB_TOTAL_MINIMO`

@@ -1314,6 +1314,14 @@ export const registry = [
     ])
   },
   {
+    id: 'infecciones-herpesvirus', titulo: 'Infecciones por herpesvirus', accent: '#7a3f63', preguntas: 36,
+    load: () => Promise.all([
+      import('./infecciones-herpesvirus/content.js'),
+      import('./infecciones-herpesvirus/calculators.js'),
+      import('./infecciones-herpesvirus/study.js')
+    ])
+  },
+  {
     id: 'biologia-envejecimiento', titulo: 'Biología del envejecimiento', accent: '#4a6b5d', preguntas: 36,
     load: () => Promise.all([
       import('./biologia-envejecimiento/content.js'),
