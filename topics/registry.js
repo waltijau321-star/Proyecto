@@ -21,6 +21,17 @@ export const registry = [
     ])
   },
   {
+    id: 'enfermedad-diverticular',
+    titulo: 'Enfermedad diverticular del colon',
+    accent: '#6b5a2e',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./enfermedad-diverticular/content.js'),
+      import('./enfermedad-diverticular/calculators.js'),
+      import('./enfermedad-diverticular/study.js')
+    ])
+  },
+  {
     id: 'hepatotoxicidad-farmacos',
     titulo: 'Daño hepático por fármacos (DILI)',
     accent: '#8a4a2e',
