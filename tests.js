@@ -1374,6 +1374,18 @@ async function run() {
      gap mayor de 12, haya o no acidosis metabólica. En una alcalosis metabólica salía negativo y se
      leía como "acidosis de anión gap normal", y con un primario respiratorio contradecía la
      respuesta esperada. Los casos dan la misma lectura que la calculadora de equilibrio-acido-base. */
+  const metaA1c = (await import('./topics/diabetes-mellitus/calculators.js')).calculators.find(c => c.key === 'metas-hba1c');
+  test('diabetes: la fragilidad o una vida corta mandan sobre la suma en la meta de HbA1c', () => {
+    const fav = { hipo: '-1', duracion: '-1', expectativa: '-1', comorbilidad: '-1', vascular: '-1', apoyo: '-1' };
+    const meta = c => metaA1c.compute({ ...fav, ...c }).meta;
+    assert(meta({}) === 'menor de 6.5%', 'todo favorable admite la meta estricta');
+    assert(meta({ comorbilidad: '1' }) === 'menor de 8%', 'fragil con el resto favorable: menor de 8%');
+    assert(meta({ expectativa: '1' }) === 'menor de 8%', 'vida corta con el resto favorable: menor de 8%');
+    assert(meta({ hipo: '1' }) === 'menor de 7%', 'riesgo alto de hipoglucemia: sin meta estricta');
+    assert(meta({ duracion: '1', vascular: '1' }) === 'menor de 7%', 'perfil mixto: meta estandar');
+    assert(meta({ hipo: '1', duracion: '1', vascular: '1', apoyo: '1' }) === 'menor de 8%', 'suma desfavorable: menor de 8%');
+    assert(metaA1c.compute({ ...fav, hipo: '' }) === null, 'incompleta: sin resultado');
+  });
   const gasoVieja = (await import('./topics/sodio-potasio-acido-base/calculators.js')).calculators.find(c => c.key === 'acido-base');
   const gasoTexto = v => {
     const r = gasoVieja.compute(Object.assign({ cronico: false, na: null, cl: null, alb: null }, v));
