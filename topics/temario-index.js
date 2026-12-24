@@ -243,7 +243,7 @@ export const temarioBlocks = [
     intro: 'El internista como médico de cabecera del adulto: prevención, cribado y problemas frecuentes en consulta externa.',
     clusters: [
       { name: 'Prevención y cribado', items: [{ label: 'Control de factores de riesgo cardiovascular', topicId: 'factores-riesgo-cardiovascular' }, { label: 'Tamizaje oncológico', topicId: 'tamizaje-oncologico' }, { label: 'Vacunación y medicina preventiva del adulto', topicId: 'vacunacion-adulto' }] },
-      { name: 'Otros problemas frecuentes', items: ['Desnutrición y evaluación del estado nutricional'] }
+      { name: 'Otros problemas frecuentes', items: [{ label: 'Desnutrición y evaluación del estado nutricional', topicId: 'desnutricion-estado-nutricional' }] }
     ]
   },
   {

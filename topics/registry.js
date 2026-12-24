@@ -32,6 +32,17 @@ export const registry = [
     ])
   },
   {
+    id: 'desnutricion-estado-nutricional',
+    titulo: 'Desnutrición y evaluación del estado nutricional',
+    accent: '#6b642e',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./desnutricion-estado-nutricional/content.js'),
+      import('./desnutricion-estado-nutricional/calculators.js'),
+      import('./desnutricion-estado-nutricional/study.js')
+    ])
+  },
+  {
     id: 'tamizaje-oncologico',
     titulo: 'Tamizaje oncológico',
     accent: '#3d5f7a',
