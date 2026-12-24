@@ -32,6 +32,17 @@ export const registry = [
     ])
   },
   {
+    id: 'urgencias-oncologicas',
+    titulo: 'Urgencias oncológicas',
+    accent: '#7a2e3d',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./urgencias-oncologicas/content.js'),
+      import('./urgencias-oncologicas/calculators.js'),
+      import('./urgencias-oncologicas/study.js')
+    ])
+  },
+  {
     id: 'desnutricion-estado-nutricional',
     titulo: 'Desnutrición y evaluación del estado nutricional',
     accent: '#6b642e',
