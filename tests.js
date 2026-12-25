@@ -5391,6 +5391,16 @@ async function run() {
       assert(malas.length === 0, malas.join(' | '));
     });
 
+    // El examen filtra comparando `dificultad` con el value de su <select>. Con 'media' en vez de
+    // 'intermedio', 365 preguntas de 19 temas no salian nunca al elegir "Intermedio", sin error.
+    test(`esquema[${entry.id}]: la dificultad de cada pregunta es una que el examen sabe filtrar`, () => {
+      const validas = ['facil', 'intermedio', 'dificil'];
+      const malas = (topic.study.quiz || [])
+        .map((q, i) => (validas.includes(q.dificultad) ? null : `#${i} "${q.dificultad}"`))
+        .filter(Boolean);
+      assert(malas.length === 0, malas.join(' | '));
+    });
+
     test(`esquema[${entry.id}]: ninguna pregunta del banco comparte id de repaso con otra`, () => {
       const vistos = new Map();
       ((topic.study && topic.study.quiz) || []).forEach((q, i) => {
