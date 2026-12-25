@@ -1347,6 +1347,14 @@ export const registry = [
     ])
   },
   {
+    id: 'micosis-superficiales', titulo: 'Micosis superficiales: tiña, pitiriasis versicolor y onicomicosis', accent: '#4a6b3a', preguntas: 36,
+    load: () => Promise.all([
+      import('./micosis-superficiales/content.js'),
+      import('./micosis-superficiales/calculators.js'),
+      import('./micosis-superficiales/study.js')
+    ])
+  },
+  {
     id: 'diarreas-invasivas', titulo: 'Shigelosis y otras diarreas bacterianas invasivas', accent: '#8a5a2e', preguntas: 36,
     load: () => Promise.all([
       import('./diarreas-invasivas/content.js'),
