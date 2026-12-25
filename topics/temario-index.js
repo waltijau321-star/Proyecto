@@ -263,7 +263,7 @@ export const temarioBlocks = [
         'Esquizofrenia',
         'Trastornos psicosexuales',
         'Síndromes somatomorfos',
-        'Anorexia nerviosa',
+        { label: 'Anorexia nerviosa', topicId: 'anorexia-nerviosa' },
         { label: 'Otros trastornos psiquiátricos frecuentes (trastornos del sueño, adicciones y alcoholismo, riesgo suicida)', topicId: 'sueno-adicciones-suicidio' }
       ] }
     ]

@@ -1368,6 +1368,14 @@ export const registry = [
     ])
   },
   {
+    id: 'anorexia-nerviosa', titulo: 'Anorexia nerviosa', accent: '#6a5570', preguntas: 36,
+    load: () => Promise.all([
+      import('./anorexia-nerviosa/content.js'),
+      import('./anorexia-nerviosa/calculators.js'),
+      import('./anorexia-nerviosa/study.js')
+    ])
+  },
+  {
     id: 'sueno-adicciones-suicidio', titulo: 'Sueño, adicciones y riesgo suicida', accent: '#3f5f73', preguntas: 36,
     load: () => Promise.all([
       import('./sueno-adicciones-suicidio/content.js'),
