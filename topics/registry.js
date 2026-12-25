@@ -1395,6 +1395,14 @@ export const registry = [
     ])
   },
   {
+    id: 'sindromes-somatomorfos', titulo: 'Síndromes somatomorfos', accent: '#5a6480', preguntas: 36,
+    load: () => Promise.all([
+      import('./sindromes-somatomorfos/content.js'),
+      import('./sindromes-somatomorfos/calculators.js'),
+      import('./sindromes-somatomorfos/study.js')
+    ])
+  },
+  {
     id: 'anorexia-nerviosa', titulo: 'Anorexia nerviosa', accent: '#6a5570', preguntas: 36,
     load: () => Promise.all([
       import('./anorexia-nerviosa/content.js'),
