@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'soporte-sintomas-cancer',
+    titulo: 'Cuidados de soporte y control de síntomas en cáncer',
+    accent: '#3d6b6b',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./soporte-sintomas-cancer/content.js'),
+      import('./soporte-sintomas-cancer/calculators.js'),
+      import('./soporte-sintomas-cancer/study.js')
+    ])
+  },
+  {
     id: 'urgencias-oncologicas',
     titulo: 'Urgencias oncológicas',
     accent: '#7a2e3d',
