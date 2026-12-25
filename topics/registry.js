@@ -54,6 +54,17 @@ export const registry = [
     ])
   },
   {
+    id: 'paraneoplasicos-primario-desconocido',
+    titulo: 'Síndromes paraneoplásicos y metástasis de primario desconocido',
+    accent: '#6b4a5a',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./paraneoplasicos-primario-desconocido/content.js'),
+      import('./paraneoplasicos-primario-desconocido/calculators.js'),
+      import('./paraneoplasicos-primario-desconocido/study.js')
+    ])
+  },
+  {
     id: 'urgencias-oncologicas',
     titulo: 'Urgencias oncológicas',
     accent: '#7a2e3d',
