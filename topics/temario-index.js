@@ -208,7 +208,7 @@ export const temarioBlocks = [
         { label: 'Parasitosis intestinales y tisulares (amibiasis, giardiasis, helmintiasis, cisticercosis, triquinosis)', topicId: 'parasitosis-intestinales-tisulares' },
         { label: 'Micosis endémicas e infecciones oportunistas (histoplasmosis, coccidioidomicosis, criptococosis, neumocistosis)', topicId: 'micosis-endemicas-oportunistas' },
         { label: 'Infección por citomegalovirus', topicId: 'citomegalovirus-toxoplasmosis' },
-        'Shigelosis y otras diarreas bacterianas invasivas',
+        { label: 'Shigelosis y otras diarreas bacterianas invasivas', topicId: 'diarreas-invasivas' },
         { label: 'Toxoplasmosis', topicId: 'citomegalovirus-toxoplasmosis' },
         { label: 'Lepra', topicId: 'lepra' },
         { label: 'Candidosis mucocutánea e invasiva', topicId: 'candidosis' }

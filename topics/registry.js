@@ -1347,6 +1347,14 @@ export const registry = [
     ])
   },
   {
+    id: 'diarreas-invasivas', titulo: 'Shigelosis y otras diarreas bacterianas invasivas', accent: '#8a5a2e', preguntas: 36,
+    load: () => Promise.all([
+      import('./diarreas-invasivas/content.js'),
+      import('./diarreas-invasivas/calculators.js'),
+      import('./diarreas-invasivas/study.js')
+    ])
+  },
+  {
     id: 'uso-racional-antimicrobianos', titulo: 'Uso racional de antimicrobianos y resistencia', accent: '#5a4a7a', preguntas: 36,
     load: () => Promise.all([
       import('./uso-racional-antimicrobianos/content.js'),
