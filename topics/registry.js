@@ -1395,6 +1395,14 @@ export const registry = [
     ])
   },
   {
+    id: 'esquizofrenia', titulo: 'Esquizofrenia', accent: '#4a5f7a', preguntas: 36,
+    load: () => Promise.all([
+      import('./esquizofrenia/content.js'),
+      import('./esquizofrenia/calculators.js'),
+      import('./esquizofrenia/study.js')
+    ])
+  },
+  {
     id: 'sindromes-somatomorfos', titulo: 'Síndromes somatomorfos', accent: '#5a6480', preguntas: 36,
     load: () => Promise.all([
       import('./sindromes-somatomorfos/content.js'),

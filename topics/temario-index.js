@@ -260,7 +260,7 @@ export const temarioBlocks = [
     clusters: [
       { name: 'Trastornos psiquiátricos frecuentes', items: [
         { label: 'Trastornos psiquiátricos frecuentes (depresión, ansiedad)', topicId: 'depresion-ansiedad' },
-        'Esquizofrenia',
+        { label: 'Esquizofrenia', topicId: 'esquizofrenia' },
         'Trastornos psicosexuales',
         { label: 'Síndromes somatomorfos', topicId: 'sindromes-somatomorfos' },
         { label: 'Anorexia nerviosa', topicId: 'anorexia-nerviosa' },
