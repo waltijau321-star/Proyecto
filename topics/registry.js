@@ -1403,6 +1403,14 @@ export const registry = [
     ])
   },
   {
+    id: 'insuficiencia-suprarrenal', titulo: 'Insuficiencia suprarrenal y crisis addisoniana', accent: '#8a5a2b', preguntas: 36,
+    load: () => Promise.all([
+      import('./insuficiencia-suprarrenal/content.js'),
+      import('./insuficiencia-suprarrenal/calculators.js'),
+      import('./insuficiencia-suprarrenal/study.js')
+    ])
+  },
+  {
     id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
     load: () => Promise.all([
       import('./trastornos-psicosexuales/content.js'),
