@@ -1511,6 +1511,17 @@ export const registry = [
     ])
   },
   {
+    id: 'laberintitis',
+    titulo: 'Laberintitis',
+    accent: '#2e5a6b',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./laberintitis/content.js'),
+      import('./laberintitis/calculators.js'),
+      import('./laberintitis/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),
