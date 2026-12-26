@@ -1427,6 +1427,14 @@ export const registry = [
     ])
   },
   {
+    id: 'sindrome-cushing', titulo: 'Síndrome de Cushing', accent: '#7a3f5c', preguntas: 36,
+    load: () => Promise.all([
+      import('./sindrome-cushing/content.js'),
+      import('./sindrome-cushing/calculators.js'),
+      import('./sindrome-cushing/study.js')
+    ])
+  },
+  {
     id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
     load: () => Promise.all([
       import('./trastornos-psicosexuales/content.js'),
@@ -1497,6 +1505,28 @@ export const registry = [
       import('./oftalmologia-basica/content.js'),
       import('./oftalmologia-basica/calculators.js'),
       import('./oftalmologia-basica/study.js')
+    ])
+  },
+  {
+    id: 'coriorretinitis',
+    titulo: 'Coriorretinitis',
+    accent: '#6b3d5a',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./coriorretinitis/content.js'),
+      import('./coriorretinitis/calculators.js'),
+      import('./coriorretinitis/study.js')
+    ])
+  },
+  {
+    id: 'laberintitis',
+    titulo: 'Laberintitis',
+    accent: '#2e5a6b',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./laberintitis/content.js'),
+      import('./laberintitis/calculators.js'),
+      import('./laberintitis/study.js')
     ])
   },
   {
