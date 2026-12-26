@@ -1419,6 +1419,14 @@ export const registry = [
     ])
   },
   {
+    id: 'sindrome-cushing', titulo: 'Síndrome de Cushing', accent: '#7a3f5c', preguntas: 36,
+    load: () => Promise.all([
+      import('./sindrome-cushing/content.js'),
+      import('./sindrome-cushing/calculators.js'),
+      import('./sindrome-cushing/study.js')
+    ])
+  },
+  {
     id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
     load: () => Promise.all([
       import('./trastornos-psicosexuales/content.js'),

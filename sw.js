@@ -14,7 +14,7 @@
      es atómico, bastaba que una sola petición fallara (red móvil, cuota de almacenamiento en
      iOS) para que el install entero se rechazara y el usuario se quedara SIN offline, en
      silencio y sin forma de notarlo. */
-const CACHE_VERSION = 'residentemed-f2f20b9aed';
+const CACHE_VERSION = 'residentemed-9569c12046';
 const SHELL = [
   './',
   './index.html',
@@ -235,6 +235,9 @@ const CONTENT = [
   './topics/insuficiencia-suprarrenal/content.js',
   './topics/insuficiencia-suprarrenal/calculators.js',
   './topics/insuficiencia-suprarrenal/study.js',
+  './topics/sindrome-cushing/content.js',
+  './topics/sindrome-cushing/calculators.js',
+  './topics/sindrome-cushing/study.js',
   './topics/trastornos-psicosexuales/content.js',
   './topics/trastornos-psicosexuales/calculators.js',
   './topics/trastornos-psicosexuales/study.js',
