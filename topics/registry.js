@@ -1438,6 +1438,17 @@ export const registry = [
     ])
   },
   {
+    id: 'otorrinolaringologia-basica',
+    titulo: 'Otorrinolaringología básica',
+    accent: '#7a5540',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./otorrinolaringologia-basica/content.js'),
+      import('./otorrinolaringologia-basica/calculators.js'),
+      import('./otorrinolaringologia-basica/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),
