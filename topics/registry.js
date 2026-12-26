@@ -1427,6 +1427,17 @@ export const registry = [
     ])
   },
   {
+    id: 'rinitis-alergica',
+    titulo: 'Rinitis alérgica',
+    accent: '#3f6a63',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./rinitis-alergica/content.js'),
+      import('./rinitis-alergica/calculators.js'),
+      import('./rinitis-alergica/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),
