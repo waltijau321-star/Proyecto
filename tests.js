@@ -5336,6 +5336,42 @@ async function run() {
     } finally { raiz.remove(); capa.remove(); }
   });
 
+  // El motor lee cada campo del DOM por su `id` y se lo entrega a compute() bajo su `name`. Si
+  // falta uno de los dos, o se repite dentro de la misma calculadora, el dato no llega y la
+  // pantalla se queda en "Completa todos los campos" sin ningun error. Paso en laberintitis: la
+  // suite entera pasaba porque los casos llaman a compute() directamente, sin tocar la pantalla.
+  const defectosDeCampos = calcs => {
+    const malos = [];
+    (calcs || []).forEach(c => {
+      const campos = (c.fields || []).filter(f => f.type !== 'note');
+      if (!campos.length) malos.push(`${c.key}: sin campos`);
+      ['name', 'id'].forEach(k => {
+        const vistos = new Set();
+        campos.forEach((f, i) => {
+          const v = f[k];
+          if (typeof v !== 'string' || !v.trim()) malos.push(`${c.key}: campo ${i + 1} (${f.label || 'sin label'}) sin ${k}`);
+          else if (vistos.has(v)) malos.push(`${c.key}: ${k} '${v}' repetido`);
+          vistos.add(v);
+        });
+      });
+    });
+    return malos;
+  };
+
+  test('calculadoras: el detector de campos ve un name o un id que falta o se repite', () => {
+    const calc = (...fields) => [{ key: 'x', fields }];
+    const bien = { name: 'a', id: 'x-a', label: 'A', type: 'number' };
+    assertEqual(defectosDeCampos(calc(bien, { type: 'note', text: 'nota' })), []);
+    assertEqual(defectosDeCampos(calc({ ...bien, name: undefined })).length, 1, 'falta name');
+    assertEqual(defectosDeCampos(calc({ ...bien, id: undefined })).length, 1, 'falta id');
+    assertEqual(defectosDeCampos(calc(bien, { ...bien, id: 'x-b' })).length, 1, 'name repetido');
+    assertEqual(defectosDeCampos(calc(bien, { ...bien, name: 'b' })).length, 1, 'id repetido');
+  });
+
+  test('calculadoras generales: cada campo tiene name e id propios', () => {
+    assertEqual(defectosDeCampos(generalCalcMod.generalCalculators), []);
+  });
+
   for (const entry of registry) {
     const topic = await loadTopic(entry.id);
 
@@ -5408,6 +5444,10 @@ async function run() {
         assert(!vistos.has(id), `las preguntas ${vistos.get(id)} y ${i} comparten id de repaso`);
         vistos.set(id, i);
       });
+    });
+
+    test(`esquema[${entry.id}]: cada campo de sus calculadoras tiene name e id propios`, () => {
+      assertEqual(defectosDeCampos(topic.calculators), []);
     });
     // Un <option> se pinta leyendo {value,label} o la forma corta {v,t}. Si una opcion no
     // resuelve ninguna de las dos, el desplegable muestra "undefined" y compute() recibe la
