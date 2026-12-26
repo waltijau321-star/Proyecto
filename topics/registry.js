@@ -1465,6 +1465,17 @@ export const registry = [
     ])
   },
   {
+    id: 'oftalmologia-basica',
+    titulo: 'Oftalmología básica',
+    accent: '#2f6673',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./oftalmologia-basica/content.js'),
+      import('./oftalmologia-basica/calculators.js'),
+      import('./oftalmologia-basica/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),
