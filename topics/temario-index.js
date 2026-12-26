@@ -280,7 +280,7 @@ export const temarioBlocks = [
     intro: 'Problemas oftalmológicos y otorrinolaringológicos frecuentes, y sus manifestaciones de enfermedad sistémica, relevantes para el internista.',
     clusters: [
       { name: 'Oftalmología', items: [{ label: 'Oftalmología básica (ojo rojo y manifestaciones oculares de enfermedad sistémica)', topicId: 'oftalmologia-basica' }, { label: 'Coriorretinitis', topicId: 'coriorretinitis' }] },
-      { name: 'Otorrinolaringología', items: [{ label: 'Otorrinolaringología básica (rinosinusitis, otitis media, vértigo)', topicId: 'otorrinolaringologia-basica' }, 'Laberintitis', 'Cáncer de laringe', { label: 'Rinitis alérgica', topicId: 'rinitis-alergica' }] }
+      { name: 'Otorrinolaringología', items: [{ label: 'Otorrinolaringología básica (rinosinusitis, otitis media, vértigo)', topicId: 'otorrinolaringologia-basica' }, { label: 'Laberintitis', topicId: 'laberintitis' }, 'Cáncer de laringe', { label: 'Rinitis alérgica', topicId: 'rinitis-alergica' }] }
     ]
   },
   {
