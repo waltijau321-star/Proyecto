@@ -1395,6 +1395,14 @@ export const registry = [
     ])
   },
   {
+    id: 'salud-mujer-climaterio', titulo: 'Salud de la mujer: climaterio y anticoncepción', accent: '#b05070', preguntas: 56,
+    load: () => Promise.all([
+      import('./salud-mujer-climaterio/content.js'),
+      import('./salud-mujer-climaterio/calculators.js'),
+      import('./salud-mujer-climaterio/study.js')
+    ])
+  },
+  {
     id: 'convulsiones-embarazo', titulo: 'Convulsiones y embarazo', accent: '#6b4f9a', preguntas: 56,
     load: () => Promise.all([
       import('./convulsiones-embarazo/content.js'),
