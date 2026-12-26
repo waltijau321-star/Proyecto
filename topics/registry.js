@@ -1443,6 +1443,14 @@ export const registry = [
     ])
   },
   {
+    id: 'trastornos-hipofisarios', titulo: 'Trastornos hipofisarios', accent: '#5d5678', preguntas: 36,
+    load: () => Promise.all([
+      import('./trastornos-hipofisarios/content.js'),
+      import('./trastornos-hipofisarios/calculators.js'),
+      import('./trastornos-hipofisarios/study.js')
+    ])
+  },
+  {
     id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
     load: () => Promise.all([
       import('./trastornos-psicosexuales/content.js'),
