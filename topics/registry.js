@@ -1530,6 +1530,17 @@ export const registry = [
     ])
   },
   {
+    id: 'cancer-laringe',
+    titulo: 'Cáncer de laringe',
+    accent: '#7a3b2e',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./cancer-laringe/content.js'),
+      import('./cancer-laringe/calculators.js'),
+      import('./cancer-laringe/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),
