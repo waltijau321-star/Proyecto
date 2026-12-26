@@ -260,8 +260,8 @@ export const temarioBlocks = [
     clusters: [
       { name: 'Trastornos psiquiátricos frecuentes', items: [
         { label: 'Trastornos psiquiátricos frecuentes (depresión, ansiedad)', topicId: 'depresion-ansiedad' },
-        'Esquizofrenia',
-        'Trastornos psicosexuales',
+        { label: 'Esquizofrenia', topicId: 'esquizofrenia' },
+        { label: 'Trastornos psicosexuales', topicId: 'trastornos-psicosexuales' },
         { label: 'Síndromes somatomorfos', topicId: 'sindromes-somatomorfos' },
         { label: 'Anorexia nerviosa', topicId: 'anorexia-nerviosa' },
         { label: 'Otros trastornos psiquiátricos frecuentes (trastornos del sueño, adicciones y alcoholismo, riesgo suicida)', topicId: 'sueno-adicciones-suicidio' }
@@ -280,7 +280,7 @@ export const temarioBlocks = [
     intro: 'Problemas oftalmológicos y otorrinolaringológicos frecuentes, y sus manifestaciones de enfermedad sistémica, relevantes para el internista.',
     clusters: [
       { name: 'Oftalmología', items: ['Oftalmología básica (ojo rojo y manifestaciones oculares de enfermedad sistémica)', 'Coriorretinitis'] },
-      { name: 'Otorrinolaringología', items: ['Otorrinolaringología básica (rinosinusitis, otitis media, vértigo)', 'Laberintitis', 'Cáncer de laringe', 'Rinitis alérgica'] }
+      { name: 'Otorrinolaringología', items: [{ label: 'Otorrinolaringología básica (rinosinusitis, otitis media, vértigo)', topicId: 'otorrinolaringologia-basica' }, 'Laberintitis', 'Cáncer de laringe', { label: 'Rinitis alérgica', topicId: 'rinitis-alergica' }] }
     ]
   },
   {

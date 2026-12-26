@@ -14,7 +14,7 @@
      es atómico, bastaba que una sola petición fallara (red móvil, cuota de almacenamiento en
      iOS) para que el install entero se rechazara y el usuario se quedara SIN offline, en
      silencio y sin forma de notarlo. */
-const CACHE_VERSION = 'residentemed-01ee074b1b';
+const CACHE_VERSION = 'residentemed-45c9003d76';
 const SHELL = [
   './',
   './index.html',
@@ -229,6 +229,12 @@ const CONTENT = [
   './topics/insecticidas-raticidas/content.js',
   './topics/insecticidas-raticidas/calculators.js',
   './topics/insecticidas-raticidas/study.js',
+  './topics/trastornos-psicosexuales/content.js',
+  './topics/trastornos-psicosexuales/calculators.js',
+  './topics/trastornos-psicosexuales/study.js',
+  './topics/esquizofrenia/content.js',
+  './topics/esquizofrenia/calculators.js',
+  './topics/esquizofrenia/study.js',
   './topics/sindromes-somatomorfos/content.js',
   './topics/sindromes-somatomorfos/calculators.js',
   './topics/sindromes-somatomorfos/study.js',
@@ -241,6 +247,12 @@ const CONTENT = [
   './topics/biologia-envejecimiento/content.js',
   './topics/biologia-envejecimiento/calculators.js',
   './topics/biologia-envejecimiento/study.js',
+  './topics/rinitis-alergica/content.js',
+  './topics/rinitis-alergica/calculators.js',
+  './topics/rinitis-alergica/study.js',
+  './topics/otorrinolaringologia-basica/content.js',
+  './topics/otorrinolaringologia-basica/calculators.js',
+  './topics/otorrinolaringologia-basica/study.js',
   './topics/polifarmacia-deprescripcion/content.js',
   './topics/polifarmacia-deprescripcion/calculators.js',
   './topics/polifarmacia-deprescripcion/study.js',

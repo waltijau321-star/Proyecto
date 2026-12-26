@@ -1403,6 +1403,22 @@ export const registry = [
     ])
   },
   {
+    id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
+    load: () => Promise.all([
+      import('./trastornos-psicosexuales/content.js'),
+      import('./trastornos-psicosexuales/calculators.js'),
+      import('./trastornos-psicosexuales/study.js')
+    ])
+  },
+  {
+    id: 'esquizofrenia', titulo: 'Esquizofrenia', accent: '#4a5f7a', preguntas: 36,
+    load: () => Promise.all([
+      import('./esquizofrenia/content.js'),
+      import('./esquizofrenia/calculators.js'),
+      import('./esquizofrenia/study.js')
+    ])
+  },
+  {
     id: 'sindromes-somatomorfos', titulo: 'Síndromes somatomorfos', accent: '#5a6480', preguntas: 36,
     load: () => Promise.all([
       import('./sindromes-somatomorfos/content.js'),
@@ -1424,6 +1440,28 @@ export const registry = [
       import('./sueno-adicciones-suicidio/content.js'),
       import('./sueno-adicciones-suicidio/calculators.js'),
       import('./sueno-adicciones-suicidio/study.js')
+    ])
+  },
+  {
+    id: 'rinitis-alergica',
+    titulo: 'Rinitis alérgica',
+    accent: '#3f6a63',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./rinitis-alergica/content.js'),
+      import('./rinitis-alergica/calculators.js'),
+      import('./rinitis-alergica/study.js')
+    ])
+  },
+  {
+    id: 'otorrinolaringologia-basica',
+    titulo: 'Otorrinolaringología básica',
+    accent: '#7a5540',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./otorrinolaringologia-basica/content.js'),
+      import('./otorrinolaringologia-basica/calculators.js'),
+      import('./otorrinolaringologia-basica/study.js')
     ])
   },
   {
