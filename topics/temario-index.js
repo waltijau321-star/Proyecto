@@ -261,7 +261,7 @@ export const temarioBlocks = [
       { name: 'Trastornos psiquiátricos frecuentes', items: [
         { label: 'Trastornos psiquiátricos frecuentes (depresión, ansiedad)', topicId: 'depresion-ansiedad' },
         { label: 'Esquizofrenia', topicId: 'esquizofrenia' },
-        'Trastornos psicosexuales',
+        { label: 'Trastornos psicosexuales', topicId: 'trastornos-psicosexuales' },
         { label: 'Síndromes somatomorfos', topicId: 'sindromes-somatomorfos' },
         { label: 'Anorexia nerviosa', topicId: 'anorexia-nerviosa' },
         { label: 'Otros trastornos psiquiátricos frecuentes (trastornos del sueño, adicciones y alcoholismo, riesgo suicida)', topicId: 'sueno-adicciones-suicidio' }

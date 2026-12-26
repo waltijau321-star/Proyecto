@@ -1395,6 +1395,14 @@ export const registry = [
     ])
   },
   {
+    id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
+    load: () => Promise.all([
+      import('./trastornos-psicosexuales/content.js'),
+      import('./trastornos-psicosexuales/calculators.js'),
+      import('./trastornos-psicosexuales/study.js')
+    ])
+  },
+  {
     id: 'esquizofrenia', titulo: 'Esquizofrenia', accent: '#4a5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./esquizofrenia/content.js'),
