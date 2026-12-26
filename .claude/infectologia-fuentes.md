@@ -1,5 +1,8 @@
 # Infectología: plan de fuentes
 
+> **Estado al 24/12/2026: bloque completo.** Los cuatro que faltaban ya están publicados: 127 (`7fadbf6`), 139 (`46dc3f1`),
+> 137 (`f99881e`) y 138 (`81a0288`), con fuentes abiertas de PMC que se listan en cada `content.js`. Lo que sigue es el plan original.
+
 Bloque **X del temario, 20 ítems**. Cuando se escribió este plan había 0 construidos; hoy van 13
 (121, 122, 123, 124, 125, 126, 128, 129, 130, 131, 132, 134 y 136, ver Estado). Este documento es el paso previo a escribir:
 qué módulos se hacen, qué fuente sostiene cada uno, qué solapa con lo que ya existe y **qué falta

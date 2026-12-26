@@ -297,7 +297,7 @@ export const temarioBlocks = [
     intro: 'Uso seguro del medicamento y reconocimiento de las intoxicaciones más frecuentes.',
     clusters: [
       { name: 'Prescripción segura', items: ['Reconciliación medicamentosa', 'Interacciones farmacológicas relevantes', 'Ajuste de dosis en falla renal y hepática', 'Reacciones adversas a medicamentos y farmacovigilancia'] },
-      { name: 'Toxicología', items: ['Intoxicación por depresores del sistema nervioso central (benzodiacepinas, opioides, alcohol)', 'Intoxicación por insecticidas y raticidas (organofosforados, carbamatos)', 'Intoxicación por paracetamol (acetaminofén)', 'Intoxicación por salicilatos', 'Intoxicación por alcoholes tóxicos (metanol, etilenglicol)', 'Síndrome serotoninérgico y síndrome neuroléptico maligno', 'Antídotos y su uso'] }
+      { name: 'Toxicología', items: ['Intoxicación por depresores del sistema nervioso central (benzodiacepinas, opioides, alcohol)', { label: 'Intoxicación por insecticidas y raticidas (organofosforados, carbamatos)', topicId: 'insecticidas-raticidas' }, 'Intoxicación por paracetamol (acetaminofén)', 'Intoxicación por salicilatos', 'Intoxicación por alcoholes tóxicos (metanol, etilenglicol)', 'Síndrome serotoninérgico y síndrome neuroléptico maligno', 'Antídotos y su uso'] }
     ]
   },
   {

@@ -1395,6 +1395,14 @@ export const registry = [
     ])
   },
   {
+    id: 'insecticidas-raticidas', titulo: 'Intoxicación por insecticidas y raticidas', accent: '#5a7a3a', preguntas: 47,
+    load: () => Promise.all([
+      import('./insecticidas-raticidas/content.js'),
+      import('./insecticidas-raticidas/calculators.js'),
+      import('./insecticidas-raticidas/study.js')
+    ])
+  },
+  {
     id: 'sindromes-somatomorfos', titulo: 'Síndromes somatomorfos', accent: '#5a6480', preguntas: 36,
     load: () => Promise.all([
       import('./sindromes-somatomorfos/content.js'),
