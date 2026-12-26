@@ -1395,6 +1395,14 @@ export const registry = [
     ])
   },
   {
+    id: 'convulsiones-embarazo', titulo: 'Convulsiones y embarazo', accent: '#6b4f9a', preguntas: 56,
+    load: () => Promise.all([
+      import('./convulsiones-embarazo/content.js'),
+      import('./convulsiones-embarazo/calculators.js'),
+      import('./convulsiones-embarazo/study.js')
+    ])
+  },
+  {
     id: 'complicaciones-embarazo', titulo: 'Complicaciones médicas del embarazo y cáncer ginecológico', accent: '#9a4f6a', preguntas: 58,
     load: () => Promise.all([
       import('./complicaciones-embarazo/content.js'),
