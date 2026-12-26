@@ -1492,6 +1492,17 @@ export const registry = [
     ])
   },
   {
+    id: 'coriorretinitis',
+    titulo: 'Coriorretinitis',
+    accent: '#6b3d5a',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./coriorretinitis/content.js'),
+      import('./coriorretinitis/calculators.js'),
+      import('./coriorretinitis/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),

@@ -14,7 +14,7 @@
      es atómico, bastaba que una sola petición fallara (red móvil, cuota de almacenamiento en
      iOS) para que el install entero se rechazara y el usuario se quedara SIN offline, en
      silencio y sin forma de notarlo. */
-const CACHE_VERSION = 'residentemed-7e342db8ab';
+const CACHE_VERSION = 'residentemed-f2f20b9aed';
 const SHELL = [
   './',
   './index.html',
@@ -262,6 +262,9 @@ const CONTENT = [
   './topics/oftalmologia-basica/content.js',
   './topics/oftalmologia-basica/calculators.js',
   './topics/oftalmologia-basica/study.js',
+  './topics/coriorretinitis/content.js',
+  './topics/coriorretinitis/calculators.js',
+  './topics/coriorretinitis/study.js',
   './topics/polifarmacia-deprescripcion/content.js',
   './topics/polifarmacia-deprescripcion/calculators.js',
   './topics/polifarmacia-deprescripcion/study.js',
