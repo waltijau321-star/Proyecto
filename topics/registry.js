@@ -1395,6 +1395,14 @@ export const registry = [
     ])
   },
   {
+    id: 'complicaciones-embarazo', titulo: 'Complicaciones médicas del embarazo y cáncer ginecológico', accent: '#9a4f6a', preguntas: 58,
+    load: () => Promise.all([
+      import('./complicaciones-embarazo/content.js'),
+      import('./complicaciones-embarazo/calculators.js'),
+      import('./complicaciones-embarazo/study.js')
+    ])
+  },
+  {
     id: 'insecticidas-raticidas', titulo: 'Intoxicación por insecticidas y raticidas', accent: '#5a7a3a', preguntas: 47,
     load: () => Promise.all([
       import('./insecticidas-raticidas/content.js'),
