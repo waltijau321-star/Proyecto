@@ -14,7 +14,7 @@
      es atómico, bastaba que una sola petición fallara (red móvil, cuota de almacenamiento en
      iOS) para que el install entero se rechazara y el usuario se quedara SIN offline, en
      silencio y sin forma de notarlo. */
-const CACHE_VERSION = 'residentemed-aa4ae338a1';
+const CACHE_VERSION = 'residentemed-7e342db8ab';
 const SHELL = [
   './',
   './index.html',
@@ -232,6 +232,9 @@ const CONTENT = [
   './topics/insecticidas-raticidas/content.js',
   './topics/insecticidas-raticidas/calculators.js',
   './topics/insecticidas-raticidas/study.js',
+  './topics/insuficiencia-suprarrenal/content.js',
+  './topics/insuficiencia-suprarrenal/calculators.js',
+  './topics/insuficiencia-suprarrenal/study.js',
   './topics/trastornos-psicosexuales/content.js',
   './topics/trastornos-psicosexuales/calculators.js',
   './topics/trastornos-psicosexuales/study.js',
@@ -256,6 +259,9 @@ const CONTENT = [
   './topics/otorrinolaringologia-basica/content.js',
   './topics/otorrinolaringologia-basica/calculators.js',
   './topics/otorrinolaringologia-basica/study.js',
+  './topics/oftalmologia-basica/content.js',
+  './topics/oftalmologia-basica/calculators.js',
+  './topics/oftalmologia-basica/study.js',
   './topics/polifarmacia-deprescripcion/content.js',
   './topics/polifarmacia-deprescripcion/calculators.js',
   './topics/polifarmacia-deprescripcion/study.js',
