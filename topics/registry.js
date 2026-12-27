@@ -1395,6 +1395,14 @@ export const registry = [
     ])
   },
   {
+    id: 'sepsis-posaborto', titulo: 'Sepsis posaborto', accent: '#8c3a3f', preguntas: 56,
+    load: () => Promise.all([
+      import('./sepsis-posaborto/content.js'),
+      import('./sepsis-posaborto/calculators.js'),
+      import('./sepsis-posaborto/study.js')
+    ])
+  },
+  {
     id: 'salud-mujer-climaterio', titulo: 'Salud de la mujer: climaterio y anticoncepción', accent: '#b05070', preguntas: 56,
     load: () => Promise.all([
       import('./salud-mujer-climaterio/content.js'),
