@@ -1515,6 +1515,14 @@ export const registry = [
     ])
   },
   {
+    id: 'neoplasia-endocrina-multiple', titulo: 'Neoplasia endocrina múltiple y secreción hormonal ectópica', accent: '#6a4f63', preguntas: 36,
+    load: () => Promise.all([
+      import('./neoplasia-endocrina-multiple/content.js'),
+      import('./neoplasia-endocrina-multiple/calculators.js'),
+      import('./neoplasia-endocrina-multiple/study.js')
+    ])
+  },
+  {
     id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
     load: () => Promise.all([
       import('./trastornos-psicosexuales/content.js'),
@@ -1662,6 +1670,28 @@ export const registry = [
       import('./litiasis-obstructiva/content.js'),
       import('./litiasis-obstructiva/calculators.js'),
       import('./litiasis-obstructiva/study.js')
+    ])
+  },
+  {
+    id: 'hemodialisis-dialisis-peritoneal',
+    titulo: 'Hemodiálisis y diálisis peritoneal',
+    accent: '#2f5f73',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./hemodialisis-dialisis-peritoneal/content.js'),
+      import('./hemodialisis-dialisis-peritoneal/calculators.js'),
+      import('./hemodialisis-dialisis-peritoneal/study.js')
+    ])
+  },
+  {
+    id: 'terapias-reemplazo-renal-continuas',
+    titulo: 'Terapias de reemplazo renal continuas',
+    accent: '#35607a',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./terapias-reemplazo-renal-continuas/content.js'),
+      import('./terapias-reemplazo-renal-continuas/calculators.js'),
+      import('./terapias-reemplazo-renal-continuas/study.js')
     ])
   },
   {

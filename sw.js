@@ -14,7 +14,7 @@
      es atómico, bastaba que una sola petición fallara (red móvil, cuota de almacenamiento en
      iOS) para que el install entero se rechazara y el usuario se quedara SIN offline, en
      silencio y sin forma de notarlo. */
-const CACHE_VERSION = 'residentemed-7d4e4c355a';
+const CACHE_VERSION = 'residentemed-4822393dcb';
 const SHELL = [
   './',
   './index.html',
@@ -271,6 +271,9 @@ const CONTENT = [
   './topics/hipogonadismo-ginecomastia/content.js',
   './topics/hipogonadismo-ginecomastia/calculators.js',
   './topics/hipogonadismo-ginecomastia/study.js',
+  './topics/neoplasia-endocrina-multiple/content.js',
+  './topics/neoplasia-endocrina-multiple/calculators.js',
+  './topics/neoplasia-endocrina-multiple/study.js',
   './topics/trastornos-psicosexuales/content.js',
   './topics/trastornos-psicosexuales/calculators.js',
   './topics/trastornos-psicosexuales/study.js',
@@ -319,6 +322,12 @@ const CONTENT = [
   './topics/litiasis-obstructiva/content.js',
   './topics/litiasis-obstructiva/calculators.js',
   './topics/litiasis-obstructiva/study.js',
+  './topics/hemodialisis-dialisis-peritoneal/content.js',
+  './topics/hemodialisis-dialisis-peritoneal/calculators.js',
+  './topics/hemodialisis-dialisis-peritoneal/study.js',
+  './topics/terapias-reemplazo-renal-continuas/content.js',
+  './topics/terapias-reemplazo-renal-continuas/calculators.js',
+  './topics/terapias-reemplazo-renal-continuas/study.js',
   './topics/polifarmacia-deprescripcion/content.js',
   './topics/polifarmacia-deprescripcion/calculators.js',
   './topics/polifarmacia-deprescripcion/study.js',
