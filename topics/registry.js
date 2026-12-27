@@ -1451,6 +1451,14 @@ export const registry = [
     ])
   },
   {
+    id: 'acromegalia-hiperprolactinemia', titulo: 'Acromegalia e hiperprolactinemia', accent: '#7a5a4a', preguntas: 36,
+    load: () => Promise.all([
+      import('./acromegalia-hiperprolactinemia/content.js'),
+      import('./acromegalia-hiperprolactinemia/calculators.js'),
+      import('./acromegalia-hiperprolactinemia/study.js')
+    ])
+  },
+  {
     id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
     load: () => Promise.all([
       import('./trastornos-psicosexuales/content.js'),
