@@ -54,6 +54,17 @@ export const registry = [
     ])
   },
   {
+    id: 'planificacion-anticipada',
+    titulo: 'Planificación anticipada de cuidados',
+    accent: '#5a6b3d',
+    preguntas: 33,
+    load: () => Promise.all([
+      import('./planificacion-anticipada/content.js'),
+      import('./planificacion-anticipada/calculators.js'),
+      import('./planificacion-anticipada/study.js')
+    ])
+  },
+  {
     id: 'consentimiento-confidencialidad',
     titulo: 'Consentimiento informado y confidencialidad',
     accent: '#3d6470',
