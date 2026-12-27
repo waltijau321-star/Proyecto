@@ -1603,6 +1603,17 @@ export const registry = [
     ])
   },
   {
+    id: 'nefrotoxicidad-farmacos',
+    titulo: 'Nefrotoxicidad por fármacos',
+    accent: '#7a4a2e',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./nefrotoxicidad-farmacos/content.js'),
+      import('./nefrotoxicidad-farmacos/calculators.js'),
+      import('./nefrotoxicidad-farmacos/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),
