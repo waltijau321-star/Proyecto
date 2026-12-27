@@ -11,7 +11,8 @@
 //   - Morfina oral a parenteral: [3] da de 2 a 3 veces. Se muestra el intervalo completo.
 //   - La dosis subcutánea para quien nunca tomó opioides NO viene en una fuente: se deriva de la oral ([2], [3]) con esa razón.
 //   - Metoclopramida: [1] la pone primero; [3] no la recomienda en personas de edad muy avanzada.
-//   - [2] perdió los guiones de algunos intervalos en el texto consultado (midazolam «510 mg»): se leen como 5 a 10 y 2,5 a 5.
+//   - [2] perdió los guiones de algunos intervalos en el texto consultado (midazolam «510 mg» en sangrado masivo).
+//     Por eso, la dosis de urgencia se toma de [8]: de 2,5 a 5 mg por vena o de 5 a 10 mg subcutáneos, igual que en `sedacion-paliativa`.
 //   - [1] se escribió para cáncer; su uso en otras enfermedades es por extensión.
 
 export const meta = {
@@ -32,7 +33,8 @@ export const bibliografia = [
   'Nakazawa M, Suzuki T, Shiga T, Suzuki A, Hagiwara N. Deactivation of implantable cardioverter defibrillator in Japanese patients with end-stage heart failure. J Arrhythm. 2021;37(1):196-202. doi:10.1002/joa3.12465',
   'Davies A, Waghorn M, Skene S. Clinical features of audible upper airway secretions ("death rattle") in patients with cancer in the last days of life. Support Care Cancer. 2024;32(7):423. doi:10.1007/s00520-024-08634-9',
   'Bowers B, Antunes BCP, Etkind S, Hopkins SA, Winterburn I, Kuhn I, et al. Anticipatory prescribing in community end-of-life care: systematic review and narrative synthesis of the evidence since 2017. BMJ Support Palliat Care. 2024;13(e3):e612-e623. doi:10.1136/spcare-2022-004080',
-  'Cámara de Diputados del H. Congreso de la Unión. Ley General de Salud, Título Octavo Bis. Texto consolidado con reformas publicadas hasta el 15 de enero de 2026. México.'
+  'Cámara de Diputados del H. Congreso de la Unión. Ley General de Salud, Título Octavo Bis. Texto consolidado con reformas publicadas hasta el 15 de enero de 2026. México.',
+  'Surges SM, Brunsch H, Przyborek M, Jaspers B, Radbruch L. Neue Empfehlungen zur palliativen Sedierung. Schmerz. 2024;38(5):365-373. doi:10.1007/s00482-024-00825-x'
 ];
 
 export const content = {
@@ -273,7 +275,7 @@ export const content = {
       criterios_dx: 'Sangrado masivo que pone en peligro la vida. Obstrucción súbita de la vía aérea. Convulsión que no se detiene o que se repite sin despertar.',
       dx_diferencial: 'Sacudidas por opioide acumulado: son breves, sin pérdida de la conciencia de inicio súbito.',
       tx_medico: 'Quedarse y hablar con calma. Sangrado: toallas oscuras, acostarla sobre el lado que sangra y presionar si es visible. Sofocación: sentarla, ventilador y revisar la traqueostomía.',
-      tx_farmacologico: 'Sangrado masivo con angustia: midazolam de 5 a 10 mg, de preferencia por vena; de 2,5 a 5 mg si no es masivo. Convulsión: midazolam o diazepam. Sofocación: morfina y sedación.',
+      tx_farmacologico: 'Sangrado masivo con angustia: midazolam de 2,5 a 5 mg por vena, o de 5 a 10 mg subcutáneos. Si no descansa, repetir la mitad a los 5 minutos por vena, o a los 20 si es subcutáneo. Convulsión: midazolam o diazepam. Sofocación: morfina y sedación.',
       criterios_uci: 'Las tres necesitan alivio en minutos. La sedación de urgencia es válida aquí.',
       criterios_tips: 'No dejarla sola para buscar equipo. En el sangrado terminal no hace falta tomar signos vitales.',
       prevencion: 'Dosis preparada, toallas oscuras y teléfono a la mano. Conservar el antiepiléptico o cambiarlo por midazolam bajo la piel.',
@@ -334,8 +336,8 @@ export const compCites = {
   'Boca, sed e hidratación': { definicion: [1], epidemiologia: [3], criterios_dx: [3], tx_medico: [1, 3], criterios_tips: [1], pronostico: [1, 7] },
   'Orina, heces y piel': { definicion: [1, 3], epidemiologia: [3], criterios_dx: [3], tx_farmacologico: [2, 3] },
   'Fiebre, ansiedad y tristeza': { criterios_dx: [2], tx_farmacologico: [2], criterios_tips: [3] },
-  // [3], 3.12: paños oscuros, no tomar signos vitales, acostar sobre el lado que sangra; [2], rec. 34: midazolam.
-  'Urgencias: sangrado, sofocación y convulsiones': { criterios_dx: [3], tx_medico: [3], tx_farmacologico: [2, 3], criterios_uci: [1, 3], criterios_tips: [3], prevencion: [1] },
+  // [3], 3.12: paños oscuros, no tomar signos vitales, acostar sobre el lado que sangra. [8], tabla 1: bolo y repetición de midazolam.
+  'Urgencias: sangrado, sofocación y convulsiones': { criterios_dx: [3], tx_medico: [3], tx_farmacologico: [3, 8], criterios_uci: [1, 3], criterios_tips: [3], prevencion: [1] },
   // [1]: "(i) not adequately relieve distress, (ii) not provide relief in an appropriate time frame or (iii) be associated with intolerable toxicity".
   'Síntoma que no cede': { epidemiologia: [1], criterios_dx: [1], tx_medico: [1], pronostico: [1] }
 };

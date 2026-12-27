@@ -54,6 +54,17 @@ export const registry = [
     ])
   },
   {
+    id: 'principios-bioetica',
+    titulo: 'Principios de bioética clínica',
+    accent: '#3f5a7a',
+    preguntas: 33,
+    load: () => Promise.all([
+      import('./principios-bioetica/content.js'),
+      import('./principios-bioetica/calculators.js'),
+      import('./principios-bioetica/study.js')
+    ])
+  },
+  {
     id: 'sedacion-paliativa',
     titulo: 'Sedación paliativa',
     accent: '#4a4a7a',
