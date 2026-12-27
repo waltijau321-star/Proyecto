@@ -1475,6 +1475,14 @@ export const registry = [
     ])
   },
   {
+    id: 'incidentaloma-suprarrenal', titulo: 'Incidentaloma y neoplasias suprarrenales', accent: '#6b5a3d', preguntas: 36,
+    load: () => Promise.all([
+      import('./incidentaloma-suprarrenal/content.js'),
+      import('./incidentaloma-suprarrenal/calculators.js'),
+      import('./incidentaloma-suprarrenal/study.js')
+    ])
+  },
+  {
     id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
     load: () => Promise.all([
       import('./trastornos-psicosexuales/content.js'),
