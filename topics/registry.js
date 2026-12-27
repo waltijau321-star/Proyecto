@@ -1467,6 +1467,14 @@ export const registry = [
     ])
   },
   {
+    id: 'sindromes-poliuricos', titulo: 'Síndromes poliúricos (diabetes insípida)', accent: '#3d6a7a', preguntas: 36,
+    load: () => Promise.all([
+      import('./sindromes-poliuricos/content.js'),
+      import('./sindromes-poliuricos/calculators.js'),
+      import('./sindromes-poliuricos/study.js')
+    ])
+  },
+  {
     id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
     load: () => Promise.all([
       import('./trastornos-psicosexuales/content.js'),
