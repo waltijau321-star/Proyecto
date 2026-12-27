@@ -1499,6 +1499,14 @@ export const registry = [
     ])
   },
   {
+    id: 'hipogonadismo-ginecomastia', titulo: 'Hipogonadismo y ginecomastia', accent: '#4a6275', preguntas: 36,
+    load: () => Promise.all([
+      import('./hipogonadismo-ginecomastia/content.js'),
+      import('./hipogonadismo-ginecomastia/calculators.js'),
+      import('./hipogonadismo-ginecomastia/study.js')
+    ])
+  },
+  {
     id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
     load: () => Promise.all([
       import('./trastornos-psicosexuales/content.js'),
@@ -1624,6 +1632,28 @@ export const registry = [
       import('./nefropatia-tubulointersticial/content.js'),
       import('./nefropatia-tubulointersticial/calculators.js'),
       import('./nefropatia-tubulointersticial/study.js')
+    ])
+  },
+  {
+    id: 'nefrotoxicidad-farmacos',
+    titulo: 'Nefrotoxicidad por fármacos',
+    accent: '#7a4a2e',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./nefrotoxicidad-farmacos/content.js'),
+      import('./nefrotoxicidad-farmacos/calculators.js'),
+      import('./nefrotoxicidad-farmacos/study.js')
+    ])
+  },
+  {
+    id: 'litiasis-obstructiva',
+    titulo: 'Litiasis urinaria y nefropatía obstructiva',
+    accent: '#5b5a8a',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./litiasis-obstructiva/content.js'),
+      import('./litiasis-obstructiva/calculators.js'),
+      import('./litiasis-obstructiva/study.js')
     ])
   },
   {

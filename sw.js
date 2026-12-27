@@ -14,7 +14,7 @@
      es atómico, bastaba que una sola petición fallara (red móvil, cuota de almacenamiento en
      iOS) para que el install entero se rechazara y el usuario se quedara SIN offline, en
      silencio y sin forma de notarlo. */
-const CACHE_VERSION = 'residentemed-446f1b2660';
+const CACHE_VERSION = 'residentemed-95da01d2d7';
 const SHELL = [
   './',
   './index.html',
@@ -265,6 +265,9 @@ const CONTENT = [
   './topics/incidentaloma-suprarrenal/content.js',
   './topics/incidentaloma-suprarrenal/calculators.js',
   './topics/incidentaloma-suprarrenal/study.js',
+  './topics/hipogonadismo-ginecomastia/content.js',
+  './topics/hipogonadismo-ginecomastia/calculators.js',
+  './topics/hipogonadismo-ginecomastia/study.js',
   './topics/trastornos-psicosexuales/content.js',
   './topics/trastornos-psicosexuales/calculators.js',
   './topics/trastornos-psicosexuales/study.js',
@@ -307,6 +310,12 @@ const CONTENT = [
   './topics/nefropatia-tubulointersticial/content.js',
   './topics/nefropatia-tubulointersticial/calculators.js',
   './topics/nefropatia-tubulointersticial/study.js',
+  './topics/nefrotoxicidad-farmacos/content.js',
+  './topics/nefrotoxicidad-farmacos/calculators.js',
+  './topics/nefrotoxicidad-farmacos/study.js',
+  './topics/litiasis-obstructiva/content.js',
+  './topics/litiasis-obstructiva/calculators.js',
+  './topics/litiasis-obstructiva/study.js',
   './topics/polifarmacia-deprescripcion/content.js',
   './topics/polifarmacia-deprescripcion/calculators.js',
   './topics/polifarmacia-deprescripcion/study.js',
