@@ -297,7 +297,7 @@ export const temarioBlocks = [
     intro: 'Uso seguro del medicamento y reconocimiento de las intoxicaciones más frecuentes.',
     clusters: [
       { name: 'Prescripción segura', items: ['Reconciliación medicamentosa', 'Interacciones farmacológicas relevantes', 'Ajuste de dosis en falla renal y hepática', 'Reacciones adversas a medicamentos y farmacovigilancia'] },
-      { name: 'Toxicología', items: [{ label: 'Intoxicación por depresores del sistema nervioso central (benzodiacepinas, opioides, alcohol)', topicId: 'depresores-snc' }, { label: 'Intoxicación por insecticidas y raticidas (organofosforados, carbamatos)', topicId: 'insecticidas-raticidas' }, 'Intoxicación por paracetamol (acetaminofén)', { label: 'Intoxicación por salicilatos', topicId: 'salicilatos' }, { label: 'Intoxicación por alcoholes tóxicos (metanol, etilenglicol)', topicId: 'alcoholes-toxicos' }, { label: 'Síndrome serotoninérgico y síndrome neuroléptico maligno', topicId: 'sindrome-serotoninergico-neuroleptico' }, 'Antídotos y su uso'] }
+      { name: 'Toxicología', items: [{ label: 'Intoxicación por depresores del sistema nervioso central (benzodiacepinas, opioides, alcohol)', topicId: 'depresores-snc' }, { label: 'Intoxicación por insecticidas y raticidas (organofosforados, carbamatos)', topicId: 'insecticidas-raticidas' }, 'Intoxicación por paracetamol (acetaminofén)', { label: 'Intoxicación por salicilatos', topicId: 'salicilatos' }, { label: 'Intoxicación por alcoholes tóxicos (metanol, etilenglicol)', topicId: 'alcoholes-toxicos' }, { label: 'Síndrome serotoninérgico y síndrome neuroléptico maligno', topicId: 'sindrome-serotoninergico-neuroleptico' }, { label: 'Antídotos y su uso', topicId: 'antidotos' }] }
     ]
   },
   {

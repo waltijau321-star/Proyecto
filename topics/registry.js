@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'antidotos',
+    titulo: 'Antídotos y su uso',
+    accent: '#2f6b5a',
+    preguntas: 35,
+    load: () => Promise.all([
+      import('./antidotos/content.js'),
+      import('./antidotos/calculators.js'),
+      import('./antidotos/study.js')
+    ])
+  },
+  {
     id: 'sindrome-serotoninergico-neuroleptico',
     titulo: 'Síndrome serotoninérgico y neuroléptico maligno',
     accent: '#7a3d5a',
