@@ -43,6 +43,28 @@ export const registry = [
     ])
   },
   {
+    id: 'sindrome-serotoninergico-neuroleptico',
+    titulo: 'Síndrome serotoninérgico y neuroléptico maligno',
+    accent: '#7a3d5a',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./sindrome-serotoninergico-neuroleptico/content.js'),
+      import('./sindrome-serotoninergico-neuroleptico/calculators.js'),
+      import('./sindrome-serotoninergico-neuroleptico/study.js')
+    ])
+  },
+  {
+    id: 'principios-bioetica',
+    titulo: 'Principios de bioética clínica',
+    accent: '#3f5a7a',
+    preguntas: 33,
+    load: () => Promise.all([
+      import('./principios-bioetica/content.js'),
+      import('./principios-bioetica/calculators.js'),
+      import('./principios-bioetica/study.js')
+    ])
+  },
+  {
     id: 'sedacion-paliativa',
     titulo: 'Sedación paliativa',
     accent: '#4a4a7a',
@@ -1744,6 +1766,17 @@ export const registry = [
       import('./trasplante-renal/content.js'),
       import('./trasplante-renal/calculators.js'),
       import('./trasplante-renal/study.js')
+    ])
+  },
+  {
+    id: 'cancer-mama',
+    titulo: 'Cáncer de mama',
+    accent: '#9a3f68',
+    preguntas: 38,
+    load: () => Promise.all([
+      import('./cancer-mama/content.js'),
+      import('./cancer-mama/calculators.js'),
+      import('./cancer-mama/study.js')
     ])
   },
   {

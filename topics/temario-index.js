@@ -250,7 +250,7 @@ export const temarioBlocks = [
     title: 'XV. Salud de la Mujer y Embarazo',
     intro: 'Problemas médicos específicos de la salud de la mujer y las complicaciones médicas del embarazo que el internista debe reconocer.',
     clusters: [
-      { name: 'Salud de la mujer', items: [{ label: 'Salud de la mujer (climaterio, anticoncepción, cribado ginecológico)', topicId: 'salud-mujer-climaterio' }, 'Cáncer de mama'] },
+      { name: 'Salud de la mujer', items: [{ label: 'Salud de la mujer (climaterio, anticoncepción, cribado ginecológico)', topicId: 'salud-mujer-climaterio' }, { label: 'Cáncer de mama', topicId: 'cancer-mama' }] },
       { name: 'Complicaciones médicas del embarazo', items: [{ label: 'Complicaciones médicas del embarazo (preeclampsia-eclampsia, síndrome de HELLP) y cáncer ginecológico', topicId: 'complicaciones-embarazo' }, 'Cardiopatía y embarazo', { label: 'Lupus eritematoso y embarazo', topicId: 'lupus-eritematoso-sistemico' }, { label: 'Convulsiones y embarazo', topicId: 'convulsiones-embarazo' }, 'Tiroiditis posparto', { label: 'Sepsis posaborto', topicId: 'sepsis-posaborto' }] }
     ]
   },
@@ -288,7 +288,7 @@ export const temarioBlocks = [
     intro: 'Competencias esenciales para el acompañamiento integral del paciente y su familia.',
     clusters: [
       { name: 'Control de síntomas', items: [{ label: 'Manejo del dolor y síntomas al final de la vida', topicId: 'sintomas-final-vida' }, { label: 'Sedación paliativa', topicId: 'sedacion-paliativa' }] },
-      { name: 'Toma de decisiones', items: ['Planificación anticipada de cuidados', 'Principios de bioética clínica', 'Comunicación de malas noticias', 'Futilidad terapéutica y limitación del esfuerzo terapéutico', 'Consentimiento informado y confidencialidad'] },
+      { name: 'Toma de decisiones', items: ['Planificación anticipada de cuidados', { label: 'Principios de bioética clínica', topicId: 'principios-bioetica' }, 'Comunicación de malas noticias', 'Futilidad terapéutica y limitación del esfuerzo terapéutico', 'Consentimiento informado y confidencialidad'] },
       { name: 'Tanatología y relación médico-paciente', items: ['Tanatología: el proceso de morir y el duelo', 'Duelo y apoyo a la familia', 'Relación médico-paciente'] }
     ]
   },
@@ -297,7 +297,7 @@ export const temarioBlocks = [
     intro: 'Uso seguro del medicamento y reconocimiento de las intoxicaciones más frecuentes.',
     clusters: [
       { name: 'Prescripción segura', items: ['Reconciliación medicamentosa', 'Interacciones farmacológicas relevantes', 'Ajuste de dosis en falla renal y hepática', 'Reacciones adversas a medicamentos y farmacovigilancia'] },
-      { name: 'Toxicología', items: [{ label: 'Intoxicación por depresores del sistema nervioso central (benzodiacepinas, opioides, alcohol)', topicId: 'depresores-snc' }, { label: 'Intoxicación por insecticidas y raticidas (organofosforados, carbamatos)', topicId: 'insecticidas-raticidas' }, 'Intoxicación por paracetamol (acetaminofén)', { label: 'Intoxicación por salicilatos', topicId: 'salicilatos' }, { label: 'Intoxicación por alcoholes tóxicos (metanol, etilenglicol)', topicId: 'alcoholes-toxicos' }, 'Síndrome serotoninérgico y síndrome neuroléptico maligno', 'Antídotos y su uso'] }
+      { name: 'Toxicología', items: [{ label: 'Intoxicación por depresores del sistema nervioso central (benzodiacepinas, opioides, alcohol)', topicId: 'depresores-snc' }, { label: 'Intoxicación por insecticidas y raticidas (organofosforados, carbamatos)', topicId: 'insecticidas-raticidas' }, 'Intoxicación por paracetamol (acetaminofén)', { label: 'Intoxicación por salicilatos', topicId: 'salicilatos' }, { label: 'Intoxicación por alcoholes tóxicos (metanol, etilenglicol)', topicId: 'alcoholes-toxicos' }, { label: 'Síndrome serotoninérgico y síndrome neuroléptico maligno', topicId: 'sindrome-serotoninergico-neuroleptico' }, 'Antídotos y su uso'] }
     ]
   },
   {

@@ -14,7 +14,7 @@
      es atómico, bastaba que una sola petición fallara (red móvil, cuota de almacenamiento en
      iOS) para que el install entero se rechazara y el usuario se quedara SIN offline, en
      silencio y sin forma de notarlo. */
-const CACHE_VERSION = 'residentemed-80c0c0601f';
+const CACHE_VERSION = 'residentemed-2d1ca48e81';
 const SHELL = [
   './',
   './index.html',
@@ -271,6 +271,12 @@ const CONTENT = [
   './topics/hipogonadismo-ginecomastia/content.js',
   './topics/hipogonadismo-ginecomastia/calculators.js',
   './topics/hipogonadismo-ginecomastia/study.js',
+  './topics/sindrome-serotoninergico-neuroleptico/content.js',
+  './topics/sindrome-serotoninergico-neuroleptico/calculators.js',
+  './topics/sindrome-serotoninergico-neuroleptico/study.js',
+  './topics/principios-bioetica/content.js',
+  './topics/principios-bioetica/calculators.js',
+  './topics/principios-bioetica/study.js',
   './topics/sedacion-paliativa/content.js',
   './topics/sedacion-paliativa/calculators.js',
   './topics/sedacion-paliativa/study.js',
@@ -343,6 +349,9 @@ const CONTENT = [
   './topics/trasplante-renal/content.js',
   './topics/trasplante-renal/calculators.js',
   './topics/trasplante-renal/study.js',
+  './topics/cancer-mama/content.js',
+  './topics/cancer-mama/calculators.js',
+  './topics/cancer-mama/study.js',
   './topics/polifarmacia-deprescripcion/content.js',
   './topics/polifarmacia-deprescripcion/calculators.js',
   './topics/polifarmacia-deprescripcion/study.js',
