@@ -1758,6 +1758,17 @@ export const registry = [
     ])
   },
   {
+    id: 'cancer-mama',
+    titulo: 'Cáncer de mama',
+    accent: '#9a3f68',
+    preguntas: 38,
+    load: () => Promise.all([
+      import('./cancer-mama/content.js'),
+      import('./cancer-mama/calculators.js'),
+      import('./cancer-mama/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),
