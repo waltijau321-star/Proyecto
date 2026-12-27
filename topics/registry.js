@@ -1769,6 +1769,17 @@ export const registry = [
     ])
   },
   {
+    id: 'cardiopatia-embarazo',
+    titulo: 'Cardiopatía y embarazo',
+    accent: '#a0455a',
+    preguntas: 38,
+    load: () => Promise.all([
+      import('./cardiopatia-embarazo/content.js'),
+      import('./cardiopatia-embarazo/calculators.js'),
+      import('./cardiopatia-embarazo/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),

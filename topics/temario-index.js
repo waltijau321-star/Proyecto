@@ -251,7 +251,7 @@ export const temarioBlocks = [
     intro: 'Problemas médicos específicos de la salud de la mujer y las complicaciones médicas del embarazo que el internista debe reconocer.',
     clusters: [
       { name: 'Salud de la mujer', items: [{ label: 'Salud de la mujer (climaterio, anticoncepción, cribado ginecológico)', topicId: 'salud-mujer-climaterio' }, { label: 'Cáncer de mama', topicId: 'cancer-mama' }] },
-      { name: 'Complicaciones médicas del embarazo', items: [{ label: 'Complicaciones médicas del embarazo (preeclampsia-eclampsia, síndrome de HELLP) y cáncer ginecológico', topicId: 'complicaciones-embarazo' }, 'Cardiopatía y embarazo', { label: 'Lupus eritematoso y embarazo', topicId: 'lupus-eritematoso-sistemico' }, { label: 'Convulsiones y embarazo', topicId: 'convulsiones-embarazo' }, 'Tiroiditis posparto', { label: 'Sepsis posaborto', topicId: 'sepsis-posaborto' }] }
+      { name: 'Complicaciones médicas del embarazo', items: [{ label: 'Complicaciones médicas del embarazo (preeclampsia-eclampsia, síndrome de HELLP) y cáncer ginecológico', topicId: 'complicaciones-embarazo' }, { label: 'Cardiopatía y embarazo', topicId: 'cardiopatia-embarazo' }, { label: 'Lupus eritematoso y embarazo', topicId: 'lupus-eritematoso-sistemico' }, { label: 'Convulsiones y embarazo', topicId: 'convulsiones-embarazo' }, 'Tiroiditis posparto', { label: 'Sepsis posaborto', topicId: 'sepsis-posaborto' }] }
     ]
   },
   {
