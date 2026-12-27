@@ -1507,6 +1507,14 @@ export const registry = [
     ])
   },
   {
+    id: 'neoplasia-endocrina-multiple', titulo: 'Neoplasia endocrina múltiple y secreción hormonal ectópica', accent: '#6a4f63', preguntas: 36,
+    load: () => Promise.all([
+      import('./neoplasia-endocrina-multiple/content.js'),
+      import('./neoplasia-endocrina-multiple/calculators.js'),
+      import('./neoplasia-endocrina-multiple/study.js')
+    ])
+  },
+  {
     id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
     load: () => Promise.all([
       import('./trastornos-psicosexuales/content.js'),
