@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'sindrome-serotoninergico-neuroleptico',
+    titulo: 'Síndrome serotoninérgico y neuroléptico maligno',
+    accent: '#7a3d5a',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./sindrome-serotoninergico-neuroleptico/content.js'),
+      import('./sindrome-serotoninergico-neuroleptico/calculators.js'),
+      import('./sindrome-serotoninergico-neuroleptico/study.js')
+    ])
+  },
+  {
     id: 'consentimiento-confidencialidad',
     titulo: 'Consentimiento informado y confidencialidad',
     accent: '#3d6470',
@@ -1755,6 +1766,17 @@ export const registry = [
       import('./trasplante-renal/content.js'),
       import('./trasplante-renal/calculators.js'),
       import('./trasplante-renal/study.js')
+    ])
+  },
+  {
+    id: 'cancer-mama',
+    titulo: 'Cáncer de mama',
+    accent: '#9a3f68',
+    preguntas: 38,
+    load: () => Promise.all([
+      import('./cancer-mama/content.js'),
+      import('./cancer-mama/calculators.js'),
+      import('./cancer-mama/study.js')
     ])
   },
   {
