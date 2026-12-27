@@ -1427,6 +1427,14 @@ export const registry = [
     ])
   },
   {
+    id: 'depresores-snc', titulo: 'Intoxicación por depresores del SNC', accent: '#4a4e8c', preguntas: 113,
+    load: () => Promise.all([
+      import('./depresores-snc/content.js'),
+      import('./depresores-snc/calculators.js'),
+      import('./depresores-snc/study.js')
+    ])
+  },
+  {
     id: 'salicilatos', titulo: 'Intoxicación por salicilatos', accent: '#8a5a2e', preguntas: 92,
     load: () => Promise.all([
       import('./salicilatos/content.js'),
