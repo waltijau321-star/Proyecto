@@ -1515,6 +1515,14 @@ export const registry = [
     ])
   },
   {
+    id: 'pancreatitis-aguda-cronica', titulo: 'Pancreatitis aguda y crónica', accent: '#a8562a', preguntas: 36,
+    load: () => Promise.all([
+      import('./pancreatitis-aguda-cronica/content.js'),
+      import('./pancreatitis-aguda-cronica/calculators.js'),
+      import('./pancreatitis-aguda-cronica/study.js')
+    ])
+  },
+  {
     id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
     load: () => Promise.all([
       import('./trastornos-psicosexuales/content.js'),
