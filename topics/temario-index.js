@@ -288,7 +288,7 @@ export const temarioBlocks = [
     intro: 'Competencias esenciales para el acompañamiento integral del paciente y su familia.',
     clusters: [
       { name: 'Control de síntomas', items: [{ label: 'Manejo del dolor y síntomas al final de la vida', topicId: 'sintomas-final-vida' }, { label: 'Sedación paliativa', topicId: 'sedacion-paliativa' }] },
-      { name: 'Toma de decisiones', items: ['Planificación anticipada de cuidados', { label: 'Principios de bioética clínica', topicId: 'principios-bioetica' }, 'Comunicación de malas noticias', 'Futilidad terapéutica y limitación del esfuerzo terapéutico', 'Consentimiento informado y confidencialidad'] },
+      { name: 'Toma de decisiones', items: ['Planificación anticipada de cuidados', { label: 'Principios de bioética clínica', topicId: 'principios-bioetica' }, 'Comunicación de malas noticias', 'Futilidad terapéutica y limitación del esfuerzo terapéutico', { label: 'Consentimiento informado y confidencialidad', topicId: 'consentimiento-confidencialidad' }] },
       { name: 'Tanatología y relación médico-paciente', items: ['Tanatología: el proceso de morir y el duelo', 'Duelo y apoyo a la familia', 'Relación médico-paciente'] }
     ]
   },

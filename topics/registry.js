@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'consentimiento-confidencialidad',
+    titulo: 'Consentimiento informado y confidencialidad',
+    accent: '#3d6470',
+    preguntas: 33,
+    load: () => Promise.all([
+      import('./consentimiento-confidencialidad/content.js'),
+      import('./consentimiento-confidencialidad/calculators.js'),
+      import('./consentimiento-confidencialidad/study.js')
+    ])
+  },
+  {
     id: 'principios-bioetica',
     titulo: 'Principios de bioética clínica',
     accent: '#3f5a7a',
