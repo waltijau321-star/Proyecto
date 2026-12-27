@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'sintomas-final-vida',
+    titulo: 'Manejo del dolor y síntomas al final de la vida',
+    accent: '#5a5480',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./sintomas-final-vida/content.js'),
+      import('./sintomas-final-vida/calculators.js'),
+      import('./sintomas-final-vida/study.js')
+    ])
+  },
+  {
     id: 'soporte-sintomas-cancer',
     titulo: 'Cuidados de soporte y control de síntomas en cáncer',
     accent: '#3d6b6b',
@@ -1520,6 +1531,14 @@ export const registry = [
       import('./neoplasia-endocrina-multiple/content.js'),
       import('./neoplasia-endocrina-multiple/calculators.js'),
       import('./neoplasia-endocrina-multiple/study.js')
+    ])
+  },
+  {
+    id: 'pancreatitis-aguda-cronica', titulo: 'Pancreatitis aguda y crónica', accent: '#a8562a', preguntas: 36,
+    load: () => Promise.all([
+      import('./pancreatitis-aguda-cronica/content.js'),
+      import('./pancreatitis-aguda-cronica/calculators.js'),
+      import('./pancreatitis-aguda-cronica/study.js')
     ])
   },
   {

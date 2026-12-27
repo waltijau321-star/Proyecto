@@ -147,7 +147,7 @@ export const temarioBlocks = [
     intro: 'Enfermedades del tubo digestivo, hígado y vía biliar, con énfasis en las complicaciones agudas que definen el ingreso hospitalario.',
     clusters: [
       { name: 'Tubo digestivo alto y bajo', items: ['ERGE y trastornos esofágicos', 'Enfermedad ácido-péptica y H. pylori', 'Enfermedad inflamatoria intestinal y síndrome de intestino irritable', { label: 'Hemorragia digestiva alta y baja', topicId: 'hemorragia-digestiva' }, { label: 'Enfermedad diverticular del colon', topicId: 'enfermedad-diverticular' }, 'Enfermedad vascular del intestino (isquemia mesentérica)', 'Neoplasias del esófago, estómago y colon-recto', 'Síndrome diarreico crónico y malabsorción intestinal', 'Constipación', 'Disfagia'] },
-      { name: 'Páncreas y vía biliar', items: ['Pancreatitis aguda y crónica', 'Colestasis y enfermedades de la vía biliar', 'Neoplasias del páncreas y vía biliar'] },
+      { name: 'Páncreas y vía biliar', items: [{ label: 'Pancreatitis aguda y crónica', topicId: 'pancreatitis-aguda-cronica' }, 'Colestasis y enfermedades de la vía biliar', 'Neoplasias del páncreas y vía biliar'] },
       { name: 'Hepatología', items: [
         { label: 'Hepatitis virales', topicId: 'hepatitis-virales' },
         { label: 'Enfermedad hepática por alcohol y MASLD', topicId: 'hepatopatia-alcohol-masld' },
@@ -287,7 +287,7 @@ export const temarioBlocks = [
     title: 'XIX. Cuidados Paliativos, Bioética y Comunicación',
     intro: 'Competencias esenciales para el acompañamiento integral del paciente y su familia.',
     clusters: [
-      { name: 'Control de síntomas', items: ['Manejo del dolor y síntomas al final de la vida', 'Sedación paliativa'] },
+      { name: 'Control de síntomas', items: [{ label: 'Manejo del dolor y síntomas al final de la vida', topicId: 'sintomas-final-vida' }, 'Sedación paliativa'] },
       { name: 'Toma de decisiones', items: ['Planificación anticipada de cuidados', 'Principios de bioética clínica', 'Comunicación de malas noticias', 'Futilidad terapéutica y limitación del esfuerzo terapéutico', 'Consentimiento informado y confidencialidad'] },
       { name: 'Tanatología y relación médico-paciente', items: ['Tanatología: el proceso de morir y el duelo', 'Duelo y apoyo a la familia', 'Relación médico-paciente'] }
     ]
