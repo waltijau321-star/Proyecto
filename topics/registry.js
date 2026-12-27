@@ -1459,6 +1459,14 @@ export const registry = [
     ])
   },
   {
+    id: 'acromegalia-hiperprolactinemia', titulo: 'Acromegalia e hiperprolactinemia', accent: '#7a5a4a', preguntas: 36,
+    load: () => Promise.all([
+      import('./acromegalia-hiperprolactinemia/content.js'),
+      import('./acromegalia-hiperprolactinemia/calculators.js'),
+      import('./acromegalia-hiperprolactinemia/study.js')
+    ])
+  },
+  {
     id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
     load: () => Promise.all([
       import('./trastornos-psicosexuales/content.js'),
@@ -1562,6 +1570,17 @@ export const registry = [
       import('./cancer-laringe/content.js'),
       import('./cancer-laringe/calculators.js'),
       import('./cancer-laringe/study.js')
+    ])
+  },
+  {
+    id: 'enfermedad-renal-poliquistica',
+    titulo: 'Enfermedad renal poliquística',
+    accent: '#3b6a7d',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./enfermedad-renal-poliquistica/content.js'),
+      import('./enfermedad-renal-poliquistica/calculators.js'),
+      import('./enfermedad-renal-poliquistica/study.js')
     ])
   },
   {

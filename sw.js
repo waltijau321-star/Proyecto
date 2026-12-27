@@ -14,7 +14,7 @@
      es atómico, bastaba que una sola petición fallara (red móvil, cuota de almacenamiento en
      iOS) para que el install entero se rechazara y el usuario se quedara SIN offline, en
      silencio y sin forma de notarlo. */
-const CACHE_VERSION = 'residentemed-02da5fa7bd';
+const CACHE_VERSION = 'residentemed-0d6e82a506';
 const SHELL = [
   './',
   './index.html',
@@ -250,6 +250,9 @@ const CONTENT = [
   './topics/trastornos-hipofisarios/content.js',
   './topics/trastornos-hipofisarios/calculators.js',
   './topics/trastornos-hipofisarios/study.js',
+  './topics/acromegalia-hiperprolactinemia/content.js',
+  './topics/acromegalia-hiperprolactinemia/calculators.js',
+  './topics/acromegalia-hiperprolactinemia/study.js',
   './topics/trastornos-psicosexuales/content.js',
   './topics/trastornos-psicosexuales/calculators.js',
   './topics/trastornos-psicosexuales/study.js',
@@ -286,6 +289,9 @@ const CONTENT = [
   './topics/cancer-laringe/content.js',
   './topics/cancer-laringe/calculators.js',
   './topics/cancer-laringe/study.js',
+  './topics/enfermedad-renal-poliquistica/content.js',
+  './topics/enfermedad-renal-poliquistica/calculators.js',
+  './topics/enfermedad-renal-poliquistica/study.js',
   './topics/polifarmacia-deprescripcion/content.js',
   './topics/polifarmacia-deprescripcion/calculators.js',
   './topics/polifarmacia-deprescripcion/study.js',
