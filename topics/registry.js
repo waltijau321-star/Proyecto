@@ -1557,6 +1557,17 @@ export const registry = [
     ])
   },
   {
+    id: 'enfermedad-renal-poliquistica',
+    titulo: 'Enfermedad renal poliquística',
+    accent: '#3b6a7d',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./enfermedad-renal-poliquistica/content.js'),
+      import('./enfermedad-renal-poliquistica/calculators.js'),
+      import('./enfermedad-renal-poliquistica/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),
