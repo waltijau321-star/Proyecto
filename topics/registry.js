@@ -1706,6 +1706,17 @@ export const registry = [
     ])
   },
   {
+    id: 'trasplante-renal',
+    titulo: 'Trasplante renal',
+    accent: '#7a4a5e',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./trasplante-renal/content.js'),
+      import('./trasplante-renal/calculators.js'),
+      import('./trasplante-renal/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),
