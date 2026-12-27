@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'sedacion-paliativa',
+    titulo: 'Sedación paliativa',
+    accent: '#4a4a7a',
+    preguntas: 35,
+    load: () => Promise.all([
+      import('./sedacion-paliativa/content.js'),
+      import('./sedacion-paliativa/calculators.js'),
+      import('./sedacion-paliativa/study.js')
+    ])
+  },
+  {
     id: 'sintomas-final-vida',
     titulo: 'Manejo del dolor y síntomas al final de la vida',
     accent: '#5a5480',
