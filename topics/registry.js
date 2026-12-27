@@ -1491,6 +1491,14 @@ export const registry = [
     ])
   },
   {
+    id: 'hipogonadismo-ginecomastia', titulo: 'Hipogonadismo y ginecomastia', accent: '#4a6275', preguntas: 36,
+    load: () => Promise.all([
+      import('./hipogonadismo-ginecomastia/content.js'),
+      import('./hipogonadismo-ginecomastia/calculators.js'),
+      import('./hipogonadismo-ginecomastia/study.js')
+    ])
+  },
+  {
     id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
     load: () => Promise.all([
       import('./trastornos-psicosexuales/content.js'),
