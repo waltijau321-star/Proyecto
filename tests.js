@@ -5543,6 +5543,19 @@ async function run() {
     test(`esquema[${entry.id}]: tiene al menos 1 flashcard`, () => {
       assert(Array.isArray(topic.study.flashcards) && topic.study.flashcards.length > 0, 'study.flashcards vacío o ausente');
     });
+    // El motor lee `front` y `back` (engine/flashcard-deck.js y engine/study-view.js); el quiz, en
+    // cambio, usa `q`, así que copiar la forma del quiz a las tarjetas es el error natural. Tres temas
+    // publicados salieron con { q, a } y pintaron "undefined" en las dos caras de 153 tarjetas
+    // (corregido en b0396f7): la prueba de arriba solo miraba que el arreglo no estuviera vacío.
+    test(`esquema[${entry.id}]: cada tarjeta de repaso tiene texto en las dos caras`, () => {
+      const cards = Array.isArray(topic.study.flashcards) ? topic.study.flashcards : [];
+      const texto = v => typeof v === 'string' && v.trim().length > 0;
+      const malas = cards
+        .map((c, i) => ({ i, c }))
+        .filter(({ c }) => !c || typeof c !== 'object' || !texto(c.front) || !texto(c.back))
+        .map(({ i, c }) => `${entry.id} / tarjeta ${i} (claves: ${c && typeof c === 'object' ? (Object.keys(c).join(', ') || 'ninguna') : typeof c})`);
+      assert(malas.length === 0, `tarjetas sin front o sin back: ${malas.slice(0, 5).join(' | ')}`);
+    });
     test(`esquema[${entry.id}]: cada complicación (si hay) tiene "nombre"`, () => {
       const comps = topic.content.complicaciones || [];
       assert(comps.every(c => c.nombre && c.nombre.trim().length > 0), 'hay una complicación sin "nombre"');
@@ -5867,7 +5880,11 @@ async function run() {
   // 26/12/2026: +43 al nacer `alcoholes-toxicos`, a cero huecos: 16 fichas citadas contra Kraut y Mullins
   // (NEJM 2018), la revision de metanol de Toxics 2024, EXTRIP metanol 2015 y etilenglicol 2023, la revision
   // de urgencias de 2019, los dos brotes de Riad, la monografia del fomepizol y cuatro articulos mas.
-  const ATRIB_TOTAL_MINIMO = 5001;
+  // 26/12/2026: +47 al nacer `salicilatos`, a cero huecos: 16 fichas citadas contra Palmer y Clegg
+  // (NEJM 2020), la revision de urgencias de Cureus 2025, EXTRIP salicilatos 2015, la serie australiana
+  // de carbon y bicarbonato, la cohorte de predictores de 2017 y seis articulos mas. La ficha del
+  // acufeno no suma su tx_farmacologico porque dice "No aplica".
+  const ATRIB_TOTAL_MINIMO = 5048;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;
@@ -6117,7 +6134,7 @@ async function run() {
     // 'valoracion-preoperatoria' entra sin reescritura porque la auditoría lo encontró ya en
     // regla (37.5% / 0.98x / 8.3% / 0 atípicas). Sirve de prueba de que los umbrales son
     // alcanzables con contenido clínico real, no un ideal teórico.
-    const REVISADOS = new Set(['alcoholes-toxicos', 'incidentaloma-suprarrenal', 'sindromes-poliuricos', 'sepsis-posaborto', 'acromegalia-hiperprolactinemia', 'salud-mujer-climaterio', 'trastornos-hipofisarios', 'convulsiones-embarazo', 'sindrome-cushing', 'complicaciones-embarazo', 'insuficiencia-suprarrenal', 'insecticidas-raticidas', 'trastornos-psicosexuales', 'esquizofrenia', 'sindromes-somatomorfos', 'micosis-superficiales', 'diarreas-invasivas', 'anorexia-nerviosa', 'sueno-adicciones-suicidio', 'uso-racional-antimicrobianos', 'depresion-ansiedad', 'infecciones-herpesvirus', 'toxicidad-quimio-radioterapia', 'soporte-sintomas-cancer', 'paraneoplasicos-primario-desconocido', 'urgencias-oncologicas', 'biologia-envejecimiento', 'desnutricion-estado-nutricional', 'depresion-adulto-mayor', 'rinitis-alergica', 'otorrinolaringologia-basica', 'oftalmologia-basica', 'coriorretinitis', 'laberintitis', 'cancer-laringe', 'enfermedad-renal-poliquistica', 'nefropatia-tubulointersticial', 'polifarmacia-deprescripcion', 'tamizaje-oncologico', 'enfermedad-diverticular', 'hepatotoxicidad-farmacos', 'hepatopatia-alcohol-masld', 'hepatitis-virales', 'hemorragia-digestiva', 'citomegalovirus-toxoplasmosis', 'micosis-endemicas-oportunistas', 'infecciones-neutropenico-trasplantado', 'infecciones-osteoarticulares', 'infecciones-tracto-urinario', 'lepra', 'parasitosis-intestinales-tisulares', 'zoonosis-bacterianas-clasicas', 'enfermedades-transmitidas-vectores', 'candidosis', 'infecciones-piel-tejidos-blandos', 'infecciones-transmision-sexual', 'miopatias-inflamatorias', 'fibromialgia-partes-blandas', 'espondiloartritis', 'artritis-reumatoide', 'lumbalgia-hernia-canal-estrecho', 'osteoartritis-artritis-septica', 'fiebre-origen-desconocido', 'esclerosis-sistemica', 'antifosfolipido-sjogren', 'vasculitis-sistemicas', 'cardiopatias-congenitas-adulto', 'gota-cristales', 'valoracion-geriatrica-integral', 'caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
+    const REVISADOS = new Set(['salicilatos', 'alcoholes-toxicos', 'incidentaloma-suprarrenal', 'sindromes-poliuricos', 'sepsis-posaborto', 'acromegalia-hiperprolactinemia', 'salud-mujer-climaterio', 'trastornos-hipofisarios', 'convulsiones-embarazo', 'sindrome-cushing', 'complicaciones-embarazo', 'insuficiencia-suprarrenal', 'insecticidas-raticidas', 'trastornos-psicosexuales', 'esquizofrenia', 'sindromes-somatomorfos', 'micosis-superficiales', 'diarreas-invasivas', 'anorexia-nerviosa', 'sueno-adicciones-suicidio', 'uso-racional-antimicrobianos', 'depresion-ansiedad', 'infecciones-herpesvirus', 'toxicidad-quimio-radioterapia', 'soporte-sintomas-cancer', 'paraneoplasicos-primario-desconocido', 'urgencias-oncologicas', 'biologia-envejecimiento', 'desnutricion-estado-nutricional', 'depresion-adulto-mayor', 'rinitis-alergica', 'otorrinolaringologia-basica', 'oftalmologia-basica', 'coriorretinitis', 'laberintitis', 'cancer-laringe', 'enfermedad-renal-poliquistica', 'nefropatia-tubulointersticial', 'polifarmacia-deprescripcion', 'tamizaje-oncologico', 'enfermedad-diverticular', 'hepatotoxicidad-farmacos', 'hepatopatia-alcohol-masld', 'hepatitis-virales', 'hemorragia-digestiva', 'citomegalovirus-toxoplasmosis', 'micosis-endemicas-oportunistas', 'infecciones-neutropenico-trasplantado', 'infecciones-osteoarticulares', 'infecciones-tracto-urinario', 'lepra', 'parasitosis-intestinales-tisulares', 'zoonosis-bacterianas-clasicas', 'enfermedades-transmitidas-vectores', 'candidosis', 'infecciones-piel-tejidos-blandos', 'infecciones-transmision-sexual', 'miopatias-inflamatorias', 'fibromialgia-partes-blandas', 'espondiloartritis', 'artritis-reumatoide', 'lumbalgia-hernia-canal-estrecho', 'osteoartritis-artritis-septica', 'fiebre-origen-desconocido', 'esclerosis-sistemica', 'antifosfolipido-sjogren', 'vasculitis-sistemicas', 'cardiopatias-congenitas-adulto', 'gota-cristales', 'valoracion-geriatrica-integral', 'caidas-fragilidad-sarcopenia', 'factores-riesgo-cardiovascular', 'vacunacion-adulto', 'equilibrio-acido-base', 'lupus-eritematoso-sistemico','hta-secundaria', 'valvulopatias', 'arritmias', 'pericarditis-miocarditis', 'enfermedad-tromboembolica-venosa', 'vih-oportunistas','fibrilacion-auricular','cardiopatia-isquemica', 'insuficiencia-cardiaca', 'espirometria', 'endocarditis-infecciosa','nefropatia-diabetica-hipertensiva', 'glomerulopatias-sindromes-glomerulares', 'sodio-potasio-acido-base', 'enfermedad-renal-cronica', 'valoracion-preoperatoria', 'embolia-grasa',
       'anemia-ferropenica', 'anemia-megaloblastica', 'anemia-enfermedad-cronica',
       'anemias-hemoliticas-hereditarias', 'anemias-hemoliticas-adquiridas', 'anemia-aplasica',
       'hemoglobinopatias', 'policitemia-secundaria', 'porfirias',

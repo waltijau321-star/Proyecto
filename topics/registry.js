@@ -1427,6 +1427,14 @@ export const registry = [
     ])
   },
   {
+    id: 'salicilatos', titulo: 'Intoxicación por salicilatos', accent: '#8a5a2e', preguntas: 92,
+    load: () => Promise.all([
+      import('./salicilatos/content.js'),
+      import('./salicilatos/calculators.js'),
+      import('./salicilatos/study.js')
+    ])
+  },
+  {
     id: 'alcoholes-toxicos', titulo: 'Intoxicación por alcoholes tóxicos', accent: '#2f6b6b', preguntas: 62,
     load: () => Promise.all([
       import('./alcoholes-toxicos/content.js'),

@@ -80,6 +80,18 @@ export const content = {
       { modalidad: 'Radiografía de tórax', hallazgos: 'Edema pulmonar y broncoaspiración, frecuentes en el paciente con alteración del estado de alerta.' }
     ]
   },
+  // La pestana "Umbrales" apuntaba a una seccion que el motor no pintaba, porque buildClasificacion
+  // exige content.clasificacion.escalas. Se escribe aqui con las cinco calculadoras del tema.
+  clasificacion: {
+    compensada_descompensada: 'Las cifras que deciden en este tema, con su fuente. <strong>Brecha osmolal</strong>: por encima de 10 mOsm/kg, con antecedente o sospecha fuerte, ya se bloquea la alcohol deshidrogenasa; por debajo de 10 no se descarta nada si pasaron horas, porque el alcohol se consume al metabolizarse. <strong>Brecha aniónica</strong>: sube mientras la osmolal baja, y esa es la secuencia natural del envenenamiento. <strong>Concentraciones</strong>: 20 mg/dL de metanol o de etilenglicol bastan para tratar. Y los umbrales de hemodiálisis del NEJM y de EXTRIP no coinciden del todo, así que aparecen los dos.',
+    escalas: [
+      { nombre: 'Brecha osmolal y estimación del alcohol', componentes: 'Osmolalidad medida · sodio · glucosa · urea · etanol', formula: 'Osmolaridad estimada igual a 2 x sodio, más urea entre 2,8, más glucosa entre 18; la brecha es la medida menos la estimada, descontando el aporte del etanol.', interpretacion: 'Una brecha mayor de 10 mOsm/kg con sospecha indica bloquear la enzima. Estima además la concentración del alcohol con su factor osmolal. La osmolalidad debe medirse por crioscopia.' },
+      { nombre: 'Brecha aniónica corregida', componentes: 'Sodio · cloro · bicarbonato · albúmina', formula: 'Sodio menos cloro menos bicarbonato, sumando 2,5 por cada gramo de albúmina que falta.', interpretacion: 'Mide el ácido ya formado, que es lo que la brecha osmolal no ve. Una brecha alta con osmolal normal significa que el alcohol ya se metabolizó.' },
+      { nombre: 'Fomepizol por peso', componentes: 'Peso · tiempo de tratamiento · hemodiálisis', formula: 'Carga de 15 mg/kg, después 10 mg/kg cada 12 horas por cuatro dosis y 15 mg/kg cada 12 horas en adelante; durante la diálisis, cada 4 horas.', interpretacion: 'Da la dosis exacta y el momento de la siguiente, incluido el ajuste que obliga a hacer la diálisis.' },
+      { nombre: 'Etanol como antídoto', componentes: 'Peso · bebedor crónico · hemodiálisis', formula: 'Carga y mantenimiento de la solución al 10 % por vía intravenosa, con meta de etanolemia de 100 a 150 mg/dL.', interpretacion: 'Es la alternativa cuando no hay fomepizol. Exige glucosa capilar, etanolemia seriada y vigilancia del estado de alerta.' },
+      { nombre: 'Indicación de hemodiálisis', componentes: 'pH · brecha aniónica · concentración · daño de órgano · función renal', formula: 'Cruza los criterios de EXTRIP para metanol y para etilenglicol con el algoritmo del NEJM.', interpretacion: 'Responde sí o no y dice por cuál criterio. El bloqueo de la enzima va igual, y es lo que puede evitar la máquina.' }
+    ]
+  },
   complicaciones: [
     {
       nombre: 'El veneno es el metabolito', color: '#2f6b6b', figura: 'metabolismo-alcoholes',
@@ -407,18 +419,18 @@ export const estigmas = [
 ];
 
 export const escalaRefs = {
-  'Brecha osmolal y estimación del alcohol (calculadora disponible)': [1],
-  'Brecha aniónica corregida (calculadora disponible)': [1, 3],
-  'Fomepizol por peso (calculadora disponible)': [1, 2],
-  'Etanol como antídoto (calculadora disponible)': [2],
-  'Indicación de hemodiálisis (calculadora disponible)': [1, 3, 4]
+  'Brecha osmolal y estimación del alcohol': [1],
+  'Brecha aniónica corregida': [1, 3],
+  'Fomepizol por peso': [1, 2],
+  'Etanol como antídoto': [2],
+  'Indicación de hemodiálisis': [1, 3, 4]
 };
 export const escalaCalc = {
-  'Brecha osmolal y estimación del alcohol (calculadora disponible)': 'brechaOsmolal',
-  'Brecha aniónica corregida (calculadora disponible)': 'brechaAnionica',
-  'Fomepizol por peso (calculadora disponible)': 'fomepizolDosis',
-  'Etanol como antídoto (calculadora disponible)': 'etanolAntidoto',
-  'Indicación de hemodiálisis (calculadora disponible)': 'indicacionDialisis'
+  'Brecha osmolal y estimación del alcohol': 'brechaOsmolal',
+  'Brecha aniónica corregida': 'brechaAnionica',
+  'Fomepizol por peso': 'fomepizolDosis',
+  'Etanol como antídoto': 'etanolAntidoto',
+  'Indicación de hemodiálisis': 'indicacionDialisis'
 };
 
 export const compGroups = [

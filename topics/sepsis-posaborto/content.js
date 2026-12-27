@@ -77,11 +77,11 @@ export const content = {
   clasificacion: {
     compensada_descompensada: 'Dos clasificaciones distintas se cruzan en esta paciente y conviene no confundirlas. <strong>La primera es obstétrica</strong> y nombra el estado del embarazo: <em>amenaza de aborto</em> (sangrado sin dilatación), <em>aborto inevitable</em> (membranas rotas o cérvix dilatado), <em>aborto incompleto</em> (quedan restos dentro, y es el que más mata por infección), <em>aborto completo</em> (ya salió todo), <em>aborto diferido</em> (el embrión murió y aún no hay sangrado) y <em>aborto séptico</em> (cualquiera de los anteriores, infectado). <strong>La segunda es de gravedad</strong> y sigue a Sepsis-3: <em>infección</em> sin disfunción orgánica, <em>sepsis</em> cuando hay disfunción (aumento del SOFA de 2 puntos o más), y <em>choque séptico</em> cuando hace falta vasopresor para una presión arterial media de 65 mmHg y el lactato es de 2 mmol/L o más pese a la reanimación. Sepsis-3 borró el término <strong>sepsis grave</strong>, que ya no se usa. La clasificación obstétrica dice <strong>qué hay que sacar</strong>; la de gravedad dice <strong>dónde se atiende</strong>. El dato que une las dos es el de Grimes: la razón de muertes por caso en el aborto incompleto es <strong>más de 50 veces</strong> la de quien recibió una evacuación adecuada.',
     escalas: [
-      { nombre: 'qSOFA obstétrico (calculadora disponible)', componentes: 'Frecuencia respiratoria · presión sistólica · estado mental', formula: 'Un punto por cada criterio: FR de 22 o más, PAS de 100 mmHg o menos, Glasgow menor de 15.', interpretacion: '2 o más indica riesgo alto de mortalidad (24 %). En la embarazada se interpreta junto a la fisiología del trimestre, nunca solo.' },
-      { nombre: 'MEOWS, alerta obstétrica temprana (calculadora disponible)', componentes: 'Temperatura · presión · frecuencia cardiaca · frecuencia respiratoria · saturación · dolor · respuesta neurológica', formula: 'Cada parámetro cae en zona normal, amarilla o roja según la tabla del RCOG.', interpretacion: 'Un disparador rojo o dos amarillos obligan a escalar. Sensibilidad 89 %, pero el valor predictivo positivo para sepsis de estas escalas ronda el 7 %: sirven para no pasar de largo, no para confirmar.' },
-      { nombre: 'Paquete de la primera hora (calculadora disponible)', componentes: 'Peso · presión arterial · lactato', formula: 'Cinco acciones en 60 minutos: lactato, hemocultivos, antibiótico de amplio espectro, 30 mL/kg de cristaloide si hay hipotensión o lactato de 4 mmol/L o más, y vasopresor para una PAM de 65 mmHg.', interpretacion: 'Calcula el volumen exacto que toca por peso y dice cuáles de los cinco pasos aplican a esta paciente.' },
-      { nombre: 'Antibiótico empírico del aborto séptico (calculadora disponible)', componentes: 'Peso · alergia a penicilina · función renal · sospecha de choque tóxico', formula: 'Traduce el esquema triple a dosis concretas y ajusta por peso y por depuración.', interpretacion: 'Da las dosis de ampicilina, gentamicina y clindamicina o metronidazol, con las alternativas de la alérgica y el añadido de la sospecha de toxina.' },
-      { nombre: 'Urgencia del control del foco (calculadora disponible)', componentes: 'Restos en el útero · horas desde el deterioro · gas en miometrio · aire libre · respuesta al tratamiento', formula: 'Combina los hallazgos para devolver la conducta quirúrgica y su plazo.', interpretacion: 'Distingue la aspiración que puede esperar al quirófano de la que se hace ahora, y la que ya no es aspiración sino laparotomía o histerectomía.' }
+      { nombre: 'qSOFA obstétrico', componentes: 'Frecuencia respiratoria · presión sistólica · estado mental', formula: 'Un punto por cada criterio: FR de 22 o más, PAS de 100 mmHg o menos, Glasgow menor de 15.', interpretacion: '2 o más indica riesgo alto de mortalidad (24 %). En la embarazada se interpreta junto a la fisiología del trimestre, nunca solo.' },
+      { nombre: 'MEOWS, alerta obstétrica temprana', componentes: 'Temperatura · presión · frecuencia cardiaca · frecuencia respiratoria · saturación · dolor · respuesta neurológica', formula: 'Cada parámetro cae en zona normal, amarilla o roja según la tabla del RCOG.', interpretacion: 'Un disparador rojo o dos amarillos obligan a escalar. Sensibilidad 89 %, pero el valor predictivo positivo para sepsis de estas escalas ronda el 7 %: sirven para no pasar de largo, no para confirmar.' },
+      { nombre: 'Paquete de la primera hora', componentes: 'Peso · presión arterial · lactato', formula: 'Cinco acciones en 60 minutos: lactato, hemocultivos, antibiótico de amplio espectro, 30 mL/kg de cristaloide si hay hipotensión o lactato de 4 mmol/L o más, y vasopresor para una PAM de 65 mmHg.', interpretacion: 'Calcula el volumen exacto que toca por peso y dice cuáles de los cinco pasos aplican a esta paciente.' },
+      { nombre: 'Antibiótico empírico del aborto séptico', componentes: 'Peso · alergia a penicilina · función renal · sospecha de choque tóxico', formula: 'Traduce el esquema triple a dosis concretas y ajusta por peso y por depuración.', interpretacion: 'Da las dosis de ampicilina, gentamicina y clindamicina o metronidazol, con las alternativas de la alérgica y el añadido de la sospecha de toxina.' },
+      { nombre: 'Urgencia del control del foco', componentes: 'Restos en el útero · horas desde el deterioro · gas en miometrio · aire libre · respuesta al tratamiento', formula: 'Combina los hallazgos para devolver la conducta quirúrgica y su plazo.', interpretacion: 'Distingue la aspiración que puede esperar al quirófano de la que se hace ahora, y la que ya no es aspiración sino laparotomía o histerectomía.' }
     ]
   },
   complicaciones: [
@@ -421,16 +421,16 @@ export const estigmas = [
 
 export const escalaRefs = {
   'qSOFA obstétrico': [2, 6],
-  'MEOWS': [2],
+  'MEOWS, alerta obstétrica temprana': [2],
   'Paquete de la primera hora': [2, 5],
-  'Antibiótico empírico': [1, 2],
+  'Antibiótico empírico del aborto séptico': [1, 2],
   'Urgencia del control del foco': [1]
 };
 export const escalaCalc = {
   'qSOFA obstétrico': 'qsofa-obstetrico',
-  'MEOWS': 'meows',
+  'MEOWS, alerta obstétrica temprana': 'meows',
   'Paquete de la primera hora': 'paquete-hora',
-  'Antibiótico empírico': 'antibiotico-septico',
+  'Antibiótico empírico del aborto séptico': 'antibiotico-septico',
   'Urgencia del control del foco': 'control-foco'
 };
 
