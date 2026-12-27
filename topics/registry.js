@@ -1676,6 +1676,17 @@ export const registry = [
     ])
   },
   {
+    id: 'terapias-reemplazo-renal-continuas',
+    titulo: 'Terapias de reemplazo renal continuas',
+    accent: '#35607a',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./terapias-reemplazo-renal-continuas/content.js'),
+      import('./terapias-reemplazo-renal-continuas/calculators.js'),
+      import('./terapias-reemplazo-renal-continuas/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),
