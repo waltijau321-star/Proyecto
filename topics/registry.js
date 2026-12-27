@@ -1475,6 +1475,22 @@ export const registry = [
     ])
   },
   {
+    id: 'sindromes-poliuricos', titulo: 'Síndromes poliúricos (diabetes insípida)', accent: '#3d6a7a', preguntas: 36,
+    load: () => Promise.all([
+      import('./sindromes-poliuricos/content.js'),
+      import('./sindromes-poliuricos/calculators.js'),
+      import('./sindromes-poliuricos/study.js')
+    ])
+  },
+  {
+    id: 'incidentaloma-suprarrenal', titulo: 'Incidentaloma y neoplasias suprarrenales', accent: '#6b5a3d', preguntas: 36,
+    load: () => Promise.all([
+      import('./incidentaloma-suprarrenal/content.js'),
+      import('./incidentaloma-suprarrenal/calculators.js'),
+      import('./incidentaloma-suprarrenal/study.js')
+    ])
+  },
+  {
     id: 'trastornos-psicosexuales', titulo: 'Trastornos psicosexuales', accent: '#7a4a63', preguntas: 36,
     load: () => Promise.all([
       import('./trastornos-psicosexuales/content.js'),
@@ -1589,6 +1605,17 @@ export const registry = [
       import('./enfermedad-renal-poliquistica/content.js'),
       import('./enfermedad-renal-poliquistica/calculators.js'),
       import('./enfermedad-renal-poliquistica/study.js')
+    ])
+  },
+  {
+    id: 'nefropatia-tubulointersticial',
+    titulo: 'Nefropatía túbulo-intersticial',
+    accent: '#3b6a7d',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./nefropatia-tubulointersticial/content.js'),
+      import('./nefropatia-tubulointersticial/calculators.js'),
+      import('./nefropatia-tubulointersticial/study.js')
     ])
   },
   {

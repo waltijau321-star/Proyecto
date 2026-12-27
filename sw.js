@@ -14,7 +14,7 @@
      es atómico, bastaba que una sola petición fallara (red móvil, cuota de almacenamiento en
      iOS) para que el install entero se rechazara y el usuario se quedara SIN offline, en
      silencio y sin forma de notarlo. */
-const CACHE_VERSION = 'residentemed-c28f61a15f';
+const CACHE_VERSION = 'residentemed-6aef5f9061';
 const SHELL = [
   './',
   './index.html',
@@ -256,6 +256,12 @@ const CONTENT = [
   './topics/acromegalia-hiperprolactinemia/content.js',
   './topics/acromegalia-hiperprolactinemia/calculators.js',
   './topics/acromegalia-hiperprolactinemia/study.js',
+  './topics/sindromes-poliuricos/content.js',
+  './topics/sindromes-poliuricos/calculators.js',
+  './topics/sindromes-poliuricos/study.js',
+  './topics/incidentaloma-suprarrenal/content.js',
+  './topics/incidentaloma-suprarrenal/calculators.js',
+  './topics/incidentaloma-suprarrenal/study.js',
   './topics/trastornos-psicosexuales/content.js',
   './topics/trastornos-psicosexuales/calculators.js',
   './topics/trastornos-psicosexuales/study.js',
@@ -295,6 +301,9 @@ const CONTENT = [
   './topics/enfermedad-renal-poliquistica/content.js',
   './topics/enfermedad-renal-poliquistica/calculators.js',
   './topics/enfermedad-renal-poliquistica/study.js',
+  './topics/nefropatia-tubulointersticial/content.js',
+  './topics/nefropatia-tubulointersticial/calculators.js',
+  './topics/nefropatia-tubulointersticial/study.js',
   './topics/polifarmacia-deprescripcion/content.js',
   './topics/polifarmacia-deprescripcion/calculators.js',
   './topics/polifarmacia-deprescripcion/study.js',
