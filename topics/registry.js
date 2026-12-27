@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'sindrome-serotoninergico-neuroleptico',
+    titulo: 'Síndrome serotoninérgico y neuroléptico maligno',
+    accent: '#7a3d5a',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./sindrome-serotoninergico-neuroleptico/content.js'),
+      import('./sindrome-serotoninergico-neuroleptico/calculators.js'),
+      import('./sindrome-serotoninergico-neuroleptico/study.js')
+    ])
+  },
+  {
     id: 'sedacion-paliativa',
     titulo: 'Sedación paliativa',
     accent: '#4a4a7a',
