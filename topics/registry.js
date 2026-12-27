@@ -54,6 +54,17 @@ export const registry = [
     ])
   },
   {
+    id: 'consentimiento-confidencialidad',
+    titulo: 'Consentimiento informado y confidencialidad',
+    accent: '#3d6470',
+    preguntas: 33,
+    load: () => Promise.all([
+      import('./consentimiento-confidencialidad/content.js'),
+      import('./consentimiento-confidencialidad/calculators.js'),
+      import('./consentimiento-confidencialidad/study.js')
+    ])
+  },
+  {
     id: 'principios-bioetica',
     titulo: 'Principios de bioética clínica',
     accent: '#3f5a7a',
@@ -1744,6 +1755,17 @@ export const registry = [
       import('./terapias-reemplazo-renal-continuas/content.js'),
       import('./terapias-reemplazo-renal-continuas/calculators.js'),
       import('./terapias-reemplazo-renal-continuas/study.js')
+    ])
+  },
+  {
+    id: 'prostata-neoplasias-urologicas',
+    titulo: 'Próstata y neoplasias urológicas',
+    accent: '#4f6272',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./prostata-neoplasias-urologicas/content.js'),
+      import('./prostata-neoplasias-urologicas/calculators.js'),
+      import('./prostata-neoplasias-urologicas/study.js')
     ])
   },
   {
