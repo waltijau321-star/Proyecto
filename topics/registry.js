@@ -1657,6 +1657,17 @@ export const registry = [
     ])
   },
   {
+    id: 'hemodialisis-dialisis-peritoneal',
+    titulo: 'Hemodiálisis y diálisis peritoneal',
+    accent: '#2f5f73',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./hemodialisis-dialisis-peritoneal/content.js'),
+      import('./hemodialisis-dialisis-peritoneal/calculators.js'),
+      import('./hemodialisis-dialisis-peritoneal/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),
