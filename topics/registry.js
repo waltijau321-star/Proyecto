@@ -1427,6 +1427,14 @@ export const registry = [
     ])
   },
   {
+    id: 'alcoholes-toxicos', titulo: 'Intoxicación por alcoholes tóxicos', accent: '#2f6b6b', preguntas: 62,
+    load: () => Promise.all([
+      import('./alcoholes-toxicos/content.js'),
+      import('./alcoholes-toxicos/calculators.js'),
+      import('./alcoholes-toxicos/study.js')
+    ])
+  },
+  {
     id: 'insecticidas-raticidas', titulo: 'Intoxicación por insecticidas y raticidas', accent: '#5a7a3a', preguntas: 47,
     load: () => Promise.all([
       import('./insecticidas-raticidas/content.js'),
@@ -1472,6 +1480,14 @@ export const registry = [
       import('./sindromes-poliuricos/content.js'),
       import('./sindromes-poliuricos/calculators.js'),
       import('./sindromes-poliuricos/study.js')
+    ])
+  },
+  {
+    id: 'incidentaloma-suprarrenal', titulo: 'Incidentaloma y neoplasias suprarrenales', accent: '#6b5a3d', preguntas: 36,
+    load: () => Promise.all([
+      import('./incidentaloma-suprarrenal/content.js'),
+      import('./incidentaloma-suprarrenal/calculators.js'),
+      import('./incidentaloma-suprarrenal/study.js')
     ])
   },
   {
