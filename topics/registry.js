@@ -1769,6 +1769,17 @@ export const registry = [
     ])
   },
   {
+    id: 'prostata-neoplasias-urologicas',
+    titulo: 'Próstata y neoplasias urológicas',
+    accent: '#4f6272',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./prostata-neoplasias-urologicas/content.js'),
+      import('./prostata-neoplasias-urologicas/calculators.js'),
+      import('./prostata-neoplasias-urologicas/study.js')
+    ])
+  },
+  {
     id: 'trasplante-renal',
     titulo: 'Trasplante renal',
     accent: '#7a4a5e',
