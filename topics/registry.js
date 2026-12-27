@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'antidotos',
+    titulo: 'Antídotos y su uso',
+    accent: '#2f6b5a',
+    preguntas: 35,
+    load: () => Promise.all([
+      import('./antidotos/content.js'),
+      import('./antidotos/calculators.js'),
+      import('./antidotos/study.js')
+    ])
+  },
+  {
     id: 'sindrome-serotoninergico-neuroleptico',
     titulo: 'Síndrome serotoninérgico y neuroléptico maligno',
     accent: '#7a3d5a',
@@ -1769,6 +1780,17 @@ export const registry = [
     ])
   },
   {
+    id: 'prostata-neoplasias-urologicas',
+    titulo: 'Próstata y neoplasias urológicas',
+    accent: '#4f6272',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./prostata-neoplasias-urologicas/content.js'),
+      import('./prostata-neoplasias-urologicas/calculators.js'),
+      import('./prostata-neoplasias-urologicas/study.js')
+    ])
+  },
+  {
     id: 'trasplante-renal',
     titulo: 'Trasplante renal',
     accent: '#7a4a5e',
@@ -1788,6 +1810,17 @@ export const registry = [
       import('./cancer-mama/content.js'),
       import('./cancer-mama/calculators.js'),
       import('./cancer-mama/study.js')
+    ])
+  },
+  {
+    id: 'cardiopatia-embarazo',
+    titulo: 'Cardiopatía y embarazo',
+    accent: '#a0455a',
+    preguntas: 38,
+    load: () => Promise.all([
+      import('./cardiopatia-embarazo/content.js'),
+      import('./cardiopatia-embarazo/calculators.js'),
+      import('./cardiopatia-embarazo/study.js')
     ])
   },
   {

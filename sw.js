@@ -14,7 +14,7 @@
      es atómico, bastaba que una sola petición fallara (red móvil, cuota de almacenamiento en
      iOS) para que el install entero se rechazara y el usuario se quedara SIN offline, en
      silencio y sin forma de notarlo. */
-const CACHE_VERSION = 'residentemed-d42ef310f1';
+const CACHE_VERSION = 'residentemed-54ba37e3ef';
 const SHELL = [
   './',
   './index.html',
@@ -277,6 +277,9 @@ const CONTENT = [
   './topics/consentimiento-confidencialidad/content.js',
   './topics/consentimiento-confidencialidad/calculators.js',
   './topics/consentimiento-confidencialidad/study.js',
+  './topics/antidotos/content.js',
+  './topics/antidotos/calculators.js',
+  './topics/antidotos/study.js',
   './topics/sindrome-serotoninergico-neuroleptico/content.js',
   './topics/sindrome-serotoninergico-neuroleptico/calculators.js',
   './topics/sindrome-serotoninergico-neuroleptico/study.js',
@@ -349,12 +352,18 @@ const CONTENT = [
   './topics/terapias-reemplazo-renal-continuas/content.js',
   './topics/terapias-reemplazo-renal-continuas/calculators.js',
   './topics/terapias-reemplazo-renal-continuas/study.js',
+  './topics/prostata-neoplasias-urologicas/content.js',
+  './topics/prostata-neoplasias-urologicas/calculators.js',
+  './topics/prostata-neoplasias-urologicas/study.js',
   './topics/trasplante-renal/content.js',
   './topics/trasplante-renal/calculators.js',
   './topics/trasplante-renal/study.js',
   './topics/cancer-mama/content.js',
   './topics/cancer-mama/calculators.js',
   './topics/cancer-mama/study.js',
+  './topics/cardiopatia-embarazo/content.js',
+  './topics/cardiopatia-embarazo/calculators.js',
+  './topics/cardiopatia-embarazo/study.js',
   './topics/polifarmacia-deprescripcion/content.js',
   './topics/polifarmacia-deprescripcion/calculators.js',
   './topics/polifarmacia-deprescripcion/study.js',
