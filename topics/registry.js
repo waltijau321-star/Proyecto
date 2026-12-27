@@ -1584,6 +1584,17 @@ export const registry = [
     ])
   },
   {
+    id: 'nefropatia-tubulointersticial',
+    titulo: 'Nefropatía túbulo-intersticial',
+    accent: '#3b6a7d',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./nefropatia-tubulointersticial/content.js'),
+      import('./nefropatia-tubulointersticial/calculators.js'),
+      import('./nefropatia-tubulointersticial/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),
