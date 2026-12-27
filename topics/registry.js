@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'sintomas-final-vida',
+    titulo: 'Manejo del dolor y síntomas al final de la vida',
+    accent: '#5a5480',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./sintomas-final-vida/content.js'),
+      import('./sintomas-final-vida/calculators.js'),
+      import('./sintomas-final-vida/study.js')
+    ])
+  },
+  {
     id: 'soporte-sintomas-cancer',
     titulo: 'Cuidados de soporte y control de síntomas en cáncer',
     accent: '#3d6b6b',
