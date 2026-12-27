@@ -1638,6 +1638,17 @@ export const registry = [
     ])
   },
   {
+    id: 'litiasis-obstructiva',
+    titulo: 'Litiasis urinaria y nefropatía obstructiva',
+    accent: '#5b5a8a',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./litiasis-obstructiva/content.js'),
+      import('./litiasis-obstructiva/calculators.js'),
+      import('./litiasis-obstructiva/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),
