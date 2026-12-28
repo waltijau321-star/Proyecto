@@ -32,6 +32,17 @@ export const registry = [
     ])
   },
   {
+    id: 'acido-peptica-h-pylori',
+    titulo: 'Enfermedad ácido-péptica y H. pylori',
+    accent: '#7a4a2e',
+    preguntas: 33,
+    load: () => Promise.all([
+      import('./acido-peptica-h-pylori/content.js'),
+      import('./acido-peptica-h-pylori/calculators.js'),
+      import('./acido-peptica-h-pylori/study.js')
+    ])
+  },
+  {
     id: 'enfermedad-diverticular',
     titulo: 'Enfermedad diverticular del colon',
     accent: '#6b5a2e',
