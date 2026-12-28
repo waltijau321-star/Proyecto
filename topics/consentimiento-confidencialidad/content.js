@@ -20,7 +20,8 @@ export const meta = {
 
 export const definicionText = `<p style="margin:0 0 14px;">El <strong>consentimiento informado</strong> es una conversación: la persona entiende qué se le propone y decide con libertad. La firma solo deja constancia.</p>
 <p style="margin:0 0 14px;">La <strong>confidencialidad</strong> es el deber de no contar lo que supiste al atenderla. Solo se comparte con quien la cuida, con quien ella autorice o cuando la ley lo pide.</p>
-<p style="margin:0;">Las dos nacen de lo mismo: su cuerpo y su información le pertenecen.</p>`;
+<p style="margin:0;">Las dos nacen de lo mismo: su cuerpo y su información le pertenecen.</p>
+<p style="margin:14px 0 0;">Lo clínico y lo ético sirven en cualquier lugar. <strong>Las leyes y normas citadas son de México</strong>. Si trabajas en otro país, revisa las de ahí.</p>`;
 export const definicionCite = [1, 2];
 
 export const bibliografia = [
@@ -131,7 +132,7 @@ export const content = {
       definicion: 'La persona no puede consentir, no hay familiar ni documento previo, y esperar pone en riesgo su vida o le causaría un daño irreversible.',
       criterios_dx: 'Se cumplen las cuatro: no puede consentir, no hay voluntad anticipada, no hay quien autorice y el peligro es inminente.',
       dx_diferencial: 'Si está despierta y puede decidir, la urgencia no anula su rechazo.',
-      tx_medico: 'Actuar de inmediato. El reglamento pide el acuerdo de al menos dos médicos autorizados y dejarlo por escrito.',
+      tx_medico: 'Actuar de inmediato. En México, el reglamento pide el acuerdo de al menos dos médicos autorizados y dejarlo por escrito.',
       criterios_uci: 'No retrasar lo que le salva la vida por falta de una firma.',
       pronostico: 'Después se entrega un informe justificado al comité de ética y a la autoridad judicial.',
       algoritmo: ['Confirmar el peligro', 'Buscar familiar sin detenerse', 'Acordar entre dos médicos', 'Tratar', 'Anotar e informar']
@@ -140,9 +141,9 @@ export const content = {
       nombre: 'Niñas, niños y adolescentes', color: '#6b4a7a',
       definicion: 'Autorizan su madre, padre, tutor o representante. Pero su opinión también cuenta, según su edad.',
       clinica: 'Hablarle directo: ¿qué te han explicado?, ¿qué te preocupa?, ¿quieres hablar a solas?',
-      criterios_dx: 'La ley obliga a dar apoyos adecuados a su edad para que su voluntad se tome en cuenta.',
+      criterios_dx: 'La ley mexicana obliga a dar apoyos adecuados a su edad para que su voluntad se tome en cuenta.',
       dx_diferencial: 'Que no firme no significa que no opine.',
-      tx_medico: 'En consejería sexual, quien tiene de 10 a 19 años puede elegir entrar sin su madre o padre. Debe estar presente otro miembro del personal, y su elección se anota en el formato de la norma.',
+      tx_medico: 'En México, en consejería sexual, quien tiene de 10 a 19 años puede elegir entrar sin su madre o padre. Debe estar presente otro miembro del personal, y su elección se anota en el formato de la norma.',
       criterios_uci: 'En peligro inmediato, y sin nadie que autorice, se atiende.',
       criterios_tips: 'No prometer secreto absoluto. Explicar desde el inicio qué tendrías que informar, por ejemplo una situación de violencia.'
     },
@@ -170,7 +171,7 @@ export const content = {
       nombre: 'Cuándo se debe informar a la autoridad', color: '#8c2e3a',
       figura: 'excepciones',
       definicion: 'La ley obliga a romper el secreto en algunos casos. Se comparte lo necesario y solo con quien corresponde.',
-      criterios_dx: 'Enfermedades de notificación obligatoria: a la autoridad sanitaria. Lesiones que parecen relacionadas con un delito: al Ministerio Público.',
+      criterios_dx: 'En México, enfermedades de notificación obligatoria: a la autoridad sanitaria. Lesiones que parecen relacionadas con un delito: al Ministerio Público.',
       dx_diferencial: 'Notificar no es contarle a la familia, al jefe ni a la escuela.',
       tx_medico: 'Avisarle a la persona qué se va a informar y a quién, si no la pone en peligro. Llenar la hoja y anotarlo.',
       criterios_uci: 'De inmediato: brotes, cólera, peste, fiebre amarilla y detección de VIH. En 24 horas: por ejemplo, sarampión, tosferina, difteria y paludismo.',
@@ -297,7 +298,7 @@ export const compGroups = [
   { title: 'Papeles e imágenes', items: ['El expediente clínico', 'Fotos, mensajes y redes', 'La hoja de egreso voluntario'] }
 ];
 
-export const complicacionesIntro = 'Quince fichas: cómo pedir el consentimiento, quién decide, qué se puede contar y qué se escribe. Las reglas son las de México; las de tu estado pueden agregar requisitos.';
+export const complicacionesIntro = 'Quince fichas: cómo pedir el consentimiento, quién decide, qué se puede contar y qué se escribe. Las reglas son las de México, y cada estado puede agregar requisitos. En otro país, revisa las de ahí.';
 
 export const modalLabels = {
   itemName: 'Ficha',

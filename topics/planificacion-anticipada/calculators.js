@@ -92,7 +92,7 @@ export const calculators = [
       chk('terminal', 'pac-u-ter', 'Está en situación terminal')
     ],
     compute: v => voluntadEnUrgencia(v),
-    format: r => formatear(r, 'Varkey 2021 y Ley General de Salud, artículos 51 Bis 2 y 166 Bis 8 a 11. Las leyes de tu estado pueden agregar requisitos.'),
+    format: r => formatear(r, 'Varkey 2021 y Ley General de Salud, artículos 51 Bis 2 y 166 Bis 8 a 11, de México. Las leyes de tu estado pueden agregar requisitos. En otro país, revisa la ley local.'),
     fragment: r => r.titulo
   },
   {

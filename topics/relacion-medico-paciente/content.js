@@ -20,7 +20,8 @@ export const meta = {
 
 export const definicionText = `<p style="margin:0 0 14px;">La <strong>relación médico-paciente</strong> es el trato que permite que una persona te cuente lo que le pasa, entienda qué tiene y decida contigo.</p>
 <p style="margin:0 0 14px;">No depende de caer bien. Depende de <strong>escuchar, explicar claro, decidir juntos y respetar límites</strong>. Todo eso se aprende.</p>
-<p style="margin:0;">Su efecto en la salud es pequeño, pero real. Y no cuesta más que atención.</p>`;
+<p style="margin:0;">Su efecto en la salud es pequeño, pero real. Y no cuesta más que atención.</p>
+<p style="margin:14px 0 0;">Lo clínico y lo ético sirven en cualquier lugar. <strong>Las leyes y normas citadas son de México</strong>. Si trabajas en otro país, revisa las de ahí.</p>`;
 export const definicionCite = [3, 10];
 
 export const bibliografia = [
@@ -198,7 +199,7 @@ export const content = {
       figura: 'limites',
       definicion: 'Un dulce puede ser cariño. Un regalo caro puede comprar un favor, aunque nadie lo diga.',
       criterios_dx: 'Pregúntate: ¿cuánto vale?, ¿cuándo lo da?, ¿qué espera?, ¿lo contaría frente al jefe de servicio?',
-      dx_diferencial: 'En hospital público (IMSS, ISSSTE, Secretaría de Salud) la ley prohíbe aceptar regalos. No depende del precio.',
+      dx_diferencial: 'En México, en hospital público (IMSS, ISSSTE, Secretaría de Salud) la ley prohíbe aceptar regalos. No depende del precio.',
       tx_medico: 'Agradecer el gesto y explicar la regla: «Me alegra mucho, pero no puedo recibirlo. Una carta al hospital nos ayuda más».',
       criterios_uci: 'Si eres servidor público y ya te lo dejaron, informa de inmediato al Órgano Interno de Control y entrégalo.',
       criterios_tips: 'No aceptar dinero ni regalos a mitad del tratamiento.',
@@ -253,7 +254,7 @@ export const content = {
       nombre: 'Quiere otra opinión o quejarse', color: '#3f6b52',
       definicion: 'Las dos cosas son un derecho, no una ofensa.',
       clinica: '«Me parece bien. Le preparo un resumen para que se lo lleve.»',
-      criterios_dx: 'En servicios públicos, la ley pide dar facilidades para la segunda opinión y atender las quejas.',
+      criterios_dx: 'En México, en servicios públicos, la ley pide dar facilidades para la segunda opinión y atender las quejas.',
       tx_medico: 'Escuchar, corregir lo que esté en tus manos y explicar la ruta: atención al usuario del hospital y, si no se resuelve, CONAMED o la comisión de su estado.',
       criterios_tips: 'No tratarlo distinto después ni retrasar sus papeles.',
       pronostico: 'Los médicos con más demandas también reciben más quejas por cómo se comunican.'

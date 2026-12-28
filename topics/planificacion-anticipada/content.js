@@ -19,7 +19,8 @@ export const meta = {
 
 export const definicionText = `<p style="margin:0 0 14px;">La <strong>planificación anticipada</strong> es una serie de conversaciones. La persona piensa qué le importa, qué tratamientos aceptaría y quién hablaría por ella si un día no puede.</p>
 <p style="margin:0 0 14px;">El <strong>documento de voluntad anticipada</strong> es solo una parte: deja por escrito esas decisiones.</p>
-<p style="margin:0;">Sirve para que, en una urgencia, nadie tenga que adivinar. Se puede cambiar cuantas veces quiera.</p>`;
+<p style="margin:0;">Sirve para que, en una urgencia, nadie tenga que adivinar. Se puede cambiar cuantas veces quiera.</p>
+<p style="margin:14px 0 0;">Lo clínico y lo ético sirven en cualquier lugar. <strong>Las leyes y normas citadas son de México</strong>. Si trabajas en otro país, revisa las de ahí.</p>`;
 export const definicionCite = [1, 2];
 
 export const bibliografia = [
@@ -115,7 +116,7 @@ export const content = {
     },
     {
       nombre: 'Elegir quién hablará por ella', color: '#8a6a2e',
-      definicion: 'La ley permite nombrar a un familiar, a un representante legal o a una persona de confianza para cuando ella no pueda expresarse.',
+      definicion: 'La ley mexicana permite nombrar a un familiar, a un representante legal o a una persona de confianza para cuando ella no pueda expresarse.',
       epidemiologia: 'En un ensayo con 58 parejas, hablarlo con un médico mejoró el acuerdo entre representante y paciente en 8 de 12 respuestas. La diferencia no fue concluyente.',
       clinica: '¿En quién confía? ¿Esa persona sabe lo que usted querría? ¿Aceptó el encargo?',
       criterios_dx: 'Buen representante: la conoce, está localizable y puede defender lo que ella quiere, aunque piense distinto.',
@@ -127,7 +128,7 @@ export const content = {
       nombre: 'Voluntad anticipada en la ley federal', color: '#8a6a2e',
       figura: 'ley',
       definicion: 'Cualquier adulto que pueda decidir puede escribir qué tratamientos quiere o no quiere, aunque hoy esté sano.',
-      criterios_dx: 'La Ley General de Salud pide tres cosas: ser mayor de edad, estar en pleno uso de sus facultades y hacerlo por escrito ante dos testigos.',
+      criterios_dx: 'La Ley General de Salud de México pide tres cosas: ser mayor de edad, estar en pleno uso de sus facultades y hacerlo por escrito ante dos testigos.',
       dx_diferencial: 'No es eutanasia ni suicidio asistido, que siguen prohibidos. Tampoco es abandonar: los cuidados básicos y el alivio nunca se suspenden.',
       tx_medico: 'Ayudarle a escribir situaciones concretas, no frases como «no quiero aparatos». Revisar qué pide además la ley de su estado.',
       criterios_uci: 'Se aplica cuando está en situación terminal y ya no puede expresarse. La ley llama terminal a un pronóstico menor de 6 meses.',
@@ -135,7 +136,7 @@ export const content = {
     },
     {
       nombre: 'Las reglas cambian según el estado', color: '#8a6a2e',
-      definicion: 'Además de la ley federal, cada estado puede tener la suya, con sus propios formatos.',
+      definicion: 'En México, además de la ley federal, cada estado puede tener la suya, con sus propios formatos.',
       epidemiologia: 'Un estudio de 2025 encontró 14 leyes estatales en México. En seis estados, el documento debe hacerse ante notario.',
       criterios_dx: 'Ejemplo, Ciudad de México: el documento se firma ante notario. Si la persona está en etapa terminal y no puede acudir, firma un formato ante el personal de salud y dos testigos.',
       dx_diferencial: 'Que falte el notario no borra lo que la persona dijo. Puede faltar un requisito legal, pero su deseo se conoce.',
@@ -205,17 +206,17 @@ export const content = {
     {
       nombre: 'Terminal, sin documento', color: '#8c2e3a',
       definicion: 'Está en situación terminal, no puede expresarse y no dejó nada escrito.',
-      criterios_dx: 'La ley dice quién decide: madre, padre o tutor; si faltan, representante legal, una persona de confianza mayor de edad o un juez.',
+      criterios_dx: 'La ley mexicana dice quién decide: madre, padre o tutor; si faltan, representante legal, una persona de confianza mayor de edad o un juez.',
       dx_diferencial: 'Se le pregunta qué querría ella, no qué quiere él.',
       tx_medico: 'Reunir a la familia una sola vez, con la misma información. Recomendar un plan según lo que cuenten de ella.',
       criterios_uci: 'En una urgencia sin familiares ni persona de confianza, deciden el médico especialista, el comité de bioética o ambos.',
-      pronostico: 'La ley prohíbe la obstinación terapéutica y los medios extraordinarios sin su consentimiento.'
+      pronostico: 'La ley mexicana prohíbe la obstinación terapéutica y los medios extraordinarios sin su consentimiento.'
     },
     {
       nombre: 'La familia no está de acuerdo', color: '#6b4a7a',
       definicion: 'Ella dejó escrito que no quería intubación. Su hijo exige que se haga todo.',
       clinica: '¿Qué le contó ella de esto? ¿Qué es lo más difícil para usted ahora?',
-      criterios_dx: 'En situación terminal, la ley obliga a la familia a respetar lo que la persona decidió.',
+      criterios_dx: 'En situación terminal, la ley mexicana obliga a la familia a respetar lo que la persona decidió.',
       dx_diferencial: 'Casi siempre es dolor o culpa, no mala fe.',
       tx_medico: 'Escuchar primero. Leer juntos el documento. Decir: «No le pedimos que decida; le pedimos que nos ayude a cumplir lo que ella decidió».',
       criterios_tips: 'No hacer una reanimación fingida para dar gusto a la familia.',
@@ -282,7 +283,7 @@ export const estigmas = [
   { s: '«No quiero ser una carga»', p: 'Miedo o tristeza', desc: 'Preguntar qué significa para ella. Buscar depresión y falta de apoyo antes de tomarlo como decisión.' },
   { s: '«Ya firmó no reanimar, no la suban»', p: 'Error grave', desc: 'La orden solo habla del paro. Se valora y se trata como a cualquier persona.' },
   { s: '«Mi mamá nunca querría esto»', p: 'Información valiosa', desc: 'Preguntar cuándo lo dijo y con qué palabras. Anotarlo.' },
-  { s: '«Eso no vale, no tiene notario»', p: 'Papel incompleto no es deseo inexistente', desc: 'La ley federal pide dos testigos. Algunos estados piden notario. En ambos casos, su deseo cuenta.' },
+  { s: '«Eso no vale, no tiene notario»', p: 'Papel incompleto no es deseo inexistente', desc: 'En México, la ley federal pide dos testigos. Algunos estados piden notario. En ambos casos, su deseo cuenta.' },
   { s: '«Déjeselo a Dios»', p: 'Fe que acompaña', desc: 'Preguntar cómo le ayuda su fe a decidir y si quiere hablar con alguien de su comunidad.' }
 ];
 
@@ -400,7 +401,7 @@ export const figuras = {
     ])
   },
   'ley': {
-    titulo: 'Lo que pide la ley federal',
+    titulo: 'Lo que pide la ley federal de México',
     fuente: 'Ley General de Salud, artículos 166 Bis 1 y 166 Bis 4 (dibujo propio).',
     html: pila('lf', 'Requisitos de la voluntad anticipada en la ley federal', 'Mayor de edad y capaz de decidir. Por escrito. Ante dos testigos. Se aplica en situación terminal y si no puede expresarse. Se puede revocar siempre.', [
       ['Adulto que puede decidir', 'Aunque hoy esté sano', AZUL],
