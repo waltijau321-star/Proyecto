@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'enfermedad-inflamatoria-intestinal-sii',
+    titulo: 'Enfermedad inflamatoria intestinal e intestino irritable',
+    accent: '#5a4a7a',
+    preguntas: 34,
+    load: () => Promise.all([
+      import('./enfermedad-inflamatoria-intestinal-sii/content.js'),
+      import('./enfermedad-inflamatoria-intestinal-sii/calculators.js'),
+      import('./enfermedad-inflamatoria-intestinal-sii/study.js')
+    ])
+  },
+  {
     id: 'enfermedad-diverticular',
     titulo: 'Enfermedad diverticular del colon',
     accent: '#6b5a2e',
