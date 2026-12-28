@@ -1901,6 +1901,17 @@ export const registry = [
     ])
   },
   {
+    id: 'ecografia-pocus',
+    titulo: 'Ultrasonido a pie de cama (POCUS)',
+    accent: '#1f5f7a',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./ecografia-pocus/content.js'),
+      import('./ecografia-pocus/calculators.js'),
+      import('./ecografia-pocus/study.js')
+    ])
+  },
+  {
     id: 'radiografia-abdomen-tomografia',
     titulo: 'Radiografía de abdomen y tomografía básica',
     accent: '#5a4a7a',
