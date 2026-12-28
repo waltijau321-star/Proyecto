@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'reconciliacion-medicamentosa',
+    titulo: 'Reconciliación medicamentosa',
+    accent: '#2f5d62',
+    preguntas: 34,
+    load: () => Promise.all([
+      import('./reconciliacion-medicamentosa/content.js'),
+      import('./reconciliacion-medicamentosa/calculators.js'),
+      import('./reconciliacion-medicamentosa/study.js')
+    ])
+  },
+  {
     id: 'interacciones-farmacologicas',
     titulo: 'Interacciones farmacológicas relevantes',
     accent: '#6b3d5a',
