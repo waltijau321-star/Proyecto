@@ -111,7 +111,7 @@ export const content = {
       nombre: 'Antídotos que ya tienen su propio tema', color: '#4a5a8c',
       modalLabels: { criterios_dx: 'Dónde buscar cada uno' },
       definicion: 'Seis intoxicaciones frecuentes se explican completas en otra parte de la app, con dosis y calculadora.',
-      criterios_dx: 'Opioides, benzodiacepinas y alcohol: «Intoxicación por depresores del SNC». Organofosforados y raticidas: «Intoxicación por insecticidas y raticidas». Metanol y etilenglicol: «Intoxicación por alcoholes tóxicos». Aspirina: «Intoxicación por salicilatos». Paracetamol: «Daño hepático por fármacos (DILI)». Metotrexato: «Nefrotoxicidad por fármacos».',
+      criterios_dx: 'Opioides, benzodiacepinas y alcohol: «Intoxicación por depresores del SNC». Organofosforados y raticidas: «Intoxicación por insecticidas y raticidas». Metanol y etilenglicol: «Intoxicación por alcoholes tóxicos». Aspirina: «Intoxicación por salicilatos». Paracetamol: «Intoxicación por paracetamol». Metotrexato: «Nefrotoxicidad por fármacos».',
       tx_farmacologico: 'Opioide: naloxona. Benzodiacepina: flumazenil, casi nunca. Organofosforado: atropina. Metanol: fomepizol o etanol. Paracetamol: acetilcisteína. Metotrexato: ácido folínico y glucarpidasa.',
       criterios_tips: 'El flumazenil no se da si hay epilepsia, uso crónico de benzodiacepinas, QRS ancho o una mezcla desconocida.',
       algoritmo: ['Identificar el tóxico', 'Abrir su tema', 'Usar su calculadora', 'Volver aquí si hay mezcla']
