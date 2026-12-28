@@ -14,7 +14,7 @@
      es atómico, bastaba que una sola petición fallara (red móvil, cuota de almacenamiento en
      iOS) para que el install entero se rechazara y el usuario se quedara SIN offline, en
      silencio y sin forma de notarlo. */
-const CACHE_VERSION = 'residentemed-76e9b3cfcc';
+const CACHE_VERSION = 'residentemed-797de59916';
 const SHELL = [
   './',
   './index.html',
@@ -271,6 +271,9 @@ const CONTENT = [
   './topics/hipogonadismo-ginecomastia/content.js',
   './topics/hipogonadismo-ginecomastia/calculators.js',
   './topics/hipogonadismo-ginecomastia/study.js',
+  './topics/tanatologia-duelo/content.js',
+  './topics/tanatologia-duelo/calculators.js',
+  './topics/tanatologia-duelo/study.js',
   './topics/relacion-medico-paciente/content.js',
   './topics/relacion-medico-paciente/calculators.js',
   './topics/relacion-medico-paciente/study.js',
@@ -286,6 +289,9 @@ const CONTENT = [
   './topics/consentimiento-confidencialidad/content.js',
   './topics/consentimiento-confidencialidad/calculators.js',
   './topics/consentimiento-confidencialidad/study.js',
+  './topics/reacciones-adversas-farmacovigilancia/content.js',
+  './topics/reacciones-adversas-farmacovigilancia/calculators.js',
+  './topics/reacciones-adversas-farmacovigilancia/study.js',
   './topics/reconciliacion-medicamentosa/content.js',
   './topics/reconciliacion-medicamentosa/calculators.js',
   './topics/reconciliacion-medicamentosa/study.js',

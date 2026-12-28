@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'reacciones-adversas-farmacovigilancia',
+    titulo: 'Reacciones adversas y farmacovigilancia',
+    accent: '#7a4a2e',
+    preguntas: 34,
+    load: () => Promise.all([
+      import('./reacciones-adversas-farmacovigilancia/content.js'),
+      import('./reacciones-adversas-farmacovigilancia/calculators.js'),
+      import('./reacciones-adversas-farmacovigilancia/study.js')
+    ])
+  },
+  {
     id: 'reconciliacion-medicamentosa',
     titulo: 'Reconciliación medicamentosa',
     accent: '#2f5d62',
@@ -95,6 +106,17 @@ export const registry = [
       import('./sindrome-serotoninergico-neuroleptico/content.js'),
       import('./sindrome-serotoninergico-neuroleptico/calculators.js'),
       import('./sindrome-serotoninergico-neuroleptico/study.js')
+    ])
+  },
+  {
+    id: 'tanatologia-duelo',
+    titulo: 'Tanatología y duelo',
+    accent: '#5a4a7d',
+    preguntas: 33,
+    load: () => Promise.all([
+      import('./tanatologia-duelo/content.js'),
+      import('./tanatologia-duelo/calculators.js'),
+      import('./tanatologia-duelo/study.js')
     ])
   },
   {

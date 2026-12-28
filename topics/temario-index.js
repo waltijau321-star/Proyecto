@@ -289,14 +289,14 @@ export const temarioBlocks = [
     clusters: [
       { name: 'Control de síntomas', items: [{ label: 'Manejo del dolor y síntomas al final de la vida', topicId: 'sintomas-final-vida' }, { label: 'Sedación paliativa', topicId: 'sedacion-paliativa' }] },
       { name: 'Toma de decisiones', items: [{ label: 'Planificación anticipada de cuidados', topicId: 'planificacion-anticipada' }, { label: 'Principios de bioética clínica', topicId: 'principios-bioetica' }, { label: 'Comunicación de malas noticias', topicId: 'malas-noticias' }, { label: 'Futilidad terapéutica y limitación del esfuerzo terapéutico', topicId: 'futilidad-limitacion-esfuerzo' }, { label: 'Consentimiento informado y confidencialidad', topicId: 'consentimiento-confidencialidad' }] },
-      { name: 'Tanatología y relación médico-paciente', items: ['Tanatología: el proceso de morir y el duelo', 'Duelo y apoyo a la familia', { label: 'Relación médico-paciente', topicId: 'relacion-medico-paciente' }] }
+      { name: 'Tanatología y relación médico-paciente', items: [{ label: 'Tanatología: el proceso de morir y el duelo', topicId: 'tanatologia-duelo' }, { label: 'Duelo y apoyo a la familia', topicId: 'tanatologia-duelo' }, { label: 'Relación médico-paciente', topicId: 'relacion-medico-paciente' }] }
     ]
   },
   {
     title: 'XX. Farmacología Clínica y Toxicología',
     intro: 'Uso seguro del medicamento y reconocimiento de las intoxicaciones más frecuentes.',
     clusters: [
-      { name: 'Prescripción segura', items: [{ label: 'Reconciliación medicamentosa', topicId: 'reconciliacion-medicamentosa' }, { label: 'Interacciones farmacológicas relevantes', topicId: 'interacciones-farmacologicas' }, { label: 'Ajuste de dosis en falla renal y hepática', topicId: 'ajuste-dosis-renal-hepatica' }, 'Reacciones adversas a medicamentos y farmacovigilancia'] },
+      { name: 'Prescripción segura', items: [{ label: 'Reconciliación medicamentosa', topicId: 'reconciliacion-medicamentosa' }, { label: 'Interacciones farmacológicas relevantes', topicId: 'interacciones-farmacologicas' }, { label: 'Ajuste de dosis en falla renal y hepática', topicId: 'ajuste-dosis-renal-hepatica' }, { label: 'Reacciones adversas a medicamentos y farmacovigilancia', topicId: 'reacciones-adversas-farmacovigilancia' }] },
       { name: 'Toxicología', items: [{ label: 'Intoxicación por depresores del sistema nervioso central (benzodiacepinas, opioides, alcohol)', topicId: 'depresores-snc' }, { label: 'Intoxicación por insecticidas y raticidas (organofosforados, carbamatos)', topicId: 'insecticidas-raticidas' }, 'Intoxicación por paracetamol (acetaminofén)', { label: 'Intoxicación por salicilatos', topicId: 'salicilatos' }, { label: 'Intoxicación por alcoholes tóxicos (metanol, etilenglicol)', topicId: 'alcoholes-toxicos' }, { label: 'Síndrome serotoninérgico y síndrome neuroléptico maligno', topicId: 'sindrome-serotoninergico-neuroleptico' }, { label: 'Antídotos y su uso', topicId: 'antidotos' }] }
     ]
   },
