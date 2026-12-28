@@ -1835,6 +1835,17 @@ export const registry = [
     ])
   },
   {
+    id: 'radiografia-torax',
+    titulo: 'Radiografía de tórax',
+    accent: '#3d5a73',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./radiografia-torax/content.js'),
+      import('./radiografia-torax/calculators.js'),
+      import('./radiografia-torax/study.js')
+    ])
+  },
+  {
     id: 'accesos-venosos-centrales',
     titulo: 'Colocación de accesos venosos centrales',
     accent: '#2f5d8a',
