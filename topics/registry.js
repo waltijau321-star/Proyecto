@@ -1934,6 +1934,17 @@ export const registry = [
     ])
   },
   {
+    id: 'razonamiento-clinico',
+    titulo: 'Razonamiento clínico y diagnóstico',
+    accent: '#6b3f6e',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./razonamiento-clinico/content.js'),
+      import('./razonamiento-clinico/calculators.js'),
+      import('./razonamiento-clinico/study.js')
+    ])
+  },
+  {
     id: 'metodologia-bioestadistica',
     titulo: 'Metodología y bioestadística clínica',
     accent: '#4a5a8a',
