@@ -109,6 +109,17 @@ export const registry = [
     ])
   },
   {
+    id: 'tanatologia-duelo',
+    titulo: 'Tanatología y duelo',
+    accent: '#5a4a7d',
+    preguntas: 33,
+    load: () => Promise.all([
+      import('./tanatologia-duelo/content.js'),
+      import('./tanatologia-duelo/calculators.js'),
+      import('./tanatologia-duelo/study.js')
+    ])
+  },
+  {
     id: 'relacion-medico-paciente',
     titulo: 'Relación médico-paciente',
     accent: '#2f6b6b',
