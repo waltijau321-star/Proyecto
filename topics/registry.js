@@ -76,6 +76,17 @@ export const registry = [
     ])
   },
   {
+    id: 'malas-noticias',
+    titulo: 'Comunicación de malas noticias',
+    accent: '#5a4a7d',
+    preguntas: 33,
+    load: () => Promise.all([
+      import('./malas-noticias/content.js'),
+      import('./malas-noticias/calculators.js'),
+      import('./malas-noticias/study.js')
+    ])
+  },
+  {
     id: 'futilidad-limitacion-esfuerzo',
     titulo: 'Futilidad terapéutica y limitación del esfuerzo terapéutico',
     accent: '#6b4a3d',
