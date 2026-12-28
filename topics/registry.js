@@ -1868,6 +1868,17 @@ export const registry = [
     ])
   },
   {
+    id: 'radiografia-abdomen-tomografia',
+    titulo: 'Radiografía de abdomen y tomografía básica',
+    accent: '#5a4a7a',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./radiografia-abdomen-tomografia/content.js'),
+      import('./radiografia-abdomen-tomografia/calculators.js'),
+      import('./radiografia-abdomen-tomografia/study.js')
+    ])
+  },
+  {
     id: 'radiografia-torax',
     titulo: 'Radiografía de tórax',
     accent: '#3d5a73',
