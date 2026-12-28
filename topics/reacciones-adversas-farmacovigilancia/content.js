@@ -17,7 +17,7 @@ export const meta = {
 
 export const definicionText = `<p style="margin:0 0 14px;">Una reacción adversa es <strong>un daño que causa un medicamento</strong> y que obliga a tratarlo, a cambiar la dosis o a suspenderlo.</p>
 <p style="margin:0 0 14px;">Imita a casi cualquier enfermedad. Por eso, ante un síntoma nuevo, la pregunta es siempre la misma: <strong>¿y si es el fármaco?</strong></p>
-<p style="margin:0;">Farmacovigilancia es lo que sigue: <strong>reconocerla, reportarla y evitar que se repita</strong>. En México, reportar es tarea de todo profesional de la salud. Basta la sospecha.</p>`;
+<p style="margin:0;">Farmacovigilancia es lo que sigue: <strong>reconocerla, reportarla y evitar que se repita</strong>. En México, reportar es tarea de todo profesional de la salud. Basta la sospecha. Los plazos y formatos de este tema son los mexicanos; en otro país, revisa los de tu agencia.</p>`;
 export const definicionCite = [1, 8];
 
 export const bibliografia = [
@@ -69,8 +69,8 @@ export const content = {
       { nombre: 'Escala de Naranjo (calculadora disponible)', componentes: 'Diez preguntas', formula: 'De −4 a 13 puntos.', interpretacion: 'De 9 o más, definitiva. De 5 a 8, probable. De 1 a 4, posible. 0 o menos, dudosa.' },
       { nombre: 'Categoría OMS-UMC (calculadora disponible)', componentes: 'Tiempo · otra causa · respuesta al retirarlo', formula: 'Seis categorías. Es la que usa la norma mexicana.', interpretacion: 'Cierta, probable, posible, improbable, condicional o no evaluable.' },
       { nombre: '¿Qué hago con el fármaco? (calculadora disponible)', componentes: 'Cuadro clínico', formula: 'Ocho situaciones.', interpretacion: 'Suspender ya, bajar la dosis, reanudar o seguir con vigilancia.' },
-      { nombre: '¿Cuándo tengo que notificar? (calculadora disponible)', componentes: 'Medicamento o vacuna · criterios de gravedad', formula: 'NOM-220, tablas de 2020.', interpretacion: 'De 48 horas a 90 días, contados desde que se conoce el caso.' },
-      { nombre: '¿Está completo mi reporte? (calculadora disponible)', componentes: 'Datos del caso', formula: 'NOM-220, grados 0 a 3.', interpretacion: 'Dice qué falta para que el reporte sirva.' }
+      { nombre: '¿Cuándo tengo que notificar? (calculadora disponible)', componentes: 'Medicamento o vacuna · criterios de gravedad', formula: 'NOM-220 de México, tablas de 2020.', interpretacion: 'De 48 horas a 90 días, contados desde que se conoce el caso.' },
+      { nombre: '¿Está completo mi reporte? (calculadora disponible)', componentes: 'Datos del caso', formula: 'NOM-220 de México, grados 0 a 3.', interpretacion: 'Dice qué falta para que el reporte sirva.' }
     ]
   },
   complicaciones: [
@@ -111,7 +111,7 @@ export const content = {
     },
     {
       nombre: '¿Qué tan probable es?', color: '#3d5a73',
-      modalLabels: { criterios_dx: 'Las categorías que pide la norma' },
+      modalLabels: { criterios_dx: 'Las categorías de la OMS' },
       definicion: 'La causalidad ordena la sospecha. No la convierte en certeza.',
       criterios_dx: 'Cierta: el tiempo encaja, no hay otra causa, mejora al retirarlo y el efecto es característico. Probable: otra causa es poco probable y mejora al retirarlo. Posible: también lo explica otra causa. Improbable: el tiempo no encaja y hay una explicación mejor.',
       epidemiologia: 'En 913 casos, Naranjo y la OMS concordaron poco. Las dos juzgaron «posible» más de 9 de cada 10.',
@@ -254,7 +254,7 @@ export const content = {
     {
       nombre: 'Reacción después de una vacuna', color: '#3d5a73',
       modalLabels: { criterios_dx: 'Plazos propios' },
-      definicion: 'La norma la llama ESAVI: evento supuestamente atribuible a la vacunación o inmunización. Se reporta aunque no se sepa si la vacuna lo causó.',
+      definicion: 'La norma mexicana la llama ESAVI: evento supuestamente atribuible a la vacunación o inmunización. Se reporta aunque no se sepa si la vacuna lo causó.',
       criterios_dx: 'Grave: de inmediato, sin pasar de 48 horas. No grave: 7 días naturales.',
       tx_medico: 'Anotar siempre lote y laboratorio. Guardar el frasco o fotografiar la etiqueta. La persona puede reportar con la aplicación VigiVac.',
       criterios_tips: 'Los plazos son más cortos que con un medicamento. Las unidades de farmacovigilancia tienen los suyos: 7 días para lo grave y 15 para lo no grave.',
@@ -493,7 +493,7 @@ export const figuras = {
   },
   plazos: {
     titulo: 'Plazos para el personal de salud',
-    fuente: 'NOM-220, tablas de 2020 (dibujo propio).',
+    fuente: 'NOM-220 de México, tablas de 2020 (dibujo propio).',
     html: `<svg viewBox="0 0 480 272" role="img" aria-labelledby="pz-t pz-d">
       <title id="pz-t">Plazos de notificación</title>
       <desc id="pz-d">Dos o más casos graves semejantes del mismo lote o una vacuna con reacción grave: 48 horas. Medicamento, grave: 7 días naturales. Vacuna, no grave: 7 días. Medicamento, no grave: 90 días.</desc>
@@ -505,7 +505,7 @@ export const figuras = {
   },
   reporte: {
     titulo: 'De lo mínimo a lo completo',
-    fuente: 'NOM-220-SSA1-2016 (dibujo propio).',
+    fuente: 'NOM-220-SSA1-2016, México (dibujo propio).',
     html: `<svg viewBox="0 0 480 272" role="img" aria-labelledby="rp-t rp-d">
       <title id="rp-t">Grados de información de un reporte</title>
       <desc id="rp-d">Grado 0, persona, reacción, fármaco y quien reporta. Grado 1, además fechas. Grado 2, además nombre, dosis, motivo, desenlace, historia, lote y laboratorio. Grado 3, además el resultado de volver a darlo.</desc>

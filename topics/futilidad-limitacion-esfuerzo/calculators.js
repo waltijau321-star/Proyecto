@@ -83,7 +83,7 @@ export const calculators = [
       chk('terminal', 'fut-a-ter', 'Está en situación terminal')
     ],
     compute: v => tratamientoAyuda(v),
-    format: r => formatear(r, 'Vidal 2024, Mani 2024 y Ley General de Salud. Orienta; no sustituye el juicio clínico.'),
+    format: r => formatear(r, 'Vidal 2024, Mani 2024 y Ley General de Salud de México. Orienta; no sustituye el juicio clínico.'),
     fragment: r => r.titulo
   },
   {

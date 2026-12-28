@@ -87,7 +87,7 @@ export const calculators = [
   },
   {
     key: 'quienAutoriza', title: '¿Quién autoriza?', accent: '#8c2e3a',
-    subtitle: 'Procedimiento o tratamiento en México',
+    subtitle: 'Procedimiento o tratamiento, según las reglas de México',
     incompleteMsg: 'Elige edad, urgencia y si hay alguien presente. En adultos, también si puede decidir.',
     fields: [
       sel('edad', 'ccf-a-eda', 'Edad', [['adulto', '18 años o más'], ['menor', 'Menor de 18 años']]),
@@ -96,7 +96,7 @@ export const calculators = [
       sel('presente', 'ccf-a-pre', '¿Hay familiar, tutor o representante?', SN)
     ],
     compute: v => quienAutoriza(v),
-    format: r => formatear(r, 'Ley General de Salud, artículo 51 Bis 2, y Reglamento de atención médica, artículo 81. Las leyes de tu estado pueden agregar requisitos.'),
+    format: r => formatear(r, 'Ley General de Salud, artículo 51 Bis 2, y Reglamento de atención médica, artículo 81, de México. Las leyes de tu estado pueden agregar requisitos. En otro país, revisa la ley local.'),
     fragment: r => r.titulo
   },
   {
@@ -108,7 +108,7 @@ export const calculators = [
       chk('autorizo', 'ccf-i-aut', 'Ella lo autorizó')
     ],
     compute: v => compartirInformacion(v),
-    format: r => formatear(r, 'NOM-004, Ley General de Salud, artículos 136 a 138, y Reglamento de atención médica, artículo 19. Ante la duda, pregunta al área jurídica.'),
+    format: r => formatear(r, 'NOM-004, Ley General de Salud, artículos 136 a 138, y Reglamento de atención médica, artículo 19, de México. Ante la duda, pregunta al área jurídica. En otro país, revisa la ley local.'),
     fragment: r => r.titulo
   }
 ];

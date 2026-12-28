@@ -74,7 +74,7 @@ export function dondeLimite(v) {
   if (!l) return null;
   if (v.publico && REGALO.includes(v.caso)) {
     return { clave: 'publico', titulo: 'No lo aceptes: lo prohíbe la ley', color: C_ROJO, detalle: [
-      'Quien trabaja en una institución pública no puede aceptar regalos, sin importar el precio.',
+      'En México, quien trabaja en una institución pública no puede aceptar regalos, sin importar el precio.',
       '«Se lo agradezco de corazón, pero no nos permiten recibirlo.»',
       'Si ya lo dejaron, informa de inmediato al Órgano Interno de Control y entrégalo.'
     ] };
@@ -127,7 +127,7 @@ export const calculators = [
       chk('publico', 'rm-l-pub', 'Trabajo en una institución pública')
     ],
     compute: v => dondeLimite(v),
-    format: r => formatear(r, 'Ley General de Responsabilidades Administrativas, artículos 7 y 40; Lampe 2023, Zolkefli 2021, Alhamdan 2024 y Vukušić Rukavina 2021.'),
+    format: r => formatear(r, 'Ley General de Responsabilidades Administrativas de México, artículos 7 y 40 (en otro país, revisa la regla local); Lampe 2023, Zolkefli 2021, Alhamdan 2024 y Vukušić Rukavina 2021.'),
     fragment: r => r.titulo
   }
 ];

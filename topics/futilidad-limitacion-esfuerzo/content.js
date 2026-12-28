@@ -19,7 +19,8 @@ export const meta = {
 
 export const definicionText = `<p style="margin:0 0 14px;">Un tratamiento es <strong>fútil</strong> cuando no puede lograr su efecto. Si puede lograrlo, pero quizá no ayude a esta persona, es <strong>potencialmente inapropiado</strong>: eso se decide con ella o con su familia.</p>
 <p style="margin:0 0 14px;"><strong>Limitar el esfuerzo</strong> es no iniciar o retirar un tratamiento que ya no la beneficia. La muerte, si ocurre, la causa la enfermedad.</p>
-<p style="margin:0;">Se retiran tratamientos, nunca los cuidados. El alivio aumenta cuando el soporte disminuye.</p>`;
+<p style="margin:0;">Se retiran tratamientos, nunca los cuidados. El alivio aumenta cuando el soporte disminuye.</p>
+<p style="margin:14px 0 0;">Lo clínico y lo ético sirven en cualquier lugar. <strong>Las leyes y normas citadas son de México</strong>. Si trabajas en otro país, revisa las de ahí.</p>`;
 export const definicionCite = [3, 4];
 
 export const bibliografia = [
@@ -103,7 +104,7 @@ export const content = {
       nombre: 'No es eutanasia', color: '#8a6a2e',
       definicion: 'Al limitar, la enfermedad causa la muerte. En la eutanasia la causa un fármaco dado con ese fin, y en México está prohibida.',
       criterios_dx: 'Fíjate en la intención y en la dosis: aliviar un síntoma, con la dosis que lo alivia.',
-      dx_diferencial: 'La morfina que quita la falta de aire no es eutanasia, aunque dé sueño. La ley permite aliviar el dolor aunque dé sueño o acorte la vida, con su consentimiento y si ese no es el fin.',
+      dx_diferencial: 'La morfina que quita la falta de aire no es eutanasia, aunque dé sueño. La ley mexicana permite aliviar el dolor aunque dé sueño o acorte la vida, con su consentimiento y si ese no es el fin.',
       tx_medico: 'Anotar el síntoma, la dosis y la respuesta.',
       criterios_tips: 'No subir la dosis «para que sea más rápido».'
     },
@@ -207,11 +208,11 @@ export const content = {
     },
     {
       nombre: 'Muerte encefálica', color: '#8c2e3a',
-      definicion: 'La persona ya murió, según la ley. Quitar el ventilador no es limitar el esfuerzo.',
+      definicion: 'La persona ya murió, también para la ley mexicana. Quitar el ventilador no es limitar el esfuerzo.',
       criterios_dx: 'Sin conciencia, sin respiración propia y sin reflejos del tallo, todo permanente. Descartar sedantes y tóxicos. Se confirma con electroencefalograma o con un estudio que muestre ausencia de flujo cerebral.',
       dx_diferencial: 'Coma y estado vegetativo no son muerte encefálica.',
       tx_medico: 'Decir «murió», no «está muy grave». Avisar al equipo de donación antes de retirar el soporte.',
-      pronostico: 'La ley permite retirar los medios artificiales con autorización de la familia: primero el cónyuge o concubino, luego hijos, padres y hermanos.'
+      pronostico: 'La ley mexicana permite retirar los medios artificiales con autorización de la familia: primero el cónyuge o concubino, luego hijos, padres y hermanos.'
     },
     {
       nombre: 'Acompañar después', color: '#6b4a7a',
@@ -386,7 +387,7 @@ export const figuras = {
     ])
   },
   'ley': {
-    titulo: 'La ley, en cuatro ideas',
+    titulo: 'La ley mexicana, en cuatro ideas',
     fuente: 'Ley General de Salud, artículos 166 Bis 1 y 166 Bis 16 a 21 (dibujo propio).',
     html: pila('fl', 'Qué permite y qué prohíbe la ley en situación terminal', 'Prohibido: obstinación terapéutica. Con consentimiento: medios extraordinarios. Permitido: aliviar, aunque dé sueño. Obligatorio: cuidados básicos.', [
       ['Prohibido', 'Obstinación terapéutica y eutanasia', ROJO],

@@ -66,11 +66,11 @@ export const CUADROS = {
   dosisGrave: 'Efecto por dosis que pone en riesgo', dosisLeve: 'Efecto por dosis, leve', suspension: 'Apareció al suspender un fármaco', falla: 'El fármaco dejó de funcionar'
 };
 const CONDUCTAS = {
-  anafilaxia: ['suspender', 'Suspender ya y dar adrenalina', C_ROJO, ['Adrenalina IM en el muslo: 0,01 mg/kg, máximo 0,5 mg.', 'Repetir cada 5 a 15 minutos si no cede.', 'No volver a darlo. Registrar qué pasó y referir a alergología.', 'Es grave: reportar en 7 días.']],
-  exantemaAlarma: ['suspender', 'Suspender ya y pedir ayuda', C_ROJO, ['Alarma: cara, palmas, mucosas, tono violáceo, ampollas, pústulas o dolor.', 'Biometría con diferencial, enzimas hepáticas y creatinina.', 'Ampollas o mucosas: trasladar a un centro con experiencia.', 'No volver a darlo nunca si es Stevens-Johnson, necrólisis o DRESS.', 'Si hospitaliza o pone en riesgo la vida, reportar en 7 días.']],
+  anafilaxia: ['suspender', 'Suspender ya y dar adrenalina', C_ROJO, ['Adrenalina IM en el muslo: 0,01 mg/kg, máximo 0,5 mg.', 'Repetir cada 5 a 15 minutos si no cede.', 'No volver a darlo. Registrar qué pasó y referir a alergología.', 'Es grave: reportar en 7 días (México).']],
+  exantemaAlarma: ['suspender', 'Suspender ya y pedir ayuda', C_ROJO, ['Alarma: cara, palmas, mucosas, tono violáceo, ampollas, pústulas o dolor.', 'Biometría con diferencial, enzimas hepáticas y creatinina.', 'Ampollas o mucosas: trasladar a un centro con experiencia.', 'No volver a darlo nunca si es Stevens-Johnson, necrólisis o DRESS.', 'Si hospitaliza o pone en riesgo la vida, reportar en 7 días (México).']],
   exantemaSimple: ['valorar', 'Valorar suspenderlo, sin prisa', C_VERDE, ['Identificar el fármaco más probable.', 'Si es indispensable, se puede continuar con vigilancia.', 'Buscar cada día los signos de alarma.', 'Se quita en unas 2 semanas.', 'Si no es grave, reportar en 90 días.']],
-  neutropenia: ['suspender', 'Suspender ya, aunque no haya fiebre', C_ROJO, ['Con fiebre o sepsis: antibiótico IV de amplio espectro de inmediato.', 'Llamar a hematología y valorar filgrastim.', 'No volver a darlo.', 'Si hospitaliza o pone en riesgo la vida, reportar en 7 días.']],
-  dosisGrave: ['suspender', 'Suspender y tratar el daño', C_ROJO, ['¿Tiene antídoto? Ver «Antídotos».', 'Revisar riñón, hígado e interacciones antes de volver a indicarlo.', 'Si se reinicia, a dosis menor y con control.', 'Es grave: reportar en 7 días.']],
+  neutropenia: ['suspender', 'Suspender ya, aunque no haya fiebre', C_ROJO, ['Con fiebre o sepsis: antibiótico IV de amplio espectro de inmediato.', 'Llamar a hematología y valorar filgrastim.', 'No volver a darlo.', 'Si hospitaliza o pone en riesgo la vida, reportar en 7 días (México).']],
+  dosisGrave: ['suspender', 'Suspender y tratar el daño', C_ROJO, ['¿Tiene antídoto? Ver «Antídotos».', 'Revisar riñón, hígado e interacciones antes de volver a indicarlo.', 'Si se reinicia, a dosis menor y con control.', 'Es grave: reportar en 7 días (México).']],
   dosisLeve: ['bajar', 'Bajar la dosis y vigilar', C_AMBAR, ['Suspenderlo si no cede.', 'No agregar otro fármaco para tapar el efecto.', 'Revisar riñón, hígado e interacciones.', 'Si no es grave, reportar en 90 días.']],
   suspension: ['reanudar', 'Reanudar y retirar despacio', C_AZUL, ['Pasa con betabloqueadores, opioides y benzodiacepinas.', 'Si al reanudar está sedado o respira lento, no darlo y vigilar.', 'El ritmo de retiro está en «Reconciliación medicamentosa».', 'También se reporta.']],
   falla: ['revisar', 'Revisar dosis, apego e interacciones', C_AZUL, ['Un inductor enzimático puede anular el efecto.', 'Preguntar qué días lo toma y cómo lo guarda.', 'Con sospecha de falsificación, conservar la caja y el lote.', 'La falta de eficacia también se reporta.']]
@@ -172,7 +172,7 @@ export const calculators = [
       chk('lote', 'ram-p-lot', 'Dos o más casos semejantes, del mismo lugar y lote')
     ],
     compute: v => plazoNotificar(v),
-    format: r => formatear(r, 'NOM-220-SSA1-2016, tablas modificadas el 30 de septiembre de 2020. No aplica a ensayos clínicos ni a laboratorios.'),
+    format: r => formatear(r, 'NOM-220-SSA1-2016, tablas modificadas el 30 de septiembre de 2020. No aplica a ensayos clínicos ni a laboratorios. En otro país, los plazos cambian.'),
     fragment: r => `Notificar ${minus(r.titulo)}`
   },
   {
@@ -181,7 +181,7 @@ export const calculators = [
     incompleteMsg: 'Marca los datos que ya tienes.',
     fields: [chk('biologico', 'ram-g-bio', 'Es una vacuna o un biológico'), ...DATOS_REPORTE.map(([k, t]) => chk(k, 'ram-g-' + k.slice(0, 4), 'Tengo: ' + minus(t)))],
     compute: v => gradoReporte(v),
-    format: r => formatear(r, 'NOM-220-SSA1-2016, puntos 8.1.3 y 8.1.4.'),
+    format: r => formatear(r, 'NOM-220-SSA1-2016, de México, puntos 8.1.3 y 8.1.4.'),
     fragment: r => `Reporte: ${minus(r.titulo)}` + (r.faltan.length ? `. Falta: ${r.faltan.map(minus).join('; ')}` : '')
   }
 ];
