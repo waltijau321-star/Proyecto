@@ -67,7 +67,8 @@ export const definicionCite = [1];
 
 export const bibliografia = [
   'Van Gelder IC, Rienstra M, Bunting KV, Casado-Arroyo R, Caso V, Crijns HJGM, et al. 2024 ESC Guidelines for the management of atrial fibrillation developed in collaboration with the European Association for Cardio-Thoracic Surgery (EACTS). Eur Heart J. 2024;45(36):3314-3414. doi:10.1093/eurheartj/ehae176.',
-  'Joglar JA, Chung MK, Armbruster AL, Benjamin EJ, Chyou JY, Cronin EM, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. Circulation. 2024;149(1):e1-e156. doi:10.1161/CIR.0000000000001193.'
+  'Joglar JA, Chung MK, Armbruster AL, Benjamin EJ, Chyou JY, Cronin EM, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. Circulation. 2024;149(1):e1-e156. doi:10.1161/CIR.0000000000001193.',
+  'U.S. Food and Drug Administration. Update on the safety of Andexxa. 18 de diciembre de 2025. https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/update-safety-andexxa'
 ];
 
 export const content = {
@@ -515,7 +516,7 @@ export const content = {
       nombre: 'Hemorragia en el paciente anticoagulado',
       color: '#8c2e2e',
       definicion: 'Complicación de la anticoagulación oral (ver su ficha): hemorragia menor, mayor sin riesgo vital, o con riesgo vital o en un lugar crítico, que se maneja según su gravedad y el anticoagulante.',
-      fisiopatologia: 'No repite el mecanismo de la FA. Lo propio: al suspenderlo, el efecto del anticoagulante baja según el INR con la antivitamina K y según la vida media de cada anticoagulante directo; los antídotos específicos lo revierten con rapidez: el idarucizumab, el del dabigatrán, y el andexanet alfa, el de los inhibidores del factor Xa.',
+      fisiopatologia: 'No repite el mecanismo de la FA. Lo propio: al suspenderlo, el efecto del anticoagulante baja según el INR con la antivitamina K y según la vida media de cada anticoagulante directo; los antídotos específicos lo revierten con rapidez: el idarucizumab, el del dabigatrán, y el andexanet alfa, el de los inhibidores del factor Xa, que ya no se vende en Estados Unidos.',
       epidemiologia: 'Del 2 al 4% de los anticoagulados sufre una hemorragia mayor que requiere intervención. No conseguir la hemostasia multiplica por más de 3 la mortalidad.',
       factores_riesgo: [
         'Modificables: hipertensión, alcohol, antiagregantes y AINE, INR lábil, interacciones, corticoides',
@@ -529,12 +530,12 @@ export const content = {
       complementarios: 'Intervenciones diagnósticas y terapéuticas para encontrar y tratar la causa sin demora, como la gastroscopia.',
       dx_diferencial: 'No aplica.',
       tx_medico: 'Compresión mecánica si es accesible, y en la hemorragia mayor reposición de volumen y transfusión, con un equipo multidisciplinar. Carbón activado o lavado gástrico si el anticoagulante directo se tomó en las 2 a 4 horas previas (la ACC/AHA admite el carbón hasta 6 a 8 horas). La diálisis reduce el dabigatrán.',
-      tx_farmacologico: 'Interrumpir el anticoagulante e investigar la causa en todas (I C). MENOR: retrasar el anticoagulante directo 1 a 2 dosis, o más según la recuperación, o la antivitamina K hasta un INR por debajo de 2. MAYOR SIN RIESGO VITAL: reposición de volumen y transfusión; con antivitamina K, valorar vitamina K, plasma o complejo protrombínico; con anticoagulante directo, valorar el complejo protrombínico. CON RIESGO VITAL O EN SITIO CRÍTICO: con ANTIVITAMINA K, concentrado de complejo protrombínico (ESC IIa C; ACC/AHA 1 A, el de 4 factores con vitamina K intravenosa, mejor que el plasma), y plasma si no hay complejo; con DABIGATRÁN, idarucizumab, que lo revierte por completo (ESC IIa B; ACC/AHA 1 B-NR), o complejo protrombínico activado si no hay (2a); con los INHIBIDORES DEL FACTOR Xa, andexanet alfa o complejo protrombínico de 4 factores (ACC/AHA 1). Si no hay antídotos, complejo protrombínico, y plaquetas cuando corresponda.',
+      tx_farmacologico: 'Interrumpir el anticoagulante e investigar la causa en todas (I C). MENOR: retrasar el anticoagulante directo 1 a 2 dosis, o más según la recuperación, o la antivitamina K hasta un INR por debajo de 2. MAYOR SIN RIESGO VITAL: reposición de volumen y transfusión; con antivitamina K, valorar vitamina K, plasma o complejo protrombínico; con anticoagulante directo, valorar el complejo protrombínico. CON RIESGO VITAL O EN SITIO CRÍTICO: con ANTIVITAMINA K, concentrado de complejo protrombínico (ESC IIa C; ACC/AHA 1 A, el de 4 factores con vitamina K intravenosa, mejor que el plasma), y plasma si no hay complejo; con DABIGATRÁN, idarucizumab, que lo revierte por completo (ESC IIa B; ACC/AHA 1 B-NR), o complejo protrombínico activado si no hay (2a); con los INHIBIDORES DEL FACTOR Xa, complejo protrombínico de 4 factores (ACC/AHA 1, que también incluía el andexanet alfa: dejó de venderse en Estados Unidos en diciembre de 2025, porque la FDA consideró que sus riesgos superan el beneficio). Si no hay antídotos, complejo protrombínico, y plaquetas cuando corresponda.',
       tx_intervencionista: 'Endoscopia o cirugía según el sitio. Con alto riesgo de recurrencia de la hemorragia intracraneal, como la angiopatía amiloide, estrategias que ahorran anticoagulante como el cierre de la orejuela (ACC/AHA 2b).',
       criterios_uci: 'Hemorragia con riesgo vital, en lugar crítico o con inestabilidad hemodinámica.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
-      seguimiento_hospitalario: 'Hemoglobina, hemodinámica y respuesta a la reversión. En el andexanet, el ANNEXA-4 registró trombosis en el 18% a 30 días.',
+      seguimiento_hospitalario: 'Hemoglobina, hemodinámica y respuesta a la reversión. Vigilar la trombosis tras revertir: con el andexanet, el ANNEXA-4 la registró en el 18% a 30 días.',
       seguimiento_ambulatorio: 'Reanudar el anticoagulante cuando no haya contraindicación o la causa esté resuelta, revisando fármaco y dosis y con vigilancia estrecha: no hacerlo aumenta el infarto, el ictus y la muerte. Tras una hemorragia intracraneal, la ACC/AHA considera reanudarlo a las 4 a 8 semanas (2b) y antes, en 1 a 2 semanas, si el riesgo embólico es muy alto, como la válvula mecánica o la cardiopatía reumática (2a); tras una hemorragia digestiva mayor, una vez corregida la causa (2b).',
       pronostico: 'Las hemorragias, mayores y menores, empeoran la mortalidad; no reanudar la anticoagulación también.',
       algoritmo: [
@@ -691,7 +692,7 @@ export const compCites = {
   },
   'Hemorragia en el paciente anticoagulado': {
     fisiopatologia: [1], epidemiologia: [2], factores_riesgo: [1], clinica: [1], criterios_dx: [1],
-    laboratorio: [1], tx_medico: [1, 2], tx_farmacologico: [1, 2], tx_intervencionista: [2],
+    laboratorio: [1], tx_medico: [1, 2], tx_farmacologico: [1, 2, 3], tx_intervencionista: [2],
     seguimiento_hospitalario: [2], seguimiento_ambulatorio: [1, 2], pronostico: [1]
   },
   'Miocardiopatía inducida por la arritmia': {

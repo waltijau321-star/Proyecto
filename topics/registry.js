@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'ajuste-dosis-renal-hepatica',
+    titulo: 'Ajuste de dosis en falla renal y hepática',
+    accent: '#3d5a73',
+    preguntas: 34,
+    load: () => Promise.all([
+      import('./ajuste-dosis-renal-hepatica/content.js'),
+      import('./ajuste-dosis-renal-hepatica/calculators.js'),
+      import('./ajuste-dosis-renal-hepatica/study.js')
+    ])
+  },
+  {
     id: 'antidotos',
     titulo: 'Antídotos y su uso',
     accent: '#2f6b5a',
@@ -62,6 +73,17 @@ export const registry = [
       import('./sindrome-serotoninergico-neuroleptico/content.js'),
       import('./sindrome-serotoninergico-neuroleptico/calculators.js'),
       import('./sindrome-serotoninergico-neuroleptico/study.js')
+    ])
+  },
+  {
+    id: 'futilidad-limitacion-esfuerzo',
+    titulo: 'Futilidad terapéutica y limitación del esfuerzo terapéutico',
+    accent: '#6b4a3d',
+    preguntas: 33,
+    load: () => Promise.all([
+      import('./futilidad-limitacion-esfuerzo/content.js'),
+      import('./futilidad-limitacion-esfuerzo/calculators.js'),
+      import('./futilidad-limitacion-esfuerzo/study.js')
     ])
   },
   {

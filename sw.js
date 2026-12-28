@@ -14,7 +14,7 @@
      es atómico, bastaba que una sola petición fallara (red móvil, cuota de almacenamiento en
      iOS) para que el install entero se rechazara y el usuario se quedara SIN offline, en
      silencio y sin forma de notarlo. */
-const CACHE_VERSION = 'residentemed-c185df8da3';
+const CACHE_VERSION = 'residentemed-6430c25f8f';
 const SHELL = [
   './',
   './index.html',
@@ -271,12 +271,18 @@ const CONTENT = [
   './topics/hipogonadismo-ginecomastia/content.js',
   './topics/hipogonadismo-ginecomastia/calculators.js',
   './topics/hipogonadismo-ginecomastia/study.js',
+  './topics/futilidad-limitacion-esfuerzo/content.js',
+  './topics/futilidad-limitacion-esfuerzo/calculators.js',
+  './topics/futilidad-limitacion-esfuerzo/study.js',
   './topics/planificacion-anticipada/content.js',
   './topics/planificacion-anticipada/calculators.js',
   './topics/planificacion-anticipada/study.js',
   './topics/consentimiento-confidencialidad/content.js',
   './topics/consentimiento-confidencialidad/calculators.js',
   './topics/consentimiento-confidencialidad/study.js',
+  './topics/ajuste-dosis-renal-hepatica/content.js',
+  './topics/ajuste-dosis-renal-hepatica/calculators.js',
+  './topics/ajuste-dosis-renal-hepatica/study.js',
   './topics/antidotos/content.js',
   './topics/antidotos/calculators.js',
   './topics/antidotos/study.js',
