@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'ajuste-dosis-renal-hepatica',
+    titulo: 'Ajuste de dosis en falla renal y hepática',
+    accent: '#3d5a73',
+    preguntas: 34,
+    load: () => Promise.all([
+      import('./ajuste-dosis-renal-hepatica/content.js'),
+      import('./ajuste-dosis-renal-hepatica/calculators.js'),
+      import('./ajuste-dosis-renal-hepatica/study.js')
+    ])
+  },
+  {
     id: 'antidotos',
     titulo: 'Antídotos y su uso',
     accent: '#2f6b5a',
