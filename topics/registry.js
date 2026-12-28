@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'interacciones-farmacologicas',
+    titulo: 'Interacciones farmacológicas relevantes',
+    accent: '#6b3d5a',
+    preguntas: 34,
+    load: () => Promise.all([
+      import('./interacciones-farmacologicas/content.js'),
+      import('./interacciones-farmacologicas/calculators.js'),
+      import('./interacciones-farmacologicas/study.js')
+    ])
+  },
+  {
     id: 'ajuste-dosis-renal-hepatica',
     titulo: 'Ajuste de dosis en falla renal y hepática',
     accent: '#3d5a73',
@@ -1813,6 +1824,17 @@ export const registry = [
     ])
   },
   {
+    id: 'paracentesis-toracocentesis-puncion-lumbar',
+    titulo: 'Paracentesis, toracocentesis y punción lumbar',
+    accent: '#3b6a78',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./paracentesis-toracocentesis-puncion-lumbar/content.js'),
+      import('./paracentesis-toracocentesis-puncion-lumbar/calculators.js'),
+      import('./paracentesis-toracocentesis-puncion-lumbar/study.js')
+    ])
+  },
+  {
     id: 'prostata-neoplasias-urologicas',
     titulo: 'Próstata y neoplasias urológicas',
     accent: '#4f6272',
@@ -1854,6 +1876,17 @@ export const registry = [
       import('./cardiopatia-embarazo/content.js'),
       import('./cardiopatia-embarazo/calculators.js'),
       import('./cardiopatia-embarazo/study.js')
+    ])
+  },
+  {
+    id: 'tiroiditis-posparto',
+    titulo: 'Tiroiditis posparto',
+    accent: '#3d6a7a',
+    preguntas: 38,
+    load: () => Promise.all([
+      import('./tiroiditis-posparto/content.js'),
+      import('./tiroiditis-posparto/calculators.js'),
+      import('./tiroiditis-posparto/study.js')
     ])
   },
   {

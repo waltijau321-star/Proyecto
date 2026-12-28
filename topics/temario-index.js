@@ -251,7 +251,7 @@ export const temarioBlocks = [
     intro: 'Problemas médicos específicos de la salud de la mujer y las complicaciones médicas del embarazo que el internista debe reconocer.',
     clusters: [
       { name: 'Salud de la mujer', items: [{ label: 'Salud de la mujer (climaterio, anticoncepción, cribado ginecológico)', topicId: 'salud-mujer-climaterio' }, { label: 'Cáncer de mama', topicId: 'cancer-mama' }] },
-      { name: 'Complicaciones médicas del embarazo', items: [{ label: 'Complicaciones médicas del embarazo (preeclampsia-eclampsia, síndrome de HELLP) y cáncer ginecológico', topicId: 'complicaciones-embarazo' }, { label: 'Cardiopatía y embarazo', topicId: 'cardiopatia-embarazo' }, { label: 'Lupus eritematoso y embarazo', topicId: 'lupus-eritematoso-sistemico' }, { label: 'Convulsiones y embarazo', topicId: 'convulsiones-embarazo' }, 'Tiroiditis posparto', { label: 'Sepsis posaborto', topicId: 'sepsis-posaborto' }] }
+      { name: 'Complicaciones médicas del embarazo', items: [{ label: 'Complicaciones médicas del embarazo (preeclampsia-eclampsia, síndrome de HELLP) y cáncer ginecológico', topicId: 'complicaciones-embarazo' }, { label: 'Cardiopatía y embarazo', topicId: 'cardiopatia-embarazo' }, { label: 'Lupus eritematoso y embarazo', topicId: 'lupus-eritematoso-sistemico' }, { label: 'Convulsiones y embarazo', topicId: 'convulsiones-embarazo' }, { label: 'Tiroiditis posparto', topicId: 'tiroiditis-posparto' }, { label: 'Sepsis posaborto', topicId: 'sepsis-posaborto' }] }
     ]
   },
   {
@@ -296,7 +296,7 @@ export const temarioBlocks = [
     title: 'XX. Farmacología Clínica y Toxicología',
     intro: 'Uso seguro del medicamento y reconocimiento de las intoxicaciones más frecuentes.',
     clusters: [
-      { name: 'Prescripción segura', items: ['Reconciliación medicamentosa', 'Interacciones farmacológicas relevantes', { label: 'Ajuste de dosis en falla renal y hepática', topicId: 'ajuste-dosis-renal-hepatica' }, 'Reacciones adversas a medicamentos y farmacovigilancia'] },
+      { name: 'Prescripción segura', items: ['Reconciliación medicamentosa', { label: 'Interacciones farmacológicas relevantes', topicId: 'interacciones-farmacologicas' }, { label: 'Ajuste de dosis en falla renal y hepática', topicId: 'ajuste-dosis-renal-hepatica' }, 'Reacciones adversas a medicamentos y farmacovigilancia'] },
       { name: 'Toxicología', items: [{ label: 'Intoxicación por depresores del sistema nervioso central (benzodiacepinas, opioides, alcohol)', topicId: 'depresores-snc' }, { label: 'Intoxicación por insecticidas y raticidas (organofosforados, carbamatos)', topicId: 'insecticidas-raticidas' }, 'Intoxicación por paracetamol (acetaminofén)', { label: 'Intoxicación por salicilatos', topicId: 'salicilatos' }, { label: 'Intoxicación por alcoholes tóxicos (metanol, etilenglicol)', topicId: 'alcoholes-toxicos' }, { label: 'Síndrome serotoninérgico y síndrome neuroléptico maligno', topicId: 'sindrome-serotoninergico-neuroleptico' }, { label: 'Antídotos y su uso', topicId: 'antidotos' }] }
     ]
   },
@@ -304,7 +304,7 @@ export const temarioBlocks = [
     title: 'XXI. Habilidades Transversales y Procedimientos',
     intro: 'Competencias prácticas e interpretativas que atraviesan todas las subespecialidades.',
     clusters: [
-      { name: 'Procedimientos', items: ['Paracentesis, toracocentesis y punción lumbar', 'Colocación de accesos venosos centrales', { label: 'Artrocentesis (aspiración articular)', topicId: 'osteoartritis-artritis-septica' }] },
+      { name: 'Procedimientos', items: [{ label: 'Paracentesis, toracocentesis y punción lumbar', topicId: 'paracentesis-toracocentesis-puncion-lumbar' }, 'Colocación de accesos venosos centrales', { label: 'Artrocentesis (aspiración articular)', topicId: 'osteoartritis-artritis-septica' }] },
       { name: 'Interpretación diagnóstica', items: ['Electrocardiograma', { label: 'Gasometría arterial', topicId: 'equilibrio-acido-base' },'Radiografía de tórax', 'Radiografía de abdomen', 'Tomografía computada básica (tórax y abdomen)', 'Ecografía clínica a pie de cama (POCUS)', { label: 'Espirometría y otras pruebas de función respiratoria', topicId: 'espirometria' }] },
       { name: 'Valoración perioperatoria', items: [{ label: 'Valoración preoperatoria (estimación de riesgo, estudios indicados, manejo perioperatorio de fármacos y poblaciones especiales)', topicId: 'valoracion-preoperatoria' }] },
       { name: 'Práctica profesional', items: ['Seguridad del paciente y calidad de la atención', 'Metodología de la investigación y lectura crítica de la literatura', 'Bioestadística clínica y epidemiología (sensibilidad, especificidad, riesgo relativo, NNT)', 'Razonamiento clínico y diagnóstico', 'Transiciones de cuidado y continuidad', 'Documentación clínica y nota médica'] }
