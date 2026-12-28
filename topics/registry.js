@@ -65,6 +65,17 @@ export const registry = [
     ])
   },
   {
+    id: 'futilidad-limitacion-esfuerzo',
+    titulo: 'Futilidad terapéutica y limitación del esfuerzo terapéutico',
+    accent: '#6b4a3d',
+    preguntas: 33,
+    load: () => Promise.all([
+      import('./futilidad-limitacion-esfuerzo/content.js'),
+      import('./futilidad-limitacion-esfuerzo/calculators.js'),
+      import('./futilidad-limitacion-esfuerzo/study.js')
+    ])
+  },
+  {
     id: 'planificacion-anticipada',
     titulo: 'Planificación anticipada de cuidados',
     accent: '#5a6b3d',

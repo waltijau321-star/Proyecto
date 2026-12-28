@@ -14,7 +14,7 @@
      es atómico, bastaba que una sola petición fallara (red móvil, cuota de almacenamiento en
      iOS) para que el install entero se rechazara y el usuario se quedara SIN offline, en
      silencio y sin forma de notarlo. */
-const CACHE_VERSION = 'residentemed-54ba37e3ef';
+const CACHE_VERSION = 'residentemed-6d4b1fac92';
 const SHELL = [
   './',
   './index.html',
@@ -271,6 +271,9 @@ const CONTENT = [
   './topics/hipogonadismo-ginecomastia/content.js',
   './topics/hipogonadismo-ginecomastia/calculators.js',
   './topics/hipogonadismo-ginecomastia/study.js',
+  './topics/futilidad-limitacion-esfuerzo/content.js',
+  './topics/futilidad-limitacion-esfuerzo/calculators.js',
+  './topics/futilidad-limitacion-esfuerzo/study.js',
   './topics/planificacion-anticipada/content.js',
   './topics/planificacion-anticipada/calculators.js',
   './topics/planificacion-anticipada/study.js',
