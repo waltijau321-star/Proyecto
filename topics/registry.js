@@ -1912,6 +1912,17 @@ export const registry = [
     ])
   },
   {
+    id: 'metodologia-bioestadistica',
+    titulo: 'Metodología y bioestadística clínica',
+    accent: '#4a5a8a',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./metodologia-bioestadistica/content.js'),
+      import('./metodologia-bioestadistica/calculators.js'),
+      import('./metodologia-bioestadistica/study.js')
+    ])
+  },
+  {
     id: 'ecografia-pocus',
     titulo: 'Ultrasonido a pie de cama (POCUS)',
     accent: '#1f5f7a',
