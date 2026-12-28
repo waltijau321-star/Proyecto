@@ -110,10 +110,10 @@ export const calculators = [
     fragment: r => frag('Pase de guardia', r)
   },
   {
-    key: 'revisarEgreso', title: 'Revisar la nota de egreso', accent: C_AZUL, subtitle: 'Lo que pide la norma y lo que pide quien recibe',
+    key: 'revisarEgreso', title: 'Revisar la nota de egreso', accent: C_AZUL, subtitle: 'Norma mexicana y lo que pide quien recibe',
     incompleteMsg: 'Marca lo que ya tiene la nota.',
     fields: EGRESO.map(([k, t]) => chk(k, 'tr-e-' + k, t)),
-    compute: v => revisarEgreso(v), format: r => formatear(r, 'Los diez primeros son de la NOM-004, numeral 8.9. Los tres últimos los piden los médicos que reciben al paciente. En una defunción se agregan las causas de la muerte.'),
+    compute: v => revisarEgreso(v), format: r => formatear(r, 'Los diez primeros son de la NOM-004 de México, numeral 8.9; en otro país, revisa la norma local. Los tres últimos los piden los médicos que reciben al paciente. En una defunción se agregan las causas de la muerte.'),
     fragment: r => frag('Nota de egreso', r)
   },
   {
@@ -124,21 +124,21 @@ export const calculators = [
       n('dias', 'tr-h-dia', 'Días de estancia', 'ej. 6', 'b'), n('previos', 'tr-h-pre', 'Ingresos en el último año', 'ej. 1', 'b'),
       chk('urgente', 'tr-h-urg', 'El ingreso fue urgente'), chk('procedimiento', 'tr-h-pro', 'Tuvo algún procedimiento'), chk('oncologia', 'tr-h-onc', 'Egresa de oncología')
     ],
-    compute: v => hospital(v), format: r => formatear(r, 'Validada en 117 065 egresos de medicina en cuatro países. No incluyó México. Los ingresos previos no cuentan el actual.'),
+    compute: v => hospital(v), format: r => formatear(r, 'Validada en 117 065 egresos de medicina en cuatro países. Fueron Estados Unidos, Canadá, Israel y Suiza: en otros lugares el riesgo puede ser distinto. Los ingresos previos no cuentan el actual.'),
     fragment: r => `HOSPITAL ${r.puntos} de 13: reingreso evitable a 30 días, cerca de ${r.riesgo} %`
   },
   {
-    key: 'revisarNota', title: 'Revisar la nota de evolución', accent: C_VERDE, subtitle: 'Lo mínimo de la NOM-004',
+    key: 'revisarNota', title: 'Revisar la nota de evolución', accent: C_VERDE, subtitle: 'Lo mínimo de la NOM-004, de México',
     incompleteMsg: 'Marca lo que ya tiene la nota.',
     fields: NOTA.map(([k, t]) => chk(k, 'tr-n-' + k, t)),
-    compute: v => revisarNota(v), format: r => formatear(r, 'NOM-004-SSA3-2012, numerales 5.9 a 5.11 y 6.2. En hospitalización, al menos una nota al día.'),
+    compute: v => revisarNota(v), format: r => formatear(r, 'NOM-004-SSA3-2012, numerales 5.9 a 5.11 y 6.2. En hospitalización, al menos una nota al día. Es norma mexicana: en otro país, revisa la tuya.'),
     fragment: r => frag('Nota de evolución', r)
   },
   {
-    key: 'egresoVoluntario', title: 'Se quiere ir: qué debe quedar', accent: C_ROJO, subtitle: 'Egreso voluntario',
+    key: 'egresoVoluntario', title: 'Se quiere ir: qué debe quedar', accent: C_ROJO, subtitle: 'Egreso voluntario, según las reglas de México',
     incompleteMsg: 'Marca lo que ya hiciste.',
     fields: VOLUNTARIO.map(([k, t]) => chk(k, 'tr-v-' + k, t)),
-    compute: v => egresoVoluntario(v), format: r => formatear(r, 'NOM-004, numeral 10.2, y Reglamento de atención médica, artículo 79. La hoja no sustituye la conversación. Valorar la capacidad es paso clínico previo.'),
+    compute: v => egresoVoluntario(v), format: r => formatear(r, 'NOM-004, numeral 10.2, y Reglamento de atención médica, artículo 79. Son reglas de México: en otro país pueden cambiar los testigos y las copias. La hoja no sustituye la conversación. Valorar la capacidad es paso clínico previo.'),
     fragment: r => frag('Egreso voluntario', r)
   }
 ];

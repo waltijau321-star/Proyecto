@@ -9,7 +9,7 @@
 //   - Formato de la nota: la NOM-004 fija el contenido, no el orden. Poner el análisis primero viene de [23], para urgencias.
 //   - HOSPITAL: puntos de la validación internacional [14], con estancia de 5 días o más. En Europa se ha usado 8.
 //   - Una fuente sobre egreso voluntario (Chest 2024) se descartó porque reserva la minería de texto.
-// Huecos: sin estudio mexicano sobre pase de guardia o reingresos; vigencia de la NOM-004 no comprobada en un listado oficial.
+// Huecos: sin estudio mexicano sobre pase de guardia o reingresos. La NOM-004 figura como vigente en el registro de normas de la Secretaría de Economía (platiica.economia.gob.mx).
 
 export const meta = {
   id: 'transiciones-documentacion',
@@ -19,7 +19,8 @@ export const meta = {
 
 export const definicionText = `<p style="margin:0 0 14px;">Una transición es el momento en que <strong>otro se hace cargo del paciente</strong>: el cambio de guardia, la salida de terapia intensiva, el traslado o el alta.</p>
 <p style="margin:0 0 14px;">Ahí se pierde información. Lo que se pierde casi nunca es el diagnóstico. Es el cultivo pendiente, la tarea de la noche o el motivo por el que se quitó un fármaco.</p>
-<p style="margin:0;">La nota médica es la otra mitad: <strong>es el pase para quien no estuvo</strong>. Se escribe para que alguien más pueda decidir.</p>`;
+<p style="margin:0;">La nota médica es la otra mitad: <strong>es el pase para quien no estuvo</strong>. Se escribe para que alguien más pueda decidir.</p>
+<p style="margin:14px 0 0;">Lo clínico sirve en cualquier hospital. <strong>Las reglas legales citadas son de México</strong>. Si trabajas en otro país, revisa las de ahí.</p>`;
 export const definicionCite = [5, 9, 20];
 
 export const bibliografia = [
@@ -74,10 +75,10 @@ export const content = {
     compensada_descompensada: 'Son listas para usar <strong>antes de entregar</strong>: el pase, la nota, el alta. Sirven para detectar huecos, no para calificar a nadie.',
     escalas: [
       { nombre: 'Antes de irte de la guardia (calculadora disponible)', componentes: 'Gravedad · resumen · tareas · contingencia · síntesis', formula: 'Una revisión por paciente.', interpretacion: 'Señala qué falta decir.' },
-      { nombre: 'Revisar la nota de egreso (calculadora disponible)', componentes: 'Diez puntos de la norma y tres de quien recibe', formula: 'Marcar lo que ya está escrito.', interpretacion: 'Señala lo que el siguiente médico va a buscar.' },
+      { nombre: 'Revisar la nota de egreso (calculadora disponible)', componentes: 'Diez puntos de la norma mexicana y tres de quien recibe', formula: 'Marcar lo que ya está escrito.', interpretacion: 'Señala lo que el siguiente médico va a buscar.' },
       { nombre: '¿Quién puede reingresar? (calculadora disponible)', componentes: 'Hemoglobina · sodio · oncología · procedimiento · urgencia · ingresos · estancia', formula: 'HOSPITAL, de 0 a 13 puntos.', interpretacion: '0 a 4 bajo, 5 a 6 intermedio, 7 o más alto.' },
-      { nombre: 'Revisar la nota de evolución (calculadora disponible)', componentes: 'Diez puntos', formula: 'Contenido mínimo de la NOM-004.', interpretacion: 'Señala lo que falta.' },
-      { nombre: 'Se quiere ir: qué debe quedar (calculadora disponible)', componentes: 'Ocho puntos', formula: 'Norma y reglamento.', interpretacion: 'Revisar antes de que se vaya.' }
+      { nombre: 'Revisar la nota de evolución (calculadora disponible)', componentes: 'Diez puntos', formula: 'Contenido mínimo de la NOM-004, de México.', interpretacion: 'Señala lo que falta.' },
+      { nombre: 'Se quiere ir: qué debe quedar (calculadora disponible)', componentes: 'Ocho puntos', formula: 'Norma y reglamento de México.', interpretacion: 'Revisar antes de que se vaya.' }
     ]
   },
   complicaciones: [
@@ -131,7 +132,7 @@ export const content = {
       definicion: 'Primero se estabiliza. Después se acuerda quién recibe, y entonces se mueve.',
       criterios_dx: 'Hospital que envía y hospital que recibe. Resumen con motivo del envío, diagnóstico y tratamiento ya dado. Anexar copia.',
       tx_medico: 'Hablar de médico a médico antes de salir. Dar gravedad, infusiones en curso y lo que puede fallar en el camino. Llamar otra vez si cambia algo.',
-      prevencion: 'El reglamento obliga a tratar o estabilizar la urgencia. Si no hay recursos, el otro hospital del sector está obligado a recibir. El traslado corre a cargo de quien envía; si no tiene transporte adecuado, se usa el de quien recibe.',
+      prevencion: 'En México, el reglamento obliga a tratar o estabilizar la urgencia. Si no hay recursos, el otro hospital del sector está obligado a recibir. El traslado corre a cargo de quien envía; si no tiene transporte adecuado, se usa el de quien recibe.',
       epidemiologia: 'En 1658 traslados, una nota de aceptación estándar se asoció con 27 % menos errores reportados.',
       criterios_tips: 'No mandar solo la hoja de laboratorio. El resumen dice qué se pensó, no solo qué se midió.',
       algoritmo: ['Estabilizar', 'Hablar con quien recibe', 'Nota con copia', 'Traslado vigilado', 'Confirmar la llegada']
@@ -139,7 +140,7 @@ export const content = {
     {
       nombre: 'La nota de egreso', color: '#3d5a73',
       figura: 'egreso',
-      modalLabels: { criterios_dx: 'Lo que exige la norma', tx_medico: 'Lo que pide quien recibe' },
+      modalLabels: { criterios_dx: 'Lo que exige la norma (México)', tx_medico: 'Lo que pide quien recibe' },
       definicion: 'La lee alguien que no te conoce, con poco tiempo y el paciente enfrente.',
       criterios_dx: 'Fechas de ingreso y egreso, motivo, diagnósticos finales, evolución y estado actual, manejo, problemas pendientes, plan, vigilancia, factores de riesgo y pronóstico. Si murió, las causas.',
       tx_medico: 'Una lista de tareas hasta arriba. Estudios pendientes. Hallazgos incidentales. Por qué cambió cada fármaco. Hasta cuándo va el antibiótico, el anticoagulante y el opioide.',
@@ -192,7 +193,7 @@ export const content = {
     },
     {
       nombre: 'Se quiere ir', color: '#8c2e3a',
-      modalLabels: { criterios_dx: 'La hoja de egreso voluntario' },
+      modalLabels: { criterios_dx: 'La hoja de egreso voluntario (México)' },
       definicion: 'Antes de sacar la hoja, preguntar por qué. A veces tiene solución: dinero, un hijo solo en casa, dolor mal tratado.',
       criterios_dx: 'Fecha y hora. Razones del egreso. Resumen clínico. Medidas para cuidar su salud. Firma del paciente o representante, del médico y de dos testigos. Se emite por duplicado.',
       tx_medico: 'Valorar si entiende y puede decidir. Explicar lo que puede pasar. Ofrecer el mejor plan posible: receta, cita y datos de alarma. Decirle que puede regresar.',
@@ -203,8 +204,8 @@ export const content = {
     {
       nombre: 'Toda nota lleva esto', color: '#3d5a73',
       figura: 'norma',
-      modalLabels: { criterios_dx: 'Mínimos de la NOM-004' },
-      definicion: 'La norma fija el contenido, en papel o en computadora.',
+      modalLabels: { criterios_dx: 'Mínimos de la NOM-004 (México)' },
+      definicion: 'En México, la NOM-004 fija el contenido, en papel o en computadora.',
       criterios_dx: 'Nombre completo, edad y sexo del paciente. Fecha y hora. Nombre completo y firma de quien escribe. Lenguaje técnico, letra legible, sin abreviaturas, tachaduras ni enmendaduras.',
       tx_medico: 'En hospitalización, al menos una nota de evolución al día. En urgencias, cada vez que se atiende al paciente.',
       criterios_tips: 'Escribir la hora real de la atención. Si la nota se hace después, decirlo.',
@@ -216,7 +217,7 @@ export const content = {
       modalLabels: { criterios_dx: 'Contenido mínimo', tx_medico: 'Cómo hacerla útil' },
       definicion: 'Responde tres preguntas: cómo está hoy, qué creemos que tiene y qué vamos a hacer.',
       criterios_dx: 'Evolución del cuadro. Signos vitales. Resultados relevantes. Diagnósticos. Pronóstico. Tratamiento, con dosis, vía y periodicidad.',
-      tx_medico: 'Escribir el razonamiento: por qué ese diagnóstico, por qué ese cambio. Poner el análisis y el plan al inicio ayuda a encontrarlos; la norma no fija el orden.',
+      tx_medico: 'Escribir el razonamiento: por qué ese diagnóstico, por qué ese cambio. Poner el análisis y el plan al inicio ayuda a encontrarlos; la norma mexicana no fija el orden.',
       epidemiologia: 'En 4938 notas de hospital, la longitud media fue de 886 palabras. Las firmadas tarde se leyeron menos.',
       criterios_tips: '«Mismo manejo» no dice nada. Tampoco pegar todos los laboratorios: elegir los que cambian la decisión.',
       algoritmo: ['Cómo está hoy', 'Qué cambió', 'Qué creo', 'Qué haré', 'Firmar temprano']
@@ -245,7 +246,7 @@ export const content = {
     },
     {
       nombre: 'Pedir y contestar una interconsulta', color: '#3d5a73',
-      modalLabels: { criterios_dx: 'Lo que exige la norma', tx_medico: 'Cómo pedirla' },
+      modalLabels: { criterios_dx: 'Lo que exige la norma (México)', tx_medico: 'Cómo pedirla' },
       definicion: 'Una buena pregunta recibe una buena respuesta.',
       criterios_dx: 'La solicitud la escribe el médico tratante. La nota, el interconsultado: criterios diagnósticos, plan de estudios y sugerencias de diagnóstico y tratamiento.',
       tx_medico: 'Escribir una pregunta concreta, la urgencia y lo que ya se hizo. Si es urgente, llamar además de escribir.',
@@ -254,8 +255,8 @@ export const content = {
     },
     {
       nombre: '¿De quién es el expediente?', color: '#3d5a73',
-      modalLabels: { criterios_dx: 'Lo que dice la norma' },
-      definicion: 'El expediente es del hospital. La información es del paciente.',
+      modalLabels: { criterios_dx: 'Lo que dice la norma (México)' },
+      definicion: 'En México, el expediente es del hospital. La información es del paciente.',
       criterios_dx: 'El paciente tiene derechos sobre sus datos. El resumen clínico se pide por escrito. A terceros solo se entrega con solicitud escrita del paciente, su representante o un médico autorizado. También pueden solicitarlo las autoridades competentes.',
       tx_medico: 'Ante una petición, avisar al área jurídica o al archivo del hospital. No entregar copias por cuenta propia.',
       prevencion: 'Para publicar o enseñar con datos o fotografías que lo identifiquen, hace falta su autorización escrita.',
@@ -368,7 +369,7 @@ export const modalLabels = {
   pronostico: 'Qué tan bien funciona',
   algoritmo: 'Pasos clave',
   monitorizacionTitulo: 'Rutina',
-  prevencion: 'Lo que dice la norma'
+  prevencion: 'Lo que dice la norma (México)'
 };
 
 export const diagnosticoIntro = 'Antes de entregar a un paciente, buscar <strong>lo que todavía no termina</strong>.';
@@ -484,7 +485,7 @@ export const figuras = {
   },
   norma: {
     titulo: 'Qué nota toca y cuándo',
-    fuente: 'NOM-004-SSA3-2012 (dibujo propio).',
+    fuente: 'NOM-004-SSA3-2012, México (dibujo propio).',
     html: tabla('no', 'Notas según el momento de la atención', 'Momento', 'Nota', AZUL, [
       ['Urgencias, al llegar', 'Inicial', AZUL], ['Urgencias, cada atención', 'Evolución', AZUL], ['Hospital, al ingresar', 'Ingreso e historia clínica', AZUL],
       ['Hospital, cada día', 'Evolución', AZUL], ['Cambio de hospital', 'Referencia o traslado', MORADO], ['Alta o muerte', 'Egreso', VERDE], ['Se va por decisión propia', 'Hoja de egreso voluntario', ROJO]
