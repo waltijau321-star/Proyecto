@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'interacciones-farmacologicas',
+    titulo: 'Interacciones farmacológicas relevantes',
+    accent: '#6b3d5a',
+    preguntas: 34,
+    load: () => Promise.all([
+      import('./interacciones-farmacologicas/content.js'),
+      import('./interacciones-farmacologicas/calculators.js'),
+      import('./interacciones-farmacologicas/study.js')
+    ])
+  },
+  {
     id: 'ajuste-dosis-renal-hepatica',
     titulo: 'Ajuste de dosis en falla renal y hepática',
     accent: '#3d5a73',
