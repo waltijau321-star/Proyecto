@@ -76,6 +76,17 @@ export const registry = [
     ])
   },
   {
+    id: 'transiciones-documentacion',
+    titulo: 'Transiciones de cuidado y nota médica',
+    accent: '#4a5d3a',
+    preguntas: 44,
+    load: () => Promise.all([
+      import('./transiciones-documentacion/content.js'),
+      import('./transiciones-documentacion/calculators.js'),
+      import('./transiciones-documentacion/study.js')
+    ])
+  },
+  {
     id: 'reacciones-adversas-farmacovigilancia',
     titulo: 'Reacciones adversas y farmacovigilancia',
     accent: '#7a4a2e',
