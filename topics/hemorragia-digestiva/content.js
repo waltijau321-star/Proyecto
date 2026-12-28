@@ -59,7 +59,8 @@ export const bibliografia = [
   'Barkun AN, Almadi M, Kuipers EJ, Laine L, Sung J, Tse F, et al. Management of nonvariceal upper gastrointestinal bleeding: guideline recommendations from the International Consensus Group. Ann Intern Med. 2019;171(11):805-822. doi:10.7326/M19-1795',
   'Kaplan DE, Bosch J, Ripoll C, Thiele M, Fortune BE, Simonetto DA, Garcia-Tsao G. AASLD Practice Guidance on risk stratification and management of portal hypertension and varices in cirrhosis. Hepatology. 2024;79(5):1180-1211.',
   'Chey WD, Howden CW, Moss SF, Morgan DR, Greer KB, Grover S, Shah SC. ACG clinical guideline: treatment of Helicobacter pylori infection. Am J Gastroenterol. 2024;119(9):1730-1753. doi:10.14309/ajg.0000000000002968',
-  'Antunes C, Tian C, Copelin EL II. Upper gastrointestinal bleeding. En: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2024. Bookshelf ID: NBK470300'
+  'Antunes C, Tian C, Copelin EL II. Upper gastrointestinal bleeding. En: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2024. Bookshelf ID: NBK470300',
+  'U.S. Food and Drug Administration. Update on the safety of Andexxa. 18 de diciembre de 2025. https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/update-safety-andexxa'
 ];
 
 export const content = {
@@ -345,7 +346,7 @@ export const content = {
       criterios_dx: 'Amenaza la vida si hay choque o hipotensión grave con vasopresores o cirugía, una caída de la hemoglobina de más de 5 g/dL, o 5 o más concentrados eritrocitarios.',
       laboratorio: 'INR con warfarina: con 2,5 o menos, la hemostasia endoscópica es segura y eficaz, y el valor no predice el resangrado. Con un directo, un tiempo de protrombina o de tromboplastina normal no excluye una concentración importante; el anti-factor Xa ayuda si está disponible. Importa la hora de la última toma.',
       tx_medico: 'Hemorragia menor de bajo riesgo (Oakland de 8 o menos): puede seguir el anticoagulante si hace falta. Hemorragia que lleva al hospital: suspenderlo al ingreso. No retrasar la endoscopia por estar anticoagulado.',
-      tx_farmacologico: 'Warfarina: ni plasma ni vitamina K de rutina (condicional); la vitamina K tarda 24 a 48 horas y dificulta volver a anticoagular. Si amenaza la vida o el INR está muy por encima del rango: concentrado de complejo protrombínico de cuatro factores antes que plasma, porque corrige más rápido y con menos volumen. Directos: esperar a que el efecto pase. Solo si amenaza la vida, no responde a la reanimación y la última toma fue en las últimas 24 horas: idarucizumab para el dabigatrán, andexanet alfa para el apixabán y el rivaroxabán; el complejo protrombínico puede considerarse, con poca evidencia.',
+      tx_farmacologico: 'Warfarina: ni plasma ni vitamina K de rutina (condicional); la vitamina K tarda 24 a 48 horas y dificulta volver a anticoagular. Si amenaza la vida o el INR está muy por encima del rango: concentrado de complejo protrombínico de cuatro factores antes que plasma, porque corrige más rápido y con menos volumen. Directos: esperar a que el efecto pase. Solo si amenaza la vida, no responde a la reanimación y la última toma fue en las últimas 24 horas: idarucizumab para el dabigatrán. Para el apixabán y el rivaroxabán puede considerarse el complejo protrombínico, con poca evidencia. La guía de 2022 sugería el andexanet alfa, pero dejó de venderse en Estados Unidos en diciembre de 2025: la FDA consideró que sus riesgos superan el beneficio.',
       criterios_trasplante: 'Reanudarlo cuando el sangrado cesa (fuerte en la hemorragia baja): reduce la tromboembolia y la muerte. El momento óptimo no se conoce; se suele recomendar dentro de los 7 días. En la hemorragia diverticular, no reanudarlo se asoció con más ictus isquémico (cociente de riesgo de 1,93), y reanudarlo no aumentó la recurrencia. Tras una úlcera, con un IBP.',
       algoritmo: [
         'Hemorragia con un anticoagulante: ¿qué gravedad?',
@@ -430,7 +431,7 @@ export const compCites = {
     definicion: [2], clinica: [2], criterios_dx: [2], tx_intervencionista: [2], pronostico: [2]
   },
   'Hemorragia digestiva con un anticoagulante': {
-    definicion: [2, 3], epidemiologia: [2], criterios_dx: [3], laboratorio: [2], tx_medico: [2, 4], tx_farmacologico: [2, 3], criterios_trasplante: [2, 4]
+    definicion: [2, 3], epidemiologia: [2], criterios_dx: [3], laboratorio: [2], tx_medico: [2, 4], tx_farmacologico: [2, 3, 8], criterios_trasplante: [2, 4]
   },
   'Hemorragia digestiva con un antiagregante': {
     definicion: [2, 3], fisiopatologia: [3], criterios_dx: [2, 3], laboratorio: [2, 3], tx_medico: [3], tx_farmacologico: [2, 3, 4], criterios_tips: [2], pronostico: [2]

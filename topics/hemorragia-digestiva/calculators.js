@@ -207,8 +207,8 @@ export function antitromboticoHemorragia(v) {
 
   if (g === 'vida' && v.toma === 'si') {
     if (f === 'dabigatran') detalle.push('Idarucizumab, si no responde a la reanimación y a suspender el fármaco.');
-    else if (f === 'xa') detalle.push('Andexanet alfa si está disponible, cuando no responde a la reanimación y a suspender el fármaco. El complejo protrombínico puede considerarse, con poca evidencia.');
-    else detalle.push('Las guías solo respaldan el andexanet alfa para el apixabán y el rivaroxabán. El complejo protrombínico puede considerarse, con poca evidencia.');
+    else if (f === 'xa') detalle.push('Complejo protrombínico: puede considerarse si no responde a la reanimación y a suspender el fármaco, con poca evidencia. El andexanet alfa dejó de venderse en Estados Unidos en diciembre de 2025 por su balance de riesgos.');
+    else detalle.push('No tiene un reversor específico respaldado por las guías. El complejo protrombínico puede considerarse, con poca evidencia.');
     detalle.push(REANUDAR);
     return { clase: 'antidoto', color: C_ROJO, titulo: 'Anticoagulante oral directo: valorar el reversor', detalle };
   }
