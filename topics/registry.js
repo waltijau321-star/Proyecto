@@ -87,6 +87,17 @@ export const registry = [
     ])
   },
   {
+    id: 'transiciones-documentacion',
+    titulo: 'Transiciones de cuidado y nota médica',
+    accent: '#4a5d3a',
+    preguntas: 44,
+    load: () => Promise.all([
+      import('./transiciones-documentacion/content.js'),
+      import('./transiciones-documentacion/calculators.js'),
+      import('./transiciones-documentacion/study.js')
+    ])
+  },
+  {
     id: 'reacciones-adversas-farmacovigilancia',
     titulo: 'Reacciones adversas y farmacovigilancia',
     accent: '#7a4a2e',
@@ -1909,6 +1920,17 @@ export const registry = [
       import('./terapias-reemplazo-renal-continuas/content.js'),
       import('./terapias-reemplazo-renal-continuas/calculators.js'),
       import('./terapias-reemplazo-renal-continuas/study.js')
+    ])
+  },
+  {
+    id: 'metodologia-bioestadistica',
+    titulo: 'Metodología y bioestadística clínica',
+    accent: '#4a5a8a',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./metodologia-bioestadistica/content.js'),
+      import('./metodologia-bioestadistica/calculators.js'),
+      import('./metodologia-bioestadistica/study.js')
     ])
   },
   {

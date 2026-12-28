@@ -14,7 +14,7 @@
      es atómico, bastaba que una sola petición fallara (red móvil, cuota de almacenamiento en
      iOS) para que el install entero se rechazara y el usuario se quedara SIN offline, en
      silencio y sin forma de notarlo. */
-const CACHE_VERSION = 'residentemed-05570e1593';
+const CACHE_VERSION = 'residentemed-8378e967ec';
 const SHELL = [
   './',
   './index.html',
@@ -301,6 +301,9 @@ const CONTENT = [
   './topics/intoxicacion-paracetamol/content.js',
   './topics/intoxicacion-paracetamol/calculators.js',
   './topics/intoxicacion-paracetamol/study.js',
+  './topics/transiciones-documentacion/content.js',
+  './topics/transiciones-documentacion/calculators.js',
+  './topics/transiciones-documentacion/study.js',
   './topics/reacciones-adversas-farmacovigilancia/content.js',
   './topics/reacciones-adversas-farmacovigilancia/calculators.js',
   './topics/reacciones-adversas-farmacovigilancia/study.js',
@@ -406,6 +409,9 @@ const CONTENT = [
   './topics/ecografia-pocus/content.js',
   './topics/ecografia-pocus/calculators.js',
   './topics/ecografia-pocus/study.js',
+  './topics/metodologia-bioestadistica/content.js',
+  './topics/metodologia-bioestadistica/calculators.js',
+  './topics/metodologia-bioestadistica/study.js',
   './topics/trasplante-renal/content.js',
   './topics/trasplante-renal/calculators.js',
   './topics/trasplante-renal/study.js',
