@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'intoxicacion-paracetamol',
+    titulo: 'Intoxicación por paracetamol',
+    accent: '#8a4a2e',
+    preguntas: 34,
+    load: () => Promise.all([
+      import('./intoxicacion-paracetamol/content.js'),
+      import('./intoxicacion-paracetamol/calculators.js'),
+      import('./intoxicacion-paracetamol/study.js')
+    ])
+  },
+  {
     id: 'reacciones-adversas-farmacovigilancia',
     titulo: 'Reacciones adversas y farmacovigilancia',
     accent: '#7a4a2e',
