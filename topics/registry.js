@@ -43,6 +43,17 @@ export const registry = [
     ])
   },
   {
+    id: 'reconciliacion-medicamentosa',
+    titulo: 'Reconciliación medicamentosa',
+    accent: '#2f5d62',
+    preguntas: 34,
+    load: () => Promise.all([
+      import('./reconciliacion-medicamentosa/content.js'),
+      import('./reconciliacion-medicamentosa/calculators.js'),
+      import('./reconciliacion-medicamentosa/study.js')
+    ])
+  },
+  {
     id: 'interacciones-farmacologicas',
     titulo: 'Interacciones farmacológicas relevantes',
     accent: '#6b3d5a',
@@ -1832,6 +1843,17 @@ export const registry = [
       import('./terapias-reemplazo-renal-continuas/content.js'),
       import('./terapias-reemplazo-renal-continuas/calculators.js'),
       import('./terapias-reemplazo-renal-continuas/study.js')
+    ])
+  },
+  {
+    id: 'accesos-venosos-centrales',
+    titulo: 'Colocación de accesos venosos centrales',
+    accent: '#2f5d8a',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./accesos-venosos-centrales/content.js'),
+      import('./accesos-venosos-centrales/calculators.js'),
+      import('./accesos-venosos-centrales/study.js')
     ])
   },
   {
