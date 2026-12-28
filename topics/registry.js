@@ -1824,6 +1824,17 @@ export const registry = [
     ])
   },
   {
+    id: 'accesos-venosos-centrales',
+    titulo: 'Colocación de accesos venosos centrales',
+    accent: '#2f5d8a',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./accesos-venosos-centrales/content.js'),
+      import('./accesos-venosos-centrales/calculators.js'),
+      import('./accesos-venosos-centrales/study.js')
+    ])
+  },
+  {
     id: 'paracentesis-toracocentesis-puncion-lumbar',
     titulo: 'Paracentesis, toracocentesis y punción lumbar',
     accent: '#3b6a78',
