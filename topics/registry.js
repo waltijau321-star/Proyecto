@@ -98,6 +98,17 @@ export const registry = [
     ])
   },
   {
+    id: 'relacion-medico-paciente',
+    titulo: 'Relación médico-paciente',
+    accent: '#2f6b6b',
+    preguntas: 33,
+    load: () => Promise.all([
+      import('./relacion-medico-paciente/content.js'),
+      import('./relacion-medico-paciente/calculators.js'),
+      import('./relacion-medico-paciente/study.js')
+    ])
+  },
+  {
     id: 'malas-noticias',
     titulo: 'Comunicación de malas noticias',
     accent: '#5a4a7d',
