@@ -1791,6 +1791,17 @@ export const registry = [
     ])
   },
   {
+    id: 'paracentesis-toracocentesis-puncion-lumbar',
+    titulo: 'Paracentesis, toracocentesis y punción lumbar',
+    accent: '#3b6a78',
+    preguntas: 36,
+    load: () => Promise.all([
+      import('./paracentesis-toracocentesis-puncion-lumbar/content.js'),
+      import('./paracentesis-toracocentesis-puncion-lumbar/calculators.js'),
+      import('./paracentesis-toracocentesis-puncion-lumbar/study.js')
+    ])
+  },
+  {
     id: 'prostata-neoplasias-urologicas',
     titulo: 'Próstata y neoplasias urológicas',
     accent: '#4f6272',
