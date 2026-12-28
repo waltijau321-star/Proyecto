@@ -54,6 +54,17 @@ export const registry = [
     ])
   },
   {
+    id: 'diarrea-cronica-malabsorcion',
+    titulo: 'Diarrea crónica y malabsorción',
+    accent: '#4a6a3a',
+    preguntas: 34,
+    load: () => Promise.all([
+      import('./diarrea-cronica-malabsorcion/content.js'),
+      import('./diarrea-cronica-malabsorcion/calculators.js'),
+      import('./diarrea-cronica-malabsorcion/study.js')
+    ])
+  },
+  {
     id: 'enfermedad-diverticular',
     titulo: 'Enfermedad diverticular del colon',
     accent: '#6b5a2e',
