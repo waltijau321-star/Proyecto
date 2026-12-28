@@ -21,6 +21,17 @@ export const registry = [
     ])
   },
   {
+    id: 'erge-trastornos-esofagicos',
+    titulo: 'ERGE y trastornos esofágicos',
+    accent: '#a8562a',
+    preguntas: 33,
+    load: () => Promise.all([
+      import('./erge-trastornos-esofagicos/content.js'),
+      import('./erge-trastornos-esofagicos/calculators.js'),
+      import('./erge-trastornos-esofagicos/study.js')
+    ])
+  },
+  {
     id: 'enfermedad-diverticular',
     titulo: 'Enfermedad diverticular del colon',
     accent: '#6b5a2e',
