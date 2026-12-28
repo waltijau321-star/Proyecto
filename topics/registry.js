@@ -1824,6 +1824,17 @@ export const registry = [
     ])
   },
   {
+    id: 'tiroiditis-posparto',
+    titulo: 'Tiroiditis posparto',
+    accent: '#3d6a7a',
+    preguntas: 38,
+    load: () => Promise.all([
+      import('./tiroiditis-posparto/content.js'),
+      import('./tiroiditis-posparto/calculators.js'),
+      import('./tiroiditis-posparto/study.js')
+    ])
+  },
+  {
     id: 'polifarmacia-deprescripcion', titulo: 'Polifarmacia y deprescripción', accent: '#4f5f7a', preguntas: 36,
     load: () => Promise.all([
       import('./polifarmacia-deprescripcion/content.js'),
