@@ -20,7 +20,7 @@ export function rechazoTratamiento(v) {
     if (v.urgencia === 'si') {
       if (v.previo) return { clave: 'previo', titulo: 'No puede decidir, pero ya había decidido', color: C_AMBAR, detalle: [...previo, 'Comprobar que lo dicho se aplica a esta situación.', 'Aliviar el sufrimiento en todos los casos.', 'Anotar la fuente de esa información.'] };
       if (v.representante) return { clave: 'urgente-familia', titulo: 'Autoriza el familiar o representante, ya', color: C_ROJO, detalle: [...previo, 'Preguntarle qué querría la persona, no qué quiere él.', 'No perder tiempo si la vida corre peligro.', 'Anotarlo en el expediente.'] };
-      return { clave: 'urgente-solo', titulo: 'Tratar de inmediato', color: C_ROJO, detalle: [...previo, 'Peligro inminente y nadie que autorice: la ley pide actuar para proteger la vida.', 'Dejar constancia en el expediente.', 'Informar al comité de ética y a la autoridad judicial.'] };
+      return { clave: 'urgente-solo', titulo: 'Tratar de inmediato', color: C_ROJO, detalle: [...previo, 'Peligro inminente y nadie que autorice: la ley mexicana pide actuar para proteger la vida.', 'Dejar constancia en el expediente.', 'Informar al comité de ética y a la autoridad judicial.'] };
     }
     return { clave: 'representa', titulo: 'Hay tiempo: buscar qué querría la persona', color: C_AZUL, detalle: [...previo, 'Corregir lo que nubla su mente: infección, dolor, fármacos o falta de oxígeno.', 'Repetir la valoración: puede recuperar la capacidad.', 'Si no, decide el familiar o representante, según los valores de ella.'] };
   }
@@ -74,7 +74,7 @@ export const calculators = [
       chk('representante', 'bio-r-rep', 'Hay un familiar o representante presente')
     ],
     compute: v => rechazoTratamiento(v),
-    format: r => formatear(r, 'Varkey 2021 y Ley General de Salud, artículo 51 Bis 2. Ordena los pasos; no sustituye al comité ni a la asesoría legal.'),
+    format: r => formatear(r, 'Varkey 2021 y Ley General de Salud de México, artículo 51 Bis 2. Ordena los pasos; no sustituye al comité ni a la asesoría legal. En otro país, revisa la ley local.'),
     fragment: r => r.titulo
   },
   {
@@ -90,7 +90,7 @@ export const calculators = [
       chk('trabado', 'bio-c-tra', 'Ya se habló y no hay acuerdo')
     ],
     compute: v => analizarConflicto(v),
-    format: r => formatear(r, 'Varkey 2021 y Ley General de Salud, artículo 41 Bis. No da la respuesta: muestra qué falta preguntar.'),
+    format: r => formatear(r, 'Varkey 2021 y Ley General de Salud de México, artículo 41 Bis. No da la respuesta: muestra qué falta preguntar.'),
     fragment: r => r.titulo
   }
 ];
