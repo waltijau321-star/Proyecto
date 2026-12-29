@@ -445,7 +445,7 @@ export const figuras = {
   },
   'familia': {
     titulo: 'La familia pide que no se lo digas',
-    fuente: 'Etkind 2026, Sutar 2022 y Ley General de Salud (dibujo propio).',
+    fuente: 'Etkind 2026, Sutar 2022 y Ley General de Salud de México (dibujo propio).',
     html: pila('mf', 'Qué hacer cuando la familia pide ocultar el diagnóstico', 'Escuchar el miedo, explicar el derecho, acordar no imponer ni mentir, preguntar a la persona y respetar su respuesta.', [
       ['Escucha el miedo', '«¿Qué temen que pase si lo sabe?»', MORADO],
       ['Explica con calma', 'La información es de la persona', AMBAR],

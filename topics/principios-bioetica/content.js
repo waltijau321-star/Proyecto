@@ -22,7 +22,8 @@ export const meta = {
 
 export const definicionText = `<p style="margin:0 0 14px;">La bioética clínica ayuda a contestar una pregunta: <strong>de todo lo que se puede hacer, ¿qué se debe hacer por esta persona?</strong></p>
 <p style="margin:0 0 14px;">Usa cuatro principios. <strong>Autonomía</strong>: respetar lo que decide. <strong>Beneficencia</strong>: buscar su bien. <strong>No maleficencia</strong>: no dañarla. <strong>Justicia</strong>: tratar a todos de forma equitativa.</p>
-<p style="margin:0;">Ninguno manda siempre. Cada uno obliga, salvo que choque con otro. Entonces se comparan en ese caso concreto, con los datos clínicos y con lo que la persona quiere.</p>`;
+<p style="margin:0;">Ninguno manda siempre. Cada uno obliga, salvo que choque con otro. Entonces se comparan en ese caso concreto, con los datos clínicos y con lo que la persona quiere.</p>
+<p style="margin:14px 0 0;">Los principios sirven en cualquier lugar. <strong>Las leyes citadas son de México</strong>. Si trabajas en otro país, revisa las de ahí.</p>`;
 export const definicionCite = [1];
 
 export const bibliografia = [
@@ -70,7 +71,7 @@ export const content = {
       clinica: '¿Qué ha entendido? ¿Qué le importa más? ¿Cuánto quiere saber? ¿Quiere decidir sola o con alguien?',
       criterios_dx: 'Hay una decisión autónoma cuando la persona entiende, razona, elige y nadie la obliga.',
       dx_diferencial: 'Respetar la autonomía no es entregar una lista de opciones y dejar sola a la persona. También se aconseja.',
-      tx_medico: 'Dar información suficiente, clara y veraz, y una recomendación. En pueblos indígenas y afromexicanos, en su lengua.',
+      tx_medico: 'Dar información suficiente, clara y veraz, y una recomendación. En la lengua de la persona: en México es un derecho de los pueblos indígenas y afromexicanos.',
       criterios_tips: 'No pasar por encima de quien puede decidir, ni siquiera por su bien: eso es paternalismo y no se justifica.',
       pronostico: 'Tiene límites: no permite dañar a otros y no obliga al médico a dar algo que no sirve.'
     },
@@ -201,11 +202,11 @@ export const content = {
       tx_medico: 'Avisar con tiempo a la jefatura, informar a la persona de todas sus opciones y asegurar que otro la atienda.',
       criterios_uci: 'Con la vida en peligro no se puede negar la atención. Negarla en una urgencia notoria es delito.',
       criterios_tips: 'No usarla para retrasar, sermonear ni ocultar opciones.',
-      pronostico: 'El artículo 10 Bis de la Ley General de Salud, que la regulaba, fue declarado inválido por la Suprema Corte en 2021, aunque todavía aparece impreso. Consulta la norma de tu estado y de tu hospital.'
+      pronostico: 'En México, el artículo 10 Bis de la Ley General de Salud, que la regulaba, fue declarado inválido por la Suprema Corte en 2021, aunque todavía aparece impreso. Consulta la norma de tu estado y de tu hospital.'
     },
     {
       nombre: 'Comité de bioética', color: '#3d5a5a',
-      definicion: 'Un grupo de varias profesiones y de personas ajenas a la medicina que ayuda a pensar casos difíciles. La ley pide que los hospitales lo tengan, según su función y complejidad.',
+      definicion: 'Un grupo de varias profesiones y de personas ajenas a la medicina que ayuda a pensar casos difíciles. La ley mexicana pide que los hospitales lo tengan, según su función y complejidad.',
       epidemiologia: 'Entre los estudios que midieron la satisfacción de quienes lo usan, 94 % encontró una opinión favorable. No hay una forma única de medir si funciona.',
       criterios_dx: 'Llamarlo cuando hay desacuerdo que no cede, duda sobre quién decide, o una decisión grave sin deseos conocidos.',
       dx_diferencial: 'No es el comité de ética en investigación, que revisa protocolos. Tampoco es un tribunal ni el área jurídica.',
@@ -396,7 +397,7 @@ export const figuras = {
   },
   'rechazo': {
     titulo: 'Dijo que no: ¿y ahora?',
-    fuente: 'Varkey 2021 y Ley General de Salud (dibujo propio).',
+    fuente: 'Varkey 2021 y Ley General de Salud de México (dibujo propio).',
     html: `<svg viewBox="0 0 480 236" role="img" aria-labelledby="rz-title rz-desc">
       <title id="rz-title">Qué hacer cuando la persona rechaza un tratamiento</title>
       <desc id="rz-desc">Si puede decidir, está informada y es libre: respetar y seguir atendiéndola. Si hay duda: valorar y corregir lo que nubla su mente. Si no puede decidir y hay peligro: actuar con el familiar, o solo si no hay nadie.</desc>

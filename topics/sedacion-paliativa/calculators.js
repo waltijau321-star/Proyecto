@@ -113,7 +113,7 @@ export const calculators = [
       chk('intolerable', 'sdp-r-int', 'La persona dice que no lo tolera, o se ve sufrir'), chk('equipo', 'sdp-r-equ', 'Cuidados paliativos ya opinó'), chk('consentimiento', 'sdp-r-con', 'Hay consentimiento por escrito')
     ],
     compute: v => sintomaRefractario(v),
-    format: r => formatear(r, 'Recomendaciones alemanas 2024, ESMO 2021 y Ley General de Salud. Ayuda a ordenar la decisión; no la toma.'),
+    format: r => formatear(r, 'Recomendaciones alemanas 2024, ESMO 2021 y Ley General de Salud de México. Ayuda a ordenar la decisión; no la toma. En otro país, revisa la ley local.'),
     fragment: r => r.titulo
   },
   {

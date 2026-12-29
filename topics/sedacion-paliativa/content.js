@@ -23,7 +23,8 @@ export const meta = {
 
 export const definicionText = `<p style="margin:0 0 14px;">La sedación paliativa es <strong>bajar la conciencia a propósito para aliviar un sufrimiento que ya nada más alivia</strong>. Se hace en personas con una enfermedad que limita la vida, con la menor dosis que funcione y con vigilancia.</p>
 <p style="margin:0 0 14px;">Puede ser <strong>ligera</strong>, en la que todavía responde a la voz, o <strong>profunda</strong>. También puede ser <strong>temporal</strong>, para descansar unas horas, o <strong>continua</strong>.</p>
-<p style="margin:0;">No busca la muerte ni la adelanta a propósito. Tampoco es dar morfina hasta que la persona se duerma. Es el último recurso, y se decide con ella siempre que se pueda.</p>`;
+<p style="margin:0;">No busca la muerte ni la adelanta a propósito. Tampoco es dar morfina hasta que la persona se duerma. Es el último recurso, y se decide con ella siempre que se pueda.</p>
+<p style="margin:14px 0 0;">Lo clínico sirve en cualquier lugar. <strong>Las reglas legales citadas son de México</strong>: en otros países cambian el consentimiento y lo que se permite.</p>`;
 export const definicionCite = [1, 2, 4];
 
 export const bibliografia = [
@@ -118,12 +119,12 @@ export const content = {
     },
     {
       nombre: 'Consentimiento y ley en México', color: '#4a5a6b',
-      definicion: 'La ley permite dar fármacos paliativos aunque la persona pierda el estado de alerta, si el fin es aliviar. Exige su consentimiento.',
+      definicion: 'La ley mexicana permite dar fármacos paliativos aunque la persona pierda el estado de alerta, si el fin es aliviar. Exige su consentimiento.',
       clinica: 'Comprobar que entiende qué se le propone, que lo puede explicar con sus palabras y que decide sin presión.',
-      criterios_dx: 'Hace falta consentimiento por escrito ante dos testigos. Si no puede decidir, lo da su representante legal o la persona de su confianza.',
+      criterios_dx: 'En México hace falta consentimiento por escrito ante dos testigos. Si no puede decidir, lo da su representante legal o la persona de su confianza.',
       tx_medico: 'Explicar para qué es, cuánto durará, qué puede salir mal y que quizá ya no pueda conversar. Buscar si dejó voluntades anticipadas y respetarlas.',
       criterios_uci: 'En una crisis, aliviar primero y completar los documentos después. Por eso conviene acordarlo antes.',
-      criterios_tips: 'Nunca dar estos fármacos con el fin de acortar la vida: la ley lo prohíbe y lo sanciona.',
+      criterios_tips: 'Nunca dar estos fármacos con el fin de acortar la vida: la ley mexicana lo prohíbe y lo sanciona.',
       criterios_trasplante: 'Comité de bioética si hay desacuerdo en la familia o en el equipo.',
       prevencion: 'Hablar de la sedación antes de la crisis, cuando la persona todavía puede decidir.',
       algoritmo: ['¿Puede decidir?', 'Explicar fin, duración y riesgos', 'Buscar voluntades anticipadas', 'Firma ante dos testigos', 'Copia en el expediente']
@@ -412,7 +413,7 @@ const nivel = (i, num, t, color) => `
 export const figuras = {
   'diferencias': {
     titulo: 'Sedación paliativa y eutanasia',
-    fuente: 'Surges 2024 y Ley General de Salud (dibujo propio).',
+    fuente: 'Surges 2024 y Ley General de Salud de México (dibujo propio).',
     html: `<svg viewBox="0 0 480 190" role="img" aria-labelledby="sd-title sd-desc">
       <title id="sd-title">Diferencias entre sedación paliativa y eutanasia</title>
       <desc id="sd-desc">Sedación paliativa: busca aliviar, usa la dosis mínima que alivia, funcionó si hay comodidad y es legal en México. Eutanasia: busca la muerte, usa una dosis letal, funcionó si la persona muere y está prohibida en México.</desc>
