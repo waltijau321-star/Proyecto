@@ -351,7 +351,7 @@ export const content = {
     },
     {
       nombre: 'Violencia sexual: atender y proteger', color: '#8c2e3a',
-      definicion: 'La violación es una <strong>urgencia médica</strong>, según la norma mexicana. Proteger a un menor es obligación de cualquier persona, no solo del médico.',
+      definicion: 'La violación es una <strong>urgencia médica</strong>, y así la define la norma mexicana. En México, proteger a un menor es obligación de cualquier persona, no solo del médico. En otro país, revisa la ley local y a quién se avisa.',
       factores_riesgo: ['Menor de edad', 'Discapacidad', 'Violencia de pareja', 'Dependencia económica', 'Consumo de sustancias', 'Personas mayores dependientes'],
       clinica: '<strong>Pistas</strong>: relato que no concuerda, acompañante que no la deja sola, lesiones repetidas, infección de transmisión sexual o embarazo en una niña, miedo a la exploración.',
       criterios_dx: '<strong>Creer, escuchar y anotar con sus palabras.</strong> No interrogar ni pedir pruebas. En un menor basta la sospecha: quien conozca el caso debe <strong>avisar de inmediato a las autoridades</strong>.',
@@ -360,10 +360,10 @@ export const content = {
       tx_medico: 'Lugar privado, atender lesiones, no dejarla sola y preguntar si es seguro volver a casa. Explicarle su derecho a denunciar y los servicios de apoyo.',
       tx_farmacologico: '<strong>Anticoncepción de emergencia de inmediato y hasta 120 horas</strong> después, y prevención de VIH según el riesgo. Cuanto antes, mejor.',
       criterios_uci: 'Todo caso reciente se atiende hoy: lesiones, riesgo de suicidio, agresor en casa.',
-      criterios_tips: 'El establecimiento avisa al Ministerio Público con el formato de la norma; esa tarea es de su responsable, no solo tuya. <strong>La atención no espera a la denuncia.</strong>',
+      criterios_tips: 'En México, el establecimiento avisa al Ministerio Público con el formato de la norma; esa tarea es de su responsable, no solo tuya. <strong>La atención no espera a la denuncia.</strong>',
       criterios_trasplante: 'Prueba de embarazo, VIH, sífilis y hepatitis al inicio, y repetirlas según tu protocolo. Cita en días y apoyo psicológico. Trabajo social desde el primer contacto.',
       pronostico: 'Una primera respuesta que cree y no juzga cambia la recuperación.',
-      algoritmo: ['Lugar seguro y privado', 'Lesiones', 'Anticoncepción hasta 120 h', 'Prevención de VIH e infecciones', '¿Es menor? Avisar ya', 'Ministerio Público', 'Apoyo y cita']
+      algoritmo: ['Lugar seguro y privado', 'Lesiones', 'Anticoncepción hasta 120 h', 'Prevención de VIH e infecciones', '¿Es menor? Avisar ya', 'Aviso legal (en México, Ministerio Público)', 'Apoyo y cita']
     }
   ],
   seguimiento_intrahospitalario: {
