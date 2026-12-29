@@ -1967,6 +1967,17 @@ export const registry = [
     ])
   },
   {
+    id: 'electrocardiograma',
+    titulo: 'Electrocardiograma',
+    accent: '#8a2f45',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./electrocardiograma/content.js'),
+      import('./electrocardiograma/calculators.js'),
+      import('./electrocardiograma/study.js')
+    ])
+  },
+  {
     id: 'seguridad-paciente-calidad',
     titulo: 'Seguridad del paciente y calidad de la atención',
     accent: '#2f6b5e',
