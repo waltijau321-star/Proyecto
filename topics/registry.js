@@ -87,6 +87,17 @@ export const registry = [
     ])
   },
   {
+    id: 'isquemia-intestinal',
+    titulo: 'Enfermedad vascular del intestino',
+    accent: '#7a3b3b',
+    preguntas: 30,
+    load: () => Promise.all([
+      import('./isquemia-intestinal/content.js'),
+      import('./isquemia-intestinal/calculators.js'),
+      import('./isquemia-intestinal/study.js')
+    ])
+  },
+  {
     id: 'enfermedad-diverticular',
     titulo: 'Enfermedad diverticular del colon',
     accent: '#6b5a2e',
