@@ -1945,6 +1945,17 @@ export const registry = [
     ])
   },
   {
+    id: 'seguridad-paciente-calidad',
+    titulo: 'Seguridad del paciente y calidad de la atención',
+    accent: '#2f6b5e',
+    preguntas: 40,
+    load: () => Promise.all([
+      import('./seguridad-paciente-calidad/content.js'),
+      import('./seguridad-paciente-calidad/calculators.js'),
+      import('./seguridad-paciente-calidad/study.js')
+    ])
+  },
+  {
     id: 'razonamiento-clinico',
     titulo: 'Razonamiento clínico y diagnóstico',
     accent: '#6b3f6e',
