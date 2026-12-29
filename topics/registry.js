@@ -65,6 +65,17 @@ export const registry = [
     ])
   },
   {
+    id: 'constipacion',
+    titulo: 'Constipación',
+    accent: '#6b5233',
+    preguntas: 34,
+    load: () => Promise.all([
+      import('./constipacion/content.js'),
+      import('./constipacion/calculators.js'),
+      import('./constipacion/study.js')
+    ])
+  },
+  {
     id: 'enfermedad-diverticular',
     titulo: 'Enfermedad diverticular del colon',
     accent: '#6b5a2e',
