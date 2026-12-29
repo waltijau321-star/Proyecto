@@ -76,6 +76,17 @@ export const registry = [
     ])
   },
   {
+    id: 'disfagia',
+    titulo: 'Disfagia',
+    accent: '#4a5a7a',
+    preguntas: 34,
+    load: () => Promise.all([
+      import('./disfagia/content.js'),
+      import('./disfagia/calculators.js'),
+      import('./disfagia/study.js')
+    ])
+  },
+  {
     id: 'enfermedad-diverticular',
     titulo: 'Enfermedad diverticular del colon',
     accent: '#6b5a2e',
