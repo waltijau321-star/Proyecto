@@ -98,6 +98,17 @@ export const registry = [
     ])
   },
   {
+    id: 'neoplasias-digestivas',
+    titulo: 'Neoplasias del esófago, estómago y colon-recto',
+    accent: '#7a4a2b',
+    preguntas: 30,
+    load: () => Promise.all([
+      import('./neoplasias-digestivas/content.js'),
+      import('./neoplasias-digestivas/calculators.js'),
+      import('./neoplasias-digestivas/study.js')
+    ])
+  },
+  {
     id: 'enfermedad-diverticular',
     titulo: 'Enfermedad diverticular del colon',
     accent: '#6b5a2e',
