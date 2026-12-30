@@ -120,6 +120,17 @@ export const registry = [
     ])
   },
   {
+    id: 'neoplasias-pancreas-biliar',
+    titulo: 'Neoplasias del páncreas y vía biliar',
+    accent: '#5b5a2c',
+    preguntas: 30,
+    load: () => Promise.all([
+      import('./neoplasias-pancreas-biliar/content.js'),
+      import('./neoplasias-pancreas-biliar/calculators.js'),
+      import('./neoplasias-pancreas-biliar/study.js')
+    ])
+  },
+  {
     id: 'enfermedad-diverticular',
     titulo: 'Enfermedad diverticular del colon',
     accent: '#6b5a2e',
