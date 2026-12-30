@@ -1978,6 +1978,17 @@ export const registry = [
     ])
   },
   {
+    id: 'pruebas-hepaticas-ictericia',
+    titulo: 'Pruebas Hepáticas e Ictericia',
+    accent: '#8a6a1f',
+    preguntas: 35,
+    load: () => Promise.all([
+      import('./pruebas-hepaticas-ictericia/content.js'),
+      import('./pruebas-hepaticas-ictericia/calculators.js'),
+      import('./pruebas-hepaticas-ictericia/study.js')
+    ])
+  },
+  {
     id: 'electrocardiograma',
     titulo: 'Electrocardiograma',
     accent: '#8a2f45',
