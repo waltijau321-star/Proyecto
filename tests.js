@@ -6169,6 +6169,18 @@ async function run() {
         }
       }
     });
+    test(`signos[${entry.id}]: toda pregunta abre con ¿ y su interrogativo lleva tilde`, () => {
+      // Hasta el 30 dic 2026, 1813 preguntas de 38 temas se leian "Que tratamiento corresponde?".
+      const st = topic.study || {};
+      const textos = [];
+      for (const q of st.quiz || []) textos.push(...(q.type === 'cascade' ? q.steps.map(p => p.q) : [q.q]));
+      for (const c of st.flashcards || []) textos.push(c.front, c.back);
+      for (const t of textos) {
+        const s = String(t || '');
+        assert(s.split('?').length <= s.split('¿').length, `sin signo de apertura: ${s.slice(0, 90)}`);
+        assert(!/¿(?:(?:a|ante|con|de|en|por|para|sobre|hasta|desde|cada) )?(?:que|cual|cuales|como(?! cu[aá]nt)|cuando|cuanto|cuanta|cuantos|cuantas|donde|quien)\b(?!\S)/i.test(s), `interrogativo sin tilde: ${s.slice(0, 90)}`);
+      }
+    });
     test(`tildes[${entry.id}]: ninguna palabra que exige tilde aparece sin ella`, () => {
       const textos = [];
       textosVisiblesDe(topic, null, textos);
