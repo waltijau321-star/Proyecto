@@ -59,7 +59,7 @@ const noduloHtml = `
     </div>
   </div>
   <div style="margin-top:6px;padding:5px 9px;border:1px solid #8a6a1f;border-radius:8px;background:#8a6a1f10;color:var(--ink-dim);">
-    <strong style="color:#8a6a1f;">Por que el subsolido se sigue más tiempo.</strong> El vidrio deslustrado puro suele corresponder a lesiones de la vía adenocarcinomatosa (hiperplasia adenomatosa atípica, adenocarcinoma in situ, mínimamente invasivo) que crecen muy despacio: 2 años de estabilidad no bastan y por eso el seguimiento llega a 5. El dato que marca el cambio de comportamiento es la <strong>aparición o el crecimiento del componente SÓLIDO</strong>, que traduce invasión. Un nódulo subsolido que se hace más grande pero sigue siendo puro preocupa menos que uno que no crece pero desarrolla un núcleo sólido.
+    <strong style="color:#8a6a1f;">Por qué el subsolido se sigue más tiempo.</strong> El vidrio deslustrado puro suele corresponder a lesiones de la vía adenocarcinomatosa (hiperplasia adenomatosa atípica, adenocarcinoma in situ, mínimamente invasivo) que crecen muy despacio: 2 años de estabilidad no bastan y por eso el seguimiento llega a 5. El dato que marca el cambio de comportamiento es la <strong>aparición o el crecimiento del componente SÓLIDO</strong>, que traduce invasión. Un nódulo subsolido que se hace más grande pero sigue siendo puro preocupa menos que uno que no crece pero desarrolla un núcleo sólido.
   </div>
 </div>`;
 
@@ -97,11 +97,11 @@ const cribadoHtml = `
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
     <div style="border:1px solid #3f6b52;border-radius:8px;padding:6px 8px;">
-      <div style="font-weight:700;color:#3f6b52;text-align:center;margin-bottom:4px;">A QUIEN</div>
+      <div style="font-weight:700;color:#3f6b52;text-align:center;margin-bottom:4px;">A QUIÉN</div>
       <div style="color:var(--ink-dim);line-height:1.6;">Adultos de <strong style="color:var(--ink);">50 a 80 años</strong> con al menos <strong style="color:var(--ink);">20 paquetes-año</strong> que fuman actualmente o lo dejaron hace <strong>menos de 15 años</strong>. Tomografía de baja dosis <strong>ANUAL</strong>.</div>
     </div>
     <div style="border:1px solid #8c3a34;border-radius:8px;padding:6px 8px;">
-      <div style="font-weight:700;color:#8c3a34;text-align:center;margin-bottom:4px;">CUANDO SE DEJA DE CRIBAR</div>
+      <div style="font-weight:700;color:#8c3a34;text-align:center;margin-bottom:4px;">CUÁNDO SE DEJA DE CRIBAR</div>
       <div style="color:var(--ink-dim);line-height:1.6;">Al cumplir <strong>15 años sin fumar</strong>, o cuando aparece una <strong style="color:var(--ink);">enfermedad que limita la esperanza de vida</strong> o que impediria una cirugía curativa. Cribar a quien no podría tratarse solo produce daño.</div>
     </div>
   </div>
@@ -242,7 +242,7 @@ export const content = {
       fisiopatologia: 'No hay una fisiopatología única: el nódulo es un hallazgo morfológico compartido por decenas de procesos. Los benignos más frecuentes son el granuloma (residual de tuberculosis o de micosis), el hamartoma y el ganglio intrapulmonar, que es una causa muy común de nódulo pequeño, perifisurario y triangular. Entre los malignos, el adenocarcinoma es el que más se presenta como nódulo periférico, y la metástasis única es posible pero menos frecuente que la lesión primaria.',
       epidemiologia: 'Su frecuencia ha crecido de forma espectacular con el uso de la tomografía: se detecta algún nódulo en una proporción muy alta de las tomografías torácicas y en la mayoría de las de cribado. La inmensa mayoría son benignos, sobre todo los menores de 6 mm, cuya probabilidad de malignidad en un paciente de bajo riesgo es inferior al 1%.',
       factores_riesgo: ['Edad avanzada', 'Tabaquismo actual o pasado, con relación dosis-respuesta', 'Antecedente personal de otro cáncer', 'Enfisema y EPOC', 'Fibrosis pulmonar', 'Exposición a asbesto, radon, sílice y arsénico', 'Historia familiar de cáncer de pulmón', 'Tamaño mayor del nódulo', 'Bordes espiculados y localización en lóbulo superior', 'Componente sólido en un nódulo subsolido'],
-      clinica: 'ASINTOMÁTICO por definición. Se descubre en una prueba pedida por otro motivo, y esa es su característica esencial: el paciente no consulta por el. La ansiedad que genera el hallazgo es un efecto adverso real, y se maneja explicando desde el principio que la mayoría son benignos y cual va a ser el plan.',
+      clinica: 'ASINTOMÁTICO por definición. Se descubre en una prueba pedida por otro motivo, y esa es su característica esencial: el paciente no consulta por el. La ansiedad que genera el hallazgo es un efecto adverso real, y se maneja explicando desde el principio que la mayoría son benignos y cuál va a ser el plan.',
       criterios_dx: 'El objetivo no es diagnosticar sino estimar la PROBABILIDAD de malignidad y decidir entre vigilar, estudiar o resecar. El primer paso, antes de cualquier tabla, es buscar estudios previos: la estabilidad de 2 años en el sólido, o de 5 en el subsolido, resuelve el caso. Ver las Figuras 1 y 2 de Definición.',
       laboratorio: 'Ninguno de rutina. Los marcadores tumorales NO tienen papel y su uso ante un nódulo genera confusión y ansiedad sin aportar nada. Según el contexto epidemiológico, valorar estudio de tuberculosis o de micosis endémicas.',
       imagen: 'Tomografía de tórax con cortes finos y reconstrucción volumétrica, que detecta crecimientos que la medida en un plano no ve. Tomografía por emisión de positrones en el nódulo mayor de 8 a 10 mm con probabilidad intermedia. Comparación sistemática con estudios previos.',
@@ -441,7 +441,7 @@ export const compGroups = [
   { name: 'El cáncer no microcítico', items: ['Cáncer de pulmón no microcítico: diagnóstico y estadificación', 'Cáncer de pulmón no microcítico: tratamiento por estadio'] },
   { name: 'Lo demás', items: ['Cáncer de pulmón microcítico', 'Síndromes paraneoplásicos y complicaciones locorregionales', 'Cribado y valoración funcional preoperatoria'] }
 ];
-export const complicacionesIntro = 'La primera ficha es el nódulo, que casi siempre es benigno y donde el reto es no hacer daño. Las dos siguientes son el cáncer no microcítico, separado en diagnóstico y estadificación por un lado y tratamiento por otro, porque son dos momentos con lógicas distintas. La cuarta es el microcítico, que se maneja aparte porque se comporta de otra manera. La quinta recoge lo que el tumor hace a distancia y en su vecindad, que a menudo es lo que lleva al paciente a consultar. Y la última son las dos decisiones de selección del tema: a quien se criba y quien puede operarse.';
+export const complicacionesIntro = 'La primera ficha es el nódulo, que casi siempre es benigno y donde el reto es no hacer daño. Las dos siguientes son el cáncer no microcítico, separado en diagnóstico y estadificación por un lado y tratamiento por otro, porque son dos momentos con lógicas distintas. La cuarta es el microcítico, que se maneja aparte porque se comporta de otra manera. La quinta recoge lo que el tumor hace a distancia y en su vecindad, que a menudo es lo que lleva al paciente a consultar. Y la última son las dos decisiones de selección del tema: a quién se criba y quién puede operarse.';
 export const categories = [
   { id: 'definicion', label: 'Definición' },
   { id: 'diagnostico', label: 'Diagnóstico' },

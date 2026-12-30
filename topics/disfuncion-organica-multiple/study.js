@@ -100,7 +100,7 @@ export const quiz = [
 ];
 
 export const flashcards = [
-  { front: 'Que es el síndrome de disfunción orgánica múltiple', back: 'La vía final común del paciente crítico. Principal causa de muerte en críticos.' },
+  { front: 'Qué es el síndrome de disfunción orgánica múltiple', back: 'La vía final común del paciente crítico. Principal causa de muerte en críticos.' },
   { front: 'Su rasgo más importante', back: 'Es potencialmente REVERSIBLE: los órganos se recuperan casi sin cicatriz.' },
   { front: 'El segundo golpe', back: 'Casi siempre IATROGÉNICO: volumen, sedación, transfusión, nefrotóxicos, dispositivos.' },
   { front: 'Primario frente a secundario', back: 'Primario: daño directo y precoz. Secundario: respuesta del huésped, días después.' },
@@ -108,11 +108,11 @@ export const flashcards = [
   { front: 'Lactato: que importa', back: 'El ACLARAMIENTO, no la cifra inicial.' },
   { front: 'Diuresis frente a creatinina', back: 'La diuresis se altera antes; la creatinina tarda días.' },
   { front: 'Balance hídrico positivo acumulado', back: 'Se asocia a peor evolución pulmonar y renal. Se registra mal.' },
-  { front: 'Cuantos sistemas tiene SOFA-2', back: 'Seis. Los dominios inmune y digestivo se propusieron y se DESCARTARON.' },
+  { front: 'Cuántos sistemas tiene SOFA-2', back: 'Seis. Los dominios inmune y digestivo se propusieron y se DESCARTARON.' },
   { front: 'Rango de la escala SOFA', back: 'De 0 a 24 puntos, seis sistemas de 0 a 4 cada uno.' },
   { front: 'SOFA-2: novedad del dominio cerebral', back: 'Los fármacos para el delirium puntúan 1 aunque el Glasgow sea 15. No se suman a los puntos del Glasgow.' },
   { front: 'SOFA-2: dominio respiratorio', back: 'Sin soporte ventilatorio AVANZADO, el máximo son 2 puntos.' },
-  { front: 'Que es soporte ventilatorio avanzado', back: 'Alto flujo, CPAP, ventilación no invasiva o invasiva. No solo la invasiva.' },
+  { front: 'Qué es soporte ventilatorio avanzado', back: 'Alto flujo, CPAP, ventilación no invasiva o invasiva. No solo la invasiva.' },
   { front: 'SOFA-2: dominio cardiovascular', back: 'Suma de noradrenalina y adrenalina, con umbrales en 0.2 y 0.4 mcg/kg/min.' },
   { front: 'SOFA-2: dominio renal', back: 'Recibir o CUMPLIR criterios de depuración extrarrenal puntúa 4.' },
   { front: 'SOFA-2: dominio de hemostasia', back: '4 puntos con plaquetas de 50000 o menos (antes hacia falta bajar de 20000).' },
@@ -123,13 +123,13 @@ export const flashcards = [
   { front: 'Basal desconocido', back: 'Se asume 0. Con enfermedad crónica conocida, ignorarlo sobreestima la disfunción.' },
   { front: 'Definición de choque séptico', back: 'Vasopresores para una tensión media de 65 MÁS lactato mayor de 2, pese a reanimación.' },
   { front: 'Los criterios inflamatorios en Sepsis-3', back: 'Dejaron de ser definitorios de sepsis, pero siguen sirviendo para CRIBAR.' },
-  { front: 'Que predice mejor, el SOFA inicial o el seriado', back: 'El seriado. Lo que informa es la TENDENCIA.' },
+  { front: 'Qué predice mejor, el SOFA inicial o el seriado', back: 'El seriado. Lo que informa es la TENDENCIA.' },
   { front: 'Cribado en el hospital, guía 2026', back: 'NEWS, NEWS2, MEWS o SIRS POR ENCIMA de qSOFA. Recomendación fuerte.' },
   { front: 'El problema del qSOFA', back: 'Sensibilidad baja. Alerta si está positivo, pero no sirve como cribado único.' },
   { front: 'La constante que se altera primero', back: 'La frecuencia respiratoria. Y es la peor registrada.' },
   { front: 'Un parámetro aislado en rango extremo', back: 'Obliga a valoración urgente aunque el total del NEWS2 sea bajo.' },
   { front: 'De que depende una escala de alerta precoz', back: 'Del SISTEMA de respuesta. Sin equipo que acuda, solo genera papel.' },
-  { front: 'APACHE II: cuando y como', back: 'Peores valores de las primeras 24 horas, UNA sola vez. De 0 a 71 puntos.' },
+  { front: 'APACHE II: cuándo y cómo', back: 'Peores valores de las primeras 24 horas, UNA sola vez. De 0 a 71 puntos.' },
   { front: 'APACHE II: para que NO sirve', back: 'Para decidir el techo terapéutico ni dar un pronóstico individual.' },
   { front: 'Lo único que detiene la cascada', back: 'El CONTROL DEL FOCO. Ningún fármaco modula el síndrome.' }
 ];

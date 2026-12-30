@@ -94,8 +94,8 @@ export const quiz = [
 ];
 
 export const flashcards = [
-  { front: 'Que es un nódulo pulmonar', back: 'Opacidad de 30 mm o MENOS rodeada de pulmón. Por encima es una masa.' },
-  { front: 'Que hacer con una masa mayor de 30 mm', back: 'Estudiarla como un cáncer: sin periodos de observación ni algoritmos de vigilancia.' },
+  { front: 'Qué es un nódulo pulmonar', back: 'Opacidad de 30 mm o MENOS rodeada de pulmón. Por encima es una masa.' },
+  { front: 'Qué hacer con una masa mayor de 30 mm', back: 'Estudiarla como un cáncer: sin periodos de observación ni algoritmos de vigilancia.' },
   { front: 'Primer gesto ante un nódulo incidental', back: 'Buscar estudios de imagen PREVIOS: la estabilidad resuelve el caso.' },
   { front: 'Estabilidad que da por benigno un nódulo', back: '2 años si es sólido; 5 años si es subsolido.' },
   { front: 'A quien NO se aplican las guías de Fleischner', back: 'Menores de 35 años, inmunodeprimidos, cáncer conocido y nódulos de cribado.' },
@@ -104,8 +104,8 @@ export const flashcards = [
   { front: 'Nódulo sólido único mayor de 8 mm', back: 'Tomografía a los 3 meses, positrones o toma de muestra, según la probabilidad.' },
   { front: 'Vidrio deslustrado puro de 6 mm o más', back: 'Control a los 6 a 12 meses y después cada 2 años HASTA LOS 5.' },
   { front: 'Parcialmente sólido de 6 mm o más', back: 'Control a los 3 a 6 meses y después anual hasta los 5 años.' },
-  { front: 'Que saca a un subsolido de la vigilancia', back: 'Un componente SÓLIDO de 6 mm o más: traduce invasión.' },
-  { front: 'Por que el subsolido se sigue 5 años', back: 'Las lesiones de la vía adenocarcinomatosa crecen muy despacio.' },
+  { front: 'Qué saca a un subsolido de la vigilancia', back: 'Un componente SÓLIDO de 6 mm o más: traduce invasión.' },
+  { front: 'Por qué el subsolido se sigue 5 años', back: 'Las lesiones de la vía adenocarcinomatosa crecen muy despacio.' },
   { front: 'Calcificaciones que orientan a benignidad', back: 'Central, laminar concéntrica, difusa y en palomita de maíz.' },
   { front: 'Calcificaciones que NO tranquilizan', back: 'Las excéntricas y las punteadas: un tumor puede englobar un granuloma.' },
   { front: 'Grasa dentro de un nódulo', back: 'Prácticamente diagnóstica de HAMARTOMA: cierra el caso.' },
@@ -116,7 +116,7 @@ export const flashcards = [
   { front: 'Derrame pleural que acompaña al tumor', back: 'Puncionarlo: si es maligno cambia el estadio y evita una cirugía inútil.' },
   { front: 'Marcadores tumorales ante un nódulo', back: 'NO tienen papel: generan confusión y ansiedad sin aportar nada.' },
   { front: 'Criterios de cribado con baja dosis', back: 'De 50 a 80 años, 20 paquetes-año o más, fumador o abandono hace menos de 15 años.' },
-  { front: 'Cuando se deja de cribar', back: 'A los 15 años sin fumar, o si aparece algo que impida un tratamiento curativo.' },
+  { front: 'Cuándo se deja de cribar', back: 'A los 15 años sin fumar, o si aparece algo que impida un tratamiento curativo.' },
   { front: 'Sistema de informe del cribado', back: 'LUNG-RADS, no las guías de Fleischner.' },
   { front: 'Novedad de la novena edición del TNM', back: 'Subdivide el N2 en único y múltiple, y el M1c según afecte a uno o varios órganos.' },
   { front: 'Requisito antes de tratar un estadio IV', back: 'Estudio molecular completo y expresión de PD-L1.' },

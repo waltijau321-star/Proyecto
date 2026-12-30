@@ -83,7 +83,7 @@ const scaddingHtml = `
     </div>
   </div>
   <div style="padding:5px 9px;border:1px solid #8a6a1f;border-radius:8px;background:#8a6a1f10;color:var(--ink-dim);">
-    <strong style="color:#8a6a1f;">Como se usa y como NO se usa esta clasificación.</strong> Es una escala <strong>RADIOLÓGICA y pronostica</strong>, no de gravedad ni de actividad, y los estadios NO son fases obligatorias: la enfermedad puede empezar en cualquiera de ellos y no tiene que recorrerlos en orden. Y sobre todo, el estadio NO indica por si solo si hay que tratar: esa decisión depende de los síntomas, de la función pulmonar y de la afectación de órganos de riesgo.
+    <strong style="color:#8a6a1f;">Cómo se usa y cómo NO se usa esta clasificación.</strong> Es una escala <strong>RADIOLÓGICA y pronostica</strong>, no de gravedad ni de actividad, y los estadios NO son fases obligatorias: la enfermedad puede empezar en cualquiera de ellos y no tiene que recorrerlos en orden. Y sobre todo, el estadio NO indica por si solo si hay que tratar: esa decisión depende de los síntomas, de la función pulmonar y de la afectación de órganos de riesgo.
   </div>
 </div>`;
 
@@ -196,7 +196,7 @@ export const content = {
       { prueba: 'Perfil hepático', utilidad: 'La afectación hepática es frecuente en las biopsias pero suele ser asintomática. Un patrón colestásico con fosfatasa alcalina elevada es lo típico. Solo se trata si es progresiva o sintomática, de modo que su hallazgo no obliga por sí mismo a dar corticoides.' },
       { prueba: 'Hemograma', utilidad: 'Linfopenia (muy característica y a menudo pasada por alto), anemia y trombopenia por afectación medular o por hiperesplenismo. La linfopenia refleja el secuestro de linfocitos en los granulomas y no una inmunodeficiencia primaria, aunque conviene descartar la inmunodeficiencia común variable en el diferencial.' },
       { prueba: 'Enzima convertidora de angiotensina', utilidad: 'NO sirve para diagnosticar ni para seguir la enfermedad: sensibilidad y especificidad bajas, sube en otras granulomatosis, en el hipertiroidismo y en la diabetes, y baja con los inhibidores de la enzima convertidora. Su uso como prueba de cribado genera más confusión que ayuda.' },
-      { prueba: '25-hidroxivitamina D y 1,25-dihidroxivitamina D', utilidad: 'El patrón característico es 25-hidroxivitamina D baja o normal con 1,25-dihidroxivitamina D ELEVADA y parathormona suprimida. Es importante porque explica por que NO hay que suplementar vitamina D de forma rutinaria en estos pacientes: puede precipitar hipercalcemia.' },
+      { prueba: '25-hidroxivitamina D y 1,25-dihidroxivitamina D', utilidad: 'El patrón característico es 25-hidroxivitamina D baja o normal con 1,25-dihidroxivitamina D ELEVADA y parathormona suprimida. Es importante porque explica por qué NO hay que suplementar vitamina D de forma rutinaria en estos pacientes: puede precipitar hipercalcemia.' },
       { prueba: 'Interferón gamma o tuberculina', utilidad: 'Antes de iniciar corticoides a dosis altas y, sobre todo, antes de un antagonista del factor de necrosis tumoral. La anergia cutánea es frecuente en la sarcoidosis activa, de modo que un resultado negativo hay que interpretarlo con cautela.' },
       { prueba: 'Péptido natriurético y troponina', utilidad: 'Apoyan la sospecha de afectación cardiaca en el paciente con síntomas o con electrocardiograma alterado. Su normalidad no la descarta, porque la sarcoidosis cardiaca puede ser parcheada y manifestarse solo como trastorno de la conducción.' }
     ],
@@ -433,7 +433,7 @@ export const compGroups = [
   { name: 'Los órganos de riesgo', items: ['Sarcoidosis cardiaca', 'Neurosarcoidosis y afectación ocular', 'Hipercalcemia, hipercalciuria y afectación renal'] },
   { name: 'Lo que no es sarcoidosis', items: ['Formas de buen pronóstico y otras granulomatosis'] }
 ];
-export const complicacionesIntro = 'Las dos primeras fichas son el núcleo del tema: como se llega al diagnóstico y, sobre todo, a quien se trata, que es la decisión que más se equivoca en las dos direcciones. Las tres siguientes son los órganos que deciden el pronóstico y que hay que buscar de forma activa porque suelen ser silentes: el corazón, el sistema nervioso y el ojo, y el riñón a través del metabolismo del calcio. La última recoge las formas que se resuelven solas y, sobre todo, las enfermedades que producen los mismos granulomas y que hay que haber descartado antes de poner esta etiqueta.';
+export const complicacionesIntro = 'Las dos primeras fichas son el núcleo del tema: cómo se llega al diagnóstico y, sobre todo, a quien se trata, que es la decisión que más se equivoca en las dos direcciones. Las tres siguientes son los órganos que deciden el pronóstico y que hay que buscar de forma activa porque suelen ser silentes: el corazón, el sistema nervioso y el ojo, y el riñón a través del metabolismo del calcio. La última recoge las formas que se resuelven solas y, sobre todo, las enfermedades que producen los mismos granulomas y que hay que haber descartado antes de poner esta etiqueta.';
 export const categories = [
   { id: 'definicion', label: 'Definición' },
   { id: 'diagnostico', label: 'Diagnóstico' },

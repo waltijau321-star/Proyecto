@@ -92,7 +92,7 @@ const paraneumonicoHtml = `
       <strong style="color:#5b4a86;">Si el drenaje se atasca.</strong> Cuando el tubo deja de dar y queda colección residual: <strong style="color:var(--ink);">activador tisular del plasminógeno 10 mg más DNasa 5 mg, dos veces al día durante 3 días</strong>. El fibrinolítico rompe los tabiques y la DNasa reduce la viscosidad del pus. <strong>Los dos juntos</strong>: por separado no funcionan, y la estreptoquinasa no debe usarse.
     </div>
     <div style="border:1px solid #8c3a34;border-radius:8px;padding:5px 8px;background:#8c3a3410;color:var(--ink-dim);">
-      <strong style="color:#8c3a34;">Cuando llamar al cirujano.</strong> Fracaso del drenaje y del tratamiento intrapleural a los <strong>5 a 7 días</strong>, sepsis persistente, pulmón atrapado por corteza fibrosa o empiema organizado. La cirugía toracoscópica con decorticación es la opción habitual. Un tubo <strong>fino de 10 a 14 French</strong> es tan eficaz como uno grueso y duele mucho menos.
+      <strong style="color:#8c3a34;">Cuándo llamar al cirujano.</strong> Fracaso del drenaje y del tratamiento intrapleural a los <strong>5 a 7 días</strong>, sepsis persistente, pulmón atrapado por corteza fibrosa o empiema organizado. La cirugía toracoscópica con decorticación es la opción habitual. Un tubo <strong>fino de 10 a 14 French</strong> es tan eficaz como uno grueso y duele mucho menos.
     </div>
   </div>
 </div>`;
@@ -166,7 +166,7 @@ ${figBlock('Figura 1', 'Trasudado o exudado: criterios de Light y la trampa del 
 ${figBlock('Figura 2', 'Derrame paraneumónico: los tres estadios y cuándo se drena', paraneumonicoHtml)}
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">El neumotórax y el cambio de 2023.</strong></p>
-<p style="margin:0 0 12px;">Durante décadas el algoritmo era geométrico: si el neumotórax medido en la radiografía superaba los 2 cm, se drenaba. La guía de 2023 dio la vuelta al planteamiento y lo hizo <strong>clínico</strong>: lo que decide es si hay <strong>características de alto riesgo</strong> y cuantos síntomas tiene el paciente, y el manejo conservador puede considerarse en el espontáneo primario poco sintomático <strong>con independencia del tamaño</strong>. La razón es que el ensayo que comparó ambas estrategias mostró resultados no inferiores con muchas menos complicaciones: un tubo de tórax no es un gesto menor.</p>
+<p style="margin:0 0 12px;">Durante décadas el algoritmo era geométrico: si el neumotórax medido en la radiografía superaba los 2 cm, se drenaba. La guía de 2023 dio la vuelta al planteamiento y lo hizo <strong>clínico</strong>: lo que decide es si hay <strong>características de alto riesgo</strong> y cuántos síntomas tiene el paciente, y el manejo conservador puede considerarse en el espontáneo primario poco sintomático <strong>con independencia del tamaño</strong>. La razón es que el ensayo que comparó ambas estrategias mostró resultados no inferiores con muchas menos complicaciones: un tubo de tórax no es un gesto menor.</p>
 ${figBlock('Figura 3', 'Neumotórax: el algoritmo por síntomas y riesgo, y el de tensión', neumotoraxHtml)}
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">La hemoptisis amenazante.</strong></p>
@@ -339,7 +339,7 @@ export const content = {
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica de forma directa, aunque el neumotórax recurrente en una enfermedad pulmonar avanzada obliga a coordinar con la unidad de trasplante, porque la pleurodesis previa complica la cirugía posterior.',
       seguimiento_hospitalario: 'Radiografía de control y vigilancia de la fuga aérea. Retirar el tubo cuando cesa la fuga y el pulmón está expandido. Valorar cirugía si la fuga persiste más de 3 a 5 días.',
-      seguimiento_ambulatorio: 'Control clínico y radiológico hasta la resolución. Consejo antitabaco insistente. NO VOLAR hasta la resolución completa comprobada, y el BUCEO queda contraindicado de por vida salvo cirugía definitiva bilateral. Instrucciones escritas sobre cuando volver a consultar.',
+      seguimiento_ambulatorio: 'Control clínico y radiológico hasta la resolución. Consejo antitabaco insistente. NO VOLAR hasta la resolución completa comprobada, y el BUCEO queda contraindicado de por vida salvo cirugía definitiva bilateral. Instrucciones escritas sobre cuándo volver a consultar.',
       pronostico: 'El primario tiene mortalidad prácticamente nula pero recurrencia alta, concentrada en el primer año. El secundario tiene peor pronóstico por la enfermedad de base, con mayor mortalidad y mayor necesidad de cirugía.',
       algoritmo: ['Confirmar con radiografía o ecografía', 'Descartar neumotórax a TENSIÓN, que es clínico y no espera a la imagen', 'Buscar características de ALTO RIESGO', 'Con alto riesgo: drenaje e ingreso', 'Sin alto riesgo y poco sintomático: manejo conservador, sea cual sea el tamaño', 'Sin alto riesgo y sintomático: dispositivo ambulatorio, aspiración o drenaje', 'Comentar las opciones con el paciente y priorizar la menos invasiva', 'Oxígeno suplementario si ingresa, y analgesia adecuada', 'Cirugía si hay segundo episodio ipsilateral, primero contralateral o fuga persistente', 'Al alta: abandono del tabaco, no volar hasta la resolución y buceo contraindicado']
     },

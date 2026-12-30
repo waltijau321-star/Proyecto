@@ -98,7 +98,7 @@ export const calculators = [
   },
   {
     key: 'calcio-vitamina-d', title: 'Requerimiento de calcio y de vitamina D', accent: '#3f6b52',
-    subtitle: 'Cuanto falta respecto de la ingesta y como suplementar',
+    subtitle: 'Cuánto falta respecto de la ingesta y cómo suplementar',
     incompleteMsg: 'Introduce la edad, el sexo y la ingesta estimada de calcio.',
     fields: [
       { name: 'edad', id: 'os-cv-edad', type: 'number', label: 'Edad (años)', placeholder: 'ej. 68', row: 'r1' },

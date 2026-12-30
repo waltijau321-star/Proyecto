@@ -69,7 +69,7 @@ export const quiz = [
   { q:'¿Qué ocurre cuando alguien se sensibiliza a un alérgeno de contacto?', options:['Queda protegido frente a otros alérgenos', 'Pierde la sensibilización en unos años', 'Solo reacciona a concentraciones altas', 'Es más susceptible a sensibilizarse a otros'], correct:3, explanation:'Estar sensibilizado a un alérgeno aumenta la susceptibilidad de sensibilizarse a otro. Además la sensibilización es permanente: no se pierde con el tiempo, por lo que la evitación es de por vida.', dificultad:'dificil' },
   { q:'¿Cuál es el tratamiento de fondo de una dermatitis de contacto alérgica?', options:['El corticoide tópico continuo', 'Evitar el alérgeno identificado', 'El antihistamínico oral diario', 'La inmunoterapia específica'], correct:1, explanation:'Una vez identificado el alérgeno, la base del tratamiento es la evitación, y para que sea posible hace falta entregar una lista escrita con los SINÓNIMOS comerciales y con los productos donde se encuentra.', dificultad:'facil' },
   { q:'¿Qué utilidad tiene el antihistamínico oral en la dermatitis atópica?', options:['Es el tratamiento de fondo de elección', 'Sustituye al corticoide tópico en la cara', 'Tiene utilidad limitada', 'Es imprescindible en todo brote'], correct:2, explanation:'El prurito de la dermatitis atópica no es fundamentalmente histaminérgico, sino que depende de citocinas como la interleucina 31 y de la propia inflamación, de modo que el antihistamínico aporta poco.', dificultad:'intermedio' },
-  { q:'Un eccema de manos no mejora pese a corticoide bien aplicado. ¿Qué conviene hacer antes de subir la potencia?', options:['Añadir un antibiótico tópico', 'Pautar corticoide oral en pauta corta', 'Ocluir la zona con film durante la noche', 'Revisar el diagnóstico'], correct:3, explanation:'Si un eccema no responde, la pregunta no es que corticoide más fuerte poner, sino si el diagnóstico es correcto: tinea, contacto alérgico sobreañadido, psoriasis palmar o escabiosis explican buena parte de estos casos.', dificultad:'intermedio' },
+  { q:'Un eccema de manos no mejora pese a corticoide bien aplicado. ¿Qué conviene hacer antes de subir la potencia?', options:['Añadir un antibiótico tópico', 'Pautar corticoide oral en pauta corta', 'Ocluir la zona con film durante la noche', 'Revisar el diagnóstico'], correct:3, explanation:'Si un eccema no responde, la pregunta no es qué corticoide más fuerte poner, sino si el diagnóstico es correcto: tinea, contacto alérgico sobreañadido, psoriasis palmar o escabiosis explican buena parte de estos casos.', dificultad:'intermedio' },
 
   { type:'cascade', vignette:'Varón de 45 años con eccema en el dorso de los pies, de bordes rectos que coinciden exactamente con la zona cubierta por el empeine del calzado deportivo. Pica mucho. Apareció unas 48 horas después de estrenar unas zapatillas nuevas y le ha ocurrido dos veces con calzado distinto.', steps:[
     { q:'¿Qué orienta más el diagnóstico?', options:['La intensidad del picor referido', 'El tiempo de evolución total', 'Los bordes que dibujan el calzado', 'La edad del paciente'], correct:2 },
@@ -81,12 +81,12 @@ export const quiz = [
 ];
 
 export const flashcards = [
-  { front:'Que es un eccema', back:'Un PATRÓN de reacción, no una enfermedad. Agudo: eritema, vesículas, exudación. Subagudo: costras y descamación. Crónico: liquenificación y fisuras.' },
+  { front:'Qué es un eccema', back:'Un PATRÓN de reacción, no una enfermedad. Agudo: eritema, vesículas, exudación. Subagudo: costras y descamación. Crónico: liquenificación y fisuras.' },
   { front:'Criterios de dermatitis atópica', back:'PRURITO obligatorio + 3 de 5: pliegues, asma o rinitis, piel seca en el último año, eccema flexural visible, inicio antes de los 2 años.' },
   { front:'Distribución según la edad', back:'Lactante: cara y extensión. Niño y adulto: PLIEGUES. Adulto además: manos, párpados y región de cabeza y cuello.' },
   { front:'Los dos motores de la atópica', back:'Barrera alterada (filagrina, lípidos) e inflamación tipo 2 (interleucinas 4, 13 y 31). Se alimentan entre si, y el rascado cierra el círculo.' },
   { front:'¿Sirve la IgE para diagnosticar?', back:'No. Ni confirma ni descarta: existe la forma intrínseca con IgE normal, y hay IgE alta sin enfermedad cutánea.' },
-  { front:'Base del tratamiento de la atópica', back:'EMOLIENTE diario y generoso, también sin brote. Baños cortos y templados con limpiador sin detergente. Educación sobre como y cuanto aplicar.' },
+  { front:'Base del tratamiento de la atópica', back:'EMOLIENTE diario y generoso, también sin brote. Baños cortos y templados con limpiador sin detergente. Educación sobre cómo y cuánto aplicar.' },
   { front:'Terapia proactiva', back:'Aplicar el antiinflamatorio dos veces por semana sobre las zonas que recaen siempre, aunque estén sanas. Reduce el número de brotes.' },
   { front:'Calcineurínicos tópicos', back:'En cara, párpados y pliegues, para evitar la atrofia y las telangiectasias del corticoide en piel fina.' },
   { front:'Antihistamínico en la atópica', back:'Utilidad limitada: el prurito no es fundamentalmente histaminérgico, depende de la interleucina 31 y de la propia inflamación.' },
@@ -112,7 +112,7 @@ export const flashcards = [
   { front:'Eccema de estasis', back:'Tercio distal de la pierna con edema, varices e hiperpigmentación. El tratamiento decisivo es la COMPRESIÓN, no el corticoide indefinido.' },
   { front:'Eccema unilateral', back:'Una sola mano o un solo pie: pensar en TINEA antes que en eccema. El patrón de una mano y ambos pies es clásico. Ojo con la tinea incognito.' },
   { front:'Eccema del adulto que no responde', back:'Descartar micosis fungoide: las fases iniciales son histológicamente INESPECÍFICAS y hacen falta biopsias repetidas con inmunofenotipo.' },
-  { front:'Si un eccema no responde', back:'La pregunta no es que corticoide más fuerte poner, sino si el diagnóstico es correcto: tinea, contacto sobreañadido, escabiosis o linfoma.' }
+  { front:'Si un eccema no responde', back:'La pregunta no es qué corticoide más fuerte poner, sino si el diagnóstico es correcto: tinea, contacto sobreañadido, escabiosis o linfoma.' }
 ];
 
 export default { quiz, flashcards };

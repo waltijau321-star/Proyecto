@@ -66,7 +66,7 @@ export const calculators = [
   },
   {
     key: 'escalada-oxigeno', title: 'Escalada del soporte respiratorio', accent: '#3d5a73',
-    subtitle: 'Que dispositivo corresponde y cuando dejar de esperar',
+    subtitle: 'Qué dispositivo corresponde y cuándo dejar de esperar',
     incompleteMsg: 'Selecciona el escenario clínico y completa las constantes.',
     fields: [
       { name: 'escenario', id: 'ir-es-esc', type: 'select', label: 'Escenario clínico', options: [
@@ -174,7 +174,7 @@ export const calculators = [
   },
   {
     key: 'criterios-ecmo', title: 'Criterios EOLIA de oxigenación extracorpórea', accent: '#7a1f3d',
-    subtitle: 'Cuando plantear el circuito extracorpóreo en la SDRA refractaria',
+    subtitle: 'Cuándo plantear el circuito extracorpóreo en la SDRA refractaria',
     incompleteMsg: 'Introduce PaO2/FiO2, pH y PaCO2, y marca las horas de persistencia.',
     fields: [
       { type: 'note', text: 'Comprobación PREVIA obligatoria. Antes de plantear el circuito extracorpóreo hay que haber optimizado de verdad la ventilación: la mayoría de los pacientes que parecen candidatos mejoran al hacerlo, y descartar causas corregibles evita traslados innecesarios.' },

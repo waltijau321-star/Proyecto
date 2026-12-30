@@ -6146,6 +6146,8 @@ async function run() {
   // "esta" seguido de algo que solo puede ser el verbo. Se corrigieron 930 el 30 dic 2026. Los casos
   // que piden juicio ("esta es la ventana", "si esta baja") se dejan fuera a proposito.
   const RX_ESTA = /(?<![\p{L}])esta (?:(?:contra)?indicad[oa]|desaconsejad[oa]|disponible|presente|por (?:debajo|encima)|en (?:el|la)|claramente|afebril|consciente|san[oa]|validad[oa]|establecid[oa]|suprimid[oa]|inestable|(?!cuando)\p{L}+ndo)(?![\p{L}])/iu;
+  // Preguntas indirectas ("explica por que", "dice cuanto") que nunca van sin tilde (30 dic 2026).
+  const RX_INDIRECTA = /(?<![\p{L}])(?:cuan (?=\p{L})|(?:explican?|averiguar|revisar|buscar) por que|(?:dice|preguntar|saber|sabe) cu[a]nt[oa]s?|preguntar como|sobre cuando volver|ni dice donde|y por que (?=se|no|la|el|hay))(?![\p{L}])/iu;
   const CAMPOS_DE_CITA = new Set(['bibliografia', 'fuente']);
 
   function textosVisiblesDe(valor, clave, salida) {
@@ -6189,7 +6191,7 @@ async function run() {
       textosVisiblesDe(topic, null, textos);
       const malos = [];
       for (const t of textos) {
-        const m = RX_TILDE.exec(t) || RX_ESTA.exec(t);
+        const m = RX_TILDE.exec(t) || RX_ESTA.exec(t) || RX_INDIRECTA.exec(t);
         if (!m) continue;
         const i = m.index;
         malos.push(`"${m[0]}" en …${t.slice(Math.max(0, i - 30), i + 35).trim()}…`);

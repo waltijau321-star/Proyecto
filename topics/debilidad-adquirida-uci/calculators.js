@@ -87,7 +87,7 @@ export const calculators = [
 
   {
     key: 'riesgo-debilidad-uci', title: 'Riesgo de debilidad adquirida', accent: '#3f6b52',
-    subtitle: 'Que factores tiene y sobre cuales se puede actuar hoy',
+    subtitle: 'Qué factores tiene y sobre cuáles se puede actuar hoy',
     incompleteMsg: 'Introduce los días de ventilación y marca los factores presentes.',
     fields: [
       { name: 'diasVm', id: 'du-rd-v', type: 'number', step: '1', label: 'Días de ventilación mecánica', placeholder: 'ej. 8', row: 'r1' },

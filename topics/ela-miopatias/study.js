@@ -101,7 +101,7 @@ export const quiz = [
 
 export const flashcards = [
   { front: 'Los cuatro datos que localizan una debilidad', back: 'Distribución, reflejos, alteración sensitiva y creatina cinasa.' },
-  { front: 'Que delata al nervio periférico', back: 'La alteración sensitiva. Ni músculo, ni motoneurona, ni unión la producen.' },
+  { front: 'Qué delata al nervio periférico', back: 'La alteración sensitiva. Ni músculo, ni motoneurona, ni unión la producen.' },
   { front: 'Patrón del músculo', back: 'Proximal y simétrico, reflejos conservados, sin alteración sensitiva, enzima elevada.' },
   { front: 'Patrón de la unión neuromuscular', back: 'Fluctuante y fatigable, ocular y bulbar, con creatina cinasa normal.' },
   { front: 'La firma de la ELA en la exploración', back: 'Hiperreflexia en un miembro atrófico: motoneurona superior e inferior a la vez.' },
@@ -111,7 +111,7 @@ export const flashcards = [
   { front: 'Criterios de Gold Coast', back: 'Debilidad progresiva con motoneurona superior e inferior en una región, o inferior en dos.' },
   { front: 'Lo que más prolonga la vida en la ELA', back: 'La unidad multidisciplinar, la ventilación no invasiva y el soporte nutricional.' },
   { front: 'Efecto del riluzol', back: 'Prolonga la supervivencia de forma modesta. Se inicia al diagnóstico.' },
-  { front: 'Cuando ofrecer ventilación no invasiva en la ELA', back: 'Ante SÍNTOMAS de hipoventilación, sin esperar a que los números lo exijan.' },
+  { front: 'Cuándo ofrecer ventilación no invasiva en la ELA', back: 'Ante SÍNTOMAS de hipoventilación, sin esperar a que los números lo exijan.' },
   { front: 'Síntomas de hipoventilación nocturna', back: 'Ortopnea, cefalea matutina, sueño no reparador y somnolencia diurna.' },
   { front: 'Momento de la gastrostomía en la ELA', back: 'ANTES de que la capacidad vital forzada baje del 50%.' },
   { front: 'Para que sirve la presión inspiratoria nasal', back: 'Evita el fallo de sellado con los labios cuando hay debilidad facial.' },
@@ -120,7 +120,7 @@ export const flashcards = [
   { front: 'C9orf72', back: 'Causa genética más frecuente de ELA familiar; solapa con degeneración frontotemporal.' },
   { front: 'La conversación que no se pospone', back: 'Voluntades anticipadas, PRONTO, mientras el paciente aun se comunica bien.' },
   { front: 'Sello de la distrofia miotónica', back: 'La MIOTONIA: dificultad para relajar el músculo tras la contracción.' },
-  { front: 'Distrofia miotónica: donde está la mortalidad', back: 'En el corazón y en el pulmón, no en la debilidad de extremidades.' },
+  { front: 'Distrofia miotónica: dónde está la mortalidad', back: 'En el corazón y en el pulmón, no en la debilidad de extremidades.' },
   { front: 'Cribado obligado en la distrofia miotónica', back: 'Electrocardiograma ANUAL, con Holter y ecocardiograma según hallazgos.' },
   { front: 'Anticipación', back: 'La expansión CTG se alarga al transmitirse: inicio más precoz y mayor gravedad.' },
   { front: 'Alerta anestésica en la distrofia miotónica', back: 'Sensibilidad a sedantes y opioides, riesgo respiratorio y arritmias.' },

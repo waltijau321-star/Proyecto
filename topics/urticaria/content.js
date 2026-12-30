@@ -42,7 +42,7 @@ export const content = {
       { prueba: 'Biopsia cutánea', utilidad: 'Cuando hay banderas rojas: habón de más de 24 horas, doloroso o con púrpura residual. Busca vasculitis leucocitoclástica, que cambia el diagnóstico y el tratamiento.' }
     ],
     no_invasivos: [
-      { metodo: 'UAS7 (calculadora disponible)', interpretacion: 'Diario de siete días en el que el paciente punt&uacute;a habones y picor de 0 a 3 cada día. Mide ACTIVIDAD, es decir, cuanta enfermedad hay ahora.', cutoff: '0 a 6 bien controlada; 28 a 42 grave' },
+      { metodo: 'UAS7 (calculadora disponible)', interpretacion: 'Diario de siete días en el que el paciente punt&uacute;a habones y picor de 0 a 3 cada día. Mide ACTIVIDAD, es decir, cuánta enfermedad hay ahora.', cutoff: '0 a 6 bien controlada; 28 a 42 grave' },
       { metodo: 'Test de control de la urticaria (calculadora disponible)', interpretacion: 'Cuatro preguntas sobre las últimas cuatro semanas. Mide CONTROL, es decir, si el tratamiento está funcionando.', cutoff: '12 o más: controlada' },
       { metodo: 'Escalón terapéutico (calculadora disponible)', interpretacion: 'Cruza el tratamiento actual con el grado de control y devuelve el siguiente paso del algoritmo.', cutoff: 'No saltarse escalones y no pasar de cuadruplicar la dosis' },
       { metodo: 'Banderas rojas (calculadora disponible)', interpretacion: 'Comprueba los datos que indican que no se trata de una urticaria común y que obligan a estudiar otra cosa.', cutoff: 'Una sola bandera ya cambia el plan' },
@@ -56,7 +56,7 @@ export const content = {
     ]
   },
   clasificacion: {
-    compensada_descompensada: `Primero por el <strong>reloj</strong>: menos de seis semanas es AGUDA y seis semanas o más es CRÓNICA. Después, la crónica se divide en <strong>espontánea</strong> (sin desencadenante identificable) e <strong>inducible</strong> (siempre aparece con el mismo estímulo: frío, presión, rascado, calor, sol, agua, vibración o ejercicio). Y por último se mide, que es lo que casi nunca se hace: el <strong>UAS7</strong> dice cuanta enfermedad hay y el <strong>test de control</strong> dice si el tratamiento funciona. Son cosas distintas y las dos hacen falta.`,
+    compensada_descompensada: `Primero por el <strong>reloj</strong>: menos de seis semanas es AGUDA y seis semanas o más es CRÓNICA. Después, la crónica se divide en <strong>espontánea</strong> (sin desencadenante identificable) e <strong>inducible</strong> (siempre aparece con el mismo estímulo: frío, presión, rascado, calor, sol, agua, vibración o ejercicio). Y por último se mide, que es lo que casi nunca se hace: el <strong>UAS7</strong> dice cuánta enfermedad hay y el <strong>test de control</strong> dice si el tratamiento funciona. Son cosas distintas y las dos hacen falta.`,
     escalas: [
       { nombre: 'UAS7 (calculadora disponible)', componentes: 'Cada día, durante siete días: número de habones (0 ninguno, 1 menos de 20, 2 de 20 a 50, 3 más de 50) e intensidad del picor (0 nada, 1 leve, 2 moderado, 3 intenso).', formula: 'Suma de los dos apartados cada día, sumados los siete días. Rango 0 a 42.', interpretacion: '0 libre de enfermedad; 1 a 6 bien controlada; 7 a 15 leve; 16 a 27 moderada; 28 a 42 grave. Su limitación importa: mide habones y picor, de modo que un paciente con ANGIOEDEMA predominante puede tener un UAS7 engañosamente bajo.' },
       { nombre: 'Test de control de la urticaria (calculadora disponible)', componentes: 'Cuatro preguntas sobre las últimas cuatro semanas: síntomas físicos, calidad de vida, insuficiencia del tratamiento y control global.', formula: 'Cada pregunta de 0 a 4. Rango 0 a 16.', interpretacion: '12 o más indica enfermedad CONTROLADA; por debajo de 12, control insuficiente y hay que subir un escalón. Es retrospectivo y no necesita diario, lo que lo hace cómodo para la consulta.' },
@@ -95,7 +95,7 @@ export const content = {
       nombre: 'Urticaria crónica espontánea',
       color: '#8c3a34',
       definicion: 'Habones, angioedema o ambos durante seis semanas o más, sin desencadenante externo identificable que los reproduzca.',
-      fisiopatologia: 'El mastocito se activa sin estímulo externo. En una parte importante de los pacientes hay un mecanismo AUTOINMUNITARIO: autoanticuerpos que activan al mastocito directamente (contra el receptor de la inmunoglobulina E) o autoanticuerpos de tipo inmunoglobulina E dirigidos contra autoantigenos. Esa doble vía explica por que el omalizumab, que baja la inmunoglobulina E libre y desensibiliza al mastocito, funciona en muchos de ellos, y por que en otros hace falta un inmunosupresor.',
+      fisiopatologia: 'El mastocito se activa sin estímulo externo. En una parte importante de los pacientes hay un mecanismo AUTOINMUNITARIO: autoanticuerpos que activan al mastocito directamente (contra el receptor de la inmunoglobulina E) o autoanticuerpos de tipo inmunoglobulina E dirigidos contra autoantigenos. Esa doble vía explica por qué el omalizumab, que baja la inmunoglobulina E libre y desensibiliza al mastocito, funciona en muchos de ellos, y por qué en otros hace falta un inmunosupresor.',
       epidemiologia: 'Mucho menos frecuente que la aguda, pero mucho más incapacitante: dura años, altera el sueño y el rendimiento, y tiene un impacto en la calidad de vida comparable al de una cardiopatía isquémica. Predomina en mujeres de edad media.',
       factores_riesgo: ['Sexo femenino', 'Enfermedad tiroidea autoinmune', 'Otras enfermedades autoinmunes', 'Estrés psicológico, que la agrava aunque no la cause', 'Antiinflamatorios no esteroideos, que agravan hasta un tercio de los casos'],
       clinica: 'Brotes de habones casi diarios, con o sin angioedema, que empeoran por la tarde y por la noche y alteran el sueño. El paciente suele llegar convencido de que es alergia a algo y con una lista larga de alimentos retirados sin beneficio.',
@@ -170,7 +170,7 @@ export const content = {
       fisiopatologia: 'En la vasculitis urticarial el mecanismo no es la degranulación del mastocito sino el depósito de inmunocomplejos en la pared vascular, con vasculitis leucocitoclástica: por eso la lesión dura más, duele, y deja púrpura al resolverse. En los síndromes autoinflamatorios hay activación del inflamasoma con liberación de interleucina 1, lo que explica la fiebre y la elevación mantenida de reactantes. En el penfigoide preampolloso el prurito y las placas urticariformes preceden en semanas o meses a las ampollas.',
       epidemiologia: 'Todas son poco frecuentes comparadas con la urticaria común, y precisamente por eso se diagnostican tarde: el paciente lleva meses tratado como urticaria resistente.',
       factores_riesgo: ['Enfermedad autoinmune conocida, para la vasculitis urticarial', 'Edad avanzada y prurito persistente, para el penfigoide', 'Historia familiar y episodios desde la infancia, para los autoinflamatorios', 'Fiebre recurrente con artralgias'],
-      clinica: 'La pregunta que más rinde es sobre el HABÓN INDIVIDUAL, no sobre el brote: cuanto dura una lesión concreta, si pica o duele, y que deja al irse. Si dura más de 24 horas, duele y deja púrpura, hay que biopsiar. Si hay fiebre, artralgias y reactantes altos de forma mantenida, hay que pensar en autoinflamatorio. Si hay prurito intenso en un anciano con placas urticariformes persistentes, hay que pensar en penfigoide.',
+      clinica: 'La pregunta que más rinde es sobre el HABÓN INDIVIDUAL, no sobre el brote: cuánto dura una lesión concreta, si pica o duele, y que deja al irse. Si dura más de 24 horas, duele y deja púrpura, hay que biopsiar. Si hay fiebre, artralgias y reactantes altos de forma mantenida, hay que pensar en autoinflamatorio. Si hay prurito intenso en un anciano con placas urticariformes persistentes, hay que pensar en penfigoide.',
       criterios_dx: 'La biopsia decide en la vasculitis urticarial (vasculitis leucocitoclástica) y en el penfigoide (inmunofluorescencia directa con depósito lineal en la unión dermoepidérmica). En los autoinflamatorios, el estudio genético.',
       laboratorio: 'Reactantes de fase aguda, complemento (un C3 y C4 bajos apuntan a vasculitis urticarial hipocomplementémica), anticuerpos antinucleares e inmunofluorescencia si se sospecha penfigoide.',
       imagen: 'Según la enfermedad de base que se sospeche.',
@@ -185,7 +185,7 @@ export const content = {
       seguimiento_hospitalario: 'Según la enfermedad de base.',
       seguimiento_ambulatorio: 'Derivación al especialista que corresponda una vez identificada la entidad.',
       pronostico: 'Depende por completo de la enfermedad de base. Lo que empeora el pronóstico de todas ellas es el retraso diagnóstico bajo la etiqueta de urticaria resistente.',
-      algoritmo: ['Preguntar cuanto dura UNA lesión concreta', '¿Pica o duele? ¿Deja marca al irse?', 'Buscar fiebre, artralgias y reactantes mantenidos', 'Biopsiar ante cualquier bandera roja', 'Añadir inmunofluorescencia si se sospecha penfigoide', 'No seguir escalando antihistamínicos a ciegas']
+      algoritmo: ['Preguntar cuánto dura UNA lesión concreta', '¿Pica o duele? ¿Deja marca al irse?', 'Buscar fiebre, artralgias y reactantes mantenidos', 'Biopsiar ante cualquier bandera roja', 'Añadir inmunofluorescencia si se sospecha penfigoide', 'No seguir escalando antihistamínicos a ciegas']
     },
     {
       nombre: 'Tratamiento escalonado y control',
@@ -351,7 +351,7 @@ export const figuras = {
     html: `
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Escalón</th><th>Que se hace</th><th>Cuando se sube</th></tr></thead>
+          <thead><tr><th>Escalón</th><th>Qué se hace</th><th>Cuándo se sube</th></tr></thead>
           <tbody>
             <tr><td class="figure-org">1</td><td>Antihistamínico de <strong>segunda generación</strong> moderno a dosis estándar (bilastina, cetirizina, desloratadina, ebastina, fexofenadina, levocetirizina, loratadina, mizolastina o rupatadina)</td><td>Sin control en 2 a 4 semanas</td></tr>
             <tr><td class="figure-org">2</td><td>Subir la dosis del mismo antihistamínico <strong>hasta cuadruplicarla</strong>. Es preferible a mezclar moléculas distintas</td><td>Sin control en 2 a 4 semanas</td></tr>
@@ -363,7 +363,7 @@ export const figuras = {
       <div class="figure-grade-box">Tres cosas que la guía dice y que se incumplen a diario. <strong>Los de primera generación se desaconsejan</strong> como primera línea por sus efectos adversos (se han descrito sobredosis mortales); astemizol y terfenadina no deben usarse. <strong>No pasar de cuadruplicar</strong>: por encima de cuatro veces no se ha probado. Y <strong>con un antihistamínico, si no hay mejoría en una o dos semanas ya no la habrá</strong> a esa dosis: esperar más tiempo solo retrasa el escalón siguiente. La ciclosporina es fuera de ficha técnica y se reserva por su perfil de seguridad.</div>`
   },
   'estudio-urticaria': {
-    titulo: 'Que pedir y que no pedir',
+    titulo: 'Qué pedir y qué no pedir',
     fuente: 'Guia internacional de urticaria (Zuberbier T, et al. Allergy 2026;81(8):2582-2632).',
     html: `
       <div class="table-wrap">

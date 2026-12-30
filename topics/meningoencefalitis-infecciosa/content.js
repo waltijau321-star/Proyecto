@@ -67,7 +67,7 @@ const relojHtml = `
 const lcrHtml = `
 <div style="max-width:660px;margin:0 auto;font-size:9.5px;color:var(--ink);">
   <div style="text-align:center;border:1px solid #7a3f2e;border-radius:8px;padding:5px 9px;background:#7a3f2e12;margin-bottom:6px;">
-    <strong style="color:#7a3f2e;">Tres números ordenan casi todo el líquido:</strong> <span style="color:var(--ink-dim);">que célula predomina, cuanto vale el COCIENTE de glucosa entre líquido y plasma, y cuanta proteína hay.</span>
+    <strong style="color:#7a3f2e;">Tres números ordenan casi todo el líquido:</strong> <span style="color:var(--ink-dim);">qué célula predomina, cuánto vale el COCIENTE de glucosa entre líquido y plasma, y cuánta proteína hay.</span>
   </div>
   <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:6px;">
     <div style="display:grid;grid-template-columns:88px 1fr;gap:6px;align-items:stretch;">
@@ -100,11 +100,11 @@ const encefalitisHtml = `
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
     <div style="border:1.5px solid #6b4a8c;border-radius:8px;padding:6px 8px;background:#6b4a8c08;">
-      <div style="font-weight:700;color:#6b4a8c;text-align:center;margin-bottom:4px;">CUANDO PENSAR EN HERPES</div>
+      <div style="font-weight:700;color:#6b4a8c;text-align:center;margin-bottom:4px;">CUÁNDO PENSAR EN HERPES</div>
       <div style="color:var(--ink-dim);line-height:1.6;">Fiebre con <strong style="color:var(--ink);">cambio de conducta</strong>, alteración del lenguaje, fallo de memoria reciente, alucinaciones olfativas o crisis focales. Es la encefalitis esporádica grave más frecuente y no tiene estacionalidad ni requiere viaje ni contacto.</div>
     </div>
     <div style="border:1.5px solid #8c3a34;border-radius:8px;padding:6px 8px;background:#8c3a3408;">
-      <div style="font-weight:700;color:#8c3a34;text-align:center;margin-bottom:4px;">QUE HACER, Y CUANDO</div>
+      <div style="font-weight:700;color:#8c3a34;text-align:center;margin-bottom:4px;">QUÉ HACER, Y CUÁNDO</div>
       <div style="color:var(--ink-dim);line-height:1.6;"><strong style="color:var(--ink);">ACICLOVIR INTRAVENOSO YA</strong>, ante la sospecha y sin esperar a la reacción en cadena de la polimerasa. El pronóstico depende del tiempo hasta la primera dosis. Hidratar bien, porque el fármaco puede cristalizar en el riñón.</div>
     </div>
   </div>
@@ -117,7 +117,7 @@ const encefalitisHtml = `
       <strong style="color:var(--ink);">La imagen que orienta.</strong> La <strong>RESONANCIA</strong> es mucho más sensible que la tomografía y muestra afectación de los lóbulos <strong>TEMPORALES</strong> mediales, la insula y el sistema límbico, con frecuencia asimétrica. Una tomografía normal en las primeras horas no descarta nada.
     </div>
     <div style="border:1px solid #3f6b52;border-radius:8px;padding:5px 8px;color:var(--ink-dim);">
-      <strong style="color:#3f6b52;">Y el electroencefalograma.</strong> Casi siempre anormal, con enlentecimiento focal temporal y a veces descargas periódicas lateralizadas. Sirve además para detectar <strong>CRISIS NO CONVULSIVAS</strong>, que explican por que un paciente no despierta y que se pasan por alto si no se busca.
+      <strong style="color:#3f6b52;">Y el electroencefalograma.</strong> Casi siempre anormal, con enlentecimiento focal temporal y a veces descargas periódicas lateralizadas. Sirve además para detectar <strong>CRISIS NO CONVULSIVAS</strong>, que explican por qué un paciente no despierta y que se pasan por alto si no se busca.
     </div>
   </div>
 </div>`;
@@ -134,7 +134,7 @@ ${figBlock('Figura 2', 'Perfiles del líquido cefalorraquídeo y la punción tra
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Tercero: la encefalitis.</strong></p>
 <p style="margin:0 0 12px;">Lo que separa la meningitis de la encefalitis es la <strong>función cerebral</strong>: conducta, lenguaje, memoria o crisis. Ante esa sospecha se inicia <strong>aciclovir</strong> sin esperar a la prueba molecular, y hay una trampa concreta que conviene tener presente: una reacción en cadena de la polimerasa negativa en las primeras 72 horas no descarta el herpes.</p>
-${figBlock('Figura 3', 'Encefalitis: cuando pensar en herpes y por que no se espera', encefalitisHtml)}
+${figBlock('Figura 3', 'Encefalitis: cuándo pensar en herpes y por qué no se espera', encefalitisHtml)}
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Lo que no hay que hacer.</strong></p>
 <p style="margin:0 0 12px;">No retrasar el antibiótico para hacer la tomografía o la punción. No exigir la triada completa para sospechar el diagnóstico. No dar la dexametasona después del antibiótico, porque fuera de esa ventana no aporta. No olvidar la ampicilina en el mayor de 50 años, en la embarazada y en el inmunodeprimido, porque las cefalosporinas <strong>no cubren Listeria</strong>. No interpretar como vírica una meningitis linfocitaria con glucosa baja. No dejar de medir la <strong>presión de apertura</strong>, que es gratis y en la criptocócica dicta el tratamiento. No suspender el aciclovir por una prueba molecular precoz negativa si la sospecha sigue alta. No confundir un absceso con un tumor sin mirar la difusión en la resonancia. Y no olvidar el <strong>aislamiento por gotas</strong> ni la profilaxis de los contactos cuando el germen es el meningococo.</p>`;
@@ -170,7 +170,7 @@ export const content = {
       tituloA: 'Síndrome meníngeo',
       tituloB: 'Síndrome encefalítico',
       compensada: 'Cefalea intensa y de instauración rápida, fiebre, rigidez de nuca, fotofobia, náuseas y vómitos. El paciente está molesto y postrado pero, si es una meningitis pura, la función cerebral está conservada: contesta, se orienta y razona. Los signos de Kernig y Brudzinski son POCO sensibles y su ausencia no descarta nada. Hay que buscar de forma activa el EXANTEMA PETEQUIAL o purpúrico del meningococo, porque obliga a aislar por gotas y a dar profilaxis a los contactos, y buscar también un foco parameningeo: otitis, sinusitis o mastoiditis. En el anciano y en el inmunodeprimido el cuadro puede reducirse a confusión y febrícula, sin rigidez ni fiebre alta.',
-      descompensada: 'Aquí lo que falla es el CONTENIDO de la conciencia y no solo el nivel: cambio de conducta o de personalidad, alteración del lenguaje, fallo de la memoria reciente, alucinaciones (a veces olfativas), agitación o psicosis, y CRISIS, con frecuencia focales. Puede haber focalidad neurológica y movimientos anormales. Ese perfil define la ENCEFALITIS y cambia el plan: obliga a añadir aciclovir de inmediato, a pedir resonancia y a solicitar un electroencefalograma que además descarte crisis no convulsivas, que explican por que un paciente no despierta y se pasan por alto si no se buscan.'
+      descompensada: 'Aquí lo que falla es el CONTENIDO de la conciencia y no solo el nivel: cambio de conducta o de personalidad, alteración del lenguaje, fallo de la memoria reciente, alucinaciones (a veces olfativas), agitación o psicosis, y CRISIS, con frecuencia focales. Puede haber focalidad neurológica y movimientos anormales. Ese perfil define la ENCEFALITIS y cambia el plan: obliga a añadir aciclovir de inmediato, a pedir resonancia y a solicitar un electroencefalograma que además descarte crisis no convulsivas, que explican por qué un paciente no despierta y se pasan por alto si no se buscan.'
     },
     laboratorio: [
       { prueba: 'Hemocultivos antes del antibiótico', utilidad: 'Se extraen en el primer minuto y no retrasan nada. Identifican el germen en una proporción importante de las meningitis bacterianas, incluso cuando la punción lumbar se difiere o el líquido ya está esterilizado por una dosis de antibiótico.' },
@@ -269,7 +269,7 @@ export const content = {
       criterios_dx: 'Perfil encefalítico compatible más reacción en cadena de la polimerasa positiva para virus herpes en líquido. La definición de caso del International Encephalitis Consortium exige alteración del estado mental de al menos 24 horas sin otra causa. Ver la Figura 3 de Definición.',
       laboratorio: 'PRUEBA MOLECULAR PARA VIRUS HERPES en líquido, con la advertencia de que puede ser NEGATIVA en las primeras 72 horas: si la sospecha es alta se mantiene el aciclovir y se REPITE la punción a los pocos días. Líquido con pleocitosis linfocitaria, proteínas elevadas, glucosa normal y a veces hematíes sin punción traumática. Función renal seriada durante el tratamiento.',
       imagen: 'RESONANCIA, mucho más sensible que la tomografía: afectación de los lóbulos TEMPORALES mediales, insula y sistema límbico, con frecuencia asimétrica. Una tomografía normal en las primeras horas no descarta absolutamente nada y no debe tranquilizar.',
-      complementarios: 'ELECTROENCEFALOGRAMA, casi siempre anormal, con enlentecimiento focal temporal y a veces descargas periódicas lateralizadas. Sirve además para detectar CRISIS NO CONVULSIVAS, que explican por que un paciente no despierta y se pasan por alto si no se buscan.',
+      complementarios: 'ELECTROENCEFALOGRAMA, casi siempre anormal, con enlentecimiento focal temporal y a veces descargas periódicas lateralizadas. Sirve además para detectar CRISIS NO CONVULSIVAS, que explican por qué un paciente no despierta y se pasan por alto si no se buscan.',
       dx_diferencial: 'Encefalitis AUTOINMUNE, sobre todo por anticuerpos frente al receptor de NMDA, que puede aparecer incluso DESPUÉS de una encefalitis herpética; otras encefalitis víricas; meningoencefalitis bacteriana o tuberculosa; absceso; ictus del territorio de la cerebral media; estado epiléptico no convulsivo; encefalopatía metabólica o tóxica; y cuadros psiquiátricos primarios.',
       tx_medico: 'Manejo de las crisis, prevención de la aspiración, control de la natremia y de la temperatura, e HIDRATACIÓN generosa durante el aciclovir para prevenir la cristalización renal. Rehabilitación cognitiva precoz, porque las secuelas de memoria son la regla y no la excepción.',
       tx_farmacologico: 'ACICLOVIR INTRAVENOSO ANTE LA SOSPECHA, sin esperar a la prueba molecular ni a la resonancia. Se mantiene el tiempo indicado y no se suspende por una única prueba precoz negativa si la sospecha sigue alta. Antiepilépticos si hay crisis. Antibiótico asociado mientras no se descarte una causa bacteriana.',

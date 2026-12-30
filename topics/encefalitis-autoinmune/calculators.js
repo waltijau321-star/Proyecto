@@ -147,7 +147,7 @@ export const calculators = [
 
   {
     key: 'cribado-tumoral-autoinmune', title: 'Cribado tumoral según el anticuerpo', accent: '#8c3a34',
-    subtitle: 'Que buscar, con que prueba y cada cuanto repetirlo',
+    subtitle: 'Qué buscar, con qué prueba y cada cuánto repetirlo',
     incompleteMsg: 'Elige el anticuerpo identificado o sospechado, y el sexo y la edad del paciente.',
     fields: [
       { name: 'anticuerpo', id: 'ea-ct-a', type: 'select', label: 'Anticuerpo identificado o sospechado', options: [

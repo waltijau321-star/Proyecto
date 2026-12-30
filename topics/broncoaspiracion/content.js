@@ -107,7 +107,7 @@ export const content = {
       complementarios: 'Valoración de la deglución.',
       dx_diferencial: 'Neumonía comunitaria sin aspiración (aunque se solapan: los ancianos sanos con neumonía tienen más aspiración silente que los controles), neumonitis química, neoplasia con obstrucción.',
       tx_medico: 'Tratar la neumonía y la causa: valorar la deglución, adaptar la dieta y cuidar la higiene oral.',
-      tx_farmacologico: 'El antibiótico está INEQUÍVOCAMENTE indicado, elegido según donde se produjo la aspiración y el estado del paciente. Suele hacer falta actividad frente a gramnegativos (cefalosporinas de tercera generación, fluoroquinolonas, piperacilina). La penicilina y la clindamicina, consideradas clásicamente el estándar, son insuficientes para la mayoría. La guía ATS/IDSA de 2019 recomienda no añadir de rutina cobertura anaerobia en la sospecha de neumonía por aspiración salvo que se sospeche absceso o empiema.',
+      tx_farmacologico: 'El antibiótico está INEQUÍVOCAMENTE indicado, elegido según dónde se produjo la aspiración y el estado del paciente. Suele hacer falta actividad frente a gramnegativos (cefalosporinas de tercera generación, fluoroquinolonas, piperacilina). La penicilina y la clindamicina, consideradas clásicamente el estándar, son insuficientes para la mayoría. La guía ATS/IDSA de 2019 recomienda no añadir de rutina cobertura anaerobia en la sospecha de neumonía por aspiración salvo que se sospeche absceso o empiema.',
       tx_intervencionista: 'Drenaje si hay empiema o absceso que no responde.',
       criterios_uci: 'Los de cualquier neumonía grave.',
       criterios_tips: 'No aplica.',

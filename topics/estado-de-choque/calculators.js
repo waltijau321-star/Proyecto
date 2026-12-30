@@ -72,7 +72,7 @@ export const calculators = [
     format: r => {
       let s = `<strong>El patrón apunta a un choque ${r.nombre}.</strong> `;
       if (r.top === 'hipovolemico') s += 'Falta volumen: hay que localizar la pérdida (externa, tórax, abdomen, pelvis, retroperitoneo o huesos largos) y reponer, con paso precoz a hemoderivados si es hemorrágica.';
-      else if (r.top === 'distributivo') s += 'Se ha perdido el tono vascular. Hay que identificar cual de los tres: séptico (foco, fiebre), anafiláctico (minutos, exantema, angioedema) o neurogénico (bradicardia, piel seca, lesión medular alta).';
+      else if (r.top === 'distributivo') s += 'Se ha perdido el tono vascular. Hay que identificar cuál de los tres: séptico (foco, fiebre), anafiláctico (minutos, exantema, angioedema) o neurogénico (bradicardia, piel seca, lesión medular alta).';
       else if (r.top === 'cardiogenico') s += 'Falla la bomba. Toca electrocardiograma y ECOCARDIOGRAMA urgentes, volumen con mucha cautela, noradrenalina y, si la causa es isquémica, REVASCULARIZACIÓN urgente, que es lo que más modifica el pronóstico.';
       else s += 'Hay un obstáculo mecánico. Es el perfil menos frecuente, el que más se pasa por alto y el que mejor responde: neumotórax a tensión, taponamiento o embolia pulmonar masiva.';
 
@@ -93,7 +93,7 @@ export const calculators = [
 
   {
     key: 'respuesta-volumen', title: 'Va a responder a un bolo de volumen?', accent: '#3f6b52',
-    subtitle: 'Que pruebas predicen la respuesta y cuales no, más el índice de choque',
+    subtitle: 'Qué pruebas predicen la respuesta y cuáles no, más el índice de choque',
     incompleteMsg: 'Introduce la frecuencia cardiaca y la tensión sistólica, y elige la prueba dinámica realizada.',
     fields: [
       { name: 'fc', id: 'ch-rv-fc', type: 'number', step: '1', label: 'Frecuencia cardiaca (por minuto)', placeholder: 'ej. 118', row: 'r1' },
@@ -158,7 +158,7 @@ export const calculators = [
 
   {
     key: 'hemorragia-atls', title: 'Grado de hemorragia', accent: '#7a3f2e',
-    subtitle: 'Los cuatro grados del manual de trauma, y por que la tensión engaña',
+    subtitle: 'Los cuatro grados del manual de trauma, y por qué la tensión engaña',
     incompleteMsg: 'Introduce frecuencia cardiaca, tensión sistólica y diastólica, frecuencia respiratoria y Glasgow, y elige la diuresis.',
     fields: [
       { name: 'fc', id: 'ch-hg-fc', type: 'number', step: '1', label: 'Frecuencia cardiaca (por minuto)', placeholder: 'ej. 122', row: 'r1' },

@@ -69,7 +69,7 @@ const estudioHtml = `
     </div>
   </div>
   <div style="border:1.5px solid #8c3a34;border-radius:8px;padding:6px 9px;background:#8c3a3408;margin-bottom:6px;">
-    <div style="font-weight:700;color:#8c3a34;margin-bottom:3px;">CUANDO NO SE PUEDE USAR LA POLIGRAFÍA DOMICILIARIA</div>
+    <div style="font-weight:700;color:#8c3a34;margin-bottom:3px;">CUÁNDO NO SE PUEDE USAR LA POLIGRAFÍA DOMICILIARIA</div>
     <div style="color:var(--ink-dim);line-height:1.6;">Enfermedad <strong>cardiorrespiratoria significativa</strong> (insuficiencia cardiaca, EPOC grave), sospecha de <strong>HIPOVENTILACIÓN</strong>, debilidad <strong>neuromuscular</strong>, uso crónico de <strong>opioides</strong>, antecedente de ictus, insomnio grave, y sospecha de otro trastorno del sueño (narcolepsia, movimientos periódicos de las piernas, parasomnias). En todos ellos el estudio simplificado puede dar un resultado falsamente tranquilizador.</div>
   </div>
   <div style="padding:5px 9px;border:1px solid #8a6a1f;border-radius:8px;background:#8a6a1f10;color:var(--ink-dim);">
@@ -229,7 +229,7 @@ export const content = {
       laboratorio: 'Bicarbonato sérico como cribado de hipoventilación. Hormona tiroestimulante ante sospecha de hipotiroidismo. Hemograma, hemoglobina glucosilada y perfil lipídico dentro de la valoración global.',
       imagen: 'Exploración de la vía aérea superior con Mallampati, perímetro cervical y valoración nasal. Ecocardiograma si hay apnea central, sospecha de insuficiencia cardiaca o de hipertensión pulmonar.',
       complementarios: 'POLIGRAFÍA RESPIRATORIA domiciliaria en el paciente sin comorbilidad con alta probabilidad de apnea moderada o grave. POLISOMNOGRAFÍA si hay enfermedad cardiorrespiratoria, sospecha de hipoventilación, debilidad neuromuscular, opioides crónicos, ictus previo, insomnio grave o sospecha de otro trastorno del sueño, y siempre que la poligrafía sea negativa o no concluyente en un paciente sospechoso.',
-      dx_diferencial: 'Sueño insuficiente por hábitos, que es la causa más frecuente de somnolencia y se resuelve preguntando cuantas horas duerme; insomnio; narcolepsia; síndrome de piernas inquietas y movimientos periódicos; depresión; hipotiroidismo; efecto de fármacos sedantes; trastorno del ritmo circadiano por turnos; y síndrome de hipoventilación-obesidad.',
+      dx_diferencial: 'Sueño insuficiente por hábitos, que es la causa más frecuente de somnolencia y se resuelve preguntando cuántas horas duerme; insomnio; narcolepsia; síndrome de piernas inquietas y movimientos periódicos; depresión; hipotiroidismo; efecto de fármacos sedantes; trastorno del ritmo circadiano por turnos; y síndrome de hipoventilación-obesidad.',
       tx_medico: 'Pérdida de peso, que reduce el índice de forma proporcional. Evitar alcohol y sedantes por la noche. Terapia posicional si los eventos son claramente supinos. Tratar la obstrucción nasal. Higiene de sueño y horario regular. Consejo explícito sobre la conducción.',
       tx_farmacologico: 'No hay tratamiento farmacológico que sustituya a la presión positiva. Los fármacos para la obesidad, incluida la tirzepatida, han demostrado reducir el índice de apnea-hipopnea en pacientes con obesidad y se están incorporando como tratamiento coadyuvante. Evitar benzodiacepinas y opioides.',
       tx_intervencionista: 'Se detalla en la ficha de tratamiento: presión positiva continua, dispositivo de avance mandibular, cirugía en casos seleccionados y estimulación del nervio hipogloso.',

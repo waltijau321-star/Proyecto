@@ -48,7 +48,7 @@ export const calculators = [
   },
 
   {
-    key: 'cese-ahogamiento', title: 'Cuando cesar el rescate', accent: '#7a4363',
+    key: 'cese-ahogamiento', title: 'Cuándo cesar el rescate', accent: '#7a4363',
     subtitle: 'Sumersión, temperatura del agua y duración de la RCP',
     incompleteMsg: 'Introduce al menos el tiempo de sumersión o la duración de la RCP.',
     fields: [
@@ -92,7 +92,7 @@ export const calculators = [
     subtitle: 'Liberar en el lugar, observar o ingresar',
     incompleteMsg: 'Elige el ámbito.',
     fields: [
-      { name: 'ambito', id: 'aho-a1', type: 'select', label: 'Donde se decide', options: [
+      { name: 'ambito', id: 'aho-a1', type: 'select', label: 'Dónde se decide', options: [
         { value: '', label: 'Elegir...' },
         { value: 'lugar', label: 'En el lugar del rescate' },
         { value: 'urgencias', label: 'En urgencias' }
@@ -124,7 +124,7 @@ export const calculators = [
       } else {
         s = `<strong>Completar la observación de 4 a 6 horas</strong> antes del alta (llevas ${r.h}).`;
       }
-      s += '<br><span style="opacity:.75;">En series pediátricas, todo deterioro apareció en las primeras 4 a 4.5 horas, con un caso a las 7. La radiografía inicial no predice quien empeorara.</span>';
+      s += '<br><span style="opacity:.75;">En series pediátricas, todo deterioro apareció en las primeras 4 a 4.5 horas, con un caso a las 7. La radiografía inicial no predice quién empeorara.</span>';
       return s;
     },
     fragment: r => (r.alarma.length ? (r.ambito === 'lugar' ? 'evacuar' : 'ingresar') : (r.ambito === 'lugar' ? 'liberar u observar en el lugar' : (r.h >= 4 ? 'alta razonable' : 'completar 4 a 6 h de observación')))

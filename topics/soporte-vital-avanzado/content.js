@@ -29,7 +29,7 @@ export const content = {
       tituloA: 'La parada confirmada',
       tituloB: 'La inestabilidad que la precede',
       compensada: 'Paciente que NO RESPONDE, sin respiración o con respiración agónica (boqueadas), y sin pulso central palpable en un máximo de 10 segundos. Esos tres datos bastan para iniciar compresiones: no hay que perder tiempo buscando más. En el paciente monitorizado, el ritmo confirma y clasifica de inmediato. Y hay una precisión de terminología que la guía de 2025 introduce y que conviene usar bien: se habla de RECUPERACIÓN DE LA CIRCULACIÓN cuando esta se consigue por medios mecánicos, como una oxigenación por membrana extracorpórea, y de RECUPERACIÓN DE LA CIRCULACIÓN ESPONTÁNEA cuando se debe a la propia función cardiaca.',
-      descompensada: 'Antes de la parada casi siempre hay inestabilidad, y la guía de 2025 pide reconocerla por la MALA PERFUSIÓN DE ÓRGANO más que por un número: alteración del estado mental, piel fría y moteada con relleno capilar lento, oliguria, dolor torácico isquémico, disnea con signos de congestión e hipotensión. Una arritmia puede ser a la vez la CAUSA de esa inestabilidad y su MANIFESTACIÓN, y distinguir cual de las dos cosas es determina todo lo que viene después: si la arritmia es la causa, se trata la arritmia; si es la consecuencia de una sepsis, una hipoxemia o una hemorragia, tratar solo la arritmia no resuelve nada.'
+      descompensada: 'Antes de la parada casi siempre hay inestabilidad, y la guía de 2025 pide reconocerla por la MALA PERFUSIÓN DE ÓRGANO más que por un número: alteración del estado mental, piel fría y moteada con relleno capilar lento, oliguria, dolor torácico isquémico, disnea con signos de congestión e hipotensión. Una arritmia puede ser a la vez la CAUSA de esa inestabilidad y su MANIFESTACIÓN, y distinguir cuál de las dos cosas es determina todo lo que viene después: si la arritmia es la causa, se trata la arritmia; si es la consecuencia de una sepsis, una hipoxemia o una hemorragia, tratar solo la arritmia no resuelve nada.'
     },
     laboratorio: [
       { prueba: 'Gasometría y potasio', utilidad: 'Busca dos causas reversibles frecuentes y corregibles en minutos: la hipoxemia y las alteraciones del potasio, tanto la hiperpotasemia como la hipopotasemia. Se piden en cuanto haya un acceso, sin interrumpir las compresiones.' },
@@ -60,7 +60,7 @@ export const content = {
     compensada_descompensada: `La primera clasificación es la que ordena el algoritmo: <strong>ritmo desfibrilable</strong> (fibrilación ventricular y taquicardia ventricular sin pulso) frente a <strong>no desfibrilable</strong> (asistolia y actividad eléctrica sin pulso). La segunda es la que la guía de 2025 pone por delante de todo: <strong>estable o inestable</strong>, juzgado por la perfusión de órgano y no por una cifra. Y hay una excepción que conviene tener grabada: la <strong>taquicardia ventricular polimorfa es SIEMPRE inestable</strong> y se desfibrila de inmediato, porque el retraso en la descarga empeora el resultado.`,
     escalas: [
       { nombre: 'Ritmo desfibrilable o no (calculadora disponible)', componentes: 'Fibrilación ventricular, taquicardia ventricular sin pulso, asistolia y actividad eléctrica sin pulso.', formula: 'Clasificación binaria a partir del monitor.', interpretacion: 'Es la pregunta que bifurca todo el algoritmo. En el desfibrilable la prioridad absoluta es la DESCARGA; en el no desfibrilable, las compresiones de calidad, la adrenalina precoz y la búsqueda de la causa.' },
-      { nombre: 'Estabilidad clínica', componentes: 'Estado mental, perfusión cutánea y relleno capilar, diuresis, dolor torácico isquémico, disnea con congestión e hipotensión.', formula: 'Valoración global de la perfusión de órgano.', interpretacion: 'La guía de 2025 le dedica más espacio que ediciones previas: lo que define la inestabilidad no es un número de tensión sino como se manifiesta la mala perfusión. Y recuerda que la arritmia puede ser causa o consecuencia de esa inestabilidad.' },
+      { nombre: 'Estabilidad clínica', componentes: 'Estado mental, perfusión cutánea y relleno capilar, diuresis, dolor torácico isquémico, disnea con congestión e hipotensión.', formula: 'Valoración global de la perfusión de órgano.', interpretacion: 'La guía de 2025 le dedica más espacio que ediciones previas: lo que define la inestabilidad no es un número de tensión sino cómo se manifiesta la mala perfusión. Y recuerda que la arritmia puede ser causa o consecuencia de esa inestabilidad.' },
       { nombre: 'Energía de la descarga (calculadora disponible)', componentes: 'Tipo de descarga (desfibrilación no sincronizada o cardioversión sincronizada), ritmo y tipo de onda.', formula: 'Selección de energía según el escenario.', interpretacion: 'La guía recomienda desfibriladores de onda bifásica o monofásica para las taquiarritmias que requieren descarga. Y el cambio de 2025 que conviene recordar: en la CARDIOVERSIÓN de fibrilación auricular y flutter, una primera descarga de 200 J o más es preferible a energías menores.' },
       { nombre: 'Momento de la adrenalina (calculadora disponible)', componentes: 'Ritmo inicial y tiempo transcurrido.', formula: 'Recomendación diferenciada por ritmo.', interpretacion: 'En ritmo NO desfibrilable es razonable administrarla CUANTO ANTES. En ritmo desfibrilable es razonable administrarla DESPUÉS de los intentos iniciales de desfibrilación. Es una distinción que se olvida y que tiene sentido: en el desfibrilable lo que salva es la descarga.' },
       { nombre: 'Reglas de terminación de la reanimación (calculadora disponible)', componentes: 'Ámbito y nivel de los intervinientes (soporte vital básico, avanzado o regla universal), presencia de testigos, reanimación por testigos, descargas administradas y recuperación de circulación.', formula: 'Reglas distintas según el nivel asistencial.', interpretacion: 'La edición de 2025 insiste en aplicar la regla que corresponde al ÁMBITO, y advierte de forma expresa que el dióxido de carbono espirado NO debe usarse de forma aislada para terminar la reanimación. Estas reglas no están validadas en trauma, sobredosis ni parada intrahospitalaria.' },
@@ -143,11 +143,11 @@ export const content = {
     {
       nombre: 'Fármacos y accesos: lo que cambio en 2025',
       color: '#5a4a8c',
-      definicion: 'Conjunto de recomendaciones sobre por donde y con que se trata la parada, donde la edición de 2025 introduce cambios que contradicen prácticas extendidas.',
-      fisiopatologia: 'La adrenalina act&uacute;a sobre los receptores alfa produciendo vasoconstricción, lo que aumenta la presión de perfusión coronaria y cerebral durante las compresiones. Ese es su mecanismo, y explica por que importa el momento: en el ritmo desfibrilable lo que reinicia el corazón es la descarga, de modo que la adrenalina no debe retrasarla; en el no desfibrilable no hay descarga que dar, y por eso se administra cuanto antes.',
+      definicion: 'Conjunto de recomendaciones sobre por dónde y con qué se trata la parada, donde la edición de 2025 introduce cambios que contradicen prácticas extendidas.',
+      fisiopatologia: 'La adrenalina act&uacute;a sobre los receptores alfa produciendo vasoconstricción, lo que aumenta la presión de perfusión coronaria y cerebral durante las compresiones. Ese es su mecanismo, y explica por qué importa el momento: en el ritmo desfibrilable lo que reinicia el corazón es la descarga, de modo que la adrenalina no debe retrasarla; en el no desfibrilable no hay descarga que dar, y por eso se administra cuanto antes.',
       epidemiologia: 'El acceso vascular es uno de los puntos donde más ha cambiado la práctica en los últimos años, con una tendencia creciente al intraóseo que la guía de 2025 matiza de forma explícita.',
       factores_riesgo: ['Acceso venoso difícil', 'Retraso en conseguir acceso', 'Interrupción de compresiones para colocar accesos o vía aérea', 'Uso de rutas de administración obsoletas'],
-      clinica: 'La decisión práctica en la cabecera es doble: por donde administro, y cuando doy la adrenalina.',
+      clinica: 'La decisión práctica en la cabecera es doble: por dónde administro, y cuándo doy la adrenalina.',
       criterios_dx: 'No aplica.',
       laboratorio: 'Los dirigidos a las causas reversibles.',
       imagen: 'No aplica.',
@@ -167,8 +167,8 @@ export const content = {
     {
       nombre: 'Vía aérea, monitorización y causas reversibles',
       color: '#3f6b52',
-      definicion: 'Conjunto de decisiones sobre como se ventila, que se monitoriza y como se busca lo que ha provocado la parada.',
-      fisiopatologia: 'Cada interrupción de las compresiones hace caer la presión de perfusión coronaria, que tarda varios segundos en recuperarse al reanudarlas. Ese hecho explica por que la guía condiciona tanto la vía aérea como la ecografía a que no interrumpan la reanimación: el beneficio potencial de ambas no compensa el coste de parar.',
+      definicion: 'Conjunto de decisiones sobre cómo se ventila, qué se monitoriza y cómo se busca lo que ha provocado la parada.',
+      fisiopatologia: 'Cada interrupción de las compresiones hace caer la presión de perfusión coronaria, que tarda varios segundos en recuperarse al reanudarlas. Ese hecho explica por qué la guía condiciona tanto la vía aérea como la ecografía a que no interrumpan la reanimación: el beneficio potencial de ambas no compensa el coste de parar.',
       epidemiologia: 'La intubación durante la parada tiene una tasa de éxito muy dependiente de la experiencia de quien la hace, y ese es el motivo de que la guía lo señale de forma expresa.',
       factores_riesgo: ['Escasa experiencia o falta de entrenamiento reciente en intubación', 'Intentos repetidos que interrumpen las compresiones', 'Ecografía realizada por personal sin experiencia', 'No repasar las causas reversibles de forma sistemática'],
       clinica: 'La vía aérea avanzada no es una prioridad inmediata: la guía indica que si su colocación va a interrumpir las compresiones, se DIFIERA hasta que el paciente no responda a la reanimación inicial y a la desfibrilación.',
@@ -189,7 +189,7 @@ export const content = {
       algoritmo: ['Ventilar con bolsa y mascarilla, sin hiperventilar', 'Diferir la vía aérea avanzada si va a interrumpir compresiones', 'Que intube quien tenga experiencia frecuente', 'Carbónico espirado continuo desde el principio', 'Repasar las causas reversibles de forma sistemática', 'Ecografía solo si es experta y no interrumpe', 'Tratar la causa encontrada']
     },
     {
-      nombre: 'Cuando parar: terminar la reanimación',
+      nombre: 'Cuándo parar: terminar la reanimación',
       color: '#7a4363',
       definicion: 'Decisión de finalizar los esfuerzos de reanimación, basada en reglas validadas que dependen del ámbito y del nivel asistencial de quien reanima.',
       fisiopatologia: 'No aplica. Es una decisión clínica y etica, apoyada en reglas de predicción.',
@@ -238,7 +238,7 @@ export const compCites = {
   'Ritmos no desfibrilables: la causa es el tratamiento': { tx_farmacologico: [1], criterios_dx: [1], laboratorio: [1] },
   'Fármacos y accesos: lo que cambio en 2025': { tx_medico: [1], tx_farmacologico: [1], tx_intervencionista: [1], laboratorio: [1] },
   'Vía aérea, monitorización y causas reversibles': { clinica: [1], complementarios: [1], tx_intervencionista: [1], laboratorio: [1], tx_farmacologico: [1] },
-  'Cuando parar: terminar la reanimación': { clinica: [1], epidemiologia: [1], complementarios: [1], criterios_dx: [1], laboratorio: [1] }
+  'Cuándo parar: terminar la reanimación': { clinica: [1], epidemiologia: [1], complementarios: [1], criterios_dx: [1], laboratorio: [1] }
 };
 
 export const estigmasTitulo = 'Lo que hay que comprobar en los primeros segundos';
@@ -266,10 +266,10 @@ export const compGroups = [
   { title: 'Antes', items: ['Reconocer la inestabilidad antes de la parada'] },
   { title: 'Durante, por ritmo', items: ['Ritmos desfibrilables: lo que salva es la descarga', 'Ritmos no desfibrilables: la causa es el tratamiento'] },
   { title: 'Cómo se hace', items: ['Fármacos y accesos: lo que cambio en 2025', 'Vía aérea, monitorización y causas reversibles'] },
-  { title: 'Cuándo parar', items: ['Cuando parar: terminar la reanimación'] }
+  { title: 'Cuándo parar', items: ['Cuándo parar: terminar la reanimación'] }
 ];
 
-export const complicacionesIntro = 'La primera ficha es la que más vidas salva y la que menos se estudia: reconocer la inestabilidad ANTES de la parada, que la edición de 2025 pone por delante del algoritmo. Las dos siguientes son las dos ramas del algoritmo, separadas por la única pregunta que importa al principio: si el ritmo se desfibrila o no. Las dos que vienen después son el como, y ahí están casi todos los cambios de 2025, varios de los cuales contradicen lo que mucha gente aprendió. Y la última es la decisión que nadie enseña a tomar: cuando parar.';
+export const complicacionesIntro = 'La primera ficha es la que más vidas salva y la que menos se estudia: reconocer la inestabilidad ANTES de la parada, que la edición de 2025 pone por delante del algoritmo. Las dos siguientes son las dos ramas del algoritmo, separadas por la única pregunta que importa al principio: si el ritmo se desfibrila o no. Las dos que vienen después son el como, y ahí están casi todos los cambios de 2025, varios de los cuales contradicen lo que mucha gente aprendió. Y la última es la decisión que nadie enseña a tomar: cuándo parar.';
 
 export const categories = [
   { id: 'definicion', label: 'Definición' },
@@ -351,7 +351,7 @@ export const figuras = {
     html: `
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Fármaco</th><th>Que dice la guía</th></tr></thead>
+          <thead><tr><th>Fármaco</th><th>Qué dice la guía</th></tr></thead>
           <tbody>
             <tr><td class="figure-org">Adrenalina</td><td><span class="figure-tag fail">Recomendada</span> 1 mg cada 3 a 5 min, con el momento ajustado al ritmo</td></tr>
             <tr><td class="figure-org">Amiodarona o lidocaína</td><td><span class="figure-tag dys">Pueden considerarse</span> en fibrilación ventricular o taquicardia sin pulso que no responde a la desfibrilación</td></tr>

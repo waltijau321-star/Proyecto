@@ -95,13 +95,13 @@ export const quiz = [
 
 export const flashcards = [
   { front: 'La línea entre deterioro cognitivo leve y demencia', back: 'La AUTONOMÍA en las actividades instrumentales, no la puntuación de ningún test.' },
-  { front: 'Por que hace falta un informante', back: 'El paciente con anosognosia minimiza y el que tiene depresión exagera.' },
-  { front: 'Que apunta a delirium y no a demencia', back: 'Inicio agudo, curso fluctuante y alteración de la ATENCIÓN.' },
+  { front: 'Por qué hace falta un informante', back: 'El paciente con anosognosia minimiza y el que tiene depresión exagera.' },
+  { front: 'Qué apunta a delirium y no a demencia', back: 'Inicio agudo, curso fluctuante y alteración de la ATENCIÓN.' },
   { front: 'Estudio mínimo a TODOS', back: 'Hemograma, bioquímica con calcio, TSH, VITAMINA B12 y neuroimagen estructural.' },
   { front: 'Déficit de B12 con hemograma normal', back: 'NO se descarta: puede dar deterioro sin anemia ni macrocitosis. Pedir metilmalónico.' },
-  { front: 'Que lesiones tratables busca la neuroimagen', back: 'Hematoma subdural crónico, hidrocefalia normotensiva y tumor.' },
+  { front: 'Qué lesiones tratables busca la neuroimagen', back: 'Hematoma subdural crónico, hidrocefalia normotensiva y tumor.' },
   { front: 'Síntoma inicial del Alzheimer', back: 'AMNESIA EPISÓDICA: olvida hechos recientes y la pista no le ayuda.' },
-  { front: 'Que significa que la pista ayude', back: 'El fallo está en la RECUPERACIÓN: perfil ejecutivo o subcortical, no Alzheimer.' },
+  { front: 'Qué significa que la pista ayude', back: 'El fallo está en la RECUPERACIÓN: perfil ejecutivo o subcortical, no Alzheimer.' },
   { front: 'Perfil de la demencia vascular', back: 'Escalonado, EJECUTIVO, con marcha alterada y esfínteres afectados pronto.' },
   { front: 'Umbrales de la escala de Hachinski', back: '7 o más vascular; 4 o menos degenerativo; 5 a 6 no discrimina (mixta).' },
   { front: 'Los cuatro rasgos centrales de los cuerpos de Lewy', back: 'Fluctuación, alucinaciones visuales, trastorno del sueño REM y parkinsonismo.' },
@@ -114,7 +114,7 @@ export const flashcards = [
   { front: 'Anticolinesterásicos en la frontotemporal', back: 'NO indicados: pueden empeorar la conducta. Valorar inhibidores de la recaptación de serotonina.' },
   { front: 'Gen que une frontotemporal y ELA', back: 'C9orf72. Explorar signos de motoneurona en toda degeneración frontotemporal.' },
   { front: 'Demencia rápidamente progresiva', back: 'Progresión en semanas o pocos meses: URGENCIA diagnóstica, estudio en paralelo.' },
-  { front: 'Que se descarta primero en la rápidamente progresiva', back: 'Lo TRATABLE: autoinmune, infeccioso, neoplásico, vascular y tóxico-metabólico.' },
+  { front: 'Qué se descarta primero en la rápidamente progresiva', back: 'Lo TRATABLE: autoinmune, infeccioso, neoplásico, vascular y tóxico-metabólico.' },
   { front: 'Resonancia en la enfermedad priónica', back: 'DIFUSIÓN: hiperintensidad cortical en cinta y en ganglios basales. Pedirla explícita.' },
   { front: 'Prueba de referencia en líquido para priones', back: 'RT-QuIC. La 14-3-3 es inespecífica y sube en cualquier daño neuronal rápido.' },
   { front: 'Precaución en la enfermedad priónica', back: 'Protocolo especial del INSTRUMENTAL quirúrgico. El contacto habitual no requiere aislamiento.' },
@@ -124,7 +124,7 @@ export const flashcards = [
   { front: 'Depresión frente a demencia', back: 'Deprimido: se queja mucho y responde "no se". Demencia: se queja poco y confabula.' },
   { front: 'Ajuste del MoCA', back: 'Se suma 1 punto si tiene 12 años o menos de escolaridad. Normal: 26 o más.' },
   { front: 'Cribado normal con nivel educativo alto', back: 'NO descarta: el Mini-Mental tiene efecto techo. Valoración neuropsicológica formal.' },
-  { front: 'Cuando pedir biomarcadores de amiloide y tau', back: 'Duda diagnóstica, inicio precoz, presentación atípica o antes de un antiamiloide.' },
+  { front: 'Cuándo pedir biomarcadores de amiloide y tau', back: 'Duda diagnóstica, inicio precoz, presentación atípica o antes de un antiamiloide.' },
   { front: 'El factor vascular con más impacto', back: 'La HIPERTENSIÓN en la edad media de la vida.' }
 ];
 

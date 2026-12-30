@@ -46,8 +46,8 @@ export const content = {
     no_invasivos: [
       { metodo: 'Criterios de Tokio de colecistitis (calculadora disponible)', interpretacion: 'Diagnóstico de sospecha y definitivo, y grado de gravedad según la guía de 2018.', cutoff: 'Sospecha: un signo local más uno sistémico. Definitivo: además, imagen característica' },
       { metodo: 'Criterios de Tokio de colangitis (calculadora disponible)', interpretacion: 'Diagnóstico de sospecha y definitivo, y grado de gravedad.', cutoff: 'Definitivo: inflamación sistémica, colestasis e imagen' },
-      { metodo: 'Que imagen pedir (calculadora disponible)', interpretacion: 'Aplica el orden que recoge la revisión de 2024 según embarazo, sospecha biliar y peritonitis franca.', cutoff: 'Adulto no gestante: tomografía con contraste intravenoso' },
-      { metodo: 'Cuando llamar al cirujano (calculadora disponible)', interpretacion: 'Recoge los datos que, según la revisión, obligan a no demorar la consulta quirúrgica.', cutoff: 'La consulta precoz reduce complicaciones y muertes' },
+      { metodo: 'Qué imagen pedir (calculadora disponible)', interpretacion: 'Aplica el orden que recoge la revisión de 2024 según embarazo, sospecha biliar y peritonitis franca.', cutoff: 'Adulto no gestante: tomografía con contraste intravenoso' },
+      { metodo: 'Cuándo llamar al cirujano (calculadora disponible)', interpretacion: 'Recoge los datos que, según la revisión, obligan a no demorar la consulta quirúrgica.', cutoff: 'La consulta precoz reduce complicaciones y muertes' },
       { metodo: 'Signo de Murphy', interpretacion: 'Signo local de inflamación en los criterios de Tokio. En el estudio de validación tuvo una sensibilidad del 20.5% y una especificidad del 87.5%: su ausencia no descarta la colecistitis.', cutoff: 'Específico pero poco sensible' },
       { metodo: 'Triada de Charcot', interpretacion: 'Fiebre, ictericia y dolor. Muy específica de colangitis, pero en series multicéntricas recientes solo la presentaba el 21% al 26% de los pacientes.', cutoff: 'Su ausencia no descarta la colangitis' }
     ],
@@ -64,8 +64,8 @@ export const content = {
     escalas: [
       { nombre: 'Criterios de Tokio de colecistitis (calculadora disponible)', componentes: 'A: signos locales (Murphy; masa, dolor o defensa en hipocondrio derecho). B: signos sistémicos (fiebre, proteína C reactiva o leucocitos elevados). C: imagen característica.', formula: 'Sospecha: un A más un B. Definitivo: un A, un B y C.', interpretacion: 'Grado III si hay disfunción de algún órgano; grado II si hay leucocitos por encima de 18.000, masa dolorosa palpable, más de 72 horas de evolución o inflamación local marcada (gangrena, absceso, peritonitis biliar, enfisematosa); grado I en el resto.' },
       { nombre: 'Criterios de Tokio de colangitis (calculadora disponible)', componentes: 'A: inflamación sistémica (fiebre o escalofríos, analítica inflamatoria). B: colestasis (ictericia, pruebas hepáticas alteradas). C: imagen (dilatación biliar, causa visible).', formula: 'Sospecha: un A más un B o un C. Definitivo: un A, un B y un C.', interpretacion: 'Grado III si hay disfunción de órgano; grado II si hay dos de: leucocitos por encima de 12.000 o por debajo de 4.000, fiebre de 39 o más, edad de 75 o más, bilirrubina de 5 mg/dL o más, hipoalbuminemia. En todos los grados el drenaje biliar precoz o el tratamiento de la causa son fundamentales si no hay respuesta al tratamiento inicial.' },
-      { nombre: 'Que imagen pedir (calculadora disponible)', componentes: 'Embarazo, sospecha biliar o de apendicitis, signos francos de peritonitis y riesgo percibido del contraste.', formula: 'Orden de elección según la revisión de 2024.', interpretacion: 'Tomografía con contraste intravenoso en el adulto no gestante; ecografía primero en la embarazada y en la sospecha biliar; radiografía solo para buscar aire libre ante una peritonitis franca. Retirar el contraste por miedo a la nefropatía tiene un coste diagnóstico.' },
-      { nombre: 'Cuando llamar al cirujano (calculadora disponible)', componentes: 'Peritonitis, inestabilidad, edad avanzada, alteración del estado mental, inmunosupresión o glucocorticoides, y síntomas incongruentes con el diagnóstico de trabajo.', formula: 'Lista de datos que no permiten esperar.', interpretacion: 'La consulta quirúrgica precoz se ha asociado de forma constante a menos complicaciones y muertes, y la consulta con cirujanos presentes en el hospital reduce la mortalidad en los cuadros que requieren cirugía urgente.' },
+      { nombre: 'Qué imagen pedir (calculadora disponible)', componentes: 'Embarazo, sospecha biliar o de apendicitis, signos francos de peritonitis y riesgo percibido del contraste.', formula: 'Orden de elección según la revisión de 2024.', interpretacion: 'Tomografía con contraste intravenoso en el adulto no gestante; ecografía primero en la embarazada y en la sospecha biliar; radiografía solo para buscar aire libre ante una peritonitis franca. Retirar el contraste por miedo a la nefropatía tiene un coste diagnóstico.' },
+      { nombre: 'Cuándo llamar al cirujano (calculadora disponible)', componentes: 'Peritonitis, inestabilidad, edad avanzada, alteración del estado mental, inmunosupresión o glucocorticoides, y síntomas incongruentes con el diagnóstico de trabajo.', formula: 'Lista de datos que no permiten esperar.', interpretacion: 'La consulta quirúrgica precoz se ha asociado de forma constante a menos complicaciones y muertes, y la consulta con cirujanos presentes en el hospital reduce la mortalidad en los cuadros que requieren cirugía urgente.' },
       { nombre: 'Mecanismo quirúrgico', componentes: 'Obstrucción, hemorragia, isquemia y perforación.', formula: 'Clasificación fisiopatológica.', interpretacion: 'Son los cuatro procesos que llevan a cirugía. Pensar en ellos de forma explícita ayuda a no cerrar el diagnóstico en una causa benigna antes de tiempo.' },
       { nombre: 'Estrategias de decisión de Croskerry', componentes: 'Reconocimiento de patrones, descartar lo peor, método exhaustivo, hipotetico-deductivo, heurísticas y estudio de los errores.', formula: 'Seis formas de razonar ante la incertidumbre.', interpretacion: 'La de descartar lo peor es la estrategia de seguridad en el abdomen agudo. El reconocimiento de patrones es rápido pero alimenta el sesgo de anclaje.' }
     ]
@@ -259,8 +259,8 @@ export const biopsia = null;
 export const escalaRefs = {
   'Criterios de Tokio de colecistitis (calculadora disponible)': [2],
   'Criterios de Tokio de colangitis (calculadora disponible)': [3],
-  'Que imagen pedir (calculadora disponible)': [1],
-  'Cuando llamar al cirujano (calculadora disponible)': [1],
+  'Qué imagen pedir (calculadora disponible)': [1],
+  'Cuándo llamar al cirujano (calculadora disponible)': [1],
   'Mecanismo quirúrgico': [1],
   'Estrategias de decisión de Croskerry': [1]
 };
@@ -268,8 +268,8 @@ export const escalaRefs = {
 export const escalaCalc = {
   'Criterios de Tokio de colecistitis (calculadora disponible)': 'tokio-colecistitis',
   'Criterios de Tokio de colangitis (calculadora disponible)': 'tokio-colangitis',
-  'Que imagen pedir (calculadora disponible)': 'imagen-abdomen',
-  'Cuando llamar al cirujano (calculadora disponible)': 'consulta-quirurgica'
+  'Qué imagen pedir (calculadora disponible)': 'imagen-abdomen',
+  'Cuándo llamar al cirujano (calculadora disponible)': 'consulta-quirurgica'
 };
 
 export const compGroups = [
@@ -333,7 +333,7 @@ export const figuras = {
       <div class="figure-grade-box">El diagrama de la revisión añade los factores del paciente que agravan cada punto: <strong>edad avanzada</strong>, <strong>alteración del estado mental</strong>, <strong>glucocorticoides u otros inmunosupresores</strong> y la <strong>raza o grupo étnico</strong>, porque los pacientes negros y de otros grupos desatendidos recibieron entre un 22% y un 30% menos analgesia en urgencias y menos consultas quirúrgicas. Y el principio que no ha cambiado desde Cope: una historia y una exploración completas son el primer paso, y si los síntomas no encajan con el diagnóstico, hay que reevaluar.</div>`
   },
   'abdomen-imagen': {
-    titulo: 'Que imagen, en quien',
+    titulo: 'Qué imagen, en quién',
     fuente: 'Rogers SO Jr, Kirton OC. Acute Abdomen in the Modern Era. N Engl J Med 2024;391:60-67.',
     html: `
       <div class="table-wrap">

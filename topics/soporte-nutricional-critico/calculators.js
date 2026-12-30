@@ -11,7 +11,7 @@
 export const calculators = [
   {
     key: 'riesgo-realimentacion', title: 'Riesgo de síndrome de realimentación', accent: '#8c3a5c',
-    subtitle: 'Antes de pautar la primera bolsa: quien está en riesgo y como empezar',
+    subtitle: 'Antes de pautar la primera bolsa: quién está en riesgo y cómo empezar',
     incompleteMsg: 'Introduce el índice de masa corporal y responde sobre la pérdida de peso, los días sin comer y las cifras de iones.',
     fields: [
       { name: 'imc', id: 'nu-rr-i', type: 'number', step: '0.1', label: 'Índice de masa corporal (kg/m2)', placeholder: 'ej. 16.8', row: 'r1' },
@@ -78,7 +78,7 @@ export const calculators = [
   },
 
   {
-    key: 'requerimientos-nutricion', title: 'Energía y proteína: cuanto', accent: '#3d5a73',
+    key: 'requerimientos-nutricion', title: 'Energía y proteína: cuánto', accent: '#3d5a73',
     subtitle: 'Con el peso correcto y descontando las calorías que nadie cuenta',
     incompleteMsg: 'Introduce peso y talla, y elige la fase de la enfermedad.',
     fields: [
@@ -154,7 +154,7 @@ export const calculators = [
 
   {
     key: 'via-nutricion', title: 'Qué vía de nutrición', accent: '#3f6b52',
-    subtitle: 'Oral, enteral o parenteral, y cuando empezar',
+    subtitle: 'Oral, enteral o parenteral, y cuándo empezar',
     incompleteMsg: 'Responde sobre la deglución, el estado del tubo digestivo y la situación hemodinámica.',
     fields: [
       { name: 'deglucion', id: 'nu-vi-d', type: 'select', label: 'Deglución', row: 'r1', options: [

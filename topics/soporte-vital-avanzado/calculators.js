@@ -71,7 +71,7 @@ export const calculators = [
   },
 
   {
-    key: 'adrenalina-momento', title: 'Adrenalina: cuando y por donde', accent: '#5a4a8c',
+    key: 'adrenalina-momento', title: 'Adrenalina: cuándo y por dónde', accent: '#5a4a8c',
     subtitle: 'El momento cambia según el ritmo, y la vía cambió en 2025',
     incompleteMsg: 'Elige el tipo de ritmo.',
     fields: [
@@ -139,7 +139,7 @@ export const calculators = [
 
   {
     key: 'energia-descarga', title: 'Energía de la descarga', accent: '#8a5a2e',
-    subtitle: 'Sincronizada o no, y con cuanta energía',
+    subtitle: 'Sincronizada o no, y con cuánta energía',
     incompleteMsg: 'Elige el escenario.',
     fields: [
       { name: 'esc', id: 'sva-e1', type: 'select', label: 'Escenario', options: [

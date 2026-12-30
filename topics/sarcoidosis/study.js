@@ -81,7 +81,7 @@ export const quiz = [
       { q: '¿Qué corresponde ahora?', options: ['Repetir la función en 12 meses', 'Iniciar tratamiento', 'Hacer biopsia pulmonar', 'Solo rehabilitación respiratoria'], correct: 1 },
       { q: '¿Con qué se seguira la respuesta al tratamiento?', options: ['Con la función pulmonar seriada', 'Con la radiografía de tórax', 'Con la enzima convertidora', 'Con la tomografía trimestral'], correct: 0 }
     ],
-    explanation: 'La capacidad vital ha caído 14 puntos y la DLCO 18, por encima de los umbrales que definen deterioro significativo (10% de la capacidad vital y 15% de la DLCO respecto al basal). Ese deterioro documentado, junto con síntomas nuevos, es indicación de tratamiento con corticoides orales en pauta descendente, añadiendo un ahorrador si no se puede bajar la dosis. Y este caso ilustra por que la función pulmonar forma parte del cribado inicial de todos los pacientes: sin el basal de hace 14 meses, estas cifras solas no permitirian saber si la enfermedad está progresando. La respuesta se sigue con función pulmonar, no con la imagen.' },
+    explanation: 'La capacidad vital ha caído 14 puntos y la DLCO 18, por encima de los umbrales que definen deterioro significativo (10% de la capacidad vital y 15% de la DLCO respecto al basal). Ese deterioro documentado, junto con síntomas nuevos, es indicación de tratamiento con corticoides orales en pauta descendente, añadiendo un ahorrador si no se puede bajar la dosis. Y este caso ilustra por qué la función pulmonar forma parte del cribado inicial de todos los pacientes: sin el basal de hace 14 meses, estas cifras solas no permitirian saber si la enfermedad está progresando. La respuesta se sigue con función pulmonar, no con la imagen.' },
 
   { type: 'cascade', dificultad: 'dificil',
     vignette: 'Varón de 55 años que ha trabajado 20 años en el mecanizado de piezas para la industria aeroespacial. Presenta tos y disnea de esfuerzo. La tomografía muestra adenopatías hiliares bilaterales y micronódulos de distribución perilinfática. La biopsia transbronquial muestra granulomas no caseificantes y los cultivos son negativos.',
@@ -95,37 +95,37 @@ export const quiz = [
 
 export const flashcards = [
   { front: 'Las tres patas del diagnóstico', back: 'Clínica compatible, granulomas NO caseificantes y EXCLUSIÓN de otras causas.' },
-  { front: 'Como es el granuloma sarcoideo', back: 'No caseificante y "desnudo": poco infiltrado linfocitario alrededor.' },
-  { front: 'Que se hace siempre con la muestra', back: 'Tinciones y CULTIVO de micobacterias y hongos antes de decir sarcoidosis.' },
+  { front: 'Cómo es el granuloma sarcoideo', back: 'No caseificante y "desnudo": poco infiltrado linfocitario alrededor.' },
+  { front: 'Qué se hace siempre con la muestra', back: 'Tinciones y CULTIVO de micobacterias y hongos antes de decir sarcoidosis.' },
   { front: 'La enzima convertidora de angiotensina', back: 'NO diagnóstica, NO descarta y NO sirve para seguir la enfermedad.' },
   { front: 'La exposición que imita la sarcoidosis', back: 'El BERILIO: cuadro indistinguible. Se separa con la anamnesis laboral.' },
   { front: 'Prueba que distingue la beriliosis', back: 'Proliferación linfocitaria frente al berilio en sangre o en lavado.' },
-  { front: 'Cuando NO hace falta biopsia', back: 'Síndrome de Lofgren y síndrome de Heerfordt completos.' },
+  { front: 'Cuándo NO hace falta biopsia', back: 'Síndrome de Lofgren y síndrome de Heerfordt completos.' },
   { front: 'Triada del síndrome de Lofgren', back: 'Eritema nodoso, adenopatías hiliares bilaterales y artritis de tobillos.' },
   { front: 'Pronóstico del síndrome de Lofgren', back: 'El MEJOR: remite de forma espontánea en la mayoría. Tratar con antiinflamatorios.' },
   { front: 'Síndrome de Heerfordt', back: 'Fiebre uveoparotidea con parálisis facial.' },
   { front: 'Estadios radiológicos', back: '0 normal; I adenopatías; II adenopatías + infiltrado; III infiltrado solo; IV fibrosis.' },
-  { front: 'Que NO dice el estadio', back: 'Si hay que tratar. Es una escala radiológica y pronostica, no de gravedad.' },
+  { front: 'Qué NO dice el estadio', back: 'Si hay que tratar. Es una escala radiológica y pronostica, no de gravedad.' },
   { front: 'Distribución de los micronódulos', back: 'PERILINFÁTICA: peribroncovascular, subpleural y septal, en campos superiores.' },
   { front: 'Técnica de elección para las adenopatías', back: 'Ecobroncoscopia con punción. Antes, mirar si hay lesión cutánea accesible.' },
   { front: 'Cribado de órganos a TODOS', back: 'Electrocardiograma, ojos con lámpara de hendidura, calcio en sangre y orina, función pulmonar con DLCO.' },
-  { front: 'Por que se explora el ojo a todos', back: 'La uveítis puede ser muda y amenazar la visión, y su hallazgo obliga a tratar.' },
-  { front: 'Por que se pide calcio en ORINA', back: 'La hipercalciuria es más frecuente que la hipercalcemia y precede a ella.' },
+  { front: 'Por qué se explora el ojo a todos', back: 'La uveítis puede ser muda y amenazar la visión, y su hallazgo obliga a tratar.' },
+  { front: 'Por qué se pide calcio en ORINA', back: 'La hipercalciuria es más frecuente que la hipercalcemia y precede a ella.' },
   { front: 'Mecanismo de la hipercalcemia', back: '1,25-dihidroxivitamina D producida sin control en los macrófagos del granuloma.' },
   { front: 'Parathormona en la sarcoidosis', back: 'SUPRIMIDA. Si está alta, hay que pensar en hiperparatiroidismo primario.' },
   { front: 'Lo que hay que retirar', back: 'Los suplementos de VITAMINA D y de calcio: pueden precipitar la hipercalcemia.' },
-  { front: 'Que decide si se trata', back: 'Síntomas limitantes, deterioro funcional documentado u órgano de riesgo.' },
+  { front: 'Qué decide si se trata', back: 'Síntomas limitantes, deterioro funcional documentado u órgano de riesgo.' },
   { front: 'Órganos que obligan a tratar', back: 'Corazón, sistema nervioso, ojo con amenaza visual, riñón e hipercalcemia.' },
-  { front: 'Que corresponde al asintomático', back: 'OBSERVAR: la remisión espontánea es frecuente y el corticoide no es inocuo.' },
+  { front: 'Qué corresponde al asintomático', back: 'OBSERVAR: la remisión espontánea es frecuente y el corticoide no es inocuo.' },
   { front: 'Escalones del tratamiento', back: 'Corticoides, luego metotrexato como ahorrador, luego antagonistas del TNF.' },
   { front: 'Antes de un antagonista del TNF', back: 'Cribar TUBERCULOSIS latente, sabiendo que la anergia da falsos negativos.' },
-  { front: 'Como se sigue la respuesta', back: 'Con FUNCIÓN PULMONAR seriada, nunca con la radiografía.' },
+  { front: 'Cómo se sigue la respuesta', back: 'Con FUNCIÓN PULMONAR seriada, nunca con la radiografía.' },
   { front: 'Deterioro funcional significativo', back: 'Caída del 10% de la capacidad vital o del 15% de la DLCO frente al basal.' },
   { front: 'Sospecha de sarcoidosis cardiaca', back: 'Síncope, bloqueo auriculoventricular o arritmia ventricular sin explicación.' },
   { front: 'Realce en la resonancia cardiaca', back: 'Parcheado en tabique basal y pared lateral, SIN territorio coronario.' },
   { front: 'Dispositivos en la sarcoidosis cardiaca', back: 'Indicación de desfibrilador MÁS amplia, incluso con función sistólica conservada.' },
   { front: 'Neurosarcoidosis más frecuente', back: 'La parálisis facial periférica, que suele recuperarse bien.' },
-  { front: 'Que significa el lupus pernio', back: 'Enfermedad crónica, afectación de vía aérea superior y peor respuesta.' }
+  { front: 'Qué significa el lupus pernio', back: 'Enfermedad crónica, afectación de vía aérea superior y peor respuesta.' }
 ];
 
 export default { quiz, flashcards };

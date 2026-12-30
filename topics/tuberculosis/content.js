@@ -123,7 +123,7 @@ const latenteHtml = `
   </div>
   <div style="display:grid;grid-template-columns:52px 1fr;gap:5px;margin-bottom:6px;align-items:stretch;">
     <div style="background:#3f6b5222;border:1px solid #3f6b52;border-radius:7px;padding:4px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#3f6b52;">15 mm</div>
-    <div style="border:1px solid var(--line);border-radius:7px;padding:5px 9px;color:var(--ink-dim);">Personas <strong>sin ningún factor de riesgo</strong>, en las que en principio no habría que haber hecho la prueba. Si aparece un resultado positivo aquí, conviene revisar por que se pidio antes de tratar.</div>
+    <div style="border:1px solid var(--line);border-radius:7px;padding:5px 9px;color:var(--ink-dim);">Personas <strong>sin ningún factor de riesgo</strong>, en las que en principio no habría que haber hecho la prueba. Si aparece un resultado positivo aquí, conviene revisar por qué se pidio antes de tratar.</div>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
     <div style="border:1px solid #3f6b52;border-radius:8px;padding:5px 8px;color:var(--ink-dim);">
@@ -318,7 +318,7 @@ export const content = {
       criterios_trasplante: 'Igual que en la forma pulmonar: la enfermedad activa contraindica el trasplante hasta completar un tratamiento adecuado.',
       seguimiento_hospitalario: 'En la meningitis, vigilancia neurológica estrecha, control de la hidrocefalia y pauta descendente de corticoides. La reacción paradójica, con empeoramiento durante un tratamiento correcto, es frecuente y NO indica fracaso.',
       seguimiento_ambulatorio: 'Prolongado, con valoración de secuelas: neurológicas en la meningitis, funcionales en la osteoarticular y constrictivas en la pericarditis.',
-      pronostico: 'Muy variable según la localización. La ganglionar y la pleural tienen excelente pronóstico. La meníngea sigue teniendo mortalidad alta y secuelas frecuentes, y su desenlace depende sobre todo del grado neurológico al iniciar el tratamiento, es decir, de cuanto se tardo en sospecharla.',
+      pronostico: 'Muy variable según la localización. La ganglionar y la pleural tienen excelente pronóstico. La meníngea sigue teniendo mortalidad alta y secuelas frecuentes, y su desenlace depende sobre todo del grado neurológico al iniciar el tratamiento, es decir, de cuánto se tardo en sospecharla.',
       algoritmo: ['Sospecharla ante fiebre prolongada o afectación de órgano sin explicación', 'Buscar siempre afectación pulmonar concomitante', 'Obtener muestra DEL ÓRGANO afectado, con biopsia si hace falta', 'Enviar la muestra para histología Y para cultivo', 'Pedir adenosina desaminasa en líquido pleural, ascítico o pericárdico', 'En la meningitis, iniciar el tratamiento ante la SOSPECHA', 'Añadir CORTICOIDES en la meningitis; en la pericarditis, solo en casos seleccionados y sin VIH', 'Prolongar a 9 a 12 meses en la meningitis', 'Valorar drenaje o cirugía según la localización', 'Advertir de la reacción paradójica, que no significa fracaso']
     },
     {

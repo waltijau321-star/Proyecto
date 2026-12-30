@@ -134,7 +134,7 @@ function newsTemp(t) { if (t <= 35.0) return 3; if (t <= 36.0) return 1; if (t <
 export const calculators = [
   {
     key: 'sofa', title: 'SOFA y SOFA-2', accent: '#8c3a34',
-    subtitle: 'Las dos versiones con los mismos datos, para ver donde difieren',
+    subtitle: 'Las dos versiones con los mismos datos, para ver dónde difieren',
     incompleteMsg: 'Introduce Glasgow, cociente PaO2/FiO2, tensión arterial media, bilirrubina, creatinina y plaquetas, y elige el soporte respiratorio y la diuresis.',
     fields: [
       { name: 'gcs', id: 'do-sf-g', type: 'number', step: '1', label: 'Escala de coma de Glasgow (3 a 15)', placeholder: 'ej. 14', row: 'r1' },
@@ -220,7 +220,7 @@ export const calculators = [
 
   {
     key: 'cribado-deterioro', title: 'Cribado del deterioro: NEWS2 y qSOFA', accent: '#3f6b52',
-    subtitle: 'Las dos herramientas con las mismas constantes, y cual recomienda la guía',
+    subtitle: 'Las dos herramientas con las mismas constantes, y cuál recomienda la guía',
     incompleteMsg: 'Introduce las constantes vitales y elige el nivel de conciencia.',
     fields: [
       { name: 'fr', id: 'do-cr-fr', type: 'number', step: '1', label: 'Frecuencia respiratoria (por minuto)', placeholder: 'ej. 24', row: 'r1' },
@@ -355,7 +355,7 @@ export const calculators = [
       s += `<br><span style="opacity:.85;">Variables fisiológicas ${r.sumaAps}, edad ${r.pEdad}, salud crónica ${r.pCronica}.</span>`;
       if (r.top.length) s += `<br><span style="opacity:.8;">Lo que más pesa: ${r.top.join(', ')}.</span>`;
       if (r.fra) s += '<br><span style="opacity:.75;">Los puntos de la creatinina se han duplicado por tratarse de un fracaso renal agudo, tal como indica la escala original.</span>';
-      s += '<br><strong style="color:#8c3a34;">Como se interpreta y como NO.</strong> La puntuación estima la mortalidad esperada de una POBLACIÓN con esa gravedad y sirve para ajustar por gravedad, comparar unidades y diseñar estudios. No está validada para predecir el desenlace de este paciente, ni para decidir su techo terapéutico, ni para comunicar un pronóstico a la familia.';
+      s += '<br><strong style="color:#8c3a34;">Cómo se interpreta y cómo NO.</strong> La puntuación estima la mortalidad esperada de una POBLACIÓN con esa gravedad y sirve para ajustar por gravedad, comparar unidades y diseñar estudios. No está validada para predecir el desenlace de este paciente, ni para decidir su techo terapéutico, ni para comunicar un pronóstico a la familia.';
       s += '<br><span style="opacity:.75;">Es una escala de INGRESO: se calcula una sola vez con los peores valores de las primeras 24 horas y no se repite. Para el seguimiento diario, la escala que corresponde es SOFA, cuya TENDENCIA si aporta información pronostica.</span>';
       if (r.edad >= 65) s += `<br><span style="opacity:.75;">La edad aporta ${r.pEdad} puntos, que es una parte relevante del total. Conviene tenerlo presente al comparar pacientes de edades muy distintas.</span>`;
       return s;

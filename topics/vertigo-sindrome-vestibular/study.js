@@ -7,7 +7,7 @@
 // Sin em dash (ver [[feedback-no-em-dash]]). Texto sin acentos.
 
 export const quiz = [
-  { q: '¿Qué pregunta ha demostrado NO discriminar en el paciente con mareo?', options: ['Como es la sensación', 'Cuanto dura el episodio', 'Que lo desencadena', 'Que fármacos toma'], correct: 0, explanation: 'Los pacientes cambian de respuesta al repreguntar, y describir el mareo como giratorio o como inestabilidad no separa una neuritis de un infarto cerebeloso. El enfoque moderno cambia la pregunta.', dificultad: 'facil' },
+  { q: '¿Qué pregunta ha demostrado NO discriminar en el paciente con mareo?', options: ['Cómo es la sensación', 'Cuánto dura el episodio', 'Qué lo desencadena', 'Qué fármacos toma'], correct: 0, explanation: 'Los pacientes cambian de respuesta al repreguntar, y describir el mareo como giratorio o como inestabilidad no separa una neuritis de un infarto cerebeloso. El enfoque moderno cambia la pregunta.', dificultad: 'facil' },
   { q: '¿Sobre qué dos ejes se clasifica hoy el mareo?', options: ['Intensidad y frecuencia', 'Edad y riesgo vascular', 'Tiempo y desencadenante', 'Audición y equilibrio'], correct: 2, explanation: 'De ahí salen tres síndromes con tres exploraciones distintas: agudo continuo, episódico espontáneo y episódico provocado. Antes de todo eso hay que descartar el mareo sintomático de una enfermedad general.', dificultad: 'facil' },
   { q: '¿Qué define al síndrome vestibular agudo?', options: ['Crisis breves y repetidas', 'Vértigo continuo de días', 'Vértigo con hipoacusia', 'Mareo al ponerse de pie'], correct: 1, explanation: 'Se acompaña de náuseas, nistagmo, intolerancia al movimiento cefálico e inestabilidad. Su única pregunta relevante es si el origen es una neuritis o un ictus de fosa posterior.', dificultad: 'intermedio' },
   { q: '¿En qué escenario está validado el HINTS?', options: ['En cualquier mareo agudo', 'En el vértigo posicional', 'En el mareo del anciano', 'En el vértigo continuo con nistagmo'], correct: 3, explanation: 'Fuera de ese escenario no ha sido validado y su resultado no significa nada. Aplicarlo a un mareo episódico o a un paciente sin nistagmo puede tranquilizar en falso, que es el peor desenlace posible.', dificultad: 'intermedio' },
@@ -105,13 +105,13 @@ export const flashcards = [
   { front: 'Los tres síndromes', back: 'Agudo continuo, episódico espontáneo y episódico provocado.' },
   { front: 'Antes de clasificar', back: 'Descartar el mareo SINTOMÁTICO de una enfermedad general.' },
   { front: 'Síndrome vestibular agudo', back: 'Vértigo continuo de días con nistagmo. La pregunta es neuritis o ictus.' },
-  { front: 'Donde vale el HINTS', back: 'Solo en el vértigo continuo CON nistagmo. Fuera de ahí no significa nada.' },
+  { front: 'Dónde vale el HINTS', back: 'Solo en el vértigo continuo CON nistagmo. Fuera de ahí no significa nada.' },
   { front: 'Impulso cefálico NORMAL', back: 'Es lo preocupante: apunta a origen central.' },
   { front: 'Impulso cefálico ANORMAL', back: 'Sacada de corrección: el reflejo está roto, es PERIFÉRICO.' },
   { front: 'Nistagmo periférico', back: 'Horizontal, siempre en la misma dirección, disminuye al fijar la vista.' },
   { front: 'Nistagmo central', back: 'Cambia de dirección con la mirada, o es vertical o torsional puro.' },
   { front: 'Desviación vertical', back: 'Al destapar el ojo hace un reajuste vertical: CENTRAL. Es el paso que se olvida.' },
-  { front: 'Cuantos hallazgos centrales hacen falta', back: 'UNO solo. El patrón periférico exige los tres a la vez.' },
+  { front: 'Cuántos hallazgos centrales hacen falta', back: 'UNO solo. El patrón periférico exige los tres a la vez.' },
   { front: 'HINTS frente a resonancia precoz', back: 'El HINTS es MÁS sensible en manos entrenadas.' },
   { front: 'HINTS ampliado', back: 'Añade la hipoacusia nueva, que también apunta a central.' },
   { front: 'La bandera roja de cabecera', back: 'No poder sentarse ni caminar sin ayuda. No es una laberintitis.' },

@@ -430,7 +430,7 @@ export const compGroups = [
   { name: 'Las causas degenerativas', items: ['Enfermedad de Alzheimer', 'Demencia con cuerpos de Lewy y de la enfermedad de Parkinson', 'Degeneración frontotemporal'] },
   { name: 'Vascular y lo rápido', items: ['Deterioro cognitivo vascular y demencia vascular', 'Demencia rápidamente progresiva y enfermedad por priones'] }
 ];
-export const complicacionesIntro = 'La primera ficha es el síndrome y el enfoque inicial: donde está la línea entre deterioro cognitivo leve y demencia, y que estudio se hace a todos. Las tres siguientes son las causas degenerativas que hay que saber distinguir, cada una con una consecuencia práctica propia: el Alzheimer por su tratamiento, los cuerpos de Lewy por la sensibilidad a los antipsicóticos y la frontotemporal porque se confunde con enfermedad psiquiátrica y no lleva anticolinesterásicos. Las dos últimas son la vascular, que es la más prevenible, y la rápidamente progresiva, que es la única que se maneja con urgencia.';
+export const complicacionesIntro = 'La primera ficha es el síndrome y el enfoque inicial: dónde está la línea entre deterioro cognitivo leve y demencia, y qué estudio se hace a todos. Las tres siguientes son las causas degenerativas que hay que saber distinguir, cada una con una consecuencia práctica propia: el Alzheimer por su tratamiento, los cuerpos de Lewy por la sensibilidad a los antipsicóticos y la frontotemporal porque se confunde con enfermedad psiquiátrica y no lleva anticolinesterásicos. Las dos últimas son la vascular, que es la más prevenible, y la rápidamente progresiva, que es la única que se maneja con urgencia.';
 export const categories = [
   { id: 'definicion', label: 'Definición' },
   { id: 'diagnostico', label: 'Diagnóstico' },

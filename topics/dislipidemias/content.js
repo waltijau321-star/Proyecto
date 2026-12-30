@@ -48,7 +48,7 @@ const cldlRiesgoHtml = `
     <circle cx="200" cy="98" r="3" fill="#8a6a1f"/><text x="150" y="94" fill="var(--ink-dim)" font-size="8">100 mg/dL</text>
     <circle cx="270" cy="42" r="3" fill="#8c3a34"/><text x="214" y="40" fill="var(--ink-dim)" font-size="8">190 mg/dL</text>
   </svg>
-  <div style="color:var(--ink-dim);margin-top:4px;">La relación es continua y sin umbral inferior de seguridad conocido. El efecto es acumulativo: la <strong>carga de colesterol</strong> (aproximadamente nivel de cLDL en mg/dL multiplicado por los años a ese nivel) determina cuando se manifiesta la aterosclerosis. Cada 40 mg/dL menos de cLDL reduce alrededor de un 22% los eventos cardiovasculares mayores, con independencia del valor de partida.</div>
+  <div style="color:var(--ink-dim);margin-top:4px;">La relación es continua y sin umbral inferior de seguridad conocido. El efecto es acumulativo: la <strong>carga de colesterol</strong> (aproximadamente nivel de cLDL en mg/dL multiplicado por los años a ese nivel) determina cuándo se manifiesta la aterosclerosis. Cada 40 mg/dL menos de cLDL reduce alrededor de un 22% los eventos cardiovasculares mayores, con independencia del valor de partida.</div>
 </div>`;
 
 const objetivosHtml = `

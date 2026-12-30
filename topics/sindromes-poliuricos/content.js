@@ -416,7 +416,7 @@ export const compGroups = [
   { title: 'Ordenar la poliuria', items: ['Poliuria: confirmarla antes de estudiarla', 'Diuresis osmótica: cuando salen solutos', 'Restricción de agua: cómo se hace y se lee', 'Copeptina: qué cifra decide'] },
   { title: 'Falta la hormona', items: ['Deficiencia de vasopresina: buscar la causa', 'Desmopresina: empezar y ajustar', 'Poliuria en el embarazo'] },
   { title: 'Falla el riñón o sobra el agua', items: ['Resistencia a la vasopresina', 'Litio y poliuria', 'Polidipsia primaria'] },
-  { title: 'Donde está el peligro', items: ['Tras cirugía de hipófisis: las tres fases', 'Deficiencia sin sed', 'En el hospital con deficiencia ya conocida', 'Sodio alto: reponer agua sin correr', 'Sodio bajo por desmopresina'] }
+  { title: 'Dónde está el peligro', items: ['Tras cirugía de hipófisis: las tres fases', 'Deficiencia sin sed', 'En el hospital con deficiencia ya conocida', 'Sodio alto: reponer agua sin correr', 'Sodio bajo por desmopresina'] }
 ];
 
 export const complicacionesIntro = 'Quince fichas en cuatro grupos. Si solo hay tiempo para dos: «Poliuria: confirmarla antes de estudiarla» y «En el hospital con deficiencia ya conocida».';

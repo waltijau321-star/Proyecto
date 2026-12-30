@@ -36,7 +36,7 @@ function figBlock(label, titulo, html) {
 const localizarHtml = `
 <div style="max-width:660px;margin:0 auto;font-size:9.5px;color:var(--ink);">
   <div style="text-align:center;border:1px solid #8c3a5c;border-radius:8px;padding:5px 9px;background:#8c3a5c12;margin-bottom:6px;">
-    <strong style="color:#8c3a5c;">Ante una debilidad aguda, la primera pregunta es DONDE está la lesión.</strong> <span style="color:var(--ink-dim);">Cuatro cuadros comparten síntoma y no comparten nada más: ni el mecanismo, ni el tratamiento, ni la urgencia. Se separan con tres datos de cabecera: reflejos, pupilas y dirección de la debilidad.</span>
+    <strong style="color:#8c3a5c;">Ante una debilidad aguda, la primera pregunta es DÓNDE está la lesión.</strong> <span style="color:var(--ink-dim);">Cuatro cuadros comparten síntoma y no comparten nada más: ni el mecanismo, ni el tratamiento, ni la urgencia. Se separan con tres datos de cabecera: reflejos, pupilas y dirección de la debilidad.</span>
   </div>
   <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:6px;">
     <div style="display:grid;grid-template-columns:112px 1fr;gap:6px;align-items:stretch;">
@@ -442,7 +442,7 @@ export const compGroups = [
   { name: 'Miastenia gravis', items: ['Miastenia gravis: diagnóstico', 'Miastenia gravis: tratamiento', 'Crisis miasténica y crisis colinérgica'] },
   { name: 'El diferencial', items: ['Lambert-Eaton, botulismo y el diferencial de la debilidad aguda'] }
 ];
-export const complicacionesIntro = 'Las dos primeras fichas son el síndrome de Guillain-Barré, separado en diagnóstico y manejo porque son dos problemas distintos: el primero es de reconocer un cuadro cuyas pruebas pueden salir normales al principio, y el segundo es casi entero de vigilancia respiratoria. Las tres siguientes son la miastenia: como se diagnostica, como se trata en escalones y que hacer cuando se descompensa. Y la última recoge los dos trastornos presinápticos que comparten síntomas con la miastenia y no comparten nada más, junto con el resto del diferencial de la debilidad aguda.';
+export const complicacionesIntro = 'Las dos primeras fichas son el síndrome de Guillain-Barré, separado en diagnóstico y manejo porque son dos problemas distintos: el primero es de reconocer un cuadro cuyas pruebas pueden salir normales al principio, y el segundo es casi entero de vigilancia respiratoria. Las tres siguientes son la miastenia: cómo se diagnostica, cómo se trata en escalones y qué hacer cuando se descompensa. Y la última recoge los dos trastornos presinápticos que comparten síntomas con la miastenia y no comparten nada más, junto con el resto del diferencial de la debilidad aguda.';
 export const categories = [
   { id: 'definicion', label: 'Definición' },
   { id: 'diagnostico', label: 'Diagnóstico' },

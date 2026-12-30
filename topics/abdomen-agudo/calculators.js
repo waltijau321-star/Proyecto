@@ -114,7 +114,7 @@ export const calculators = [
   },
 
   {
-    key: 'imagen-abdomen', title: 'Que imagen pedir', accent: '#3d5a73',
+    key: 'imagen-abdomen', title: 'Qué imagen pedir', accent: '#3d5a73',
     subtitle: 'Según el paciente y la sospecha',
     incompleteMsg: 'Indica si hay posibilidad de embarazo.',
     fields: [
@@ -158,7 +158,7 @@ export const calculators = [
   },
 
   {
-    key: 'consulta-quirurgica', title: 'Cuando llamar al cirujano', accent: '#8c2e2e',
+    key: 'consulta-quirurgica', title: 'Cuándo llamar al cirujano', accent: '#8c2e2e',
     subtitle: 'Lo que no permite esperar',
     incompleteMsg: 'Marca los datos presentes.',
     fields: [

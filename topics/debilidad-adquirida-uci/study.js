@@ -101,10 +101,10 @@ export const quiz = [
 
 export const flashcards = [
   { front: 'La complicación neurológica más frecuente del crítico', back: 'La debilidad adquirida. Y la que menos se busca.' },
-  { front: 'Como se mide', back: 'Suma de fuerza del MRC: 6 grupos por lado, máximo 60.' },
+  { front: 'Cómo se mide', back: 'Suma de fuerza del MRC: 6 grupos por lado, máximo 60.' },
   { front: 'Umbral diagnóstico', back: 'Menos de 48 sobre 60. Menos de 36, debilidad GRAVE.' },
   { front: 'El requisito que más se olvida', back: 'El paciente debe estar DESPIERTO y obedecer órdenes.' },
-  { front: 'Que hacer si no colabora', back: 'Anotar que NO es valorable y repetirla. Nunca puntuar 0.' },
+  { front: 'Qué hacer si no colabora', back: 'Anotar que NO es valorable y repetirla. Nunca puntuar 0.' },
   { front: 'El patrón esperado', back: 'Simétrico, proximal, con hiporreflexia y RESPETANDO cara y ojos.' },
   { front: 'Ptosis u oftalmoparesia', back: 'NO es debilidad adquirida: miastenia, botulismo o lesión de tronco.' },
   { front: 'Debilidad asimétrica', back: 'Buscar lesión focal: ictus, mielopatía, plexopatía o compresión.' },
@@ -113,12 +113,12 @@ export const flashcards = [
   { front: 'La primera analítica', back: 'Fósforo, potasio, magnesio y calcio. Se corrigen en horas.' },
   { front: 'Creatina cinasa muy elevada', back: 'Pensar en rabdomiólisis o miopatía necrotizante o inflamatoria.' },
   { front: 'Miopatía frente a neuropatía', back: 'La miopatía se recupera mejor; la neuropatía puede dejar secuela.' },
-  { front: 'Que separa clínicamente ambas formas', back: 'La alteración SENSITIVA, presente solo en la neuropatía.' },
+  { front: 'Qué separa clínicamente ambas formas', back: 'La alteración SENSITIVA, presente solo en la neuropatía.' },
   { front: 'La forma más frecuente', back: 'La MIXTA. Comparten mecanismos y factores de riesgo.' },
-  { front: 'Cuando se pierde más músculo', back: 'En la PRIMERA SEMANA. La ventana de prevención es estrecha.' },
+  { front: 'Cuándo se pierde más músculo', back: 'En la PRIMERA SEMANA. La ventana de prevención es estrecha.' },
   { front: 'Tratamiento farmacológico', back: 'NINGUNO. Solo funciona la prevención.' },
   { front: 'La medida con más respaldo', back: 'MOVILIZACIÓN PRECOZ, también en el paciente ventilado.' },
-  { front: 'Cuando empezar a movilizar', back: 'El primer o segundo día. No al extubar.' },
+  { front: 'Cuándo empezar a movilizar', back: 'El primer o segundo día. No al extubar.' },
   { front: 'Política de sedación', back: 'Ligera, con objetivo definido e interrupción diaria.' },
   { front: 'Bloqueantes neuromusculares', back: 'Solo con indicación y el menor tiempo. Revisar a diario.' },
   { front: 'Control glucémico estricto', back: 'AUMENTO la mortalidad. Evitar la hiperglucemia, sin ser estricto.' },
@@ -131,7 +131,7 @@ export const flashcards = [
   { front: 'Mejor predictor del deterioro cognitivo', back: 'La DURACIÓN DEL DELIRIUM durante el ingreso.' },
   { front: 'A quien más afecta el síndrome', back: 'También a la FAMILIA. Existe una forma familiar descrita.' },
   { front: 'Diarios de la unidad', back: 'Reducen los síntomas postraumáticos del superviviente.' },
-  { front: 'Donde se interrumpe la rehabilitación', back: 'Justo al salir de críticos, cuando más podría rendir.' }
+  { front: 'Dónde se interrumpe la rehabilitación', back: 'Justo al salir de críticos, cuando más podría rendir.' }
 ];
 
 export default { quiz, flashcards };

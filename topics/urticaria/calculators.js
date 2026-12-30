@@ -35,7 +35,7 @@ export const calculators = [
     key: 'uas7', title: 'UAS7', accent: '#b05a2e',
     subtitle: 'Actividad de la urticaria durante siete días &middot; 0 a 42',
     fields: [
-      { type: 'note', text: 'Lo rellena el PACIENTE cada día, no el médico en la consulta de memoria. Mide ACTIVIDAD (cuanta enfermedad hay ahora), no control.' },
+      { type: 'note', text: 'Lo rellena el PACIENTE cada día, no el médico en la consulta de memoria. Mide ACTIVIDAD (cuánta enfermedad hay ahora), no control.' },
       ...uasFields,
       { type: 'note', text: 'Ojo con su punto ciego: el UAS7 punt&uacute;a habones y picor, de modo que un paciente cuyo problema principal sea el ANGIOEDEMA puede tener una puntuación engañosamente baja.' }
     ],
@@ -67,7 +67,7 @@ export const calculators = [
       } else {
         s += '<br><strong style="color:#8c3a34;">Control insuficiente.</strong> Toca subir un escalón del algoritmo, no esperar más tiempo en el mismo.';
       }
-      s += '<br><span style="opacity:.75;">Recuerda que actividad y control son cosas distintas: el UAS7 dice cuanta enfermedad hay, y el test de control dice si el tratamiento está funcionando. Las dos hacen falta.</span>';
+      s += '<br><span style="opacity:.75;">Recuerda que actividad y control son cosas distintas: el UAS7 dice cuánta enfermedad hay, y el test de control dice si el tratamiento está funcionando. Las dos hacen falta.</span>';
       return s;
     },
     fragment: r => `UAS7 ${r.total}/42 (${r.banda})`

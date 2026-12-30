@@ -172,7 +172,7 @@ export const calculators = [
 
   {
     key: 'soporte-ela', title: 'Ventilación y gastrostomía en la ELA', accent: '#3f6b52',
-    subtitle: 'Cuando ofrecer soporte respiratorio y cuando colocar la sonda, que es cuestión de momento',
+    subtitle: 'Cuándo ofrecer soporte respiratorio y cuándo colocar la sonda, que es cuestión de momento',
     incompleteMsg: 'Introduce la capacidad vital forzada en porcentaje del valor predicho y responde sobre los síntomas nocturnos y la deglución.',
     fields: [
       { name: 'cvf', id: 'em-se-cvf', type: 'number', step: '1', label: 'Capacidad vital forzada (% del predicho)', placeholder: 'ej. 62', row: 'r1' },

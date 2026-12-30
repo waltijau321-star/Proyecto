@@ -95,7 +95,7 @@ export const quiz = [
       { q: '¿Qué corresponde con los compañeros de residencia?', options: ['Vigilancia clínica sin tratamiento', 'Quimioprofilaxis a los contactos estrechos', 'Vacunación inmediata de todos', 'Cultivo faríngeo a toda la residencia'], correct: 1 },
       { q: '¿Qué complicación hay que temer con este cuadro?', options: ['Púrpura fulminante', 'Absceso cerebral', 'Hidrocefalia crónica', 'Empiema subdural'], correct: 0 }
     ],
-    explanation: 'El exantema petequial con fiebre, rigidez de nuca e hipotensión en una persona joven que vive en un espacio cerrado orienta a enfermedad meningocócica. Además del tratamiento, obliga a dos medidas de salud publica que se olvidan con el paciente grave delante: aislamiento POR GOTAS durante las primeras 24 horas de tratamiento y QUIMIOPROFILAXIS de los contactos estrechos. La complicación que hay que temer es la PÚRPURA FULMINANTE con coagulación intravascular diseminada y shock, que puede progresar en horas y que explica por que este cuadro se maneja desde el principio como una urgencia hemodinámica y no solo infecciosa.'
+    explanation: 'El exantema petequial con fiebre, rigidez de nuca e hipotensión en una persona joven que vive en un espacio cerrado orienta a enfermedad meningocócica. Además del tratamiento, obliga a dos medidas de salud publica que se olvidan con el paciente grave delante: aislamiento POR GOTAS durante las primeras 24 horas de tratamiento y QUIMIOPROFILAXIS de los contactos estrechos. La complicación que hay que temer es la PÚRPURA FULMINANTE con coagulación intravascular diseminada y shock, que puede progresar en horas y que explica por qué este cuadro se maneja desde el principio como una urgencia hemodinámica y no solo infecciosa.'
   }
 ];
 
@@ -105,8 +105,8 @@ export const flashcards = [
   { front: 'El orden de las primeras horas', back: 'Hemocultivos, dexametasona y antibiótico. Después tomografía y punción.' },
   { front: 'El factor pronóstico modificable clave', back: 'El tiempo hasta la primera dosis de antibiótico.' },
   { front: 'Momento de la dexametasona', back: 'ANTES o CON la primera dosis. Después ya no aporta.' },
-  { front: 'Cuando se suspende la dexametasona', back: 'Si el germen no resulta ser neumococo.' },
-  { front: 'Por que ampicilina si hay más de 50 años', back: 'Las cefalosporinas NO cubren Listeria. También en embarazo e inmunodepresión.' },
+  { front: 'Cuándo se suspende la dexametasona', back: 'Si el germen no resulta ser neumococo.' },
+  { front: 'Por qué ampicilina si hay más de 50 años', back: 'Las cefalosporinas NO cubren Listeria. También en embarazo e inmunodepresión.' },
   { front: 'Criterios de tomografía antes de la punción', back: 'Inmunodepresión, enfermedad del SNC, crisis reciente, papiledema, conciencia o focalidad.' },
   { front: 'Si se pide la tomografía', back: 'Tratar ANTES de bajar al aparato. La imagen nunca justifica el retraso.' },
   { front: 'Tomografía normal antes de puncionar', back: 'NO descarta hipertensión intracraneal.' },
@@ -119,7 +119,7 @@ export const flashcards = [
   { front: 'Hipertensión intracraneal en la criptocócica', back: 'Principal causa de muerte precoz. Se trata con punciones evacuadoras repetidas.' },
   { front: 'Prueba de elección para criptococo', back: 'Antígeno criptocócico en suero y líquido, muy superior a la tinta china.' },
   { front: 'Meningitis frente a encefalitis', back: 'En la encefalitis falla la FUNCIÓN cerebral: conducta, lenguaje, memoria o crisis.' },
-  { front: 'Encefalitis herpética: cuando tratar', back: 'Aciclovir ante la sospecha, sin esperar a la prueba molecular.' },
+  { front: 'Encefalitis herpética: cuándo tratar', back: 'Aciclovir ante la sospecha, sin esperar a la prueba molecular.' },
   { front: 'Prueba molecular de herpes negativa el primer día', back: 'NO descarta. Mantener el aciclovir y repetir la punción.' },
   { front: 'Imagen de la encefalitis herpética', back: 'Resonancia: temporal medial, insula y sistema límbico, a menudo asimétrica.' },
   { front: 'Electroencefalograma en la encefalitis', back: 'Enlentecimiento temporal y detección de CRISIS NO CONVULSIVAS.' },

@@ -15,7 +15,7 @@ export const calculators = [
   {
     key: 'nodulo-doloroso', title: 'Orientación del nódulo o placa dolorosa', accent: '#9c3a52',
     subtitle: 'La profundidad y una pregunta: ¿se úlcera?',
-    incompleteMsg: 'Elige a que profundidad está la lesión.',
+    incompleteMsg: 'Elige a qué profundidad está la lesión.',
     fields: [
       { name: 'profundidad', id: 'er-nd-prof', type: 'select', label: '¿Dónde está la lesión?', options: [
         { value: '', label: 'Elegir...' },

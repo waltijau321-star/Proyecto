@@ -311,7 +311,7 @@ export const figurasClasificacion = ['quemadura-nueves', 'quemadura-liquidos'];
 
 export const figuras = {
   'quemadura-profundidad': {
-    titulo: 'Profundidad: como se reconoce y que implica',
+    titulo: 'Profundidad: cómo se reconoce y qué implica',
     fuente: 'Adaptado de la figura 1 de Jeschke MG, et al. Burn injury. Nat Rev Dis Primers 2020;6:11.',
     html: `
       <div class="table-wrap">

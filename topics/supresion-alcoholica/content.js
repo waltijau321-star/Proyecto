@@ -30,7 +30,7 @@ export const content = {
     clinica: {
       tituloA: 'La abstinencia que se ve venir',
       tituloB: 'La abstinencia que se disfraza',
-      compensada: 'Ansiedad, insomnio, sueños vividos, anorexia, náuseas, cefalea, temblor, sudoración, taquicardia, hipertensión, hiperreflexia y febrícula, que empiezan entre 6 y 24 horas después de reducir o suspender el consumo. El diagnóstico se hace con criterios como los del DSM-5, y la clave es la historia: cuanto bebe, con que frecuencia y a que hora fue la última toma, completada con familiares cuando hace falta.',
+      compensada: 'Ansiedad, insomnio, sueños vividos, anorexia, náuseas, cefalea, temblor, sudoración, taquicardia, hipertensión, hiperreflexia y febrícula, que empiezan entre 6 y 24 horas después de reducir o suspender el consumo. El diagnóstico se hace con criterios como los del DSM-5, y la clave es la historia: cuánto bebe, con qué frecuencia y a qué hora fue la última toma, completada con familiares cuando hace falta.',
       descompensada: 'La que no se presenta en orden: una convulsión sin otros síntomas llamativos, un delirium en el postoperatorio o en la unidad de críticos, o un paciente que no refiere el consumo. Los betabloqueantes pueden enmascarar los signos autonómicos. Una alcoholemia positiva no descarta la abstinencia: puede haber síntomas con alcohol todavía en sangre, y eso es en si un factor de riesgo de complicación. Y en el anciano el calendario puede ser distinto.'
     },
     laboratorio: [
@@ -90,7 +90,7 @@ export const content = {
       seguimiento_hospitalario: 'En la abstinencia moderada o grave, reevaluar cada 1 a 4 horas durante 24 horas; estabilizado (CIWA-Ar menor de 10 durante 24 horas), cada 4 a 8 horas.',
       seguimiento_ambulatorio: 'La abstinencia leve con bajo riesgo puede observarse hasta 36 horas, después de las cuales es improbable un cuadro grave.',
       pronostico: 'La identificación precoz y el tratamiento reducen la progresión a formas graves o complicadas.',
-      algoritmo: ['Cribar el consumo en todo ingreso', 'Preguntar cuanto, cada cuanto y cuando fue la última toma', 'Estimar el riesgo: factores individuales y PAWSS', 'Medir la gravedad con CIWA-Ar, sin usarla para diagnosticar', 'Riesgo alto: tratar aunque los síntomas sean leves', 'No esperar al laboratorio para empezar']
+      algoritmo: ['Cribar el consumo en todo ingreso', 'Preguntar cuánto, cada cuánto y cuándo fue la última toma', 'Estimar el riesgo: factores individuales y PAWSS', 'Medir la gravedad con CIWA-Ar, sin usarla para diagnosticar', 'Riesgo alto: tratar aunque los síntomas sean leves', 'No esperar al laboratorio para empezar']
     },
     {
       nombre: 'Benzodiacepinas: primera línea',
@@ -191,7 +191,7 @@ export const content = {
     {
       nombre: 'Ámbito de tratamiento y después de la abstinencia',
       color: '#8a5a2e',
-      definicion: 'Decisión sobre donde tratar la abstinencia y oportunidad de iniciar el tratamiento del trastorno por consumo de alcohol.',
+      definicion: 'Decisión sobre dónde tratar la abstinencia y oportunidad de iniciar el tratamiento del trastorno por consumo de alcohol.',
       fisiopatologia: 'No aplica.',
       epidemiologia: 'La abstinencia puede manejarse de forma segura en un entorno ambulatorio en los pacientes con pocos factores de riesgo o con riesgos mitigados.',
       factores_riesgo: ['Abstinencia grave o complicada', 'Intoxicación actual', 'Antecedente de convulsiones o delirium', 'Comorbilidad médica o psiquiátrica significativa', 'Escaso apoyo o entorno inseguro', 'Riesgo de suicidio'],
@@ -319,7 +319,7 @@ export const figuras = {
     html: `
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Horas tras la última toma</th><th>Que aparece</th></tr></thead>
+          <thead><tr><th>Horas tras la última toma</th><th>Qué aparece</th></tr></thead>
           <tbody>
             <tr><td class="figure-org">6 a 24</td><td>Síntomas iniciales: ansiedad, insomnio, sueños vividos, anorexia, náuseas, cefalea, temblor, sudoración, taquicardia, hipertensión, hiperreflexia</td></tr>
             <tr><td class="figure-org">Desde 8, pico a las 24, hasta 48</td><td><span class="figure-tag fail">Convulsiones</span> Pueden llegar sin otros síntomas llamativos</td></tr>
@@ -328,7 +328,7 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">No todos los pacientes recorren las etapas en orden, y en el <strong>anciano</strong> el calendario puede ser distinto; el consumo simultáneo de otros sedantes también lo modifica. El calendario sirve para saber <strong>cuanto queda de ventana de riesgo</strong>: en la abstinencia leve con bajo riesgo, pasadas <strong>36 horas</strong> es improbable que aparezca un cuadro grave. Y para descartar: una convulsión solo se atribuye a la abstinencia si hubo una suspensión o reducción clara del consumo en las <strong>24 a 48 horas</strong> previas.</div>`
+      <div class="figure-grade-box">No todos los pacientes recorren las etapas en orden, y en el <strong>anciano</strong> el calendario puede ser distinto; el consumo simultáneo de otros sedantes también lo modifica. El calendario sirve para saber <strong>cuánto queda de ventana de riesgo</strong>: en la abstinencia leve con bajo riesgo, pasadas <strong>36 horas</strong> es improbable que aparezca un cuadro grave. Y para descartar: una convulsión solo se atribuye a la abstinencia si hubo una suspensión o reducción clara del consumo en las <strong>24 a 48 horas</strong> previas.</div>`
   },
   'supresion-gravedad': {
     titulo: 'Gravedad, riesgo y lo que implica',

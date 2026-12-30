@@ -90,7 +90,7 @@ export const calculators = [
         { value: '2-3', label: 'Dos o tres' },
         { value: '4+', label: 'Cuatro o más' }
       ], row: 'mn1' },
-      { name: 'deteccion', id: 'mel-det', type: 'select', label: 'Como se detectaron', options: [
+      { name: 'deteccion', id: 'mel-det', type: 'select', label: 'Cómo se detectaron', options: [
         { value: 'oculto', label: 'Clínicamente ocultos (centinela)' },
         { value: 'detectado', label: 'Clínicamente detectados' },
         { value: 'adheridos', label: 'Ganglios adheridos entre si' }
@@ -190,7 +190,7 @@ export const calculators = [
 
   {
     key: 'estudio-extension', title: 'Estudio de extensión y pruebas moleculares', accent: '#8a5a2e',
-    subtitle: 'Que se pide y desde que estadio',
+    subtitle: 'Qué se pide y desde qué estadio',
     incompleteMsg: 'Elige el estadio.',
     fields: [
       { name: 'estadio', id: 'mel-ee-est', type: 'select', label: 'Estadio', options: [
@@ -333,7 +333,7 @@ export const calculators = [
       let s = `<strong style="color:#7a3a6b;font-size:14.5px;">${r.principal}</strong>`;
       s += `<br><span style="opacity:.9;">${r.motivo}</span>`;
       if (r.extras.length) s += `<div style="margin-top:10px;font-size:12.5px;opacity:.9;">${r.extras.map(e => '&bull; ' + e).join('<br>')}</div>`;
-      s += '<br><span style="opacity:.75;font-size:12.5px;">En todos los escenarios, el ensayo clínico es la opción preferida cuando existe, y la decisión final se toma en comité considerando el tratamiento neoadyuvante o adyuvante previo y cuando apareció la recidiva.</span>';
+      s += '<br><span style="opacity:.75;font-size:12.5px;">En todos los escenarios, el ensayo clínico es la opción preferida cuando existe, y la decisión final se toma en comité considerando el tratamiento neoadyuvante o adyuvante previo y cuándo apareció la recidiva.</span>';
       return s;
     },
     fragment: r => `primera línea: ${r.principal.toLowerCase()}`

@@ -190,7 +190,7 @@ export const calculators = [
 
   {
     key: 'indicacion-depuracion', title: 'Depuración extrarrenal: hace falta ya?', accent: '#8c3a5c',
-    subtitle: 'Las indicaciones que no se discuten, y que dicen los ensayos sobre adelantarse',
+    subtitle: 'Las indicaciones que no se discuten, y qué dicen los ensayos sobre adelantarse',
     incompleteMsg: 'Marca las situaciones presentes y elige el estadio y la situación hemodinámica.',
     fields: [
       { name: 'acidosis', id: 'lr-in-a', type: 'checkbox', label: 'Acidosis metabólica grave y refractaria al tratamiento médico', row: 'r1' },

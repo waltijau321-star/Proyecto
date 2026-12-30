@@ -131,7 +131,7 @@ export const calculators = [
   {
     key: 'prurito-estudio', title: 'Prurito sin lesión primaria: el escalón que toca', accent: '#5a7a8a',
     subtitle: 'Para no pedirlo todo de golpe',
-    incompleteMsg: 'Indica cuantas semanas lleva y si hay una dermatosis que lo explique.',
+    incompleteMsg: 'Indica cuántas semanas lleva y si hay una dermatosis que lo explique.',
     fields: [
       { name: 'semanas', id: 'mcs-pe-s', type: 'number', step: '1', label: 'Semanas de evolución', placeholder: 'ej. 10' },
       { name: 'lesionPrimaria', id: 'mcs-pe-lp', type: 'select', label: '¿Hay una dermatosis primaria que lo explique?', options: [
@@ -250,7 +250,7 @@ export const calculators = [
 
   {
     key: 'signo-a-donde', title: 'El índice: de un signo a un tema', accent: '#6b5a8c',
-    subtitle: 'Que buscar, con que frecuencia y donde sigue',
+    subtitle: 'Qué buscar, con qué frecuencia y dónde sigue',
     incompleteMsg: 'Elige el signo que tienes delante.',
     fields: [
       { name: 'signo', id: 'mcs-sd-s', type: 'select', label: 'Signo que tienes delante', options: [

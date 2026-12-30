@@ -77,7 +77,7 @@ export const quiz = [
 ];
 
 export const flashcards = [
-  { front: 'Como se diagnostica la tormenta tiroidea', back: 'Clínicamente: no hay ninguna cifra hormonal que la defina ni que la excluya.' },
+  { front: 'Cómo se diagnostica la tormenta tiroidea', back: 'Clínicamente: no hay ninguna cifra hormonal que la defina ni que la excluya.' },
   { front: 'Umbrales de la escala de Burch y Wartofsky', back: '45 o más muy sugestiva; 25 a 44 tormenta inminente (se trata igual); menos de 25 improbable.' },
   { front: 'Dominios de la escala de Burch y Wartofsky', back: 'Temperatura, sistema nervioso central, digestivo e hígado, frecuencia cardiaca, insuficiencia cardiaca, fibrilación auricular y precipitante.' },
   { front: 'Tionamida de la crisis tirotóxica', back: 'Propiltiouracilo, porque además bloquea la conversión periférica de T4 en T3.' },
@@ -94,19 +94,19 @@ export const flashcards = [
   { front: 'Perfil típico del coma mixedematoso', back: 'Mujer anciana en invierno, con hipotiroidismo desconocido o con la levotiroxina abandonada.' },
   { front: 'Triada del coma mixedematoso', back: 'Alteración del nivel de conciencia, hipotermia SIN escalofríos y un precipitante.' },
   { front: 'Orden del glucocorticoide y la levotiroxina', back: 'Hidrocortisona ANTES o a la vez que la hormona tiroidea.' },
-  { front: 'Por que ese orden', back: 'La hormona tiroidea acelera el aclaramiento del cortisol y puede precipitar una crisis addisoniana.' },
+  { front: 'Por qué ese orden', back: 'La hormona tiroidea acelera el aclaramiento del cortisol y puede precipitar una crisis addisoniana.' },
   { front: 'Vía de la levotiroxina en el coma mixedematoso', back: 'Intravenosa: el íleo y el edema de mucosa hacen la absorción oral poco fiable.' },
   { front: 'Dosis de carga de levotiroxina', back: '200 a 400 microgramos intravenosos, menor en el anciano, el bajo peso o la cardiopatía coronaria.' },
-  { front: 'Como se recalienta al paciente', back: 'De forma PASIVA con mantas. El calentamiento activo produce vasodilatación y colapso circulatorio.' },
+  { front: 'Cómo se recalienta al paciente', back: 'De forma PASIVA con mantas. El calentamiento activo produce vasodilatación y colapso circulatorio.' },
   { front: 'Causa inmediata de muerte más frecuente', back: 'La hipoventilación con hipercapnia: umbral bajo para intubar.' },
   { front: 'Manejo de la hiponatremia del coma mixedematoso', back: 'Restricción hídrica; salino hipertónico solo si es grave o sintomática, con corrección lenta.' },
   { front: 'Trampa de la infección en el coma mixedematoso', back: 'Puede cursar sin fiebre ni leucocitosis: umbral muy bajo para antibioterapia empírica.' },
   { front: 'Escala diagnóstica del coma mixedematoso', back: 'Popoveniuc: 60 puntos o más muy probable; de 25 a 59, paciente en riesgo.' },
   { front: 'TSH poco elevada con sospecha de coma mixedematoso', back: 'No lo descarta: puede ser de origen central o estar frenada por dopamina o glucocorticoides.' },
   { front: 'Mortalidad del coma mixedematoso', back: 'Del 20 al 40% incluso con tratamiento adecuado.' },
-  { front: 'Por que evitar sedantes en el coma mixedematoso', back: 'Su metabolismo está enlentecido y prolongan la hipoventilación; además son un precipitante frecuente.' },
+  { front: 'Por qué evitar sedantes en el coma mixedematoso', back: 'Su metabolismo está enlentecido y prolongan la hipoventilación; además son un precipitante frecuente.' },
   { front: 'Papel de la liotironina', back: 'Razonable porque la conversión periférica está frenada, con mayor riesgo de arritmia en el anciano.' },
-  { front: 'Por que se retira el yodo al controlar la tormenta', back: 'Su efecto se agota por el fenómeno de escape, y además impide el yodo radiactivo posterior.' },
+  { front: 'Por qué se retira el yodo al controlar la tormenta', back: 'Su efecto se agota por el fenómeno de escape, y además impide el yodo radiactivo posterior.' },
   { front: 'Diagnóstico diferencial que más se parece a la tormenta', back: 'La sepsis, que además puede ser su precipitante.' },
   { front: 'Regla común a las dos urgencias', back: 'Tratar con la sospecha clínica, sin esperar al perfil hormonal, y buscar siempre el precipitante.' }
 ];

@@ -100,7 +100,7 @@ export const calculators = [
   },
 
   {
-    key: 'ambito-abstinencia', title: 'Donde tratar la abstinencia', accent: '#8a5a2e',
+    key: 'ambito-abstinencia', title: 'Dónde tratar la abstinencia', accent: '#8a5a2e',
     subtitle: 'Criterios de la guía para el alta desde urgencias',
     incompleteMsg: 'Elige la gravedad actual.',
     fields: [

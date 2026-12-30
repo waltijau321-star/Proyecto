@@ -135,7 +135,7 @@ const parametrosTablaHtml = `
   <table style="border-collapse:collapse;width:100%;min-width:460px;">
     <thead><tr style="background:var(--panel2);">
       <th style="text-align:left;padding:4px 6px;border:1px solid var(--line);">Parámetro</th>
-      <th style="text-align:left;padding:4px 6px;border:1px solid var(--line);">Que es</th>
+      <th style="text-align:left;padding:4px 6px;border:1px solid var(--line);">Qué es</th>
       <th style="text-align:left;padding:4px 6px;border:1px solid var(--line);">Habitual / objetivo</th>
     </tr></thead>
     <tbody>
@@ -250,7 +250,7 @@ ${figBlock('Figura 3', 'Anatomía de una respiración mecánica: presiones, tiem
   <li><strong>Volumen corriente</strong> (en los modos de volumen): aire que entra en cada respiración. Se fija en 6 mL/kg de <strong>peso predicho</strong> por la talla y el sexo (rango protector 4 a 8), no por el peso real.</li>
   <li><strong>Presión inspiratoria o presión de soporte</strong> (en los modos de presión): la presión con la que el ventilador asiste cada respiración por encima de la PEEP; el volumen resultante depende de la distensibilidad y del esfuerzo del paciente.</li>
   <li><strong>Frecuencia respiratoria</strong>: respiraciones por minuto que garantiza el ventilador. Junto con el volumen corriente define la <strong>ventilación minuto</strong>, que es la que determina la PaCO2 (más ventilación minuto, menos PaCO2).</li>
-  <li><strong>Tiempo inspiratorio y relación I:E</strong>: cuanto dura la inspiración frente a la espiración (habitual 1:2). En el paciente obstructivo se alarga la espiración (1:3 o 1:4) para dar tiempo a vaciar el pulmón y evitar el auto-PEEP.</li>
+  <li><strong>Tiempo inspiratorio y relación I:E</strong>: cuánto dura la inspiración frente a la espiración (habitual 1:2). En el paciente obstructivo se alarga la espiración (1:3 o 1:4) para dar tiempo a vaciar el pulmón y evitar el auto-PEEP.</li>
   <li><strong>Flujo inspiratorio y su patrón</strong> (en los modos de volumen): la velocidad con la que se entrega el volumen corriente; un flujo insuficiente aumenta el trabajo y genera asincronía.</li>
   <li><strong>Sensibilidad del trigger</strong>: el umbral (de presión, unos -1 a -2 cmH2O, o de flujo, unos 1 a 3 L/min) al que el esfuerzo del paciente inicia una respiración asistida. Un trigger poco sensible obliga a un esfuerzo excesivo; demasiado sensible provoca autodisparo.</li>
   <li><strong>Trigger espiratorio o ciclado</strong> (en presión de soporte): el porcentaje del flujo pico (habitual 25%) al que el ventilador da por terminada la inspiración. Mal ajustado produce ciclado precoz o tardío.</li>
@@ -627,12 +627,12 @@ export const modalLabels = {
   fisiopatologia: 'Fundamento fisiológico',
   epidemiologia: 'Indicaciones',
   factores_riesgo: 'Contraindicaciones y cautelas',
-  clinica: 'Como se aplica y se ajusta',
+  clinica: 'Cómo se aplica y se ajusta',
   criterios_dx: 'Parámetros y ajuste inicial',
   laboratorio: 'Monitorización',
   imagen: 'Imagen y ecografía',
   complementarios: 'Consideraciones',
-  dx_diferencial: 'Alternativas y cuando cambiar',
+  dx_diferencial: 'Alternativas y cuándo cambiar',
   tx_medico: 'Objetivos y medidas asociadas',
   tx_farmacologico: 'Fármacos y sedoanalgesia',
   tx_intervencionista: 'Maniobras y escalado',
@@ -646,7 +646,7 @@ export const modalLabels = {
 export const arbol = {
   root: { title: 'VENTILACIÓN MECÁNICA', color: '#2e6b7a', target: 'definicion' },
   branches: [
-    { title: 'Modalidades y escenarios', sub: 'Como se aplica y se ajusta', color: '#3d5a73', target: 'complicaciones', leaves: [
+    { title: 'Modalidades y escenarios', sub: 'Cómo se aplica y se ajusta', color: '#3d5a73', target: 'complicaciones', leaves: [
       { title: 'Vía aérea e inicio de la VM', sub: 'Intubación de secuencia rápida, tubo, traqueostomía', color: '#2e6b7a', target: 'complicaciones' },
       { title: 'Ventilación no invasiva', sub: 'CPAP y binivel', color: '#3d5a73', target: 'complicaciones' },
       { title: 'Cánula de alto flujo', sub: 'Alto flujo humidificado; índice ROX', color: '#3f6b52', target: 'complicaciones' },

@@ -46,7 +46,7 @@ export const calculators = [
         if (r.ferina) s += 'En la tos ferina el macrólido corta la TRANSMISIÓN más que el curso clínico, y hay que añadir aislamiento durante 5 días, declaración y profilaxis de los contactos de riesgo. ';
       } else {
         s += '<strong style="color:#3f6b52;">NO está indicado el antibiótico.</strong> Se trata de una bronquitis aguda de adulto sano, vírica en más del 90% de los casos. El beneficio del antibiótico aquí es de aproximadamente medio día menos de tos, a costa de efectos adversos y de resistencias. ';
-        s += '<br><strong>Lo que si se hace:</strong> nombrar el diagnóstico (decir "es una bronquitis vírica" funciona mejor que decir "no es nada"), explicar la duración esperable, ofrecer tratamiento sintomático y dejar una red de seguridad explícita sobre cuando volver. Valorar RECETA DIFERIDA si la presión es alta: reduce el consumo frente a la prescripción inmediata sin empeorar la satisfacción.';
+        s += '<br><strong>Lo que si se hace:</strong> nombrar el diagnóstico (decir "es una bronquitis vírica" funciona mejor que decir "no es nada"), explicar la duración esperable, ofrecer tratamiento sintomático y dejar una red de seguridad explícita sobre cuándo volver. Valorar RECETA DIFERIDA si la presión es alta: reduce el consumo frente a la prescripción inmediata sin empeorar la satisfacción.';
       }
       if (r.esputo) {
         s += '<br><strong style="color:#8a6a1f;">El esputo purulento NO cambia la decisión.</strong> El color se debe a la mieloperoxidasa de los neutrófilos, que acuden igual en una infección vírica. Es el malentendido que más recetas innecesarias genera, y conviene desmontarlo de forma explícita con el paciente.';
@@ -100,7 +100,7 @@ export const calculators = [
       let s = '';
       if (!r.pedir) {
         s += '<strong style="color:#3f6b52;">Los cuatro datos de cabecera son normales.</strong> En un adulto por lo demás sano, la neumonía es MUY IMPROBABLE: no hace falta radiografía ni antibiótico. ';
-        s += 'Lo que si hace falta es explicar que la tos dura una media de unas 3 semanas, ofrecer tratamiento sintomático y dejar claro cuando volver: fiebre alta persistente, disnea, dolor torácico o empeoramiento.';
+        s += 'Lo que si hace falta es explicar que la tos dura una media de unas 3 semanas, ofrecer tratamiento sintomático y dejar claro cuándo volver: fiebre alta persistente, disnea, dolor torácico o empeoramiento.';
         s += `<br><span style="opacity:.75;">Nota sobre la frecuencia respiratoria de ${r.fr}: es el dato que mejor discrimina y el que menos se mide. Conviene haberla contado, no estimado.</span>`;
         return s;
       }
@@ -118,7 +118,7 @@ export const calculators = [
 
   {
     key: 'tos-ferina', title: 'Sospecha y manejo de la tos ferina', accent: '#8a6a1f',
-    subtitle: 'Que prueba pedir depende de cuanto lleva tosiendo',
+    subtitle: 'Qué prueba pedir depende de cuánto lleva tosiendo',
     incompleteMsg: 'Introduce las semanas de tos y marca los datos clínicos presentes.',
     fields: [
       { name: 'semanas', id: 'ba-tf-s', type: 'number', step: '0.5', label: 'Semanas de tos', placeholder: 'ej. 3', row: 'r1' },

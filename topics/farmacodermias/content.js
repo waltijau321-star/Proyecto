@@ -45,7 +45,7 @@ export const content = {
     ],
     no_invasivos: [
       { metodo: 'SCORTEN (calculadora disponible)', interpretacion: 'Siete variables al ingreso que estiman la mortalidad de la necrólisis epidérmica tóxica. Incluye la superficie despegada, que además clasifica el cuadro.', cutoff: 'Cada punto sube la mortalidad de forma marcada' },
-      { metodo: 'Banderas de gravedad (calculadora disponible)', interpretacion: 'Comprueba de forma ordenada las seis banderas y orienta hacia cual de las farmacodermias graves encaja mejor.', cutoff: 'Una sola bandera ya cambia el nivel de cuidados' },
+      { metodo: 'Banderas de gravedad (calculadora disponible)', interpretacion: 'Comprueba de forma ordenada las seis banderas y orienta hacia cuál de las farmacodermias graves encaja mejor.', cutoff: 'Una sola bandera ya cambia el nivel de cuidados' },
       { metodo: 'Cronología del fármaco (calculadora disponible)', interpretacion: 'Cruza el tipo de reacción con el tiempo transcurrido desde que se inicio cada fármaco, que es el dato más útil para señalar al culpable.', cutoff: 'Cada reacción tiene su ventana de latencia' },
       { metodo: 'Soporte en la eritrodermia (calculadora disponible)', interpretacion: 'Estima las necesidades de reposición y recuerda lo que hay que corregir cuando la piel deja de funcionar como barrera.', cutoff: 'Temperatura, volumen, albúmina y búsqueda de infección' },
       { metodo: 'Algoritmo ALDEN', interpretacion: 'Herramienta específica para atribuir la causalidad de una necrólisis epidérmica a un fármaco concreto: valora latencia, presencia del fármaco el día del inicio, exposición previa, notoriedad del fármaco y causas alternativas.', cutoff: 'La guía latinoamericana lo sugiere ante duda sobre el culpable' },
@@ -66,7 +66,7 @@ export const content = {
       { nombre: 'Banderas de gravedad (calculadora disponible)', componentes: 'Fiebre, afectación de mucosas, dolor cutáneo, edema facial, ampollas o signo de Nikolsky, y alteración analítica.', formula: 'Presencia o ausencia de cada una.', interpretacion: 'Es la herramienta más útil del tema y no necesita nada más que la exploración. Ninguna bandera hace muy probable un exantema benigno; una sola bandera obliga a replantear el nivel de cuidados.' },
       { nombre: 'Cronología del fármaco (calculadora disponible)', componentes: 'Tipo de reacción y días transcurridos desde el inicio de cada fármaco sospechoso.', formula: 'Comparación con la ventana de latencia propia de cada reacción.', interpretacion: 'Es el dato que más rinde para señalar al culpable: la pustulosis aparece en uno o dos días, el exantema maculopapular entre 4 y 14, el Stevens-Johnson entre una y tres semanas, y el DRESS entre dos y ocho semanas. Un fármaco que empezó ayer casi nunca explica un DRESS.' },
       { nombre: 'Criterios de DRESS', componentes: 'Exantema, fiebre, adenopatías, eosinofilia o linfocitos atípicos, afectación de al menos un órgano interno y curso prolongado.', formula: 'Sistemas de puntuación que gradúan el caso en posible, probable o definitivo.', interpretacion: 'Su utilidad práctica es recordar que el DRESS es un diagnóstico SISTÉMICO y no cutáneo: sin analítica no se puede diagnosticar ni excluir, y el órgano que más veces marca el pronóstico es el hígado.' },
-      { nombre: 'Algoritmo ALDEN', componentes: 'Latencia, presencia del fármaco el día del inicio, exposición previa, notoriedad del fármaco como causa de necrólisis y presencia de causas alternativas.', formula: 'Puntuación por fármaco.', interpretacion: 'La guía latinoamericana lo sugiere cuando hay dudas sobre cual de varios fármacos es el responsable, que es la situación habitual en un paciente polimedicado. Identificar al culpable no es académico: de ello depende que el paciente pueda recibir tratamientos seguros en el futuro.' }
+      { nombre: 'Algoritmo ALDEN', componentes: 'Latencia, presencia del fármaco el día del inicio, exposición previa, notoriedad del fármaco como causa de necrólisis y presencia de causas alternativas.', formula: 'Puntuación por fármaco.', interpretacion: 'La guía latinoamericana lo sugiere cuando hay dudas sobre cuál de varios fármacos es el responsable, que es la situación habitual en un paciente polimedicado. Identificar al culpable no es académico: de ello depende que el paciente pueda recibir tratamientos seguros en el futuro.' }
     ]
   },
   complicaciones: [
@@ -336,7 +336,7 @@ export const figuras = {
     html: `
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Bandera</th><th>Que sugiere</th></tr></thead>
+          <thead><tr><th>Bandera</th><th>Qué sugiere</th></tr></thead>
           <tbody>
             <tr><td class="figure-org">Fiebre alta</td><td>Cualquiera de las graves. Un exantema banal no da fiebre alta</td></tr>
             <tr><td class="figure-org">Afectación de MUCOSAS</td><td>Stevens-Johnson y necrólisis epidérmica (en el 80% hay dos o más mucosas)</td></tr>

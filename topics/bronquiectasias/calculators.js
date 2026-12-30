@@ -211,7 +211,7 @@ export const calculators = [
   {
     key: 'pseudomonas-bronquiectasias', title: 'Pseudomonas: erradicar o suprimir', accent: '#7a2f5c',
     subtitle: 'El primer aislamiento no se maneja igual que la colonización crónica',
-    incompleteMsg: 'Indica cuantos cultivos positivos hay y como están separados en el tiempo.',
+    incompleteMsg: 'Indica cuántos cultivos positivos hay y cómo están separados en el tiempo.',
     fields: [
       { name: 'cultivos', id: 'br-ps-cu', type: 'number', step: '1', label: 'Cultivos positivos para Pseudomonas en los últimos 12 meses', placeholder: 'ej. 2', row: 'r1' },
       { name: 'separados', id: 'br-ps-se', type: 'select', label: 'Separación entre los cultivos positivos', row: 'r1', options: [

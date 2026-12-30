@@ -80,7 +80,7 @@ export const flashcards = [
   { front: 'Definición de asma en una palabra', back: 'VARIABLE: síntomas que varían y limitación variable al flujo aéreo espiratorio.' },
   { front: 'Prueba broncodilatadora positiva en el adulto', back: 'Ascenso del FEV1 mayor del 12% Y de más de 200 mL.' },
   { front: 'Variabilidad del flujo pico diagnóstica', back: 'Amplitud diurna media mayor del 10% en el adulto, en 2 semanas con dos medidas diarias.' },
-  { front: 'Cuando hay que documentar la variabilidad', back: 'ANTES de iniciar el corticoide inhalado: después la variabilidad se aplana.' },
+  { front: 'Cuándo hay que documentar la variabilidad', back: 'ANTES de iniciar el corticoide inhalado: después la variabilidad se aplana.' },
   { front: 'Papel del óxido nítrico exhalado', back: 'Marcador de inflamación tipo 2 y de adherencia. NO es criterio diagnóstico.' },
   { front: 'Valor de la provocación con metacolina', back: 'Muy sensible y poco específica: su valor está en el resultado NEGATIVO, que descarta.' },
   { front: 'Regla que ha cambiado el tratamiento del asma', back: 'El broncodilatador de acción corta en monoterapia no es tratamiento para NADIE.' },
@@ -92,7 +92,7 @@ export const flashcards = [
   { front: 'Control y riesgo futuro', back: 'Son dimensiones INDEPENDIENTES: se puede estar poco sintomático y en alto riesgo.' },
   { front: 'Factor de riesgo más potente de muerte por asma', back: 'La intubación o el ingreso en cuidados intensivos por asma en cualquier momento.' },
   { front: 'Consumo de rescate que marca riesgo', back: 'Más de un envase al mes se asocia a crisis graves y a mortalidad.' },
-  { front: 'Como se define la gravedad del asma', back: 'De forma retrospectiva, por el escalón de tratamiento necesario para el control.' },
+  { front: 'Cómo se define la gravedad del asma', back: 'De forma retrospectiva, por el escalón de tratamiento necesario para el control.' },
   { front: 'Corticoide sistémico en la crisis', back: 'En la PRIMERA HORA: prednisona 40 a 50 mg, 5 a 7 días, sin pauta descendente.' },
   { front: 'Objetivo de saturación en la crisis', back: 'Del 93 al 95% en el adulto y del 94 al 98% en la gestante.' },
   { front: 'PaCO2 normal en plena crisis', back: 'Signo de ALARMA: el paciente ya no puede mantener la hiperventilación.' },
@@ -107,7 +107,7 @@ export const flashcards = [
   { front: 'Biológico si los eosinófilos son bajos', back: 'Tezepelumab, el único eficaz sin fenotipo tipo 2 claro.' },
   { front: 'Pregunta clave del asma ocupacional', back: '¿Mejora en vacaciones y fines de semana? El tratamiento es retirar la exposición.' },
   { front: 'Mecanismo de la enfermedad exacerbada por antiinflamatorios', back: 'Desvio del ácido araquidónico hacia los leucotrienos al inhibirse la ciclooxigenasa 1.' },
-  { front: 'Como NO se diagnostica esa enfermedad', back: 'Con pruebas de alergia: no es IgE mediada. Se confirma con provocación controlada.' },
+  { front: 'Cómo NO se diagnostica esa enfermedad', back: 'Con pruebas de alergia: no es IgE mediada. Se confirma con provocación controlada.' },
   { front: 'Corticoide inhalado en el embarazo', back: 'No se suspende: el riesgo de la crisis para el feto supera al del fármaco.' }
 ];
 

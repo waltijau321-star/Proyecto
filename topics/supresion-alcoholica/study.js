@@ -60,7 +60,7 @@ export const quiz = [
     { q:'¿Cuál es el diagnóstico más probable?', options:['Alucinosis alcohólica', 'Delirium por supresión', 'Abstinencia leve', 'Demencia con cuerpos de Lewy'], correct:1 },
     { q:'¿Con qué escala se sigue?', options:['La CIWA-Ar', 'La PAWSS', 'La RASS', 'La AUDIT'], correct:2 },
     { q:'¿Qué fármaco es la primera línea?', options:['Haloperidol solo', 'Clonidina oral', 'Dexmedetomidina sola', 'Benzodiacepina intravenosa'], correct:3 }
-  ], explanation:'Confusión, alucinaciones e hiperactividad autonómica al cuarto día de abstinencia no reconocida: delirium por supresión. Se sigue con CAM-ICU, RASS o MINDS, no con la CIWA-Ar. La primera línea son las benzodiacepinas intravenosas hasta somnolencia ligera; los antipsicóticos solo como coadyuvantes, y los agonistas alfa-2 no se usan para el delirium. El caso muestra por que hay que cribar el consumo en todo ingreso.', dificultad:'intermedio' },
+  ], explanation:'Confusión, alucinaciones e hiperactividad autonómica al cuarto día de abstinencia no reconocida: delirium por supresión. Se sigue con CAM-ICU, RASS o MINDS, no con la CIWA-Ar. La primera línea son las benzodiacepinas intravenosas hasta somnolencia ligera; los antipsicóticos solo como coadyuvantes, y los agonistas alfa-2 no se usan para el delirium. El caso muestra por qué hay que cribar el consumo en todo ingreso.', dificultad:'intermedio' },
 
   { type:'cascade', vignette:'Mujer de 42 años en urgencias por abstinencia. CIWA-Ar de 7. No está intoxicada. Nunca ha tenido convulsiones ni delirium. Sin otras enfermedades relevantes. Vive con su pareja, que puede supervisar la medicación, y puede volver a consulta en dos días.', steps:[
     { q:'¿Qué gravedad tiene?', options:['Moderada', 'Grave', 'Complicada', 'Leve'], correct:3 },
@@ -93,7 +93,7 @@ export const flashcards = [
   { front:'Primera línea', back:'Benzodiacepinas: reducen síntomas, convulsiones y delirium.' },
   { front:'Dosificación preferida', back:'Guiada por SÍNTOMAS. Pauta fija solo si no se puede, y aun así con dosis extra según síntomas.' },
   { front:'Abstinencia grave', back:'Dosis de CARGA inicial con diazepam o clordiazepoxido.' },
-  { front:'Que benzodiacepina', back:'Ninguna es más eficaz, pero se prefieren las de acción larga. Con hepatopatía, una de menor metabolismo hepático.' },
+  { front:'Qué benzodiacepina', back:'Ninguna es más eficaz, pero se prefieren las de acción larga. Con hepatopatía, una de menor metabolismo hepático.' },
   { front:'Si no se controla', back:'Primero subir la dosis. Después, reconsiderar el ámbito, cambiar de fármaco o añadir coadyuvante.' },
   { front:'Alfa-2 y betabloqueantes', back:'Solo coadyuvantes para la hiperactividad autonómica. No previenen convulsiones ni delirium.' },
   { front:'Lo que no se usa', back:'Alcohol oral o intravenoso, baclofeno, valproico en monoterapia y magnesio como tratamiento de la abstinencia.' },

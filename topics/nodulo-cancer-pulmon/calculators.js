@@ -23,7 +23,7 @@ function bandaProbabilidad(p) {
 export const calculators = [
   {
     key: 'fleischner', title: 'Seguimiento del nódulo incidental (Fleischner 2017)', accent: '#8c5a2e',
-    subtitle: 'Que hacer con un nódulo hallado por casualidad, según densidad, tamaño y riesgo',
+    subtitle: 'Qué hacer con un nódulo hallado por casualidad, según densidad, tamaño y riesgo',
     incompleteMsg: 'Introduce el diámetro medio del nódulo y elige su densidad, el número de nódulos y el riesgo del paciente.',
     fields: [
       { name: 'excluido', id: 'ncp-fl-exc', type: 'select', label: 'El paciente entra en el ámbito de la guía', options: [
@@ -213,7 +213,7 @@ export const calculators = [
 
   {
     key: 'cribado-pulmon', title: 'Criterios de cribado con tomografía de baja dosis', accent: '#3f6b52',
-    subtitle: 'A quien se le ofrece tomografía anual, y cuando se deja de cribar',
+    subtitle: 'A quién se le ofrece tomografía anual, y cuándo se deja de cribar',
     incompleteMsg: 'Introduce la edad y la carga tabaquica en paquetes-año.',
     fields: [
       { name: 'edad', id: 'ncp-cr-edad', type: 'number', step: '1', label: 'Edad (años)', placeholder: 'ej. 58', row: 'r1' },
@@ -244,7 +244,7 @@ export const calculators = [
     },
     format: r => {
       if (r.invalido) return 'Revisa los valores: edad de 15 a 110 años, carga de 0 a 200 paquetes-año y años desde el abandono de 0 a 90.';
-      if (r.faltaAnos) return 'Es exfumador: indica cuantos años lleva sin fumar. A partir de los 15 años de abstinencia el cribado deja de estar indicado, porque el riesgo residual ya no compensa sus daños.';
+      if (r.faltaAnos) return 'Es exfumador: indica cuántos años lleva sin fumar. A partir de los 15 años de abstinencia el cribado deja de estar indicado, porque el riesgo residual ya no compensa sus daños.';
       if (!r.cumple) {
         return `<strong style="color:#8c3a34;">NO cumple los criterios de cribado</strong> por: ${r.motivos.join('; ')}. Fuera de la población definida, el balance entre beneficio y daño no está demostrado: cribar a quien tiene poco riesgo multiplica los hallazgos falsos, las pruebas sobre lesiones benignas y el sobrediagnóstico. Lo que si está indicado siempre es ofrecer <strong>deshabituación tabaquica</strong>, que es la intervención que más reduce el riesgo.`;
       }

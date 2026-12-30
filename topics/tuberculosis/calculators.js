@@ -153,7 +153,7 @@ export const calculators = [
 
   {
     key: 'hepatotoxicidad-tb', title: 'Hepatotoxicidad por antituberculosos', accent: '#8c3a34',
-    subtitle: 'Cuando se suspende, cuando se vigila y como se reintroduce',
+    subtitle: 'Cuándo se suspende, cuándo se vigila y cómo se reintroduce',
     incompleteMsg: 'Introduce el valor de las transaminasas expresado en veces el límite alto de la normalidad.',
     fields: [
       { name: 'veces', id: 'tb-he-x', type: 'number', step: '0.1', label: 'Transaminasas (veces el límite ALTO de la normalidad)', placeholder: 'ej. 4.2', row: 'r1' },
@@ -206,7 +206,7 @@ export const calculators = [
       { name: 'mejoria', id: 'tb-ai-me', type: 'checkbox', label: 'Mejoría clínica clara: baja la fiebre, disminuye la tos, gana peso', row: 'r2' },
       { name: 'resistencia', id: 'tb-ai-re', type: 'checkbox', label: 'Resistencia demostrada o sospechada (multirresistencia, fracaso previo, contacto con caso resistente)', row: 'r2' },
       { name: 'cultivoNeg', id: 'tb-ai-cn', type: 'checkbox', label: 'Cultivo ya negativizado' },
-      { type: 'note', text: 'Estos criterios se aplican al paciente con tuberculosis pulmonar o laríngea confirmada y en tratamiento. La tuberculosis EXTRAPULMONAR aislada no se transmite por vía aérea y no requiere aislamiento, salvo maniobras que generen aerosoles sobre la lesión. La decisión se toma junto con medicina preventiva y teniendo en cuenta a donde va el paciente al alta: no es lo mismo un domicilio con adultos sanos que una residencia o una casa con niños o inmunodeprimidos.' }
+      { type: 'note', text: 'Estos criterios se aplican al paciente con tuberculosis pulmonar o laríngea confirmada y en tratamiento. La tuberculosis EXTRAPULMONAR aislada no se transmite por vía aérea y no requiere aislamiento, salvo maniobras que generen aerosoles sobre la lesión. La decisión se toma junto con medicina preventiva y teniendo en cuenta a dónde va el paciente al alta: no es lo mismo un domicilio con adultos sanos que una residencia o una casa con niños o inmunodeprimidos.' }
     ],
     compute(v) {
       if (v.dias == null || v.bk == null) return null;

@@ -54,7 +54,7 @@ export const quiz = [
   },
   { q: '¿Qué utilidad tiene la presión venosa central para decidir si dar volumen?', options: ['Ninguna: no predice la respuesta', 'Es el mejor predictor disponible', 'Predice bien por debajo de 8 mmHg', 'Predice solo en el ventilado'], correct: 0, explanation: 'Los metaanálisis lo han mostrado de forma consistente. Puede aportar información sobre congestión, pero no responde a la pregunta de si el paciente va a aumentar su gasto con un bolo.', dificultad: 'intermedio' },
   { q: '¿Cuál es la prueba más útil para predecir la respuesta a volumen?', options: ['La presión venosa central', 'El diámetro de la vena cava aislado', 'La diuresis de la última hora', 'La elevación pasiva de las piernas'], correct: 3, explanation: 'Equivale a un bolo REVERSIBLE, porque si resulta negativa no ha dejado líquido dentro del paciente. Requiere medir el efecto sobre el gasto, no solo mirar la tensión.', dificultad: 'intermedio' },
-  { q: '¿Qué proporción de los pacientes en choque responde a un bolo de volumen?', options: ['Prácticamente todos', 'Alrededor de la mitad', 'Menos de uno de cada diez', 'Solo los hipovolémicos'], correct: 1, explanation: 'Al resto se le añade edema pulmonar, intestinal y renal sin ganar nada. Por eso la pregunta útil no es cuanto volumen dar sino a quien darselo y cuando parar.', dificultad: 'dificil' },
+  { q: '¿Qué proporción de los pacientes en choque responde a un bolo de volumen?', options: ['Prácticamente todos', 'Alrededor de la mitad', 'Menos de uno de cada diez', 'Solo los hipovolémicos'], correct: 1, explanation: 'Al resto se le añade edema pulmonar, intestinal y renal sin ganar nada. Por eso la pregunta útil no es cuánto volumen dar sino a quién dárselo y cuándo parar.', dificultad: 'dificil' },
   { q: '¿Cuál es el vasopresor de primera línea en el choque?', options: ['La noradrenalina', 'La dopamina', 'La adrenalina', 'La fenilefrina'], correct: 0, explanation: 'Se prefiere a la dopamina, que en un ensayo aleatorizado se asoció a más arritmias. La adrenalina tiene su indicación propia en la anafilaxia y en la parada cardiaca.', dificultad: 'facil' },
   {
     type: 'cascade', dificultad: 'dificil',
@@ -100,14 +100,14 @@ export const quiz = [
 ];
 
 export const flashcards = [
-  { front: 'Como se define el choque', back: 'Por la HIPOPERFUSIÓN tisular, no por la tensión arterial.' },
+  { front: 'Cómo se define el choque', back: 'Por la HIPOPERFUSIÓN tisular, no por la tensión arterial.' },
   { front: 'Choque normotenso', back: 'Hipoperfusión con tensión conservada. Es como se escapa el diagnóstico.' },
   { front: 'Las tres ventanas de hipoperfusión', back: 'Piel (moteado, relleno), riñón (oliguria) y cerebro (agitación).' },
   { front: 'Agitación en el paciente frío', back: 'Es hipoperfusión cerebral. Perfundir, NO sedar.' },
   { front: 'Lactato: que aporta', back: 'El ACLARAMIENTO, no la cifra. Sube también por adrenérgicos y hepatopatía.' },
   { front: 'La tensión del hipertenso crónico', back: '118/70 en quien vive en 165/90 puede ser hipotensión grave.' },
   { front: 'Primer signo tensional de la hemorragia', back: 'El estrechamiento de la PRESIÓN DE PULSO, por ascenso de la diastólica.' },
-  { front: 'Cuando cae la sistólica en la hemorragia', back: 'En el grado III, con más del 30% de pérdida. Antes, no.' },
+  { front: 'Cuándo cae la sistólica en la hemorragia', back: 'En el grado III, con más del 30% de pérdida. Antes, no.' },
   { front: 'Los cuatro grados de hemorragia', back: 'I menos del 15%, II del 15 al 30%, III del 31 al 40%, IV más del 40%.' },
   { front: 'Hemoglobina inicial normal', back: 'Esperable: aun no hay hemodilución. NO descarta sangrado importante.' },
   { front: 'Déficit de base', back: 'Se altera antes que la tensión. Aportación de la última edición del manual de trauma.' },
@@ -127,7 +127,7 @@ export const flashcards = [
   { front: 'Ventrículo derecho dilatado con septo aplanado', back: 'Embolia pulmonar masiva. Cuidado con el volumen.' },
   { front: 'La presión venosa central para dar volumen', back: 'NO predice la respuesta. No debe usarse para eso.' },
   { front: 'La mejor prueba de respuesta a volumen', back: 'Elevación pasiva de las piernas: un bolo REVERSIBLE.' },
-  { front: 'Cuantos responden a un bolo', back: 'Alrededor de la mitad. Al resto solo se le añade edema.' },
+  { front: 'Cuántos responden a un bolo', back: 'Alrededor de la mitad. Al resto solo se le añade edema.' },
   { front: 'Vasopresor de primera línea', back: 'NORADRENALINA. Precoz, y por vía periférica si hace falta.' },
   { front: 'Objetivos de reanimación', back: 'Relleno capilar, diuresis, conciencia y aclaramiento del lactato.' },
   { front: 'Choque cardiogénico isquémico', back: 'Lo que más cambia el pronóstico es la REVASCULARIZACIÓN urgente.' },

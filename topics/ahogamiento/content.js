@@ -35,14 +35,14 @@ export const content = {
     laboratorio: [
       { prueba: 'Gasometría arterial', utilidad: 'Indicada si hay hipoxemia o dificultad respiratoria (cianosis, saturación baja, taquipnea, taquicardia persistente) para guiar el soporte respiratorio.' },
       { prueba: 'Hemograma y electrolitos', utilidad: 'NO de rutina. Las alteraciones descritas en perros con grandes volúmenes instilados (11 mL/kg o más) no aparecen con los 1 a 3 mL/kg que aspira el ahogado humano, y ningún estudio ha mostrado alteraciones que guien el tratamiento.' },
-      { prueba: 'Glucemia y tóxicos', utilidad: 'Si la conciencia no se recupera con la reanimación o no se sabe por que se sumergio el paciente: la hipoglucemia o una intoxicación pueden ser la causa del ahogamiento.' },
+      { prueba: 'Glucemia y tóxicos', utilidad: 'Si la conciencia no se recupera con la reanimación o no se sabe por qué se sumergio el paciente: la hipoglucemia o una intoxicación pueden ser la causa del ahogamiento.' },
       { prueba: 'Cultivos de esputo o aspirado y antígenos urinarios', utilidad: 'Solo si tras la reanimación inicial aparece una neumonía, para guiar el antibiótico. Los gérmenes del agua son a menudo atípicos u hongos resistentes a los tratamientos empíricos habituales.' },
       { prueba: 'Temperatura central', utilidad: 'La hipotermia es frecuente porque casi siempre el agua está por debajo de unos 33 grados, y revertirla es prioritario.' },
       { prueba: 'Electrocardiograma', utilidad: 'Tras la reanimación, por la lesión miocárdica hipóxica, y para buscar causas como el QT largo, que se asocia a más ahogamientos.' }
     ],
     no_invasivos: [
       { metodo: 'Grado de Szpilman (calculadora disponible)', interpretacion: 'Clasifica por la auscultación, la presencia de espuma, el edema pulmonar, la tensión y la parada, y asocia una mortalidad a cada grado.', cutoff: 'Del grado 0 (0%) al 6 (93%)' },
-      { metodo: 'Cuando cesar el rescate (calculadora disponible)', interpretacion: 'Aplica los umbrales de la guía de tiempo de sumersión, temperatura del agua y duración de la reanimación.', cutoff: 'Más de 30 min en agua de más de 6 grados, o más de 90 min en agua de menos de 6' },
+      { metodo: 'Cuándo cesar el rescate (calculadora disponible)', interpretacion: 'Aplica los umbrales de la guía de tiempo de sumersión, temperatura del agua y duración de la reanimación.', cutoff: 'Más de 30 min en agua de más de 6 grados, o más de 90 min en agua de menos de 6' },
       { metodo: 'Alta tras observación (calculadora disponible)', interpretacion: 'Criterios para liberar en el lugar o dar de alta desde urgencias.', cutoff: 'Observación de 4 a 6 horas con función respiratoria normal' },
       { metodo: 'Ventilación protectora (calculadora disponible)', interpretacion: 'Volumen corriente por peso predicho y objetivos que la guía toma de los protocolos de SDRA.', cutoff: 'Volumen corriente de 6 a 8 mL/kg; meseta menor de 30' },
       { metodo: 'Auscultación pulmonar', interpretacion: 'Es el dato que más pesa para clasificar y decidir. Unos pulmones normales con tos leve se asociaron a mortalidad del 0%.', cutoff: 'Estertores o espuma: evacuar o ingresar' },
@@ -59,7 +59,7 @@ export const content = {
     compensada_descompensada: `La clasificación útil es la de <strong>gravedad clínica</strong> de Szpilman, que la guía reproduce: del <strong>grado 0</strong> (auscultación normal sin tos, mortalidad 0%) al <strong>grado 6</strong> (parada cardiorrespiratoria, mortalidad 93%), pasando por la tos con auscultación normal (grado 1), los estertores con poca espuma (grado 2, 0.6%), el edema agudo de pulmón con pulso radial (grado 3, 5.2%) o con hipotensión (grado 4, 19%) y la parada respiratoria (grado 5, 44%). Lo que la guía descarta son las clasificaciones antiguas: <strong>agua dulce o salada, húmedo o seco, casi ahogamiento o ahogamiento secundario</strong> no cambian ni el tratamiento ni el pronóstico.`,
     escalas: [
       { nombre: 'Grado de Szpilman (calculadora disponible)', componentes: 'Auscultación, tos, espuma en la vía aérea, edema agudo de pulmón, pulso radial o hipotensión, y parada respiratoria o cardiorrespiratoria.', formula: 'Grados 0 a 6.', interpretacion: 'Mortalidad de 0%, 0%, 0.6%, 5.2%, 19%, 44% y 93%. El mayor salto llega con la aparición de estertores y, después, con la caída de la tensión (sistólica menor de 90 o media menor de 60).' },
-      { nombre: 'Cuando cesar el rescate (calculadora disponible)', componentes: 'Tiempo de sumersión conocido, temperatura del agua, duración de la RCP continua y seguridad del equipo.', formula: 'Umbrales de la guía.', interpretacion: 'Puede ser razonable cesar con una sumersión de más de 30 minutos en agua de más de 6 grados, de más de 90 minutos en agua de menos de 6, o tras 25 minutos de RCP continua. Si peligra la seguridad del equipo, se cesa siempre.' },
+      { nombre: 'Cuándo cesar el rescate (calculadora disponible)', componentes: 'Tiempo de sumersión conocido, temperatura del agua, duración de la RCP continua y seguridad del equipo.', formula: 'Umbrales de la guía.', interpretacion: 'Puede ser razonable cesar con una sumersión de más de 30 minutos en agua de más de 6 grados, de más de 90 minutos en agua de menos de 6, o tras 25 minutos de RCP continua. Si peligra la seguridad del equipo, se cesa siempre.' },
       { nombre: 'Alta tras observación (calculadora disponible)', componentes: 'Síntomas, auscultación, estado mental, tensión y horas de observación.', formula: 'Criterios de la guía para el lugar y para urgencias.', interpretacion: 'Asintomático salvo tos leve y auscultación normal: puede liberarse en el lugar. En urgencias, alta tras 4 a 6 horas con estado mental normal, función respiratoria normalizada y sin deterioro.' },
       { nombre: 'Ventilación protectora (calculadora disponible)', componentes: 'Sexo y talla para el peso predicho.', formula: 'Volumen corriente de 6 a 8 mL/kg de peso predicho.', interpretacion: 'Protocolo de SDRA: meseta menor de 30 cmH2O, y PEEP y FiO2 ajustadas para una PaO2 de 55 a 80 mmHg.' },
       { nombre: 'Tiempo de sumersión', componentes: 'Minutos bajo el agua.', formula: 'Factor pronóstico principal.', interpretacion: 'Es el predictor más importante del resultado. Más de 10 minutos se asocian a mayor mortalidad o supervivencia con daño neurológico grave; el pronóstico es malo por encima de 30 minutos sea cual sea la temperatura del agua.' },
@@ -164,7 +164,7 @@ export const content = {
       algoritmo: ['Sin términos antiguos', 'Sin analítica de rutina', 'Gasometría solo si hay hipoxemia', 'Sin corticoides', 'Sin antibiótico empírico', 'Sin Heimlich']
     },
     {
-      nombre: 'Gravedad, pronóstico y cuando parar',
+      nombre: 'Gravedad, pronóstico y cuándo parar',
       color: '#7a4363',
       definicion: 'Estimación del pronóstico por la clínica inicial y el tiempo de sumersión, y decisión de cesar el rescate o la reanimación.',
       fisiopatologia: 'La duración de la hipoxia cerebral es lo que determina el daño, y por eso el tiempo de sumersión es el predictor principal. El agua muy fría puede proteger el cerebro, sobre todo en niños pequeños.',
@@ -236,7 +236,7 @@ export const compCites = {
   'Reanimación inicial: la vía aérea primero': { tx_medico: [1], tx_intervencionista: [1], epidemiologia: [1], complementarios: [1], tx_farmacologico: [1] },
   'Soporte respiratorio en el hospital': { tx_medico: [1, 2], tx_farmacologico: [1], laboratorio: [1] },
   'Lo que no hace falta: pruebas y tratamientos de rutina': { laboratorio: [1], imagen: [1], tx_farmacologico: [1] },
-  'Gravedad, pronóstico y cuando parar': { tx_medico: [1], pronostico: [1], epidemiologia: [1] },
+  'Gravedad, pronóstico y cuándo parar': { tx_medico: [1], pronostico: [1], epidemiologia: [1] },
   'Alta, observación y prevención': { tx_medico: [1], pronostico: [1], seguimiento_ambulatorio: [1] }
 };
 
@@ -254,7 +254,7 @@ export const biopsia = null;
 
 export const escalaRefs = {
   'Grado de Szpilman (calculadora disponible)': [1],
-  'Cuando cesar el rescate (calculadora disponible)': [1],
+  'Cuándo cesar el rescate (calculadora disponible)': [1],
   'Alta tras observación (calculadora disponible)': [1],
   'Ventilación protectora (calculadora disponible)': [1, 2],
   'Tiempo de sumersión': [1],
@@ -263,7 +263,7 @@ export const escalaRefs = {
 
 export const escalaCalc = {
   'Grado de Szpilman (calculadora disponible)': 'szpilman',
-  'Cuando cesar el rescate (calculadora disponible)': 'cese-ahogamiento',
+  'Cuándo cesar el rescate (calculadora disponible)': 'cese-ahogamiento',
   'Alta tras observación (calculadora disponible)': 'alta-ahogamiento',
   'Ventilación protectora (calculadora disponible)': 'ventilacion-ahogado'
 };
@@ -271,10 +271,10 @@ export const escalaCalc = {
 export const compGroups = [
   { title: 'En el agua y en la orilla', items: ['Rescate seguro y reanimación en el agua', 'Reanimación inicial: la vía aérea primero'] },
   { title: 'En el hospital', items: ['Soporte respiratorio en el hospital', 'Lo que no hace falta: pruebas y tratamientos de rutina'] },
-  { title: 'Decidir', items: ['Gravedad, pronóstico y cuando parar', 'Alta, observación y prevención'] }
+  { title: 'Decidir', items: ['Gravedad, pronóstico y cuándo parar', 'Alta, observación y prevención'] }
 ];
 
-export const complicacionesIntro = 'Las dos primeras fichas son el agua y la orilla: rescatar sin añadir victimas y reanimar con la vía aérea por delante, que es lo que distingue al ahogado de la parada cardiaca habitual. Las dos siguientes son el hospital: el pulmón se ventila como un SDRA, y buena parte de lo que se hacia por costumbre (analítica completa, corticoides, antibiótico empírico, Heimlich) no tiene respaldo. Las dos últimas son las decisiones: el pronóstico y cuando parar, y cuando puede irse a casa.';
+export const complicacionesIntro = 'Las dos primeras fichas son el agua y la orilla: rescatar sin añadir victimas y reanimar con la vía aérea por delante, que es lo que distingue al ahogado de la parada cardiaca habitual. Las dos siguientes son el hospital: el pulmón se ventila como un SDRA, y buena parte de lo que se hacia por costumbre (analítica completa, corticoides, antibiótico empírico, Heimlich) no tiene respaldo. Las dos últimas son las decisiones: el pronóstico y cuándo parar, y cuándo puede irse a casa.';
 
 export const categories = [
   { id: 'definicion', label: 'Definición' },

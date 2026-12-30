@@ -21,7 +21,7 @@ const SCADDING = {
 export const calculators = [
   {
     key: 'estadio-scadding', title: 'Estadio radiológico de Scadding', accent: '#8a4a7a',
-    subtitle: 'Que dice el estadio sobre el pronóstico, y que no dice sobre el tratamiento',
+    subtitle: 'Qué dice el estadio sobre el pronóstico, y que no dice sobre el tratamiento',
     incompleteMsg: 'Elige lo que muestra la radiografía de tórax.',
     fields: [
       { name: 'adenopatias', id: 'sa-sc-ad', type: 'select', label: 'Adenopatías hiliares bilaterales', row: 'r1', options: [
@@ -182,7 +182,7 @@ export const calculators = [
 
   {
     key: 'sospecha-cardiaca', title: 'Sospecha de sarcoidosis cardiaca', accent: '#8c3a34',
-    subtitle: 'Cuando pasar del electrocardiograma a la imagen avanzada',
+    subtitle: 'Cuándo pasar del electrocardiograma a la imagen avanzada',
     incompleteMsg: 'Marca los hallazgos presentes. Si no hay ninguno, el resultado también es informativo.',
     fields: [
       { name: 'sincope', id: 'sa-ca-sin', type: 'checkbox', label: 'Síncope o presíncope sin explicación', row: 'r1' },

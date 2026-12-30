@@ -191,7 +191,7 @@ export const content = {
     ],
     no_invasivos: [
       { metodo: 'Criterios de encefalitis autoinmune posible (calculadora disponible)', interpretacion: 'Comprueba las tres condiciones clínicas que permiten iniciar tratamiento sin esperar a los anticuerpos, y además si se cumplen los criterios de encefalitis límbica definida.', cutoff: 'Inicio en menos de 3 meses, más un criterio de apoyo, más exclusión razonable' },
-      { metodo: 'Cribado tumoral según el anticuerpo (calculadora disponible)', interpretacion: 'Indica que tumor buscar, con que prueba y con que periodicidad repetir el cribado según el anticuerpo, la edad y el sexo.', cutoff: 'Repetir cada 4 a 6 meses durante al menos 2 años en los de alto riesgo' },
+      { metodo: 'Cribado tumoral según el anticuerpo (calculadora disponible)', interpretacion: 'Indica qué tumor buscar, con qué prueba y con qué periodicidad repetir el cribado según el anticuerpo, la edad y el sexo.', cutoff: 'Repetir cada 4 a 6 meses durante al menos 2 años en los de alto riesgo' },
       { metodo: 'Escala NEOS (calculadora disponible)', interpretacion: 'Cinco variables que estiman la probabilidad de mala situación funcional al año en la encefalitis por anticuerpos anti-receptor de NMDA.', cutoff: 'De 0 a 5 puntos: a mayor puntuación, peor situación funcional esperada' },
       { metodo: 'Electroencefalograma', interpretacion: 'Casi siempre anormal. Enlentecimiento difuso o focal, actividad epileptiforme temporal y, en una minoría de las encefalitis por anticuerpos anti-receptor de NMDA, un patrón muy característico llamado cepillo delta extremo.', cutoff: 'Sirve también para detectar CRISIS NO CONVULSIVAS, que explican un bajo nivel de conciencia' },
       { metodo: 'Escala de Rankin modificada', interpretacion: 'Mide la situación funcional y es el desenlace usado en las cohortes y en los estudios de tratamiento de esta enfermedad.', cutoff: 'Puntuación de 0 a 2 se considera buena situación funcional' },
@@ -217,7 +217,7 @@ export const content = {
   },
   complicaciones: [
     {
-      nombre: 'Cuando sospecharla: el marco diagnóstico',
+      nombre: 'Cuándo sospecharla: el marco diagnóstico',
       color: '#2e5c7a',
       definicion: 'Conjunto de criterios clínicos que permiten identificar una encefalitis autoinmune e iniciar tratamiento sin esperar al resultado de los anticuerpos.',
       fisiopatologia: 'El sistema nervioso central puede ser blanco de una respuesta inmunitaria dirigida contra antígenos neuronales, desencadenada por un tumor que expresa esos antígenos, por una infección previa que rompe la tolerancia (el caso mejor documentado es la encefalitis herpética) o sin desencadenante identificable. Según donde este el antígeno, el mecanismo cambia por completo: si está en la SUPERFICIE, el anticuerpo se une al receptor, lo internaliza o lo bloquea, y produce una disfunción REVERSIBLE; si está DENTRO de la célula, el anticuerpo no puede alcanzarlo y el daño lo hacen linfocitos T citotóxicos, con destrucción neuronal poco reversible. Esa diferencia explica el pronóstico y la respuesta al tratamiento mucho mejor que el nombre del anticuerpo.',
@@ -316,7 +316,7 @@ export const content = {
       nombre: 'Inmunoterapia: primera línea y escalada',
       color: '#3f6b52',
       definicion: 'Estrategia terapéutica escalonada cuya precocidad y cuya escalada oportuna constituyen los dos factores pronósticos que dependen del equipo que atiende.',
-      fisiopatologia: 'Los corticoides reducen la inflamación y la permeabilidad de la barrera; las inmunoglobulinas neutralizan anticuerpos circulantes y modulan la respuesta; el recambio plasmático retira anticuerpos del compartimento vascular, aunque llega peor al intratecal. Cuando eso no basta se pasa a fármacos que actúan sobre la fabrica: el rituximab deplecciona linfocitos B, y la ciclofosfamida actúa sobre linfocitos B y T. Esa progresión explica por que la segunda línea funciona en pacientes que no respondieron a la primera y por que su retraso cuesta caro.',
+      fisiopatologia: 'Los corticoides reducen la inflamación y la permeabilidad de la barrera; las inmunoglobulinas neutralizan anticuerpos circulantes y modulan la respuesta; el recambio plasmático retira anticuerpos del compartimento vascular, aunque llega peor al intratecal. Cuando eso no basta se pasa a fármacos que actúan sobre la fabrica: el rituximab deplecciona linfocitos B, y la ciclofosfamida actúa sobre linfocitos B y T. Esa progresión explica por qué la segunda línea funciona en pacientes que no respondieron a la primera y por qué su retraso cuesta caro.',
       epidemiologia: 'En la cohorte de referencia de encefalitis por anticuerpos anti-receptor de NMDA, los pacientes que no respondian a la primera línea y recibían segunda línea alcanzaban mejores desenlaces que quienes no la recibían, y con menos recaídas. Y el retraso terapéutico figura de forma consistente entre los predictores de mala evolución.',
       factores_riesgo: ['Esperar al resultado de los anticuerpos para empezar', 'Confundir la lentitud de la recuperación con un fracaso terapéutico', 'Retrasar la escalada a segunda línea', 'No haber descartado la infección antes de inmunosuprimir', 'No tratar el tumor asociado', 'Suspender el corticoide demasiado rápido, con riesgo de recaída', 'No prevenir las complicaciones de la inmunosupresión', 'Reactivación de hepatitis B con rituximab si no se criba', 'Infertilidad asociada a ciclofosfamida no informada', 'Falta de un plan escrito de reevaluación'],
       clinica: 'La decisión de escalar se toma con la CLÍNICA y con el tiempo, no con el título de anticuerpos, que no se correlaciona bien con la actividad. Se define una situación funcional de partida y se reevalúa de forma estructurada a las 2 a 4 semanas.',
@@ -379,7 +379,7 @@ export const content = {
 // lo que ya se veia no cambie. La precision es de FICHA, no de campo: afinar cual de las fuentes
 // sostiene cada campo es una pasada posterior (ver .claude/atribucion-citas.md).
 export const compCites = {
-  'Cuando sospecharla: el marco diagnóstico': { definicion: [1, 3, 10, 15], criterios_dx: [1, 3, 10, 15], laboratorio: [1, 3, 10, 15], tx_farmacologico: [1, 3, 10, 15] },
+  'Cuándo sospecharla: el marco diagnóstico': { definicion: [1, 3, 10, 15], criterios_dx: [1, 3, 10, 15], laboratorio: [1, 3, 10, 15], tx_farmacologico: [1, 3, 10, 15] },
   'Encefalitis por anticuerpos anti-receptor de NMDA': { definicion: [2, 4, 5, 12], criterios_dx: [2, 4, 5, 12], laboratorio: [2, 4, 5, 12], tx_farmacologico: [2, 4, 5, 12] },
   'Encefalitis límbica y anticuerpos de superficie': { definicion: [6, 7, 14], criterios_dx: [6, 7, 14], laboratorio: [6, 7, 14], tx_farmacologico: [6, 7, 14] },
   'Síndromes paraneoplásicos y anticuerpos intracelulares': { definicion: [8, 9, 13], criterios_dx: [8, 9, 13], laboratorio: [8, 9, 13], tx_farmacologico: [8, 13] },
@@ -416,7 +416,7 @@ export const escalaCalc = {
   'Escala NEOS (calculadora disponible)': 'neos'
 };
 export const compGroups = [
-  { name: 'El marco', items: ['Cuando sospecharla: el marco diagnóstico'] },
+  { name: 'El marco', items: ['Cuándo sospecharla: el marco diagnóstico'] },
   { name: 'Anticuerpos de superficie', items: ['Encefalitis por anticuerpos anti-receptor de NMDA', 'Encefalitis límbica y anticuerpos de superficie'] },
   { name: 'Anticuerpos intracelulares', items: ['Síndromes paraneoplásicos y anticuerpos intracelulares'] },
   { name: 'Tratar y vigilar', items: ['Inmunoterapia: primera línea y escalada', 'Complicaciones y los errores que más cuestan'] }

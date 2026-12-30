@@ -10,7 +10,7 @@
 
 export const calculators = [
   {
-    key: 'sindrome-vestibular', title: 'Que síndrome vestibular es', accent: '#4a7a5c',
+    key: 'sindrome-vestibular', title: 'Qué síndrome vestibular es', accent: '#4a7a5c',
     subtitle: 'Clasificar por tiempo y desencadenante, no por como lo describe el paciente',
     incompleteMsg: 'Elige la duración, el desencadenante y si hay o no una enfermedad general que explique el cuadro.',
     fields: [
@@ -18,12 +18,12 @@ export const calculators = [
         { v: 'no', t: 'No, o ya se ha descartado' },
         { v: 'si', t: 'Si, hay una causa sistémica probable' }
       ] },
-      { name: 'duracion', id: 'vv-sv-d', type: 'select', label: 'Cuanto dura cada episodio', row: 'r2', options: [
+      { name: 'duracion', id: 'vv-sv-d', type: 'select', label: 'Cuánto dura cada episodio', row: 'r2', options: [
         { v: 'segundos', t: 'Segundos, menos de un minuto' },
         { v: 'minutosHoras', t: 'De minutos a horas' },
         { v: 'continuo', t: 'Continuo desde hace más de 24 horas' }
       ] },
-      { name: 'desencadenante', id: 'vv-sv-t', type: 'select', label: 'Que lo desencadena', row: 'r2', options: [
+      { name: 'desencadenante', id: 'vv-sv-t', type: 'select', label: 'Qué lo desencadena', row: 'r2', options: [
         { v: 'ninguno', t: 'Nada: empieza solo' },
         { v: 'posicion', t: 'Girarse en la cama, tumbarse o mirar arriba' },
         { v: 'bipedestacion', t: 'Ponerse de pie' },
@@ -31,7 +31,7 @@ export const calculators = [
       ] },
       { name: 'nistagmo', id: 'vv-sv-n', type: 'checkbox', label: 'Hay nistagmo espontáneo en la exploración', row: 'r3' },
       { name: 'marcha', id: 'vv-sv-m', type: 'checkbox', label: 'NO puede sentarse ni caminar sin ayuda', row: 'r3' },
-      { type: 'note', text: 'La pregunta clásica de COMO es el mareo ha demostrado no discriminar: los pacientes cambian de respuesta al repreguntar y la descripción no separa una neuritis de un infarto cerebeloso. Lo que si separa son la DURACIÓN y el DESENCADENANTE, y de ellos sale la exploración que hay que hacer. Antes de nada hay que descartar el mareo sintomático de una enfermedad general, donde buscar un nistagmo es perder el tiempo.' }
+      { type: 'note', text: 'La pregunta clásica de CÓMO es el mareo ha demostrado no discriminar: los pacientes cambian de respuesta al repreguntar y la descripción no separa una neuritis de un infarto cerebeloso. Lo que si separa son la DURACIÓN y el DESENCADENANTE, y de ellos sale la exploración que hay que hacer. Antes de nada hay que descartar el mareo sintomático de una enfermedad general, donde buscar un nistagmo es perder el tiempo.' }
     ],
     compute(v) {
       if (!v.sistemico || !v.duracion || !v.desencadenante) return null;
@@ -68,7 +68,7 @@ export const calculators = [
         s += '<br><span style="opacity:.75;">Toca audiometría si se sospecha Meniere, y si hay factores de riesgo vascular hay que manejarlo con el circuito URGENTE del accidente isquémico transitorio, no de forma diferida.</span>';
       }
       if (r.marcha) s += '<br><strong style="color:#8c3a34;">BANDERA ROJA: no puede sentarse ni caminar sin ayuda.</strong> Es el dato más útil a pie de cama y el que menos entrenamiento exige. Un paciente que no se sostiene no tiene una laberintitis: hay que manejarlo como un ictus de fosa posterior.';
-      s += '<br><span style="opacity:.75;">Y conviene recordar por que se clasifica así: la pregunta de como es el mareo no discrimina, porque los pacientes cambian de respuesta al repreguntar.</span>';
+      s += '<br><span style="opacity:.75;">Y conviene recordar por qué se clasifica así: la pregunta de cómo es el mareo no discrimina, porque los pacientes cambian de respuesta al repreguntar.</span>';
       return s;
     },
     fragment: r => r.tipo === 'SISTEMICO' ? 'mareo sintomático de enfermedad general' : `síndrome ${r.tipo.toLowerCase()}`

@@ -34,7 +34,7 @@ const camposHachinski = HACHINSKI_ITEMS.map(([name, label, pts], i) => ({
 export const calculators = [
   {
     key: 'cribado-cognitivo', title: 'Cribado cognitivo: Mini-Mental y MoCA', accent: '#4a3f7a',
-    subtitle: 'Como se interpretan, con el ajuste por escolaridad',
+    subtitle: 'Cómo se interpretan, con el ajuste por escolaridad',
     incompleteMsg: 'Elige la prueba realizada e introduce la puntuación obtenida.',
     fields: [
       { name: 'prueba', id: 'dc-cc-pr', type: 'select', label: 'Prueba realizada', row: 'r1', options: [

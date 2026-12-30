@@ -75,7 +75,7 @@ export const calculators = [
 
   {
     key: 'regla-20-30-40', title: 'Regla de 20, 30 y 40', accent: '#8c3a34',
-    subtitle: 'Cuando intubar en la debilidad neuromuscular, antes de que la gasometría se altere',
+    subtitle: 'Cuándo intubar en la debilidad neuromuscular, antes de que la gasometría se altere',
     incompleteMsg: 'Introduce la capacidad vital y el peso. Añade las presiones máximas si se han medido.',
     fields: [
       { name: 'cv', id: 'gm-rg-cv', type: 'number', step: '10', label: 'Capacidad vital medida (mL)', placeholder: 'ej. 1500', row: 'r1' },

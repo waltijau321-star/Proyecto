@@ -10,7 +10,7 @@
 export const calculators = [
   {
     key: 'tc-antes-puncion', title: 'Tomografía antes de la punción lumbar', accent: '#3d5a73',
-    subtitle: 'Cuando hace falta la imagen, y por que nunca justifica retrasar el antibiótico',
+    subtitle: 'Cuándo hace falta la imagen, y por qué nunca justifica retrasar el antibiótico',
     incompleteMsg: 'Marca los datos presentes. Si no hay ninguno, la herramienta lo indicara igualmente: pulsa sobre cualquier casilla para calcular.',
     fields: [
       { name: 'inmuno', id: 'mn-tc-i', type: 'checkbox', label: 'Inmunodepresión: VIH, trasplante, inmunosupresores o neoplasia en tratamiento', row: 'r1' },
@@ -155,7 +155,7 @@ export const calculators = [
 
   {
     key: 'empirico-meningoencefalitis', title: 'Tratamiento empírico', accent: '#8c3a34',
-    subtitle: 'Que cubrir según edad, huésped y síndrome, y si corresponde dexametasona',
+    subtitle: 'Qué cubrir según edad, huésped y síndrome, y si corresponde dexametasona',
     incompleteMsg: 'Introduce la edad y elige el síndrome y el contexto del paciente.',
     fields: [
       { name: 'edad', id: 'mn-em-e', type: 'number', step: '1', label: 'Edad (años)', placeholder: 'ej. 58', row: 'r1' },

@@ -92,7 +92,7 @@ export const calculators = [
         detalle = 'Proteinuria de ' + pu + ' g/d pero albúmina de ' + alb + ' g/dl: falta la HIPOALBUMINEMIA, de modo que no es un síndrome nefrótico. La guía señala este escenario expresamente y lo asocia sobre todo a la glomeruloesclerosis focal y segmentaria SECUNDARIA y a la nefropatía IgA.';
         pasos = [
           'No tratarlo como un síndrome nefrótico: el pronóstico y la conducta son distintos',
-          'Comprobar con que método se midió la albúmina: el verde de bromocresol lee unos 5,5 g/l por encima',
+          'Comprobar con qué método se midió la albúmina: el verde de bromocresol lee unos 5,5 g/l por encima',
           'Buscar causas de forma secundaria antes de pensar en inmunosupresión',
           'Soporte y objetivo de proteinuria igualmente'
         ];
@@ -218,7 +218,7 @@ export const calculators = [
     subtitle: 'Corrige por como se recogió antes de interpretar',
     incompleteMsg: 'Elige el método de recogida e indica la cifra.',
     fields: [
-      { name: 'metodo', id: 'gl-pu-me', type: 'select', label: 'Como se recogió', options: [
+      { name: 'metodo', id: 'gl-pu-me', type: 'select', label: 'Cómo se recogió', options: [
         { value: '', label: 'Elegir...' },
         { value: 'orina24', label: 'Orina de 24 horas' },
         { value: 'intencionada', label: 'Cociente en aliquota de una recogida intencionada de 12 a 24 horas' },

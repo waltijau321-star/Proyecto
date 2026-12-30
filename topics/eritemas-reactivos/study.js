@@ -81,7 +81,7 @@ export const quiz = [
 
 export const flashcards = [
   { front: 'La idea que ordena el tema', back: 'Ninguna de estas enfermedades es una enfermedad de la piel: son la piel reaccionando a otra cosa. Reconocer el patrón es la indicación para empezar a buscar.' },
-  { front: 'Como se ordenan por profundidad', back: 'Unión dermoepidérmica: DIANA (eritema multiforme). Dermis: PLACA infiltrada (Sweet, pioderma). Grasa: NÓDULO profundo (paniculitis).' },
+  { front: 'Cómo se ordenan por profundidad', back: 'Unión dermoepidérmica: DIANA (eritema multiforme). Dermis: PLACA infiltrada (Sweet, pioderma). Grasa: NÓDULO profundo (paniculitis).' },
   { front: 'Eritema nodoso: que es', back: 'Paniculitis SEPTAL sin vasculitis, la más frecuente de todas. Nódulos de 1 a 10 cm, mal delimitados, dolorosos y simétricos en la cara anterior de las piernas.' },
   { front: 'Los dos rasgos NEGATIVOS del eritema nodoso', back: 'NO se úlcera y cura SIN atrofia ni cicatriz. Si hace alguna de las dos cosas, no es un eritema nodoso.' },
   { front: 'Eritema nodoso: epidemiología', back: '1 a 5 casos por 100.000. En el adulto, razón varón-mujer de 1 a 6; en el niño, 1 a 1. Pico entre los 20 y los 30 años.' },
@@ -102,7 +102,7 @@ export const flashcards = [
   { front: 'Eritema multiforme recurrente: definición', back: 'Más de SEIS episodios al año. Media de 6 episodios anuales y duración media de la enfermedad de 6 a 10 años.' },
   { front: 'La trampa del antiviral', back: 'Empezado cuando ya hay lesiones NO modifica el curso clínico. Su papel es la profilaxis de las recurrencias, no el episodio.' },
   { front: 'Profilaxis del eritema multiforme recurrente', back: 'Antiviral continuo 6 meses: aciclovir 400 mg/12 h, valaciclovir 500 mg/12 h o famciclovir 250 mg/12 h. Si responde, 1 a 2 años antes de retirar.' },
-  { front: 'Por que se trata el recurrente "idiopático"', back: 'Porque probablemente no lo es: se detecto ADN del virus del herpes simple en la piel lesional en 3 de 5 pacientes y en el 50% de otra serie de 12.' },
+  { front: 'Por qué se trata el recurrente "idiopático"', back: 'Porque probablemente no lo es: se detecto ADN del virus del herpes simple en la piel lesional en 3 de 5 pacientes y en el 50% de otra serie de 12.' },
   { front: 'Eritema multiforme y Stevens-Johnson', back: 'NO son un espectro. Una clasificación clínica de consenso mostró que son enfermedades SEPARADAS Y DISTINTAS: comparten erosiones mucosas y difieren en la lesión cutánea.' },
   { front: 'La diferencia que los separa', back: 'Eritema multiforme: PAPULAR y acral, tras un virus. Stevens-Johnson: MACULAR y troncular que se extiende distalmente, tras un fármaco.' },
   { front: 'Sweet: los cuatro rasgos de 1964', back: 'Fiebre, leucocitosis con neutrofilia, placas dolorosas y elevadas en miembros, cara y cuello, e infiltrado dérmico denso de neutrófilos maduros.' },

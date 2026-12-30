@@ -198,7 +198,7 @@ export const content = {
       fisiopatologia: 'Cada escalón act&uacute;a en un punto distinto del eje inflamatorio: el metotrexato de forma amplia sobre la proliferación y la inflamación, la ciclosporina sobre el linfocito T, la acitretina sobre la diferenciación del queratinocito, la fototerapia induciendo apoptosis del linfocito en la piel, y los biológicos bloqueando de forma selectiva el factor de necrosis tumoral, la interleucina 12/23, la interleucina 23 o la interleucina 17. Deucravacitinib inhibe la tirosina cinasa 2 por vía alostérica, que es el paso intracelular de la señal de la interleucina 23.',
       epidemiologia: 'La mayoría de los pacientes con enfermedad moderada o grave alcanza hoy PASI90 con los biológicos modernos, un resultado que era excepcional con los convencionales. El limitante real en Latinoamérica es el ACCESO, y por eso la guía regional insiste en los biosimilares y en la valoración de coste.',
       factores_riesgo: ['Enfermedad moderada o grave por superficie, PASI o PGA', 'Afectación de áreas de alto impacto pese a poca superficie', 'Impacto en la calidad de vida con DLQI mayor de 10', 'Fracaso, intolerancia o contraindicación del tratamiento tópico', 'Artritis psoriásica asociada'],
-      clinica: 'La decisión de pasar a sistémico no depende solo de la piel que se ve, sino de donde está y de cuanto limita. Un paciente con placas en las palmas que no puede trabajar cumple criterio, aunque su PASI sea bajo.',
+      clinica: 'La decisión de pasar a sistémico no depende solo de la piel que se ve, sino de dónde está y de cuánto limita. Un paciente con placas en las palmas que no puede trabajar cumple criterio, aunque su PASI sea bajo.',
       criterios_dx: 'La SOLAPSO recomienda biológicos o moléculas pequeñas cuando hay contraindicación, intolerancia o falta de respuesta a al menos UN sistémico convencional o a la fototerapia. Excepción importante: en la psoriasis grave que requiere ingreso o que amenaza la vida, recomienda biológicos como PRIMERA opción, por la necesidad de una respuesta rápida.',
       laboratorio: 'Antes de iniciar: cribado de tuberculosis latente, serologías de hepatitis B y C y de VIH, hemograma, función hepática y renal, perfil lipídico y prueba de embarazo. Durante: analítica periódica según el fármaco.',
       imagen: 'Radiografía de tórax en el cribado inicial.',
@@ -252,7 +252,7 @@ export const estigmas = [
   { nombre: 'Dactilitis o dedo en salchicha', descripcion: 'Inflamación de TODO el dedo y no de una articulación aislada, por entesitis y tenosinovitis. Es uno de los criterios CASPAR y una de las cinco preguntas del cribado de artritis.' }
 ];
 
-export const biopsiaTitulo = 'Biopsia cutánea: cuando si y cuando no';
+export const biopsiaTitulo = 'Biopsia cutánea: cuándo sí y cuándo no';
 export const biopsia = {
   indicaciones: [
     'Placa única que crece y no responde al tratamiento: descartar micosis fungoide o enfermedad de Bowen',
@@ -374,7 +374,7 @@ export const figuras = {
     html: `
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Situación</th><th>Que prefiere la guía</th></tr></thead>
+          <thead><tr><th>Situación</th><th>Qué prefiere la guía</th></tr></thead>
           <tbody>
             <tr><td class="figure-org">Embarazo, leve a moderada</td><td>Tópico: emolientes, corticoide de potencia media o calcipotriol</td></tr>
             <tr><td class="figure-org">Embarazo, moderada a grave</td><td>Fototerapia UVB como sistémico; ciclosporina en segunda línea; si hace falta biológico, <strong>certolizumab pegol</strong> como primera opción</td></tr>

@@ -38,7 +38,7 @@ export const content = {
     laboratorio: [
       { prueba: 'Triptasa sérica', utilidad: 'Su valor predictivo positivo es alto (93%) pero el negativo es bajo (17%): una triptasa normal NO descarta la anafilaxia, sobre todo en la desencadenada por alimentos, donde se eleva con menos constancia. Se asocia a la gravedad. Conviene extraerla en las primeras 2 horas y repetirla más tarde como basal: un valor agudo que supera el basal en un 20% más 2 ng/mL apoya la activación de mastocitos aunque sea normal. Nunca debe retrasar el tratamiento.' },
       { prueba: 'Histamina, IL-6, IL-10 y receptor 1 del TNF', utilidad: 'Se correlacionan con la hipotensión y con el deterioro tardío en estudios prospectivos de urgencias, lo que apoya que la gravedad inicial está ligada a los síntomas prolongados. Son herramientas de investigación, no de rutina.' },
-      { prueba: 'Factor activador de plaquetas', utilidad: 'En un estudio fue el mediador que mejor se correlaciono con la gravedad: elevado en el 20%, 67% y 100% de las reacciones de grado 1, 2 y 3. Explica en parte por que los antihistamínicos no bastan. No se mide en la práctica.' },
+      { prueba: 'Factor activador de plaquetas', utilidad: 'En un estudio fue el mediador que mejor se correlaciono con la gravedad: elevado en el 20%, 67% y 100% de las reacciones de grado 1, 2 y 3. Explica en parte por qué los antihistamínicos no bastan. No se mide en la práctica.' },
       { prueba: 'Gasometría y lactato', utilidad: 'En la anafilaxia con compromiso respiratorio o choque, para valorar la oxigenación y la perfusión. Sirven para seguir la respuesta, no para diagnosticar.' },
       { prueba: 'Electrocardiograma y troponina', utilidad: 'En el paciente mayor o con cardiopatía, y tras dosis repetidas o adrenalina intravenosa, porque la adrenalina intravenosa en bolo se asocia a arritmias e infarto.' },
       { prueba: 'Pruebas de alergia diferidas', utilidad: 'No en la fase aguda. El desencadenante inicial sospechado a menudo no se confirma en el estudio posterior: en una serie de Florida solo el 37% de los pacientes identificaba un desencadenante concreto al llegar. De ahí la derivación al alergólogo.' }
@@ -74,7 +74,7 @@ export const content = {
       nombre: 'Reconocer la anafilaxia: el diagnóstico es clínico',
       color: '#8a3a52',
       definicion: 'Reacción alérgica sistémica aguda que se diagnostica con criterios clínicos, sin esperar a pruebas, y cuya forma de presentación es muy variable.',
-      fisiopatologia: 'En muchos casos el mecanismo es la unión de la IgE al receptor de alta afinidad de mastocitos y basófilos, que libera mediadores preformados y sintetiza otros nuevos. Pero hay anafilaxias con IgE específica baja o indetectable, implicación de IgG, complemento (C3a, C4a, C5a), neutrófilos, monocitos, macrófagos y plaquetas, y mediadores como los leucotrienos cisteinílicos o el factor activador de plaquetas. Esa diversidad explica por que bloquear solo la histamina no basta.',
+      fisiopatologia: 'En muchos casos el mecanismo es la unión de la IgE al receptor de alta afinidad de mastocitos y basófilos, que libera mediadores preformados y sintetiza otros nuevos. Pero hay anafilaxias con IgE específica baja o indetectable, implicación de IgG, complemento (C3a, C4a, C5a), neutrófilos, monocitos, macrófagos y plaquetas, y mediadores como los leucotrienos cisteinílicos o el factor activador de plaquetas. Esa diversidad explica por qué bloquear solo la histamina no basta.',
       epidemiologia: 'Prevalencia a lo largo de la vida del 1.6% al 5.1%, incidencia de 42 por 100.000 personas y año. En adultos predominan los fármacos (antibióticos, antiinflamatorios no esteroideos, inmunomoduladores y biológicos) y los himenopteros; en niños, los alimentos y los himenopteros. En el adulto de mediana edad ocurre sobre todo en casa.',
       factores_riesgo: ['Enfermedad cardiovascular', 'Asma', 'Edad avanzada', 'Trastornos de mastocitos', 'Tratamiento con betabloqueantes o inhibidores de la enzima convertidora', 'Atopia en la anafilaxia por alimentos, ejercicio o látex', 'Reacción previa en la alergia alimentaria'],
       clinica: 'Cualquier combinación de piel y mucosas, respiratorio, cardiovascular y gastrointestinal. Puede faltar la piel y puede faltar la hipotensión. Los criterios permiten identificarla también en presentaciones leves, como un exantema con vómitos tras un desencadenante probable.',
@@ -209,7 +209,7 @@ export const content = {
       criterios_uci: 'No aplica.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
-      seguimiento_hospitalario: 'Comprobar antes del alta que el paciente sabe usar el autoinyector y cuando volver.',
+      seguimiento_hospitalario: 'Comprobar antes del alta que el paciente sabe usar el autoinyector y cuándo volver.',
       seguimiento_ambulatorio: 'Alergología para confirmar el diagnóstico, identificar el desencadenante y reducir el riesgo de reacciones futuras. Triptasa basal si la anafilaxia fue grave, recurrente o sin causa identificada. Identificar el desencadenante tras una reacción grave puede reducir el riesgo de otra grave, incluida la mortal.',
       pronostico: 'La premedicación no sustituye nunca la disponibilidad inmediata de adrenalina, porque puede fallar.',
       algoritmo: ['Educar sobre desencadenante, síntomas y bifásica', 'Prescribir y enseñar el autoinyector', 'Derivar a alergología', 'Premedicar solo donde hay evidencia: quimioterapia concreta e inmunoterapia rápida', 'No premedicar de rutina el contraste de baja osmolaridad', 'Tener siempre adrenalina disponible aunque se premedique']
@@ -278,7 +278,7 @@ export const compGroups = [
   { title: 'Despues', items: ['Reacción bifásica y tiempo de observación', 'Premedicación, alta y prevención'] }
 ];
 
-export const complicacionesIntro = 'La primera ficha es el diagnóstico, que es clínico y más amplio de lo que se cree: puede faltar la piel y puede faltar la hipotensión. Las tres siguientes son el tratamiento, ordenado como debería administrarse: adrenalina intramuscular primero, perfusión si no responde, y antihistamínicos y corticoides solo después y sin atribuirles lo que no hacen. Las dos últimas son lo que la guía de 2020 analiza con más detalle: cuanto tiempo observar y que se lleva el paciente al alta.';
+export const complicacionesIntro = 'La primera ficha es el diagnóstico, que es clínico y más amplio de lo que se cree: puede faltar la piel y puede faltar la hipotensión. Las tres siguientes son el tratamiento, ordenado como debería administrarse: adrenalina intramuscular primero, perfusión si no responde, y antihistamínicos y corticoides solo después y sin atribuirles lo que no hacen. Las dos últimas son lo que la guía de 2020 analiza con más detalle: cuánto tiempo observar y qué se lleva el paciente al alta.';
 
 export const categories = [
   { id: 'definicion', label: 'Definición' },
@@ -321,7 +321,7 @@ export const figuras = {
     html: `
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Criterio</th><th>Que exige</th><th>Lo que permite reconocer</th></tr></thead>
+          <thead><tr><th>Criterio</th><th>Qué exige</th><th>Lo que permite reconocer</th></tr></thead>
           <tbody>
             <tr><td class="figure-org">1</td><td>Inicio agudo (minutos a horas) con <strong>piel o mucosas</strong> MÁS <strong>compromiso respiratorio</strong> o <strong>hipotensión</strong> con síntomas de disfunción de órgano</td><td>La presentación clásica, aunque no se conozca el alérgeno</td></tr>
             <tr><td class="figure-org">2</td><td><strong>Dos o más</strong> de: piel-mucosas, respiratorio, hipotensión o síntomas asociados, <strong>gastrointestinal</strong>; de forma rápida tras un alérgeno <strong>PROBABLE</strong> para ese paciente</td><td>La anafilaxia <strong>sin piel</strong>, y las formas leves como exantema con vómitos</td></tr>
@@ -351,12 +351,12 @@ export const figuras = {
       <div class="figure-grade-box">Ni los antihistamínicos ni los corticoides deben administrarse <strong>antes</strong> ni <strong>en lugar</strong> de la adrenalina. La adrenalina intravenosa en bolo tampoco es la primera línea, ni siquiera en el hospital, por el riesgo de arritmias e infarto: si la intramuscular y el suero no bastan, se pasa a <strong>perfusión</strong> titulada, preferiblemente con bomba y monitorización. Y la guía recuerda que <strong>no existe contraindicación absoluta</strong> para la adrenalina en la anafilaxia.</div>`
   },
   'anafilaxia-observacion': {
-    titulo: 'Cuanto observar: factores de riesgo de reacción bifásica',
+    titulo: 'Cuánto observar: factores de riesgo de reacción bifásica',
     fuente: 'Revision sistematica y metaanalisis del practice parameter de 2020 (Shaker MS, et al. J Allergy Clin Immunol 2020;145(4):1082-1123).',
     html: `
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Factor</th><th>Odds ratio</th><th>Que implica</th></tr></thead>
+          <thead><tr><th>Factor</th><th>Odds ratio</th><th>Qué implica</th></tr></thead>
           <tbody>
             <tr><td class="figure-org">Más de una dosis de adrenalina</td><td>4.82</td><td><span class="figure-tag fail">Observación prolongada</span></td></tr>
             <tr><td class="figure-org">Anafilaxia inicial grave</td><td>2.11</td><td><span class="figure-tag fail">Observación prolongada</span></td></tr>

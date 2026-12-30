@@ -167,9 +167,9 @@ export const calculators = [
   {
     key: 'epicutaneas', title: 'Lectura de las pruebas epicutáneas', accent: '#5a4a8c',
     subtitle: 'Graduación, curso temporal y relevancia',
-    incompleteMsg: 'Elige lo que se ve y en que lectura.',
+    incompleteMsg: 'Elige lo que se ve y en qué lectura.',
     fields: [
-      { name: 'morfo', id: 'ec-e1', type: 'select', label: 'Que se ve en el sitio del parche', options: [
+      { name: 'morfo', id: 'ec-e1', type: 'select', label: 'Qué se ve en el sitio del parche', options: [
         { value: '', label: 'Elegir...' },
         { value: 'nada', label: 'Nada' },
         { value: 'eritema', label: 'Solo eritema leve, sin relieve' },
@@ -178,7 +178,7 @@ export const calculators = [
         { value: 'ampollas', label: 'Ampollas o ulceración' },
         { value: 'quemadura', label: 'Eritema brillante de borde neto, tipo quemadura' }
       ] },
-      { name: 'curso', id: 'ec-e2', type: 'select', label: 'Como se comporta entre la lectura de 48 h y la diferida', options: [
+      { name: 'curso', id: 'ec-e2', type: 'select', label: 'Cómo se comporta entre la lectura de 48 h y la diferida', options: [
         { value: '', label: 'Elegir...' },
         { value: 'crece', label: 'Crece o aparece en la lectura diferida' },
         { value: 'igual', label: 'Se mantiene igual' },
@@ -222,7 +222,7 @@ export const calculators = [
       }
       if (r.positiva) {
         if (r.relevancia === 'si') {
-          s += '<br><strong style="color:#3f6b52;">Positividad con relevancia clínica.</strong> Esto si explica el cuadro: toca entregar una lista escrita de evitación con los SINÓNIMOS comerciales del alérgeno y donde se encuentra.';
+          s += '<br><strong style="color:#3f6b52;">Positividad con relevancia clínica.</strong> Esto si explica el cuadro: toca entregar una lista escrita de evitación con los SINÓNIMOS comerciales del alérgeno y dónde se encuentra.';
         } else if (r.relevancia === 'pasada') {
           s += '<br><span style="color:#8a6a1f;">Relevancia pasada:</span> explica episodios previos pero no necesariamente el actual. Hay que seguir buscando.';
         } else if (r.relevancia === 'no') {

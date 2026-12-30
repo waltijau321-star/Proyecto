@@ -54,7 +54,7 @@ export const calculators = [
       { name: 'poblacion', id: 'ob-imc-pob', type: 'select', required: false, label: 'Umbrales de IMC', options: [
         { value: 'general', label: 'Generales (sobrepeso 25, obesidad 30)' },
         { value: 'asiatica', label: 'Ascendencia asiática (sobrepeso 23, obesidad 25)' } ] },
-      { type: 'note', text: 'El IMC clasifica poblaciones pero no distingue grasa de músculo ni dice donde está la grasa: hace falta al menos una medida de adiposidad central. Umbrales de cintura: clásicos, 102 cm en el varón y 88 cm en la mujer; de la IDF, aplicables a población latinoamericana y asiática, 90 y 80 cm. El índice cintura-talla es el más simple y transferible: la cintura debe medir menos de la mitad de la talla (cociente menor de 0.5).' }
+      { type: 'note', text: 'El IMC clasifica poblaciones pero no distingue grasa de músculo ni dice dónde está la grasa: hace falta al menos una medida de adiposidad central. Umbrales de cintura: clásicos, 102 cm en el varón y 88 cm en la mujer; de la IDF, aplicables a población latinoamericana y asiática, 90 y 80 cm. El índice cintura-talla es el más simple y transferible: la cintura debe medir menos de la mitad de la talla (cociente menor de 0.5).' }
     ],
     compute(v) {
       if (v.peso == null || v.talla == null || !v.sexo) return null;

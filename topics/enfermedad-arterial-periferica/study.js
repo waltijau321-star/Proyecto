@@ -120,7 +120,7 @@ export const flashcards = [
   { front: 'Revascularización en la claudicación', back: 'Solo si limita el estilo de vida y falla el tratamiento conservador, con anatomía favorable.' },
   { front: 'Definición de isquemia crónica que amenaza la extremidad', back: 'Dolor isquémico de reposo de más de 2 semanas o pérdida tisular.' },
   { front: 'Fontaine III y IV / Rutherford 4 a 6', back: 'Isquemia crónica que amenaza la extremidad.' },
-  { front: 'Por que la presión del dedo o la TcPO2 en el diabético', back: 'La calcinosis de la media da ITB falsamente altos.' },
+  { front: 'Por qué la presión del dedo o la TcPO2 en el diabético', back: 'La calcinosis de la media da ITB falsamente altos.' },
   { front: 'BEST-CLI', back: 'Bypass con vena safena si el paciente es buen candidato; endovascular si no hay conducto o el riesgo quirúrgico es alto.' },
   { front: 'VOYAGER PAD', back: 'Ácido acetilsalicílico con rivaroxabán 2.5 mg tras revascularizar reduce los eventos de la extremidad.' },
   { front: 'Las 6 P de la isquemia arterial aguda', back: 'Pain, pallor, pulselessness, paresthesia, poikilothermia, paralysis.' },

@@ -14,7 +14,7 @@ export const quiz = [
   { q: '¿Qué indica un esputo verde en una bronquitis aguda?', options: ['La presencia de neutrófilos', 'Una infección bacteriana', 'Una sobreinfección por Pseudomonas', 'La necesidad de antibiótico'], correct: 0, explanation: 'El color se debe a la mieloperoxidasa de los neutrófilos, que acuden igual en una infección vírica. La purulencia NO distingue vírico de bacteriano y no es criterio para prescribir: es el malentendido que más recetas innecesarias genera.', dificultad: 'facil' },
   { q: '¿Qué aporta el antibiótico en la bronquitis aguda del adulto sano?', options: ['Evita la progresión a neumonía', 'Acorta la tos en unos 5 días', 'Acorta la tos en medio día', 'Reduce la transmisión del virus'], correct: 2, explanation: 'Ese beneficio marginal se paga con efectos adversos digestivos y cutáneos, con selección de resistencias y con el refuerzo de la expectativa de recibir antibiótico la próxima vez. Por eso no está indicado.', dificultad: 'intermedio' },
   { q: '¿Qué cuatro datos deciden si hace falta radiografía en una tos aguda?', options: ['Tos, esputo, disnea y fiebre', 'Edad, tabaco, comorbilidad y vacunas', 'Leucocitos, proteína C reactiva, dímero D y saturación', 'Temperatura, pulso, respiración y auscultación'], correct: 3, explanation: 'Temperatura mayor de 38, frecuencia cardiaca mayor de 100, frecuencia respiratoria mayor de 24 y auscultación focal. Se miden en un minuto y hacen la mayor parte del trabajo diagnóstico.', dificultad: 'intermedio' },
-  { q: '¿Qué significa tener los cuatro datos de cabecera normales en un adulto sano?', options: ['Que se descarta la tos ferina', 'Que la neumonía es muy improbable', 'Que se puede dar antibiótico oral', 'Que no hace falta seguimiento'], correct: 1, explanation: 'No hace falta radiografía ni antibiótico. Lo que si hace falta es explicar la duración esperable y dejar una red de seguridad clara sobre cuando volver, que forma parte del tratamiento.', dificultad: 'intermedio' },
+  { q: '¿Qué significa tener los cuatro datos de cabecera normales en un adulto sano?', options: ['Que se descarta la tos ferina', 'Que la neumonía es muy improbable', 'Que se puede dar antibiótico oral', 'Que no hace falta seguimiento'], correct: 1, explanation: 'No hace falta radiografía ni antibiótico. Lo que si hace falta es explicar la duración esperable y dejar una red de seguridad clara sobre cuándo volver, que forma parte del tratamiento.', dificultad: 'intermedio' },
   { q: '¿Cuál de las constantes discrimina mejor y se mide menos?', options: ['La frecuencia respiratoria', 'La temperatura axilar', 'La presión arterial', 'La frecuencia cardiaca'], correct: 0, explanation: 'Es de los datos que mejor separan neumonía de bronquitis y a la vez el que menos se registra en la práctica. Hay que contarla durante un minuto, no estimarla de un vistazo.', dificultad: 'intermedio' },
   { q: '¿En qué paciente hay que bajar el umbral para pedir radiografía?', options: ['En el fumador joven sin síntomas', 'En el que tiene esputo purulento', 'En el que lleva 10 días de tos', 'En el anciano frágil'], correct: 3, explanation: 'En el anciano, en el inmunodeprimido y en el paciente con EPOC o insuficiencia cardiaca las constantes normales no tranquilizan igual, porque la respuesta febril está atenuada y la clínica de base se solapa con la de la infección.', dificultad: 'intermedio' },
   { q: '¿Cómo puede presentarse una neumonía en un anciano?', options: ['Con fiebre alta y escalofríos', 'Con dolor pleurítico intenso', 'Con confusión o caídas', 'Con hemoptisis abundante'], correct: 2, explanation: 'La respuesta febril y la inflamatoria están atenuadas, de modo que la fiebre y la taquipnea pueden faltar por completo. Esa presentación atípica es la razón principal del retraso diagnóstico en este grupo.', dificultad: 'intermedio' },
@@ -88,28 +88,28 @@ export const quiz = [
     steps: [
       { q: '¿Qué es lo primero que hay que hacer?', options: ['Comprobar constantes y auscultación', 'Prescribir amoxicilina-clavulanico', 'Pedir una analítica con proteína C', 'Derivarlo a neumología'], correct: 0 },
       { q: 'Todo es normal. ¿Qué estrategia reduce el consumo de antibióticos?', options: ['Prescribirlo para evitar la reconsulta', 'Explicar solo el riesgo de resistencias', 'Negarse sin dar más explicaciones', 'Ofrecer una receta diferida'], correct: 3 },
-      { q: '¿Qué más conviene hacer en la consulta?', options: ['Recomendar un antitusigeno de acción central', 'Nombrar el diagnóstico y cuando volver', 'Decirle que no tiene nada', 'Citarlo de nuevo en una semana'], correct: 1 }
+      { q: '¿Qué más conviene hacer en la consulta?', options: ['Recomendar un antitusigeno de acción central', 'Nombrar el diagnóstico y cuándo volver', 'Decirle que no tiene nada', 'Citarlo de nuevo en una semana'], correct: 1 }
     ],
     explanation: 'Ante una reconsulta, lo primero sigue siendo comprobar constantes y auscultación: la presión del paciente no debe cambiar el razonamiento, pero tampoco puede sustituir a la exploración. Con todo normal a los 16 días, sigue siendo una bronquitis aguda dentro de su evolución esperable. La receta diferida, entregada con instrucciones claras de cuando usarla, reduce el consumo de antibióticos frente a la prescripción inmediata sin empeorar la satisfacción. Y conviene NOMBRAR el diagnóstico (decir que es una bronquitis vírica funciona mejor que decir que no tiene nada), explicar que la tos dura una media de unas 3 semanas y dejar una red de seguridad explícita.' }
 ];
 
 export const flashcards = [
-  { front: 'La pregunta que ordena el tema', back: 'Cuanto lleva tosiendo: aguda menos de 3 semanas, subaguda 3 a 8, crónica más de 8.' },
-  { front: 'Que es la bronquitis aguda', back: 'Inflamación transitoria de la vía aérea grande, VÍRICA en más del 90% de los casos.' },
-  { front: 'Cuanto dura la tos de una bronquitis aguda', back: 'Una MEDIA DE UNAS 3 SEMANAS. Decirlo al principio evita la reconsulta.' },
-  { front: 'Que indica el esputo verde', back: 'NEUTRÓFILOS (mieloperoxidasa). No distingue vírico de bacteriano ni justifica antibiótico.' },
+  { front: 'La pregunta que ordena el tema', back: 'Cuánto lleva tosiendo: aguda menos de 3 semanas, subaguda 3 a 8, crónica más de 8.' },
+  { front: 'Qué es la bronquitis aguda', back: 'Inflamación transitoria de la vía aérea grande, VÍRICA en más del 90% de los casos.' },
+  { front: 'Cuánto dura la tos de una bronquitis aguda', back: 'Una MEDIA DE UNAS 3 SEMANAS. Decirlo al principio evita la reconsulta.' },
+  { front: 'Qué indica el esputo verde', back: 'NEUTRÓFILOS (mieloperoxidasa). No distingue vírico de bacteriano ni justifica antibiótico.' },
   { front: 'Beneficio del antibiótico en la bronquitis aguda', back: 'Unas 12 horas menos de tos, a costa de efectos adversos y resistencias.' },
   { front: 'Los cuatro datos de cabecera', back: 'Temperatura mayor de 38, FC mayor de 100, FR mayor de 24 y auscultación FOCAL.' },
   { front: 'Los cuatro normales en un adulto sano', back: 'Neumonía MUY IMPROBABLE: ni radiografía ni antibiótico.' },
   { front: 'La constante que más discrimina y menos se mide', back: 'La FRECUENCIA RESPIRATORIA. Hay que contarla, no estimarla.' },
-  { front: 'Cuando baja el umbral de radiografía', back: 'Anciano, inmunodeprimido, EPOC o insuficiencia cardiaca, y signos de alarma.' },
+  { front: 'Cuándo baja el umbral de radiografía', back: 'Anciano, inmunodeprimido, EPOC o insuficiencia cardiaca, y signos de alarma.' },
   { front: 'Neumonía en el anciano', back: 'La fiebre y la taquipnea pueden FALTAR: puede presentarse como confusión o caídas.' },
   { front: 'Signos de alarma en la tos', back: 'Hemoptisis, pérdida de peso, disnea, disfonía y cambio del patrón en un fumador.' },
   { front: 'Tos subaguda: causa más frecuente', back: 'Postinfecciosa. Pero es la franja en la que hay que pensar en TOS FERINA.' },
   { front: 'Tos ferina en el adulto', back: 'Tos persistente, seca, nocturna y SIN fiebre. Rara vez el cuadro clásico del niño.' },
   { front: 'Datos que más apoyan la tos ferina', back: 'Vómito postusigeno y gallo inspiratorio. La ausencia de paroxismos la hace improbable.' },
   { front: 'Prueba de tos ferina según el tiempo', back: 'Reacción en cadena de la polimerasa hasta 3 o 4 semanas; SEROLOGÍA después.' },
-  { front: 'Que consigue el macrólido en la tos ferina', back: 'Corta la TRANSMISIÓN. Si se da tarde, apenas modifica el curso clínico.' },
+  { front: 'Qué consigue el macrólido en la tos ferina', back: 'Corta la TRANSMISIÓN. Si se da tarde, apenas modifica el curso clínico.' },
   { front: 'Profilaxis posexposición de tos ferina', back: 'A contactos estrechos de riesgo: lactantes, embarazadas del tercer trimestre y convivientes.' },
   { front: 'Vacuna de tos ferina en el embarazo', back: 'En el TERCER TRIMESTRE, para proteger al recién nacido.' },
   { front: 'Los tres primeros pasos de la tos crónica', back: 'Retirar TABACO, retirar el inhibidor de la enzima convertidora y RADIOGRAFÍA.' },
@@ -124,7 +124,7 @@ export const flashcards = [
   { front: 'Criterios de Anthonisen', back: 'Aumento de disnea, del volumen y de la purulencia del esputo. Tipos I y II llevan antibiótico.' },
   { front: 'Receta diferida', back: 'Reduce el consumo de antibióticos sin empeorar desenlaces ni satisfacción.' },
   { front: 'La intervención que más baja la presión por recetar', back: 'Explicar la duración esperable de la tos, mejor que hablar de resistencias.' },
-  { front: 'Como nombrar el diagnóstico', back: 'Decir "es una bronquitis vírica" funciona mejor que decir "no tiene nada".' },
+  { front: 'Cómo nombrar el diagnóstico', back: 'Decir "es una bronquitis vírica" funciona mejor que decir "no tiene nada".' },
   { front: 'Paciente etiquetado de bronquitis que empeora', back: 'Revisar el DIAGNÓSTICO antes de cambiar el antibiótico.' }
 ];
 

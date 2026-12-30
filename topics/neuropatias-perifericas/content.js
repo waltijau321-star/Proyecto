@@ -144,7 +144,7 @@ ${figBlock('Figura 1', 'Los cuatro patrones y lo que abre cada uno', patronHtml)
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Segundo: el estudio de la polineuropatía distal simétrica.</strong></p>
 <p style="margin:0 0 12px;">Es el patrón más frecuente con diferencia, y su estudio tiene una respuesta corta: <strong>glucemia</strong> (mejor con sobrecarga oral, que detecta la prediabetes), <strong>vitamina B12</strong> con ácido metilmalónico, e <strong>inmunofijación en suero</strong>. Esas tres concentran casi todo el rendimiento. Lo demás se pide según las pistas, y hay dos que se olvidan con frecuencia: la lista completa de fármacos y tóxicos, y el antecedente familiar con pies cavos, que apunta a una neuropatía hereditaria y ahorra muchas pruebas.</p>
-${figBlock('Figura 2', 'Las tres pruebas de mayor rendimiento y cuando ampliar', estudioHtml)}
+${figBlock('Figura 2', 'Las tres pruebas de mayor rendimiento y cuándo ampliar', estudioHtml)}
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Tercero: la parálisis facial, que se decide en la frente.</strong></p>
 <p style="margin:0 0 12px;">La distinción entre periférica y central se hace mirando si el paciente <strong>arruga la frente</strong>: la periférica afecta a toda la hemicara y la central respeta la frente, porque su musculatura recibe inervación de los dos hemisferios. Una parálisis facial central es un ictus hasta que se demuestre lo contrario. En la periférica, lo que cambia el pronóstico son el <strong>corticoide en las primeras 72 horas</strong> y la <strong>protección ocular</strong>, que es lo que evita la única secuela realmente grave.</p>

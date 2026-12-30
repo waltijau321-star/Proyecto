@@ -73,7 +73,7 @@ export const content = {
       nombre: 'Dermatitis atópica: reconocerla y medirla',
       color: '#5c7a3a',
       definicion: 'Enfermedad inflamatoria crónica y recidivante de la piel, de base genética, caracterizada por prurito intenso, sequedad y eccema de distribución típica que cambia con la edad.',
-      fisiopatologia: 'Hay dos motores que se alimentan entre si. El primero es la BARRERA: mutaciones y alteraciones funcionales de la filagrina y de los lípidos intercelulares hacen la piel permeable, seca y fácil de penetrar. El segundo es la INFLAMACIÓN de tipo 2, con interleucinas 4, 13 y 31, que a su vez empeora la barrera al reducir la filagrina y los lípidos, y que estimula directamente las fibras nerviosas del PRURITO, sobre todo la interleucina 31. El rascado rompe más la barrera y cierra el círculo. Esa vía explica por que un fármaco que bloquea la señal de las interleucinas 4 y 13 mejora a la vez las lesiones y el picor.',
+      fisiopatologia: 'Hay dos motores que se alimentan entre si. El primero es la BARRERA: mutaciones y alteraciones funcionales de la filagrina y de los lípidos intercelulares hacen la piel permeable, seca y fácil de penetrar. El segundo es la INFLAMACIÓN de tipo 2, con interleucinas 4, 13 y 31, que a su vez empeora la barrera al reducir la filagrina y los lípidos, y que estimula directamente las fibras nerviosas del PRURITO, sobre todo la interleucina 31. El rascado rompe más la barrera y cierra el círculo. Esa vía explica por qué un fármaco que bloquea la señal de las interleucinas 4 y 13 mejora a la vez las lesiones y el picor.',
       epidemiologia: 'Es la enfermedad cutánea crónica más frecuente en la infancia, y una proporción importante de los casos persiste o reaparece en la edad adulta. Forma parte de la marcha atópica junto con el asma, la rinitis alérgica y la alergia alimentaria.',
       factores_riesgo: ['Antecedente familiar de atopia', 'Mutaciones de la filagrina', 'Clima seco y frío', 'Baños frecuentes con agua caliente y jabones agresivos', 'Irritantes: lana, detergentes, sudor', 'Estrés psicológico', 'Infección o colonización por estafilococo', 'Aeroalergenos en pacientes sensibilizados'],
       clinica: 'Prurito constante, piel seca y eccema con distribución que cambia con la edad: cara y extensión en el lactante, PLIEGUES en el niño y el adulto, y en el adulto además manos, párpados y región de cabeza y cuello. Liquenificación en las zonas de rascado crónico. Curso en brotes.',
@@ -82,7 +82,7 @@ export const content = {
       imagen: 'No se necesita.',
       complementarios: 'POEM, EASI y escala de prurito. Pruebas epicutáneas si se sospecha contacto sobreañadido, que es frecuente en manos, párpados y en quien lleva años aplicándose tópicos.',
       dx_diferencial: 'Dermatitis de contacto, escabiosis, tinea, psoriasis (placas bien delimitadas con escama nacarada en extensión), micosis fungoide, dermatitis seborreica y, en el lactante, inmunodeficiencias primarias si hay infecciones graves asociadas.',
-      tx_medico: 'La base es la BARRERA: emolientes en cantidad generosa y a diario, también fuera de los brotes, baños cortos con agua templada y syndet, y secado sin frotar. Educación estructurada sobre la enfermedad y sobre como aplicar los tratamientos, que mejora los resultados más de lo que se suele creer. Identificar y evitar irritantes concretos.',
+      tx_medico: 'La base es la BARRERA: emolientes en cantidad generosa y a diario, también fuera de los brotes, baños cortos con agua templada y syndet, y secado sin frotar. Educación estructurada sobre la enfermedad y sobre cómo aplicar los tratamientos, que mejora los resultados más de lo que se suele creer. Identificar y evitar irritantes concretos.',
       tx_farmacologico: 'Corticoide tópico de potencia adaptada a la zona y a la edad para el brote, y después terapia PROACTIVA: aplicar dos veces por semana sobre las zonas que recaen siempre, que reduce los brotes. Inhibidores tópicos de la calcineurina en cara, párpados y pliegues para evitar la atrofia por corticoide. Antihistamínico de utilidad limitada: el prurito de la atópica no es histaminérgico.',
       tx_intervencionista: 'Fototerapia UVB de banda estrecha como opción en enfermedad extensa que no se controla con tópicos y antes o junto al sistémico.',
       criterios_uci: 'Solo en la eritrodermia atópica con inestabilidad, o en un eccema herpético diseminado con afectación sistémica.',
@@ -152,7 +152,7 @@ export const content = {
       criterios_dx: 'Clínico, por la historia de exposición y la ausencia de positividades relevantes en las pruebas epicutáneas. Las pruebas se hacen justamente para descartar un componente alérgico añadido, que es frecuente.',
       laboratorio: 'Pruebas epicutáneas para descartar alergia sobreañadida. Examen micológico si afecta a los pies o a un solo lado.',
       imagen: 'No se necesita.',
-      complementarios: 'Análisis de la jornada laboral: cuantos lavados, cuanto tiempo con guantes, que productos y en que concentración.',
+      complementarios: 'Análisis de la jornada laboral: cuántos lavados, cuánto tiempo con guantes, qué productos y en qué concentración.',
       dx_diferencial: 'Dermatitis de contacto alérgica, dermatitis atópica de manos, psoriasis palmar, tinea manuum (que es típicamente UNILATERAL, un dato muy útil) y eccema dishidrótico.',
       tx_medico: 'Es lo que más cambia el resultado y lo que menos se explica: reducir el número de lavados, secar bien los espacios interdigitales, usar guantes de algodón bajo los de trabajo y limitar el tiempo de oclusión, aplicar emoliente varias veces al día y siempre al terminar el turno. Sustituir el jabon por un limpiador sin detergente.',
       tx_farmacologico: 'Corticoide tópico durante el brote, con un vehículo graso en la fase crónica fisurada. Emolientes en cantidad generosa, que aquí son tratamiento y no un complemento.',
@@ -185,7 +185,7 @@ export const content = {
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'No aplica.',
-      seguimiento_ambulatorio: 'Entregar la lista de alérgenos positivos con sus SINÓNIMOS comerciales y donde se encuentran, porque sin eso la evitación no es posible en la práctica. Revisar a las semanas si la evitación ha funcionado.',
+      seguimiento_ambulatorio: 'Entregar la lista de alérgenos positivos con sus SINÓNIMOS comerciales y dónde se encuentran, porque sin eso la evitación no es posible en la práctica. Revisar a las semanas si la evitación ha funcionado.',
       pronostico: 'La identificación del alérgeno cambia el curso de la enfermedad. El fallo más frecuente no es técnico sino de interpretación: dar por resuelto un caso con una positividad que el paciente no toca nunca.',
       algoritmo: ['Seleccionar la batería estándar y las dirigidas por la ocupación', 'Comprobar que la espalda está libre de eccema y de corticoide', 'Aplicar y retirar a las 48 horas, con primera lectura', 'Segunda lectura diferida a las 96 horas o más', 'Graduar la morfología de cada reacción', 'JUZGAR LA RELEVANCIA de cada positividad', 'Entregar lista escrita de evitación con sinónimos']
     },
@@ -209,7 +209,7 @@ export const content = {
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'No aplica.',
-      seguimiento_ambulatorio: 'Si un eccema no responde, la pregunta no es que corticoide más fuerte poner, sino si el diagnóstico es correcto.',
+      seguimiento_ambulatorio: 'Si un eccema no responde, la pregunta no es qué corticoide más fuerte poner, sino si el diagnóstico es correcto.',
       pronostico: 'Bueno en los eccemas comunes cuando se corrige la causa. Malo si se retrasa el diagnóstico de una micosis fungoide o de una escabiosis.',
       algoritmo: ['Mirar la morfología y la localización, que casi siempre bastan', 'Eccema de piernas con edema: pensar en estasis y comprimir', 'Prurito nocturno con convivientes afectados: descartar escabiosis', 'Unilateral o de pliegues: examen micológico', 'Adulto con placas persistentes que no responden: biopsiar', 'Si no responde, revisar el diagnóstico antes que el corticoide']
     }
@@ -250,7 +250,7 @@ export const estigmas = [
   { nombre: 'Afectación unilateral', descripcion: 'Un eccema de una sola mano o de un solo pie debe hacer pensar en TINEA antes que en eccema. La tinea manuum unilateral con afectación de ambos pies es un patrón clásico.' }
 ];
 
-export const biopsiaTitulo = 'Biopsia cutánea: cuando aporta';
+export const biopsiaTitulo = 'Biopsia cutánea: cuándo aporta';
 export const biopsia = {
   indicaciones: [
     'Eccema del adulto que no responde y que persiste en zonas cubiertas: descartar micosis fungoide',
@@ -355,9 +355,9 @@ export const figuras = {
     html: `
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Escalón</th><th>Que se hace</th></tr></thead>
+          <thead><tr><th>Escalón</th><th>Qué se hace</th></tr></thead>
           <tbody>
-            <tr><td class="figure-org">Base, siempre</td><td><strong>Emoliente a diario</strong> y en cantidad generosa, también sin brote. Baños cortos y templados con limpiador sin detergente. Evitar irritantes identificados. Educación sobre como y cuanto aplicar</td></tr>
+            <tr><td class="figure-org">Base, siempre</td><td><strong>Emoliente a diario</strong> y en cantidad generosa, también sin brote. Baños cortos y templados con limpiador sin detergente. Evitar irritantes identificados. Educación sobre cómo y cuánto aplicar</td></tr>
             <tr><td class="figure-org">Brote</td><td>Corticoide tópico de potencia adaptada a la zona y a la edad. Inhibidor de la calcineurina en cara, párpados y pliegues, para evitar atrofia</td></tr>
             <tr><td class="figure-org">Mantenimiento</td><td><strong>Terapia proactiva:</strong> aplicar dos veces por semana sobre las zonas que recaen siempre, aunque estén aparentemente sanas</td></tr>
             <tr><td class="figure-org">Sin control</td><td>Fototerapia UVB de banda estrecha, o tratamiento sistémico</td></tr>
@@ -373,7 +373,7 @@ export const figuras = {
     html: `
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Lo que se ve</th><th>Como se gradúa</th></tr></thead>
+          <thead><tr><th>Lo que se ve</th><th>Cómo se gradúa</th></tr></thead>
           <tbody>
             <tr><td class="figure-org">Nada</td><td>Negativa</td></tr>
             <tr><td class="figure-org">Solo eritema leve, sin relieve</td><td>Dudosa</td></tr>

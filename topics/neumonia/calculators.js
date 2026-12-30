@@ -186,7 +186,7 @@ export const calculators = [
   },
   {
     key: 'riesgo-resistentes', title: 'Cobertura de SARM y Pseudomonas', accent: '#7a1f3d',
-    subtitle: 'Cuando ampliar la cobertura empírica, y cuando NO',
+    subtitle: 'Cuándo ampliar la cobertura empírica, y cuándo NO',
     incompleteMsg: 'Selecciona el escenario y marca los factores presentes.',
     fields: [
       { name: 'escenario', id: 'nm-rr-esc', type: 'select', label: 'Escenario', options: [

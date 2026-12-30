@@ -42,7 +42,7 @@ export const calculators = [
 
   {
     key: 'antibiotico-aspiracion', title: 'Antibiótico según el escenario', accent: '#5a4a8c',
-    subtitle: 'Cuando hace falta y cuando cubrir anaerobios',
+    subtitle: 'Cuándo hace falta y cuándo cubrir anaerobios',
     incompleteMsg: 'Elige el escenario.',
     fields: [
       { name: 'esc', id: 'asp-a1', type: 'select', label: 'Escenario', options: [

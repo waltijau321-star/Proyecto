@@ -70,7 +70,7 @@ export const calculators = [
     subtitle: 'Cinco preguntas autoadministradas sobre las últimas 4 semanas',
     incompleteMsg: 'Responde las cinco preguntas.',
     fields: [
-      { name: 'p1', id: 'asma-act-1', type: 'select', label: '1. En las últimas 4 semanas, cuanto tiempo le impidio su asma hacer todo lo que queria en el trabajo, los estudios o la casa?', options: [
+      { name: 'p1', id: 'asma-act-1', type: 'select', label: '1. En las últimas 4 semanas, cuánto tiempo le impidio su asma hacer todo lo que queria en el trabajo, los estudios o la casa?', options: [
         { value: '', label: 'Selecciona' },
         { value: '1', label: 'Siempre (1)' },
         { value: '2', label: 'Casi siempre (2)' },
@@ -175,7 +175,7 @@ export const calculators = [
     subtitle: 'Clasificación de GINA y conducta inmediata',
     incompleteMsg: 'Introduce frecuencia respiratoria, frecuencia cardiaca y saturación, y selecciona como habla el paciente.',
     fields: [
-      { name: 'habla', id: 'asma-gc-habla', type: 'select', label: 'Como habla el paciente', options: [
+      { name: 'habla', id: 'asma-gc-habla', type: 'select', label: 'Cómo habla el paciente', options: [
         { value: '', label: 'Selecciona' },
         { value: 'frases', label: 'Con frases completas' },
         { value: 'palabras', label: 'Con palabras sueltas' } ] },

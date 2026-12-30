@@ -108,7 +108,7 @@ export const calculators = [
       { name: 'b', id: 'hp-pe-b', type: 'checkbox', label: 'Signos de la categoría B (arteria pulmonar)' },
       { type: 'note', text: 'Categoría C, vena cava y aurícula derecha: vena cava inferior mayor de 21 mm con colapso inspiratorio reducido, área de la aurícula derecha en telesistole mayor de 18 cm2.' },
       { name: 'c', id: 'hp-pe-c', type: 'checkbox', label: 'Signos de la categoría C (vena cava y aurícula derecha)' },
-      { type: 'note', text: 'Hacen falta signos de AL MENOS DOS de las tres categorías para que cuenten como "otros signos". La ecocardiografía ESTIMA la probabilidad, no mide la presión ni establece el diagnóstico: sirve para decidir a quien se estudia más y a quien se cateteriza. Una ventana mala, frecuente en el paciente con enfisema u obesidad, la hace poco fiable en los dos sentidos.' }
+      { type: 'note', text: 'Hacen falta signos de AL MENOS DOS de las tres categorías para que cuenten como "otros signos". La ecocardiografía ESTIMA la probabilidad, no mide la presión ni establece el diagnóstico: sirve para decidir a quién se estudia más y a quién se cateteriza. Una ventana mala, frecuente en el paciente con enfisema u obesidad, la hace poco fiable en los dos sentidos.' }
     ],
     compute(v) {
       if (!v.vrt) return null;
@@ -201,7 +201,7 @@ export const calculators = [
   },
   {
     key: 'vasorreactividad', title: 'Prueba de vasorreactividad aguda', accent: '#8a6a1f',
-    subtitle: 'Quien es candidato, que se considera positivo y que implica',
+    subtitle: 'Quién es candidato, qué se considera positivo y qué implica',
     incompleteMsg: 'Selecciona el tipo de hipertensión arterial pulmonar e introduce las presiones y los gastos.',
     fields: [
       { name: 'tipo', id: 'hp-vr-tipo', type: 'select', label: 'Tipo de hipertensión arterial pulmonar', options: [

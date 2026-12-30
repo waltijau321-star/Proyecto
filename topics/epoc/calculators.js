@@ -226,7 +226,7 @@ export const calculators = [
       } else if (r.riesgo === 'intermedio') {
         s += 'Manejo hospitalario convencional con revaluación frecuente. Vigilar la aparición de acidosis, que es el factor que más empeora el pronóstico y el que dispara la indicación de ventilación no invasiva.';
       } else {
-        s += 'Bajo riesgo: es el grupo en el que se puede plantear alta precoz u hospitalización a domicilio si el entorno social lo permite y el paciente entiende cuando volver.';
+        s += 'Bajo riesgo: es el grupo en el que se puede plantear alta precoz u hospitalización a domicilio si el entorno social lo permite y el paciente entiende cuándo volver.';
       }
       if (r.acidemia) s += ' <strong>Hay acidemia:</strong> con pH de 7.35 o menor y PaCO2 mayor de 45 mmHg la ventilación no invasiva es tratamiento de primera línea y no debe demorarse; reduce intubación, estancia y mortalidad.';
       if (r.consolidacion) s += ' <strong>Hay consolidación:</strong> el episodio es una neumonía sobre EPOC, no una exacerbación simple. Cambia el antibiótico, el pronóstico y el seguimiento radiológico.';

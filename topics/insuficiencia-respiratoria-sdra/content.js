@@ -80,7 +80,7 @@ const mecanismosHtml = `
   </div>
 
   <div style="margin-top:6px;padding:5px 9px;border:1px solid var(--line);border-radius:8px;color:var(--ink-dim);">
-    <strong style="color:var(--ink);">Como se calcula (calculadora disponible).</strong> Presión alveolar de oxígeno = fracción inspirada por (presión barométrica menos 47) menos PaCO2 dividida entre 0.8. A nivel del mar respirando aire: <strong>PAO2 = 0.21 x (760 menos 47) menos PaCO2/0.8</strong>, aproximadamente 150 menos 1.25 por la PaCO2. El gradiente es esa cifra menos la PaO2 medida. <strong>Lo normal sube con la edad</strong>: alrededor de la edad dividida entre 4 más 4, de modo que un gradiente de 22 es normal a los 70 años y patológico a los 25.
+    <strong style="color:var(--ink);">Cómo se calcula (calculadora disponible).</strong> Presión alveolar de oxígeno = fracción inspirada por (presión barométrica menos 47) menos PaCO2 dividida entre 0.8. A nivel del mar respirando aire: <strong>PAO2 = 0.21 x (760 menos 47) menos PaCO2/0.8</strong>, aproximadamente 150 menos 1.25 por la PaCO2. El gradiente es esa cifra menos la PaO2 medida. <strong>Lo normal sube con la edad</strong>: alrededor de la edad dividida entre 4 más 4, de modo que un gradiente de 22 es normal a los 70 años y patológico a los 25.
   </div>
 </div>`;
 
@@ -143,7 +143,7 @@ const sdraHtml = `
     </div>
     <div style="display:grid;grid-template-columns:130px 1fr;gap:6px;align-items:stretch;">
       <div style="background:#3d5a7322;border:1px solid #3d5a73;border-radius:7px;padding:5px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:#3d5a73;">2. PRESIÓN DE<br>DISTENSIÓN baja</div>
-      <div style="border:1px solid var(--line);border-radius:7px;padding:5px 9px;color:var(--ink-dim);">Meseta menos PEEP, objetivo <strong style="color:var(--ink);">menor de 15 cmH2O</strong>. Es la variable que mejor se correlaciona con la supervivencia, mejor que el volumen corriente o la meseta por separado, porque tiene en cuenta cuanto pulmón aireado queda.</div>
+      <div style="border:1px solid var(--line);border-radius:7px;padding:5px 9px;color:var(--ink-dim);">Meseta menos PEEP, objetivo <strong style="color:var(--ink);">menor de 15 cmH2O</strong>. Es la variable que mejor se correlaciona con la supervivencia, mejor que el volumen corriente o la meseta por separado, porque tiene en cuenta cuánto pulmón aireado queda.</div>
     </div>
     <div style="display:grid;grid-template-columns:130px 1fr;gap:6px;align-items:stretch;">
       <div style="background:#8c3a3422;border:1px solid #8c3a34;border-radius:7px;padding:5px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:#8c3a34;">3. DECÚBITO<br>PRONO</div>
@@ -373,7 +373,7 @@ export const content = {
       criterios_uci: 'Todo paciente con soporte no invasivo por insuficiencia respiratoria aguda debe estar en un entorno con vigilancia continua y con posibilidad de intubación inmediata. Usarlo en planta convencional sin esas condiciones es una de las causas evitables de mala evolución.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
-      seguimiento_hospitalario: 'Reevaluación horaria las primeras horas con criterios objetivos: frecuencia respiratoria, trabajo respiratorio, volumen corriente, índice ROX y gasometría. Documentar la decisión y el plazo, para que el relevo sepa cuando actuar.',
+      seguimiento_hospitalario: 'Reevaluación horaria las primeras horas con criterios objetivos: frecuencia respiratoria, trabajo respiratorio, volumen corriente, índice ROX y gasometría. Documentar la decisión y el plazo, para que el relevo sepa cuándo actuar.',
       seguimiento_ambulatorio: 'Sin particularidades propias; el seguimiento es el de la enfermedad causal y el de las secuelas del ingreso.',
       pronostico: 'El retraso de la intubación en el paciente que ya estaba fracasando se asocia de forma consistente a mayor mortalidad. Es uno de los pocos factores completamente modificables del tema, y depende solo de la organización y de la decisión clínica.',
       algoritmo: ['Elegir el soporte según el tipo: alto flujo en la hipoxemia pura, ventilación no invasiva en la hipercapnia y en el edema', 'Fijar un LIMITE DE TIEMPO y criterios objetivos de éxito antes de empezar', 'Vigilar en un entorno con capacidad de intubar de inmediato', 'Reevaluar a la hora: trabajo respiratorio, frecuencia, volumen corriente e índice ROX', 'No juzgar la respuesta solo por la saturación', 'Evitar sedar para tolerar la interfase', 'Si el ROX es bajo o desciende, o el trabajo sigue alto: intubar', 'No repetir pruebas sucesivas de soporte no invasivo en un paciente que ya fracaso', 'Ventilación protectora desde el primer minuto tras la intubación', 'Documentar la decisión y el plazo para el equipo de guardia']
