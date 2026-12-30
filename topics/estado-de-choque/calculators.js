@@ -109,7 +109,7 @@ export const calculators = [
         { v: 'negativa', t: 'No cambia' },
         { v: 'pendiente', t: 'Todavía no valorado' }
       ] },
-      { name: 'pvc', id: 'ch-rv-pvc', type: 'checkbox', label: 'Se esta usando la presión venosa central para decidir el volumen', row: 'r3' },
+      { name: 'pvc', id: 'ch-rv-pvc', type: 'checkbox', label: 'Se está usando la presión venosa central para decidir el volumen', row: 'r3' },
       { name: 'sobrecarga', id: 'ch-rv-s', type: 'checkbox', label: 'Signos de sobrecarga: líneas B en el pulmón, edemas o empeoramiento de la oxigenación', row: 'r4' },
       { name: 'vasopresor', id: 'ch-rv-v', type: 'checkbox', label: 'Ya recibe vasopresor', row: 'r4' },
       { type: 'note', text: 'Solo la mitad de los pacientes en choque responde a un bolo de volumen; al resto se le añade edema pulmonar, intestinal y renal sin ganar nada. Las pruebas DINÁMICAS predicen la respuesta; las ESTÁTICAS, y en particular la presión venosa central, NO la predicen, pese a lo extendido de la costumbre. La elevación pasiva de las piernas es la más útil porque equivale a un bolo REVERSIBLE que no deja líquido dentro.' }
@@ -140,9 +140,9 @@ export const calculators = [
       if (r.respondedor) {
         s += '<br><strong style="color:#3f6b52;">Prueba dinámica POSITIVA: el paciente es respondedor a volumen.</strong> Corresponde dar un bolo de cristaloide balanceado y REEVALUAR de nuevo después, porque la condición de respondedor se pierde a medida que se llena.';
       } else if (r.noRespondedor) {
-        s += '<br><strong style="color:#8c3a34;">Prueba dinámica NEGATIVA: no es respondedor.</strong> Más volumen no va a aumentar el gasto y solo añadira edema. Lo que toca es vasopresor, inotrópico si el problema es la bomba, y sobre todo revisar si la CAUSA esta corregida.';
+        s += '<br><strong style="color:#8c3a34;">Prueba dinámica NEGATIVA: no es respondedor.</strong> Más volumen no va a aumentar el gasto y solo añadira edema. Lo que toca es vasopresor, inotrópico si el problema es la bomba, y sobre todo revisar si la CAUSA está corregida.';
       } else if (r.dinamica) {
-        s += '<br><span style="opacity:.75;">La prueba esta hecha pero el resultado no se ha valorado. Hay que medir el efecto: aumento del gasto por ecografía, de la presión de pulso o de la integral velocidad-tiempo.</span>';
+        s += '<br><span style="opacity:.75;">La prueba está hecha pero el resultado no se ha valorado. Hay que medir el efecto: aumento del gasto por ecografía, de la presión de pulso o de la integral velocidad-tiempo.</span>';
       } else {
         s += '<br><strong style="color:#8a6a1f;">No se ha hecho ninguna prueba dinámica.</strong> Antes de seguir dando bolos conviene hacer una elevación pasiva de las piernas, que equivale a un bolo reversible y no cuesta nada.';
       }
@@ -210,7 +210,7 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: frecuencia cardiaca de 20 a 300, sistólica de 40 a 300 mmHg, diastólica menor que la sistólica, frecuencia respiratoria de 1 a 80, Glasgow de 3 a 15 y déficit de base de -40 a 20.';
       let s = `<strong>Hemorragia de grado ${r.etiqueta}: pérdida estimada ${r.perdida} del volumen sanguíneo.</strong> Hemoderivados: ${r.sangre}.`;
       s += `<br><span style="opacity:.85;">Presión de pulso ${r.pp} mmHg. Índice de choque ${r.indice.toFixed(2)}.</span>`;
-      if (r.ppEstrecha && r.tasNormal) s += '<br><strong style="color:#8a6a1f;">La presión de pulso ya esta estrechada con una sistólica todavía normal.</strong> Ese es exactamente el patrón precoz de la hemorragia: la vasoconstricción eleva la diastólica antes de que caiga la sistólica, que no lo hace hasta el grado III. Confiar en la sistólica retrasa el diagnóstico.';
+      if (r.ppEstrecha && r.tasNormal) s += '<br><strong style="color:#8a6a1f;">La presión de pulso ya está estrechada con una sistólica todavía normal.</strong> Ese es exactamente el patrón precoz de la hemorragia: la vasoconstricción eleva la diastólica antes de que caiga la sistólica, que no lo hace hasta el grado III. Confiar en la sistólica retrasa el diagnóstico.';
       if (r.grado >= 3) s += '<br><strong style="color:#8c3a34;">Prioridad absoluta: CONTROLAR la hemorragia.</strong> Compresión, torniquete, empaquetamiento o faja pélvica según el origen, y traslado urgente a quirófano o a radiología intervencionista. Ácido tranexámico precoz, hemoderivados en proporciones equilibradas y prevención activa de la HIPOTERMIA.';
       if (r.grado === 4) s += '<br><strong style="color:#8c3a34;">Grado IV: protocolo de transfusión masiva.</strong> Vigilar la triada letal (hipotermia, acidosis y coagulopatía) y reponer CALCIO, que cae por el citrato de la transfusión.';
       if (r.be != null && r.be <= -6) s += `<br><span style="opacity:.8;">El déficit de base de ${r.be} mEq/L apoya por si solo una hemorragia al menos moderada, y es más sensible que la tensión arterial.</span>`;

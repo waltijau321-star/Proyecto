@@ -246,7 +246,7 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: edad de 15 a 110 años, carga de 0 a 200 paquetes-año y años desde el abandono de 0 a 90.';
       if (r.faltaAnos) return 'Es exfumador: indica cuantos años lleva sin fumar. A partir de los 15 años de abstinencia el cribado deja de estar indicado, porque el riesgo residual ya no compensa sus daños.';
       if (!r.cumple) {
-        return `<strong style="color:#8c3a34;">NO cumple los criterios de cribado</strong> por: ${r.motivos.join('; ')}. Fuera de la población definida, el balance entre beneficio y daño no esta demostrado: cribar a quien tiene poco riesgo multiplica los hallazgos falsos, las pruebas sobre lesiones benignas y el sobrediagnóstico. Lo que si esta indicado siempre es ofrecer <strong>deshabituación tabaquica</strong>, que es la intervención que más reduce el riesgo.`;
+        return `<strong style="color:#8c3a34;">NO cumple los criterios de cribado</strong> por: ${r.motivos.join('; ')}. Fuera de la población definida, el balance entre beneficio y daño no está demostrado: cribar a quien tiene poco riesgo multiplica los hallazgos falsos, las pruebas sobre lesiones benignas y el sobrediagnóstico. Lo que si está indicado siempre es ofrecer <strong>deshabituación tabaquica</strong>, que es la intervención que más reduce el riesgo.`;
       }
       let s = `<strong style="color:#3f6b52;">CUMPLE los criterios de cribado</strong>: ${r.edad} años, ${r.paq} paquetes-año y ${r.estado === 'act' ? 'fumador actual' : `abandono hace ${r.anos} años`}. Se le ofrece <strong>tomografía de baja dosis ANUAL</strong> dentro de un programa con seguimiento estructurado. `;
       if (r.limita) {
@@ -294,13 +294,13 @@ export const calculators = [
       } else if (r.riesgo === 'INTERMEDIO') {
         s += '<span style="color:#8a6a1f;"><strong>Riesgo INTERMEDIO</strong>: algún valor entre el 30 y el 60%.</span> Indicada una <strong>prueba de esfuerzo cardiopulmonar</strong>, que integra la reserva cardiaca, pulmonar y muscular mejor que cualquier parámetro aislado.';
       } else {
-        s += '<span style="color:#8c3a34;"><strong>Riesgo ALTO</strong>: algún valor por debajo del 30%.</span> La resección prevista tiene una probabilidad elevada de complicaciones y de incapacidad respiratoria posterior. Valorar <strong>resección menor</strong> (segmentectomía), <strong>radioterapia estereotáctica corporal</strong>, que es una alternativa curativa no quirúrgica en el estadio I, o ablación. Antes de descartar la cirugía, prueba de esfuerzo y gammagrafía de perfusión cuantificada, sobre todo si la función esta muy desigualmente repartida entre los dos pulmones.';
+        s += '<span style="color:#8c3a34;"><strong>Riesgo ALTO</strong>: algún valor por debajo del 30%.</span> La resección prevista tiene una probabilidad elevada de complicaciones y de incapacidad respiratoria posterior. Valorar <strong>resección menor</strong> (segmentectomía), <strong>radioterapia estereotáctica corporal</strong>, que es una alternativa curativa no quirúrgica en el estadio I, o ablación. Antes de descartar la cirugía, prueba de esfuerzo y gammagrafía de perfusión cuantificada, sobre todo si la función está muy desigualmente repartida entre los dos pulmones.';
       }
       if (r.vo2 != null) {
         s += '<br>';
         if (r.vo2 > 20) s += `<strong style="color:#3f6b52;">Consumo máximo de oxígeno de ${r.vo2} mL/kg/min</strong>, por encima de 20: tolera la resección prevista, incluida la neumonectomía.`;
         else if (r.vo2 >= 10) s += `<strong style="color:#8a6a1f;">Consumo máximo de oxígeno de ${r.vo2} mL/kg/min</strong>, en zona intermedia: la decisión se individualiza según la extensión de la resección, los valores predichos posoperatorios y la comorbilidad, y se toma en comité.`;
-        else s += `<strong style="color:#8c3a34;">Consumo máximo de oxígeno de ${r.vo2} mL/kg/min</strong>, por debajo de 10: riesgo muy alto de mortalidad perioperatoria. La resección mayor esta desaconsejada y hay que ofrecer alternativas no quirúrgicas.`;
+        else s += `<strong style="color:#8c3a34;">Consumo máximo de oxígeno de ${r.vo2} mL/kg/min</strong>, por debajo de 10: riesgo muy alto de mortalidad perioperatoria. La resección mayor está desaconsejada y hay que ofrecer alternativas no quirúrgicas.`;
       }
       s += '<br><span style="opacity:.75;">Los valores predichos posoperatorios estiman la función, no el estado funcional global ni la voluntad del paciente. Alguien con números aceptables pero encamado o desnutrido sigue siendo de riesgo alto.</span>';
       return s;

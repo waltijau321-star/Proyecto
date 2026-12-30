@@ -38,7 +38,7 @@ export const content = {
       descompensada: 'Datos que obligan a replantear: MUCOSITIS grave y refractaria con lesiones cutáneas polimorfas, que apunta a pénfigo PARANEOPLÁSICO y obliga a buscar una neoplasia hematológica; prurito intenso con lesiones excoriadas SIMÉTRICAS en codos, rodillas y nalgas en un adulto joven, que sugiere dermatitis herpetiforme y celiaquía; ampollas en zonas de traumatismo con quistes de milio y cicatrices, que orienta a epidermólisis ampollosa adquirida; y en el anciano con prurito de meses sin ampollas, no descartar penfigoide, porque su fase inicial NO tiene ampollas y es la razón principal del retraso diagnóstico.'
     },
     laboratorio: [
-      { prueba: 'Inmunofluorescencia DIRECTA sobre piel perilesional', utilidad: 'Es LA prueba. Hay que tomarla de piel perilesional sana, no de la ampolla, porque dentro de la ampolla el tejido esta destruido y el resultado sale falsamente negativo. Muestra el depósito de inmunoglobulinas y complemento, y su PATRÓN dice de que enfermedad se trata.' },
+      { prueba: 'Inmunofluorescencia DIRECTA sobre piel perilesional', utilidad: 'Es LA prueba. Hay que tomarla de piel perilesional sana, no de la ampolla, porque dentro de la ampolla el tejido está destruido y el resultado sale falsamente negativo. Muestra el depósito de inmunoglobulinas y complemento, y su PATRÓN dice de que enfermedad se trata.' },
       { prueba: 'Inmunofluorescencia INDIRECTA en suero', utilidad: 'Detecta autoanticuerpos circulantes sobre sustratos como esófago de mono o piel humana. En el pénfigo paraneoplásico, la unión a EPITELIO DE VEJIGA DE RATA es el hallazgo más específico y es la prueba que más orienta cuando se sospecha.' },
       { prueba: 'ELISA de desmogleína 1 y 3', utilidad: 'Confirma el pénfigo y permite seguir la actividad. El perfil separa las formas: desmogleína 3 en el vulgar mucoso, desmogleína 1 y 3 en el mucocutáneo, y desmogleína 1 sola en el foliáceo. Las guías indias lo usan también para valorar la falta de respuesta, predecir recaída y planificar las dosis de mantenimiento de rituximab.' },
       { prueba: 'ELISA de BP180 y BP230', utilidad: 'Confirma el penfigoide ampolloso. Junto con la inmunofluorescencia, basta para el diagnóstico definitivo en la mayoría de los casos.' },
@@ -127,7 +127,7 @@ export const content = {
       color: '#5a4a8c',
       definicion: 'Enfermedad ampollosa SUBEPIDÉRMICA autoinmune, la más frecuente del grupo, que se presenta de forma clásica con ampollas tensas y prurito intenso, sobre todo en el anciano.',
       fisiopatologia: 'Autoanticuerpos contra BP180 y BP230, dos componentes del hemidesmosoma que anclan la epidermis a la dermis. Al romperse ese anclaje, la ampolla se forma POR DEBAJO de toda la epidermis, y por eso su techo es grueso y la ampolla aguanta tensa. Un dato que ha abierto una línea de investigación: los títulos de anticuerpos anti BP180 y anti BP230 se han asociado a enfermedades neurológicas como el alzheimer, el parkinson y el ictus, lo que sugiere un componente neuroinflamatorio compartido.',
-      epidemiologia: 'La incidencia se estima entre 2 y 30 casos nuevos por millón de habitantes y año, y esta aumentando. Sube mucho con la edad: entre 190 y 312 casos nuevos por millón y año en los mayores de 80. La edad media de inicio ronda los 60 años. El riesgo de muerte es mayor en el anciano con penfigoide que en el anciano sin el.',
+      epidemiologia: 'La incidencia se estima entre 2 y 30 casos nuevos por millón de habitantes y año, y está aumentando. Sube mucho con la edad: entre 190 y 312 casos nuevos por millón y año en los mayores de 80. La edad media de inicio ronda los 60 años. El riesgo de muerte es mayor en el anciano con penfigoide que en el anciano sin el.',
       factores_riesgo: ['Edad avanzada', 'Enfermedad neurológica: demencia, ictus, parkinson, esclerosis múltiple', 'Psoriasis previa, que suele preceder al penfigoide', 'Diabetes y enfermedad renal crónica', 'Fármacos, entre ellos los inhibidores de la dipeptidil peptidasa 4', 'Apnea obstructiva del sueño'],
       clinica: 'En la mayoría de los casos empieza como penfigoide cutáneo NO AMPOLLOSO: prurito de leve a moderado con lesiones eccematosas, excoriadas, urticariformes o nodulares, SIN ampollas. Esa fase puede durar de semanas a años y es la razón principal del retraso diagnóstico. Después aparece la fase ampollosa, con ampollas tensas de 1 a 4 centímetros, bilaterales, en zonas de flexión de los miembros y tronco inferior. Una parte de los pacientes tiene afectación mucosa, que hace el control más difícil.',
       criterios_dx: 'Combinación de clínica, histología e inmunopatología: inmunofluorescencia con depósito lineal en la unión dermoepidérmica y ELISA de BP180 y BP230. En la mayoría de los casos esa combinación basta para el diagnóstico definitivo.',
@@ -143,7 +143,7 @@ export const content = {
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Vigilancia de infección y de los efectos del corticoide, que en el anciano aparecen antes y pesan más.',
       seguimiento_ambulatorio: 'BPDAI y prurito en cada visita. Revisión de la comorbilidad neurológica y de la polifarmacia. Y valorar la retirada de un inhibidor de la dipeptidil peptidasa 4 si lo toma.',
-      pronostico: 'Enfermedad crónica con brotes. La mortalidad esta aumentada respecto a la población de la misma edad, en buena parte por la comorbilidad y por el tratamiento.',
+      pronostico: 'Enfermedad crónica con brotes. La mortalidad está aumentada respecto a la población de la misma edad, en buena parte por la comorbilidad y por el tratamiento.',
       algoritmo: ['Sospechar en el anciano con prurito, aunque no haya ampollas', 'Biopsiar piel PERILESIONAL para inmunofluorescencia directa', 'ELISA de BP180 y BP230', 'Medir con BPDAI y escala de prurito', 'Corticoide tópico de alta potencia como base', 'Prednisona 0.5 mg/kg/día como alternativa', 'Inmunosupresor si hay contraindicación o resistencia', 'Revisar comorbilidad neurológica y polifarmacia']
     },
     {
@@ -198,10 +198,10 @@ export const content = {
       nombre: 'El diagnóstico inmunológico: como se confirma',
       color: '#8a5a2e',
       definicion: 'Conjunto de técnicas que identifican el autoanticuerpo y su localización, y que son las que realmente dan el diagnóstico en este grupo de enfermedades.',
-      fisiopatologia: 'No aplica. Pero conviene entender el fundamento: la inmunofluorescencia DIRECTA busca lo que ya esta depositado en la piel del paciente, y la INDIRECTA busca anticuerpos circulantes en su suero enfrentándolos a un sustrato. Son preguntas distintas y se complementan.',
+      fisiopatologia: 'No aplica. Pero conviene entender el fundamento: la inmunofluorescencia DIRECTA busca lo que ya está depositado en la piel del paciente, y la INDIRECTA busca anticuerpos circulantes en su suero enfrentándolos a un sustrato. Son preguntas distintas y se complementan.',
       epidemiologia: 'No aplica.',
       factores_riesgo: ['Sospecha clínica de enfermedad ampollosa autoinmune', 'Ampollas que no encajan con una causa mecánica, infecciosa o por fármacos', 'Prurito persistente en el anciano sin causa aclarada', 'Erosiones orales crónicas sin explicación', 'Eccema o urticaria que no responde y que podría ser una fase preampollosa'],
-      clinica: 'El error técnico que más resultados arruina es tomar la biopsia de dentro de la ampolla. La inmunofluorescencia directa se toma de piel PERILESIONAL sana, porque dentro de la ampolla el tejido esta destruido y los inmunorreactantes se han degradado.',
+      clinica: 'El error técnico que más resultados arruina es tomar la biopsia de dentro de la ampolla. La inmunofluorescencia directa se toma de piel PERILESIONAL sana, porque dentro de la ampolla el tejido está destruido y los inmunorreactantes se han degradado.',
       criterios_dx: 'El PATRÓN del depósito es lo que diagnóstica. Depósito en red o en panal entre queratinocitos: pénfigo. Depósito lineal en la unión dermoepidérmica: penfigoide. Depósito granular de inmunoglobulina A en las papilas: dermatitis herpetiforme.',
       laboratorio: 'Inmunofluorescencia directa e indirecta, ELISA de desmogleínas para el pénfigo y de BP180 y BP230 para el penfigoide, y serología de celiaquía para la dermatitis herpetiforme. La piel separada con sal localiza el depósito en el techo o en el suelo de la ampolla, y el análisis del patrón de serración ayuda cuando la inmunofluorescencia y los ELISA salen negativos.',
       imagen: 'No aplica.',
@@ -268,7 +268,7 @@ export const biopsia = {
   ventajas: [
     'La inmunofluorescencia DIRECTA da el diagnóstico: el patrón del depósito identifica la enfermedad',
     'La histología localiza el nivel de la ampolla y el tipo de infiltrado',
-    'La piel separada con sal precisa si el depósito esta en el techo o en el suelo de la ampolla',
+    'La piel separada con sal precisa si el depósito está en el techo o en el suelo de la ampolla',
     'El análisis del patrón de serración ayuda cuando la inmunofluorescencia y los ELISA son negativos'
   ],
   limitaciones: [
@@ -348,7 +348,7 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">La regla que resuelve la mayoría de los casos a pie de cama: <strong>flácida es pénfigo, tensa es penfigoide</strong>, y la razón es puramente mecánica. En el pénfigo la ampolla esta DENTRO de la epidermis y su techo es una lamina finisima que se rompe al menor roce, de modo que lo que se ve son erosiones; en el penfigoide la ampolla esta DEBAJO de toda la epidermis, que hace de techo grueso y aguanta. El perfil de desmogleínas explica además por que el foliáceo respeta las mucosas: la desmogleína 1 predomina en la piel y la 3 en la mucosa.</div>`
+      <div class="figure-grade-box">La regla que resuelve la mayoría de los casos a pie de cama: <strong>flácida es pénfigo, tensa es penfigoide</strong>, y la razón es puramente mecánica. En el pénfigo la ampolla está DENTRO de la epidermis y su techo es una lamina finisima que se rompe al menor roce, de modo que lo que se ve son erosiones; en el penfigoide la ampolla está DEBAJO de toda la epidermis, que hace de techo grueso y aguanta. El perfil de desmogleínas explica además por que el foliáceo respeta las mucosas: la desmogleína 1 predomina en la piel y la 3 en la mucosa.</div>`
   },
   'inmunofluorescencia-patrones': {
     titulo: 'Inmunofluorescencia: el patrón es el diagnóstico',
@@ -365,7 +365,7 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box"><strong>El error técnico que arruina más resultados:</strong> tomar la biopsia de dentro de la ampolla. La inmunofluorescencia directa se toma de piel <strong>PERILESIONAL</strong> sana, porque dentro de la ampolla el tejido esta destruido y los inmunorreactantes degradados. Hacen falta <strong>dos muestras</strong>: una de lesión para histología y otra perilesional para inmunofluorescencia. Y conviene tomarlas ANTES de empezar el corticoide, que atenúa los hallazgos. Si la inmunofluorescencia y los ELISA salen negativos ante una ampolla subepidérmica, quedan la piel separada con sal (que localiza el depósito en el techo o en el suelo) y el análisis del patrón de serración.</div>`
+      <div class="figure-grade-box"><strong>El error técnico que arruina más resultados:</strong> tomar la biopsia de dentro de la ampolla. La inmunofluorescencia directa se toma de piel <strong>PERILESIONAL</strong> sana, porque dentro de la ampolla el tejido está destruido y los inmunorreactantes degradados. Hacen falta <strong>dos muestras</strong>: una de lesión para histología y otra perilesional para inmunofluorescencia. Y conviene tomarlas ANTES de empezar el corticoide, que atenúa los hallazgos. Si la inmunofluorescencia y los ELISA salen negativos ante una ampolla subepidérmica, quedan la piel separada con sal (que localiza el depósito en el techo o en el suelo) y el análisis del patrón de serración.</div>`
   },
   'penfigoide-escalones': {
     titulo: 'Penfigoide ampolloso: tratamiento y lo que viene',
@@ -384,6 +384,6 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">Por que esta enfermedad se trata distinto de lo que uno esperaria: afecta sobre todo a <strong>ancianos</strong> (edad media de inicio en torno a 60 años, y de 190 a 312 casos nuevos por millón y año por encima de los 80), con mucha comorbilidad, polifarmacia y cambios del metabolismo de los fármacos. Por eso el corticoide TÓPICO potente encabeza el tratamiento en vez del oral, y por eso existe un índice para medir la toxicidad acumulada del glucocorticoide. Entre los biológicos en estudio, el <strong>benralizumab</strong> se termino por falta de eficacia y un ensayo de <strong>ixekizumab</strong> no alcanzo su objetivo principal; el <strong>dupilumab</strong> tiene ensayos en fase 3 en marcha y el <strong>efgartigimod</strong> también. Conviene saber que la revisión que resume estos datos esta financiada por dos fabricantes.</div>`
+      <div class="figure-grade-box">Por que esta enfermedad se trata distinto de lo que uno esperaria: afecta sobre todo a <strong>ancianos</strong> (edad media de inicio en torno a 60 años, y de 190 a 312 casos nuevos por millón y año por encima de los 80), con mucha comorbilidad, polifarmacia y cambios del metabolismo de los fármacos. Por eso el corticoide TÓPICO potente encabeza el tratamiento en vez del oral, y por eso existe un índice para medir la toxicidad acumulada del glucocorticoide. Entre los biológicos en estudio, el <strong>benralizumab</strong> se termino por falta de eficacia y un ensayo de <strong>ixekizumab</strong> no alcanzo su objetivo principal; el <strong>dupilumab</strong> tiene ensayos en fase 3 en marcha y el <strong>efgartigimod</strong> también. Conviene saber que la revisión que resume estos datos está financiada por dos fabricantes.</div>`
   }
 };

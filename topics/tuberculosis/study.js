@@ -48,7 +48,7 @@ export const quiz = [
     explanation: 'La prueba molecular rápida es hoy el estudio inicial: en horas confirma la especie y descarta resistencia a rifampicina. Se piden igualmente baciloscopias y CULTIVO. La pauta estándar son 2 meses de isoniazida, rifampicina, pirazinamida y etambutol seguidos de 4 meses de isoniazida y rifampicina. Con 62 kg: isoniazida 5 mg/kg con tope de 300 mg, y rifampicina 10 mg/kg con tope de 600 mg. Al haber cavitación, hay que estar atento al cultivo del segundo mes: si sigue positivo, la pauta se prolonga a 9 meses.' },
 
   { type: 'cascade', dificultad: 'intermedio',
-    vignette: 'Mujer de 38 años con artritis reumatoide que va a iniciar un antagonista del factor de necrosis tumoral. Esta asintomática y la radiografía de tórax es normal. En la prueba de la tuberculina se mide una induración de 7 mm a las 72 horas.',
+    vignette: 'Mujer de 38 años con artritis reumatoide que va a iniciar un antagonista del factor de necrosis tumoral. Está asintomática y la radiografía de tórax es normal. En la prueba de la tuberculina se mide una induración de 7 mm a las 72 horas.',
     steps: [
       { q: '¿Cómo se interpreta esa induración en esta paciente?', options: ['Negativa: no llega a 10 mm', 'Negativa: no llega a 15 mm', 'Positiva: el umbral aquí es de 5 mm', 'No valorable sin repetir la prueba'], correct: 2 },
       { q: '¿Qué hay que hacer antes de iniciar el tratamiento?', options: ['Descartar la enfermedad activa', 'Repetir la tuberculina en 8 semanas', 'Solicitar un IGRA confirmatorio', 'Retrasar el biológico seis meses'], correct: 0 },
@@ -63,10 +63,10 @@ export const quiz = [
       { q: 'Si la enfermedad es extensa, ¿qué se puede hacer mientras tanto?', options: ['Esperar sin tratamiento alguno', 'Una pauta puente sin hepatotóxicos', 'Mantener la rifampicina sola', 'Iniciar corticoides a dosis altas'], correct: 1 },
       { q: 'Normalizadas las transaminasas, ¿cómo se reintroducen los fármacos?', options: ['Todos juntos a dosis plenas', 'Todos juntos a mitad de dosis', 'De uno en uno con control', 'Sin volver a usar rifampicina'], correct: 2 }
     ],
-    explanation: 'Se cumple el umbral de suspensión: transaminasas por encima de 3 veces el límite alto CON síntomas. Se retiran los tres hepatotóxicos (isoniazida, rifampicina y pirazinamida). Si la enfermedad es extensa o el paciente esta grave, se puede mantener una pauta puente con fármacos no hepatotóxicos, como etambutol junto con una fluoroquinolona, decidida con la unidad de referencia. Cuando las cifras bajan y los síntomas ceden, los fármacos se reintroducen DE UNO EN UNO con analítica entre medias, que es lo único que permite identificar al responsable. Un INR alterado, en cambio, indicaría fallo de síntesis y obligaría a contactar con una unidad de trasplante.' },
+    explanation: 'Se cumple el umbral de suspensión: transaminasas por encima de 3 veces el límite alto CON síntomas. Se retiran los tres hepatotóxicos (isoniazida, rifampicina y pirazinamida). Si la enfermedad es extensa o el paciente está grave, se puede mantener una pauta puente con fármacos no hepatotóxicos, como etambutol junto con una fluoroquinolona, decidida con la unidad de referencia. Cuando las cifras bajan y los síntomas ceden, los fármacos se reintroducen DE UNO EN UNO con analítica entre medias, que es lo único que permite identificar al responsable. Un INR alterado, en cambio, indicaría fallo de síntesis y obligaría a contactar con una unidad de trasplante.' },
 
   { type: 'cascade', dificultad: 'intermedio',
-    vignette: 'Varón de 51 años ingresado con tuberculosis pulmonar bacilifera confirmada, sin resistencia a rifampicina en la prueba molecular. Lleva 16 días de tratamiento estándar, esta afebril desde el sexto día, ha recuperado apetito y peso, y tiene 3 baciloscopias negativas obtenidas en días distintos.',
+    vignette: 'Varón de 51 años ingresado con tuberculosis pulmonar bacilifera confirmada, sin resistencia a rifampicina en la prueba molecular. Lleva 16 días de tratamiento estándar, está afebril desde el sexto día, ha recuperado apetito y peso, y tiene 3 baciloscopias negativas obtenidas en días distintos.',
     steps: [
       { q: '¿Se puede retirar el aislamiento respiratorio?', options: ['Si: cumple los tres criterios', 'No: hacen falta 4 semanas', 'No: hace falta cultivo negativo', 'No: hacen falta 5 baciloscopias'], correct: 0 },
       { q: '¿Qué habría cambiado si la cepa fuera multirresistente?', options: ['Se exigirian 6 baciloscopias', 'Se exigirian 30 días de tratamiento', 'Se exigiria negativizar el cultivo', 'Los criterios serían los mismos'], correct: 2 },
@@ -90,7 +90,7 @@ export const quiz = [
       { q: '¿Qué aporta aquí la prueba molecular rápida?', options: ['Confirma la curación previa', 'Mide la carga bacilar exacta', 'Detecta la resistencia a rifampicina', 'Sustituye al cultivo y al antibiograma completo'], correct: 2 },
       { q: 'Confirmada la multirresistencia, ¿qué NO debe hacerse?', options: ['Remitir a un centro con experiencia', 'Usar un esquema oral con bedaquilina', 'Mantener el aislamiento más tiempo', 'Añadir un solo fármaco a la pauta'], correct: 3 }
     ],
-    explanation: 'El tratamiento previo incompleto es el factor de riesgo clásico de resistencia adquirida. La prueba molecular rápida detecta la resistencia a rifampicina en horas y permite reorientar el tratamiento desde el primer día, aunque no sustituye al cultivo ni al antibiograma completo, que siguen siendo necesarios. Confirmada la multirresistencia, el esquema se decide en comité y se basa en pautas totalmente orales con bedaquilina. Lo que nunca debe hacerse es añadir un solo fármaco a una pauta que esta fallando: eso es monoterapia encubierta y amplia la resistencia.' }
+    explanation: 'El tratamiento previo incompleto es el factor de riesgo clásico de resistencia adquirida. La prueba molecular rápida detecta la resistencia a rifampicina en horas y permite reorientar el tratamiento desde el primer día, aunque no sustituye al cultivo ni al antibiograma completo, que siguen siendo necesarios. Confirmada la multirresistencia, el esquema se decide en comité y se basa en pautas totalmente orales con bedaquilina. Lo que nunca debe hacerse es añadir un solo fármaco a una pauta que está fallando: eso es monoterapia encubierta y amplia la resistencia.' }
 ];
 
 export const flashcards = [
@@ -115,7 +115,7 @@ export const flashcards = [
   { front: 'Como se reintroducen tras la hepatotoxicidad', back: 'DE UNO EN UNO, con analítica entre medias, para identificar al responsable.' },
   { front: 'Ajuste renal de los antituberculosos', back: 'H y R no se ajustan; pirazinamida y etambutol pasan a 3 veces por semana.' },
   { front: 'Definición de multirresistencia', back: 'Resistencia al menos a ISONIAZIDA Y RIFAMPICINA.' },
-  { front: 'La regla que nunca se rompe', back: 'NUNCA añadir un solo fármaco a una pauta que esta fallando.' },
+  { front: 'La regla que nunca se rompe', back: 'NUNCA añadir un solo fármaco a una pauta que está fallando.' },
   { front: 'Base de los esquemas de la multirresistencia', back: 'Pautas totalmente ORALES con bedaquilina, pretomanid, linezolid y una quinolona.' },
   { front: 'Que monitorizar con bedaquilina y quinolonas', back: 'El intervalo QT, con electrocardiogramas seriados.' },
   { front: 'Corticoides en tuberculosis', back: 'En la MENINGITIS, siempre (bajan la mortalidad). En la PERICARDITIS, no de rutina: solo casos seleccionados, y evitarlos si hay VIH.' },

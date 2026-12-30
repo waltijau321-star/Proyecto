@@ -42,7 +42,7 @@ export const calculators = [
       const alto = gradiente > esperado;
       const hipercapnia = v.paco2 > 45;
       let mecanismo;
-      if (!alto && hipercapnia) mecanismo = 'HIPOVENTILACIÓN alveolar: el pulmón esta sano y el problema es que no se moviliza aire suficiente';
+      if (!alto && hipercapnia) mecanismo = 'HIPOVENTILACIÓN alveolar: el pulmón está sano y el problema es que no se moviliza aire suficiente';
       else if (!alto && !hipercapnia) mecanismo = 'presión inspirada de oxígeno baja (altitud o mezcla de gases), o gasometría sin alteración del intercambio';
       else if (v.responde === 'no') mecanismo = 'CORTOCIRCUITO: sangre que atraviesa alvéolos no ventilados';
       else if (v.responde === 'si') mecanismo = 'DESEQUILIBRIO ventilación-perfusión o alteración de la difusión';
@@ -52,7 +52,7 @@ export const calculators = [
     format: r => {
       if (r.invalido) return 'Revisa los valores: edad de 0 a 120 años, fracción inspirada del 15 al 100%, PaO2 de 10 a 700 mmHg, PaCO2 de 5 a 200 mmHg y presión barométrica de 400 a 800 mmHg.';
       let s = `<strong>Presión alveolar de oxígeno ${r.pAO2.toFixed(0)} mmHg. Gradiente alveolo-arterial ${r.gradiente.toFixed(0)} mmHg</strong> (esperado para ${r.edad} años: hasta ${r.esperado.toFixed(0)}). `;
-      s += r.alto ? '<strong style="color:#8c3a34;">Gradiente ALTO</strong>: hay alteración del intercambio en el pulmón. ' : '<strong style="color:#3f6b52;">Gradiente NORMAL</strong> para la edad: el intercambio pulmonar esta conservado. ';
+      s += r.alto ? '<strong style="color:#8c3a34;">Gradiente ALTO</strong>: hay alteración del intercambio en el pulmón. ' : '<strong style="color:#3f6b52;">Gradiente NORMAL</strong> para la edad: el intercambio pulmonar está conservado. ';
       s += `Mecanismo más probable: <strong>${r.mecanismo}</strong>. `;
       if (!r.alto && r.hipercapnia) s += 'Buscar la causa en el estímulo central (opioides, sedantes, lesión del tronco) o en la bomba (enfermedad neuromuscular, cifoescoliosis, obesidad extrema, fatiga del diafragma). El tratamiento es ventilar, no oxigenar.';
       else if (r.responde === 'no') s += '<strong style="color:#8c3a34;">Subir la fracción inspirada no va a servir de nada.</strong> Lo que hace falta es abrir alvéolos: presión positiva teleespiratoria, maniobras de reclutamiento prudentes y decúbito prono si se trata de una SDRA. Buscar consolidación, edema, atelectasia o cortocircuito intracardíaco.';
@@ -123,7 +123,7 @@ export const calculators = [
           : '<strong style="color:#8c3a34;">Por debajo de 4.88</strong>, umbral asociado a fracaso del soporte no invasivo. Reevaluar en 1 a 2 horas y, si no mejora o el índice desciende, intubar sin esperar más. ';
         s += '<strong>Fijar ahora un límite de tiempo explícito</strong> y unos criterios objetivos de éxito, y dejarlos escritos para el equipo de guardia. ';
       }
-      if (r.trabajo) s += '<strong>Hay trabajo respiratorio importante:</strong> ese dato pesa más que la saturación. Un paciente que satura bien a costa de esfuerzos enormes se esta produciendo una lesión pulmonar autoinfligida, y no hay que dejarse tranquilizar por el número del pulsioxímetro. ';
+      if (r.trabajo) s += '<strong>Hay trabajo respiratorio importante:</strong> ese dato pesa más que la saturación. Un paciente que satura bien a costa de esfuerzos enormes se está produciendo una lesión pulmonar autoinfligida, y no hay que dejarse tranquilizar por el número del pulsioxímetro. ';
       if (r.escenario === 'hipox' || r.escenario === 'inmuno') s += 'Vigilar el volumen corriente espirado si el dispositivo lo permite: por encima de 9 a 10 mL/kg de peso predicho indica esfuerzos peligrosos. ';
       s += 'Todo soporte no invasivo por insuficiencia respiratoria aguda exige un entorno con vigilancia continua y capacidad de intubar de inmediato.';
       return s;
@@ -158,14 +158,14 @@ export const calculators = [
     },
     format: r => {
       if (r.invalido) return 'Revisa los valores: pH de 6.5 a 7.8, PaCO2 de 5 a 200 mmHg y bicarbonato de 2 a 60 mmol/L.';
-      if (r.sinHipercapnia) return `<strong>PaCO2 de ${r.paco2} mmHg: no hay hipercapnia</strong> (el umbral es 45 mmHg). Si el paciente esta hipoxémico, el mecanismo no es la hipoventilación: calcular el gradiente alveolo-arterial y comprobar la respuesta al oxígeno.`;
+      if (r.sinHipercapnia) return `<strong>PaCO2 de ${r.paco2} mmHg: no hay hipercapnia</strong> (el umbral es 45 mmHg). Si el paciente está hipoxémico, el mecanismo no es la hipoventilación: calcular el gradiente alveolo-arterial y comprobar la respuesta al oxígeno.`;
       let s = `<strong>Hipercapnia ${r.patron}.</strong> Con una PaCO2 de ${r.paco2} mmHg, el bicarbonato esperado sería de ${r.hco3Agudo.toFixed(1)} mmol/L si fuera aguda y de ${r.hco3Cronico.toFixed(1)} si fuera crónica; el medido es ${r.hco3}. El pH esperado sería ${r.phAgudo.toFixed(2)} en la aguda y ${r.phCronico.toFixed(2)} en la crónica; el medido es ${r.ph}. `;
       if (r.patron === 'aguda') {
         s += '<strong style="color:#8c3a34;">El riñón todavía no ha compensado</strong>, de modo que el ascenso de la PaCO2 lleva horas y no días. Buscar la causa aguda: sedantes u opioides, agotamiento del músculo respiratorio, broncoespasmo grave, neumotórax o lesión del sistema nervioso central. Si el pH es de 7.35 o menor, la ventilación no invasiva es tratamiento de primera línea y no debe demorarse.';
       } else if (r.patron === 'crónica agudizada') {
         s += '<strong style="color:#8c3a34;">Hay una descompensación aguda sobre una hipercapnia crónica</strong>: el bicarbonato alto demuestra que la PaCO2 llevaba tiempo elevada, y el pH bajo indica que ha subido más en los últimos días. Es el patrón típico de la exacerbación de EPOC. Ventilación no invasiva si el pH es 7.35 o menor, oxígeno controlado con objetivo del 88 al 92% y tratamiento del desencadenante.';
       } else {
-        s += '<strong style="color:#3f6b52;">Compensación renal completa</strong>: la PaCO2 lleva al menos varios días elevada y el paciente esta adaptado. No hay que intentar normalizar la PaCO2, porque eso produciría alcalosis metabólica al quedar el bicarbonato sin contrapeso. El objetivo de saturación es del 88 al 92%, y conviene revaluar la necesidad de ventilación no invasiva domiciliaria en situación estable.';
+        s += '<strong style="color:#3f6b52;">Compensación renal completa</strong>: la PaCO2 lleva al menos varios días elevada y el paciente está adaptado. No hay que intentar normalizar la PaCO2, porque eso produciría alcalosis metabólica al quedar el bicarbonato sin contrapeso. El objetivo de saturación es del 88 al 92%, y conviene revaluar la necesidad de ventilación no invasiva domiciliaria en situación estable.';
       }
       if (r.acidemia) s += ' <strong>Hay acidemia</strong>: es lo que marca la urgencia, más que la cifra absoluta de PaCO2. Repetir la gasometría 30 a 60 minutos después de cualquier cambio de soporte, porque la respuesta del pH en esa primera hora es el mejor predictor de éxito.';
       return s;
@@ -187,7 +187,7 @@ export const calculators = [
       { name: 'horas', id: 'ir-ec-hor', type: 'number', step: '1', label: 'Horas que lleva en esa situación', placeholder: 'ej. 7', row: 'r1' },
       { name: 'ph', id: 'ir-ec-ph', type: 'number', step: '0.01', label: 'pH arterial', placeholder: 'ej. 7.21', row: 'r2' },
       { name: 'paco2', id: 'ir-ec-co2', type: 'number', step: '1', label: 'PaCO2 (mmHg)', placeholder: 'ej. 68', row: 'r2' },
-      { type: 'note', text: 'Contraindicaciones relativas que hay que valorar en el mismo momento: ventilación mecánica de más de 7 días con parámetros agresivos, enfermedad terminal o comorbilidad grave irreversible, contraindicación absoluta para anticoagular, lesión neurológica devastadora y edad muy avanzada con fragilidad. La derivación debe ser PRECOZ: trasladar a un paciente que ya esta en fallo multiorgánico anula el beneficio.' }
+      { type: 'note', text: 'Contraindicaciones relativas que hay que valorar en el mismo momento: ventilación mecánica de más de 7 días con parámetros agresivos, enfermedad terminal o comorbilidad grave irreversible, contraindicación absoluta para anticoagular, lesión neurológica devastadora y edad muy avanzada con fragilidad. La derivación debe ser PRECOZ: trasladar a un paciente que ya está en fallo multiorgánico anula el beneficio.' }
     ],
     compute(v) {
       if (v.pafi == null || v.horas == null || v.ph == null || v.paco2 == null) return null;
@@ -217,7 +217,7 @@ export const calculators = [
       if (!r.optimizado) {
         s += `<strong style="color:#8a6a1f;">Antes de nada, falta por confirmar: ${r.faltan.join(', ')}.</strong> Este es el paso que más se salta y el que más pacientes rescata sin ninguna terapia adicional: buena parte de los que parecen candidatos mejoran al aplicar bien la ventilación protectora y el decúbito prono, o al resolver un neumotórax, un tubo obstruido o una sobrecarga de volumen. `;
       } else {
-        s += 'La ventilación esta optimizada y las causas corregibles descartadas, de modo que la situación puede considerarse realmente refractaria. ';
+        s += 'La ventilación está optimizada y las causas corregibles descartadas, de modo que la situación puede considerarse realmente refractaria. ';
       }
       if (r.cumple) {
         s += '<strong>Contactar YA con el centro de referencia</strong> de oxigenación por membrana extracorpórea venovenosa. La derivación tardía, con el paciente ya en fallo multiorgánico, anula el beneficio: el momento de llamar es antes de que se necesite, no cuando ya no queda margen. Valorar a la vez las contraindicaciones relativas: ventilación agresiva de más de 7 días, comorbilidad grave irreversible, imposibilidad de anticoagular y lesión neurológica devastadora.';

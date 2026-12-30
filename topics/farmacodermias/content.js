@@ -89,7 +89,7 @@ export const content = {
       criterios_uci: 'No aplica.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
-      seguimiento_hospitalario: 'Si el paciente esta ingresado, revisar a diario que no aparece ninguna bandera: un exantema aparentemente banal puede ser el primer día de un DRESS o de un Stevens-Johnson.',
+      seguimiento_hospitalario: 'Si el paciente está ingresado, revisar a diario que no aparece ninguna bandera: un exantema aparentemente banal puede ser el primer día de un DRESS o de un Stevens-Johnson.',
       seguimiento_ambulatorio: 'Documentar el fármaco en la historia y entregar al paciente la información por escrito. Sin ese paso, la reacción se repetira.',
       pronostico: 'Excelente. Se resuelve al retirar el fármaco.',
       algoritmo: ['Comprobar las seis banderas de gravedad', 'Cronología escrita de todos los fármacos', 'Hemograma, función hepática y renal', 'Retirar el fármaco sospechoso', 'Corticoide tópico y antihistamínico para el picor', 'Vigilar por si aparece una bandera', 'Documentar la alergia por escrito']
@@ -110,7 +110,7 @@ export const content = {
       tx_medico: 'Lo que salva vidas es el soporte, no el inmunomodulador: RETIRADA INMEDIATA del fármaco, ingreso en una unidad de quemados o de críticos con experiencia, control de temperatura ambiental, reposición de líquidos y electrolitos, soporte nutricional precoz, analgesia adecuada (el dolor es intenso) y curas no adherentes con manipulación mínima. Vigilancia activa de la infección, evitando la profilaxis antibiótica sistémica de rutina.',
       tx_farmacologico: 'Es el área de mayor incertidumbre. La guía latinoamericana revisa la evidencia sobre inhibidores del factor de necrosis tumoral: un ensayo aleatorizado no ciego de 2018 con 91 pacientes comparo etanercept (25 o 50 mg dos veces por semana) con prednisolona intravenosa (1 a 1.5 mg/kg/día); la mortalidad fue menor con etanercept (8.3% frente a 16.3%) sin alcanzar significación estadística, y el tiempo hasta la reepitelización fue más corto (14 frente a 19 días). Una revisión de 2022 con nueve estudios y 308 pacientes sugirió menor mortalidad con etanercept frente a corticoides sistémicos, con certeza BAJA. La ciclosporina y la inmunoglobulina intravenosa también se han usado, con evidencia igualmente limitada.',
       tx_intervencionista: 'Cuidados de enfermería especializados en piel, que son determinantes. Desbridamiento según protocolo de la unidad. Cuidado oftalmológico intensivo en la fase aguda para prevenir simblefaron y cicatrices corneales.',
-      criterios_uci: 'Prácticamente todos: superficie despegada relevante, inestabilidad, afectación de vía aérea o SCORTEN elevado. El traslado a una unidad de quemados debe ser PRECOZ, no cuando el paciente ya esta inestable.',
+      criterios_uci: 'Prácticamente todos: superficie despegada relevante, inestabilidad, afectación de vía aérea o SCORTEN elevado. El traslado a una unidad de quemados debe ser PRECOZ, no cuando el paciente ya está inestable.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Balance hídrico, temperatura, superficie despegada y búsqueda activa de infección a diario. Los signos clásicos de infección son poco fiables en una piel denudada.',
@@ -201,7 +201,7 @@ export const content = {
       criterios_dx: 'La guía latinoamericana sugiere usar el algoritmo ALDEN cuando hay dudas sobre el fármaco causante de una necrólisis epidérmica. Valora la latencia, si el fármaco estaba presente el día del inicio, la exposición previa, la notoriedad del fármaco como causa conocida y la presencia de causas alternativas.',
       laboratorio: 'Las pruebas cutáneas en fase tardía (epicutáneas o intradérmicas de lectura retardada) y las pruebas de transformación linfocitaria pueden ayudar en algunos casos, y se hacen SIEMPRE en fase de resolución y en centros con experiencia.',
       imagen: 'No aplica.',
-      complementarios: 'La REEXPOSICIÓN controlada esta contraindicada de forma absoluta tras una necrólisis epidérmica, un DRESS o una pustulosis generalizada: puede ser mortal.',
+      complementarios: 'La REEXPOSICIÓN controlada está contraindicada de forma absoluta tras una necrólisis epidérmica, un DRESS o una pustulosis generalizada: puede ser mortal.',
       dx_diferencial: 'Causa infecciosa (sobre todo vírica) que imita una farmacodermia, y enfermedad de base que produce exantema.',
       tx_medico: 'Lo que cierra el caso no es el diagnóstico sino el REGISTRO: anotar el fármaco, la reacción concreta y la fecha en la historia, entregar al paciente un informe y una tarjeta, y explicarle que debe mencionarlo siempre. Incluir los fármacos con reactividad cruzada conocida.',
       tx_farmacologico: 'Dejar por escrito alternativas seguras concretas para las indicaciones que el paciente necesita. Un informe que solo dice lo que no puede tomar deja al siguiente médico sin salida.',
@@ -209,14 +209,14 @@ export const content = {
       criterios_uci: 'No aplica.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
-      seguimiento_hospitalario: 'Comprobar antes del alta que la alergia esta registrada en el sistema y que consta en el informe.',
-      seguimiento_ambulatorio: 'Derivación a alergología para el estudio en fase de resolución cuando el culpable no esta claro y el fármaco es difícil de sustituir.',
+      seguimiento_hospitalario: 'Comprobar antes del alta que la alergia está registrada en el sistema y que consta en el informe.',
+      seguimiento_ambulatorio: 'Derivación a alergología para el estudio en fase de resolución cuando el culpable no está claro y el fármaco es difícil de sustituir.',
       pronostico: 'Excelente si se identifica y se evita. Una reexposición tras una reacción grave puede ser mortal, y ese es todo el motivo de este trabajo.',
       algoritmo: ['Cronología escrita de TODOS los fármacos con fechas', 'Cruzarla con la ventana de latencia del tipo de reacción', 'Aplicar ALDEN si persiste la duda', 'Retirar el sospechoso principal', 'Registrar en la historia con la reacción concreta', 'Entregar informe y tarjeta al paciente', 'Anotar alternativas seguras, no solo prohibiciones']
     }
   ],
   seguimiento_intrahospitalario: {
-    intro: 'Casi todas las farmacodermias graves empiezan en un paciente que ya esta ingresado por otra cosa. El internista es quien las ve primero, y lo que hace en las primeras horas cambia el resultado.',
+    intro: 'Casi todas las farmacodermias graves empiezan en un paciente que ya está ingresado por otra cosa. El internista es quien las ve primero, y lo que hace en las primeras horas cambia el resultado.',
     parametros: [
       'Ante cualquier exantema en un paciente ingresado, comprobar las SEIS BANDERAS: fiebre, mucosas, dolor cutáneo, edema facial, ampollas o Nikolsky, y alteración analítica.',
       'Hacer una cronología escrita de todos los fármacos con sus fechas de inicio antes de retirar nada, porque después la información se pierde.',
@@ -224,7 +224,7 @@ export const content = {
       'Edema facial con eosinofilia: pedir función hepática hoy y repetirla, porque el DRESS puede empeorar después de retirar el fármaco.',
       'En la necrólisis epidérmica, el traslado a una unidad de quemados debe ser PRECOZ, y la valoración oftalmológica también: las secuelas oculares son en buena parte evitables.',
       'No añadir fármacos nuevos innecesarios durante la fase aguda de una farmacodermia, y evitar la profilaxis antibiótica sistémica de rutina en la necrólisis.',
-      'Antes del alta, comprobar que la alergia esta registrada en el sistema, en el informe y en una tarjeta para el paciente.'
+      'Antes del alta, comprobar que la alergia está registrada en el sistema, en el informe y en una tarjeta para el paciente.'
     ],
     criterios_uci_general: 'Necrólisis epidérmica tóxica con superficie despegada relevante o SCORTEN elevado; DRESS con fallo hepático o miocarditis; eritrodermia con inestabilidad, hipotermia refractaria o sepsis.',
     criterios_tips_general: 'No aplica en farmacodermias.',
@@ -365,7 +365,7 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">Aquí esta el error que más se repite: <strong>descartar un fármaco por llevar semanas tomándolo</strong>. En el DRESS eso es justamente lo esperable, porque su latencia es la más larga de todas. Y al revés: un fármaco iniciado ayer casi nunca explica un DRESS, pero es el sospechoso principal de una pustulosis aguda. Antes de retirar nada conviene escribir la <strong>cronología completa</strong> con las fechas de inicio de todos los fármacos, porque después esa información se pierde.</div>`
+      <div class="figure-grade-box">Aquí está el error que más se repite: <strong>descartar un fármaco por llevar semanas tomándolo</strong>. En el DRESS eso es justamente lo esperable, porque su latencia es la más larga de todas. Y al revés: un fármaco iniciado ayer casi nunca explica un DRESS, pero es el sospechoso principal de una pustulosis aguda. Antes de retirar nada conviene escribir la <strong>cronología completa</strong> con las fechas de inicio de todos los fármacos, porque después esa información se pierde.</div>`
   },
   'scorten-tabla': {
     titulo: 'SCORTEN y clasificación por superficie despegada',

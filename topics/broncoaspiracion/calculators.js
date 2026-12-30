@@ -60,7 +60,7 @@ export const calculators = [
       if (!v.esc) return null;
       let decision, espectro = null;
       if (v.esc === 'neumonitis48') {
-        if (v.colonizado) { decision = 'Antibiótico empírico de entrada: el estómago esta colonizado y el aspirado no es estéril.'; espectro = 'amplio, con gramnegativos (por ejemplo, cefalosporina de tercera generación, fluoroquinolona o piperacilina-tazobactam)'; }
+        if (v.colonizado) { decision = 'Antibiótico empírico de entrada: el estómago está colonizado y el aspirado no es estéril.'; espectro = 'amplio, con gramnegativos (por ejemplo, cefalosporina de tercera generación, fluoroquinolona o piperacilina-tazobactam)'; }
         else decision = 'SIN antibiótico, aunque haya fiebre, leucocitosis o infiltrado. Es una lesión química y el antibiótico selecciona resistencias.';
       } else if (v.esc === 'neumonitisMas') {
         decision = 'Considerar antibiótico: la neumonitis no se ha resuelto en 48 horas.';

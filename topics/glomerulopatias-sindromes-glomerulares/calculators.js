@@ -245,7 +245,7 @@ export const calculators = [
         corregido = Math.round(val / 0.8 * 100) / 100;
         nota = 'La primera orina de la mañana equivale a una recogida nocturna y tiende a SUBESTIMAR la excreción de 24 horas en torno a un 20% por el efecto del decúbito. Corrigiendo ese sesgo, ' + val + ' equivale aproximadamente a ' + corregido + ' g/d. El efecto es menor si la proteinuria es de rango nefrótico.';
       } else if (v.metodo === 'aislada') {
-        nota = 'El cociente en muestra AISLADA al azar esta desaconsejado en glomerulopatía, porque tanto la proteína como la creatinina varían a lo largo del día. Solo es interpretable si se recoge siempre a la misma hora y en condiciones comparables de actividad, con el paciente estable. El valor de abajo se da tal cual, sin corregir, porque el sesgo no tiene una dirección fija.';
+        nota = 'El cociente en muestra AISLADA al azar está desaconsejado en glomerulopatía, porque tanto la proteína como la creatinina varían a lo largo del día. Solo es interpretable si se recoge siempre a la misma hora y en condiciones comparables de actividad, con el paciente estable. El valor de abajo se da tal cual, sin corregir, porque el sesgo no tiene una dirección fija.';
       } else if (v.metodo === 'intencionada') {
         nota = 'Es el compromiso que propone la guía cuando no se puede completar una recogida de 24 horas: medir el cociente proteína-creatinina en una aliquota de una recogida intencionada de 12 a 24 horas.';
       } else {
@@ -348,7 +348,7 @@ export const calculators = [
     format(r) {
       let s = `<strong style="color:${r.color};font-size:14.5px;">Riesgo trombótico ${r.nivel}.</strong>`;
       if (r.factores.length) s += '<br><br><strong>Factores presentes</strong><br>' + r.factores.map(x => '&bull; ' + x).join('<br>');
-      else s += '<br><span style="opacity:.9;">Ninguno de los factores que la guía enumera esta presente con los datos dados.</span>';
+      else s += '<br><span style="opacity:.9;">Ninguno de los factores que la guía enumera está presente con los datos dados.</span>';
       s += '<br><br><strong>Lo que corresponde</strong><br>' + r.conducta.map(x => '&bull; ' + x).join('<br>');
       s += '<br><br><span style="opacity:.9;">Donde ocurre: la trombosis venosa profunda y la de la VENA RENAL son las más frecuentes, y la embolia pulmonar es relativamente común y puede cursar SIN síntomas. La arterial es poco frecuente, aunque se ha descrito en prácticamente todos los lechos.</span>';
       if (r.meses === null) s += '<br><span style="opacity:.75;font-size:12.5px;">No has indicado el tiempo desde el diagnóstico. Importa: el riesgo es mayor sobre todo en los primeros 6 meses.</span>';

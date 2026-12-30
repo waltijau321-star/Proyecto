@@ -123,7 +123,7 @@ const ortostatismoHtml = `
     </div>
     <div style="border:1.5px solid #3f6b52;border-radius:8px;padding:6px 8px;background:#3f6b5208;">
       <div style="font-weight:700;color:#3f6b52;text-align:center;margin-bottom:4px;">NO NEUROGÉNICA</div>
-      <div style="color:var(--ink-dim);line-height:1.6;">La presión cae y la frecuencia cardiaca <strong style="color:var(--ink);">SI sube de forma marcada</strong>: el reflejo funciona y esta compensando. Apunta a hipovolemia, anemia, sangrado, insuficiencia suprarrenal o, muy a menudo, a un <strong>FÁRMACO</strong>.</div>
+      <div style="color:var(--ink-dim);line-height:1.6;">La presión cae y la frecuencia cardiaca <strong style="color:var(--ink);">SI sube de forma marcada</strong>: el reflejo funciona y está compensando. Apunta a hipovolemia, anemia, sangrado, insuficiencia suprarrenal o, muy a menudo, a un <strong>FÁRMACO</strong>.</div>
     </div>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
@@ -318,7 +318,7 @@ export const content = {
       criterios_uci: 'No aplica, salvo que forme parte de un cuadro sistémico grave como un síndrome de Guillain-Barré.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
-      seguimiento_hospitalario: 'Rara vez ingresa. Si ingresa por otro motivo con una parálisis facial, asegurar que la protección ocular esta prescrita y que se cumple, porque es lo que más se olvida en planta.',
+      seguimiento_hospitalario: 'Rara vez ingresa. Si ingresa por otro motivo con una parálisis facial, asegurar que la protección ocular está prescrita y que se cumple, porque es lo que más se olvida en planta.',
       seguimiento_ambulatorio: 'Revisión a las 2 o 3 semanas y a los 3 meses. Si NO ha empezado a mejorar a los 3 o 4 meses, hay que replantear el diagnóstico y pedir imagen: eso ya no se comporta como una parálisis de Bell. Vigilar la aparición de sincinesias y de lágrimas de cocodrilo como secuela de regeneración aberrante.',
       pronostico: 'La mayoría recupera. Los factores de peor pronóstico son la parálisis completa desde el inicio, la edad avanzada, la diabetes, el dolor intenso y el síndrome de Ramsay Hunt, que recupera peor que la parálisis de Bell.',
       algoritmo: ['MIRAR LA FRENTE: si se conserva, es central y se maneja como un ictus', 'Confirmar instauración en horas o pocos días', 'Explorar el conducto y el pabellon buscando VESÍCULAS', 'Iniciar CORTICOIDE oral dentro de las primeras 72 horas', 'Añadir antiviral si hay Ramsay Hunt o forma grave', 'Prescribir PROTECCIÓN OCULAR: lágrimas, pomada y oclusión nocturna', 'No pedir imagen en la forma típica', 'Pedir imagen y estudio si es bilateral, recurrente o progresiva', 'Revisar a las 2 o 3 semanas y a los 3 meses', 'Si no mejora a los 3 o 4 meses, replantear el diagnóstico']
@@ -407,7 +407,7 @@ export const estigmas = [
   { s: 'Dolor quemante con exploración y estudio normales', p: 'Fibra fina', photo: null, desc: 'El electroneurograma explora la fibra gruesa y por eso sale NORMAL. Hay que pedir sobrecarga oral de glucosa y, si hace falta, biopsia cutánea con densidad de fibras intraepidérmicas.' },
   { s: 'Debilidad proximal Y distal con arreflexia', p: 'Poliradiculoneuropatía', photo: null, desc: 'Rompe el patrón dependiente de la longitud y apunta a afectación de raíces. Si progresa en menos de 4 semanas es un síndrome de Guillain-Barré; si lleva más de 8 semanas, una forma inflamatoria crónica, que es tratable.' },
   { s: 'No arruga la frente', p: 'Parálisis facial PERIFÉRICA', photo: null, desc: 'La frente recibe inervación de los dos hemisferios, de modo que una lesión central la respeta. Que la frente este afectada es lo que confirma que la lesión es periférica, y esa comprobación de segundos evita confundirla con un ictus.' },
-  { s: 'Vesículas en el pabellon auricular', p: 'Síndrome de Ramsay Hunt', photo: null, desc: 'Reactivación del virus varicela-zóster en el ganglio geniculado. Recupera peor que la parálisis de Bell y aquí el antiviral si esta claramente indicado junto con el corticoide. Hay que mirar el conducto, no solo el pabellon.' },
+  { s: 'Vesículas en el pabellon auricular', p: 'Síndrome de Ramsay Hunt', photo: null, desc: 'Reactivación del virus varicela-zóster en el ganglio geniculado. Recupera peor que la parálisis de Bell y aquí el antiviral si está claramente indicado junto con el corticoide. Hay que mirar el conducto, no solo el pabellon.' },
   { s: 'Parálisis facial bilateral', p: 'Nunca es una parálisis de Bell', photo: null, desc: 'Obliga a estudiar: síndrome de Guillain-Barré, enfermedad de Lyme, sarcoidosis, VIH y linfoma son las causas a descartar. La forma idiopática bilateral simultánea es excepcional.' },
   { s: 'Marea al levantarse y el pulso no sube', p: 'Hipotensión ortostática neurogénica', photo: null, desc: 'Si la presión cae y la frecuencia cardiaca no aumenta, el arco reflejo simpático está dañado. Si el pulso sube mucho, el reflejo funciona y hay que buscar hipovolemia, anemia o un fármaco.' },
   { s: 'Hipertensión en decúbito con hipotensión de pie', p: 'Fallo autonómico', photo: null, desc: 'Es una combinación característica y un problema terapéutico real: los fármacos que corrigen la hipotensión de pie empeoran la hipertensión acostado. Por eso se elevan el cabecero y no se administran antes de acostarse.' }

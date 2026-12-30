@@ -14,7 +14,7 @@ const SCADDING = {
   '0': { titulo: 'Estadio 0: radiografía normal', remision: null, texto: 'La radiografía de tórax es normal, lo que NO significa que no haya sarcoidosis: la enfermedad puede estar en la piel, el ojo, el corazón, el hígado o el sistema nervioso. El cribado de órganos se hace igual que en cualquier otro estadio.' },
   'I': { titulo: 'Estadio I: adenopatías hiliares bilaterales', remision: 'del 60 al 90%', texto: 'Adenopatías hiliares bilaterales y simétricas con parénquima limpio. Es el hallazgo más característico y el que más veces se descubre por casualidad. La remisión espontánea es la regla, de modo que el paciente asintomático se observa.' },
   'II': { titulo: 'Estadio II: adenopatías más infiltrado', remision: 'del 40 al 70%', texto: 'Adenopatías hiliares junto con infiltrado parenquimatoso, típicamente micronódulos de distribución perilinfática en campos medios y superiores. La remisión espontánea sigue siendo frecuente, aunque menos que en el estadio I.' },
-  'III': { titulo: 'Estadio III: infiltrado sin adenopatías', remision: 'del 10 al 20%', texto: 'El parénquima esta afectado y las adenopatías ya han regresado. La remisión espontánea es poco frecuente y una proporción importante de estos pacientes acaba necesitando tratamiento.' },
+  'III': { titulo: 'Estadio III: infiltrado sin adenopatías', remision: 'del 10 al 20%', texto: 'El parénquima está afectado y las adenopatías ya han regresado. La remisión espontánea es poco frecuente y una proporción importante de estos pacientes acaba necesitando tratamiento.' },
   'IV': { titulo: 'Estadio IV: fibrosis', remision: 'excepcional', texto: 'Fibrosis establecida con retracción hiliar, bullas y distorsión de predominio en campos superiores. El daño es IRREVERSIBLE, y el objetivo del tratamiento pasa a ser frenar la progresión de la parte todavía inflamatoria, no revertir lo ya fibrosado. Buscar hipertensión pulmonar asociada.' }
 };
 
@@ -50,7 +50,7 @@ export const calculators = [
       if (r.e === 'IV') {
         s += '<br><strong style="color:#8c3a34;">En el estadio IV hay que buscar activamente hipertensión pulmonar</strong>, que empeora mucho el pronóstico, y valorar la remisión precoz a una unidad de trasplante si hay deterioro funcional progresivo.';
       } else if (!r.sintomas) {
-        s += '<br><strong style="color:#3f6b52;">Sin síntomas relevantes.</strong> Si además la función pulmonar esta conservada y no hay afectación de órgano de riesgo, corresponde OBSERVAR: la remisión espontánea es frecuente y el corticoide tiene una toxicidad que no compensa cuando no hay nada que ganar.';
+        s += '<br><strong style="color:#3f6b52;">Sin síntomas relevantes.</strong> Si además la función pulmonar está conservada y no hay afectación de órgano de riesgo, corresponde OBSERVAR: la remisión espontánea es frecuente y el corticoide tiene una toxicidad que no compensa cuando no hay nada que ganar.';
       } else {
         s += '<br><strong style="color:#8a6a1f;">Hay síntomas relevantes.</strong> Eso mueve la decisión hacia tratar, pero antes hay que documentar la función pulmonar y comprobar que los síntomas se explican por la enfermedad: la FATIGA, que es de los síntomas más limitantes, con frecuencia no responde a los corticoides y mejora más con ejercicio y rehabilitación.';
       }
@@ -159,7 +159,7 @@ export const calculators = [
       if (r.patron === 'compatible') {
         s += 'Con la parathormona SUPRIMIDA, el patrón es el típico de la sarcoidosis: producción no regulada de 1,25-dihidroxivitamina D en los macrófagos del granuloma. Conviene confirmarlo midiendo la vitamina D activa, que estará elevada con una 25-hidroxivitamina D baja o normal.';
       } else if (r.patron === 'hiperpara') {
-        s += '<strong style="color:#8c3a34;">Pero la parathormona esta ELEVADA</strong>, lo que NO encaja con el mecanismo de la sarcoidosis: apunta a un hiperparatiroidismo primario coincidente, que es una causa frecuente de hipercalcemia y que se trata de otra manera. Los corticoides no lo resolveran.';
+        s += '<strong style="color:#8c3a34;">Pero la parathormona está ELEVADA</strong>, lo que NO encaja con el mecanismo de la sarcoidosis: apunta a un hiperparatiroidismo primario coincidente, que es una causa frecuente de hipercalcemia y que se trata de otra manera. Los corticoides no lo resolveran.';
       } else if (r.patron === 'dudoso') {
         s += 'Con la parathormona en rango normal en presencia de hipercalcemia, el patrón no es concluyente: una parathormona "normal" con calcio alto es inapropiadamente alta y hay que valorar hiperparatiroidismo normocalcémico o de baja expresión. Medir vitamina D activa y repetir.';
       } else {

@@ -180,7 +180,7 @@ export const calculators = [
       if (r.suspender) {
         s += '<strong style="color:#8c3a34;">SUSPENDER los fármacos hepatotóxicos</strong> (isoniazida, rifampicina y pirazinamida). ';
         s += 'Se cumple el umbral: por encima de 3 veces con síntomas o ictericia, o por encima de 5 veces sin síntomas. ';
-        s += 'Mientras el paciente esta sin tratamiento, si la enfermedad es extensa o el paciente esta grave se puede mantener una pauta puente con fármacos NO hepatotóxicos (etambutol junto con una fluoroquinolona, y en algunos esquemas un aminoglucósido), decidida con la unidad de referencia. ';
+        s += 'Mientras el paciente está sin tratamiento, si la enfermedad es extensa o el paciente está grave se puede mantener una pauta puente con fármacos NO hepatotóxicos (etambutol junto con una fluoroquinolona, y en algunos esquemas un aminoglucósido), decidida con la unidad de referencia. ';
         s += 'Cuando las transaminasas bajen por debajo de 2 veces el límite y los síntomas desaparezcan, se REINTRODUCEN DE UNO EN UNO, con analítica de control entre uno y otro, para identificar al responsable. La pirazinamida es el más hepatotóxico y con frecuencia es la que no vuelve a la pauta.';
       } else {
         s += '<strong style="color:#3f6b52;">NO se cumple el umbral de suspensión.</strong> Se puede continuar el tratamiento con control analítico más estrecho y con instrucciones claras al paciente para que consulte de inmediato si aparecen náuseas, vómitos, dolor en hipocondrio derecho, orina oscura o ictericia. ';

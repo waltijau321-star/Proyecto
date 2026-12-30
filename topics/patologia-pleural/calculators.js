@@ -23,7 +23,7 @@ export const calculators = [
       { type: 'note', text: 'Los tres criterios de Light son cocientes entre el líquido y el suero, de modo que la muestra de suero tiene que extraerse a la vez: sin ella no se puede aplicar la regla y hay que repetir la punción. El límite alto de la normalidad varia entre laboratorios, y por eso se pide aquí en lugar de asumir un valor fijo.' },
       { name: 'albLiq', id: 'pp-li-al', type: 'number', step: '0.1', required: false, label: 'Albúmina en LÍQUIDO (g/dL, opcional)', placeholder: 'ej. 2.1', row: 'r3' },
       { name: 'albSuero', id: 'pp-li-as', type: 'number', step: '0.1', required: false, label: 'Albúmina en SUERO (g/dL, opcional)', placeholder: 'ej. 3.6', row: 'r3' },
-      { name: 'diureticos', id: 'pp-li-diu', type: 'checkbox', label: 'El paciente esta tomando diuréticos y la clínica sugiere insuficiencia cardiaca' },
+      { name: 'diureticos', id: 'pp-li-diu', type: 'checkbox', label: 'El paciente está tomando diuréticos y la clínica sugiere insuficiencia cardiaca' },
       { type: 'note', text: 'Los gradientes solo se usan como RESCATE: cuando los criterios de Light dicen exudado pero todo el cuadro apunta a un trasudado, típicamente en la insuficiencia cardiaca tratada con diuréticos, que concentran las proteínas del líquido. Un gradiente de albúmina mayor de 1.2 g/dL o de proteínas mayor de 3.1 g/dL reclasifica el derrame como trasudado. No se usan al revés: no sirven para convertir en exudado un derrame que Light clasifico como trasudado.' }
     ],
     compute(v) {

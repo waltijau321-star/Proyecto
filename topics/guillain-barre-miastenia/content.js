@@ -36,7 +36,7 @@ function figBlock(label, titulo, html) {
 const localizarHtml = `
 <div style="max-width:660px;margin:0 auto;font-size:9.5px;color:var(--ink);">
   <div style="text-align:center;border:1px solid #8c3a5c;border-radius:8px;padding:5px 9px;background:#8c3a5c12;margin-bottom:6px;">
-    <strong style="color:#8c3a5c;">Ante una debilidad aguda, la primera pregunta es DONDE esta la lesión.</strong> <span style="color:var(--ink-dim);">Cuatro cuadros comparten síntoma y no comparten nada más: ni el mecanismo, ni el tratamiento, ni la urgencia. Se separan con tres datos de cabecera: reflejos, pupilas y dirección de la debilidad.</span>
+    <strong style="color:#8c3a5c;">Ante una debilidad aguda, la primera pregunta es DONDE está la lesión.</strong> <span style="color:var(--ink-dim);">Cuatro cuadros comparten síntoma y no comparten nada más: ni el mecanismo, ni el tratamiento, ni la urgencia. Se separan con tres datos de cabecera: reflejos, pupilas y dirección de la debilidad.</span>
   </div>
   <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:6px;">
     <div style="display:grid;grid-template-columns:112px 1fr;gap:6px;align-items:stretch;">
@@ -114,7 +114,7 @@ const miasteniaHtml = `
 const crisisHtml = `
 <div style="max-width:660px;margin:0 auto;font-size:9.5px;color:var(--ink);">
   <div style="text-align:center;border:1px solid #8c3a34;border-radius:8px;padding:5px 9px;background:#8c3a3412;margin-bottom:6px;">
-    <strong style="color:#8c3a34;">En la debilidad neuromuscular, la gasometría llega TARDE.</strong> <span style="color:var(--ink-dim);">La hipercapnia aparece cuando el paciente ya esta agotado. Lo que hay que seguir es la capacidad vital a pie de cama, de forma seriada, y actuar antes de que se descompense.</span>
+    <strong style="color:#8c3a34;">En la debilidad neuromuscular, la gasometría llega TARDE.</strong> <span style="color:var(--ink-dim);">La hipercapnia aparece cuando el paciente ya está agotado. Lo que hay que seguir es la capacidad vital a pie de cama, de forma seriada, y actuar antes de que se descompense.</span>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:6px;">
     <div style="border:1.5px solid #8c3a34;border-radius:8px;padding:6px 8px;background:#8c3a3408;text-align:center;">
@@ -160,7 +160,7 @@ ${figBlock('Figura 2', 'Guillain-Barré: lo que apoya, lo que hace dudar y lo qu
 ${figBlock('Figura 3', 'Miastenia: diagnóstico, el timo y los fármacos prohibidos', miasteniaHtml)}
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Cuarto: la vigilancia respiratoria, que es lo que salva.</strong></p>
-<p style="margin:0 0 12px;">En la debilidad neuromuscular la <strong>gasometría llega tarde</strong>: la hipercapnia aparece cuando el paciente ya esta agotado y a punto de claudicar. Lo que hay que seguir es la <strong>capacidad vital a pie de cama</strong>, de forma seriada, con la regla de 20, 30 y 40 y con los signos clínicos que valen tanto como los números. Y hay una excepción que adelanta la decisión: la debilidad bulbar con incapacidad para manejar la propia saliva.</p>
+<p style="margin:0 0 12px;">En la debilidad neuromuscular la <strong>gasometría llega tarde</strong>: la hipercapnia aparece cuando el paciente ya está agotado y a punto de claudicar. Lo que hay que seguir es la <strong>capacidad vital a pie de cama</strong>, de forma seriada, con la regla de 20, 30 y 40 y con los signos clínicos que valen tanto como los números. Y hay una excepción que adelanta la decisión: la debilidad bulbar con incapacidad para manejar la propia saliva.</p>
 ${figBlock('Figura 4', 'La regla de 20, 30 y 40, y las dos crisis', crisisHtml)}
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Lo que no hay que hacer.</strong></p>
@@ -210,7 +210,7 @@ export const content = {
     ],
     no_invasivos: [
       { metodo: 'Escala EGRIS de riesgo respiratorio (calculadora disponible)', interpretacion: 'Predice la necesidad de ventilación mecánica en el síndrome de Guillain-Barré a partir de tres variables sencillas disponibles al ingreso: rapidez de instauración, afectación facial o bulbar y suma de fuerza según la escala del Medical Research Council.', cutoff: '0 a 2 riesgo bajo; 3 a 4 intermedio; 5 a 7 riesgo ALTO de necesitar ventilación' },
-      { metodo: 'Regla de 20, 30 y 40 (calculadora disponible)', interpretacion: 'Umbrales de función respiratoria a pie de cama en la debilidad neuromuscular. La gasometría llega tarde, porque la hipercapnia aparece cuando el paciente ya esta agotado.', cutoff: 'Capacidad vital menor de 20 mL/kg, presión inspiratoria máxima menor de 30 o espiratoria menor de 40 cmH2O' },
+      { metodo: 'Regla de 20, 30 y 40 (calculadora disponible)', interpretacion: 'Umbrales de función respiratoria a pie de cama en la debilidad neuromuscular. La gasometría llega tarde, porque la hipercapnia aparece cuando el paciente ya está agotado.', cutoff: 'Capacidad vital menor de 20 mL/kg, presión inspiratoria máxima menor de 30 o espiratoria menor de 40 cmH2O' },
       { metodo: 'Escala MG-ADL (calculadora disponible)', interpretacion: 'Ocho ítems referidos por el paciente sobre su vida diaria, de 0 a 3 puntos cada uno. Mide el impacto real de la miastenia y sirve para seguir la respuesta al tratamiento.', cutoff: 'De 0 a 24 puntos. Un cambio de 2 puntos o más se considera clínicamente relevante' },
       { metodo: 'Crisis miasténica frente a colinérgica (calculadora disponible)', interpretacion: 'Separa el empeoramiento por progresión de la enfermedad del producido por exceso de anticolinesterásico, que hoy es raro. Los síntomas muscarínicos y la miosis son la clave.', cutoff: 'Ante la duda, suspender la piridostigmina y observar, que además es lo que se hace durante la ventilación' },
       { metodo: 'Capacidad vital seriada a pie de cama', interpretacion: 'Es la medida más útil del seguimiento. Se hace cada 4 a 6 horas en la fase de progresión, y su TENDENCIA importa más que un valor aislado: una caída rápida obliga a actuar aunque el valor absoluto todavía sea aceptable.', cutoff: 'Descenso progresivo o caída por debajo de 20 mL/kg: valorar ingreso en unidad de críticos' },
@@ -416,7 +416,7 @@ export const estigmas = [
   { s: 'Bradicardia extrema con una maniobra vagal', p: 'Disautonomia', photo: null, desc: 'La disautonomía es una de las dos causas de muerte del síndrome, junto con la insuficiencia respiratoria. Obliga a monitorización continua y a extremar la precaución con aspiración traqueal y con fármacos bradicardizantes.' },
   { s: 'No puede contar hasta 20 de corrido', p: 'Signo de cabecera', photo: null, desc: 'Es una forma rápida y sin aparatos de estimar la capacidad vital. Junto con el habla entrecortada, el uso de musculatura accesoria y la incapacidad de levantar la cabeza, anuncia la claudicación antes que ninguna gasometría.' },
   { s: 'Ptosis que mejora tras aplicar hielo', p: 'Miastenia', photo: null, desc: 'El frío enlentece la degradación de la acetilcolina y mejora la transmisión. Dos minutos de hielo sobre el párpado son una prueba barata, segura y con buen rendimiento, que además puede hacerse en la propia consulta.' },
-  { s: 'Debilidad que empeora a lo largo del día', p: 'Fatigabilidad', photo: null, desc: 'Es el sello de la miastenia: el paciente esta bien por la mañana y peor por la tarde, y mejora con el reposo. Con reflejos normales y sin alteración sensitiva, el cuadro se separa bien del Guillain-Barré.' },
+  { s: 'Debilidad que empeora a lo largo del día', p: 'Fatigabilidad', photo: null, desc: 'Es el sello de la miastenia: el paciente está bien por la mañana y peor por la tarde, y mejora con el reposo. Con reflejos normales y sin alteración sensitiva, el cuadro se separa bien del Guillain-Barré.' },
   { s: 'Voz nasal y regurgitación de líquidos por la nariz', p: 'Debilidad bulbar', photo: null, desc: 'Indica afectación de la musculatura faríngea y palatina. Es el dato que más adelanta la decisión de intubar, porque el riesgo aquí no es la fatiga respiratoria sino la aspiración.' },
   { s: 'Pupilas midriáticas y arreactivas', p: 'Botulismo', photo: null, desc: 'Las pupilas NUNCA se afectan en la miastenia, de modo que una midriasis arreactiva en un paciente con parálisis descendente y boca seca es el dato que delata el botulismo y obliga a administrar antitoxina sin esperar confirmación.' },
   { s: 'La fuerza MEJORA tras la contracción sostenida', p: 'Lambert-Eaton', photo: null, desc: 'Es el fenómeno de facilitación, opuesto al de la miastenia: la contracción acumula calcio en la terminal presináptica y aumenta la liberación de acetilcolina. Obliga a buscar un carcinoma microcítico y a repetir el cribado.' },

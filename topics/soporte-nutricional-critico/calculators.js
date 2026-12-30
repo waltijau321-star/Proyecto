@@ -11,7 +11,7 @@
 export const calculators = [
   {
     key: 'riesgo-realimentacion', title: 'Riesgo de síndrome de realimentación', accent: '#8c3a5c',
-    subtitle: 'Antes de pautar la primera bolsa: quien esta en riesgo y como empezar',
+    subtitle: 'Antes de pautar la primera bolsa: quien está en riesgo y como empezar',
     incompleteMsg: 'Introduce el índice de masa corporal y responde sobre la pérdida de peso, los días sin comer y las cifras de iones.',
     fields: [
       { name: 'imc', id: 'nu-rr-i', type: 'number', step: '0.1', label: 'Índice de masa corporal (kg/m2)', placeholder: 'ej. 16.8', row: 'r1' },
@@ -143,10 +143,10 @@ export const calculators = [
       } else if (r.sinNoNutri) {
         s += '<br><span style="opacity:.75;">No se han introducido el propofol ni el suero glucosado. Conviene mirarlos: el propofol al 1% aporta alrededor de 1.1 kcal por mL y un litro de glucosado al 5% unas 200 kcal.</span>';
       }
-      if (r.aguda) s += '<br><strong style="color:#8c3a34;">Fase AGUDA: no hay que alcanzar ese objetivo todavía.</strong> El organismo esta produciendo energía endógena a partir de sus propias reservas, y sumarle el aporte completo produce SOBREALIMENTACIÓN: hiperglucemia, esteatosis, más producción de carbónico y peor evolución. Se empieza por debajo y se progresa a lo largo de los primeros días.';
+      if (r.aguda) s += '<br><strong style="color:#8c3a34;">Fase AGUDA: no hay que alcanzar ese objetivo todavía.</strong> El organismo está produciendo energía endógena a partir de sus propias reservas, y sumarle el aporte completo produce SOBREALIMENTACIÓN: hiperglucemia, esteatosis, más producción de carbónico y peor evolución. Se empieza por debajo y se progresa a lo largo de los primeros días.';
       else s += '<br><span style="color:#3f6b52;">Fase TARDÍA: ahora si se progresa hacia el objetivo</span>, ajustando por la tolerancia y por la evolución clínica.';
       s += `<br><span style="opacity:.75;">Sobre la proteína: la referencia de 1.3 g/kg es orientativa, y subir muy por encima NO ha demostrado beneficio en los ensayos; en algunos subgrupos, sobre todo con lesión renal aguda, se asoció a peores resultados. Más proteína no es automáticamente mejor.</span>`;
-      s += '<br><span style="opacity:.75;">Lo ideal sería medir el gasto con calorimetría indirecta en lugar de estimarlo, pero esta disponible en muy pocos sitios. Y conviene comparar siempre lo prescrito con lo que el paciente RECIBE de verdad.</span>';
+      s += '<br><span style="opacity:.75;">Lo ideal sería medir el gasto con calorimetría indirecta en lugar de estimarlo, pero está disponible en muy pocos sitios. Y conviene comparar siempre lo prescrito con lo que el paciente RECIBE de verdad.</span>';
       return s;
     },
     fragment: r => r.invalido ? 'valores no válidos' : `${r.kcalObjetivo} kcal y ${r.protObjetivo} g de proteína, peso ${r.tipoPeso}`
@@ -207,12 +207,12 @@ export const calculators = [
     format: r => {
       if (r.invalido) return 'Revisa los días: se admite de 0 a 200.';
       let s = `<strong>Vía recomendada: ${r.via}.</strong> Cuando: ${r.cuando}.`;
-      if (r.via === 'ENTERAL' || r.parcial) s += '<br><span style="opacity:.8;">Elevar el cabecero entre 30 y 45 grados, confirmar la posición de la sonda antes de usarla si el nivel de conciencia esta bajo, y progresar según tolerancia CLÍNICA. No hay que medir el residuo gástrico de rutina para decidir si se sigue: interrumpe la nutrición sin mejorar los resultados.</span>';
+      if (r.via === 'ENTERAL' || r.parcial) s += '<br><span style="opacity:.8;">Elevar el cabecero entre 30 y 45 grados, confirmar la posición de la sonda antes de usarla si el nivel de conciencia está bajo, y progresar según tolerancia CLÍNICA. No hay que medir el residuo gástrico de rutina para decidir si se sigue: interrumpe la nutrición sin mejorar los resultados.</span>';
       if (r.noUtilizable) s += '<br><span style="opacity:.8;">Aun con vía parenteral, conviene mantener un aporte enteral MÍNIMO en cuanto sea posible, para preservar el trofismo de la mucosa. Y revisar cada día si el catéter central sigue haciendo falta, porque es una puerta de entrada de infección.</span>';
       if (r.inestable) s += '<br><strong style="color:#8c3a34;">Con el choque no controlado, la prioridad es la reanimación.</strong> Iniciar nutrición enteral a pleno ritmo en un paciente con vasoactivos en aumento se asocia a complicaciones digestivas graves, incluida la isquemia intestinal. Estabilizar primero, y después empezar.';
       if (r.ruidos) s += '<br><strong style="color:#8a6a1f;">La ausencia de ruidos intestinales NO contraindica la nutrición enteral.</strong> Es uno de los mitos más persistentes del tema y esperar a que aparezcan retrasa el inicio sin ningún fundamento.';
       if (r.prolongado) s += `<br><strong style="color:#8c3a5c;">Lleva ${r.dias} días sin cubrir sus requerimientos:</strong> antes de iniciar el aporte hay que valorar el riesgo de SÍNDROME DE REALIMENTACIÓN, mirar fósforo, potasio y magnesio, y dar tiamina antes que glucosa.`;
-      s += '<br><span style="opacity:.75;">Y antes de escalar de vía, conviene comprobar lo obvio: si el paciente esta en ayunas por pruebas que se van cancelando, si la dieta le llega y le gusta, y si alguien le ayuda a comer.</span>';
+      s += '<br><span style="opacity:.75;">Y antes de escalar de vía, conviene comprobar lo obvio: si el paciente está en ayunas por pruebas que se van cancelando, si la dieta le llega y le gusta, y si alguien le ayuda a comer.</span>';
       return s;
     },
     fragment: r => r.invalido ? 'valores no válidos' : `vía ${r.via.toLowerCase()}`

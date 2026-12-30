@@ -91,7 +91,7 @@ function progressLegend(acertadas, falladas, pendientes) {
 
 /* ---------------- La semana a la vista (la racha, en semanas) ----------------
    Siete columnas, una por dia de la semana en curso, y debajo una sola frase que dice en que
-   punto esta. Lo que decide todo esta en engine/racha.js; aqui solo se pinta.
+   punto esta. Lo que decide todo está en engine/racha.js; aqui solo se pinta.
    Los dias no se distinguen SOLO por color: el estudiado lleva palomita sobre relleno, el que
    paso vacio es un aro, el que no ha llegado es un aro punteado y el de hoy lleva un anillo
    extra. Quien no distingue el verde del gris sigue leyendo la tira, y quien no la ve tiene la
@@ -136,7 +136,7 @@ function loadingSkeleton() {
    algo, y solo al final el examen simulado, que es para quien ya no tiene banco pendiente.
 
    Lo vencido va arriba por una asimetria real, no por gusto: una pregunta sin contestar sigue
-   ahi manana, igual de contestable; una ficha vencida se esta olvidando mientras no se repasa.
+   ahi manana, igual de contestable; una ficha vencida se está olvidando mientras no se repasa.
    Es lo unico de esta portada que se PIERDE por no hacerlo hoy, asi que es lo unico que merece
    el primer sitio. Y no hay umbral (una sola ficha vencida ya gana) porque el umbral honesto
    seria el del olvido, que es uno, y porque repasar una ficha cuesta segundos: en cuanto se

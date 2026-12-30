@@ -83,8 +83,8 @@ export const calculators = [
       else if (r.grav === 'MODERADA') s += '<span style="color:#8a6a1f;">Riesgo intermedio.</span> Conviene revisar de forma activa lo que se puede optimizar: técnica de fisioterapia, adherencia, estado nutricional, causa no tratada y estudio microbiológico actualizado.';
       else s += '<span style="color:#8c3a34;">Riesgo alto de mortalidad, ingresos y exacerbaciones.</span> Seguimiento estrecho en consulta especializada, revisión completa del tratamiento y valoración de escalada terapéutica. En la enfermedad muy avanzada, valorar la remisión a una unidad de trasplante antes de que sea tarde.';
       if (r.det.length) s += `<br><span style="opacity:.75;">Aportan: ${r.det.join(', ')}.</span>`;
-      if (r.exac) s += '<br><strong style="color:#8a6a1f;">Con 3 o más exacerbaciones al año</strong>, esta indicado valorar un MACRÓLIDO a largo plazo, siempre tras DESCARTAR micobacterias no tuberculosas con cultivos de esputo y comprobar el QT y la audición.';
-      if (r.pseudo) s += '<br><strong style="color:#8c3a34;">Con colonización por Pseudomonas</strong> y exacerbaciones frecuentes, esta indicado valorar un ANTIBIÓTICO INHALADO a largo plazo, con la primera dosis supervisada por el riesgo de broncoespasmo.';
+      if (r.exac) s += '<br><strong style="color:#8a6a1f;">Con 3 o más exacerbaciones al año</strong>, está indicado valorar un MACRÓLIDO a largo plazo, siempre tras DESCARTAR micobacterias no tuberculosas con cultivos de esputo y comprobar el QT y la audición.';
+      if (r.pseudo) s += '<br><strong style="color:#8c3a34;">Con colonización por Pseudomonas</strong> y exacerbaciones frecuentes, está indicado valorar un ANTIBIÓTICO INHALADO a largo plazo, con la primera dosis supervisada por el riesgo de broncoespasmo.';
       if (r.imc < 18.5) s += '<br><strong style="color:#8a6a1f;">El bajo peso puntúa y además es modificable</strong>: la valoración nutricional forma parte del tratamiento y no es un complemento.';
       return s;
     },
@@ -132,7 +132,7 @@ export const calculators = [
     format: r => {
       let s = '';
       if (r.completo) {
-        s += '<strong style="color:#3f6b52;">El estudio mínimo esta completo.</strong> Hemograma, inmunoglobulinas, estudio de Aspergillus y cultivo de esputo con micobacterias son las cuatro pruebas que se piden a todos los pacientes. ';
+        s += '<strong style="color:#3f6b52;">El estudio mínimo está completo.</strong> Hemograma, inmunoglobulinas, estudio de Aspergillus y cultivo de esputo con micobacterias son las cuatro pruebas que se piden a todos los pacientes. ';
       } else {
         s += `<strong style="color:#8c3a34;">Falta parte del estudio que se pide a TODOS</strong>: ${r.faltan.join('; ')}. Las inmunoglobulinas son la omisión más costosa, porque la inmunodeficiencia común variable es una causa TRATABLE con sustitución que se diagnostica con años de retraso. Y el cultivo de micobacterias no se hace si no se solicita de forma explícita. `;
       }
@@ -250,9 +250,9 @@ export const calculators = [
         case 'cronica':
           {
             let s = `<strong style="color:#7a2f5c;">COLONIZACIÓN CRÓNICA</strong> (${r.cultivos} cultivos positivos separados 3 meses o más en 12 meses). Aporta 3 puntos en el índice de gravedad y se asocia a más exacerbaciones, peor función pulmonar y mayor mortalidad. El objetivo ya no es erradicar sino SUPRIMIR la carga bacteriana. `;
-            if (r.exac && !r.inhalado) s += '<br><strong style="color:#8c3a34;">Con 3 o más exacerbaciones al año y sin antibiótico inhalado: esta indicado iniciarlo</strong> (colistina, tobramicina o gentamicina), con la <strong>PRIMERA DOSIS SUPERVISADA</strong> por el riesgo de broncoespasmo y con broncodilatador previo.';
+            if (r.exac && !r.inhalado) s += '<br><strong style="color:#8c3a34;">Con 3 o más exacerbaciones al año y sin antibiótico inhalado: está indicado iniciarlo</strong> (colistina, tobramicina o gentamicina), con la <strong>PRIMERA DOSIS SUPERVISADA</strong> por el riesgo de broncoespasmo y con broncodilatador previo.';
             else if (r.exac && r.inhalado) s += '<br>Ya recibe antibiótico inhalado y sigue con 3 o más exacerbaciones al año: revisar la ADHERENCIA y la técnica antes de cambiar nada, y después valorar cambio de antibiótico inhalado, añadir un macrólido a largo plazo (tras descartar micobacterias) o remitir a una unidad especializada.';
-            else s += '<br>Sin exacerbaciones frecuentes por ahora, la indicación de antibiótico inhalado no esta establecida: se mantiene el aclaramiento, la vacunación y el seguimiento con cultivos, y se reevalúa si aumentan las exacerbaciones.';
+            else s += '<br>Sin exacerbaciones frecuentes por ahora, la indicación de antibiótico inhalado no está establecida: se mantiene el aclaramiento, la vacunación y el seguimiento con cultivos, y se reevalúa si aumentan las exacerbaciones.';
             s += '<br>En cada exacerbación, <strong>cubrir Pseudomonas desde el inicio</strong> y tratar 14 días.';
             return s + cola;
           }

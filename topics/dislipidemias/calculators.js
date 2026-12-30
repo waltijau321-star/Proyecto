@@ -137,7 +137,7 @@ export const calculators = [
       else cat = 'improbable';
       return { total, cat, ldlPts };
     },
-    format: r => `<strong>DLCN ${r.total} puntos</strong>: hipercolesterolemia familiar <strong>${r.cat}</strong>. ${r.cat === 'cierta' || r.cat === 'probable' ? 'Confirmar con estudio genético si esta disponible, tratamiento hipolipemiante intensivo y cribado familiar en cascada.' : r.cat === 'posible' ? 'Repetir el perfil sin tratamiento, descartar causas secundarias y valorar estudio genético.' : 'HF poco probable; estratificar el riesgo y tratar según la categoría.'}`,
+    format: r => `<strong>DLCN ${r.total} puntos</strong>: hipercolesterolemia familiar <strong>${r.cat}</strong>. ${r.cat === 'cierta' || r.cat === 'probable' ? 'Confirmar con estudio genético si está disponible, tratamiento hipolipemiante intensivo y cribado familiar en cascada.' : r.cat === 'posible' ? 'Repetir el perfil sin tratamiento, descartar causas secundarias y valorar estudio genético.' : 'HF poco probable; estratificar el riesgo y tratar según la categoría.'}`,
     fragment: r => `DLCN ${r.total} (HF ${r.cat})`
   },
   {

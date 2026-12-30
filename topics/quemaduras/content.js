@@ -206,7 +206,7 @@ export const content = {
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Cribado precoz de depresión, estrés agudo y consumo de sustancias.',
-      seguimiento_ambulatorio: 'El paciente no esta recuperado cuando cierran las heridas: salud mental, cicatrices, dolor, retorno al trabajo y calidad de vida.',
+      seguimiento_ambulatorio: 'El paciente no está recuperado cuando cierran las heridas: salud mental, cicatrices, dolor, retorno al trabajo y calidad de vida.',
       pronostico: 'La puntuación de Baux suma la edad y la superficie, que contribuyen por igual a la mortalidad prevista; la versión modificada añade la inhalación y es el predictor más aceptado. Las preferencias del paciente sobre su calidad de vida deben entrar en las decisiones.',
       algoritmo: ['Comprobar los criterios de traslado', 'Consultar con el centro de quemados', 'Asegurar la vía aérea antes de un traslado largo', 'Líquidos calculados y sonda vesical', 'Trauma inmediato: estabilizar primero', 'Estimar el pronóstico con Baux modificado']
     }

@@ -15,9 +15,9 @@ export const calculators = [
   {
     key: 'nodulo-doloroso', title: 'Orientación del nódulo o placa dolorosa', accent: '#9c3a52',
     subtitle: 'La profundidad y una pregunta: ¿se úlcera?',
-    incompleteMsg: 'Elige a que profundidad esta la lesión.',
+    incompleteMsg: 'Elige a que profundidad está la lesión.',
     fields: [
-      { name: 'profundidad', id: 'er-nd-prof', type: 'select', label: '¿Dónde esta la lesión?', options: [
+      { name: 'profundidad', id: 'er-nd-prof', type: 'select', label: '¿Dónde está la lesión?', options: [
         { value: '', label: 'Elegir...' },
         { value: 'grasa', label: 'Nódulo PROFUNDO, mal delimitado, se palpa más de lo que se ve' },
         { value: 'dermis', label: 'PLACA infiltrada, caliente, elevada sobre el plano de la piel' },
@@ -75,7 +75,7 @@ export const calculators = [
       let s = `<span style="opacity:.85;">Capa afectada: ${r.capa}.</span><br>${txt}`;
       s += `<br><strong>Biopsia:</strong> ${r.biopsia}.`;
       if (r.apoyos.length) s += `<br><span style="opacity:.85;">Apoyan: ${r.apoyos.join(', ')}.</span>`;
-      if (r.sospecha === 'sweet' && !r.fiebre && !r.neutrofilia) s += '<br><span style="color:#8a6a1f;">Sin fiebre ni neutrofilia el Sweet queda más débil: los criterios exigen clínica e histología compatibles y la fiebre esta entre los criterios menores.</span>';
+      if (r.sospecha === 'sweet' && !r.fiebre && !r.neutrofilia) s += '<br><span style="color:#8a6a1f;">Sin fiebre ni neutrofilia el Sweet queda más débil: los criterios exigen clínica e histología compatibles y la fiebre está entre los criterios menores.</span>';
       if (r.patergia) s += '<br><strong style="color:#8c3a34;">Patergia:</strong> el traumatismo mínimo precipita o agrava la lesión. Es el rasgo del pioderma con más consecuencias, porque convierte el desbridamiento en una forma de empeorar la enfermedad. NO desbridar.';
       if (r.cultivoNeg) s += '<br><span style="opacity:.85;">Los cultivos negativos con falta de respuesta al antibiótico no son un fallo del tratamiento: son un dato diagnóstico a favor de una dermatosis neutrofílica.</span>';
       s += '<br><span style="opacity:.75;font-size:12.5px;">Esta herramienta ordena rasgos clínicos; no es ninguno de los juegos de criterios publicados (von den Driesch para el Sweet, Su, Delphi o PARACELSUS para el pioderma).</span>';
@@ -226,7 +226,7 @@ export const calculators = [
       if (v.histologia === 'otro') { en_contra++; contras.push('el nombre Sweet no debe usarse para infiltrados eosinofílicos o linfocíticos, aunque imiten la clínica'); }
       const perfil = en_contra > 0 ? 'replantear' : (a_favor >= 4 ? 'probable' : (a_favor >= 2 ? 'posible' : 'debil'));
       const buscar = [];
-      if (v.farmacoHemato) buscar.push('El fármaco es el primer sospechoso: el factor estimulante de colonias de granulocitos, el ATRA y los inhibidores de tirosina cinasa son desencadenantes yatrogenos frecuentes, y su mecanismo esta bien explicado. Retirarlo puede ser todo el tratamiento, y para atribuirlo hay que cumplir TODOS los criterios de Walker y Cohen');
+      if (v.farmacoHemato) buscar.push('El fármaco es el primer sospechoso: el factor estimulante de colonias de granulocitos, el ATRA y los inhibidores de tirosina cinasa son desencadenantes yatrogenos frecuentes, y su mecanismo está bien explicado. Retirarlo puede ser todo el tratamiento, y para atribuirlo hay que cumplir TODOS los criterios de Walker y Cohen');
       if (v.citopenias) buscar.push('Las citopenias o las formas anormales obligan a estudio de médula ósea: en la leucemia mieloide aguda la incidencia de Sweet fue del 1% en una serie de 2178 pacientes y del 5,5% en otra de 216');
       buscar.push('Hemograma con diferencial y frotis en todos, y marcadores inflamatorios');
       buscar.push('Revisión completa de los fármacos de las últimas semanas');
@@ -335,7 +335,7 @@ export const combinedNote = {
     const em = results['em-vs-sjs'];
     const sw = results['sweet-vs-celulitis'];
     const pg = results['pioderma-vs-ulcera'];
-    if (nd) partes.push(`La lesión esta en la <strong>${nd.capa.split(':')[0]}</strong>, lo que orienta a <strong>${nd.sospecha.replace(/-/g, ' ')}</strong>, y la biopsia que corresponde es ${nd.biopsia}.`);
+    if (nd) partes.push(`La lesión está en la <strong>${nd.capa.split(':')[0]}</strong>, lo que orienta a <strong>${nd.sospecha.replace(/-/g, ' ')}</strong>, y la biopsia que corresponde es ${nd.biopsia}.`);
     if (en) partes.push(`El estudio del eritema nodoso parte de las pruebas básicas${en.dirigido.length ? ` más ${en.dirigido.length} dirigidas por la historia` : ', sin nada dirigido por ahora'}.`);
     if (em) partes.push(`En la frontera del eritema multiforme, los rasgos apuntan a <strong>${em.dx === 'em' ? 'eritema multiforme ' + (em.mucosa ? 'mayor' : 'menor') : (em.dx === 'sjs' ? 'Stevens-Johnson, que es otra enfermedad y otro módulo' : 'una frontera sin resolver')}</strong>.`);
     if (sw) partes.push(`La placa febril tiene un perfil <strong>${sw.perfil}</strong> de síndrome de Sweet.`);

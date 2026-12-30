@@ -24,7 +24,7 @@ export const calculators = [
       item('visual', 'sup-c8', 'Alteraciones visuales', 7),
       item('cefalea', 'sup-c9', 'Cefalea o pesadez de cabeza', 7),
       item('orientacion', 'sup-c10', 'Orientación y nivel de conciencia', 4),
-      { name: 'delirium', id: 'sup-c11', type: 'checkbox', label: 'El paciente esta confuso o no puede seguir instrucciones' },
+      { name: 'delirium', id: 'sup-c11', type: 'checkbox', label: 'El paciente está confuso o no puede seguir instrucciones' },
       { type: 'note', text: 'Una escala de gravedad <strong>no sirve para diagnosticar</strong> la abstinencia: otras enfermedades elevan la puntuación.' }
     ],
     compute(v) {

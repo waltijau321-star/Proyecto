@@ -60,7 +60,7 @@ export const calculators = [
       s += r.pasos.map(p => `<li style="margin:3px 0;">${p}</li>`).join('');
       s += '</ol>';
       if (r.desfib && r.refractaria) {
-        s += '<br><span style="opacity:.85;">En la fibrilación refractaria, la guía de 2025 señala que la utilidad del <strong>cambio de vector</strong> y de la <strong>desfibrilación secuencial doble</strong> NO esta establecida, aunque merecen más investigación. Lo que si esta claro es que no deben restar tiempo a compresiones de calidad.</span>';
+        s += '<br><span style="opacity:.85;">En la fibrilación refractaria, la guía de 2025 señala que la utilidad del <strong>cambio de vector</strong> y de la <strong>desfibrilación secuencial doble</strong> NO está establecida, aunque merecen más investigación. Lo que si está claro es que no deben restar tiempo a compresiones de calidad.</span>';
       }
       if (!r.desfib) {
         s += '<br><span style="opacity:.85;">Ojo con la <strong>seudoactividad eléctrica sin pulso</strong>: si en la ecografía hay contracción aunque no se palpe pulso, el pronóstico es mejor que en la ausencia real de actividad.</span>';
@@ -177,7 +177,7 @@ export const calculators = [
         nota = 'Antes de cardiovertir una supraventricular estable, maniobras vagales y adenosina. La descarga se reserva para el paciente inestable o para el fracaso de lo anterior.';
       } else {
         energia = 'Cardioversión sincronizada, escalando la energía si no revierte.';
-        nota = 'Monomorfa y CON pulso: mientras el paciente este estable hay tiempo para valorar fármacos. Si esta inestable, cardioversión sincronizada sin demora.';
+        nota = 'Monomorfa y CON pulso: mientras el paciente este estable hay tiempo para valorar fármacos. Si está inestable, cardioversión sincronizada sin demora.';
       }
       return { esc: v.esc, sincronizada, energia, nota, alerta, primera: !!v.primera, onda: v.onda };
     },
@@ -222,7 +222,7 @@ export const calculators = [
       { name: 'descarga', id: 'sva-t5', type: 'checkbox', label: 'Se ha administrado alguna descarga' },
       { name: 'rosc', id: 'sva-t6', type: 'checkbox', label: 'Se ha recuperado la circulación en algún momento' },
       { name: 'prolongar', id: 'sva-t7', type: 'checkbox', label: 'Hipotermia, intoxicación, traumatismo, embarazo, causa reversible en tratamiento o candidato a soporte extracorpóreo' },
-      { name: 'etco2', id: 'sva-t8', type: 'checkbox', label: 'Se esta usando un carbónico espirado bajo como argumento para parar' },
+      { name: 'etco2', id: 'sva-t8', type: 'checkbox', label: 'Se está usando un carbónico espirado bajo como argumento para parar' },
       { type: 'note', text: 'Las reglas están diseñadas para no terminar la reanimación en alguien que todavía podría sobrevivir, de modo que se cumplen TODOS sus criterios o no se aplican.' }
     ],
     compute(v) {

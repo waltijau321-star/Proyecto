@@ -6143,6 +6143,9 @@ async function run() {
   const LETRA = 'A-Za-zÁÉÍÓÚÜÑáéíóúüñ';
   const RX_TILDE = new RegExp(
     `(?<![${LETRA}])(?:${TILDE_OBLIGATORIA.join('|')})(?![${LETRA}])`, 'i');
+  // "esta" seguido de algo que solo puede ser el verbo. Se corrigieron 930 el 30 dic 2026. Los casos
+  // que piden juicio ("esta es la ventana", "si esta baja") se dejan fuera a proposito.
+  const RX_ESTA = /(?<![\p{L}])esta (?:(?:contra)?indicad[oa]|desaconsejad[oa]|disponible|presente|por (?:debajo|encima)|en (?:el|la)|claramente|afebril|consciente|san[oa]|validad[oa]|establecid[oa]|suprimid[oa]|inestable|(?!cuando)\p{L}+ndo)(?![\p{L}])/iu;
   const CAMPOS_DE_CITA = new Set(['bibliografia', 'fuente']);
 
   function textosVisiblesDe(valor, clave, salida) {
@@ -6186,7 +6189,7 @@ async function run() {
       textosVisiblesDe(topic, null, textos);
       const malos = [];
       for (const t of textos) {
-        const m = RX_TILDE.exec(t);
+        const m = RX_TILDE.exec(t) || RX_ESTA.exec(t);
         if (!m) continue;
         const i = m.index;
         malos.push(`"${m[0]}" en …${t.slice(Math.max(0, i - 30), i + 35).trim()}…`);

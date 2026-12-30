@@ -38,7 +38,7 @@ export const quiz = [
   { q:'¿Con qué cifra de fósforo indica la guía suplementarlo?', options:['Por debajo de 3 mg/dL', 'Por debajo de 4 mg/dL', 'Por debajo de 2.5 mg/dL', 'Por debajo de 1 mg/dL'], correct:3, explanation:'Si el fósforo es menor de 1 mg/dL hay que suplementarlo. En la hipofosfatemia moderada, de 1 a 2 mg/dL, basta con corregirla con una nutrición adecuada.', dificultad:'dificil' },
   { q:'¿Qué debe aprovecharse durante el manejo de la abstinencia?', options:['Para tratar el trastorno por consumo', 'Para retirar toda medicación crónica', 'Para hacer una endoscopia de cribado', 'Para pautar benzodiacepinas indefinidas'], correct:0, explanation:'La guía pide usar ese periodo para implicar al paciente en el tratamiento del trastorno por consumo de alcohol, incluido el farmacológico cuando el estado cognitivo lo permita, con una derivación activa.', dificultad:'facil' },
 
-  { type:'cascade', vignette:'Varón de 54 años ingresado hace 2 días por una neumonía. Bebe a diario desde hace años. Esta tembloroso, sudoroso y ansioso, con frecuencia de 112. Esta orientado y colabora. Hace 3 años tuvo una convulsión al dejar de beber.', steps:[
+  { type:'cascade', vignette:'Varón de 54 años ingresado hace 2 días por una neumonía. Bebe a diario desde hace años. Está tembloroso, sudoroso y ansioso, con frecuencia de 112. Está orientado y colabora. Hace 3 años tuvo una convulsión al dejar de beber.', steps:[
     { q:'¿Qué escala usarías para medir la gravedad actual?', options:['La RASS', 'La CAM-ICU', 'La CIWA-Ar', 'La de Glasgow'], correct:2 },
     { q:'Puntúa 16. ¿Qué gravedad tiene?', options:['Leve', 'Complicada', 'Grave', 'Moderada'], correct:3 },
     { q:'¿Qué pesa en su riesgo de complicación?', options:['La neumonía sin más', 'La edad de 54 años', 'La convulsión previa', 'La frecuencia de 112'], correct:2 }
@@ -56,21 +56,21 @@ export const quiz = [
     { q:'¿Dónde y como se vigila después?', options:['Alta con benzodiacepina oral', 'Ingreso vigilado cada 12 h', 'Observación de 2 horas y alta', 'Ingreso solo si repite la crisis'], correct:1 }
   ], explanation:'Benzodiacepina de acción rápida por vía parenteral de inmediato. Con antecedente claro de convulsiones por abstinencia, crisis generalizada, exploración sin focalidad y sin sospecha de meningitis, la neuroimagen puede no ser necesaria. Tras la convulsión, ingreso en un entorno vigilado con reevaluación cada 12 horas durante 6 a 24 horas, atentos al delirium y a los sueros.', dificultad:'intermedio' },
 
-  { type:'cascade', vignette:'Varón de 61 años en el cuarto día de ingreso por una fractura de cadera. Desde esta mañana esta desorientado, agitado, ve insectos en la pared, sudoroso y con frecuencia de 128. Su familia cuenta que bebia mucho a diario y que nadie lo pregunto al ingreso.', steps:[
+  { type:'cascade', vignette:'Varón de 61 años en el cuarto día de ingreso por una fractura de cadera. Desde esta mañana está desorientado, agitado, ve insectos en la pared, sudoroso y con frecuencia de 128. Su familia cuenta que bebia mucho a diario y que nadie lo pregunto al ingreso.', steps:[
     { q:'¿Cuál es el diagnóstico más probable?', options:['Alucinosis alcohólica', 'Delirium por supresión', 'Abstinencia leve', 'Demencia con cuerpos de Lewy'], correct:1 },
     { q:'¿Con qué escala se sigue?', options:['La CIWA-Ar', 'La PAWSS', 'La RASS', 'La AUDIT'], correct:2 },
     { q:'¿Qué fármaco es la primera línea?', options:['Haloperidol solo', 'Clonidina oral', 'Dexmedetomidina sola', 'Benzodiacepina intravenosa'], correct:3 }
   ], explanation:'Confusión, alucinaciones e hiperactividad autonómica al cuarto día de abstinencia no reconocida: delirium por supresión. Se sigue con CAM-ICU, RASS o MINDS, no con la CIWA-Ar. La primera línea son las benzodiacepinas intravenosas hasta somnolencia ligera; los antipsicóticos solo como coadyuvantes, y los agonistas alfa-2 no se usan para el delirium. El caso muestra por que hay que cribar el consumo en todo ingreso.', dificultad:'intermedio' },
 
-  { type:'cascade', vignette:'Mujer de 42 años en urgencias por abstinencia. CIWA-Ar de 7. No esta intoxicada. Nunca ha tenido convulsiones ni delirium. Sin otras enfermedades relevantes. Vive con su pareja, que puede supervisar la medicación, y puede volver a consulta en dos días.', steps:[
+  { type:'cascade', vignette:'Mujer de 42 años en urgencias por abstinencia. CIWA-Ar de 7. No está intoxicada. Nunca ha tenido convulsiones ni delirium. Sin otras enfermedades relevantes. Vive con su pareja, que puede supervisar la medicación, y puede volver a consulta en dos días.', steps:[
     { q:'¿Qué gravedad tiene?', options:['Moderada', 'Grave', 'Complicada', 'Leve'], correct:3 },
     { q:'¿Dónde puede tratarse?', options:['De forma ambulatoria', 'En la unidad de críticos', 'En planta de medicina', 'En observación 72 horas'], correct:0 },
     { q:'¿Qué prescripción es razonable?', options:['Benzodiacepina indefinida', 'Pauta corta de 1 a 2 días', 'Antipsicótico nocturno', 'Baclofeno a dosis altas'], correct:1 }
   ], explanation:'Abstinencia leve, sin intoxicación, sin antecedentes complicados, sin comorbilidad relevante y con apoyo y seguimiento: cumple los criterios de la guía para el manejo ambulatorio. Puede darse una prescripción corta, de 1 a 2 días, hasta la visita de seguimiento.', dificultad:'facil' },
 
-  { type:'cascade', vignette:'Varón de 50 años en la unidad de críticos, intubado por una pancreatitis grave. Consumo intenso diario. Desarrolla una abstinencia que no se controla pese a dosis altas de benzodiacepinas. Esta desnutrido.', steps:[
-    { q:'¿Qué puede añadirse en la abstinencia resistente?', options:['Baclofeno por sonda nasogástrica', 'Propofol, ya que esta ventilado', 'Valproico en monoterapia', 'Alcohol intravenoso'], correct:1 },
-    { q:'¿Por qué vía se da la tiamina?', options:['Oral por sonda', 'Parenteral', 'No esta indicada', 'Solo si hay ataxia'], correct:1 },
+  { type:'cascade', vignette:'Varón de 50 años en la unidad de críticos, intubado por una pancreatitis grave. Consumo intenso diario. Desarrolla una abstinencia que no se controla pese a dosis altas de benzodiacepinas. Está desnutrido.', steps:[
+    { q:'¿Qué puede añadirse en la abstinencia resistente?', options:['Baclofeno por sonda nasogástrica', 'Propofol, ya que está ventilado', 'Valproico en monoterapia', 'Alcohol intravenoso'], correct:1 },
+    { q:'¿Por qué vía se da la tiamina?', options:['Oral por sonda', 'Parenteral', 'No está indicada', 'Solo si hay ataxia'], correct:1 },
     { q:'Si el delirium dura más de 72 horas, ¿qué hay que buscar?', options:['Una dosis de carga mayor', 'La suspensión de la tiamina', 'Solo un déficit de magnesio', 'Otra causa o fármaco implicado'], correct:3 }
   ], explanation:'En la abstinencia resistente en críticos, el propofol puede usarse en el paciente que ya requiere ventilación mecánica, y la dexmedetomidina es otra opción; el fenobarbital, como coadyuvante con vigilancia estrecha. La tiamina se da por vía parenteral en críticos y en el desnutrido. Si el delirium dura más de 72 horas, buscar delirium farmacológico o abstinencia de otro gabaérgico.', dificultad:'dificil' }
 ];
@@ -104,9 +104,9 @@ export const flashcards = [
   { front:'Seguir el delirium', back:'CAM-ICU, RASS, Delirium Detection Score o MINDS. NO la CIWA-Ar.' },
   { front:'Objetivo en el delirium', back:'Somnolencia ligera con benzodiacepina intravenosa. Pueden hacer falta dosis muy altas.' },
   { front:'Antipsicóticos en el delirium', back:'Solo coadyuvantes, nunca en monoterapia.' },
-  { front:'Abstinencia resistente en críticos', back:'Fenobarbital coadyuvante, propofol si ya esta ventilado, dexmedetomidina.' },
+  { front:'Abstinencia resistente en críticos', back:'Fenobarbital coadyuvante, propofol si ya está ventilado, dexmedetomidina.' },
   { front:'Tiamina', back:'100 mg intravenosa o intramuscular al día de 3 a 5 días. Glucosa y tiamina en cualquier orden.' },
-  { front:'Magnesio y fósforo', back:'Magnesio si esta bajo, hay arritmias o convulsiones previas. Fósforo si es menor de 1 mg/dL.' },
+  { front:'Magnesio y fósforo', back:'Magnesio si está bajo, hay arritmias o convulsiones previas. Fósforo si es menor de 1 mg/dL.' },
   { front:'Alta ambulatoria desde urgencias', back:'Leve, o moderada sin complicaciones; sin intoxicación; sin abstinencia complicada previa; sin comorbilidad significativa; con seguimiento posible.' }
 ];
 

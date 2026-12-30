@@ -79,7 +79,7 @@ export const calculators = [
       }
       s += `Corresponde a ${r.grupos}. `;
       if (r.perfil === 'PRECAPILAR') {
-        s += 'El corazón izquierdo esta bien y el problema esta en el vaso pulmonar o en el pulmón. Antes de pensar en el grupo 1 hay que haber descartado enfermedad pulmonar (grupo 3) y, sobre todo, haber hecho la <strong>gammagrafía de ventilación y perfusión</strong> para excluir el grupo 4, que es el único potencialmente curable con cirugía. Solo el grupo 1 tiene tratamiento vasodilatador específico establecido.';
+        s += 'El corazón izquierdo está bien y el problema está en el vaso pulmonar o en el pulmón. Antes de pensar en el grupo 1 hay que haber descartado enfermedad pulmonar (grupo 3) y, sobre todo, haber hecho la <strong>gammagrafía de ventilación y perfusión</strong> para excluir el grupo 4, que es el único potencialmente curable con cirugía. Solo el grupo 1 tiene tratamiento vasodilatador específico establecido.';
       } else if (r.perfil === 'POSCAPILAR AISLADA') {
         s += 'Es transmisión pasiva de la presión del corazón izquierdo. Se trata la cardiopatía: optimizar la insuficiencia cardiaca, corregir la valvulopatía, controlar la volemia y la frecuencia y tratar la apnea del sueño. <strong style="color:#8c3a34;">Los vasodilatadores pulmonares están contraindicados</strong>: aumentan el flujo hacia un ventrículo izquierdo que no puede manejarlo y precipitan edema pulmonar.';
       } else if (r.perfil === 'COMBINADA pre y poscapilar') {
@@ -213,7 +213,7 @@ export const calculators = [
       { name: 'papPost', id: 'hp-vr-papo', type: 'number', step: '1', label: 'Presión pulmonar media TRAS el vasodilatador (mmHg)', placeholder: 'ej. 38', row: 'r1' },
       { name: 'gcPre', id: 'hp-vr-gcp', type: 'number', step: '0.1', label: 'Gasto cardiaco BASAL (L/min)', placeholder: 'ej. 4.0', row: 'r2' },
       { name: 'gcPost', id: 'hp-vr-gco', type: 'number', step: '0.1', label: 'Gasto cardiaco TRAS el vasodilatador (L/min)', placeholder: 'ej. 4.3', row: 'r2' },
-      { type: 'note', text: 'Se realiza durante el cateterismo con óxido nítrico inhalado, epoprostenol o iloprost, que son de acción corta y reversibles. NUNCA se hace con antagonistas del calcio ni se prueban estos de forma empírica: en un paciente no vasorreactivo pueden producir hipotensión grave y colapso hemodinámico. La prueba SOLO esta indicada en la forma idiopática, hereditaria o inducida por fármacos.' }
+      { type: 'note', text: 'Se realiza durante el cateterismo con óxido nítrico inhalado, epoprostenol o iloprost, que son de acción corta y reversibles. NUNCA se hace con antagonistas del calcio ni se prueban estos de forma empírica: en un paciente no vasorreactivo pueden producir hipotensión grave y colapso hemodinámico. La prueba SOLO está indicada en la forma idiopática, hereditaria o inducida por fármacos.' }
     ],
     compute(v) {
       if (!v.tipo || v.papPre == null || v.papPost == null || v.gcPre == null || v.gcPost == null) return null;
@@ -229,12 +229,12 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: presiones de 1 a 120 mmHg y gastos cardiacos de 0.5 a 20 L/min.';
       let s = `<strong>Descenso de la presión media de ${r.descenso.toFixed(0)} mmHg, hasta ${r.papPost} mmHg, con gasto cardiaco ${r.gcMantenido ? 'conservado o aumentado' : 'DISMINUIDO'}.</strong> `;
       if (!r.indicada) {
-        s += '<strong style="color:#8c3a34;">Atención: la prueba no esta indicada en este paciente.</strong> Solo se realiza en la hipertensión arterial pulmonar idiopática, hereditaria o inducida por fármacos. En las formas asociadas y en los grupos 2, 3, 4 y 5, un resultado aparentemente positivo NO justifica tratar con antagonistas del calcio, y hacerlo puede ser peligroso. ';
+        s += '<strong style="color:#8c3a34;">Atención: la prueba no está indicada en este paciente.</strong> Solo se realiza en la hipertensión arterial pulmonar idiopática, hereditaria o inducida por fármacos. En las formas asociadas y en los grupos 2, 3, 4 y 5, un resultado aparentemente positivo NO justifica tratar con antagonistas del calcio, y hacerlo puede ser peligroso. ';
       }
       if (r.positiva) {
         s += '<strong style="color:#3f6b52;">Criterios de POSITIVIDAD cumplidos</strong> (descenso de 10 mmHg o más hasta un valor absoluto de 40 mmHg o menor, con gasto conservado). ';
         if (r.indicada) {
-          s += 'El paciente es candidato a <strong>antagonistas del calcio a dosis altas</strong>, que son eficaces en esta minoría (alrededor del 10% de las formas idiopáticas). Pero hay que reevaluar: <strong>solo la mitad de los respondedores agudos mantiene la respuesta al año</strong>, de modo que se comprueba a los 3 a 6 meses que el paciente esta en clase funcional I o II con hemodinámica casi normal, y si no es así se pasa al tratamiento específico convencional.';
+          s += 'El paciente es candidato a <strong>antagonistas del calcio a dosis altas</strong>, que son eficaces en esta minoría (alrededor del 10% de las formas idiopáticas). Pero hay que reevaluar: <strong>solo la mitad de los respondedores agudos mantiene la respuesta al año</strong>, de modo que se comprueba a los 3 a 6 meses que el paciente está en clase funcional I o II con hemodinámica casi normal, y si no es así se pasa al tratamiento específico convencional.';
         }
       } else {
         s += '<strong>NO cumple los criterios de positividad.</strong> ';

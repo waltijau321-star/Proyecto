@@ -101,7 +101,7 @@ export const calculators = [
       if (r.dx) s = `<strong>El patrón corresponde a: ${r.dx}.</strong>`;
       else s = '<strong style="color:#8a6a1f;">Sin depósito: no confirma ninguna ampollosa autoinmune.</strong>';
       if (r.malSitio) {
-        s += '<br><strong style="color:#8c3a34;">La muestra se tomo de DENTRO de la ampolla, y eso invalida el resultado.</strong> Ahí el tejido esta destruido y los inmunorreactantes degradados, de modo que un negativo no significa nada. Hay que repetir la biopsia de piel PERILESIONAL sana.';
+        s += '<br><strong style="color:#8c3a34;">La muestra se tomo de DENTRO de la ampolla, y eso invalida el resultado.</strong> Ahí el tejido está destruido y los inmunorreactantes degradados, de modo que un negativo no significa nada. Hay que repetir la biopsia de piel PERILESIONAL sana.';
       } else if (r.sinConstar) {
         s += '<br><span style="color:#8a6a1f;">No consta de donde se tomo.</span> Antes de dar por buena una inmunofluorescencia negativa, conviene comprobarlo: tomarla de dentro de la ampolla es el error técnico que más resultados arruina.';
       }
@@ -110,7 +110,7 @@ export const calculators = [
       }
       const extra = {
         red: 'Confirma con <strong>ELISA de desmogleína 1 y 3</strong>. El perfil separa las formas: 3 en el vulgar mucoso, 1 y 3 en el mucocutáneo, y 1 sola en el foliáceo.',
-        lineal: 'Confirma con <strong>ELISA de BP180 y BP230</strong>. Si hace falta precisar, la piel separada con sal dice si el depósito esta en el techo o en el suelo de la ampolla.',
+        lineal: 'Confirma con <strong>ELISA de BP180 y BP230</strong>. Si hace falta precisar, la piel separada con sal dice si el depósito está en el techo o en el suelo de la ampolla.',
         granular: 'Es el patrón definitorio. Pide <strong>serología de celiaquía</strong> con IgA total, y determina la glucosa-6-fosfato deshidrogenasa antes de la dapsona.'
       }[r.patron];
       if (extra) s += '<br>' + extra;
@@ -175,7 +175,7 @@ export const calculators = [
       if (r.mucosas > 0) s += '<br><span style="opacity:.85;">Hay afectación mucosa, que hace el control más difícil y añade sufrimiento al paciente.</span>';
       if (r.dano !== null) s += `<br><span style="opacity:.85;">Daño ${r.dano} / 12: recoge lo que ya es permanente (hiperpigmentación posinflamatoria, cicatrices) y no mejora con el tratamiento.</span>`;
       if (r.prurito !== null && r.prurito >= 15) {
-        s += `<br><strong style="color:#5a4a8c;">El prurito esta en ${r.prurito} de 30.</strong> Va aparte de la actividad justamente porque es lo que más condiciona la vida del paciente, y puede seguir alto con la piel casi limpia.`;
+        s += `<br><strong style="color:#5a4a8c;">El prurito está en ${r.prurito} de 30.</strong> Va aparte de la actividad justamente porque es lo que más condiciona la vida del paciente, y puede seguir alto con la piel casi limpia.`;
       } else if (r.prurito === null) {
         s += '<br><span style="opacity:.75;">Sin el apartado de prurito la foto queda incompleta: en el penfigoide el picor es el síntoma que más pesa en la calidad de vida.</span>';
       }
@@ -210,7 +210,7 @@ export const calculators = [
     },
     format(r) {
       if (r.listo) {
-        return '<strong style="color:#3f6b52;">El estudio previo esta completo.</strong> Recuerda registrar el título basal de desmogleínas: sirve para valorar la falta de respuesta, predecir la recaída y planificar las infusiones de mantenimiento.<br><span style="opacity:.75;">Y planifica ya la profilaxis de osteoporosis y el control de glucemia y tensión, porque el corticoide va a acompañar durante meses.</span>';
+        return '<strong style="color:#3f6b52;">El estudio previo está completo.</strong> Recuerda registrar el título basal de desmogleínas: sirve para valorar la falta de respuesta, predecir la recaída y planificar las infusiones de mantenimiento.<br><span style="opacity:.75;">Y planifica ya la profilaxis de osteoporosis y el control de glucemia y tensión, porque el corticoide va a acompañar durante meses.</span>';
       }
       let s = '<strong style="color:#8c3a34;">Falta por completar:</strong><br>' + r.faltan.map(f => '&middot; ' + f).join('<br>');
       if (!r.ecoNecesario) s += '<br><span style="opacity:.75;">El ecocardiograma solo se pide si hay cardiopatía conocida o alteración en el electrocardiograma.</span>';

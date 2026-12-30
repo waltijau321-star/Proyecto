@@ -34,7 +34,7 @@ export const calculators = [
     subtitle: 'Índice de área y gravedad de la psoriasis &middot; 0 a 72',
     incompleteMsg: 'Introduce eritema, induración y descamación (0 a 4) en las cuatro regiones.',
     fields: [
-      { type: 'note', text: 'En cada región se punt&uacute;an de 0 a 4 el ERITEMA (rojez), la INDURACIÓN (grosor de la placa) y la DESCAMACIÓN, y se elige el porcentaje de esa región que esta afectado. Las regiones NO pesan igual: los miembros inferiores pesan cuatro veces más que la cabeza.' },
+      { type: 'note', text: 'En cada región se punt&uacute;an de 0 a 4 el ERITEMA (rojez), la INDURACIÓN (grosor de la placa) y la DESCAMACIÓN, y se elige el porcentaje de esa región que está afectado. Las regiones NO pesan igual: los miembros inferiores pesan cuatro veces más que la cabeza.' },
 
       { type: 'note', text: '<strong>Cabeza y cuello</strong> (peso 0.1)' },
       num04('Eritema', 'ps-cab-e', 'cab_e', 'c1'),
@@ -79,7 +79,7 @@ export const calculators = [
     },
     format(r) {
       if (r.invalido) return 'El eritema, la induración y la descamación se punt&uacute;an de <strong>0 a 4</strong>. Revisa los valores.';
-      if (r.sinLesion) return '<strong>PASI 0.</strong> No hay superficie afectada en ninguna región: la piel esta aclarada.';
+      if (r.sinLesion) return '<strong>PASI 0.</strong> No hay superficie afectada en ninguna región: la piel está aclarada.';
       let s = `<strong>PASI ${r.pasi} / 72.</strong>`;
       const meta = r.pasi < 3;
       s += meta
@@ -227,7 +227,7 @@ export const calculators = [
     key: 'cribado-artritis', title: 'Cribado de artritis psoriásica', accent: '#3d5a73',
     subtitle: 'Cinco preguntas que conviene hacer en cada visita',
     fields: [
-      { type: 'note', text: 'Hasta un tercio de los pacientes con psoriasis desarrolla artritis, la piel suele preceder a la articulación en años y el daño estructural es IRREVERSIBLE. Quien mira la piel esta en la mejor posición para detectarla a tiempo.' },
+      { type: 'note', text: 'Hasta un tercio de los pacientes con psoriasis desarrolla artritis, la piel suele preceder a la articulación en años y el daño estructural es IRREVERSIBLE. Quien mira la piel está en la mejor posición para detectarla a tiempo.' },
       { name: 'dolor', id: 'ps-a-do', type: 'checkbox', label: 'Dolor articular que MEJORA con el movimiento y empeora con el reposo' },
       { name: 'rigidez', id: 'ps-a-ri', type: 'checkbox', label: 'Rigidez matutina de más de 30 minutos' },
       { name: 'dactilitis', id: 'ps-a-da', type: 'checkbox', label: 'Un dedo entero hinchado alguna vez (dedo en salchicha)' },

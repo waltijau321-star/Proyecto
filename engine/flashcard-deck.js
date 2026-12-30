@@ -15,7 +15,7 @@ function fcKey(topicId) { return 'flashcard-progress:' + topicId; }
 /* ------------------- Lo vencido, sin cargar ni un tema -------------------
    La fecha de vencimiento de una ficha vive en el PROGRESO guardado (`flashcard-progress:<id>`),
    no en el modulo del tema, asi que contar lo vencido no cuesta una sola peticion: basta leer el
-   progreso de cada tema del registro, que ya esta en memoria o en localStorage. Eso es lo que
+   progreso de cada tema del registro, que ya está en memoria o en localStorage. Eso es lo que
    permite que la accion del dia de Inicio se pinte de golpe, sin esperar al mazo y sin romper la
    regla de que nada montado por Inicio carga temas.
 

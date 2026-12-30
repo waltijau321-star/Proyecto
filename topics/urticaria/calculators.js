@@ -67,7 +67,7 @@ export const calculators = [
       } else {
         s += '<br><strong style="color:#8c3a34;">Control insuficiente.</strong> Toca subir un escalón del algoritmo, no esperar más tiempo en el mismo.';
       }
-      s += '<br><span style="opacity:.75;">Recuerda que actividad y control son cosas distintas: el UAS7 dice cuanta enfermedad hay, y el test de control dice si el tratamiento esta funcionando. Las dos hacen falta.</span>';
+      s += '<br><span style="opacity:.75;">Recuerda que actividad y control son cosas distintas: el UAS7 dice cuanta enfermedad hay, y el test de control dice si el tratamiento está funcionando. Las dos hacen falta.</span>';
       return s;
     },
     fragment: r => `UAS7 ${r.total}/42 (${r.banda})`
@@ -78,7 +78,7 @@ export const calculators = [
     subtitle: 'Cuatro preguntas sobre las últimas cuatro semanas &middot; 0 a 16',
     incompleteMsg: 'Responde las cuatro preguntas.',
     fields: [
-      { type: 'note', text: 'Es retrospectivo y no necesita diario, lo que lo hace cómodo para la consulta. Mide CONTROL, es decir, si el tratamiento esta funcionando.' },
+      { type: 'note', text: 'Es retrospectivo y no necesita diario, lo que lo hace cómodo para la consulta. Mide CONTROL, es decir, si el tratamiento está funcionando.' },
       { name: 'q1', id: 'ur-c1', type: 'select', numeric: true, label: 'En las últimas 4 semanas, ¿cuántos síntomas físicos ha tenido (picor, habones, hinchazón)?', options: UCT_OPC('Muchisimos', 'Muchos', 'Algunos', 'Pocos', 'Ninguno') },
       { name: 'q2', id: 'ur-c2', type: 'select', numeric: true, label: '¿Cuánto ha afectado a su calidad de vida?', options: UCT_OPC('Muchisimo', 'Mucho', 'Algo', 'Poco', 'Nada') },
       { name: 'q3', id: 'ur-c3', type: 'select', numeric: true, label: '¿Con qué frecuencia el tratamiento no ha sido suficiente?', options: UCT_OPC('Muy a menudo', 'A menudo', 'A veces', 'Rara vez', 'Nunca') },
@@ -172,7 +172,7 @@ export const calculators = [
         s += '<br><strong style="color:#8a6a1f;">Antes de subir más, revisa el diagnóstico.</strong> Un paciente que no responde a dosis altas de antihistamínico ni a omalizumab puede no tener una urticaria: vasculitis urticarial, síndrome autoinflamatorio, penfigoide preampolloso o mastocitosis.';
       }
       if (r.techo) {
-        s += '<br><strong style="color:#8c3a34;">Ya esta en el último escalón del algoritmo.</strong> Aquí lo que toca es reconsiderar el diagnóstico y derivar a una unidad especializada, no seguir subiendo dosis.';
+        s += '<br><strong style="color:#8c3a34;">Ya está en el último escalón del algoritmo.</strong> Aquí lo que toca es reconsiderar el diagnóstico y derivar a una unidad especializada, no seguir subiendo dosis.';
       }
       s += '<br><span style="opacity:.75;">Dos reglas de la guía: subir la dosis del MISMO antihistamínico es preferible a mezclar moléculas distintas, y no se pasa de cuadruplicar, porque por encima de cuatro veces no se ha probado.</span>';
       return s;

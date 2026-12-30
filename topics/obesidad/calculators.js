@@ -54,7 +54,7 @@ export const calculators = [
       { name: 'poblacion', id: 'ob-imc-pob', type: 'select', required: false, label: 'Umbrales de IMC', options: [
         { value: 'general', label: 'Generales (sobrepeso 25, obesidad 30)' },
         { value: 'asiatica', label: 'Ascendencia asiática (sobrepeso 23, obesidad 25)' } ] },
-      { type: 'note', text: 'El IMC clasifica poblaciones pero no distingue grasa de músculo ni dice donde esta la grasa: hace falta al menos una medida de adiposidad central. Umbrales de cintura: clásicos, 102 cm en el varón y 88 cm en la mujer; de la IDF, aplicables a población latinoamericana y asiática, 90 y 80 cm. El índice cintura-talla es el más simple y transferible: la cintura debe medir menos de la mitad de la talla (cociente menor de 0.5).' }
+      { type: 'note', text: 'El IMC clasifica poblaciones pero no distingue grasa de músculo ni dice donde está la grasa: hace falta al menos una medida de adiposidad central. Umbrales de cintura: clásicos, 102 cm en el varón y 88 cm en la mujer; de la IDF, aplicables a población latinoamericana y asiática, 90 y 80 cm. El índice cintura-talla es el más simple y transferible: la cintura debe medir menos de la mitad de la talla (cociente menor de 0.5).' }
     ],
     compute(v) {
       if (v.peso == null || v.talla == null || !v.sexo) return null;
@@ -135,7 +135,7 @@ export const calculators = [
         { value: '2', label: 'Moderada' },
         { value: '3', label: 'Importante' },
         { value: '4', label: 'Grave, con dependencia' } ] },
-      { type: 'note', text: 'El estadio es el PEOR de los cuatro dominios, no su suma. Predice la mortalidad mejor que el índice de masa corporal: dos personas con el mismo IMC pueden estar en estadio 0 y en estadio 3. A partir del estadio 2 hay enfermedad establecida y el tratamiento activo esta justificado con independencia del IMC.' }
+      { type: 'note', text: 'El estadio es el PEOR de los cuatro dominios, no su suma. Predice la mortalidad mejor que el índice de masa corporal: dos personas con el mismo IMC pueden estar en estadio 0 y en estadio 3. A partir del estadio 2 hay enfermedad establecida y el tratamiento activo está justificado con independencia del IMC.' }
     ],
     compute(v) {
       const ks = ['medico', 'sintomas', 'psico', 'funcional'];

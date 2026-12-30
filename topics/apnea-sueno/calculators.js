@@ -47,7 +47,7 @@ export const calculators = [
       { name: 's', id: 'ap-sb-s', type: 'checkbox', label: 'Ronca fuerte (se oye a través de una puerta cerrada)', row: 'r1' },
       { name: 't', id: 'ap-sb-t', type: 'checkbox', label: 'Se siente cansado o somnoliento durante el día', row: 'r1' },
       { name: 'o', id: 'ap-sb-o', type: 'checkbox', label: 'Alguien ha observado que deja de respirar mientras duerme', row: 'r2' },
-      { name: 'p', id: 'ap-sb-p', type: 'checkbox', label: 'Tiene o esta en tratamiento por hipertensión arterial', row: 'r2' },
+      { name: 'p', id: 'ap-sb-p', type: 'checkbox', label: 'Tiene o está en tratamiento por hipertensión arterial', row: 'r2' },
       { name: 'b', id: 'ap-sb-b', type: 'checkbox', label: 'Índice de masa corporal mayor de 35 kg/m2', row: 'r3' },
       { name: 'a', id: 'ap-sb-a', type: 'checkbox', label: 'Edad mayor de 50 años', row: 'r3' },
       { name: 'n', id: 'ap-sb-n', type: 'checkbox', label: 'Perímetro cervical mayor de 40 cm', row: 'r4' },
@@ -118,7 +118,7 @@ export const calculators = [
       if (r.enCoche) {
         s += '<br><strong style="color:#8c3a34;">Puntúa alto en alguna de las situaciones dentro de un coche.</strong> Es el dato con mayor riesgo inmediato, para el paciente y para terceros. Corresponde consejo explícito de no conducir mientras la somnolencia no este controlada, y dejarlo DOCUMENTADO en la historia.';
       }
-      s += `<br><span style="opacity:.75;">Situaciones con puntuación de 2 o más: ${r.altas} de 8. Repetir la escala tras iniciar el tratamiento es la forma más simple de comprobar que esta funcionando.</span>`;
+      s += `<br><span style="opacity:.75;">Situaciones con puntuación de 2 o más: ${r.altas} de 8. Repetir la escala tras iniciar el tratamiento es la forma más simple de comprobar que está funcionando.</span>`;
       return s;
     },
     fragment: r => `Epworth ${r.total}/24, somnolencia ${r.grado.toLowerCase()}`
@@ -175,7 +175,7 @@ export const calculators = [
         else s += 'Tratamiento: medidas conservadoras, <strong>dispositivo de avance mandibular</strong> o terapia posicional; la CPAP también es opción si el paciente la prefiere.';
       }
       if (r.pr) s += '<br><span style="opacity:.8;">Al tratarse de una poligrafía domiciliaria, el índice real es probablemente MAYOR que el calculado, porque el denominador incluye tiempo despierto.</span>';
-      if (r.predominioCentral) s += `<br><strong style="color:#7a2f5c;">Predominio de eventos CENTRALES (${r.pctCentral.toFixed(0)}% del total).</strong> Esto no es apnea obstructiva: obliga a buscar la causa. Ecocardiograma para medir la fracción de eyección, revisión de OPIOIDES y valoración de ictus o lesión del tronco. Y una advertencia: si la fracción de eyección es del 45% o menos con apnea central predominante, la servoventilación adaptativa esta CONTRAINDICADA.`;
+      if (r.predominioCentral) s += `<br><strong style="color:#7a2f5c;">Predominio de eventos CENTRALES (${r.pctCentral.toFixed(0)}% del total).</strong> Esto no es apnea obstructiva: obliga a buscar la causa. Ecocardiograma para medir la fracción de eyección, revisión de OPIOIDES y valoración de ictus o lesión del tronco. Y una advertencia: si la fracción de eyección es del 45% o menos con apnea central predominante, la servoventilación adaptativa está CONTRAINDICADA.`;
       if (r.t90 != null && r.t90 >= 10) s += `<br><strong style="color:#8c3a34;">Carga hipóxica elevada</strong>: ${r.t90}% del registro por debajo del 90% de saturación. Si ese tiempo no se explica por los eventos, hay que pensar en HIPOVENTILACIÓN o en enfermedad pulmonar asociada, y medir el bicarbonato o hacer una gasometría diurna.`;
       return s;
     },

@@ -18,7 +18,7 @@ export const calculators = [
       { name: 'urea', id: 'fd-u', type: 'checkbox', label: 'Urea sérica elevada' },
       { name: 'bicarb', id: 'fd-b', type: 'checkbox', label: 'Bicarbonato sérico bajo' },
       { name: 'gluc', id: 'fd-g', type: 'checkbox', label: 'Glucemia elevada' },
-      { name: 'dia3', id: 'fd-d3', type: 'checkbox', label: 'Se esta calculando al tercer día de ingreso' }
+      { name: 'dia3', id: 'fd-d3', type: 'checkbox', label: 'Se está calculando al tercer día de ingreso' }
     ],
     compute(v) {
       if (v.bsa === null) return null;
@@ -197,7 +197,7 @@ export const calculators = [
     },
     format(r) {
       if (r.invalido) return 'Revisa los valores: temperatura de 25 a 45 grados y albúmina de 0 a 7 g/dL.';
-      let s = '<strong>La piel esta actuando como un órgano en fallo.</strong> Lo que salva es el soporte, no el diagnóstico de las primeras horas.';
+      let s = '<strong>La piel está actuando como un órgano en fallo.</strong> Lo que salva es el soporte, no el diagnóstico de las primeras horas.';
       if (r.corregir.length) {
         s += '<br><strong style="color:#8c3a34;">Corregir ya:</strong><br>' + r.corregir.map(c => '&middot; ' + c).join('<br>');
       } else {

@@ -170,7 +170,7 @@ export const calculators = [
       { name: 'mental', id: 'abd-q6', type: 'checkbox', label: 'Alteración del estado mental' },
       { name: 'inmuno', id: 'abd-q7', type: 'checkbox', label: 'Glucocorticoides u otros inmunosupresores' },
       { name: 'incongruente', id: 'abd-q8', type: 'checkbox', label: 'Los síntomas no encajan con el diagnóstico de trabajo' },
-      { name: 'esperando', id: 'abd-q9', type: 'checkbox', label: 'Se esta esperando el informe de la tomografía para avisar' }
+      { name: 'esperando', id: 'abd-q9', type: 'checkbox', label: 'Se está esperando el informe de la tomografía para avisar' }
     ],
     compute(v) {
       const mayores = [v.peritonitis && 'peritonitis', v.inestable && 'inestabilidad o sepsis', v.mecanismo && 'sospecha de mecanismo quirúrgico', v.imagen && 'hallazgo quirúrgico en la imagen'].filter(Boolean);

@@ -84,8 +84,8 @@ export const calculators = [
       { name: 'pem', id: 'gm-rg-pem', type: 'number', step: '1', required: false, label: 'Presión espiratoria máxima (cmH2O)', placeholder: 'ej. 35', row: 'r2' },
       { name: 'bulbar', id: 'gm-rg-b', type: 'checkbox', label: 'Debilidad bulbar: no maneja sus propias secreciones o se atraganta', row: 'r3' },
       { name: 'clinica', id: 'gm-rg-c', type: 'checkbox', label: 'Signos de cabecera: no cuenta hasta 20 de corrido, habla entrecortada, usa musculatura accesoria o respiración paradójica', row: 'r3' },
-      { name: 'descenso', id: 'gm-rg-de', type: 'checkbox', label: 'La capacidad vital esta descendiendo respecto a la medición previa' },
-      { type: 'note', text: 'La gasometría llega TARDE en la debilidad neuromuscular: la hipercapnia aparece cuando el paciente ya esta agotado y a punto de claudicar. Por eso la decisión se toma con la capacidad vital a pie de cama y con los signos clínicos, no esperando a que los gases se alteren. Y la TENDENCIA importa más que cualquier valor aislado.' }
+      { name: 'descenso', id: 'gm-rg-de', type: 'checkbox', label: 'La capacidad vital está descendiendo respecto a la medición previa' },
+      { type: 'note', text: 'La gasometría llega TARDE en la debilidad neuromuscular: la hipercapnia aparece cuando el paciente ya está agotado y a punto de claudicar. Por eso la decisión se toma con la capacidad vital a pie de cama y con los signos clínicos, no esperando a que los gases se alteren. Y la TENDENCIA importa más que cualquier valor aislado.' }
     ],
     compute(v) {
       if (v.cv == null || v.peso == null) return null;
@@ -119,7 +119,7 @@ export const calculators = [
         s += '<br><strong style="color:#8c3a34;">Y hay signos clínicos de claudicación</strong>, que valen tanto como los números y están siempre disponibles: no contar hasta 20 de corrido, habla entrecortada, uso de musculatura accesoria o respiración paradójica. Con esos signos no se espera a repetir la espirometría.';
       }
       if (r.descenso) {
-        s += '<br><strong style="color:#8a6a1f;">La capacidad vital esta DESCENDIENDO.</strong> La tendencia importa más que el valor absoluto: una caída rápida obliga a actuar aunque la cifra actual todavía parezca aceptable. Hay que acortar el intervalo entre mediciones y avisar a la unidad de críticos.';
+        s += '<br><strong style="color:#8a6a1f;">La capacidad vital está DESCENDIENDO.</strong> La tendencia importa más que el valor absoluto: una caída rápida obliga a actuar aunque la cifra actual todavía parezca aceptable. Hay que acortar el intervalo entre mediciones y avisar a la unidad de críticos.';
       }
       if (r.faltanPresiones) {
         s += '<br><span style="opacity:.8;">Falta alguna de las presiones máximas. Conviene medir las tres, porque la capacidad vital sola puede sobreestimar la reserva en el paciente que compensa con la musculatura accesoria.</span>';

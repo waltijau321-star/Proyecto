@@ -107,7 +107,7 @@ export const content = {
       complementarios: 'Valoración de la deglución.',
       dx_diferencial: 'Neumonía comunitaria sin aspiración (aunque se solapan: los ancianos sanos con neumonía tienen más aspiración silente que los controles), neumonitis química, neoplasia con obstrucción.',
       tx_medico: 'Tratar la neumonía y la causa: valorar la deglución, adaptar la dieta y cuidar la higiene oral.',
-      tx_farmacologico: 'El antibiótico esta INEQUÍVOCAMENTE indicado, elegido según donde se produjo la aspiración y el estado del paciente. Suele hacer falta actividad frente a gramnegativos (cefalosporinas de tercera generación, fluoroquinolonas, piperacilina). La penicilina y la clindamicina, consideradas clásicamente el estándar, son insuficientes para la mayoría. La guía ATS/IDSA de 2019 recomienda no añadir de rutina cobertura anaerobia en la sospecha de neumonía por aspiración salvo que se sospeche absceso o empiema.',
+      tx_farmacologico: 'El antibiótico está INEQUÍVOCAMENTE indicado, elegido según donde se produjo la aspiración y el estado del paciente. Suele hacer falta actividad frente a gramnegativos (cefalosporinas de tercera generación, fluoroquinolonas, piperacilina). La penicilina y la clindamicina, consideradas clásicamente el estándar, son insuficientes para la mayoría. La guía ATS/IDSA de 2019 recomienda no añadir de rutina cobertura anaerobia en la sospecha de neumonía por aspiración salvo que se sospeche absceso o empiema.',
       tx_intervencionista: 'Drenaje si hay empiema o absceso que no responde.',
       criterios_uci: 'Los de cualquier neumonía grave.',
       criterios_tips: 'No aplica.',
@@ -203,7 +203,7 @@ export const content = {
       complementarios: 'Broncoscopia si se sospecha obstrucción o para drenaje endoscópico.',
       dx_diferencial: 'Neoplasia cavitada, vasculitis, tuberculosis, empiema con fístula.',
       tx_medico: 'Antibiótico sistémico prolongado como primer paso.',
-      tx_farmacologico: 'Aquí SI esta indicada la cobertura anaerobia, como en la neumonía necrotizante, la enfermedad periodontal grave y el esputo putrido.',
+      tx_farmacologico: 'Aquí SI está indicada la cobertura anaerobia, como en la neumonía necrotizante, la enfermedad periodontal grave y el esputo putrido.',
       tx_intervencionista: 'Si fracasa el antibiótico: drenaje percutáneo con tubo transtorácico o drenaje endoscópico con catéter, y como último recurso la resección. Ambos drenajes son seguros; el endoscópico tiene menos complicaciones y mortalidad con un éxito similar. La elección depende de la localización y de que haya un bronquio que lleve al absceso. Drenar sin demora puede acortar la estancia.',
       criterios_uci: 'Sepsis, hemoptisis o fístula broncopleural.',
       criterios_tips: 'No aplica.',
@@ -344,7 +344,7 @@ export const figuras = {
           <tbody>
             <tr><td class="figure-org">Neumonitis en las primeras 48 h</td><td><span class="figure-tag dys">Sin antibiótico</span> aunque haya fiebre, leucocitosis o infiltrado</td></tr>
             <tr><td class="figure-org">Neumonitis que no se resuelve en 48 h</td><td>Considerar antibiótico de amplio espectro; anaerobios no de rutina</td></tr>
-            <tr><td class="figure-org">Neumonitis con obstrucción intestinal o antiácidos</td><td>Antibiótico empírico de entrada: el estómago esta colonizado</td></tr>
+            <tr><td class="figure-org">Neumonitis con obstrucción intestinal o antiácidos</td><td>Antibiótico empírico de entrada: el estómago está colonizado</td></tr>
             <tr><td class="figure-org">Neumonía comunitaria por aspiración</td><td>Cobertura de neumococo, S. aureus, H. influenzae y enterobacterias</td></tr>
             <tr><td class="figure-org">Neumonía de residencia u hospitalaria</td><td>Cobertura de gramnegativos, incluida Pseudomonas, según el antibiograma local</td></tr>
             <tr><td class="figure-org">Absceso, empiema, neumonía necrotizante, periodontitis grave o esputo putrido</td><td><span class="figure-tag fail">Cubrir anaerobios</span></td></tr>

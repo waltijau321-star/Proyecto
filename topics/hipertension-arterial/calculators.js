@@ -131,7 +131,7 @@ export const calculators = [
       return { arr, corte, unidad, aldoAlta, interpret, aldo: v.aldo };
     },
     format: r => {
-      if (r.reninaCero) return `Renina no medible o cercana a cero: si la aldosterona esta elevada (${r.aldo} ng/dL), el cociente es muy alto y apoya el cribado positivo; confirma con una prueba específica.`;
+      if (r.reninaCero) return `Renina no medible o cercana a cero: si la aldosterona está elevada (${r.aldo} ng/dL), el cociente es muy alto y apoya el cribado positivo; confirma con una prueba específica.`;
       const txt = {
         positivo: `cribado <strong>positivo</strong> (cociente por encima de ${r.corte} con aldosterona 15 ng/dL o mayor). Continuar con una prueba de confirmación (sobrecarga de sodio, captopril o fludrocortisona).`,
         limitrofe: `cociente elevado pero con aldosterona menor de 15 ng/dL: resultado <strong>limítrofe</strong>. Repetir en condiciones óptimas antes de decidir.`,

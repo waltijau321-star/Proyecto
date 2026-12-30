@@ -70,7 +70,7 @@ export const calculators = [
         else s += 'Tratamiento con calcio oral y, si hay hipoparatiroidismo, calcitriol.';
         s += ' <strong>Mide siempre el MAGNESIO</strong>: su déficit bloquea la secreción y la acción de la PTH y hace la hipocalcemia refractaria. Y mide la PTH: baja o inapropiadamente normal indica hipoparatiroidismo; alta es la respuesta correcta a un problema de fuera.';
       } else {
-        s += 'Esta dentro del rango normal (8.5 a 10.5 mg/dL).';
+        s += 'Está dentro del rango normal (8.5 a 10.5 mg/dL).';
         if (r.medido < 8.5) s += ' Ojo: el calcio MEDIDO estaba bajo y la corrección por hipoalbuminemia lo normaliza. Es la situación más frecuente en el paciente hospitalizado y no requiere tratamiento.';
       }
       if (r.ionicoEstado) s += ` Calcio iónico de ${r.ionico} mmol/L: <strong>${r.ionicoEstado}</strong> (rango habitual 1.16 a 1.32). Cuando discrepa de la fórmula, manda el iónico.`;
@@ -127,7 +127,7 @@ export const calculators = [
           : 'Medir MAGNESIO siempre (su déficit produce un cuadro idéntico y reversible) y fósforo, que estará alto. Tratamiento crónico con calcio oral y CALCITRIOL, con objetivo de calcio en el límite BAJO del rango para no provocar hipercalciuria y nefrocalcinosis.';
       } else if (caBajo && pthAlta) {
         cuadrante = 'Calcio BAJO con PTH elevada';
-        diagnostico = 'La paratiroides responde de forma APROPIADA: el problema esta fuera de ella';
+        diagnostico = 'La paratiroides responde de forma APROPIADA: el problema está fuera de ella';
         siguiente = vitdBaja
           ? 'El déficit de vitamina D encontrado explica el cuadro: reponer y reevaluar la PTH en unos meses.'
           : 'Buscar déficit de vitamina D, enfermedad renal crónica, malabsorción (celiaquía, cirugía bariátrica, insuficiencia pancreática), pancreatitis aguda, hiperfosfatemia aguda y pseudohipoparatiroidismo (resistencia a la PTH).';
@@ -153,7 +153,7 @@ export const calculators = [
       }
       if (r.vitdBaja) s += ` La 25-hidroxivitamina D de ${r.vitd} ng/mL es baja: corrigela ANTES de interpretar la PTH o de plantear cirugía paratiroidea.`;
       if (r.mgBajo) s += ` El magnesio de ${r.magnesio} mg/dL es bajo: corrígelo primero, porque bloquea la secreción y la acción de la PTH.`;
-      if (r.fecaBaja) s += ` La excreción fraccional de calcio de ${r.feca} esta por debajo de 0.01: es el hallazgo que separa la hipercalcemia hipocalciúrica familiar del hiperparatiroidismo primario, y evita una paratiroidectomía inútil.`;
+      if (r.fecaBaja) s += ` La excreción fraccional de calcio de ${r.feca} está por debajo de 0.01: es el hallazgo que separa la hipercalcemia hipocalciúrica familiar del hiperparatiroidismo primario, y evita una paratiroidectomía inútil.`;
       return s;
     },
     fragment: r => r.invalido ? 'valores no válidos' : r.cuadrante

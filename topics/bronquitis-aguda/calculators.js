@@ -45,7 +45,7 @@ export const calculators = [
         if (r.neumonia) s += 'Ante sospecha de neumonía, lo primero es la RADIOGRAFÍA y después el antibiótico según gravedad y factores de riesgo. ';
         if (r.ferina) s += 'En la tos ferina el macrólido corta la TRANSMISIÓN más que el curso clínico, y hay que añadir aislamiento durante 5 días, declaración y profilaxis de los contactos de riesgo. ';
       } else {
-        s += '<strong style="color:#3f6b52;">NO esta indicado el antibiótico.</strong> Se trata de una bronquitis aguda de adulto sano, vírica en más del 90% de los casos. El beneficio del antibiótico aquí es de aproximadamente medio día menos de tos, a costa de efectos adversos y de resistencias. ';
+        s += '<strong style="color:#3f6b52;">NO está indicado el antibiótico.</strong> Se trata de una bronquitis aguda de adulto sano, vírica en más del 90% de los casos. El beneficio del antibiótico aquí es de aproximadamente medio día menos de tos, a costa de efectos adversos y de resistencias. ';
         s += '<br><strong>Lo que si se hace:</strong> nombrar el diagnóstico (decir "es una bronquitis vírica" funciona mejor que decir "no es nada"), explicar la duración esperable, ofrecer tratamiento sintomático y dejar una red de seguridad explícita sobre cuando volver. Valorar RECETA DIFERIDA si la presión es alta: reduce el consumo frente a la prescripción inmediata sin empeorar la satisfacción.';
       }
       if (r.esputo) {
@@ -166,7 +166,7 @@ export const calculators = [
         s += '<br>Con probabilidad baja, antes de etiquetar el cuadro conviene revisar el resto de causas de tos en esta franja: postinfecciosa, que es la más frecuente, asma, síndrome de tos de vía aérea superior, reflujo y tos por inhibidor de la enzima convertidora.';
       }
       if (r.lactantes) {
-        s += '<br><strong style="color:#8c3a34;">Convive con lactantes o con una embarazada en el tercer trimestre.</strong> Aquí esta el verdadero riesgo: el adulto pasa la enfermedad como una tos molesta, pero el lactante no vacunado puede tener apneas, hipertensión pulmonar e insuficiencia respiratoria. Corresponde PROFILAXIS POSEXPOSICIÓN con macrólido a los contactos de riesgo y comprobar la vacunación, incluida la dosis del tercer trimestre del embarazo, que protege al recién nacido.';
+        s += '<br><strong style="color:#8c3a34;">Convive con lactantes o con una embarazada en el tercer trimestre.</strong> Aquí está el verdadero riesgo: el adulto pasa la enfermedad como una tos molesta, pero el lactante no vacunado puede tener apneas, hipertensión pulmonar e insuficiencia respiratoria. Corresponde PROFILAXIS POSEXPOSICIÓN con macrólido a los contactos de riesgo y comprobar la vacunación, incluida la dosis del tercer trimestre del embarazo, que protege al recién nacido.';
       }
       if (r.cronica) {
         s += `<br><span style="opacity:.8;">Con ${r.semanas} semanas, la tos ya es CRÓNICA y el enfoque cambia: retirar tabaco e inhibidor de la enzima convertidora, hacer radiografía de tórax y estudiar las tres causas principales.</span>`;
@@ -188,7 +188,7 @@ export const calculators = [
       ] },
       { name: 'ieca', id: 'ba-tc-ie', type: 'select', label: 'Inhibidor de la enzima convertidora', options: [
         { v: 'no', t: 'No lo toma ni lo ha tomado' },
-        { v: 'si', t: 'Lo esta tomando' },
+        { v: 'si', t: 'Lo está tomando' },
         { v: 'retirado', t: 'Se retiro hace menos de 4 semanas' },
         { v: 'retirado4', t: 'Se retiro hace más de 4 semanas y la tos sigue' }
       ] },

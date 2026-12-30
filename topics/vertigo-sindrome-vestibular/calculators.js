@@ -118,7 +118,7 @@ export const calculators = [
     },
     format: r => {
       if (r.fueraDeEscenario) {
-        let s = '<strong style="color:#8a6a1f;">El HINTS no se aplica aquí.</strong> Solo esta validado en el SÍNDROME VESTIBULAR AGUDO, es decir con vértigo continuo de más de 24 horas Y nistagmo espontáneo. En un mareo episódico o en un paciente sin nistagmo, su resultado no significa nada y puede tranquilizar en falso, que es el peor de los desenlaces posibles.';
+        let s = '<strong style="color:#8a6a1f;">El HINTS no se aplica aquí.</strong> Solo está validado en el SÍNDROME VESTIBULAR AGUDO, es decir con vértigo continuo de más de 24 horas Y nistagmo espontáneo. En un mareo episódico o en un paciente sin nistagmo, su resultado no significa nada y puede tranquilizar en falso, que es el peor de los desenlaces posibles.';
         s += '<br><span style="opacity:.75;">Lo que corresponde es volver a clasificar por tiempo y desencadenante: Dix-Hallpike si es posicional, tensión en bipedestación si aparece al levantarse, e historia dirigida más estudio vascular si es episódico espontáneo.</span>';
         if (r.marcha) s += '<br><strong style="color:#8c3a34;">Y con todo, la incapacidad para sentarse o caminar sin ayuda es una bandera roja</strong> que obliga a imagen de fosa posterior sea cual sea el síndrome.';
         return s;

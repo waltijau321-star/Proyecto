@@ -120,7 +120,7 @@ export const calculators = [
       s += ` Sodio corregido por la hiperglucemia: ${r.naKatz.toFixed(1)} mmol/L (Katz) o ${r.naHillier.toFixed(1)} mmol/L (Hillier).`;
       s += ` Agua corporal total ${r.act.toFixed(1)} L; <strong>déficit de agua libre estimado ${r.deficit.toFixed(1)} L</strong>.`;
       if (r.horasMin > 0) s += ` Bajar la osmolalidad a un máximo de 3 mOsm/kg/h supone al menos ${Math.round(r.horasMin)} h solo para llegar a 300 mOsm/kg.`;
-      s += ` Elegir el suero por el sodio corregido: si esta normal o alto, salino 0.45%; si esta bajo, salino 0.9%.`;
+      s += ` Elegir el suero por el sodio corregido: si está normal o alto, salino 0.45%; si está bajo, salino 0.9%.`;
       return s;
     },
     fragment: r => r.invalido ? 'valores no válidos' : `osmolalidad efectiva ${r.osmEf.toFixed(0)} mOsm/kg, déficit de agua ${r.deficit.toFixed(1)} L`
@@ -170,7 +170,7 @@ export const calculators = [
         s += ` Insulina regular intravenosa: bolo de <strong>${r.bolo.toFixed(1)} U</strong> seguido de <strong>${r.infusionConBolo.toFixed(1)} U/h</strong>, o bien <strong>${r.infusionSinBolo.toFixed(1)} U/h</strong> sin bolo (equivalentes).`;
       }
       s += ` Objetivo a la hora: glucosa de ${Math.max(0, r.objetivoMin).toFixed(0)} a ${Math.max(0, r.objetivoMax).toFixed(0)} mg/dL (descenso de 50 a 75 mg/dL/h)${r.ehh ? '; si no baja, revisar primero la reposición de volumen y la infusión' : `; si no baja al menos un 10%, dar un bolo de rescate de ${r.infusionSinBolo.toFixed(1)} U (0.14 U/kg) y continuar`}.`;
-      if (r.yaBajo) s += ` <strong>La glucosa ya esta en el umbral de dextrosa (${r.umbral} mg/dL) o por debajo:</strong> añadir suero glucosado desde el inicio y ${r.ehh ? 'mantener' : 'reducir'} la infusión ${r.ehh ? 'en' : 'a'} 0.05 U/kg/h.${r.ehh ? '' : ' Con glucemia normal y cetoacidosis, sospechar una cetoacidosis euglucémica por inhibidor de SGLT2.'}`;
+      if (r.yaBajo) s += ` <strong>La glucosa ya está en el umbral de dextrosa (${r.umbral} mg/dL) o por debajo:</strong> añadir suero glucosado desde el inicio y ${r.ehh ? 'mantener' : 'reducir'} la infusión ${r.ehh ? 'en' : 'a'} 0.05 U/kg/h.${r.ehh ? '' : ' Con glucemia normal y cetoacidosis, sospechar una cetoacidosis euglucémica por inhibidor de SGLT2.'}`;
       else s += ` Al llegar a ${r.umbral} mg/dL, añadir dextrosa al 5 o al 10% y ${r.ehh ? 'mantener la infusión en' : 'bajar la infusión a'} 0.05 U/kg/h; no suspender la insulina hasta que la crisis esté resuelta.`;
       return s;
     },

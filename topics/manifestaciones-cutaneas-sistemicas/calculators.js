@@ -58,7 +58,7 @@ export const calculators = [
       } else if (ctx === 'perifolicular') {
         mecanismo = 'Extravascular: escorbuto';
         detalle = 'La hemorragia perifolicular sugiere déficit de vitamina C. Aparece en malabsorción y en dietas muy restrictivas, y es de los pocos signos que dan el diagnóstico casi solos.';
-        pedir = ['Historia dietética dirigida', 'Vitamina C sérica si esta disponible', 'Revisar el resto de los signos carenciales: frinodermia, queilitis angular, acrodermatitis'];
+        pedir = ['Historia dietética dirigida', 'Vitamina C sérica si está disponible', 'Revisar el resto de los signos carenciales: frinodermia, queilitis angular, acrodermatitis'];
         destino = 'Soporte nutricional, y la ficha del enfermo digestivo de este módulo';
         color = C_AMBAR;
       } else if (v.morfologia === 'retiforme') {
@@ -121,7 +121,7 @@ export const calculators = [
       s += `<br><span style="opacity:.9;">${r.detalle}</span>`;
       s += '<br><br><strong>Que se pide</strong><br>' + r.pedir.map(x => '&bull; ' + x).join('<br>');
       s += `<br><br><strong>A donde lleva:</strong> ${r.destino}.`;
-      if (r.morfologia === 'petequias' && r.plq === null) s += '<br><span style="opacity:.75;font-size:12.5px;">No has indicado las plaquetas. Es el dato que más cambia la lectura de una petequia: con 10.000 o menos esta explicada, y por encima de 50.000 hay que buscar otra cosa.</span>';
+      if (r.morfologia === 'petequias' && r.plq === null) s += '<br><span style="opacity:.75;font-size:12.5px;">No has indicado las plaquetas. Es el dato que más cambia la lectura de una petequia: con 10.000 o menos está explicada, y por encima de 50.000 hay que buscar otra cosa.</span>';
       if (r.morfologia === 'palpable' && r.ctx !== 'ninguno') s += '<br><span style="opacity:.75;font-size:12.5px;">Una púrpura palpable es vasculitis aunque el contexto sugiera otra cosa: el relieve manda sobre el resto de las pistas.</span>';
       return s;
     },
@@ -167,7 +167,7 @@ export const calculators = [
       let escalon = '', acciones = [], destino = '', color = C_AZUL;
 
       if (v.lesionPrimaria === 'noexplorado') {
-        escalon = 'Escalón 0: la exploración no esta terminada';
+        escalon = 'Escalón 0: la exploración no está terminada';
         acciones = [
           'Explorar TODA la piel, incluidas las regiones genital, interdigital, ocular y la del pezon',
           'Caracterizar el prurito: generalizado o localizado, cuando empezó, como varia durante el día, que lo intensifica y que lo alivia',

@@ -39,7 +39,7 @@ export const calculators = [
     subtitle: 'Doce mediciones, máximo 60, y un requisito que se olvida',
     incompleteMsg: 'Confirma primero que el paciente colabora, y después puntúa los seis grupos musculares en ambos lados.',
     fields: [{
-      name: 'colabora', id: 'du-mrc-c', type: 'select', label: 'El paciente esta despierto y obedece órdenes?', options: [
+      name: 'colabora', id: 'du-mrc-c', type: 'select', label: 'El paciente está despierto y obedece órdenes?', options: [
         { v: 'si', t: 'Si, colabora' },
         { v: 'no', t: 'No colabora: sedado, confuso o no responde' }
       ]
@@ -114,7 +114,7 @@ export const calculators = [
 
       const modificables = [];
       if (v.sedacion) modificables.push('sedación profunda: definir objetivo y hacer interrupción diaria');
-      if (v.inmovil) modificables.push('inmovilidad: pautar movilización hoy, también si esta ventilado');
+      if (v.inmovil) modificables.push('inmovilidad: pautar movilización hoy, también si está ventilado');
       if (v.bloqueo) modificables.push('bloqueo neuromuscular: revisar si sigue indicado');
       if (v.corticoides) modificables.push('corticoides: reducir a la dosis mínima necesaria');
       if (v.hiperglucemia) modificables.push('hiperglucemia: corregirla sin perseguir un control estricto');
@@ -137,7 +137,7 @@ export const calculators = [
         s += r.modificables.map(m => '• ' + m).join('<br>');
         s += '<br><span style="opacity:.8;">Como no existe tratamiento farmacológico para la debilidad adquirida, actuar sobre esta lista es literalmente lo único que puede cambiar el resultado.</span>';
       } else {
-        s += '<br><span style="color:#3f6b52;">No hay factores modificables pendientes,</span> lo que significa que el manejo preventivo ya esta bien orientado. Conviene mantenerlo y explorar la fuerza en cuanto el paciente colabore.';
+        s += '<br><span style="color:#3f6b52;">No hay factores modificables pendientes,</span> lo que significa que el manejo preventivo ya está bien orientado. Conviene mantenerlo y explorar la fuerza en cuanto el paciente colabore.';
       }
       if (r.diasVm >= 7) s += '<br><span style="opacity:.75;">La duración de la ventilación mecánica es uno de los factores que más se asocia al cuadro, y a partir de la primera semana el riesgo crece de forma marcada.</span>';
       if (r.hiperglucemia) s += '<br><strong style="color:#8a6a1f;">Sobre la glucemia:</strong> hay que evitar la hiperglucemia mantenida, pero NO perseguir un control estricto. Un ensayo amplio mostró mayor mortalidad con el objetivo estricto frente al convencional, de modo que la meta es razonable, no perfecta.';

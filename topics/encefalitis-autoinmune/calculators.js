@@ -129,7 +129,7 @@ export const calculators = [
         s += 'Eso basta para enviar anticuerpos en LÍQUIDO y en suero y para iniciar la inmunoterapia de primera línea SIN esperar al resultado.';
       } else {
         s += `<strong style="color:#8a6a1f;">Todavía no se cumplen los criterios de encefalitis autoinmune posible.</strong> Falta ${r.faltan.join(' y ')}. `;
-        if (!r.exc && r.sub && r.apoyos.length > 0) s += 'Es decir: el cuadro encaja, pero el estudio de exclusión no esta completo. Antes de inmunosuprimir hay que descartar razonablemente la INFECCIÓN, con prueba molecular para virus herpes y enterovirus, cultivo y lo que el contexto exija.';
+        if (!r.exc && r.sub && r.apoyos.length > 0) s += 'Es decir: el cuadro encaja, pero el estudio de exclusión no está completo. Antes de inmunosuprimir hay que descartar razonablemente la INFECCIÓN, con prueba molecular para virus herpes y enterovirus, cultivo y lo que el contexto exija.';
         else if (!r.sub) s += 'Sin un inicio subagudo, de menos de 3 meses, el cuadro se comporta como otra cosa: una demencia, un trastorno psiquiátrico primario o una encefalopatía de otra causa.';
         else s += 'Conviene completar el estudio con punción lumbar, resonancia y electroencefalograma, que son las tres pruebas de las que salen los criterios de apoyo.';
       }
@@ -210,7 +210,7 @@ export const calculators = [
       { name: 'sinMejoria', id: 'ea-ne-m', type: 'checkbox', label: 'Ausencia de mejoría clínica en las 4 primeras semanas', row: 'r2' },
       { name: 'rm', id: 'ea-ne-r', type: 'checkbox', label: 'Resonancia craneal alterada', row: 'r2' },
       { name: 'lcr', id: 'ea-ne-l', type: 'checkbox', label: 'Más de 20 leucocitos por mm3 en el líquido cefalorraquídeo' },
-      { type: 'note', text: 'La escala estima la probabilidad de MALA situación funcional al año, medida con la escala de Rankin modificada, y esta validada en la encefalitis por anticuerpos anti-receptor de NMDA. No es una regla de decisión terapéutica y NO sustituye al juicio clínico: su utilidad práctica es identificar pronto a quien va a necesitar más y comunicar expectativas realistas a la familia.' }
+      { type: 'note', text: 'La escala estima la probabilidad de MALA situación funcional al año, medida con la escala de Rankin modificada, y está validada en la encefalitis por anticuerpos anti-receptor de NMDA. No es una regla de decisión terapéutica y NO sustituye al juicio clínico: su utilidad práctica es identificar pronto a quien va a necesitar más y comunicar expectativas realistas a la familia.' }
     ],
     compute(v) {
       const items = [

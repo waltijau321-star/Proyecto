@@ -60,7 +60,7 @@ export const calculators = [
       { name: 'calcioPeriferico', id: 'nct-tr-peri', type: 'checkbox', label: 'Calcificaciones periféricas en anillo (2)' },
       { name: 'puntiformes', id: 'nct-tr-punt', type: 'checkbox', label: 'Focos ecogénicos puntiformes o microcalcificaciones (3)' },
       { name: 'tamano', id: 'nct-tr-tam', type: 'number', step: '0.1', label: 'Diámetro máximo del nódulo (cm)', placeholder: 'ej. 1.8' },
-      { type: 'note', text: 'ANTES de aplicar el TI-RADS hay que tener una TSH: si esta SUPRIMIDA, el camino es la gammagrafía, y un nódulo caliente prácticamente nunca es maligno y NO se punciona. El TI-RADS tampoco sustituye a la valoración de las cadenas ganglionares cervicales: una adenopatía sospechosa cambia la conducta con independencia del nódulo. Y en un nódulo con crecimiento rápido, disfonía, fijación o adenopatías duras, la sospecha clínica manda sobre la puntuación.' }
+      { type: 'note', text: 'ANTES de aplicar el TI-RADS hay que tener una TSH: si está SUPRIMIDA, el camino es la gammagrafía, y un nódulo caliente prácticamente nunca es maligno y NO se punciona. El TI-RADS tampoco sustituye a la valoración de las cadenas ganglionares cervicales: una adenopatía sospechosa cambia la conducta con independencia del nódulo. Y en un nódulo con crecimiento rápido, disfonía, fijación o adenopatías duras, la sospecha clínica manda sobre la puntuación.' }
     ],
     compute(v) {
       if (!v.composicion || !v.ecogenicidad || !v.forma || !v.margen || v.tamano == null) return null;
@@ -84,7 +84,7 @@ export const calculators = [
       let s = `<strong>${r.total} puntos: ${r.cat} (${r.etiqueta}).</strong> Desglose: composición ${r.pComp}, ecogenicidad ${r.pEco}, forma ${r.pForma}, margen ${r.pMargen}, focos ecogénicos ${r.pFocos}. Con un diámetro de ${r.tamano} cm: <strong>${r.conducta}</strong>.`;
       if (r.espongiforme) s += ' El patrón espongiforme puntúa 0 y es prácticamente sinónimo de benignidad.';
       if (r.cat === 'TR5') s += ' Seguimiento anual si no se punciona; TR4 a los 1 a 2 años y TR3 a los 2 a 3 años.';
-      s += ' Recuerda: si la TSH esta suprimida, primero gammagrafía, porque un nódulo caliente no se punciona. Y valora siempre las cadenas ganglionares: una adenopatía sospechosa cambia la conducta al margen de la puntuación.';
+      s += ' Recuerda: si la TSH está suprimida, primero gammagrafía, porque un nódulo caliente no se punciona. Y valora siempre las cadenas ganglionares: una adenopatía sospechosa cambia la conducta al margen de la puntuación.';
       return s;
     },
     fragment: r => r.invalido ? 'tamaño no valido' : `${r.cat} (${r.total} puntos), ${r.tamano} cm`

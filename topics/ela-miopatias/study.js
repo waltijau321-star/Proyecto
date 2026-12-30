@@ -120,7 +120,7 @@ export const flashcards = [
   { front: 'C9orf72', back: 'Causa genética más frecuente de ELA familiar; solapa con degeneración frontotemporal.' },
   { front: 'La conversación que no se pospone', back: 'Voluntades anticipadas, PRONTO, mientras el paciente aun se comunica bien.' },
   { front: 'Sello de la distrofia miotónica', back: 'La MIOTONIA: dificultad para relajar el músculo tras la contracción.' },
-  { front: 'Distrofia miotónica: donde esta la mortalidad', back: 'En el corazón y en el pulmón, no en la debilidad de extremidades.' },
+  { front: 'Distrofia miotónica: donde está la mortalidad', back: 'En el corazón y en el pulmón, no en la debilidad de extremidades.' },
   { front: 'Cribado obligado en la distrofia miotónica', back: 'Electrocardiograma ANUAL, con Holter y ecocardiograma según hallazgos.' },
   { front: 'Anticipación', back: 'La expansión CTG se alarga al transmitirse: inicio más precoz y mayor gravedad.' },
   { front: 'Alerta anestésica en la distrofia miotónica', back: 'Sensibilidad a sedantes y opioides, riesgo respiratorio y arritmias.' },

@@ -70,7 +70,7 @@ export const calculators = [
         siguiente = 'Antes de pensar en un adenoma hipofisario secretor de TSH o en resistencia a hormonas tiroideas, descartar lo frecuente: mala adherencia con varias dosis tomadas justo antes del análisis, e interferencia del ensayo (biotina, anticuerpos heterófilos, macro-TSH). Repetir en otra plataforma.';
       } else if (!tshAlta && t4Baja) {
         patron = tshBaja ? 'T4 libre baja con TSH baja' : 'T4 libre baja con TSH inapropiadamente normal';
-        detalle = 'La TSH no sube pese a que la T4 libre esta baja: el eje no responde como debería.';
+        detalle = 'La TSH no sube pese a que la T4 libre está baja: el eje no responde como debería.';
         siguiente = 'Dos posibilidades que distingue el contexto: hipotiroidismo CENTRAL (evaluar el resto de ejes hipofisarios, cortisol matutino obligado, y resonancia de hipófisis) o SÍNDROME DEL ENFERMO EUTIROIDEO si hay enfermedad aguda grave, en cuyo caso no se trata y se repite tras la recuperación. Revisar también glucocorticoides a dosis altas, dopamina y análogos de somatostatina.';
       } else if (tshBaja && t4Alta) {
         patron = 'Tirotoxicosis';

@@ -57,7 +57,7 @@ export const content = {
     ]
   },
   clasificacion: {
-    compensada_descompensada: `La guía clasifica la abstinencia por <strong>gravedad</strong>, con la CIWA-Ar como ejemplo: <strong>leve</strong> (menos de 10: ansiedad o sudoración, sin temblor), <strong>moderada</strong> (10 a 18: con temblor leve), <strong>grave</strong> (19 o más: ansiedad intensa y temblor moderado o intenso, sin confusión ni alucinaciones) y <strong>complicada</strong>: convulsiones, delirium o alucinaciones de nueva aparición. Pero la clasificación que manda en las decisiones es la del <strong>riesgo</strong>: el paciente que todavía esta leve pero tiene antecedentes de delirium o convulsiones, o una PAWSS alta, se trata como si fuera grave.`,
+    compensada_descompensada: `La guía clasifica la abstinencia por <strong>gravedad</strong>, con la CIWA-Ar como ejemplo: <strong>leve</strong> (menos de 10: ansiedad o sudoración, sin temblor), <strong>moderada</strong> (10 a 18: con temblor leve), <strong>grave</strong> (19 o más: ansiedad intensa y temblor moderado o intenso, sin confusión ni alucinaciones) y <strong>complicada</strong>: convulsiones, delirium o alucinaciones de nueva aparición. Pero la clasificación que manda en las decisiones es la del <strong>riesgo</strong>: el paciente que todavía está leve pero tiene antecedentes de delirium o convulsiones, o una PAWSS alta, se trata como si fuera grave.`,
     escalas: [
       { nombre: 'CIWA-Ar (calculadora disponible)', componentes: 'Náuseas y vómitos, temblor, sudoración, ansiedad, agitación, alteraciones táctiles, auditivas y visuales, y cefalea (0 a 7 cada una), y orientación (0 a 4).', formula: 'Suma de 0 a 67.', interpretacion: 'Leve menor de 10, moderada de 10 a 18 y grave de 19 o más. No es una herramienta diagnóstica: otras enfermedades suben la puntuación. En el paciente médico o quirúrgico, una puntuación baja se interpreta con confianza y una alta con cautela. No se usa en el delirium.' },
       { nombre: 'PAWSS (calculadora disponible)', componentes: 'Pregunta de entrada (consumo en los últimos 30 días o alcoholemia positiva) y diez puntos: intoxicación reciente, tratamiento previo, abstinencias previas, lagunas, convulsiones y delirium previos, mezcla con sedantes u otras sustancias, alcoholemia mayor de 200 e hiperactividad autonómica.', formula: 'Un punto por ítem, de 0 a 10.', interpretacion: 'Con 4 puntos o más, riesgo alto de abstinencia complicada. En su validación prospectiva identifico a quienes llegaron a una CIWA-Ar de 15 o más con una sensibilidad del 93.1% y una especificidad del 99.5%.' },
@@ -159,7 +159,7 @@ export const content = {
       criterios_uci: 'Prácticamente todo delirium por supresión.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
-      seguimiento_hospitalario: 'Cuando el paciente esta tranquilo y colaborador con somnolencia ligera, pasar de la vía intravenosa a la oral guiada por síntomas. Monitorización de constantes, oximetría y ritmo, con material de reanimación a mano.',
+      seguimiento_hospitalario: 'Cuando el paciente está tranquilo y colaborador con somnolencia ligera, pasar de la vía intravenosa a la oral guiada por síntomas. Monitorización de constantes, oximetría y ritmo, con material de reanimación a mano.',
       seguimiento_ambulatorio: 'Un delirium por abstinencia en el último año desaconseja el manejo ambulatorio de menor intensidad.',
       pronostico: 'Es la forma con mayor mortalidad de la abstinencia, y se reduce con el reconocimiento y el tratamiento adecuados.',
       algoritmo: ['Descartar otras causas de delirium', 'Ingreso en críticos con observación estrecha', 'Benzodiacepina intravenosa: objetivo somnolencia ligera', 'No temer a las dosis altas, vigilando la sedación', 'Seguir con CAM-ICU o RASS, no con CIWA-Ar', 'Resistente: fenobarbital, propofol si ventilado, dexmedetomidina', 'Más de 72 h: buscar otra causa']
@@ -186,7 +186,7 @@ export const content = {
       seguimiento_hospitalario: 'Vigilar ingresos, pérdidas y electrolitos según la clínica.',
       seguimiento_ambulatorio: 'Mantener la nutrición adecuada.',
       pronostico: 'La tiamina es barata y segura, y la encefalopatía de Wernicke no tratada puede dejar secuelas permanentes.',
-      algoritmo: ['Tiamina a todos', 'Intravenosa o intramuscular si mala nutrición o complicada', '100 mg al día de 3 a 5 días', 'Glucosa y tiamina en cualquier orden', 'Magnesio si esta bajo, arritmias o convulsiones previas', 'Fósforo si es menor de 1 mg/dL']
+      algoritmo: ['Tiamina a todos', 'Intravenosa o intramuscular si mala nutrición o complicada', '100 mg al día de 3 a 5 días', 'Glucosa y tiamina en cualquier orden', 'Magnesio si está bajo, arritmias o convulsiones previas', 'Fósforo si es menor de 1 mg/dL']
     },
     {
       nombre: 'Ámbito de tratamiento y después de la abstinencia',

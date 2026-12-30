@@ -43,7 +43,7 @@ export const content = {
     ],
     no_invasivos: [
       { metodo: 'UAS7 (calculadora disponible)', interpretacion: 'Diario de siete días en el que el paciente punt&uacute;a habones y picor de 0 a 3 cada día. Mide ACTIVIDAD, es decir, cuanta enfermedad hay ahora.', cutoff: '0 a 6 bien controlada; 28 a 42 grave' },
-      { metodo: 'Test de control de la urticaria (calculadora disponible)', interpretacion: 'Cuatro preguntas sobre las últimas cuatro semanas. Mide CONTROL, es decir, si el tratamiento esta funcionando.', cutoff: '12 o más: controlada' },
+      { metodo: 'Test de control de la urticaria (calculadora disponible)', interpretacion: 'Cuatro preguntas sobre las últimas cuatro semanas. Mide CONTROL, es decir, si el tratamiento está funcionando.', cutoff: '12 o más: controlada' },
       { metodo: 'Escalón terapéutico (calculadora disponible)', interpretacion: 'Cruza el tratamiento actual con el grado de control y devuelve el siguiente paso del algoritmo.', cutoff: 'No saltarse escalones y no pasar de cuadruplicar la dosis' },
       { metodo: 'Banderas rojas (calculadora disponible)', interpretacion: 'Comprueba los datos que indican que no se trata de una urticaria común y que obligan a estudiar otra cosa.', cutoff: 'Una sola bandera ya cambia el plan' },
       { metodo: 'Pruebas de provocación en las inducibles', interpretacion: 'Cubito de hielo para la urticaria por frío, dermografometro para el dermografismo, ejercicio o baño caliente para la colinérgica, y luz de longitud de onda conocida para la solar.', cutoff: 'Confirman el desencadenante y permiten medir el umbral' },
@@ -86,7 +86,7 @@ export const content = {
       criterios_uci: 'Solo si evoluciona a anafilaxia con compromiso de vía aérea o inestabilidad hemodinámica.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
-      seguimiento_hospitalario: 'No suele requerir ingreso. Si el paciente esta ingresado, revisar la medicación como primera sospecha.',
+      seguimiento_hospitalario: 'No suele requerir ingreso. Si el paciente está ingresado, revisar la medicación como primera sospecha.',
       seguimiento_ambulatorio: 'Reevaluar a las seis semanas: si persiste, ya es crónica y cambia el planteamiento. Explicar las banderas rojas por escrito.',
       pronostico: 'Excelente. La mayoría se resuelve sola. Una minoría pasa a crónica.',
       algoritmo: ['Confirmar que son habones fugaces de menos de 24 horas', 'Descartar anafilaxia: vía aérea, digestivo, tensión', 'Buscar desencadenante en la historia, sobre todo infección y fármacos', 'NO pedir batería de pruebas', 'Antihistamínico de segunda generación a dosis estándar', 'Reevaluar a las seis semanas']
@@ -147,7 +147,7 @@ export const content = {
       epidemiologia: 'El angioedema acompaña a los habones en una proporción importante de las urticarias crónicas. El inducido por inhibidores de la enzima convertidora puede aparecer tras años de tratamiento sin incidencias, lo que hace que se pase por alto con frecuencia.',
       factores_riesgo: ['Tratamiento con inhibidores de la enzima convertidora de angiotensina', 'Antecedente familiar de angioedema', 'Antiinflamatorios no esteroideos', 'Traumatismo o cirugía, sobre todo dental, en el hereditario', 'Estrés y cambios hormonales'],
       clinica: 'Tumefacción asimétrica de párpados, labios, lengua, manos, pies o genitales, que TENSA o duele más de lo que pica, y que tarda hasta 72 horas en resolverse. El compromiso de lengua, suelo de boca o laringe es una urgencia de vía aérea. En el hereditario son frecuentes las crisis de dolor abdominal por edema de la pared intestinal, que simulan un abdomen agudo y llevan a laparotomías innecesarias.',
-      criterios_dx: 'Clínico. La clave esta en la anamnesis: presencia o no de habones, respuesta o no a antihistamínicos, medicación actual y antecedentes familiares.',
+      criterios_dx: 'Clínico. La clave está en la anamnesis: presencia o no de habones, respuesta o no a antihistamínicos, medicación actual y antecedentes familiares.',
       laboratorio: 'Si hay angioedema SIN habones que no responde a antihistamínicos: C4 y cuantificación y función del inhibidor de C1. Un C4 bajo es la primera pista del hereditario.',
       imagen: 'Ecografía o tomografía abdominal solo si hay dolor abdominal en el que se sospecha edema de pared intestinal.',
       complementarios: 'Escala de actividad del angioedema, porque el UAS7 no lo mide. Revisión estructurada de la medicación.',
@@ -160,7 +160,7 @@ export const content = {
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Observación prolongada tras un episodio con afectación de vía aérea. Revisión de toda la medicación antes del alta.',
       seguimiento_ambulatorio: 'Plan escrito de actuación. En el hereditario, profilaxis a largo plazo y cobertura antes de procedimientos dentales o cirugía.',
-      pronostico: 'Bueno si se identifica el mecanismo. El riesgo vital esta en el episodio laríngeo y en confundir el mecanismo por bradicinina con una alergia.',
+      pronostico: 'Bueno si se identifica el mecanismo. El riesgo vital está en el episodio laríngeo y en confundir el mecanismo por bradicinina con una alergia.',
       algoritmo: ['Asegurar la vía aérea si hay afectación laríngea', '¿Hay habones? Si los hay, es vía histaminérgica', 'Revisar si toma un inhibidor de la enzima convertidora y retirarlo', 'Sin habones y sin respuesta a antihistamínico: pedir C4', 'Tratar según el mecanismo, no según el aspecto', 'Plan escrito y profilaxis si es hereditario']
     },
     {
@@ -201,7 +201,7 @@ export const content = {
       complementarios: 'Test de control en cada visita. UAS7 cuando se quiera medir actividad de forma fina.',
       dx_diferencial: 'Ante falta de respuesta a todo el algoritmo, revisar el DIAGNÓSTICO antes de seguir escalando: vasculitis urticarial, autoinflamatorio, penfigoide o mastocitosis.',
       tx_medico: 'Retirar antiinflamatorios no esteroideos, tratar comorbilidad, y explicar que el objetivo es el control completo y que el tratamiento se mantiene mientras la enfermedad este activa.',
-      tx_farmacologico: 'Escalón 1: antihistamínico de segunda generación moderno a DOSIS ESTÁNDAR. Escalón 2: subir hasta CUADRUPLICAR esa dosis, que es preferible a mezclar moléculas distintas; por encima de cuatro veces no esta probado y no se recomienda. Escalón 3: añadir omalizumab. Con dupilumab como opción, con la ventaja de que su eficacia no depende de una inmunoglobulina E basal alta, a diferencia del omalizumab. La CICLOSPORINA queda para la enfermedad grave refractaria a todo lo autorizado, fuera de ficha técnica y por sus efectos adversos. Los antihistamínicos de PRIMERA generación se desaconsejan como primera línea por sus efectos adversos, y astemizol y terfenadina no deben usarse.',
+      tx_farmacologico: 'Escalón 1: antihistamínico de segunda generación moderno a DOSIS ESTÁNDAR. Escalón 2: subir hasta CUADRUPLICAR esa dosis, que es preferible a mezclar moléculas distintas; por encima de cuatro veces no está probado y no se recomienda. Escalón 3: añadir omalizumab. Con dupilumab como opción, con la ventaja de que su eficacia no depende de una inmunoglobulina E basal alta, a diferencia del omalizumab. La CICLOSPORINA queda para la enfermedad grave refractaria a todo lo autorizado, fuera de ficha técnica y por sus efectos adversos. Los antihistamínicos de PRIMERA generación se desaconsejan como primera línea por sus efectos adversos, y astemizol y terfenadina no deben usarse.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'No aplica.',
       criterios_tips: 'No aplica.',
@@ -273,7 +273,7 @@ export const biopsia = {
   ],
   contraindicaciones: [
     'No hay contraindicación absoluta; se valora la anticoagulación y el riesgo de infección local',
-    'Evitar biopsiar una lesión que ya se esta resolviendo, porque pierde los hallazgos',
+    'Evitar biopsiar una lesión que ya se está resolviendo, porque pierde los hallazgos',
     'En la cara, elegir otro punto por el resultado estético si hay lesiones en otras zonas'
   ]
 };

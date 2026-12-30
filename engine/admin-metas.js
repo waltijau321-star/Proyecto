@@ -103,7 +103,7 @@ const pct = (a, b) => (b ? Math.round((a / b) * 100) : null);
      de una pregunta reescrita se conserva a proposito en el almacen (ver `migrate` en quiz-srs.js),
      asi que sigue contando. Una prueba compara las dos reglas sobre un banco real.
    - `conDiez`: algun tema con PREGUNTAS_PARA_FICHAS contestadas (o el banco entero, si es mas
-     chico). Es la cuenta de la regla alternativa que se esta pensando para el candado: estos
+     chico). Es la cuenta de la regla alternativa que se está pensando para el candado: estos
      residentes tendrian fichas desde hoy.
    - `califico`: alguna ficha calificada, en cualquier tema. Se busca por prefijo en el documento y
      no por la lista de bancos, para no dejar fuera un tema que ya no este en el registro.

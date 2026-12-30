@@ -152,7 +152,7 @@ export const calculators = [
       { name: 'sintomasViscerales', id: 'cc-ks-visc', type: 'checkbox', label: 'Hay síntomas respiratorios o digestivos' },
       { name: 'artReciente', id: 'cc-ks-art', type: 'checkbox', label: 'Inicio el antirretroviral hace menos de 12 semanas' },
       { name: 'avanzado', id: 'cc-ks-av', type: 'checkbox', label: 'Enfermedad extensa o en estadio avanzado' },
-      { type: 'note', text: 'El Kaposi no esta en el TNM de la AJCC. Para el asociado al sida se usa la clasificación ACTG, que es un TIS: tumor, inmunidad y enfermedad sistémica.' }
+      { type: 'note', text: 'El Kaposi no está en el TNM de la AJCC. Para el asociado al sida se usa la clasificación ACTG, que es un TIS: tumor, inmunidad y enfermedad sistémica.' }
     ],
     compute(v) {
       if (!v.contexto) return null;

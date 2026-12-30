@@ -119,7 +119,7 @@ export const calculators = [
     format: r => {
       let s = `<strong>ACT ${r.total} de 25 puntos: asma ${r.categoria}.</strong> Desglose: actividad ${r.nums[0]}, disnea ${r.nums[1]}, despertares ${r.nums[2]}, rescate ${r.nums[3]}, percepción global ${r.nums[4]}. `;
       if (r.total >= 20) s += 'Mantener el tratamiento y, tras 3 meses estable, valorar bajar de escalón reduciendo del 25 al 50% de la dosis sin retirar el corticoide inhalado. ';
-      else if (r.total >= 16) s += 'Revisar diagnóstico, técnica del inhalador, adherencia y comorbilidades antes de subir de escalón: en la mayoría de los pacientes el problema esta ahí y no en la potencia del tratamiento. ';
+      else if (r.total >= 16) s += 'Revisar diagnóstico, técnica del inhalador, adherencia y comorbilidades antes de subir de escalón: en la mayoría de los pacientes el problema está ahí y no en la potencia del tratamiento. ';
       else s += '<strong>Control muy pobre.</strong> Revisar todo lo anterior, subir de escalón, valorar un ciclo corto de corticoide oral si el deterioro es agudo y citar a las 2 a 6 semanas. Si persiste pese a dosis altas bien tomadas, derivar para valorar asma grave. ';
       if (r.nums[3] <= 2) s += '<strong>El uso frecuente del rescate</strong> es el ítem de mayor valor pronóstico de los cinco: se asocia a exacerbaciones graves y a mortalidad, y obliga a asegurar que el paciente lleva corticoide inhalado. ';
       s += `El ítem peor puntuado es el ${r.peor}, y suele ser el mejor punto de partida para la conversación con el paciente.`;

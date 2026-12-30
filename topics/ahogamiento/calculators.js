@@ -39,7 +39,7 @@ export const calculators = [
       if (r.grado <= 1) s += '<br>Asintomático salvo tos leve, con auscultación normal: puede liberarse en el lugar; en urgencias, alta tras 4 a 6 horas si no se deteriora.';
       else if (r.grado === 2) s += '<br>Estertores: evacuar a atención avanzada u observar en el hospital. Oxígeno.';
       else if (r.grado <= 4) s += '<br>Edema agudo de pulmón: oxígeno a la máxima concentración, soporte ventilatorio y unidad de críticos.';
-      else s += '<br><strong style="color:#8c3a34;">Reanimación con la vía aérea por delante:</strong> modelo A-B-C, ventilaciones con presión positiva además de compresiones, y desfibrilador si esta disponible sin retrasar la ventilación.';
+      else s += '<br><strong style="color:#8c3a34;">Reanimación con la vía aérea por delante:</strong> modelo A-B-C, ventilaciones con presión positiva además de compresiones, y desfibrilador si está disponible sin retrasar la ventilación.';
       if (r.hipoSinEdema) s += '<br><span style="opacity:.85;">La tabla solo considera la hipotensión junto al edema pulmonar; si la hay con este cuadro, trata al paciente como al menos un grado 4 y busca otra causa (hipovolemia, trauma, cardiopatía).</span>';
       s += '<br><span style="opacity:.75;">Datos de casi 42.000 rescates de socorristas en el oceano, recogidos por la guía de la Wilderness Medical Society.</span>';
       return s;
@@ -59,7 +59,7 @@ export const calculators = [
         { value: 'fria', label: 'Por debajo de 6 grados' }
       ] },
       { name: 'rcp', id: 'aho-c3', required: false, type: 'number', step: '1', label: 'Minutos de RCP continua sin signos de vida', placeholder: 'ej. 15' },
-      { name: 'seguridad', id: 'aho-c4', type: 'checkbox', label: 'La seguridad del equipo de rescate esta amenazada' },
+      { name: 'seguridad', id: 'aho-c4', type: 'checkbox', label: 'La seguridad del equipo de rescate está amenazada' },
       { name: 'nino', id: 'aho-c5', type: 'checkbox', label: 'Niño de 6 años o menos en agua helada, o se dispone de oxigenación extracorpórea' },
       { type: 'note', text: 'El tiempo de sumersión se cuenta desde la llegada de los servicios de emergencia, porque el total suele desconocerse.' }
     ],
@@ -75,7 +75,7 @@ export const calculators = [
     },
     format(r) {
       let s;
-      if (r.seguridad) s = '<strong style="color:#8c3a34;">Cesar el rescate: la seguridad del equipo esta amenazada.</strong> Es la única condición que no admite excepciones.';
+      if (r.seguridad) s = '<strong style="color:#8c3a34;">Cesar el rescate: la seguridad del equipo está amenazada.</strong> Es la única condición que no admite excepciones.';
       else if (r.motivos.length) s = `<strong>Puede ser razonable cesar el rescate y la reanimación,</strong> según los recursos: ${r.motivos.join('; ')}.`;
       else s = '<strong>No se alcanzan los umbrales de la guía para cesar:</strong> continuar.';
       if (r.faltaTemp) s += '<br><span style="opacity:.85;">Indica la temperatura del agua: el umbral es de 30 minutos por encima de 6 grados y de 90 minutos por debajo.</span>';

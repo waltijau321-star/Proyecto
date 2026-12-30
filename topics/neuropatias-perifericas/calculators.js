@@ -152,7 +152,7 @@ export const calculators = [
     fields: [
       { name: 'frente', id: 'np-hb-fr', type: 'select', label: 'La FRENTE del lado afectado', options: [
         { v: 'afectada', t: 'Está afectada: no arruga la frente' },
-        { v: 'conservada', t: 'Esta conservada: arruga la frente con normalidad' }
+        { v: 'conservada', t: 'Está conservada: arruga la frente con normalidad' }
       ] },
       { name: 'grado', id: 'np-hb-gr', type: 'select', label: 'Grado de House-Brackmann', row: 'r1', options: [
         { v: '2', t: 'II · Debilidad leve, cierre ocular completo sin esfuerzo' },
@@ -180,17 +180,17 @@ export const calculators = [
     format: r => {
       if (r.invalido) return 'Revisa el valor: las horas de evolución deben estar entre 0 y 10000.';
       if (r.central) {
-        return '<strong style="color:#8c3a34;">La frente esta CONSERVADA: esto es una parálisis facial CENTRAL, no periférica.</strong> La musculatura de la frente recibe inervación de ambos hemisferios, de modo que una lesión supranuclear la respeta y solo cae la mitad inferior de la cara. <strong>Es un ICTUS hasta que se demuestre lo contrario</strong>: se maneja como código ictus, con neuroimagen urgente y valoración de tratamiento de reperfusión según el tiempo de evolución. Ni corticoide ni antiviral: ese no es el problema. Es la comprobación de dos segundos que más cambia el destino del paciente en este tema.';
+        return '<strong style="color:#8c3a34;">La frente está CONSERVADA: esto es una parálisis facial CENTRAL, no periférica.</strong> La musculatura de la frente recibe inervación de ambos hemisferios, de modo que una lesión supranuclear la respeta y solo cae la mitad inferior de la cara. <strong>Es un ICTUS hasta que se demuestre lo contrario</strong>: se maneja como código ictus, con neuroimagen urgente y valoración de tratamiento de reperfusión según el tiempo de evolución. Ni corticoide ni antiviral: ese no es el problema. Es la comprobación de dos segundos que más cambia el destino del paciente en este tema.';
       }
       let s = `<strong style="color:#8a6a1f;">Parálisis facial PERIFÉRICA. ${r.datos.t}.</strong> ${r.datos.d} `;
       s += '<br><strong>1. Corticoide: </strong>';
-      if (r.dentro72) s += `con ${r.horas} horas de evolución se esta DENTRO de la ventana de 72 horas. Corticoide oral cuanto antes, que es la intervención con mejor respaldo y la que más mejora la probabilidad de recuperación completa.`;
-      else s += `con ${r.horas} horas ya se ha superado la ventana óptima de 72 horas, donde el beneficio esta mejor demostrado. Aun así, en la práctica se suele pautar si el paciente consulta poco después, valorando el balance individual. Lo que no cambia es el resto del manejo.`;
+      if (r.dentro72) s += `con ${r.horas} horas de evolución se está DENTRO de la ventana de 72 horas. Corticoide oral cuanto antes, que es la intervención con mejor respaldo y la que más mejora la probabilidad de recuperación completa.`;
+      else s += `con ${r.horas} horas ya se ha superado la ventana óptima de 72 horas, donde el beneficio está mejor demostrado. Aun así, en la práctica se suele pautar si el paciente consulta poco después, valorando el balance individual. Lo que no cambia es el resto del manejo.`;
       s += '<br><strong>2. Protección ocular: </strong>';
-      if (!r.cierraOjo) s += '<strong style="color:#8c3a34;">el ojo NO cierra por completo en este grado, y ahí esta la única secuela realmente grave del cuadro.</strong> Lágrimas artificiales frecuentes durante el día, pomada lubricante y OCLUSIÓN del ojo por la noche, más gafas de sol en el exterior. Sin cierre palpebral, la cornea se deseca y se úlcera. Es lo que más se olvida al alta.';
+      if (!r.cierraOjo) s += '<strong style="color:#8c3a34;">el ojo NO cierra por completo en este grado, y ahí está la única secuela realmente grave del cuadro.</strong> Lágrimas artificiales frecuentes durante el día, pomada lubricante y OCLUSIÓN del ojo por la noche, más gafas de sol en el exterior. Sin cierre palpebral, la cornea se deseca y se úlcera. Es lo que más se olvida al alta.';
       else s += 'el ojo cierra en este grado, pero conviene pautar lágrimas artificiales igualmente y advertir al paciente de que consulte si nota sequedad, dolor o enrojecimiento ocular.';
       if (r.vesiculas) {
-        s += '<br><strong style="color:#8c3a34;">3. Hay VESÍCULAS: es un síndrome de RAMSAY HUNT</strong>, por reactivación del virus varicela-zóster en el ganglio geniculado. Recupera peor que la parálisis de Bell, y aquí el ANTIVIRAL si esta claramente indicado junto con el corticoide. Explorar también la audición y el equilibrio, porque puede asociar afectación del octavo par.';
+        s += '<br><strong style="color:#8c3a34;">3. Hay VESÍCULAS: es un síndrome de RAMSAY HUNT</strong>, por reactivación del virus varicela-zóster en el ganglio geniculado. Recupera peor que la parálisis de Bell, y aquí el ANTIVIRAL si está claramente indicado junto con el corticoide. Explorar también la audición y el equilibrio, porque puede asociar afectación del octavo par.';
       } else {
         s += '<br><strong>3.</strong> Sin vesículas en el pabellon ni en el conducto. Conviene mirar el conducto con otoscopio y no solo el pabellon, porque las vesículas pueden estar solo dentro y cambian el tratamiento.';
       }
@@ -222,7 +222,7 @@ export const calculators = [
       { name: 'padP', id: 'np-or-padp', type: 'number', step: '1', label: 'Presión diastólica de pie (mmHg)', placeholder: 'ej. 66', row: 'r3' },
       { name: 'fcP', id: 'np-or-fcp', type: 'number', step: '1', label: 'Frecuencia cardiaca de pie (lpm)', placeholder: 'ej. 74', row: 'r3' },
       { name: 'farmacos', id: 'np-or-fa', type: 'checkbox', label: 'Toma antihipertensivos, diuréticos, alfabloqueantes, antidepresivos o agonistas dopaminérgicos' },
-      { type: 'note', text: 'La medición se hace tras 5 minutos en decúbito y a los 3 minutos de bipedestación ACTIVA. Lo que separa la hipotensión ortostática neurogénica de la que no lo es no es la magnitud de la caída sino la respuesta del PULSO: si el reflejo simpático esta intacto, la frecuencia cardiaca sube para compensar; si está dañado, no lo hace.' }
+      { type: 'note', text: 'La medición se hace tras 5 minutos en decúbito y a los 3 minutos de bipedestación ACTIVA. Lo que separa la hipotensión ortostática neurogénica de la que no lo es no es la magnitud de la caída sino la respuesta del PULSO: si el reflejo simpático está intacto, la frecuencia cardiaca sube para compensar; si está dañado, no lo hace.' }
     ],
     compute(v) {
       const req = ['pasD', 'padD', 'fcD', 'pasP', 'padP', 'fcP'];
@@ -255,9 +255,9 @@ export const calculators = [
       if (r.cociente != null) {
         s += `<br>Cociente entre el aumento de la frecuencia y la caída de la sistólica: <strong>${r.cociente.toFixed(2)}</strong> latidos por cada mmHg. `;
         if (r.neurogenica) {
-          s += '<strong style="color:#8c3a34;">Por debajo de 0.5: apunta a origen NEUROGÉNICO.</strong> El arco reflejo simpático no esta compensando la caída, lo que orienta a fallo autonómico: enfermedad de Parkinson y otras sinucleinopatías, atrofia multisistémica, fallo autonómico puro, neuropatía diabética o amiloidótica. Corresponde valoración neurológica y búsqueda de otros signos disautonómicos.';
+          s += '<strong style="color:#8c3a34;">Por debajo de 0.5: apunta a origen NEUROGÉNICO.</strong> El arco reflejo simpático no está compensando la caída, lo que orienta a fallo autonómico: enfermedad de Parkinson y otras sinucleinopatías, atrofia multisistémica, fallo autonómico puro, neuropatía diabética o amiloidótica. Corresponde valoración neurológica y búsqueda de otros signos disautonómicos.';
         } else {
-          s += '<strong style="color:#3f6b52;">Por encima de 0.5: el reflejo esta compensando</strong>, lo que apunta a una causa NO neurogénica: hipovolemia, hemorragia, anemia, insuficiencia suprarrenal o, muy a menudo, un fármaco. Buscar esa causa rinde mucho más que iniciar un tratamiento sintomático.';
+          s += '<strong style="color:#3f6b52;">Por encima de 0.5: el reflejo está compensando</strong>, lo que apunta a una causa NO neurogénica: hipovolemia, hemorragia, anemia, insuficiencia suprarrenal o, muy a menudo, un fármaco. Buscar esa causa rinde mucho más que iniciar un tratamiento sintomático.';
         }
       }
       if (r.farmacos) {

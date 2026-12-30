@@ -37,7 +37,7 @@ export const content = {
       { prueba: 'Hemograma y electrolitos', utilidad: 'NO de rutina. Las alteraciones descritas en perros con grandes volúmenes instilados (11 mL/kg o más) no aparecen con los 1 a 3 mL/kg que aspira el ahogado humano, y ningún estudio ha mostrado alteraciones que guien el tratamiento.' },
       { prueba: 'Glucemia y tóxicos', utilidad: 'Si la conciencia no se recupera con la reanimación o no se sabe por que se sumergio el paciente: la hipoglucemia o una intoxicación pueden ser la causa del ahogamiento.' },
       { prueba: 'Cultivos de esputo o aspirado y antígenos urinarios', utilidad: 'Solo si tras la reanimación inicial aparece una neumonía, para guiar el antibiótico. Los gérmenes del agua son a menudo atípicos u hongos resistentes a los tratamientos empíricos habituales.' },
-      { prueba: 'Temperatura central', utilidad: 'La hipotermia es frecuente porque casi siempre el agua esta por debajo de unos 33 grados, y revertirla es prioritario.' },
+      { prueba: 'Temperatura central', utilidad: 'La hipotermia es frecuente porque casi siempre el agua está por debajo de unos 33 grados, y revertirla es prioritario.' },
       { prueba: 'Electrocardiograma', utilidad: 'Tras la reanimación, por la lesión miocárdica hipóxica, y para buscar causas como el QT largo, que se asocia a más ahogamientos.' }
     ],
     no_invasivos: [
@@ -102,7 +102,7 @@ export const content = {
       criterios_dx: 'No aplica.',
       laboratorio: 'No aplica.',
       imagen: 'No aplica.',
-      complementarios: 'Desfibrilador externo automático: debe usarse si esta disponible, y su uso en un entorno mojado no esta contraindicado si los parches están bien pegados y nadie toca al paciente.',
+      complementarios: 'Desfibrilador externo automático: debe usarse si está disponible, y su uso en un entorno mojado no está contraindicado si los parches están bien pegados y nadie toca al paciente.',
       dx_diferencial: 'Causa previa del ahogamiento: síndrome coronario, arritmia por QT largo, convulsión, hipoglucemia o intoxicación.',
       tx_medico: 'Modelo A-B-C tradicional: abrir la vía aérea y dar ventilaciones con presión positiva además de las compresiones. Los cambios hacia la RCP solo con compresiones NO se aplican al ahogado. Con vía aérea avanzada, una ventilación cada 6 a 8 segundos con compresiones continuas. Tratar la hipotermia de forma activa.',
       tx_farmacologico: 'Oxígeno a la concentración más alta disponible. Cualquier oxígeno, incluso boca a boca o bolsa con aire ambiente, es mejor que ninguno.',
@@ -221,7 +221,7 @@ export const content = {
       'Ventilación invasiva según protocolos de SDRA: 6 a 8 mL/kg, meseta menor de 30, PaO2 de 55 a 80.',
       'Sin corticoides ni antibiótico empírico; cultivos si aparece neumonía.',
       'Tratar la hipotermia de forma activa.',
-      'Buscar la causa del ahogamiento si no esta clara: hipoglucemia, tóxicos, arritmia o convulsión.',
+      'Buscar la causa del ahogamiento si no está clara: hipoglucemia, tóxicos, arritmia o convulsión.',
       'Observación de 4 a 6 horas antes del alta en el paciente leve.'
     ],
     criterios_uci_general: 'Edema pulmonar, hipotensión, necesidad de ventilación, parada cardiorrespiratoria recuperada o deterioro neurológico.',
@@ -356,7 +356,7 @@ export const figuras = {
         <table>
           <thead><tr><th>Recomendación</th><th>Grado</th></tr></thead>
           <tbody>
-            <tr><td class="figure-org">Usar el desfibrilador si esta disponible; no esta contraindicado en un entorno mojado</td><td>1A</td></tr>
+            <tr><td class="figure-org">Usar el desfibrilador si está disponible; no está contraindicado en un entorno mojado</td><td>1A</td></tr>
             <tr><td class="figure-org">Sin antibiótico empírico; tratar la neumonía guiándose por cultivos</td><td>1A</td></tr>
             <tr><td class="figure-org"><span class="figure-tag fail">No</span> maniobra de Heimlich</td><td>1B</td></tr>
             <tr><td class="figure-org">Vía aérea y oxígeno como prioridad; modelo A-B-C</td><td>1C</td></tr>

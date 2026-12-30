@@ -158,15 +158,15 @@ export const calculators = [
     format: r => {
       if (r.invalido) return 'Revisa los índices urinarios: sodio en orina de 0 a 300, creatinina en orina de 1 a 1000, sodio plasmático de 81 a 200 y creatinina plasmática de 0.01 a 30.';
       let s = `<strong>La orientación apunta a una causa ${r.nombre}.</strong> `;
-      if (r.top === 'prerrenal') s += 'El riñón esta sano pero mal perfundido. Toca corregir la causa, restaurar la perfusión sin sobrecargar y retirar los fármacos que anulan la autorregulación. Es REVERSIBLE si se actúa pronto.';
+      if (r.top === 'prerrenal') s += 'El riñón está sano pero mal perfundido. Toca corregir la causa, restaurar la perfusión sin sobrecargar y retirar los fármacos que anulan la autorregulación. Es REVERSIBLE si se actúa pronto.';
       else if (r.top === 'renal') s += 'Hay daño del parénquima. Toca retirar nefrotóxicos, ajustar dosis, dar soporte y tiempo, porque el epitelio tubular se regenera. Dar más volumen ya no lo resuelve.';
       else s += 'Hay obstrucción, que es lo que más rápido se resuelve de todo el tema. Sondaje si hay globo, y desobstrucción urgente (catéter o nefrostomía) según el nivel.';
 
       if (r.eco === 'globo') s += '<br><strong style="color:#6b4a8c;">Hay GLOBO VESICAL: sondar es diagnóstico y terapéutico a la vez, y se hace ahora.</strong> Después hay que vigilar la POLIURIA POSOBSTRUCTIVA, que puede ser masiva y producir deshidratación y alteraciones electrolíticas si no se repone.';
       else if (r.eco === 'dilatacion') s += '<br><strong style="color:#6b4a8c;">Dilatación del sistema colector: desobstruir es la prioridad,</strong> y cuanto antes mejor, porque la recuperación empeora con la duración. Vigilar después la poliuria posobstructiva.';
       if (r.sedimento === 'glomerular') s += '<br><strong style="color:#8c3a34;">Sedimento GLOMERULAR: esto cambia todo el estudio.</strong> Hay que pedir inmunología sin demora (anticuerpos antinucleares, ANCA, anti-membrana basal, complemento y proteinograma) y plantear biopsia, porque hay glomerulonefritis rápidamente progresivas que se tratan y en las que cada día cuesta nefronas.';
-      if (r.sedimento === 'leucocitos') s += '<br><span style="color:#8a6a1f;">Sedimento con leucocitos:</span> valorar NEFRITIS INTERSTICIAL por fármacos, cuya triada de fiebre, exantema y eosinofilia esta completa en una minoría. El tratamiento empieza por retirar el sospechoso.';
-      if (r.cronico) s += '<br><strong style="color:#8a6a1f;">Riñones pequeños e hiperecogénicos:</strong> eso sugiere enfermedad renal CRÓNICA de base y obliga a replantear si lo que se esta viendo es agudo, crónico o agudo sobre crónico. Cambia el pronóstico y el plan.';
+      if (r.sedimento === 'leucocitos') s += '<br><span style="color:#8a6a1f;">Sedimento con leucocitos:</span> valorar NEFRITIS INTERSTICIAL por fármacos, cuya triada de fiebre, exantema y eosinofilia está completa en una minoría. El tratamiento empieza por retirar el sospechoso.';
+      if (r.cronico) s += '<br><strong style="color:#8a6a1f;">Riñones pequeños e hiperecogénicos:</strong> eso sugiere enfermedad renal CRÓNICA de base y obliga a replantear si lo que se está viendo es agudo, crónico o agudo sobre crónico. Cambia el pronóstico y el plan.';
       if (r.sinEco) s += '<br><strong style="color:#8c3a34;">No se ha hecho la ecografía.</strong> Es la primera prueba del tema: descarta la obstrucción, que es la causa más rápidamente reversible y la que más se pasa por alto. Y hay que medir la vejiga.';
       if (r.sinSedimento) s += '<br><span style="opacity:.75;">No se ha mirado el sedimento, que es la prueba más rentable y la más olvidada de todo el tema.</span>';
 
@@ -230,7 +230,7 @@ export const calculators = [
       let s;
       if (r.indicado) {
         s = `<strong style="color:#8c3a34;">Hay ${r.n} indicación${r.n > 1 ? 'es' : ''} establecida${r.n > 1 ? 's' : ''} de depuración extrarrenal:</strong> ${r.presentes.join(', ')}. Esto no se discute y no depende del estadio.`;
-        if (r.inestable) s += '<br><span style="color:#3d5a73;">El paciente esta inestable:</span> se prefieren las técnicas CONTINUAS por su mejor tolerancia hemodinámica, aunque conviene saber que no han demostrado ventaja en supervivencia frente a la intermitente.';
+        if (r.inestable) s += '<br><span style="color:#3d5a73;">El paciente está inestable:</span> se prefieren las técnicas CONTINUAS por su mejor tolerancia hemodinámica, aunque conviene saber que no han demostrado ventaja en supervivencia frente a la intermitente.';
         else s += '<br><span style="opacity:.8;">Con estabilidad hemodinámica, la técnica intermitente es una opción perfectamente valida y más eficiente.</span>';
         if (r.potasio) s += '<br><strong style="color:#8c3a34;">Mientras se prepara la técnica, tratar la hiperpotasemia:</strong> calcio si hay alteraciones en el electrocardiograma, insulina con glucosa y agonistas beta para redistribuir, y un quelante para ELIMINAR. Conviene recordar que el calcio y la insulina no sacan potasio del cuerpo.';
       } else {

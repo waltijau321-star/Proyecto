@@ -71,7 +71,7 @@ export const calculators = [
           else if (uacr < 30) falla.push('albuminuria de ' + uacr + ' mg/g, por debajo de 30');
           if (k === null) falla.push('falta el potasio');
           else if (kOk === false) falla.push('potasio de ' + k + ', fuera del rango normal');
-          if (!v.rasiMax) falla.push('todavía no esta con bloqueo a dosis máxima tolerada');
+          if (!v.rasiMax) falla.push('todavía no está con bloqueo a dosis máxima tolerada');
           no.push({ n: 'Antagonista no esteroideo', d: 'No cumple por: ' + falla.join('; ') + '.' });
         }
       }
@@ -161,8 +161,8 @@ export const calculators = [
         s += '<br><span style="opacity:.95;">Sobre esta cifra si puede aplicarse el objetivo de sistólica por debajo de 120 mmHg cuando se tolere (recomendación 2B).</span>';
         if (r.sys !== null) {
           s += r.sys < 120
-            ? `<br><br><strong style="color:${C_VERDE};">Con ${r.sys} mmHg esta en objetivo.</strong>`
-            : `<br><br><strong style="color:${C_AMBAR};">Con ${r.sys} mmHg esta por encima del objetivo de 120.</strong> Valora intensificar, salvo que haya esperanza de vida muy limitada o hipotensión postural sintomática, situaciones en que es razonable un tratamiento menos intensivo.`;
+            ? `<br><br><strong style="color:${C_VERDE};">Con ${r.sys} mmHg está en objetivo.</strong>`
+            : `<br><br><strong style="color:${C_AMBAR};">Con ${r.sys} mmHg está por encima del objetivo de 120.</strong> Valora intensificar, salvo que haya esperanza de vida muy limitada o hipotensión postural sintomática, situaciones en que es razonable un tratamiento menos intensivo.`;
         }
       } else {
         s = `<strong style="color:${C_ROJO};font-size:14.5px;">Medida NO estandarizada (${r.cumple} de ${r.total}).</strong>`;
@@ -185,7 +185,7 @@ export const calculators = [
       { name: 'crActual', id: 'ndh-ra-ca', type: 'number', step: '0.01', label: 'Creatinina AHORA (mg/dl)', placeholder: 'ej. 1.45' },
       { name: 'semanas', id: 'ndh-ra-se', type: 'number', step: '0.5', label: 'Semanas transcurridas desde el inicio o la subida', placeholder: 'ej. 3' },
       { name: 'potasio', id: 'ndh-ra-k', type: 'number', step: '0.1', required: false, label: 'Potasio sérico (mmol/l), si se conoce', placeholder: 'ej. 5.4' },
-      { name: 'dosisMax', id: 'ndh-ra-dm', type: 'checkbox', label: 'Ya esta en la dosis máxima aprobada tolerada' },
+      { name: 'dosisMax', id: 'ndh-ra-dm', type: 'checkbox', label: 'Ya está en la dosis máxima aprobada tolerada' },
       { name: 'combinado', id: 'ndh-ra-co', type: 'checkbox', label: 'Lleva a la vez IECA y ARA II, o un inhibidor directo de la renina', row: true },
       { type: 'note', text: 'La regla es del 30% en 4 semanas. Un ascenso menor es el efecto hemodinámico esperable del fármaco.' }
     ],

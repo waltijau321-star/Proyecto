@@ -226,7 +226,7 @@ export const calculators = [
     format: r => {
       let s = '';
       if (r.completo) {
-        s += '<strong style="color:#3f6b52;">El estudio mínimo esta completo.</strong> Hemograma y bioquímica con calcio, función tiroidea, vitamina B12 y neuroimagen estructural son lo que se pide a todos los pacientes. ';
+        s += '<strong style="color:#3f6b52;">El estudio mínimo está completo.</strong> Hemograma y bioquímica con calcio, función tiroidea, vitamina B12 y neuroimagen estructural son lo que se pide a todos los pacientes. ';
       } else {
         s += `<strong style="color:#8c3a34;">Falta parte del estudio que se pide a TODOS</strong>: ${r.faltan.join('; ')}. La vitamina B12 merece una nota aparte: su déficit puede producir deterioro cognitivo SIN anemia y SIN macrocitosis, de modo que un hemograma normal no lo descarta, y si el valor queda en zona baja-normal hay que pedir ácido metilmalónico. `;
       }

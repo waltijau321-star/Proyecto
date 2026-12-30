@@ -93,7 +93,7 @@ export const calculators = [
         else s += 'Falta el recuento de eosinófilos, que es el dato que decide si se añade corticoide inhalado desde el inicio (300 o más por microlitro). ';
         s += 'El grupo E ignora los síntomas a propósito: haber exacerbado pesa más que la disnea.';
       } else if (r.grupo === 'B') {
-        s += '<strong>Tratamiento inicial: LABA + LAMA.</strong> La doble broncodilatación es superior a cualquier monoterapia en síntomas y función pulmonar. El corticoide inhalado <strong>no esta indicado de entrada</strong> en el grupo B.';
+        s += '<strong>Tratamiento inicial: LABA + LAMA.</strong> La doble broncodilatación es superior a cualquier monoterapia en síntomas y función pulmonar. El corticoide inhalado <strong>no está indicado de entrada</strong> en el grupo B.';
       } else {
         s += '<strong>Tratamiento inicial: un LAMA</strong> (GOLD 2027), por su efecto sobre la disnea en la obstrucción GOLD 1 y 2. Si el LAMA no está disponible o no es asequible, un broncodilatador de acción corta. Se mantiene si se documenta beneficio.';
       }
@@ -141,7 +141,7 @@ export const calculators = [
       let s = `<strong>BODE ${r.total} de 10 puntos (cuartil ${r.cuartil}).</strong> Supervivencia aproximada a 4 años del <strong>${r.superv}%</strong> en la cohorte original. Desglose: índice de masa corporal ${r.imc.toFixed(1)} (${r.pImc} punto${r.pImc === 1 ? '' : 's'}), FEV1 del ${r.fev1}% (${r.pFev1}), disnea (${r.pDisnea}), marcha de ${r.marcha} metros (${r.pMarcha}). `;
       if (r.total >= 7) s += '<strong>Cuartil de máximo riesgo.</strong> Es uno de los criterios para remitir a valoración de trasplante pulmonar, junto con FEV1 o DLCO por debajo del 20%, hipercapnia o hipertensión pulmonar progresivas. Conviene además plantear la conversación sobre objetivos de cuidado y techo terapéutico antes de la próxima crisis.';
       else if (r.total >= 5) s += 'Riesgo elevado. Priorizar rehabilitación respiratoria, revisar la indicación de oxigenoterapia con gasometría en situación estable y optimizar el tratamiento de fondo y las comorbilidades.';
-      else s += 'Riesgo bajo o intermedio. El margen de mejora esta sobre todo en el abandono del tabaco, la rehabilitación y el estado nutricional: el peso y la distancia recorrida son los dos componentes modificables del índice.';
+      else s += 'Riesgo bajo o intermedio. El margen de mejora está sobre todo en el abandono del tabaco, la rehabilitación y el estado nutricional: el peso y la distancia recorrida son los dos componentes modificables del índice.';
       if (r.pImc === 1) s += ' <strong>El índice de masa corporal puntúa</strong>: la pérdida de masa magra empeora el pronóstico de forma independiente del FEV1 y justifica valoración nutricional y entrenamiento de fuerza.';
       if (r.pMarcha >= 2) s += ' La distancia recorrida es el componente que más mejora con la rehabilitación respiratoria.';
       return s;

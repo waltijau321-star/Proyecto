@@ -89,7 +89,7 @@ export const calculators = [
       let s = `<strong>POEM ${r.total} / 28: enfermedad ${r.banda}.</strong>`;
       if (r.peores.length) s += `<br><span style="opacity:.85;">Lo que más días le afecta: ${r.peores.join(', ')}.</span>`;
       if (r.sueno >= 3) {
-        s += '<br><strong style="color:#8c3a34;">El sueño esta alterado casi a diario.</strong> Es el dato que más pesa en la calidad de vida y el que más rápido mejora con los sistémicos modernos: merece la pena preguntarlo siempre y usarlo al decidir si se escala.';
+        s += '<br><strong style="color:#8c3a34;">El sueño está alterado casi a diario.</strong> Es el dato que más pesa en la calidad de vida y el que más rápido mejora con los sistémicos modernos: merece la pena preguntarlo siempre y usarlo al decidir si se escala.';
       }
       if (r.total >= 17) {
         s += '<br><span style="color:#8c3a34;">Enfermedad grave o muy grave:</span> si no se controla con tratamiento tópico bien aplicado, es candidato a fototerapia o a tratamiento sistémico.';
@@ -187,7 +187,7 @@ export const calculators = [
       ] },
       { name: 'relevancia', id: 'ec-e3', type: 'select', label: 'Relevancia clínica', options: [
         { value: '', label: 'Elegir...' },
-        { value: 'si', label: 'Esta expuesto y la exposición encaja con su eccema' },
+        { value: 'si', label: 'Está expuesto y la exposición encaja con su eccema' },
         { value: 'pasada', label: 'Estuvo expuesto en el pasado, no ahora' },
         { value: 'no', label: 'No consta exposición a esa sustancia' },
         { value: 'sinbuscar', label: 'Todavía no se ha investigado' }
@@ -228,7 +228,7 @@ export const calculators = [
         } else if (r.relevancia === 'no') {
           s += '<br><strong style="color:#8c3a34;">Positividad SIN relevancia clínica.</strong> Es el error más frecuente al interpretar estas pruebas: dar el caso por resuelto con una sustancia que el paciente no toca nunca. No cierra nada.';
         } else {
-          s += '<br><strong style="color:#8a6a1f;">Falta el paso decisivo: juzgar la RELEVANCIA.</strong> Una positividad solo importa si el paciente esta expuesto a esa sustancia y la exposición encaja con la localización de su eccema.';
+          s += '<br><strong style="color:#8a6a1f;">Falta el paso decisivo: juzgar la RELEVANCIA.</strong> Una positividad solo importa si el paciente está expuesto a esa sustancia y la exposición encaja con la localización de su eccema.';
         }
       }
       if (r.util) s += '<br><span style="opacity:.75;">Revisar a las semanas si la evitación ha funcionado. Si no mejora, reconsiderar la relevancia y buscar exposiciones no sospechadas.</span>';

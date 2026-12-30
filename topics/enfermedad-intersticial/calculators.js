@@ -35,7 +35,7 @@ export const calculators = [
       { name: 'ratio', id: 'ei-pr-ratio', type: 'number', step: '0.01', label: 'Cociente FEV1/FVC posbroncodilatador', placeholder: 'ej. 0.85', row: 'r1' },
       { name: 'dlco', id: 'ei-pr-dlco', type: 'number', step: '1', label: 'DLCO corregida por hemoglobina (% del predicho)', placeholder: 'ej. 45', row: 'r2' },
       { name: 'kco', id: 'ei-pr-kco', type: 'number', step: '1', required: false, label: 'KCO o DLCO por volumen alveolar (% del predicho, opcional)', placeholder: 'ej. 110', row: 'r2' },
-      { type: 'note', text: 'La DLCO debe estar CORREGIDA POR HEMOGLOBINA antes de interpretarla: la anemia la baja sin que exista ninguna enfermedad pulmonar, y no corregirla ha generado muchos estudios innecesarios. La KCO es la DLCO dividida por el volumen alveolar y afina la separación: en la restricción extrapulmonar el pulmón esta sano pero poco distendido, de modo que transfiere MÁS por unidad de volumen.' },
+      { type: 'note', text: 'La DLCO debe estar CORREGIDA POR HEMOGLOBINA antes de interpretarla: la anemia la baja sin que exista ninguna enfermedad pulmonar, y no corregirla ha generado muchos estudios innecesarios. La KCO es la DLCO dividida por el volumen alveolar y afina la separación: en la restricción extrapulmonar el pulmón está sano pero poco distendido, de modo que transfiere MÁS por unidad de volumen.' },
       { name: 'fvcSentado', id: 'ei-pr-fvcs', type: 'number', step: '1', required: false, label: 'FVC en sedestación (mL o % del predicho, opcional)', placeholder: 'ej. 2400', row: 'r3' },
       { name: 'fvcSupino', id: 'ei-pr-fvcd', type: 'number', step: '1', required: false, label: 'FVC en DECÚBITO supino (misma unidad, opcional)', placeholder: 'ej. 1750', row: 'r3' },
       { type: 'note', text: 'La FVC medida sentado y tumbado es la prueba de cabecera de la debilidad diafragmática y casi nadie la pide. Una caída mayor del 20% al pasar a decúbito indica disfunción diafragmática significativa y anticipa la hipoventilación nocturna antes de que la gasometría diurna se altere.' }
@@ -69,7 +69,7 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: porcentajes del predicho plausibles, cociente FEV1/FVC como decimal y FVC positiva en las dos posiciones.';
       let s = `<strong>Patrón ${r.patron}.</strong> Capacidad pulmonar total del ${r.tlc}% del predicho, DLCO del ${r.dlco}%${r.kco !== null ? `, KCO del ${r.kco}%` : ''}. `;
       if (!r.restriccion && !r.obstruccion) {
-        s += 'Sin restricción (la capacidad pulmonar total es del 80% o más) ni obstrucción. Si la DLCO esta baja de forma aislada, pensar en enfermedad vascular pulmonar, anemia no corregida, enfisema incipiente o EPID muy precoz.';
+        s += 'Sin restricción (la capacidad pulmonar total es del 80% o más) ni obstrucción. Si la DLCO está baja de forma aislada, pensar en enfermedad vascular pulmonar, anemia no corregida, enfisema incipiente o EPID muy precoz.';
         return s;
       }
       if (r.obstruccion && !r.restriccion) {
@@ -78,10 +78,10 @@ export const calculators = [
       }
       s += `<strong>Restricción ${r.tipo}.</strong> `;
       if (r.dlcoBaja) {
-        s += 'Una DLCO baja con volúmenes bajos indica que el problema esta en el PARÉNQUIMA: enfermedad intersticial difusa, sarcoidosis, neumoconiosis o EPID por fármacos. Toca tomografía de alta resolución en inspiración, espiración y prono, interrogatorio exhaustivo de exposiciones, panel de autoinmunidad y revisión de la medicación, antes de llevar el caso al comité multidisciplinar.';
+        s += 'Una DLCO baja con volúmenes bajos indica que el problema está en el PARÉNQUIMA: enfermedad intersticial difusa, sarcoidosis, neumoconiosis o EPID por fármacos. Toca tomografía de alta resolución en inspiración, espiración y prono, interrogatorio exhaustivo de exposiciones, panel de autoinmunidad y revisión de la medicación, antes de llevar el caso al comité multidisciplinar.';
       } else {
-        s += 'Una DLCO conservada con volúmenes bajos indica que el pulmón esta SANO y que el problema esta en la bomba o en la caja: obesidad, derrame, cifoescoliosis, espondilitis, parálisis diafragmática o enfermedad neuromuscular. ';
-        if (r.kco !== null && r.kco >= 100) s += 'La KCO por encima del 100% lo confirma: el pulmón transfiere más por unidad de volumen porque esta poco distendido. ';
+        s += 'Una DLCO conservada con volúmenes bajos indica que el pulmón está SANO y que el problema está en la bomba o en la caja: obesidad, derrame, cifoescoliosis, espondilitis, parálisis diafragmática o enfermedad neuromuscular. ';
+        if (r.kco !== null && r.kco >= 100) s += 'La KCO por encima del 100% lo confirma: el pulmón transfiere más por unidad de volumen porque está poco distendido. ';
         s += 'Toca exploración neurológica, presiones respiratorias máximas, FVC en decúbito y pulsioximetría nocturna.';
       }
       if (r.obstruccion) s += ' <strong>Hay además obstrucción</strong>: valorar la combinación de enfisema y fibrosis, que da volúmenes engañosamente conservados con DLCO desproporcionadamente baja, o una EPID sobre un obstructivo previo.';
@@ -244,7 +244,7 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: edad de 1 a 120 años y porcentajes del predicho entre 1 y 200.';
       let s = `<strong>GAP ${r.total} de 8 puntos: estadio ${r.estadio}.</strong> Mortalidad estimada al año ${r.mort1} y a los 3 años ${r.mort3}. Desglose: sexo ${r.pSexo}, edad ${r.pEdad}, FVC ${r.pFvc}, DLCO ${r.pDlco}. `;
       if (r.sinDlco) s += '<strong>La DLCO no se ha introducido</strong> y se ha puntuado como no realizable, que son 3 puntos: si el paciente si puede hacerla, conviene medirla, porque puede bajar el estadio de forma sustancial. ';
-      if (r.estadio === 'III') s += 'Estadio de máximo riesgo: asegurar que el paciente ya esta remitido a trasplante, valorar la inclusión en lista y plantear cuidados paliativos en paralelo, no como alternativa. Conviene hablar de objetivos de cuidado antes de la primera exacerbación aguda, porque en ese momento la ventilación invasiva rara vez cambia el desenlace.';
+      if (r.estadio === 'III') s += 'Estadio de máximo riesgo: asegurar que el paciente ya está remitido a trasplante, valorar la inclusión en lista y plantear cuidados paliativos en paralelo, no como alternativa. Conviene hablar de objetivos de cuidado antes de la primera exacerbación aguda, porque en ese momento la ventilación invasiva rara vez cambia el desenlace.';
       else if (r.estadio === 'II') s += 'Riesgo intermedio: antifibrótico, rehabilitación respiratoria, oxígeno si procede y seguimiento funcional cada 3 a 6 meses. Si no se ha hecho, remitir a trasplante ahora.';
       else s += 'Riesgo bajo en el momento actual. El índice es una foto, no una predicción individual: lo que más informa del pronóstico es la VELOCIDAD de caída de la FVC en los siguientes 6 a 12 meses, de modo que la derivación a trasplante se hace igualmente en el diagnóstico y no se aplaza por un estadio favorable.';
       return s;

@@ -33,7 +33,7 @@ function figBlock(label, titulo, html) {
 const noduloHtml = `
 <div style="max-width:660px;margin:0 auto;font-size:9.5px;color:var(--ink);">
   <div style="text-align:center;border:1px solid #8c5a2e;border-radius:8px;padding:5px 9px;background:#8c5a2e12;margin-bottom:6px;">
-    <strong style="color:#8c5a2e;">Un nódulo es una opacidad de 30 mm o menos rodeada de pulmón.</strong> <span style="color:var(--ink-dim);">Por encima de 30 mm se llama masa y se maneja como un cáncer hasta que se demuestre lo contrario, sin periodos de observación. Y antes de aplicar cualquier tabla hay que <strong>comparar con estudios previos</strong>: un nódulo estable durante 2 años (sólido) o 5 (subsolido) ya esta resuelto.</span>
+    <strong style="color:#8c5a2e;">Un nódulo es una opacidad de 30 mm o menos rodeada de pulmón.</strong> <span style="color:var(--ink-dim);">Por encima de 30 mm se llama masa y se maneja como un cáncer hasta que se demuestre lo contrario, sin periodos de observación. Y antes de aplicar cualquier tabla hay que <strong>comparar con estudios previos</strong>: un nódulo estable durante 2 años (sólido) o 5 (subsolido) ya está resuelto.</span>
   </div>
 
   <div style="border:1px solid var(--line);border-radius:7px;padding:6px 9px;margin-bottom:6px;color:var(--ink-dim);">
@@ -70,7 +70,7 @@ const riesgoHtml = `
       <div style="font-weight:700;color:#8c3a34;text-align:center;margin-bottom:4px;">SUBEN la probabilidad de malignidad</div>
       <div style="color:var(--ink-dim);line-height:1.6;">
         <strong style="color:var(--ink);">Del paciente</strong>: edad avanzada, tabaquismo actual o pasado con carga alta, antecedente de otro cáncer, exposición a asbesto, EPOC y ENFISEMA, fibrosis pulmonar, historia familiar de cáncer de pulmón.<br>
-        <strong style="color:var(--ink);">Del nódulo</strong>: tamaño mayor, bordes <strong>espiculados</strong> o con corona radiada, localización en <strong>lóbulo superior</strong>, componente subsolido con núcleo sólido, pared gruesa e irregular si esta cavitado, y sobre todo <strong>CRECIMIENTO</strong> respecto a estudios previos.
+        <strong style="color:var(--ink);">Del nódulo</strong>: tamaño mayor, bordes <strong>espiculados</strong> o con corona radiada, localización en <strong>lóbulo superior</strong>, componente subsolido con núcleo sólido, pared gruesa e irregular si está cavitado, y sobre todo <strong>CRECIMIENTO</strong> respecto a estudios previos.
       </div>
     </div>
     <div style="border:1.5px solid #3f6b52;border-radius:8px;padding:6px 8px;background:#3f6b5208;">
@@ -360,7 +360,7 @@ export const content = {
       color: '#3d5a73',
       definicion: 'Dos decisiones que no son diagnosticas sino de selección: a quien se le ofrece tomografía de baja dosis anual para detectar el cáncer antes de que de síntomas, y quien puede tolerar la resección pulmonar que podría curarlo.',
       fisiopatologia: 'El cribado funciona porque adelanta el diagnóstico a un estadio en el que la cirugía es curativa, y su beneficio depende de que la población cribada tenga una prevalencia suficiente. La valoración funcional se basa en que el pulmón resecado deja de participar en el intercambio: se puede estimar la función que quedara después a partir de los segmentos que se van a quitar, y ese valor predicho es lo que predice las complicaciones.',
-      epidemiologia: 'El cribado esta muy infrautilizado en relación con su beneficio demostrado. Y una proporción importante de los pacientes con cáncer de pulmón potencialmente resecable tiene EPOC, precisamente porque comparten el tabaco como causa, lo que convierte la valoración funcional en una parte rutinaria del proceso.',
+      epidemiologia: 'El cribado está muy infrautilizado en relación con su beneficio demostrado. Y una proporción importante de los pacientes con cáncer de pulmón potencialmente resecable tiene EPOC, precisamente porque comparten el tabaco como causa, lo que convierte la valoración funcional en una parte rutinaria del proceso.',
       factores_riesgo: ['Edad de 50 a 80 años con 20 paquetes-año o más para el cribado', 'Tabaquismo activo o abandono hace menos de 15 años', 'EPOC con obstrucción moderada o grave para el riesgo quirúrgico', 'DLCO baja, que predice complicaciones incluso con FEV1 conservado', 'Necesidad de neumonectomía frente a lobectomía', 'Edad avanzada y comorbilidad cardiovascular', 'Mal estado funcional', 'Desnutrición y pérdida de peso', 'Tabaquismo activo en el momento de la cirugía', 'Hipertensión pulmonar asociada'],
       clinica: 'Asintomático en el cribado, por definición. En la valoración preoperatoria, lo que importa es la capacidad funcional real: la disnea de esfuerzo, la distancia que camina el paciente y su capacidad para subir escaleras informan tanto como algunas pruebas.',
       criterios_dx: 'Criterios de cribado: de 50 a 80 años, 20 paquetes-año o más, fumador actual o que lo dejo hace menos de 15 años, sin condiciones que impidan un tratamiento curativo. Valoración funcional: FEV1 y DLCO predichos posoperatorios. Ver la Figura 3 de Definición.',

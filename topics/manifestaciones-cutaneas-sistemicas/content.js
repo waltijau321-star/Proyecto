@@ -153,7 +153,7 @@ export const content = {
       dx_diferencial: 'Con el advenimiento de los inmunobiológicos aparecen además alteraciones PARADÓJICAS tras el uso de terapia anti-TNF, como la psoriasis, que no son de la enfermedad sino del tratamiento.',
       tx_medico: 'El de la enfermedad intestinal. Que hasta el 90% de los eritemas nodosos siga la actividad intestinal es la razón práctica: controlar el intestino suele arreglar la piel.',
       seguimiento_ambulatorio: 'A DONDE LLEVA: el eritema nodoso, el pioderma gangrenoso y el Sweet, al módulo 78 de Eritemas reactivos, paniculitis y dermatosis neutrofílicas, que los desarrolla enteros. Los signos carenciales, a Soporte nutricional del crítico y a Anemia megaloblástica si hay déficit de B12. Y la dermatitis herpetiforme, a Ampollosas autoinmunes y a la celiaquía.',
-      algoritmo: ['Ante eritema nodoso, preguntar por síntomas digestivos', 'Ante úlceras orales de repetición, pensar en enfermedad inflamatoria intestinal', 'Buscar los signos carenciales: frinodermia, queilitis angular, escorbuto, acrodermatitis', 'Ante púrpura palpable en un paciente con colitis, pensar en vasculitis asociada', 'Si esta con anti-TNF, considerar la psoriasis paradójica', 'Derivar al módulo 78 para el manejo de las dermatosis neutrofílicas']
+      algoritmo: ['Ante eritema nodoso, preguntar por síntomas digestivos', 'Ante úlceras orales de repetición, pensar en enfermedad inflamatoria intestinal', 'Buscar los signos carenciales: frinodermia, queilitis angular, escorbuto, acrodermatitis', 'Ante púrpura palpable en un paciente con colitis, pensar en vasculitis asociada', 'Si está con anti-TNF, considerar la psoriasis paradójica', 'Derivar al módulo 78 para el manejo de las dermatosis neutrofílicas']
     },
     {
       nombre: 'Signos endocrinos: tiroides, suprarrenal e hipófisis',
@@ -170,7 +170,7 @@ export const content = {
     {
       nombre: 'Xantomas y depósitos: lo que delatan',
       color: '#8a7a3a',
-      definicion: 'Depósitos cutáneos visibles de lípidos o de otras sustancias, cuyo valor esta en que cada tipo apunta a una alteración metabólica distinta.',
+      definicion: 'Depósitos cutáneos visibles de lípidos o de otras sustancias, cuyo valor está en que cada tipo apunta a una alteración metabólica distinta.',
       clinica: 'XANTOMA ESTRIADO PALMAR: lesiones planas, de amarillentas a anaranjadas, en los pliegues palmares. Solo aparece en pacientes con cifras altas de colesterol Y de triglicéridos. XANTOMA PLANO DIFUSO: cubre áreas extensas de cara, cuello, tórax y miembros superiores, y aparece en personas con dislipidemia o SIN ella.',
       criterios_dx: 'La morfología y la localización orientan al perfil lipídico, pero la decisión práctica es más simple: ante cualquier xantoma, pedir perfil lipídico completo; y ante un xantoma plano difuso, pedir además proteinograma.',
       laboratorio: 'Colesterol y fracciones y triglicéridos. Proteinograma e inmunoelectroforesis en el plano difuso.',
@@ -190,8 +190,8 @@ export const content = {
       dx_diferencial: 'Una prudencia que la propia revisión señala: la porfiria cutánea tarda se ha relacionado con tumores hepáticos, pero esa asociación parece casual, porque la infección por el virus de la hepatitis C es factor de riesgo de las dos cosas a la vez. Es un buen ejemplo de para que sirven los criterios de Curth.',
       laboratorio: 'El dirigido por el signo. Y en las ampollosas, la inmunofluorescencia directa, cuya NEGATIVIDAD hace más probable el origen paraneoplásico.',
       imagen: 'Dirigida: abdomen en la acantosis nigricans; cabeza, cuello y pelvis en el Bazex; tórax en la sospecha de ACTH ectópico.',
-      seguimiento_ambulatorio: 'A DONDE LLEVA: a Linfomas, a Leucemia linfocítica crónica y a Mieloma múltiple en las asociaciones linforreticulares; a Nódulo pulmonar y cáncer de pulmón en el ACTH ectópico; y a Ampollosas autoinmunes para el pénfigo paraneoplásico, que allí esta desarrollado entero.',
-      pronostico: 'El del tumor. El valor del signo esta en el tiempo que gana.',
+      seguimiento_ambulatorio: 'A DONDE LLEVA: a Linfomas, a Leucemia linfocítica crónica y a Mieloma múltiple en las asociaciones linforreticulares; a Nódulo pulmonar y cáncer de pulmón en el ACTH ectópico; y a Ampollosas autoinmunes para el pénfigo paraneoplásico, que allí está desarrollado entero.',
+      pronostico: 'El del tumor. El valor del signo está en el tiempo que gana.',
       algoritmo: ['¿La dermatosis y el tumor empezaron a la vez? Criterio de Curth', '¿Acantosis súbita, en no obeso y sin endocrinopatía? Buscar adenocarcinoma gástrico', '¿Erupción psoriasiforme acra? Estudiar vía aerodigestiva superior', '¿Ampollosa con mucositis e inmunofluorescencia negativa? Buscar linforreticular', '¿Eritrodermia sin causa? Es rara y se asocia a neoplasia', 'Comprobar si la piel mejora al tratar el tumor: confirma la asociación'],
       figura: 'paraneoplasicos'
     },
@@ -224,7 +224,7 @@ export const content = {
     ],
     criterios_uci_general: 'Los signos de este módulo que anuncian una situación crítica: la calcifilaxis por su morbilidad por sepsis de las áreas necróticas, la mucormicosis rinocerebral del diabético en cetoacidosis por su evolución rápida al sistema nervioso central, la gangrena de Fournier por su alta mortalidad, el pénfigo paraneoplásico por la afectación bronquial con insuficiencia respiratoria, y la fibrosis sistémica nefrogénica, fulminante con afectación multiorgánica en el 5% de los casos.',
     criterios_tips_general: 'No aplica como intervención. Lo que si hay es un umbral de derivación: cuando el signo cumple las señales de alarma de su ficha, la consulta deja de ser diferible.',
-    criterios_trasplante_general: 'No aplica. La piel del trasplantado y del inmunodeprimido esta en el módulo 80 de Cáncer cutáneo no melanoma y sarcoma de Kaposi.',
+    criterios_trasplante_general: 'No aplica. La piel del trasplantado y del inmunodeprimido está en el módulo 80 de Cáncer cutáneo no melanoma y sarcoma de Kaposi.',
     prevencion: 'La prevención de este módulo es de proceso y no de enfermedad: explorar la piel en la valoración inicial, revisar los fármacos antes de estudiar un prurito, y no cerrar un signo como banal sin haber comprobado las señales de alarma que tiene asociadas. Y una de contenido: el fenómeno de Koebner es frecuente en la colagenosis perforante del diabético y del enfermo renal, de modo que el rascado perpetua las lesiones y tratar el prurito es tratar la dermatosis.'
   }
 };
@@ -371,7 +371,7 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">Así se usa el módulo: se entra por la primera columna y se sale por la última. Lo que la tabla NO hace es contar cada enfermedad, porque eso ya esta hecho en el tema de destino, y repetirlo sería duplicar nueve temas. Si el destino que buscas no aparece, escribe su nombre en el <strong>buscador global</strong> de la app, que cubre todos los temas, los protocolos y la valoración preoperatoria.</div>`
+      <div class="figure-grade-box">Así se usa el módulo: se entra por la primera columna y se sale por la última. Lo que la tabla NO hace es contar cada enfermedad, porque eso ya está hecho en el tema de destino, y repetirlo sería duplicar nueve temas. Si el destino que buscas no aparece, escribe su nombre en el <strong>buscador global</strong> de la app, que cubre todos los temas, los protocolos y la valoración preoperatoria.</div>`
   },
   'purpura-arbol': {
     titulo: 'Púrpura: de la morfología al mecanismo',
@@ -391,7 +391,7 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">Las dos maniobras que más rinden están en la tabla y no cuestan nada: <strong>palpar</strong> (si se palpa, es vasculitis) y <strong>pellizcar</strong> (si sale púrpura, es amiloidosis). Y la fila que no admite esperar es la retiforme dolorosa de inicio agudo, porque es oclusión y no inflamación: en la histología se ve trombosis difusa de los vasos dérmicos <strong>sin</strong> vasculitis. La última fila esta para no estudiar lo que no hay que estudiar.</div>`
+      <div class="figure-grade-box">Las dos maniobras que más rinden están en la tabla y no cuestan nada: <strong>palpar</strong> (si se palpa, es vasculitis) y <strong>pellizcar</strong> (si sale púrpura, es amiloidosis). Y la fila que no admite esperar es la retiforme dolorosa de inicio agudo, porque es oclusión y no inflamación: en la histología se ve trombosis difusa de los vasos dérmicos <strong>sin</strong> vasculitis. La última fila está para no estudiar lo que no hay que estudiar.</div>`
   },
   'paraneoplasicos': {
     titulo: 'Cuando la piel anuncia un tumor',
@@ -412,6 +412,6 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">Antes de lanzar un estudio oncológico por una dermatosis, los <strong>criterios de Curth</strong> sirven para juzgar si la asociación es creible, y lo que más rinde de ellos es la cronología: que las dos cosas empiecen a la vez y que la piel mejore al tratar el tumor. El contraejemplo esta en la propia revisión: la porfiria cutánea tarda se ha relacionado con tumores hepáticos, pero la asociación parece <strong>casual</strong>, porque la hepatitis C es factor de riesgo de las dos cosas a la vez. En las ampollosas, las dos pistas de paraneoplasia son la inmunofluorescencia directa <strong>negativa</strong> y la mucositis exuberante.</div>`
+      <div class="figure-grade-box">Antes de lanzar un estudio oncológico por una dermatosis, los <strong>criterios de Curth</strong> sirven para juzgar si la asociación es creible, y lo que más rinde de ellos es la cronología: que las dos cosas empiecen a la vez y que la piel mejore al tratar el tumor. El contraejemplo está en la propia revisión: la porfiria cutánea tarda se ha relacionado con tumores hepáticos, pero la asociación parece <strong>casual</strong>, porque la hepatitis C es factor de riesgo de las dos cosas a la vez. En las ampollosas, las dos pistas de paraneoplasia son la inmunofluorescencia directa <strong>negativa</strong> y la mucositis exuberante.</div>`
   }
 };
