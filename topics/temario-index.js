@@ -154,7 +154,7 @@ export const temarioBlocks = [
         { label: 'Hepatitis tóxica y lesión hepática inducida por fármacos (DILI)', topicId: 'hepatotoxicidad-farmacos' },
         { label: 'Cirrosis y sus complicaciones (ascitis, PBE, encefalopatía, síndrome hepatorrenal, hemorragia variceal)', topicId: 'cirrosis-hepatica' },
         'Tumores hepáticos y carcinoma hepatocelular',
-        'Enfermedades hepáticas por depósito (hemocromatosis, enfermedad de Wilson) y amiloidosis',
+        { label: 'Enfermedades hepáticas por depósito (hemocromatosis, enfermedad de Wilson) y amiloidosis', topicId: 'enfermedades-deposito-hepaticas' },
         { label: 'Síndrome ictérico (enfoque diagnóstico)', topicId: 'pruebas-hepaticas-ictericia' }
       ] },
       { name: 'Interpretación de pruebas de función hepática', items: [{ label: 'Interpretación de pruebas de función hepática anormales', topicId: 'pruebas-hepaticas-ictericia' }, { label: 'Hipertransaminasemia en el paciente críticamente enfermo', topicId: 'hipertransaminasemia-critico' }] }

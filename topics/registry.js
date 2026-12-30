@@ -109,6 +109,17 @@ export const registry = [
     ])
   },
   {
+    id: 'enfermedades-deposito-hepaticas',
+    titulo: 'Enfermedades por depósito: hierro, cobre y amiloide',
+    accent: '#9a5b2c',
+    preguntas: 32,
+    load: () => Promise.all([
+      import('./enfermedades-deposito-hepaticas/content.js'),
+      import('./enfermedades-deposito-hepaticas/calculators.js'),
+      import('./enfermedades-deposito-hepaticas/study.js')
+    ])
+  },
+  {
     id: 'neoplasias-digestivas',
     titulo: 'Neoplasias del esófago, estómago y colon-recto',
     accent: '#7a4a2b',
