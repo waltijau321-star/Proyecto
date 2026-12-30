@@ -155,9 +155,9 @@ export const temarioBlocks = [
         { label: 'Cirrosis y sus complicaciones (ascitis, PBE, encefalopatía, síndrome hepatorrenal, hemorragia variceal)', topicId: 'cirrosis-hepatica' },
         'Tumores hepáticos y carcinoma hepatocelular',
         'Enfermedades hepáticas por depósito (hemocromatosis, enfermedad de Wilson) y amiloidosis',
-        'Síndrome ictérico (enfoque diagnóstico)'
+        { label: 'Síndrome ictérico (enfoque diagnóstico)', topicId: 'pruebas-hepaticas-ictericia' }
       ] },
-      { name: 'Interpretación de pruebas de función hepática', items: ['Interpretación de pruebas de función hepática anormales', 'Hipertransaminasemia en el paciente críticamente enfermo'] }
+      { name: 'Interpretación de pruebas de función hepática', items: [{ label: 'Interpretación de pruebas de función hepática anormales', topicId: 'pruebas-hepaticas-ictericia' }, 'Hipertransaminasemia en el paciente críticamente enfermo'] }
     ]
   },
   {
