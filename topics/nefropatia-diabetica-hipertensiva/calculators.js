@@ -3,8 +3,7 @@
 // Blood Pressure Management in CKD (Kidney Int 2021;99(3S):S1-S87).
 // Las cuatro reproducen criterios publicados y devuelven el GRADO de cada recomendacion, porque
 // en este tema la diferencia entre un 1A y un 2A cambia la conversacion con el paciente.
-// Lo que NO hacen: ninguna aplica el borrador de 2026, que no es una guia final. El tema lo
-// trata aparte, en su propia ficha y su propia figura.
+// Lo que NO hacen: ninguna aplica el borrador de la proxima guia de diabetes, que no es final.
 
 const C_ROJO = '#8c3a34';
 const C_AMBAR = '#8a6a2e';
@@ -94,7 +93,7 @@ export const calculators = [
       if (si.some(x => x.n.indexOf('NO esteroideo') >= 0)) {
         avisos.push('Tras iniciar el antagonista no esteroideo, monitoriza el potasio con regularidad. Y no lo confundas con el antagonista ESTEROIDEO, cuyo sitio es la insuficiencia cardiaca, el hiperaldosteronismo y la hipertensión refractaria.');
       }
-      if (tipo === 'dm1') avisos.push('En diabetes tipo 1 las recomendaciones de inhibidor del cotransportador, metformina y antagonista no esteroideo de la guía VIGENTE de 2022 están dirigidas a la tipo 2. El borrador de 2026 añade el antagonista no esteroideo para la tipo 1 (2C, filtrado 25 o más, potasio normal, albuminuria de 200 mg/g o más), pero es un borrador.');
+      if (tipo === 'dm1') avisos.push('En diabetes tipo 1 las recomendaciones de inhibidor del cotransportador, metformina y antagonista no esteroideo de la guía VIGENTE de 2022 están dirigidas a la tipo 2.');
 
       return { si, no, faltan, avisos, eg, tipo, uacr, k };
     },

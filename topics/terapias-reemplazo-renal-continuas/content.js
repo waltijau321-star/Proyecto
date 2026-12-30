@@ -16,7 +16,7 @@
 //   - Relación de calcio: [3] avisa desde 2.25 y subiendo; [4] habla de acumulación desde 2.5. No es prueba única.
 //   - Extracción neta: los cortes de 1.01 y 1.75 mL/kg/h son observacionales. El ensayo [9] fue de factibilidad y no los confirma.
 //   - Dosis de meropenem y piperacilina: simulación farmacocinética para el paciente sin orina con 20 a 25 mL/kg/h.
-//   - Reglas de potasio y fósforo del líquido: protocolo de un centro, descrito en [13].
+//   - Reglas de potasio y fósforo del líquido: protocolo de un centro, descrito en [13]. Prevenir con la bolsa y reponer por vena son dos cosas: el corte por vena (sintomas o <1 mg/dL) es de [19], una revision de cuidados intensivos en general, no de terapia continua.
 export const meta = {
   id: 'terapias-reemplazo-renal-continuas',
   titulo: 'Terapias de reemplazo renal continuas',
@@ -46,7 +46,8 @@ export const bibliografia = [
   'Neo SH, Liew ZH, Kaushik M. Access recirculation in continuous kidney replacement therapy with regional citrate anticoagulation: a case report and diagnostic insights. BMC Nephrol. 2025;26(1):642. doi:10.1186/s12882-025-04559-5',
   'Pornsirirat T, Kasemvilawan N, Pattanacharoenwong P, Arpibanwana S, Kondon H, Naorungroj T. Incidence of hypothermia in critically ill patients receiving continuous renal replacement therapy in Siriraj Hospital, Thailand. Acute Crit Care. 2024;39(3):379-389. doi:10.4266/acc.2024.00038',
   'Challener DW, Gao X, Tehranian S, Kashani KB, O\'Horo JC. Body temperature and infection in critically ill patients on continuous kidney replacement therapy. BMC Nephrol. 2023;24(1):161. doi:10.1186/s12882-023-03225-y',
-  'Sinatra N, Maniaci A, Cuttone G, Senussi Testa T, Tutino S, Paternò DS, et al. Personalized Parenteral Nutrition in Critically Ill Patients Undergoing Continuous Renal Replacement Therapy: A Comprehensive Framework for Clinical Practice. J Pers Med. 2025;15(11):545. doi:10.3390/jpm15110545'
+  'Sinatra N, Maniaci A, Cuttone G, Senussi Testa T, Tutino S, Paternò DS, et al. Personalized Parenteral Nutrition in Critically Ill Patients Undergoing Continuous Renal Replacement Therapy: A Comprehensive Framework for Clinical Practice. J Pers Med. 2025;15(11):545. doi:10.3390/jpm15110545',
+  'Geerse DA, Bindels AJ, Kuiper MA, Roos AN, Spronk PE, Schultz MJ. Treatment of hypophosphatemia in the intensive care unit: a review. Crit Care. 2010;14(4):R147. doi:10.1186/cc9215'
 ];
 
 export const content = {
@@ -223,7 +224,7 @@ export const content = {
       clinica: 'Fósforo bajo: debilidad para respirar, arritmias y un corazón que contrae peor.',
       criterios_dx: 'Fósforo, potasio, magnesio y calcio al menos a diario, y el potasio cada 4 a 8 horas.',
       laboratorio: 'Regla de un centro para el potasio de la bolsa: 4 mmol/L si el paciente tiene 4.5 o menos; 0 si tiene más de 5; entre los dos, 2 o 4.',
-      tx_farmacologico: 'Fósforo: bolsa con fosfato si tiene 3.5 mg/dL o menos. Si no hay, fosfato de sodio 15 mmol por vena en 4 horas, 2 a 3 veces al día.',
+      tx_farmacologico: '<strong>Para prevenir</strong> (regla de un centro): bolsa con fosfato desde que el fósforo está en 3.5 mg/dL o menos. <strong>Por vena, para tratar</strong>: si hay síntomas o está en menos de 1 mg/dL. Un esquema es fosfato de sodio, 15 mmol en 4 horas, 2 o 3 veces al día. Medir fósforo y calcio antes de repetir.',
       tx_medico: 'Sodio muy bajo: bajar la dosis y pasar glucosa al 5 % por otra vía. Sodio muy alto: líquido con sodio 5 a 10 mmol/L menor que el del paciente.',
       criterios_tips: 'No dejar bolsas sin potasio cuando ya se corrigió. Límites de corrección del sodio: ver el tema Sodio, potasio y ácido-base.',
       algoritmo: ['Ver qué trae la bolsa', 'Medir seguido', 'Cambiar la bolsa', 'Reponer fósforo', 'Magnesio también']
@@ -279,7 +280,7 @@ export const content = {
     criterios_uci_general: 'Calcio iónico menor de 0.8 mmol/L. Relación de calcio de 2.5 o más con acidosis. Presión que cae al extraer. Potasio que sube pese a la máquina.',
     criterios_tips_general: 'No perseguir la dosis sin contar las pausas. No dejar la misma bolsa todo el día sin ver el potasio. No confiar en la temperatura para descartar infección.',
     criterios_trasplante_general: 'Revisar cada día si la terapia sigue de acuerdo con las metas del paciente. Nefrología al alta de terapia intensiva.',
-    prevencion: '<strong>Pausas:</strong> agrupar estudios y procedimientos. <strong>Filtro:</strong> buen catéter y poca hemoconcentración. <strong>Fósforo:</strong> reponer desde que empieza a bajar. <strong>Fármacos:</strong> revisar dosis cuando algo cambie.'
+    prevencion: '<strong>Pausas:</strong> agrupar estudios y procedimientos. <strong>Filtro:</strong> buen catéter y poca hemoconcentración. <strong>Fósforo:</strong> cambiar a bolsa con fosfato antes de que falte. <strong>Fármacos:</strong> revisar dosis cuando algo cambie.'
   }
 };
 
@@ -295,7 +296,7 @@ export const compCites = {
   'Acumulación de citrato': { definicion: [4], epidemiologia: [1, 4], factores_riesgo: [4], criterios_dx: [3, 4], laboratorio: [3, 4], tx_medico: [3, 4], tx_farmacologico: [4], dx_diferencial: [3, 4], criterios_uci: [1], criterios_tips: [1, 4] },
   'Heparina, trombocitopenia o nada': { criterios_dx: [2, 4], laboratorio: [2, 5], tx_farmacologico: [1], tx_medico: [1, 5], criterios_tips: [2] },
   'El filtro se coagula': { definicion: [5], factores_riesgo: [5], clinica: [5, 14], criterios_dx: [14], tx_medico: [1, 5], tx_farmacologico: [3, 4] },
-  'Sodio, potasio y fósforo': { epidemiologia: [13], clinica: [13], criterios_dx: [13], laboratorio: [13], tx_farmacologico: [13], tx_medico: [13] },
+  'Sodio, potasio y fósforo': { epidemiologia: [13], clinica: [13], criterios_dx: [13], laboratorio: [13], tx_farmacologico: [13, 19], tx_medico: [13] },
   'Frío, fiebre oculta y nutrición': { definicion: [16, 18], epidemiologia: [16], factores_riesgo: [16], criterios_dx: [17], laboratorio: [17], tx_medico: [18], tx_farmacologico: [18] },
   'Antibióticos': { epidemiologia: [1], criterios_dx: [1, 11, 12], laboratorio: [1, 12], tx_farmacologico: [1, 11], complementarios: [10], tx_medico: [1, 11] },
   'Cuándo suspender': { definicion: [2], criterios_dx: [1], laboratorio: [1], tx_medico: [1], tx_farmacologico: [1, 2] }

@@ -1,16 +1,14 @@
 // topics/nefropatia-diabetica-hipertensiva/content.js - Modulo 92: Nefropatia diabetica e
 // hipertensiva. Cuarto del bloque VI (Nefrologia).
 // Fuentes: KDIGO 2022 Diabetes Management in CKD (Kidney Int 2022;102(5S):S1-S127), KDIGO 2021
-// Blood Pressure Management in CKD (Kidney Int 2021;99(3S):S1-S87) y el BORRADOR de revision
-// publica de la KDIGO 2026 de diabetes y ERC.
+// Blood Pressure Management in CKD (Kidney Int 2021;99(3S):S1-S87).
 // IDEA QUE ORDENA EL TEMA: las dos causas mas frecuentes de enfermedad renal cronica convergen
 // aqui, y es donde el tratamiento ha cambiado mas y mas deprisa. En la diabetes tipo 2 con ERC ya
 // no hay un farmaco renal: hay CUATRO PILARES, cada uno con su umbral de filtrado y su grado. Y
 // en la hipertension el objetivo bajo a 120 de sistolica, pero solo cuenta si la tension se mide
 // de una forma que casi nadie usa.
-// SOBRE EL BORRADOR DE 2026: es un documento en REVISION PUBLICA, no una guia final. El tema se
-// construye sobre las dos guias FINALES (2022 y 2021) y el borrador se trata aparte, en su propia
-// ficha y su propia figura, siempre etiquetado como borrador. No se mezcla con lo vigente.
+// La actualizacion de diabetes sigue en preparacion (pagina de KDIGO, 29/12/2026): su borrador NO se usa.
+// Biopsia: la guia de 2022, p. 18, deja su papel por definir; no la desaconseja.
 // Texto sin acentos; la enye va como entidad.
 
 export const meta = {
@@ -22,14 +20,13 @@ export const meta = {
 
 export const definicionText = `<p style="margin:0 0 14px;">Las dos causas más frecuentes de enfermedad renal crónica convergen en este tema, y es donde el tratamiento ha cambiado <strong>más y más deprisa</strong>. En la diabetes tipo 2 con enfermedad renal ya no hay un fármaco renal: hay <strong>cuatro pilares</strong>, y cada uno tiene su propio umbral de filtrado, su propia condición y su propio grado de recomendación. Bloqueo del sistema renina-angiotensina, inhibidor del cotransportador sodio-glucosa tipo 2, antagonista NO esteroideo del receptor mineralocorticoide y terapia basada en GLP-1. Saber el orden y los umbrales es casi todo el tema.</p>
 <p style="margin:0 0 14px;">Del lado de la hipertensión, el objetivo bajo a <strong>menos de 120 mmHg de sistólica</strong>, pero con una condición que lo cambia todo: solo vale si la tensión se midió de forma <strong>ESTANDARIZADA</strong>. La propia guía dice que aplicar ese objetivo a una medida no estandarizada es <strong>potencialmente peligroso</strong>, porque las medidas de pasillo salen habitualmente más altas, a veces más bajas, y de forma impredecible en cada paciente: el riesgo es tratar de más. Y luego están las reglas de manejo del bloqueo, que son las que más veces se aplican mal: dosis máxima tolerada, revisión a las 2 a 4 semanas, la regla del 30% de la creatinina, y no retirarlo por una hiperpotasemia que se puede manejar de otra forma.</p>
-<p style="margin:0 0 14px;">Hay además un tercer elemento, y conviene decir que es: KDIGO tiene publicado un <strong>borrador en revisión publica de la guía de 2026</strong> que mueve tres cosas importantes y añade una cuarta. No es una guía final, de modo que aquí no se mezcla con lo vigente: vive en su propia ficha y su propia figura, etiquetado como borrador, para que se vea hacia donde va la práctica sin confundirlo con lo que hoy esta recomendado. Y lo de siempre: la enfermedad renal crónica como tal esta en el módulo 89, los electrolitos en el 90, las glomerulopatías en el 91 y la diabetes como enfermedad en su propio tema. Aquí se enlazan, no se repiten.</p>`;
+<p style="margin:0 0 14px;">KDIGO prepara una actualización de la guía de diabetes. Mientras no se publique, la vigente es la de 2022, y es la que sigue este tema. Y lo de siempre: la enfermedad renal crónica como tal esta en el módulo 89, los electrolitos en el 90, las glomerulopatías en el 91 y la diabetes como enfermedad en su propio tema. Aquí se enlazan, no se repiten.</p>`;
 
 // Definición, comprobada en la fuente el 22 dic 2026: p. 18, 20 y 31 (los cuatro fármacos; el antagonista no esteroideo y el GLP-1 solo en diabetes tipo 2). Sin cubrir: que sean las dos causas más frecuentes.
 export const definicionCite = [1];
 export const bibliografia = [
   'Kidney Disease: Improving Global Outcomes (KDIGO) Diabetes Work Group. KDIGO 2022 Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease. Kidney Int. 2022;102(5S):S1-S127.',
-  'Kidney Disease: Improving Global Outcomes (KDIGO) Blood Pressure Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in Chronic Kidney Disease. Kidney Int. 2021;99(3S):S1-S87.',
-  'KDIGO 2026 Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease. BORRADOR para revision publica (public review draft), no es una guia final.'
+  'Kidney Disease: Improving Global Outcomes (KDIGO) Blood Pressure Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in Chronic Kidney Disease. Kidney Int. 2021;99(3S):S1-S87.'
 ];
 
 export const content = {
@@ -58,18 +55,17 @@ export const content = {
     ],
     imagen: [
       { modalidad: 'Lo que la imagen NO decide aquí', hallazgos: 'Este es un tema de decisiones farmacológicas y de medida correcta, no de imagen. La ecografía sirve para lo de siempre, descartar causas posrenales y valorar el tamaño renal, pero no distingue una nefropatía diabética de otra causa.' },
-      { modalidad: 'Biopsia renal', hallazgos: 'La guía de 2022 no la recomienda de rutina. El BORRADOR de 2026 añade una sugerencia nueva (2D): realizar biopsia renal como prueba diagnóstica aceptable y segura para evaluar las causas de enfermedad renal y guiar decisiones de tratamiento cuando sea clínicamente apropiado. Conviene recordar que esa recomendación todavía es un borrador.' }
+      { modalidad: 'Biopsia renal', hallazgos: 'La guía de 2022 no fija cuándo hacerla: dice que su papel está por definir y trata casi todos los casos igual. Se piensa en ella cuando el cuadro no encaja con diabetes.' }
     ]
   },
   clasificacion: {
-    compensada_descompensada: `Las escalas de este tema responden a tres preguntas distintas. La primera es <strong>que le corresponde</strong> a este paciente: los cuatro pilares, cada uno con su umbral de filtrado y su grado. La segunda es <strong>si la cifra en la que me estoy basando vale</strong>, que en la tensión arterial no es una pregunta retórica, porque el objetivo de 120 solo se sostiene sobre una medida estandarizada. Y la tercera es <strong>cuando se toca el bloqueo</strong>, que tiene reglas propias y bastante contraintuitivas. Aparte va lo que el <strong>borrador de 2026</strong> mueve, que se mantiene separado a propósito.`,
+    compensada_descompensada: `Las escalas de este tema responden a tres preguntas distintas. La primera es <strong>que le corresponde</strong> a este paciente: los cuatro pilares, cada uno con su umbral de filtrado y su grado. La segunda es <strong>si la cifra en la que me estoy basando vale</strong>, que en la tensión arterial no es una pregunta retórica, porque el objetivo de 120 solo se sostiene sobre una medida estandarizada. Y la tercera es <strong>cuando se toca el bloqueo</strong>, que tiene reglas propias y bastante contraintuitivas.`,
     escalas: [
       { nombre: 'Los cuatro pilares de la protección renal en diabetes tipo 2 (calculadora disponible)', componentes: 'Filtrado glomerular estimado, potasio sérico, albuminuria, dosis de bloqueo alcanzada y objetivos glucémicos.', formula: 'No es una puntuación: son cuatro indicaciones independientes con umbrales distintos.', interpretacion: 'BLOQUEO con IECA o ARA II, titulado a la dosis máxima aprobada que se tolere (1B). INHIBIDOR DEL COTRANSPORTADOR con filtrado de 20 o más (1A). ANTAGONISTA NO ESTEROIDEO con filtrado de 25 o más, potasio normal y albuminuria de 30 mg/g o más pese a dosis máxima tolerada de bloqueo (2A). METFORMINA con filtrado de 30 o más (1B). Y AGONISTA DE GLP-1 de acción prolongada si no se alcanzan los objetivos pese a metformina e inhibidor del cotransportador, o no se pueden usar (1B). Lo que hay que llevarse: el antagonista no esteroideo se AÑADE al bloqueo y al inhibidor del cotransportador, no los sustituye.' },
       { nombre: 'Medida estandarizada de la tensión (calculadora disponible)', componentes: 'Reposo, estimulantes, vejiga, conversación, ropa, postura, dispositivo, apoyo del brazo, altura y tamaño del manguito.', formula: 'Se cumplen todos los requisitos o la medida no es estandarizada.', interpretacion: 'Es la escala más rentable del tema porque decide si el objetivo de 120 puede aplicarse. Si la medida NO es estandarizada, aplicar ese objetivo es potencialmente peligroso: las medidas no estandarizadas dan con frecuencia valores sustancialmente más altos, y a veces más bajos, de forma impredecible para cada paciente, de modo que basar el tratamiento en ellas arriesga sobretratar y a veces infratratar.' },
       { nombre: 'Manejo del bloqueo del sistema renina-angiotensina (calculadora disponible)', componentes: 'Porcentaje de ascenso de la creatinina, tiempo transcurrido y potasio sérico.', formula: 'La regla del 30% en 4 semanas, y el potasio como problema a resolver, no como motivo de retirada.', interpretacion: 'CONTINUAR el IECA o el ARA II salvo que la creatinina suba MÁS DEL 30% en las 4 semanas siguientes a iniciar el tratamiento o a aumentar la dosis. DOSIS: la máxima aprobada que se tolere, porque los beneficios demostrados se obtuvieron en ensayos que usaban esas dosis. REVISIÓN: tensión, creatinina y potasio dentro de las 2 a 4 semanas de iniciar o subir. HIPERPOTASEMIA: con frecuencia puede manejarse con medidas para bajar el potasio en lugar de reducir la dosis o suspender el bloqueo. Y una prohibición tajante: evitar CUALQUIER combinación de IECA, ARA II e inhibidor directo de la renina (1B).' },
       { nombre: 'Objetivo de tensión y de glucosilada', componentes: 'Esperanza de vida, hipotensión postural sintomática, riesgo de hipoglucemia.', formula: 'Dos horquillas, no dos cifras.', interpretacion: 'TENSIÓN: menos de 120 de sistólica cuando se tolere, con medida estandarizada (2B). Es razonable ofrecer un tratamiento menos intensivo a pacientes con esperanza de vida muy limitada o hipotensión postural sintomática. GLUCOSILADA: objetivo individualizado entre menos del 6,5% y menos del 8,0% en quien no esta en diálisis (1C).' },
       { nombre: 'Indicación de bloqueo según albuminuria', componentes: 'Categoría de albuminuria (A1, A2, A3) y presencia o no de diabetes.', formula: 'La misma categoría cambia de grado según haya diabetes o no.', interpretacion: 'CON diabetes, A2 o A3: se recomienda (1B). SIN diabetes, A3: se recomienda (1B). SIN diabetes, A2: se sugiere (2C). Sin albuminuria (A1), con o sin diabetes: puede ser razonable, pero la evidencia no demuestra beneficio claro sobre la progresión renal, estos pacientes tienen menor riesgo de progresar y otros antihipertensivos son igual de apropiados; el argumento a favor sería la protección cardiovascular en quien la valore mucho.' },
-      { nombre: 'Lo que mueve el borrador de 2026 (no es guía final)', componentes: 'Comparación entre la guía final de 2022 y el borrador en revisión publica de 2026.', formula: 'Tres cambios de posición y dos añadidos.', interpretacion: 'ANTAGONISTA NO ESTEROIDEO: sube de 2A a 1A, de sugerencia a recomendación fuerte. AGONISTA DE GLP-1: sube a 1A y cambia de criterio, pasa de ser rescate glucémico a indicarse por RIESGO (alto riesgo de eventos cardiovasculares o renales mayores, O no alcanzar los objetivos glucémicos). METFORMINA: baja a segunda línea, para quien no alcanza objetivos pese al inhibidor del cotransportador y a la terapia basada en GLP-1, o no puede usarlos. AÑADE: antagonista no esteroideo en diabetes tipo 1 con filtrado de 25 o más, potasio normal y albuminuria de 200 mg/g o más (2C), y aspirina a dosis baja en prevención secundaria (1C). Insistencia necesaria: es un BORRADOR en revisión publica.' }
     ]
   },
   complicaciones: [
@@ -152,25 +148,11 @@ export const content = {
       nombre: 'Cuando NO es una nefropatía diabética',
       color: '#7a3a6b',
       definicion: 'El problema de atribuir a la diabetes una enfermedad renal que tiene otra causa, que es lo que hace perder diagnósticos tratables en un paciente que ya tiene una explicación fácil.',
-      criterios_dx: 'La guía de 2022 no recomienda la biopsia de rutina en este escenario. El BORRADOR de 2026 añade una sugerencia nueva (2D): la biopsia renal es una prueba diagnóstica aceptable y segura para evaluar las causas de enfermedad renal y guiar las decisiones de tratamiento cuando sea clínicamente apropiado. Conviene decirlo con su etiqueta: es un borrador en revisión publica.',
+      criterios_dx: 'La guía de 2022 reconoce que no toda enfermedad renal en una persona con diabetes se debe a la diabetes, y no fija cuándo hacer biopsia. Se sospecha otra causa cuando el cuadro no encaja: las pistas están en Complementarios.',
       complementarios: 'Que haría pensar en otra cosa, con lo que este módulo y el 91 dan entre los dos: un sedimento ACTIVO con hematíes dismórficos, cilindros hemáticos o acantocitos por encima del 5%, que apunta a una glomerulopatía inflamatoria y no a una nefropatía diabética; una caída del filtrado del 50% o más en 3 meses o menos, que es una glomerulonefritis rápidamente progresiva; o una proteinuria en rango nefrótico de aparición brusca.',
       dx_diferencial: 'El diagnóstico diferencial completo de la enfermedad glomerular esta en el módulo 91, que incluye la separación entre síndrome nefrótico y nefrítico y los criterios para biopsiar. Aquí lo que importa es el umbral de sospecha: tener diabetes no protege de tener otra cosa.',
       seguimiento_ambulatorio: 'A DONDE LLEVA: al módulo 91 de Glomerulopatías y síndromes glomerulares, que desarrolla cuando biopsiar y como separar los síndromes; y a Lesión renal aguda si el deterioro es agudo.',
-      algoritmo: ['Mirar el sedimento, no solo la albuminuria', '¿Hematíes dismórficos, cilindros o acantocitos? Pensar en glomerulopatía', '¿Caída del 50% en 3 meses o menos? Es rápidamente progresiva', '¿Proteinuria nefrótica de aparición brusca? Replantear', 'Valorar biopsia, que el borrador de 2026 respalda como segura']
-    },
-    {
-      nombre: 'Lo que mueve el borrador de 2026',
-      color: '#8a5a2e',
-      definicion: 'Comparación entre la guía KDIGO 2022, que es la vigente, y el borrador en revisión publica de la guía de 2026. Se mantiene en una ficha aparte a propósito, para que no se confunda con lo recomendado hoy.',
-      criterios_dx: 'Lo primero y más importante: es un BORRADOR para revisión publica, no una guía final. Lo que viene abajo describe hacia donde parece ir la práctica, no lo que hoy esta establecido.',
-      tx_medico: 'TRES CAMBIOS DE POSICIÓN. Primero, el antagonista NO esteroideo del receptor mineralocorticoide sube de 2A a 1A: de "sugerimos" a "recomendamos", el salto de condicional a fuerte. Segundo, la terapia basada en GLP-1 sube a 1A y, sobre todo, CAMBIA DE CRITERIO: deja de indicarse como rescate cuando no se alcanzan los objetivos glucémicos y pasa a indicarse por RIESGO, en quien tiene alto riesgo de eventos cardiovasculares o renales mayores O no alcanza los objetivos. Tercero, la METFORMINA baja a segunda línea: pasa de recomendarse en todo paciente con filtrado de 30 o más a reservarse para quien no alcanza objetivos pese al inhibidor del cotransportador y a la terapia basada en GLP-1, o no puede usarlos.',
-      tx_farmacologico: 'DOS AÑADIDOS. Antagonista no esteroideo en diabetes tipo 1 (2C): filtrado de 25 o más, potasio normal y albuminuria de 200 mg/g o más (20 mg/mmol o más) con dosis máxima tolerada de bloqueo; observese que el umbral de albuminuria es más alto que en la tipo 2, donde son 30 mg/g. Y aspirina oral a dosis baja en prevención SECUNDARIA (1C), en pacientes con enfermedad renal crónica y enfermedad cardiovascular isquémica establecida.',
-      complementarios: 'Un detalle de redacción que no es menor: en 2022 el antagonista no esteroideo se indicaba con albuminuria persistente "DESPITE" (pese a) la dosis máxima tolerada de bloqueo, y en el borrador aparece como "WHILE ON" (estando con) esa dosis. El sentido practico se mantiene, que es que el bloqueo va primero y a dosis plena, pero el énfasis cambia.',
-      dx_diferencial: 'Por que importa este cambio concreto en este proyecto: la conducta vieja de la metformina y del agonista de GLP-1 es exactamente la que ya apareció desfasada en otro material de la app. Si una tarjeta o una pregunta enseña que la metformina es primera línea sin más, conviene comprobar contra que edición se escribió.',
-      seguimiento_ambulatorio: 'A DONDE LLEVA: a la ficha de los cuatro pilares de este mismo tema, que recoge lo VIGENTE; y a Diabetes mellitus. Cuando la guía de 2026 se publique en versión final, este tema hay que revisarlo entero.',
-      pronostico: 'El sentido de los tres cambios apunta en una dirección: los fármacos con protección de órgano demostrada suben y se indican por RIESGO, mientras el fármaco que solo baja la glucosa baja de posición.',
-      algoritmo: ['Tratar lo vigente (2022) como lo recomendado hoy', 'Leer el borrador como dirección, no como norma', 'Recordar los tres movimientos: nsMRA y GLP-1 suben, metformina baja', 'Vigilar la publicación de la versión final para revisar el tema'],
-      figura: 'cambios-2026'
+      algoritmo: ['Mirar el sedimento, no solo la albuminuria', '¿Hematíes dismórficos, cilindros o acantocitos? Pensar en glomerulopatía', '¿Caída del 50% en 3 meses o menos? Es rápidamente progresiva', '¿Proteinuria nefrótica de aparición brusca? Replantear', 'Valorar biopsia con nefrología']
     }
   ],
   seguimiento_intrahospitalario: {
@@ -202,15 +184,14 @@ export const compCites = {
   'Hiperpotasemia: la razón equivocada para retirar': { tx_medico: [2], complementarios: [1] },
   'Control glucémico cuando la glucosilada miente': { criterios_dx: [1], laboratorio: [1], dx_diferencial: [1], complementarios: [1], tx_medico: [1] },
   'Dieta, sodio y ejercicio: lo que si esta recomendado': { tx_medico: [1, 2], complementarios: [1, 2], tx_farmacologico: [1], dx_diferencial: [1] },
-  'Cuando NO es una nefropatía diabética': { criterios_dx: [1, 3] },
-  'Lo que mueve el borrador de 2026': { criterios_dx: [3], tx_medico: [1, 3], tx_farmacologico: [3], complementarios: [1, 3] }
+  'Cuando NO es una nefropatía diabética': { criterios_dx: [1] }
 };
 
 export const estigmasTitulo = 'Las cifras que hay que saber de memoria';
 export const estigmas = [
   { nombre: 'Filtrado de 20: inhibidor del cotransportador', descripcion: 'Diabetes tipo 2 con enfermedad renal crónica y filtrado de 20 ml/min/1,73 m2 o más: se RECOMIENDA un inhibidor del cotransportador sodio-glucosa tipo 2. Es la única recomendación 1A del documento, y es por protección renal y cardiovascular, no por la glucemia.' },
   { nombre: 'Filtrado de 25 y potasio normal: antagonista no esteroideo', descripcion: 'Diabetes tipo 2, filtrado de 25 o más, potasio sérico normal y albuminuria de 30 mg/g o más pese a la dosis máxima tolerada de bloqueo. Se AÑADE al bloqueo y al inhibidor del cotransportador, no los sustituye (2A).' },
-  { nombre: 'Filtrado de 30: metformina', descripcion: 'En la guía vigente de 2022, metformina en diabetes tipo 2 con enfermedad renal y filtrado de 30 o más (1B). El borrador de 2026 la baja a segunda línea, tras el inhibidor del cotransportador y la terapia basada en GLP-1.' },
+  { nombre: 'Filtrado de 30: metformina', descripcion: 'En la guía vigente de 2022, metformina en diabetes tipo 2 con enfermedad renal y filtrado de 30 o más (1B).' },
   { nombre: 'Más del 30% en 4 semanas', descripcion: 'Continuar el IECA o el ARA II SALVO que la creatinina suba más del 30% en las 4 semanas siguientes a iniciarlo o a subir la dosis. Por debajo de ese umbral, se sigue.' },
   { nombre: 'Revisión a las 2 a 4 semanas', descripcion: 'Tensión, creatinina y potasio dentro de las 2 a 4 semanas de iniciar o aumentar un bloqueo, ajustando el plazo al filtrado y al potasio de partida. No es seguimiento: es parte de la prescripción.' },
   { nombre: 'Menos de 120, pero solo si la medida es estandarizada', descripcion: 'Objetivo de sistólica por debajo de 120 mmHg cuando se tolere (2B), con medida estandarizada de consulta. Aplicarlo a una medida no estandarizada es potencialmente peligroso porque arriesga sobretratar.' },
@@ -221,7 +202,6 @@ export const estigmas = [
 export const biopsia = {
   indicaciones: [
     'Sospecha de que la enfermedad renal NO es diabética: sedimento activo, caída rápida del filtrado o proteinuria nefrótica brusca',
-    'El borrador de 2026 la sugiere como prueba aceptable y segura para evaluar causas y guiar el tratamiento cuando sea clínicamente apropiado (2D)',
     'Las indicaciones completas de biopsia en enfermedad glomerular están en el módulo 91'
   ],
   ventajas: [
@@ -230,8 +210,7 @@ export const biopsia = {
     'Evita atribuir por inercia a la diabetes un deterioro que tiene otra causa'
   ],
   limitaciones: [
-    'La guía vigente de 2022 NO la recomienda de rutina en la nefropatía diabética',
-    'La sugerencia que la respalda explícitamente es todavía un BORRADOR en revisión publica',
+    'La guía de 2022 no fija cuándo hacerla: deja su papel por definir',
     'En la mayoría de los pacientes el diagnóstico es clínico y la biopsia no cambia la conducta, que son los cuatro pilares'
   ],
   contraindicaciones: [
@@ -246,8 +225,7 @@ export const escalaRefs = {
   'Medida estandarizada de la tensión (calculadora disponible)': [2],
   'Manejo del bloqueo del sistema renina-angiotensina (calculadora disponible)': [2],
   'Objetivo de tensión y de glucosilada': [1, 2],
-  'Indicación de bloqueo según albuminuria': [2],
-  'Lo que mueve el borrador de 2026 (no es guía final)': [1, 3]
+  'Indicación de bloqueo según albuminuria': [2]
 };
 
 export const escalaCalc = {
@@ -261,10 +239,10 @@ export const compGroups = [
   { title: 'Lo que hay que poner', items: ['Los cuatro pilares de la protección renal', 'Dieta, sodio y ejercicio: lo que si esta recomendado'] },
   { title: 'La cifra sobre la que se decide', items: ['El objetivo de 120 y la medida que casi nadie hace', 'Control glucémico cuando la glucosilada miente'] },
   { title: 'Lo que más se maneja mal', items: ['Bloqueo del sistema renina-angiotensina: las reglas', 'Hiperpotasemia: la razón equivocada para retirar'] },
-  { title: 'Lo que replantea el caso', items: ['Cuando NO es una nefropatía diabética', 'Lo que mueve el borrador de 2026'] }
+  { title: 'Lo que replantea el caso', items: ['Cuando NO es una nefropatía diabética'] }
 ];
 
-export const complicacionesIntro = 'Las fichas van en el orden en que se toman las decisiones. Primero lo que hay que PONER, que son los cuatro pilares con sus umbrales y las medidas no farmacológicas que tienen recomendación propia. Después la CIFRA sobre la que se decide, porque en este tema las dos cifras de referencia tienen trampa: la tensión solo vale si se midió estandarizada, y la hemoglobina glucosilada pierde fiabilidad justo en los pacientes más enfermos. Luego lo que más se maneja mal, que es el bloqueo y la hiperpotasemia que hace retirarlo sin motivo suficiente. Y al final lo que replantea el caso: sospechar que no es diabética, y saber que la guía esta a punto de cambiar.';
+export const complicacionesIntro = 'Las fichas van en el orden en que se toman las decisiones. Primero lo que hay que PONER, que son los cuatro pilares con sus umbrales y las medidas no farmacológicas que tienen recomendación propia. Después la CIFRA sobre la que se decide, porque en este tema las dos cifras de referencia tienen trampa: la tensión solo vale si se midió estandarizada, y la hemoglobina glucosilada pierde fiabilidad justo en los pacientes más enfermos. Luego lo que más se maneja mal, que es el bloqueo y la hiperpotasemia que hace retirarlo sin motivo suficiente. Y al final lo que replantea el caso: sospechar que no es diabética.';
 
 export const categories = [
   { id: 'definicion', label: 'Los cuatro pilares' },
@@ -292,15 +270,15 @@ export const arbol = {
       { title: 'Regla del 30%', sub: 'En 4 semanas', color: '#4a6b7a', target: 'complicaciones' },
       { title: 'Hiperpotasemia', sub: 'Bajar el potasio, no la dosis', color: '#9c3a52', target: 'complicaciones' }
     ] },
-    { title: 'Lo que viene', sub: 'Borrador 2026, no es final', color: '#8a5a2e', target: 'complicaciones' }
+    { title: 'Si el cuadro no encaja', sub: 'Puede no ser la diabetes', color: '#8a5a2e', target: 'complicaciones' }
   ]
 };
 
-export const diagCites = { laboratorio: [1], no_invasivos: [1, 2], imagen: [1, 3], biopsia: [1, 3] };
-export const clasificacionCite = [1, 2, 3];
+export const diagCites = { laboratorio: [1], no_invasivos: [1, 2], imagen: [1], biopsia: [1] };
+export const clasificacionCite = [1, 2];
 export const seguimientoCite = [1, 2];
 export const figurasDefinicion = ['cuatro-pilares'];
-export const figurasClasificacion = ['medida-estandarizada', 'cambios-2026'];
+export const figurasClasificacion = ['medida-estandarizada'];
 
 export const figuras = {
   'cuatro-pilares': {
@@ -339,24 +317,5 @@ export const figuras = {
         </table>
       </div>
       <div class="figure-grade-box">Por que esto decide el objetivo. Las medidas <strong>no</strong> estandarizadas dan con frecuencia valores sustancialmente más altos, y a veces más bajos, que las estandarizadas, y lo hacen de forma <strong>impredecible</strong> en cada paciente; el grupo de trabajo no encontró evidencia de que se pueda estimar la cifra estandarizada a partir de una medida tomada de otra manera. Por eso la guía dice que aplicar el objetivo de <strong>menos de 120</strong> a una medida no estandarizada es <strong>potencialmente peligroso</strong>: arriesga sobretratar, y a veces infratratar. La medida ambulatoria o domiciliaria <strong>complementa</strong> la de consulta, no la sustituye. Y un límite de la evidencia que conviene saber en un tema de diabetes: el ensayo SPRINT, que sostiene el objetivo intensivo, <strong>excluyo a los pacientes diabéticos</strong>.</div>`
-  },
-  'cambios-2026': {
-    titulo: 'Lo vigente y lo que propone el borrador de 2026',
-    fuente: 'KDIGO 2022 (guia final) frente al borrador de revision publica de la KDIGO 2026 de diabetes y enfermedad renal cronica. La columna de 2026 NO es una guia final.',
-    html: `
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th></th><th>KDIGO 2022 (vigente)</th><th>Borrador 2026 (no final)</th></tr></thead>
-          <tbody>
-            <tr><td class="figure-org">Antagonista no esteroideo</td><td>Se <strong>sugiere</strong> <span class="figure-tag dys">2A</span></td><td>Se <strong>recomienda</strong> <span class="figure-tag">1A</span></td></tr>
-            <tr><td class="figure-org">Terapia basada en GLP-1</td><td><span class="figure-tag">1B</span>, como rescate si no se alcanzan objetivos glucémicos pese a metformina y cotransportador</td><td><span class="figure-tag">1A</span>, por <strong>RIESGO</strong>: alto riesgo cardiovascular o renal, <strong>o</strong> no alcanzar objetivos</td></tr>
-            <tr><td class="figure-org">Metformina</td><td><span class="figure-tag">1B</span>, con filtrado 30 o más</td><td><span class="figure-tag">1B</span>, pero en <strong>segunda línea</strong>: tras cotransportador y GLP-1</td></tr>
-            <tr><td class="figure-org">No esteroideo en diabetes tipo 1</td><td>&mdash;</td><td><strong>Nuevo</strong> <span class="figure-tag dys">2C</span>: filtrado 25 o más, potasio normal, albuminuria &ge;200 mg/g</td></tr>
-            <tr><td class="figure-org">Aspirina</td><td>&mdash;</td><td><strong>Nuevo</strong> <span class="figure-tag">1C</span>: dosis baja en prevención <strong>secundaria</strong></td></tr>
-            <tr><td class="figure-org">Biopsia renal</td><td>No recomendada de rutina</td><td><strong>Nuevo</strong> <span class="figure-tag dys">2D</span>: prueba aceptable y segura cuando sea clínicamente apropiado</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="figure-grade-box">Advertencia que acompaña a toda esta columna: el documento de 2026 es un <strong>borrador en revisión publica</strong>, no una guía final, y lo vigente sigue siendo la de 2022. Dicho eso, los tres movimientos apuntan todos en la misma dirección: los fármacos con <strong>protección de órgano</strong> demostrada suben de grado y pasan a indicarse por riesgo, mientras el que solo baja la glucosa retrocede de posición. Hay además un cambio de redacción pequeño y revelador en el antagonista no esteroideo: de albuminuria persistente <em>pese a</em> la dosis máxima tolerada de bloqueo, a <em>estando con</em> esa dosis.</div>`
   }
 };

@@ -7,11 +7,9 @@
 // prevenir la iatrogenia y decidir la depuracion. El detalle de las glomerulopatias, la
 // enfermedad renal cronica y las nefropatias especificas pertenece al bloque VI de Nefrologia.
 //
-// Fuentes verificadas en Bibliografia/ ([[feedback-verificar-edicion-guias]]): guia KDIGO 2012 de
-// lesion renal aguda, que es la version DEFINITIVA en vigor, y el BORRADOR EN REVISION PUBLICA de
-// la guia KDIGO 2026 de lesion y enfermedad renal aguda, del que se han transcrito del PDF los
-// criterios, el sistema de estadiaje de tres ejes y las definiciones de enfermedad renal aguda,
-// de lesion transitoria y persistente y de resolucion. Al ser un borrador, se cita como tal.
+// Fuentes: guia KDIGO 2012, que es la version definitiva en vigor (la pagina de KDIGO seguia diciendo
+// el 29/12/2026 que la nueva esta en preparacion). Su borrador NO se usa. Duracion y enfermedad renal
+// aguda: [2] Gameiro 2025 y [3] ADQI 16. Cistatina C y biomarcadores: [9].
 //
 // Solo `diagnostico`, `clasificacion`, `complicaciones` y `seguimiento_intrahospitalario` van
 // ANIDADOS dentro de `export const content = {...}`. `factores_riesgo` y `algoritmo` son ARRAY.
@@ -42,8 +40,7 @@ const criteriosHtml = `
     <div style="color:var(--ink-dim);line-height:1.7;">
       <strong style="color:var(--ink);">1.</strong> Aumento de creatinina de <strong>0.3 mg/dL o más en 48 horas</strong>.<br>
       <strong style="color:var(--ink);">2.</strong> Aumento de creatinina a <strong>1.5 veces el basal</strong> o más, en los 7 días previos.<br>
-      <strong style="color:var(--ink);">3.</strong> Diuresis <strong>menor de 0.5 mL/kg/h durante 6 horas</strong> o más.<br>
-      <span style="color:#8a6a1f;"><strong>El borrador de 2026 añade dos:</strong> el ascenso equivalente de <strong>CISTATINA C</strong>, útil cuando la creatinina es poco fiable, y la elevación de un <strong>BIOMARCADOR de daño</strong> validado, que introduce un criterio estructural donde antes todo era funcional.</span>
+      <strong style="color:var(--ink);">3.</strong> Diuresis <strong>menor de 0.5 mL/kg/h durante 6 horas</strong> o más.
     </div>
   </div>
   <div style="overflow-x:auto;margin-bottom:6px;">
@@ -71,7 +68,7 @@ const criteriosHtml = `
   </table>
   </div>
   <div style="padding:5px 9px;border:1px solid #8a6a1f;border-radius:8px;background:#8a6a1f10;color:var(--ink-dim);">
-    <strong style="color:#8a6a1f;">Lo que propone el borrador de 2026: dejar de dar UN estadio.</strong> En su lugar se informan tres ejes por separado: <strong>C</strong> (creatinina, de C0 a C3), <strong>U</strong> (diuresis, de U0 a U3) y <strong>B</strong> (biomarcador de daño, B0 o B1). Así deja de perderse la información que hoy se colapsa en un solo número: no es lo mismo un C1 U3 que un C3 U0. Se añaden además dos distinciones útiles: <strong>TRANSITORIA</strong> (48 horas o menos) frente a <strong>PERSISTENTE</strong> (más de 48 horas y hasta 7 días), y la <strong>ENFERMEDAD RENAL AGUDA</strong>, que es lo que queda entre los 7 días y los 3 meses.
+    <strong style="color:#8a6a1f;">Mirar también cuánto dura.</strong> <strong>TRANSITORIA</strong>: 48 horas o menos. <strong>PERSISTENTE</strong>: más de 48 horas y hasta 7 días. <strong>ENFERMEDAD RENAL AGUDA</strong>: lo que sigue entre los 7 días y los 3 meses. Y anotar los dos estadios, el de creatinina y el de diuresis: 1 y 3 no es lo mismo que 3 y 0.
   </div>
 </div>`;
 
@@ -128,8 +125,8 @@ const trsHtml = `
 export const definicionText = `<p style="margin:0 0 14px;">La lesión renal aguda es un descenso brusco del filtrado glomerular que se detecta por el ascenso de la creatinina o por el descenso de la diuresis. No es una enfermedad sino un <strong>síndrome</strong>, y en el hospital casi siempre es multifactorial: un paciente con una susceptibilidad de base al que se le suman una hipoperfusión, una sepsis y dos o tres fármacos.</p>
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Primero: los criterios y el estadio.</strong></p>
-<p style="margin:0 0 12px;">Tres criterios, y basta uno. Conviene tener presente que la <strong>creatinina es tardía</strong> y que en el paciente crítico la enmascaran la pérdida de masa muscular y la dilución, mientras que la <strong>diuresis</strong> avisa antes y no cuesta nada. El borrador de la guía de 2026 añade la cistatina C y un biomarcador de daño, y propone dejar de dar un estadio único para informar tres ejes por separado.</p>
-${figBlock('Figura 1', 'Criterios, estadios y lo que propone el borrador de 2026', criteriosHtml)}
+<p style="margin:0 0 12px;">Tres criterios, y basta uno. Conviene tener presente que la <strong>creatinina es tardía</strong> y que en el paciente crítico la enmascaran la pérdida de masa muscular y la dilución, mientras que la <strong>diuresis</strong> avisa antes y no cuesta nada. KDIGO prepara una actualización de esta guía; mientras no se publique, la vigente es la de 2012.</p>
+${figBlock('Figura 1', 'Criterios, estadios y duración', criteriosHtml)}
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Segundo: donde esta el problema.</strong></p>
 <p style="margin:0 0 12px;">Prerrenal, renal o posrenal. Antes de razonar nada conviene hacer las dos cosas que se resuelven en minutos y se olvidan a diario: una <strong>ecografía</strong> que descarte obstrucción y una revisión de la <strong>lista de fármacos</strong>. Y usar la excreción fraccional de sodio con la cautela que merece, porque los diuréticos la inutilizan.</p>
@@ -146,7 +143,7 @@ ${figBlock('Figura 3', 'Depuración extrarrenal: cuando no se discute y cuando s
 export const definicionCite = [1];
 export const bibliografia = [
   'Kidney Disease: Improving Global Outcomes (KDIGO) Acute Kidney Injury Work Group. KDIGO clinical practice guideline for acute kidney injury. Kidney Int Suppl. 2012;2(1):1-138.',
-  'Kidney Disease: Improving Global Outcomes (KDIGO). Clinical practice guideline for the evaluation and management of acute kidney injury and acute kidney disease. Borrador en revision publica; 2026.',
+  'Gameiro J, Gouveia B, Fonseca JA, Lopes JA. The burden of acute kidney disease: an epidemiological review and importance of follow-up care. Clin Kidney J. 2025;18(6):sfaf169. doi:10.1093/ckj/sfaf169',
   'Chawla LS, Bellomo R, Bihorac A, et al. Acute kidney disease and renal recovery: consensus report of the Acute Disease Quality Initiative (ADQI) 16 Workgroup. Nat Rev Nephrol. 2017;13(4):241-257.',
   'Perazella MA, Rosner MH. Drug-induced acute kidney injury. Clin J Am Soc Nephrol. 2022;17(8):1220-1233.',
   'STARRT-AKI Investigators. Timing of initiation of renal-replacement therapy in acutely ill patients with acute kidney injury. N Engl J Med. 2020;383(3):240-251.',
@@ -179,11 +176,11 @@ export const content = {
       { prueba: 'Potasio, gasometría y bicarbonato', utilidad: 'La HIPERPOTASEMIA es la complicación que puede matar en horas y la primera que hay que buscar. La acidosis metabólica con anión gap elevado acompaña a la lesión establecida y forma parte de las indicaciones de depuración.' },
       { prueba: 'Calcio, fósforo y ácido úrico', utilidad: 'Su patrón orienta: hipocalcemia con hiperfosfatemia e hiperuricemia marcadas sugieren rabdomiólisis o síndrome de lisis tumoral, dos causas con tratamiento propio que conviene identificar pronto.' },
       { prueba: 'Creatina cinasa y mioglobina', utilidad: 'Ante sospecha de rabdomiólisis, que es una causa frecuente, tratable y fácil de pasar por alto. El dato de urgencias que la delata es una tira reactiva positiva para sangre con un sedimento SIN hematíes.' },
-      { prueba: 'Cistatina C', utilidad: 'Alternativa a la creatinina cuando esta es poco fiable: masa muscular muy baja o muy alta, desnutrición, hepatopatía o amputaciones. El borrador de la guía de 2026 la incorpora de forma explícita a los criterios diagnósticos.' },
+      { prueba: 'Cistatina C', utilidad: 'Alternativa a la creatinina cuando esta es poco fiable: masa muscular muy baja o muy alta, desnutrición, hepatopatía o amputaciones. La inflamación la altera.' },
       { prueba: 'Estudio inmunológico', utilidad: 'Anticuerpos antinucleares, anti-ADN, ANCA, anti-membrana basal glomerular, complemento y proteinograma. Se piden cuando el sedimento es GLOMERULAR o cuando no hay causa clara, porque hay glomerulonefritis rápidamente progresivas que se tratan y cuyo retraso cuesta el riñón.' }
     ],
     no_invasivos: [
-      { metodo: 'Criterios y estadio (calculadora disponible)', interpretacion: 'Calcula el estadio clásico y, en paralelo, la notación de tres ejes del borrador de 2026, y distingue la lesión transitoria de la persistente.', cutoff: 'Basta un criterio: 0.3 mg/dL en 48 h, 1.5 veces el basal, o diuresis baja 6 horas' },
+      { metodo: 'Criterios y estadio (calculadora disponible)', interpretacion: 'Calcula el estadio, muestra por separado el de creatinina y el de diuresis, y distingue la lesión transitoria de la persistente.', cutoff: 'Basta un criterio: 0.3 mg/dL en 48 h, 1.5 veces el basal, o diuresis baja 6 horas' },
       { metodo: 'Orientación prerrenal, renal o posrenal (calculadora disponible)', interpretacion: 'Combina contexto, sedimento, ecografía e índices urinarios, avisando de cuando la excreción fraccional de sodio no es interpretable.', cutoff: 'Con diuréticos, la excreción fraccional de sodio no vale: usar la de UREA' },
       { metodo: 'Indicación de depuración extrarrenal (calculadora disponible)', interpretacion: 'Reúne las indicaciones que no se discuten y sitúa la pregunta del momento de inicio en lo que han mostrado los ensayos.', cutoff: 'Sin indicación establecida, adelantarse por sistema no mejora la supervivencia' },
       { metodo: 'Ecografía renal y de vías urinarias', interpretacion: 'Descarta la OBSTRUCCIÓN, que es la causa que más rápido se resuelve. Valora además el tamaño renal y la ecogenicidad, que orientan sobre si hay enfermedad crónica de base.', cutoff: 'Riñones pequeños e hiperecogénicos sugieren enfermedad crónica, no lesión aguda' },
@@ -198,13 +195,13 @@ export const content = {
     ]
   },
   clasificacion: {
-    compensada_descompensada: `Se clasifica por <strong>gravedad</strong> en tres estadios, definidos por la creatinina y por la diuresis, y por <strong>localización</strong> en prerrenal, renal y posrenal, que es la división que orienta el tratamiento. El borrador de la guía de 2026 añade dos ejes más: la <strong>duración</strong> (transitoria si dura 48 horas o menos, persistente si dura más y hasta 7 días, y <strong>enfermedad renal aguda</strong> entre los 7 días y los 3 meses) y la presencia de un <strong>biomarcador de daño</strong>, que permite separar por primera vez el descenso funcional del filtrado del daño estructural real.`,
+    compensada_descompensada: `Se clasifica por <strong>gravedad</strong> en tres estadios, definidos por la creatinina y por la diuresis, y por <strong>localización</strong> en prerrenal, renal y posrenal, que es la división que orienta el tratamiento. También importa la <strong>duración</strong>: transitoria si dura 48 horas o menos, persistente si dura más y hasta 7 días, y <strong>enfermedad renal aguda</strong> entre los 7 días y los 3 meses.`,
     escalas: [
-      { nombre: 'Criterios y estadio (calculadora disponible)', componentes: 'Creatinina actual y basal, tiempo transcurrido, diuresis por kilo y hora y su duración, e inicio o no de depuración extrarrenal.', formula: 'Diagnóstico con un solo criterio. Estadio 1: creatinina 1.5 a 1.9 veces el basal o ascenso de 0.3 mg/dL, o diuresis baja de 6 a 12 horas. Estadio 2: 2 a 2.9 veces, o diuresis baja más de 12 horas. Estadio 3: 3 veces o más, o llegar a 4.0 mg/dL, o iniciar depuración, o diuresis por debajo de 0.3 mL/kg/h más de 24 horas o anuria más de 12 horas.', interpretacion: 'Se toma el estadio MÁS ALTO entre el que da la creatinina y el que da la diuresis. El borrador de 2026 propone dejar de colapsarlos en un número e informar los tres ejes por separado, porque un paciente C1 U3 y otro C3 U0 tienen problemas distintos.' },
-      { nombre: 'Lesión transitoria frente a persistente', componentes: 'Duración del ascenso de creatinina o del descenso de diuresis.', formula: 'Transitoria si dura 48 horas o menos. Persistente si dura más de 48 horas y hasta 7 días. Más allá de 7 días y hasta 3 meses se habla de ENFERMEDAD renal aguda.', interpretacion: 'Es una distinción del borrador de 2026 con valor pronóstico: la transitoria suele ser funcional y reversible, y la persistente se asocia a daño estructural y a mayor riesgo de enfermedad renal crónica posterior.' },
+      { nombre: 'Criterios y estadio (calculadora disponible)', componentes: 'Creatinina actual y basal, tiempo transcurrido, diuresis por kilo y hora y su duración, e inicio o no de depuración extrarrenal.', formula: 'Diagnóstico con un solo criterio. Estadio 1: creatinina 1.5 a 1.9 veces el basal o ascenso de 0.3 mg/dL, o diuresis baja de 6 a 12 horas. Estadio 2: 2 a 2.9 veces, o diuresis baja más de 12 horas. Estadio 3: 3 veces o más, o llegar a 4.0 mg/dL, o iniciar depuración, o diuresis por debajo de 0.3 mL/kg/h más de 24 horas o anuria más de 12 horas.', interpretacion: 'Se toma el estadio MÁS ALTO entre el que da la creatinina y el que da la diuresis. Conviene anotar los dos: quien casi no orina con creatinina poco alta y quien orina bien con creatinina muy alta tienen problemas distintos.' },
+      { nombre: 'Lesión transitoria frente a persistente', componentes: 'Duración del ascenso de creatinina o del descenso de diuresis.', formula: 'Transitoria si dura 48 horas o menos. Persistente si dura más de 48 horas y hasta 7 días. Más allá de 7 días y hasta 3 meses se habla de ENFERMEDAD renal aguda.', interpretacion: 'Tiene valor pronóstico: la persistente progresa más a enfermedad renal aguda que la transitoria.' },
       { nombre: 'Orientación prerrenal, renal o posrenal (calculadora disponible)', componentes: 'Contexto clínico, sedimento urinario, ecografía, excreción fraccional de sodio o de urea, y uso de diuréticos.', formula: 'Excreción fraccional de sodio por debajo del 1% orienta a prerrenal y por encima del 2% a necrosis tubular, siempre que el paciente NO tome diuréticos. Con diuréticos se usa la de urea, con un umbral en torno al 35%.', interpretacion: 'Es una ayuda, no un arbitro. Hay causas renales con sodio urinario bajo, como el contraste, la rabdomiólisis y el síndrome hepatorrenal, y el sedimento y la ecografía aportan más que cualquier índice.' },
       { nombre: 'Indicación de depuración extrarrenal (calculadora disponible)', componentes: 'Acidosis, alteraciones electrolíticas, intoxicación, sobrecarga de volumen y síntomas urémicos.', formula: 'Regla mnemotécnica de cinco indicaciones que no se discuten cuando son graves o refractarias al tratamiento médico.', interpretacion: 'La pregunta discutida no es esa sino cuando empezar en el paciente que aun no cumple ninguna. Los grandes ensayos no encontraron beneficio en supervivencia al adelantarse, y una parte relevante de los pacientes manejados de forma conservadora nunca llegó a necesitarla.' },
-      { nombre: 'Criterios de resolución', componentes: 'Creatinina o cistatina C respecto al basal, y filtrado estimado a los 3 meses.', formula: 'Resolución COMPLETA de la lesión aguda: creatinina por debajo de 1.2 veces el basal en 7 días. PARCIAL: entre 1.2 y menos de 1.5 veces el basal en ese plazo.', interpretacion: 'Proceden del borrador de 2026 y son útiles porque obligan a mirar el final del episodio y no solo su comienzo. Una lesión que no resuelve del todo es la que más riesgo tiene de dejar enfermedad renal crónica.' },
+      { nombre: 'Recuperación tras el episodio', componentes: 'Creatinina respecto al basal a los 7 días, y filtrado estimado y albuminuria a los 3 meses.', formula: 'Si a los 7 días sigue cumpliendo al menos el estadio 1, ya es ENFERMEDAD renal aguda. Si persiste más de 3 meses, enfermedad renal crónica.', interpretacion: 'Obliga a mirar el final del episodio y no solo su comienzo. Quien no vuelve a su basal es quien más riesgo tiene de enfermedad renal crónica.' },
       { nombre: 'Riesgo de enfermedad renal crónica posterior', componentes: 'Gravedad del episodio, duración, número de episodios, función basal y comorbilidad.', formula: 'Valoración clínica: a mayor estadio, mayor duración y más episodios, mayor riesgo.', interpretacion: 'Un episodio de lesión renal aguda multiplica el riesgo de enfermedad renal crónica y de mortalidad a largo plazo, y sin embargo el seguimiento tras el alta casi nunca se organiza. Es una de las omisiones más repetidas de todo el tema.' }
     ]
   },
@@ -337,7 +334,7 @@ export const content = {
       epidemiologia: 'Un episodio de lesión renal aguda multiplica el riesgo posterior de enfermedad renal crónica, de enfermedad cardiovascular y de mortalidad, y el riesgo aumenta con la gravedad y con el número de episodios. Pese a ello, el seguimiento tras el alta es la excepción y no la norma.',
       factores_riesgo: ['Estadio elevado del episodio', 'Duración prolongada de la lesión', 'Episodios repetidos', 'Necesidad de depuración extrarrenal', 'Enfermedad renal crónica previa', 'Edad avanzada', 'Diabetes e hipertensión', 'Insuficiencia cardiaca', 'Proteinuria residual', 'Ausencia de seguimiento tras el alta'],
       clinica: 'Habitualmente silente. El paciente sale del hospital con una creatinina que parece aceptable y nadie vuelve a mirarla. Los síntomas, cuando aparecen, ya corresponden a una enfermedad renal crónica avanzada.',
-      criterios_dx: 'Se habla de ENFERMEDAD RENAL AGUDA en el periodo que va desde los 7 días hasta los 3 meses tras el episodio. Los criterios de resolución completa y parcial se detallan en la calculadora del tema.',
+      criterios_dx: 'Se habla de ENFERMEDAD RENAL AGUDA en el periodo que va desde los 7 días hasta los 3 meses tras el episodio. Es decir: a los 7 días todavía cumple al menos el estadio 1.',
       laboratorio: 'Creatinina y filtrado estimado, cociente albúmina-creatinina en orina, iones y hemograma. La PROTEINURIA residual es el mejor marcador de que ha quedado daño y el que más se olvida pedir.',
       imagen: 'Ecografía de control si hubo obstrucción o si se sospecha enfermedad estructural. No es necesaria de rutina.',
       complementarios: 'Una consulta de revisión a los 3 meses, con analítica y con revisión de la medicación. Es una intervención sencilla, barata y prácticamente inexistente en la práctica.',
@@ -372,7 +369,7 @@ export const content = {
 // lo que ya se veia no cambie. La precision es de FICHA, no de campo: afinar cual de las fuentes
 // sostiene cada campo es una pasada posterior (ver .claude/atribucion-citas.md).
 export const compCites = {
-  'Criterios, estadio y reconocimiento precoz': { definicion: [1, 2, 9], criterios_dx: [1, 2, 9], laboratorio: [1, 2, 9], tx_farmacologico: [1, 2, 9] },
+  'Criterios, estadio y reconocimiento precoz': { definicion: [1, 9], criterios_dx: [1, 9], laboratorio: [1, 9], tx_farmacologico: [1, 9] },
   'Prerrenal, renal y posrenal': { definicion: [9, 10], criterios_dx: [9, 10], laboratorio: [9, 10], tx_farmacologico: [9, 10] },
   'Necrosis tubular aguda en el paciente crítico': { definicion: [1, 14, 16], criterios_dx: [1, 16], laboratorio: [1, 16], tx_farmacologico: [1, 14, 16] },
   'Nefrotoxicidad por fármacos y contraste': { definicion: [4, 11, 12], criterios_dx: [4, 11, 12], laboratorio: [4, 11, 12], tx_farmacologico: [4, 11, 12] },
@@ -396,11 +393,11 @@ export const estigmas = [
 ];
 export const biopsia = null;
 export const escalaRefs = {
-  'Criterios y estadio (calculadora disponible)': [1, 2],
+  'Criterios y estadio (calculadora disponible)': [1],
   'Lesión transitoria frente a persistente': [2, 3],
   'Orientación prerrenal, renal o posrenal (calculadora disponible)': [9, 10],
   'Indicación de depuración extrarrenal (calculadora disponible)': [5, 6, 7, 8],
-  'Criterios de resolución': [2, 3],
+  'Recuperación tras el episodio': [2, 3],
   'Riesgo de enfermedad renal crónica posterior': [13, 3]
 };
 export const escalaCalc = {
@@ -446,6 +443,6 @@ export const arbol = {
     ] }
   ]
 };
-export const diagCites = { laboratorio: [1, 2, 10], no_invasivos: [1, 2, 9], imagen: [9, 4] };
+export const diagCites = { laboratorio: [1, 9, 10], no_invasivos: [1, 2, 9], imagen: [9, 4] };
 export const clasificacionCite = [1, 2, 3];
 export const seguimientoCite = [1, 4, 13];

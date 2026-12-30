@@ -5989,7 +5989,9 @@ async function run() {
   // el consenso de hiperferritinemia metabólica de 2023, EASL 2012 y AASLD 2022 (Wilson) y seis fuentes de amiloidosis.
   // 29/12/2026: +63 al nacer `neoplasias-pancreas-biliar`, a cero huecos: 25 fichas con 21 fuentes (ESMO, Japón, REDISCOVER, BSG, SEOM, guías de quistes, CAPS y otras).
   // 29/12/2026: +62 al nacer `tumores-hepaticos`, a cero huecos: 25 fichas con 19 fuentes (AASLD, BSG, BEACON, BCLC, Corea, ESGAR y otras).
-  const ATRIB_TOTAL_MINIMO = 7110;
+  // 29/12/2026: -2, deliberado: se quita de `nefropatia-diabetica-hipertensiva` la ficha «Lo que mueve el borrador de 2026», cuya única
+  // fuente era un borrador en revisión pública de KDIGO. Decisión de Walter: solo un aviso, sin cifras. Los huecos no cambian (83).
+  const ATRIB_TOTAL_MINIMO = 7108;
 
   const atribPorTema = {};
   let atribTotal = 0, atribCampos = 0;

@@ -9,7 +9,7 @@
 //   - aVR: [23] presenta dos oclusiones completas del tronco sin elevación en aVR. [22] no lo encontró predictor independiente de muerte.
 //   - Bloqueo de rama izquierda: [24] validó su regla en 107 pacientes; [15] pide tratar como infarto si la sospecha es alta, diga lo que diga la regla.
 //   - QT con QRS ancho: [8] resta (QRS - 100). [34] usa otra fórmula y solo se probó en bloqueo bifascicular con estimulación.
-//   - QT largo: 470 y 480 ms en [8]; [43] cita 450 y 460. El corte de diagnóstico congénito es el de [35].
+//   - QT por niveles: normal por debajo de 450 y 460 ms en [44] y [43]; largo desde 470 y 480 en [8]; peligro por encima de 500. El corte de diagnóstico congénito es el de [35].
 //   - PR: [43] recoge límites de 216 y 224 ms en nigerianos sanos. El de 200 ms es una convención.
 //   - Hipertrofia: tres reglas con cortes distintos por sexo, [29] y [30]. Ninguna descarta.
 //   - Morfología de las ramas: descrita con [12] (V1) y [9]. No hay guía abierta con los criterios completos.
@@ -68,7 +68,8 @@ export const bibliografia = [
   'Swe T, Dogar MH. Type 1 Brugada pattern electrocardiogram induced by hypokalemia. J Family Med Prim Care. 2016;5(3):709-711. doi:10.4103/2249-4863.197295',
   'Khatiwada P, Clark L, Khunger A, Rijal BB, Ritter J. A Case Report of Flecainide Toxicity With Review of Literature. Cureus. 2022;14(2):e22261. doi:10.7759/cureus.22261',
   'Maeda S, Abe I, Zaizen H, Takahashi N. J-wave change during rewarming therapy for accidental hypothermia. Acute Med Surg. 2021;8(1):e628. doi:10.1002/ams2.628',
-  'Egharevba JE, Uche CN, Egwim CN, Grace A, Olwit G, Pitua I, et al. Sex and Age Differences in Electrocardiographic Parameters Among Adults With Normal ECGs at a Single Diagnostic Centre in Owerri, Nigeria: A Retrospective Cross-Sectional Study. Ann Noninvasive Electrocardiol. 2026;31(6):e70257. doi:10.1111/anec.70257'
+  'Egharevba JE, Uche CN, Egwim CN, Grace A, Olwit G, Pitua I, et al. Sex and Age Differences in Electrocardiographic Parameters Among Adults With Normal ECGs at a Single Diagnostic Centre in Owerri, Nigeria: A Retrospective Cross-Sectional Study. Ann Noninvasive Electrocardiol. 2026;31(6):e70257. doi:10.1111/anec.70257',
+  'Khatib R, Sabir FRN, Omari C, Pepper C, Tayebjee MH. Managing drug-induced QT prolongation in clinical practice. Postgrad Med J. 2021;97(1149):452-458. doi:10.1136/postgradmedj-2020-138661'
 ];
 
 export const content = {
@@ -87,7 +88,7 @@ export const content = {
     no_invasivos: [
       { metodo: 'PR', interpretacion: 'Del inicio de la P al inicio del QRS. Largo: bloqueo de primer grado. Corto: buscar onda delta.', cutoff: '120 a 200 ms (3 a 5 cuadritos)' },
       { metodo: 'QRS', interpretacion: 'Ancho: bloqueo de rama, ritmo ventricular, preexcitación, marcapasos, potasio alto o un fármaco.', cutoff: 'Ancho: 120 ms o más (3 cuadritos)' },
-      { metodo: 'QTc', interpretacion: 'Del inicio del QRS al final de la T, corregido por la frecuencia.', cutoff: 'Largo: 470 ms o más en hombres, 480 o más en mujeres' },
+      { metodo: 'QTc', interpretacion: 'Del inicio del QRS al final de la T, corregido por la frecuencia.', cutoff: 'Prolongado: 450 ms o más en hombres, 460 en mujeres. Largo: 470 y 480. Riesgo alto: más de 500' },
       { metodo: 'Eje', interpretacion: 'Hacia dónde va el QRS. Se saca con I, II y III.', cutoff: '-30° a 90°' }
     ],
     imagen: [
@@ -345,12 +346,12 @@ export const content = {
     {
       nombre: 'QT largo', color: '#8a3d5a',
       definicion: 'Los ventrículos tardan en recargarse. El riesgo es la <strong>torsade de pointes</strong>.',
-      criterios_dx: 'QTc de <strong>470 ms o más en hombres y 480 o más en mujeres</strong>. Medir en II o V5 hasta donde la bajada de la T, prolongada con una tangente, corta la línea de base. No incluir la onda U.',
+      criterios_dx: '<strong>Prolongado</strong>: 450 ms o más en hombres, 460 en mujeres. <strong>Largo</strong>: 470 y 480. <strong>Riesgo alto</strong>: más de 500. Medir en II o V5 hasta donde la bajada de la T, prolongada con una tangente, corta la línea de base. No incluir la onda U.',
       laboratorio: 'Potasio, magnesio y calcio. El QTc de 480 ms o más <strong>en ECG repetidos</strong>, sin otra causa, diagnostica QT largo congénito.',
       complementarios: 'Con frecuencia alta, Bazett exagera: usar Fridericia o Hodges. Con QRS ancho, descontar lo que pasa de 100 ms.',
       dx_diferencial: 'QT corto: pensar en <strong>calcio alto</strong>.',
-      tx_farmacologico: 'Con más de <strong>500 ms</strong>, suspender el fármaco que lo alarga. Torsade: <strong>magnesio intravenoso</strong>, aunque el magnesio sea normal.',
-      algoritmo: ['Medir a mano', 'Corregir', '¿Más de 500?', 'Suspender fármacos', 'Potasio y magnesio']
+      tx_farmacologico: 'Prolongado: revisar qué fármacos toma antes de sumar otro que lo alargue. Con más de <strong>500 ms</strong>, suspender el fármaco que lo alarga. Torsade: <strong>magnesio intravenoso</strong>, aunque el magnesio sea normal.',
+      algoritmo: ['Medir a mano', 'Corregir', '¿Desde 450 o 460? Revisar fármacos y electrolitos', '¿Más de 500? Suspender el fármaco', 'Potasio y magnesio']
     },
     {
       nombre: 'Potasio alto', color: '#8c2e3a', figura: 'potasio',
@@ -433,7 +434,7 @@ export const compCites = {
   'Takotsubo': { criterios_dx: [27], epidemiologia: [27] },
   'Ventrículo izquierdo grande': { criterios_dx: [29, 30], complementarios: [30], dx_diferencial: [1], pronostico: [28] },
   'Ventrículo derecho y embolia pulmonar': { criterios_dx: [32], complementarios: [31], criterios_tips: [32] },
-  'QT largo': { criterios_dx: [8, 33], laboratorio: [35], complementarios: [8, 34, 43], tx_farmacologico: [35] },
+  'QT largo': { criterios_dx: [8, 33, 44], laboratorio: [35], complementarios: [8, 34, 43], tx_farmacologico: [35, 44] },
   'Potasio alto': { criterios_dx: [36], laboratorio: [37, 38], pronostico: [36] },
   'Potasio bajo': { criterios_dx: [39], laboratorio: [35], dx_diferencial: [1, 40] },
   'Patrón de Brugada': { criterios_dx: [35], factores_riesgo: [35, 40], dx_diferencial: [5, 35] },
@@ -454,7 +455,7 @@ export const estigmas = [
 export const escalaRefs = {
   'Frecuencia (calculadora disponible)': [1],
   'Eje eléctrico (calculadora disponible)': [1],
-  'QT corregido (calculadora disponible)': [8, 33],
+  'QT corregido (calculadora disponible)': [8, 33, 44],
   '¿El ST está elevado? (calculadora disponible)': [15, 16],
   'Infarto con bloqueo de rama izquierda (calculadora disponible)': [24, 15],
   'Hipertrofia del ventrículo izquierdo (calculadora disponible)': [29, 30]

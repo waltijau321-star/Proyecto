@@ -86,7 +86,7 @@ export const calculators = [
       if (qrs < 40 || qrs > 300 || qrs >= qt) return revisa('Revisa el QRS', 'Va en milisegundos y es más corto que el QT.');
       const c = qtCorregido(qt, fc), ancho = qrs >= 120, resta = ancho ? qrs - 100 : 0;
       const [b, f, h] = [c.bazett, c.fridericia, c.hodges].map(x => Math.round(x - resta));
-      const corte = sexo === 'h' ? 470 : 480;
+      const [normal, corte] = sexo === 'h' ? [450, 470] : [460, 480];
       const detalle = [`Fridericia ${f} ms · Hodges ${h} ms · Bazett ${b} ms.`];
       if (ancho) detalle.push(`Ya se restaron ${resta} ms por el QRS ancho. Es una estimación.`);
       if (fc > 100) detalle.push('Con frecuencia alta, Bazett exagera.');
@@ -94,11 +94,12 @@ export const calculators = [
       const base = { qtc: f, bazett: b, hodges: h };
       if (f > 500) return { ...base, nivel: 'peligro', titulo: `QTc ${f} ms: riesgo alto`, color: C_ROJO, detalle: [...detalle, 'Suspender el fármaco que lo alarga.', 'Potasio, magnesio y calcio. Monitor.', 'Torsade: magnesio intravenoso.'] };
       if (f >= corte) return { ...base, nivel: 'largo', titulo: `QTc ${f} ms: largo`, color: C_AMBAR, detalle: [...detalle, 'Revisar fármacos, potasio y magnesio.', 'Repetir. Si sigue en 480 o más sin otra causa, estudiar QT largo congénito.'] };
-      if (Math.max(b, h) >= corte) return { ...base, nivel: 'limite', titulo: `QTc ${f} ms: las fórmulas no coinciden`, color: C_AMBAR, detalle: [...detalle, `Al menos una llega a ${corte} ms. Repetir con frecuencia más cercana a 60.`] };
+      if (f >= normal) return { ...base, nivel: 'prolongado', titulo: `QTc ${f} ms: prolongado`, color: C_AMBAR, detalle: [...detalle, 'Revisar fármacos, potasio, magnesio y calcio.', 'No sumar otro fármaco que lo alargue sin repetir el trazo.'] };
+      if (Math.max(b, h) >= normal) return { ...base, nivel: 'limite', titulo: `QTc ${f} ms: las fórmulas no coinciden`, color: C_AMBAR, detalle: [...detalle, `Al menos una llega a ${normal} ms. Repetir con frecuencia más cercana a 60.`] };
       if (f < 340) return { ...base, nivel: 'corto', titulo: `QTc ${f} ms: corto`, color: C_AMBAR, detalle: [...detalle, 'Volver a medir y pedir calcio.'] };
-      return { ...base, nivel: 'normal', titulo: `QTc ${f} ms: no es largo`, color: C_VERDE, detalle };
+      return { ...base, nivel: 'normal', titulo: `QTc ${f} ms: normal`, color: C_VERDE, detalle };
     },
-    format: r => formatear(r, 'El título usa Fridericia. Cortes de 470 (hombres) y 480 ms (mujeres); otros autores usan 450 y 460. En fibrilación auricular, promediar varios latidos.')
+    format: r => formatear(r, 'El título usa Fridericia. Prolongado desde 450 ms (hombres) y 460 (mujeres); largo desde 470 y 480; riesgo alto con más de 500. En fibrilación auricular, promediar varios latidos.')
   },
   {
     key: 'ecgSt',

@@ -1,8 +1,7 @@
 // topics/lesion-renal-aguda/calculators.js
 // 3 herramientas:
-// - kdigo-lra: comprueba los criterios diagnosticos, calcula el estadio clasico (KDIGO 2012) y en
-//   paralelo la notacion de TRES EJES (C, U, B) que propone el borrador KDIGO 2026 que hay en
-//   Bibliografia/, y distingue lesion transitoria de persistente.
+// - kdigo-lra: comprueba los criterios diagnosticos, calcula el estadio (KDIGO 2012), dice cual da la
+//   creatinina y cual la diuresis, y distingue lesion transitoria de persistente.
 // - localizar-lra: orienta a prerrenal, renal o posrenal, calculando la excrecion fraccional de
 //   sodio o la de UREA segun corresponda, y avisando de cuando no es interpretable.
 // - indicacion-depuracion: las indicaciones que no se discuten, y la evidencia sobre el momento
@@ -13,7 +12,7 @@
 export const calculators = [
   {
     key: 'kdigo-lra', title: 'Criterios y estadio de lesión renal aguda', accent: '#3a6b7a',
-    subtitle: 'Estadio clásico y notación de tres ejes del borrador de 2026',
+    subtitle: 'KDIGO 2012, con duración',
     incompleteMsg: 'Introduce la creatinina actual y la basal, y elige la diuresis y su duración.',
     fields: [
       { name: 'crAct', id: 'lr-kd-a', type: 'number', step: '0.01', label: 'Creatinina actual (mg/dL)', placeholder: 'ej. 2.4', row: 'r1' },
@@ -30,16 +29,11 @@ export const calculators = [
         { v: 'larga', t: 'Más de 48 horas y hasta 7 días' },
         { v: 'akd', t: 'Más de 7 días' }
       ] },
-      { name: 'biomarcador', id: 'lr-kd-bm', type: 'select', label: 'Biomarcador de daño renal, si se ha medido', row: 'r3', options: [
-        { v: 'nd', t: 'No medido' },
-        { v: 'neg', t: 'Negativo' },
-        { v: 'pos', t: 'Positivo' }
-      ] },
       { name: 'trs', id: 'lr-kd-t', type: 'checkbox', label: 'Se ha iniciado depuración extrarrenal' },
-      { type: 'note', text: 'Basta UN criterio para el diagnóstico. El estadio se toma del eje MÁS ALTO entre creatinina y diuresis. El borrador de la guía de 2026, que esta en revisión publica, propone dejar de dar un estadio único e informar los tres ejes por separado (C de creatinina, U de diuresis y B de biomarcador), porque un paciente C1 U3 y otro C3 U0 tienen problemas distintos. Ese borrador añade además la cistatina C como alternativa a la creatinina cuando esta es poco fiable.' }
+      { type: 'note', text: 'Basta UN criterio para el diagnóstico. El estadio se toma del eje MÁS ALTO entre creatinina y diuresis.' }
     ],
     compute(v) {
-      if (v.crAct == null || v.crBas == null || !v.diuresis || !v.duracion || !v.biomarcador) return null;
+      if (v.crAct == null || v.crBas == null || !v.diuresis || !v.duracion) return null;
       if (!(v.crAct > 0 && v.crAct <= 30)) return { invalido: true };
       if (!(v.crBas > 0 && v.crBas <= 30)) return { invalido: true };
       if (v.horas != null && !(v.horas >= 0 && v.horas <= 2000)) return { invalido: true };
@@ -61,12 +55,11 @@ export const calculators = [
       else c = 0;
       const u = { normal: 0, u1: 1, u2: 2, u3: 3 }[v.diuresis];
       const estadio = Math.max(c, u);
-      const b = v.biomarcador === 'pos' ? 'B1' : v.biomarcador === 'neg' ? 'B0' : null;
 
       const dur = { corta: 'TRANSITORIA', larga: 'PERSISTENTE', akd: 'ENFERMEDAD RENAL AGUDA' }[v.duracion];
       return {
-        diagnostico: criterios.length > 0, criterios, ratio, delta, c, u, b, estadio, dur,
-        trs: !!v.trs, discordante: Math.abs(c - u) >= 2, sinBio: v.biomarcador === 'nd',
+        diagnostico: criterios.length > 0, criterios, ratio, delta, c, u, estadio, dur,
+        trs: !!v.trs, discordante: Math.abs(c - u) >= 2,
         sinHoras: v.horas == null, crAct: v.crAct
       };
     },
@@ -79,8 +72,8 @@ export const calculators = [
         return s;
       }
       s = `<strong>Lesión renal aguda, ESTADIO ${r.estadio}.</strong> Cumple ${r.criterios.length} criterio${r.criterios.length > 1 ? 's' : ''}: ${r.criterios.join('; ')}.`;
-      s += `<br><strong style="color:#3a6b7a;">Notación de tres ejes del borrador de 2026: C${r.c} U${r.u}${r.b ? ' ' + r.b : ''}.</strong>`;
-      if (r.discordante) s += ` <span style="color:#8a6a1f;">Los dos ejes discrepan de forma marcada</span>, y ese es justamente el argumento para informarlos por separado: el estadio único se queda con el peor y pierde el resto de la información.`;
+      s += `<br><strong style="color:var(--ink);">Por creatinina: ${r.c || 'sin criterio'}. Por diuresis: ${r.u || 'sin criterio'}.</strong>`;
+      if (r.discordante) s += ` <span style="color:#8a6a1f;">Los dos discrepan mucho.</span> Anotar ambos: el estadio único se queda con el peor.`;
       if (r.u > r.c) s += '<br><span style="opacity:.8;">Aquí el estadio lo marca la DIURESIS, no la creatinina. Es la situación habitual en las primeras horas y la razón de que cuantificarla adelante el diagnóstico.</span>';
       if (r.trs) s += '<br><span style="opacity:.8;">Haber iniciado depuración extrarrenal clasifica automáticamente como estadio 3, con independencia de la cifra de creatinina.</span>';
       if (r.crAct >= 4.0 && r.ratio < 3) s += '<br><span style="opacity:.8;">La creatinina ha alcanzado 4.0 mg/dL, que por si sola define el estadio 3 aunque el cociente respecto al basal no llegue a 3.</span>';
@@ -88,12 +81,10 @@ export const calculators = [
       if (r.dur === 'TRANSITORIA') s += 'Suele ser funcional y reversible. Aun así hay que retirar los nefrotóxicos y corregir la causa, porque lo que empieza siendo funcional se vuelve estructural si el insulto continua.';
       else if (r.dur === 'PERSISTENTE') s += 'Más allá de 48 horas se asocia a daño estructural y a mayor riesgo de enfermedad renal crónica posterior. Conviene revisar si sigue habiendo un insulto activo.';
       else s += 'Pasados 7 días se habla de enfermedad renal aguda, un periodo que llega hasta los 3 meses y en el que se decide si la función se recupera del todo, en parte o nada. Es el momento de asegurar el SEGUIMIENTO tras el alta.';
-      if (r.sinBio) s += '<br><span style="opacity:.75;">No se ha medido ningún biomarcador de daño. El borrador de 2026 los incorpora para separar el descenso funcional del filtrado del daño estructural real, algo que la creatinina sola no distingue.</span>';
-      else if (r.b === 'B1') s += '<br><span style="color:#8c3a34;">Biomarcador de daño POSITIVO:</span> apoya que hay lesión estructural y no solo un descenso funcional del filtrado.';
       if (r.sinHoras) s += '<br><span style="opacity:.75;">No se ha indicado el tiempo transcurrido desde el basal. Los criterios tienen plazo: 48 horas para el ascenso de 0.3 mg/dL y 7 días para el cociente de 1.5.</span>';
       return s;
     },
-    fragment: r => r.invalido ? 'valores no válidos' : (r.diagnostico ? `lesión renal aguda estadio ${r.estadio} (C${r.c} U${r.u}), ${r.dur.toLowerCase()}` : 'sin criterios de lesión renal aguda')
+    fragment: r => r.invalido ? 'valores no válidos' : (r.diagnostico ? `lesión renal aguda estadio ${r.estadio}, ${r.dur.toLowerCase()}` : 'sin criterios de lesión renal aguda')
   },
 
   {

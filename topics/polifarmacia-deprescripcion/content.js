@@ -5,8 +5,9 @@
 //   [3] Guía australiana de deprescripción, resumen de 2026: qué retirar, cómo bajar y cada cuánto vigilar. Todo es consenso: no hay evidencia moderada ni alta.
 //   [4] STOPP/START versión 3, 2023: solo el artículo. La lista de los 190 criterios está en un anexo que no se usó.
 //   [5] a [8] Guías canadienses: IBP 2017, benzodiacepinas 2018, antipsicóticos 2018 y antihiperglucemiantes 2017. [9] Estatinas 2026.
-//   [10] Cockcroft y Gault 1976: la fórmula de la calculadora renal.
+//   [10] Cockcroft y Gault 1976: la fórmula de la calculadora renal. [11] Guía conjunta de 2025 para bajar benzodiacepinas.
 // Lo que el tema resuelve así:
+//   - Benzodiacepinas: ritmo de [11], de 5 a 10 % cada 2 a 4 semanas. [11] excluye a los hipnóticos Z: para ellos sigue [6], 25 % cada 2 semanas.
 //   - IBP: [5] revisa desde las 4 semanas sin síntomas; [1] pide no pasar de 8 sin un motivo. Se dicen los dos plazos.
 //   - Glucosa: [8] acepta HbA1c por debajo de 8,5 % en el mayor frágil. El tema de diabetes usa <8 %: ambas son metas laxas y se individualizan.
 //   - Estatinas: [9] sugiere continuarlas fuera del final de la vida, aun en prevención primaria. No se presentan como fármaco que sobra por la edad.
@@ -33,7 +34,8 @@ export const bibliografia = [
   'Bjerre LM, Farrell B, Hogel M, Graham L, Lemay G, McCarthy L, et al. Deprescribing antipsychotics for behavioural and psychological symptoms of dementia and insomnia: evidence-based clinical practice guideline. Can Fam Physician. 2018;64(1):17-27. PMC5962971',
   'Farrell B, Black C, Thompson W, McCarthy L, Rojas-Fernandez C, Lochnan H, et al. Deprescribing antihyperglycemic agents in older persons: evidence-based clinical practice guideline. Can Fam Physician. 2017;63(11):832-843. PMC5685444',
   'Thompson W, Barry AR, McCarthy LM, Pan J, Peixoto C, Lemay G, et al. Deprescribing statins for adults 65 years of age and older: evidence-based clinical practice guideline. Can Fam Physician. 2026;72(9):534-545. doi:10.46747/cfp.7209534',
-  'Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. Nephron. 1976;16(1):31-41. doi:10.1159/000180580'
+  'Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. Nephron. 1976;16(1):31-41. doi:10.1159/000180580',
+  'Brunner E, Chen CA, Klein T, Maust D, Mazer-Amirshahi M, Mecca M, et al. Joint clinical practice guideline on benzodiazepine tapering: considerations when risks outweigh benefits. J Gen Intern Med. 2025;40(12):2814-2859. doi:10.1007/s11606-025-09499-2'
 ];
 
 export const content = {
@@ -67,7 +69,7 @@ export const content = {
       { nombre: 'Las cuatro razones para retirar', componentes: 'Indicación · daño · síntoma · prevención', formula: '1) Sin indicación clara, con una contraindicación, o parte de una cascada de prescripción. 2) El daño o una interacción pesan más que el beneficio. 3) Era para un síntoma que ya se resolvió y es poco probable que vuelva. 4) Es para prevenir, y el beneficio es incierto o no llegará a verse.', interpretacion: 'Basta una. Si ninguna se cumple y coincide con lo que el paciente quiere, se continúa.' },
       { nombre: 'Sedantes y anticolinérgicos juntos (calculadora disponible)', componentes: 'Fármacos activos en el SNC · anticolinérgicos fuertes · opioide', formula: 'Evitar: 3 o más activos en el SNC; opioide con benzodiacepina; opioide con gabapentina o pregabalina; 2 anticolinérgicos.', interpretacion: 'Excepción: al pasar de un opioide a un gabapentinoide, o al usarlo para bajar la dosis del opioide, y con cautela.' },
       { nombre: 'Fármacos según la función renal (calculadora disponible)', componentes: 'Edad · peso · sexo · creatinina', formula: 'Depuración (mL/min) = (140 − edad) × peso ÷ (72 × creatinina), × 0,85 en la mujer.', interpretacion: 'Beers usa la depuración de creatinina, no la filtración estimada, para casi todos sus cortes. La excepción es el baclofeno.' },
-      { nombre: 'Plan de retirada (calculadora disponible)', componentes: 'Tipo de fármaco · dosis', formula: 'Benzodiacepina: bajar 25 % cada 2 semanas y 12,5 % al final. Antipsicótico en demencia: 75, 50 y 25 %, cada 2 semanas. Otros con riesgo de retirada: la mitad cada 2 a 4 semanas.', interpretacion: 'Son puntos de partida. Si aparecen síntomas, se mantiene la dosis y se sigue más despacio.' },
+      { nombre: 'Plan de retirada (calculadora disponible)', componentes: 'Tipo de fármaco · dosis', formula: 'Benzodiacepina: bajar de 5 a 10 % cada 2 a 4 semanas. Hipnótico Z: 25 % cada 2 semanas y 12,5 % al final. Antipsicótico en demencia: 75, 50 y 25 %, cada 2 semanas. Otros con riesgo de retirada: la mitad cada 2 a 4 semanas.', interpretacion: 'Son puntos de partida. Si aparecen síntomas, se mantiene la dosis y se sigue más despacio.' },
       { nombre: '¿Sigue haciendo falta el IBP? (calculadora disponible)', componentes: 'Motivo · semanas · síntomas · AINE y factores de riesgo', formula: 'Continúa: esófago de Barrett, esofagitis grave (C o D), úlcera que sangró, hipersecreción o AINE con riesgo. Los demás: bajar la dosis o tomarlo a demanda.', interpretacion: 'Revisar los síntomas a las 4 y a las 12 semanas.' }
     ]
   },
@@ -194,12 +196,12 @@ export const content = {
       laboratorio: 'No aplica.',
       dx_diferencial: 'Lo que quita el sueño: apnea, piernas inquietas, dolor, nicturia, depresión, cafeína, alcohol y otros fármacos.',
       tx_medico: 'Terapia cognitivo-conductual para el insomnio: es la primera línea en el insomnio crónico, también en formato digital. La higiene del sueño sola no basta.',
-      tx_farmacologico: 'Bajar 25 % de la dosis cada 2 semanas y, al final, 12,5 % cada 2 semanas; luego noches sin fármaco. Más despacio, durante meses, si el uso es largo. No hace falta cambiar a diazepam: no reduce los síntomas ni mejora el éxito. Si aún necesita algo para dormir y por poco tiempo: doxepina de 3 a 6 mg, un antagonista de la orexina o ramelteón.',
+      tx_farmacologico: '<strong>Benzodiacepina</strong>: bajar de 5 a 10 % cada 2 a 4 semanas, sin pasar de 25 % cada 2 semanas. Con dosis alta por más de un año, empezar con 5 % y seguir cada 6 a 8 semanas. Con síntomas, pausar o dar pasos más pequeños. <strong>Hipnótico Z</strong>: 25 % cada 2 semanas y 12,5 % al final. No hace falta cambiar a diazepam: no reduce los síntomas ni mejora el éxito. Si aún necesita algo para dormir y por poco tiempo: doxepina de 3 a 6 mg, un antagonista de la orexina o ramelteón.',
       criterios_uci: 'Convulsión o delirium tras suspender de golpe una dosis alta: hospital.',
       criterios_tips: 'Sí pueden ser apropiadas en epilepsia, abstinencia de alcohol o de benzodiacepinas, trastorno de conducta del sueño REM, ansiedad generalizada grave y anestesia.',
       criterios_trasplante: 'A los 3 meses pueden dormir algo peor que quien no la dejó. A los 12 meses ya no hay diferencia: conviene decirlo desde el inicio.',
       pronostico: 'Los síntomas de retirada (insomnio, irritabilidad, sudor, molestias digestivas, ansiedad) suelen ser leves y duran de días a unas 4 semanas.',
-      algoritmo: ['¿Para qué la toma?', '¿Epilepsia, alcohol o ansiedad grave? No aplicar', 'Tratar la causa del insomnio', 'Explicar y acordar el plan', 'Bajar 25 % cada 2 semanas', 'Final más lento: 12,5 %', 'Terapia cognitivo-conductual']
+      algoritmo: ['¿Para qué la toma?', '¿Epilepsia, alcohol o ansiedad grave? No aplicar', 'Tratar la causa del insomnio', 'Explicar y acordar el plan', 'Benzodiacepina: 5 a 10 % cada 2 a 4 semanas', '¿Síntomas? Pausar o ir más lento', 'Terapia cognitivo-conductual']
     },
     {
       nombre: 'Antipsicóticos en demencia o insomnio', color: '#7a3b4f',
@@ -352,7 +354,7 @@ export const compCites = {
   'El plan de retirada': { definicion: [3], epidemiologia: [3], factores_riesgo: [3, 6], clinica: [3], criterios_dx: [3], laboratorio: [8], tx_medico: [3], tx_farmacologico: [3], criterios_uci: [6], criterios_tips: [3], criterios_trasplante: [3], algoritmo: [3] },
   'Carga anticolinérgica': { definicion: [1], fisiopatologia: [1], epidemiologia: [1], factores_riesgo: [1], clinica: [1], criterios_dx: [1], tx_medico: [2], tx_farmacologico: [1, 2] },
   'Varios sedantes a la vez': { definicion: [1], fisiopatologia: [1], epidemiologia: [1], factores_riesgo: [1], criterios_dx: [1], laboratorio: [1], tx_medico: [2], tx_farmacologico: [1, 6], criterios_tips: [1] },
-  'Benzodiacepinas e hipnóticos Z': { definicion: [1, 6], fisiopatologia: [6], epidemiologia: [6], factores_riesgo: [6], clinica: [1, 6], criterios_dx: [6], dx_diferencial: [2, 6], tx_medico: [2], tx_farmacologico: [2, 6], criterios_uci: [6], criterios_tips: [1], criterios_trasplante: [6], pronostico: [6], algoritmo: [6] },
+  'Benzodiacepinas e hipnóticos Z': { definicion: [1, 6], fisiopatologia: [6], epidemiologia: [6], factores_riesgo: [6], clinica: [1, 6], criterios_dx: [6], dx_diferencial: [2, 6], tx_medico: [2], tx_farmacologico: [2, 6, 11], criterios_uci: [6], criterios_tips: [1], criterios_trasplante: [6], pronostico: [6], algoritmo: [6, 11] },
   'Antipsicóticos en demencia o insomnio': { definicion: [7], fisiopatologia: [7], epidemiologia: [7], factores_riesgo: [7], clinica: [7], criterios_dx: [7], dx_diferencial: [2, 7], tx_medico: [2, 7], tx_farmacologico: [7], criterios_uci: [1, 2], criterios_tips: [1], criterios_trasplante: [7], pronostico: [7], algoritmo: [7] },
   'Inhibidores de la bomba de protones': { definicion: [5], fisiopatologia: [5], epidemiologia: [5], factores_riesgo: [1, 5], criterios_dx: [1, 5], laboratorio: [5], tx_medico: [2, 5], tx_farmacologico: [1, 2, 5], criterios_tips: [1], criterios_trasplante: [5], algoritmo: [1, 5] },
   'Antiinflamatorios no esteroideos': { definicion: [1], fisiopatologia: [1], epidemiologia: [1], factores_riesgo: [1], criterios_dx: [1], laboratorio: [1], tx_medico: [2], tx_farmacologico: [1, 2, 5], criterios_tips: [1] },
@@ -377,7 +379,7 @@ export const escalaRefs = {
   'Las cuatro razones para retirar': [3],
   'Sedantes y anticolinérgicos juntos (calculadora disponible)': [1],
   'Fármacos según la función renal (calculadora disponible)': [1, 10],
-  'Plan de retirada (calculadora disponible)': [3, 6, 7],
+  'Plan de retirada (calculadora disponible)': [3, 6, 7, 11],
   '¿Sigue haciendo falta el IBP? (calculadora disponible)': [1, 5]
 };
 export const escalaCalc = {
@@ -480,19 +482,26 @@ export const figuras = {
   },
   'escalones-retirada': {
     titulo: 'Cómo se baja la dosis, por semanas',
-    fuente: 'Pottie et al. 2018 y Bjerre et al. 2018 (dibujo propio). Son esquemas de partida: se alargan si aparecen síntomas.',
-    html: `<svg viewBox="0 0 480 372" role="img" aria-labelledby="er-title er-desc">
-      <title id="er-title">Escalones para retirar una benzodiacepina y un antipsicótico</title>
-      <desc id="er-desc">Benzodiacepina: semanas 1 y 2 al 75 por ciento de la dosis, 3 y 4 al 50, 5 y 6 al 25, 7 y 8 al 12,5 y después se suspende. Antipsicótico en demencia: 75, 50 y 25 por ciento, dos semanas cada escalón, y se suspende.</desc>
-      <text x="6" y="20" font-size="15" font-weight="700" fill="var(--ink)">Benzodiacepina o hipnótico Z</text>
-      ${barra(10, 156, 100, 'Hoy', '#5a4e7c')}${barra(88, 156, 75, 'Sem 1-2', '#5a4e7c')}${barra(166, 156, 50, 'Sem 3-4', '#5a4e7c')}${barra(244, 156, 25, 'Sem 5-6', '#5a4e7c')}${barra(322, 156, 12.5, 'Sem 7-8', '#5a4e7c')}
-      <line x1="6" y1="156" x2="474" y2="156" stroke="var(--line)"/>
-      <text x="426" y="150" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">Suspender</text>
-      <line x1="6" y1="186" x2="474" y2="186" stroke="var(--line)" stroke-dasharray="3 4"/>
-      <text x="6" y="210" font-size="15" font-weight="700" fill="var(--ink)">Antipsicótico en demencia</text>
-      ${barra(10, 346, 100, 'Hoy', '#7a3b4f')}${barra(88, 346, 75, 'Sem 1-2', '#7a3b4f')}${barra(166, 346, 50, 'Sem 3-4', '#7a3b4f')}${barra(244, 346, 25, 'Sem 5-6', '#7a3b4f')}
-      <line x1="6" y1="346" x2="474" y2="346" stroke="var(--line)"/>
-      <text x="350" y="340" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">Suspender</text>
+    fuente: 'Brunner et al. 2025, Pottie et al. 2018 y Bjerre et al. 2018 (dibujo propio). Son esquemas de partida: se alargan si aparecen síntomas.',
+    html: `<svg viewBox="0 0 480 584" role="img" aria-labelledby="er-title er-desc">
+      <title id="er-title">Escalones para retirar una benzodiacepina, un hipnótico Z y un antipsicótico</title>
+      <desc id="er-desc">Benzodiacepina: bajar de 5 a 10 por ciento cada 2 a 4 semanas. Con pasos de 10 por ciento, la dosis queda en 90, 81, 73 y 66 por ciento, y se sigue así por meses. Hipnótico Z: 75, 50, 25 y 12,5 por ciento, dos semanas cada escalón, y se suspende. Antipsicótico en demencia: 75, 50 y 25 por ciento, dos semanas cada escalón, y se suspende.</desc>
+      <text x="6" y="20" font-size="15" font-weight="700" fill="var(--ink)">Benzodiacepina: 5 a 10 % cada 2 a 4 semanas</text>
+      <text x="6" y="40" font-size="13" fill="var(--ink-dim)">Ejemplo con pasos de 10 % de la dosis que toma</text>
+      ${barra(10, 178, 100, 'Hoy', '#5a4e7c')}${barra(88, 178, 90, 'Paso 1', '#5a4e7c')}${barra(166, 178, 81, 'Paso 2', '#5a4e7c')}${barra(244, 178, 73, 'Paso 3', '#5a4e7c')}${barra(322, 178, 66, 'Paso 4', '#5a4e7c')}
+      <line x1="6" y1="178" x2="474" y2="178" stroke="var(--line)"/>
+      <text x="430" y="152" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">Seguir</text>
+      <text x="430" y="170" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">por meses</text>
+      <line x1="6" y1="208" x2="474" y2="208" stroke="var(--line)" stroke-dasharray="3 4"/>
+      <text x="6" y="232" font-size="15" font-weight="700" fill="var(--ink)">Hipnótico Z (zolpidem y similares)</text>
+      ${barra(10, 368, 100, 'Hoy', '#3d5a73')}${barra(88, 368, 75, 'Sem 1-2', '#3d5a73')}${barra(166, 368, 50, 'Sem 3-4', '#3d5a73')}${barra(244, 368, 25, 'Sem 5-6', '#3d5a73')}${barra(322, 368, 12.5, 'Sem 7-8', '#3d5a73')}
+      <line x1="6" y1="368" x2="474" y2="368" stroke="var(--line)"/>
+      <text x="430" y="362" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">Suspender</text>
+      <line x1="6" y1="398" x2="474" y2="398" stroke="var(--line)" stroke-dasharray="3 4"/>
+      <text x="6" y="422" font-size="15" font-weight="700" fill="var(--ink)">Antipsicótico en demencia</text>
+      ${barra(10, 558, 100, 'Hoy', '#7a3b4f')}${barra(88, 558, 75, 'Sem 1-2', '#7a3b4f')}${barra(166, 558, 50, 'Sem 3-4', '#7a3b4f')}${barra(244, 558, 25, 'Sem 5-6', '#7a3b4f')}
+      <line x1="6" y1="558" x2="474" y2="558" stroke="var(--line)"/>
+      <text x="350" y="552" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">Suspender</text>
     </svg>`
   },
   'cascada': {

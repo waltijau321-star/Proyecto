@@ -2,7 +2,7 @@
 // Fuentes (los números son los de bibliografia[] en content.js):
 //   [1] Beers 2023: tabla 5 (3 o más activos en el SNC, opioide con benzodiacepina o gabapentinoide, 2 anticolinérgicos),
 //       tabla 3 (caídas, delirium, demencia, próstata), tabla 6 (cortes por depuración) y tabla 7 (anticolinérgicos fuertes).
-//   [3] Guía australiana 2026: la mitad cada 2 a 4 semanas. [5] IBP 2017. [6] Benzodiacepinas 2018. [7] Antipsicóticos 2018.
+//   [3] Guía australiana 2026: la mitad cada 2 a 4 semanas. [5] IBP 2017. [6] Hipnóticos Z 2018. [11] Benzodiacepinas 2025 (no incluye los Z). [7] Antipsicóticos 2018.
 //   [10] Cockcroft-Gault.
 
 const C_ROJO = '#8c2e3a';
@@ -106,12 +106,20 @@ export function planRetirada(v) {
   const pie = 'Redondear cada paso a lo que permitan las tabletas.';
   const freno = v.sintomas ? ['Tiene síntomas de retirada: mantener la dosis actual hasta que cedan y seguir con pasos más pequeños.'] : ['Si aparecen síntomas: mantener la dosis y seguir más despacio.'];
   if (v.tipo === 'bzd') {
-    const d = [];
+    const pasos = [D * 0.95, D * 0.9], d = [];
     if (v.riesgo) d.push('Dosis muy alta o epilepsia: riesgo de convulsiones. No usar este esquema sin un especialista.');
-    if (v.largo) d.push('Uso prolongado o malestar psicológico: alargar cada escalón. Puede tomar varios meses.');
+    d.push(...(v.largo
+      ? [`Primer paso, de 5 %: bajar a ${mg(pasos[0])}.`, 'Después, de 5 a 10 % cada 6 a 8 semanas, o más lento.']
+      : [`Primer paso: bajar a entre ${mg(pasos[1])} (10 %) y ${mg(pasos[0])} (5 %).`, 'Repetir cada 2 a 4 semanas, según cómo responda.']),
+      `Tope: 25 % cada 2 semanas. No bajar de ${mg(D * 0.75)} en las primeras 2 semanas.`,
+      'Suele tomar meses. Al final, pasos más pequeños.',
+      'Si la tableta no permite un paso tan pequeño: usar una presentación de menor dosis o líquida.', ...freno, 'Ofrecer terapia cognitivo-conductual.');
+    return R(v.riesgo ? 'bzdRiesgo' : 'bzd', v.riesgo ? 'Benzodiacepina: retirada con especialista' : `Benzodiacepina: ${v.largo ? 'empezar con 5 %' : 'bajar de 5 a 10 %'}`, v.riesgo ? C_ROJO : C_TEMA, d, { pasos: v.largo ? [pasos[0]] : pasos });
+  }
+  if (v.tipo === 'z') {
     const p = [0.75, 0.5, 0.25, 0.125];
-    d.push(...esc(p, 2), 'Después, suspender. Se pueden intercalar noches sin fármaco.', pie, ...freno, 'Ofrecer terapia cognitivo-conductual para el insomnio.');
-    return R(v.riesgo ? 'bzdRiesgo' : 'bzd', v.riesgo ? 'Benzodiacepina: retirada con especialista' : 'Benzodiacepina: 8 semanas o más', v.riesgo ? C_ROJO : C_TEMA, d, { pasos: p.map(q => D * q) });
+    return R('z', 'Hipnótico Z: 8 semanas o más', C_TEMA, [...esc(p, 2), 'Después, suspender. Se pueden intercalar noches sin fármaco.', pie,
+      ...(v.largo ? ['Uso prolongado o malestar psicológico: alargar cada escalón.'] : []), ...freno, 'Ofrecer terapia cognitivo-conductual para el insomnio.'], { pasos: p.map(q => D * q) });
   }
   if (v.tipo === 'antips') {
     const p = [0.75, 0.5, 0.25];
@@ -215,7 +223,7 @@ export const calculators = [
     incompleteMsg: 'Elige el fármaco y escribe la dosis diaria. Para dormir faltan las semanas de uso; en los demás, la tableta más baja.',
     fields: [
       sel('tipo', 'pr-tip', 'Qué se retira', [
-        { value: 'bzd', label: 'Benzodiacepina o hipnótico Z' }, { value: 'antips', label: 'Antipsicótico por conducta en demencia' },
+        { value: 'bzd', label: 'Benzodiacepina' }, { value: 'z', label: 'Hipnótico Z (zolpidem, eszopiclona, zaleplón)' }, { value: 'antips', label: 'Antipsicótico por conducta en demencia' },
         { value: 'antipsDormir', label: 'Antipsicótico para dormir' }, { value: 'general', label: 'Otro con riesgo de retirada' }]),
       n('dosis', 'pr-dos', 'Dosis total al día (mg)', 'ej. 2', null, '0.01'),
       op('semanas', 'pr-sem', 'Semanas de uso (solo si es para dormir)', 'ej. 4'),
@@ -225,7 +233,7 @@ export const calculators = [
       chk('sintomas', 'pr-sin', 'Ya tiene síntomas de retirada')
     ],
     compute: v => planRetirada(v),
-    format: r => formatear(r, 'Guías canadienses de 2018 y guía australiana de 2026. Es un punto de partida: el ritmo lo marca el paciente.'),
+    format: r => formatear(r, 'Guía conjunta de 2025 (benzodiacepinas), guías canadienses de 2018 y guía australiana de 2026. Es un punto de partida: el ritmo lo marca el paciente.'),
     fragment: r => r.titulo
   },
   {

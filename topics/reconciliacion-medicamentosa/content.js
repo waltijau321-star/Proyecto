@@ -6,7 +6,7 @@
 //   - ¿Sirve? [2] encontró menos reingresos; [1], [3] y [12] no lo confirman. Lo que sí baja de forma constante son los errores [3, 7].
 //   - IECA o ARA-II y lesión renal aguda: pausarlo en los primeros 2 días se asoció con menos muertes a 30 días [30]; tomarlo en los 6 meses
 //     tras el alta, con menos muertes a 2 años [28]. No se contradicen: es pausar y después decidir. [29] tuvo resultados distintos en Inglaterra y Suecia.
-//   - Benzodiacepina: la guía de 2025 [34] baja de 5 a 10 % cada 2 a 4 semanas, más lento que el plan de «Polifarmacia y deprescripción». 25 % cada 2 semanas es su tope.
+//   - Benzodiacepina: la guía de 2025 [34] baja de 5 a 10 % cada 2 a 4 semanas, igual que «Polifarmacia y deprescripción» desde el 29/12/2026. 25 % cada 2 semanas es su tope.
 // Sin fuente abierta, y por eso fuera: plazo de 24 horas para reconciliar, omisión de insulina basal o de antiepilépticos, y dosis para pasar levodopa a parche o sonda.
 
 export const meta = {

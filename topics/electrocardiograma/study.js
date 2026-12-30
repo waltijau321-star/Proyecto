@@ -82,7 +82,7 @@ export const flashcards = [
   { front: 'Wellens', back: 'T bifásica o invertida en V2 y V3 cuando el dolor ya se quitó. No se va a casa.' },
   { front: 'de Winter', back: 'ST descendido que sube hacia una T alta en precordiales.' },
   { front: 'Pericarditis en el ECG', back: 'ST elevado difuso y PR descendido, sin imagen en espejo.' },
-  { front: 'QTc largo', back: '470 ms o más en hombres, 480 o más en mujeres. Peligro: más de 500.' },
+  { front: 'QTc largo', back: 'Prolongado desde 450 en hombres y 460 en mujeres. Largo desde 470 y 480. Riesgo alto: más de 500.' },
   { front: 'Potasio alto: signos que anuncian peligro', back: 'QRS ancho, ritmo de la unión y frecuencia menor de 50.' },
   { front: 'Potasio bajo', back: 'T plana, onda U y ST descendido.' },
   { front: 'Brugada tipo 1', back: 'Punto J de 2 mm o más, ST en rampa y T negativa en V1 o V2.' }

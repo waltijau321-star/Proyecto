@@ -9,7 +9,7 @@
 // Decisiones:
 //   - ISRS y alcohol: la guía canadiense pide no INICIARLOS en quien tiene un trastorno por consumo de alcohol, aunque haya depresión o ansiedad,
 //     y permite seguirlos si ya ayudan. Se dice así, con la guía por delante.
-//   - Retiro de benzodiacepinas: [3] baja de 10 a 25 % cada semana o dos. La guía conjunta de 2025 (tema `depresion-ansiedad`) baja de 5 a 10 % cada 2 a 4 semanas.
+//   - Retiro de benzodiacepinas: [3] baja de 10 a 25 % cada semana o dos. Se usa la guía conjunta de 2025 [18], que baja de 5 a 10 % cada 2 a 4 semanas.
 //     Se sigue la más lenta y reciente, y se enlaza su calculadora.
 //   - Llamadas tras el alta: [15] no halla efecto en las tarjetas o llamadas solas; [16] sí, con un plan de seguridad y dos llamadas o más. Se dicen juntas.
 //   - No hay dosis de buprenorfina, metadona, parche de nicotina ni bupropión para fumar: ninguna fuente leída las trae.
@@ -44,7 +44,8 @@ export const bibliografia = [
   'Baldaçara L, Rocha GA, Leite VDS, Porto DM, Grudtner RR, Diaz AP, et al. Brazilian Psychiatric Association guidelines for the management of suicidal behavior. Part 1. Risk factors, protective factors, and assessment. Braz J Psychiatry. 2021;43(5):525-537. doi:10.1590/1516-4446-2020-0994',
   'Baldaçara L, Grudtner RR, Leite VDS, Porto DM, Robis KP, Fidalgo TM, et al. Brazilian Psychiatric Association guidelines for the management of suicidal behavior. Part 2. Screening, intervention, and prevention. Braz J Psychiatry. 2021;43(5):538-549. doi:10.1590/1516-4446-2020-1108',
   'Stanley B, Brown GK, Brenner LA, Galfalvy HC, Currier GW, Knox KL, et al. Comparison of the safety planning intervention with follow-up vs usual care of suicidal patients treated in the emergency department. JAMA Psychiatry. 2018;75(9):894-900. doi:10.1001/jamapsychiatry.2018.1776',
-  'Chiew AL, Reith D, Pomerleau A, Wong A, Isoardi KZ, Soderstrom J, et al. Updated guidelines for the management of paracetamol poisoning in Australia and New Zealand. Med J Aust. 2020;212(4):175-183. doi:10.5694/mja2.50428'
+  'Chiew AL, Reith D, Pomerleau A, Wong A, Isoardi KZ, Soderstrom J, et al. Updated guidelines for the management of paracetamol poisoning in Australia and New Zealand. Med J Aust. 2020;212(4):175-183. doi:10.5694/mja2.50428',
+  'Brunner E, Chen CA, Klein T, Maust D, Mazer-Amirshahi M, Mecca M, et al. Joint clinical practice guideline on benzodiazepine tapering: considerations when risks outweigh benefits. J Gen Intern Med. 2025;40(12):2814-2859. doi:10.1007/s11606-025-09499-2'
 ];
 
 export const content = {
@@ -137,7 +138,7 @@ export const content = {
       criterios_tips: 'En los estudios se usó zolpidem de 10 mg y eszopiclona de 2 a 3 mg. En adultos mayores conviene menos o ninguno. Trazodona, mirtazapina y quetiapina también se retiran poco a poco.',
       criterios_trasplante: 'Escribir en la receta la fecha de revisión. Preguntar por caminar o conducir dormido: si pasó, suspender y no repetir.',
       pronostico: 'Con un plan y terapia, muchos los dejan y duermen igual o mejor.',
-      algoritmo: ['¿Qué toma, cuánto y desde cuándo?', '¿Alcohol, opioides, apnea?', 'Iniciar terapia', '¿Benzodiacepina? Bajar despacio', '¿Zolpidem alto? 25 % por semana', 'Avisar del rebote', 'Cita antes de cada paso']
+      algoritmo: ['¿Qué toma, cuánto y desde cuándo?', '¿Alcohol, opioides, apnea?', 'Iniciar terapia', '¿Benzodiacepina? 5 a 10 % cada 2 a 4 semanas', '¿Zolpidem alto? 25 % por semana', 'Avisar del rebote', 'Cita antes de cada paso']
     },
     {
       nombre: 'Cuando no es insomnio', color: '#5a4e7c',
@@ -380,7 +381,7 @@ export const content = {
 export const compCites = {
   'Insomnio crónico': { definicion: [3], epidemiologia: [2], criterios_dx: [1, 3], laboratorio: [3], tx_medico: [1], tx_farmacologico: [2, 4], pronostico: [2] },
   'Terapia para el insomnio, paso a paso': { definicion: [1, 2], epidemiologia: [1], factores_riesgo: [1], clinica: [1], criterios_dx: [1], dx_diferencial: [1], tx_medico: [1], tx_farmacologico: [2, 3], pronostico: [1, 2] },
-  'Hipnóticos: elegir y retirar': { epidemiologia: [4], clinica: [3], criterios_dx: [3, 4], tx_medico: [3], tx_farmacologico: [3, 4], criterios_uci: [3], criterios_tips: [3] },
+  'Hipnóticos: elegir y retirar': { epidemiologia: [4], clinica: [3], criterios_dx: [3, 4], tx_medico: [3], tx_farmacologico: [3, 4, 18], criterios_uci: [3], criterios_tips: [3] },
   'Cuando no es insomnio': { factores_riesgo: [5], criterios_dx: [3], laboratorio: [5], tx_medico: [5], tx_farmacologico: [5] },
   'Consumo de riesgo de alcohol': { epidemiologia: [6], criterios_dx: [6], laboratorio: [6], tx_medico: [6], tx_farmacologico: [6] },
   'Trastorno por consumo de alcohol': { definicion: [6], epidemiologia: [6], clinica: [6], criterios_dx: [6], laboratorio: [6], tx_medico: [6], tx_farmacologico: [6], criterios_tips: [6] },
