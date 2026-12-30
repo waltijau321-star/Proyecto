@@ -98,6 +98,17 @@ export const registry = [
     ])
   },
   {
+    id: 'colestasis-via-biliar',
+    titulo: 'Colestasis y enfermedades de la vía biliar',
+    accent: '#5f6b2a',
+    preguntas: 34,
+    load: () => Promise.all([
+      import('./colestasis-via-biliar/content.js'),
+      import('./colestasis-via-biliar/calculators.js'),
+      import('./colestasis-via-biliar/study.js')
+    ])
+  },
+  {
     id: 'enfermedad-diverticular',
     titulo: 'Enfermedad diverticular del colon',
     accent: '#6b5a2e',
