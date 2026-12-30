@@ -68,12 +68,19 @@ function listFieldHTML(label, arr) {
   if (!arr || !arr.length) return '';
   return `<div class="modal-field"><span class="flabel">${label}</span><ul>${arr.map(x => '<li>' + esc(x) + '</li>').join('')}</ul></div>`;
 }
+// Texto de un dibujo con color fijo (fill="#8c2e3a"): se mezcla con blanco solo en modo oscuro, donde
+// styles.css define --texto-mezcla. El blanco se respeta: va encima de una forma de color.
+export function textoFigura(html) {
+  return String(html || '').replace(/<(?:text|tspan)\b[^>]*>/g, et =>
+    et.replace(/\bfill="(#[0-9a-fA-F]{3,8})"/, (m, c) => /^#f{3,8}$/i.test(c) ? m
+      : `fill="color-mix(in srgb, ${c} var(--texto-mezcla, 100%), white)"`));
+}
 function oneFiguraHTML(key) {
   const fig = key && FIGURAS[key];
   if (!fig) return '';
   return `<div class="modal-field modal-figure">
     <span class="flabel">${esc(fig.titulo)}</span>
-    <div class="figure-body">${fig.html}</div>
+    <div class="figure-body">${textoFigura(fig.html)}</div>
   </div>`;
 }
 // Acepta una key, un array de keys, o nada — así una complicación (o el tema) puede adjuntar 0, 1 o varias figuras.
@@ -172,7 +179,7 @@ function centrarArbol(caja) {
 
 /* ---------------- Secciones ---------------- */
 function buildDefinicion() {
-  const txt = TOPIC.definicionText || (typeof D.definicion === 'string' ? D.definicion : '');
+  const txt = textoFigura(TOPIC.definicionText || (typeof D.definicion === 'string' ? D.definicion : ''));
   const defLabel = (CATEGORIES.find(c => c.id === 'definicion') || {}).label || 'Definición';
   // Mismo patrón que TOPIC.figurasClasificacion en buildClasificacion(): un tema puede adjuntar
   // 0+ figuras a la sección de Definición (p. ej. un diagrama de mecanismo/fisiopatología).

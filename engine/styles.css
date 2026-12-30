@@ -44,37 +44,48 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#1b1915; --bg2:#221f1a; --panel:#242019; --panel2:#2e2a22; --line:#3d382d;
-    --ink:#ece6d8; --ink-dim:#b7ae9a; --ink-faint:#8a8171;
+    --ink:#ece6d8; --ink-dim:#b7ae9a; --ink-faint:#a0977f;
   --ink-label:#9a9180;
   --prog-ok:#56ab8f; --prog-bad:#da8073;
     --shell:#4fae93; --shell-dim:#67c1a7; --shell-soft:#1f342c;
     --vessel:#5a5344;
     --chrome-bg:rgba(27,25,21,.92); --chrome-bg-soft:rgba(27,25,21,.9);
-    --accent-fg:color-mix(in srgb, var(--accent) 65%, white 35%);
-    --modal-accent-fg:color-mix(in srgb, var(--modal-accent,var(--accent)) 65%, white 35%);
+    --accent-fg:color-mix(in srgb, var(--accent) 50%, white 50%);
+    --modal-accent-fg:color-mix(in srgb, var(--modal-accent,var(--accent)) 50%, white 50%);
     --pedia-tope-fg:color-mix(in srgb, #85602e 55%, white 45%);
     --pedia-alerta-fg:color-mix(in srgb, #8c3a34 55%, white 45%);
     --shadow-sm:0 2px 6px rgba(0,0,0,.28);
     --shadow-md:0 12px 32px rgba(0,0,0,.42);
     --shadow-lg:0 12px 40px rgba(0,0,0,.46);
+    --texto-fijo:contrast(.3333) brightness(1.5); --texto-mezcla:50%;
   }
 }
 :root[data-theme="dark"]{
   --bg:#1b1915; --bg2:#221f1a; --panel:#242019; --panel2:#2e2a22; --line:#3d382d;
-  --ink:#ece6d8; --ink-dim:#b7ae9a; --ink-faint:#8a8171;
+  --ink:#ece6d8; --ink-dim:#b7ae9a; --ink-faint:#a0977f;
   --ink-label:#9a9180;
   --prog-ok:#56ab8f; --prog-bad:#da8073;
   --shell:#4fae93; --shell-dim:#67c1a7; --shell-soft:#1f342c;
   --vessel:#5a5344;
   --chrome-bg:rgba(27,25,21,.92); --chrome-bg-soft:rgba(27,25,21,.9);
-  --accent-fg:color-mix(in srgb, var(--accent) 65%, white 35%);
-  --modal-accent-fg:color-mix(in srgb, var(--modal-accent,var(--accent)) 65%, white 35%);
+  --accent-fg:color-mix(in srgb, var(--accent) 50%, white 50%);
+  --modal-accent-fg:color-mix(in srgb, var(--modal-accent,var(--accent)) 50%, white 50%);
   --pedia-tope-fg:color-mix(in srgb, #85602e 55%, white 45%);
   --pedia-alerta-fg:color-mix(in srgb, #8c3a34 55%, white 45%);
   --shadow-sm:0 2px 6px rgba(0,0,0,.28);
   --shadow-md:0 12px 32px rgba(0,0,0,.42);
   --shadow-lg:0 12px 40px rgba(0,0,0,.46);
+  --texto-fijo:contrast(.3333) brightness(1.5); --texto-mezcla:50%;
 }
+
+/* Colores fijos en modo oscuro. Los temas escriben el color del título de un resultado o de una
+   figura dentro del texto (style="color:#8c2e3a"), pensado para fondo claro: en oscuro se quedaban
+   entre 1.2 y 3 a 1. CSS no puede leer ese color para mezclarlo, pero este filtro equivale a
+   mezclarlo con 50 % de blanco: contrast(c) y brightness(b) dan b*c*x + b*(1-c)/2, o sea 0.5x + 0.5.
+   El texto de los dibujos SVG va por `textoFigura()` en study-view.js: Safari no filtra dentro de un SVG.
+   En claro la variable no existe y no hay filtro. Un color dentro de otro no se aclara dos veces. */
+:is([style^="color:#"],[style*=";color:#"],[style*="; color:#"]):not([style*="color:#fff"]){filter:var(--texto-fijo,none);}
+:is([style^="color:#"],[style*=";color:#"],[style*="; color:#"]):not([style*="color:#fff"]) :is([style^="color:#"],[style*=";color:#"],[style*="; color:#"]):not([style*="color:#fff"]){filter:none;}
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{
@@ -453,6 +464,7 @@ tr.flash td{background:var(--panel2);}
 .algo-risk.high{background:#8c3a3418; color:#8c3a34;}
 .algo-risk.mid{background:#96703518; color:#8a5a1a;}
 .algo-risk.low{background:#3f6b5218; color:#3f6b52;}
+.algo-flow-label,.algo-risk{filter:var(--texto-fijo,none);}
 @media (max-width:520px){ .algo-flow-branches{flex-direction:column;} }
 
 @media (max-width:640px){

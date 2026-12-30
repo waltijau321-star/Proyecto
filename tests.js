@@ -1083,6 +1083,16 @@ async function run() {
   });
 
   /* ---------------- Campos "No aplica" de la ficha (engine/study-view.js) ---------------- */
+  /* ---------------- Colores fijos en modo oscuro (engine/study-view.js) ---------------- */
+  const { textoFigura } = await import('./engine/study-view.js');
+  test('figuras: el texto con color fijo se aclara en oscuro, y el blanco y las formas no se tocan', () => {
+    const r = textoFigura('<rect fill="#8c2e3a"/><text x="1" fill="#8c2e3a">a</text><text fill="#fff">b</text><text fill="var(--ink)">c</text>');
+    assert(r.includes('<rect fill="#8c2e3a"/>'), 'no debia tocar la forma');
+    assert(r.includes('<text x="1" fill="color-mix(in srgb, #8c2e3a var(--texto-mezcla, 100%), white)">'), r);
+    assert(r.includes('<text fill="#fff">') && r.includes('<text fill="var(--ink)">'), 'no debia tocar blanco ni variables');
+    assertEqual(textoFigura(null), '');
+  });
+
   const { esNoAplica, fichaSinVacios } = await import('./engine/study-view.js');
   test('ficha: un campo que solo dice "No aplica" no se pinta', () => {
     ['No aplica', 'No aplica.', ' no aplica ', 'No aplica de forma directa.', 'No aplica a este tema.',
