@@ -131,6 +131,17 @@ export const registry = [
     ])
   },
   {
+    id: 'tumores-hepaticos',
+    titulo: 'Tumores hepáticos y carcinoma hepatocelular',
+    accent: '#6b3f2a',
+    preguntas: 30,
+    load: () => Promise.all([
+      import('./tumores-hepaticos/content.js'),
+      import('./tumores-hepaticos/calculators.js'),
+      import('./tumores-hepaticos/study.js')
+    ])
+  },
+  {
     id: 'neoplasias-pancreas-biliar',
     titulo: 'Neoplasias del páncreas y vía biliar',
     accent: '#5b5a2c',

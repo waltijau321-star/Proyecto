@@ -153,7 +153,7 @@ export const temarioBlocks = [
         { label: 'Enfermedad hepática por alcohol y MASLD', topicId: 'hepatopatia-alcohol-masld' },
         { label: 'Hepatitis tóxica y lesión hepática inducida por fármacos (DILI)', topicId: 'hepatotoxicidad-farmacos' },
         { label: 'Cirrosis y sus complicaciones (ascitis, PBE, encefalopatía, síndrome hepatorrenal, hemorragia variceal)', topicId: 'cirrosis-hepatica' },
-        'Tumores hepáticos y carcinoma hepatocelular',
+        { label: 'Tumores hepáticos y carcinoma hepatocelular', topicId: 'tumores-hepaticos' },
         { label: 'Enfermedades hepáticas por depósito (hemocromatosis, enfermedad de Wilson) y amiloidosis', topicId: 'enfermedades-deposito-hepaticas' },
         { label: 'Síndrome ictérico (enfoque diagnóstico)', topicId: 'pruebas-hepaticas-ictericia' }
       ] },
