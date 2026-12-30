@@ -157,7 +157,7 @@ export const temarioBlocks = [
         'Enfermedades hepáticas por depósito (hemocromatosis, enfermedad de Wilson) y amiloidosis',
         { label: 'Síndrome ictérico (enfoque diagnóstico)', topicId: 'pruebas-hepaticas-ictericia' }
       ] },
-      { name: 'Interpretación de pruebas de función hepática', items: [{ label: 'Interpretación de pruebas de función hepática anormales', topicId: 'pruebas-hepaticas-ictericia' }, 'Hipertransaminasemia en el paciente críticamente enfermo'] }
+      { name: 'Interpretación de pruebas de función hepática', items: [{ label: 'Interpretación de pruebas de función hepática anormales', topicId: 'pruebas-hepaticas-ictericia' }, { label: 'Hipertransaminasemia en el paciente críticamente enfermo', topicId: 'hipertransaminasemia-critico' }] }
     ]
   },
   {

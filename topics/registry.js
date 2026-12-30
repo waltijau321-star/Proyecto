@@ -1978,6 +1978,17 @@ export const registry = [
     ])
   },
   {
+    id: 'hipertransaminasemia-critico',
+    titulo: 'Transaminasas Altas en el Paciente Crítico',
+    accent: '#8c3f2e',
+    preguntas: 33,
+    load: () => Promise.all([
+      import('./hipertransaminasemia-critico/content.js'),
+      import('./hipertransaminasemia-critico/calculators.js'),
+      import('./hipertransaminasemia-critico/study.js')
+    ])
+  },
+  {
     id: 'pruebas-hepaticas-ictericia',
     titulo: 'Pruebas Hepáticas e Ictericia',
     accent: '#8a6a1f',
