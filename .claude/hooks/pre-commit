@@ -35,12 +35,13 @@ fi
 # 3. Si sw.js quedo igual a lo ya preparado, no hay nada que agregar.
 git diff --quiet -- sw.js && exit 0
 
-# 4. Solo se agrega si la UNICA diferencia con el indice es la linea del CACHE_VERSION. Cualquier
+# 4. Solo se agrega si las UNICAS diferencias con el indice son las dos lineas que escribe el
+#    script (CACHE_VERSION y HUELLAS). Cualquier
 #    otra cosa son cambios que el autor no eligio incluir, y eso lo decide a mano.
-otras=$(git diff -U0 -- sw.js | grep '^[+-]' | grep -v '^[+-][+-]' | grep -v 'CACHE_VERSION')
+otras=$(git diff -U0 -- sw.js | grep '^[+-]' | grep -v '^[+-][+-]' | grep -vE '^[+-]const (CACHE_VERSION|HUELLAS) = ')
 if [ -n "$otras" ]; then
   echo ""
-  echo "pre-commit: sw.js tiene cambios sin preparar que NO son el CACHE_VERSION:"
+  echo "pre-commit: sw.js tiene cambios sin preparar que NO son CACHE_VERSION ni HUELLAS:"
   echo "$otras" | sed 's/^/    /'
   echo ""
   echo "  No se agrega solo, para no colar trabajo a medias en este commit."

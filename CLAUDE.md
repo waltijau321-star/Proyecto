@@ -40,7 +40,11 @@ a non-exported function, export it (already done for `mergeValue` in `cloud-sync
 `protocols/` files, or `index.html`/`app.js`): run
 `powershell -ExecutionPolicy Bypass -File .claude/bump-cache-version.ps1`. This hashes the real
 content of every precached file (both lists) and writes the result as `CACHE_VERSION` in `sw.js` — don't bump the
-version by hand. The service worker is cache-first (`caches.match(req) || fetch(req)`), so a
+version by hand. The same script writes `HUELLAS`, one 10-digit hash per file in the order of the
+two lists: on update the worker hashes what the phone already holds and downloads only the files
+whose hash differs (before 30 Dec 2026 every release asked for all 831 again). It is positional, so
+**editing either list without running the script misaligns every hash after the edit** (it costs
+downloads, never wrong content) and a test fails. The service worker is cache-first (`caches.match(req) || fetch(req)`), so a
 stale `CACHE_VERSION` (or a browser that hasn't activated the new SW yet) can serve old assets
 even after the source files are correct on disk. To verify a fix landed in a real browser
 session (not just a fresh incognito/no-SW tab): DevTools → Application → Service Workers →
@@ -52,7 +56,7 @@ on a fresh clone run `git config core.hooksPath .claude/hooks` once (git will no
 configure its own hooks path, so there is no way around that one command). The hook skips out
 immediately unless the commit actually stages `sw.js` or a precached file, then runs
 `bump-cache-version.ps1`, and stages `sw.js` **only when its single difference from the index is the
-`CACHE_VERSION` line**. If `sw.js` carries other unstaged edits, the hook aborts the commit and
+`CACHE_VERSION` and `HUELLAS` lines**. If `sw.js` carries other unstaged edits, the hook aborts the commit and
 prints them instead of folding them in: an earlier version ran a bare `git add sw.js`, which on
 1 Nov 2026 slipped three paths of an unfinished topic into a docs-only commit and would have
 published a service worker precaching files that do not exist. So a commit refused with

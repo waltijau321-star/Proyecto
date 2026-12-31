@@ -42,13 +42,20 @@ $files = [System.Text.RegularExpressions.Regex]::Matches($shellBlock + $contentB
 # incluye imágenes WebP, y decodificarlas como UTF-8 sería lossy (los bytes inválidos colapsan a
 # U+FFFD), de modo que dos imágenes distintas podrían dar el mismo hash y NO disparar el bump.
 $latin1 = [System.Text.Encoding]::GetEncoding(28591)
+$huellas = New-Object System.Text.StringBuilder
 $hashLines = foreach ($f in $files) {
   if (Test-Path $f) {
     $normalizado = $latin1.GetString([System.IO.File]::ReadAllBytes($f)).Replace("`r`n", "`n")
     $sha = [System.Security.Cryptography.SHA256]::Create()
-    ([System.BitConverter]::ToString($sha.ComputeHash($latin1.GetBytes($normalizado)))).Replace('-', '')
+    $hex = ([System.BitConverter]::ToString($sha.ComputeHash($latin1.GetBytes($normalizado)))).Replace('-', '')
+    [void]$huellas.Append($hex.Substring(0, 10).ToLower())
+    $hex
   }
-  else { Write-Warning "No existe (omitido del hash): $f" }
+  else {
+    # Ceros y no nada: HUELLAS va por posición, y un hueco correría todas las siguientes.
+    [void]$huellas.Append('0' * 10)
+    Write-Warning "No existe (omitido del hash): $f"
+  }
 }
 $combined = ($hashLines -join '')
 $sha256 = [System.Security.Cryptography.SHA256]::Create()
@@ -59,12 +66,18 @@ $newVersion = "residentemed-$finalHash"
 $oldVersionMatch = [regex]::Match($content, "const CACHE_VERSION = '([^']*)';")
 $oldVersion = $oldVersionMatch.Groups[1].Value
 
-if ($oldVersion -eq $newVersion) {
+# HUELLAS: la huella de cada archivo, para que el service worker sepa cuáles no cambiaron y no
+# los vuelva a bajar. Se compara aparte porque puede faltar aunque la versión ya esté al día.
+$oldHuellas = [regex]::Match($content, "const HUELLAS = '([^']*)';").Groups[1].Value
+$newHuellas = $huellas.ToString()
+
+if ($oldVersion -eq $newVersion -and $oldHuellas -eq $newHuellas) {
   Write-Host "CACHE_VERSION ya está al día: $newVersion (sin cambios en SHELL ni CONTENT)"
   exit 0
 }
 
 $updated = $content -replace "const CACHE_VERSION = '[^']*';", "const CACHE_VERSION = '$newVersion';"
+$updated = $updated -replace "const HUELLAS = '[^']*';", "const HUELLAS = '$newHuellas';"
 [System.IO.File]::WriteAllText($fullSwPath, $updated, $utf8NoBom)
 
 Write-Host "CACHE_VERSION: $oldVersion -> $newVersion ($($files.Count) archivos verificados)"

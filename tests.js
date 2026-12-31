@@ -4008,6 +4008,26 @@ async function run() {
     assertEqual(repetidas, [], 'hay rutas en las dos listas: se descargarian dos veces');
   });
 
+  // Con la funcion real de sw.js, no con una copia: si el service worker y el script de version
+  // calcularan la huella distinto, nada coincidiria nunca y cada actualizacion bajaria todo otra
+  // vez, en silencio. La muestra lleva texto e imagen porque se normalizan igual.
+  const HUELLAS_SW = (swFuente.match(/const HUELLAS = '([^']*)';/) || [])[1] || '';
+  const LISTADOS_SW = [...SHELL_SW, ...CONTENT_SW].filter(u => u !== './');
+  const huellaSw = new Function('LARGO_HUELLA',
+    swFuente.match(/async function huella\(buffer\) \{[\s\S]*?\n\}/)[0] + '\nreturn huella;')(10);
+  const MUESTRA_SW = [...SHELL_SW.filter(u => u !== './'), ...CONTENT_SW.filter((u, i) => i % 40 === 0),
+    CONTENT_SW.find(u => u.endsWith('.webp'))];
+  const malHuella = (await Promise.all(MUESTRA_SW.map(async u => {
+    const real = await huellaSw(await (await fetch(u, { cache: 'reload' })).arrayBuffer());
+    const i = LISTADOS_SW.indexOf(u);
+    return real === HUELLAS_SW.slice(i * 10, i * 10 + 10) ? null : u;
+  }))).filter(Boolean);
+  test('sw: HUELLAS tiene una huella por archivo y coincide con el contenido', () => {
+    assert(HUELLAS_SW.length === LISTADOS_SW.length * 10,
+      `HUELLAS cubre ${HUELLAS_SW.length / 10} archivos y hay ${LISTADOS_SW.length}: corre bump-cache-version.ps1`);
+    assert(!malHuella.length, 'huella distinta en: ' + malHuella.join(', '));
+  });
+
   test('sw: lo que app.js importa de forma estatica esta en SHELL, no en CONTENT', () => {
     // registry.js y temario-index.js viven bajo topics/ pero no son contenido de un tema: son
     // dependencias estaticas del arranque. Si cayeran en CONTENT (que tolera fallos), un
