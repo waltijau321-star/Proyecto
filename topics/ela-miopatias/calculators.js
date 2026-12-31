@@ -13,7 +13,7 @@ const ALSFRS_ITEMS = [
   ['lenguaje', 'Lenguaje', ['0 · Pérdida del habla útil', '1 · Solo comunicación no verbal', '2 · Inteligible repitiendo', '3 · Alteración perceptible', '4 · Normal']],
   ['salivacion', 'Salivación', ['0 · Babeo constante marcado', '1 · Babeo, precisa pañuelo', '2 · Exceso moderado, algo de babeo', '3 · Exceso leve, babeo nocturno', '4 · Normal']],
   ['deglucion', 'Deglución', ['0 · Nutrición solo por sonda', '1 · Necesita sonda complementaria', '2 · Cambios en la consistencia', '3 · Se atraganta alguna vez', '4 · Normal']],
-  ['escritura', 'Escritura', ['0 · No sostiene el boligrafo', '1 · No escribe pero sujeta el boligrafo', '2 · No todas las palabras legibles', '3 · Lenta, todo legible', '4 · Normal']],
+  ['escritura', 'Escritura', ['0 · No sostiene el bolígrafo', '1 · No escribe pero sujeta el bolígrafo', '2 · No todas las palabras legibles', '3 · Lenta, todo legible', '4 · Normal']],
   ['cubiertos', 'Cortar alimentos y usar cubiertos', ['0 · Necesita que le den de comer', '1 · Necesita ayuda para todo', '2 · Puede pero lento y torpe', '3 · Torpe y lento pero sin ayuda', '4 · Normal']],
   ['vestido', 'Vestido e higiene', ['0 · Dependencia total', '1 · Necesita ayuda de otro', '2 · Ayuda intermitente o métodos alternativos', '3 · Independiente con esfuerzo', '4 · Normal']],
   ['cama', 'Girarse en la cama', ['0 · No puede en absoluto', '1 · Inicia el giro pero no lo completa', '2 · Puede pero con gran dificultad', '3 · Lento y torpe pero sin ayuda', '4 · Normal']],

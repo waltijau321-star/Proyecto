@@ -100,7 +100,7 @@ export const calculators = [
       { name: 'corticoides', id: 'du-rd-c', type: 'checkbox', label: 'Corticoides a dosis altas o prolongadas', row: 'r4' },
       { name: 'hiperglucemia', id: 'du-rd-h', type: 'checkbox', label: 'Hiperglucemia mantenida', row: 'r5' },
       { name: 'nutricion', id: 'du-rd-n', type: 'checkbox', label: 'Aporte nutricional claramente insuficiente', row: 'r5' },
-      { type: 'note', text: 'Esta herramienta no pretende predecir sino ORIENTAR LA ACCIÓN. La mayoría de los factores más importantes son modificables hoy mismo, y como no existe ningún tratamiento farmacológico para la debilidad adquirida, la prevención es lo único que ha demostrado funcionar. Un aviso sobre la glucemia: el objetivo es evitar la hiperglucemia mantenida, NO perseguir un control estricto, que aumento la mortalidad en un ensayo amplio.' }
+      { type: 'note', text: 'Esta herramienta no pretende predecir sino ORIENTAR LA ACCIÓN. La mayoría de los factores más importantes son modificables hoy mismo, y como no existe ningún tratamiento farmacológico para la debilidad adquirida, la prevención es lo único que ha demostrado funcionar. Un aviso sobre la glucemia: el objetivo es evitar la hiperglucemia mantenida, NO perseguir un control estricto, que aumentó la mortalidad en un ensayo amplio.' }
     ],
     compute(v) {
       if (v.diasVm == null) return null;

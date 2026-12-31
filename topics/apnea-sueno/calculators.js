@@ -12,7 +12,7 @@
 const EPWORTH_SITUACIONES = [
   ['e1', 'Sentado leyendo'],
   ['e2', 'Viendo la televisión'],
-  ['e3', 'Sentado, inactivo, en un lugar publico (cine, reunion)'],
+  ['e3', 'Sentado, inactivo, en un lugar público (cine, reunión)'],
   ['e4', 'Como pasajero en un coche durante una hora seguida'],
   ['e5', 'Tumbado para descansar por la tarde'],
   ['e6', 'Sentado charlando con alguien'],
@@ -21,7 +21,7 @@ const EPWORTH_SITUACIONES = [
 ];
 
 const OPCIONES_EPWORTH = [
-  { v: '0', t: '0 · Nunca me dormiria' },
+  { v: '0', t: '0 · Nunca me dormiría' },
   { v: '1', t: '1 · Poca probabilidad' },
   { v: '2', t: '2 · Probabilidad moderada' },
   { v: '3', t: '3 · Alta probabilidad' }

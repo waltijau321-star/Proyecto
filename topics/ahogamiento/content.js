@@ -34,8 +34,8 @@ export const content = {
     },
     laboratorio: [
       { prueba: 'Gasometría arterial', utilidad: 'Indicada si hay hipoxemia o dificultad respiratoria (cianosis, saturación baja, taquipnea, taquicardia persistente) para guiar el soporte respiratorio.' },
-      { prueba: 'Hemograma y electrolitos', utilidad: 'NO de rutina. Las alteraciones descritas en perros con grandes volúmenes instilados (11 mL/kg o más) no aparecen con los 1 a 3 mL/kg que aspira el ahogado humano, y ningún estudio ha mostrado alteraciones que guien el tratamiento.' },
-      { prueba: 'Glucemia y tóxicos', utilidad: 'Si la conciencia no se recupera con la reanimación o no se sabe por qué se sumergio el paciente: la hipoglucemia o una intoxicación pueden ser la causa del ahogamiento.' },
+      { prueba: 'Hemograma y electrolitos', utilidad: 'NO de rutina. Las alteraciones descritas en perros con grandes volúmenes instilados (11 mL/kg o más) no aparecen con los 1 a 3 mL/kg que aspira el ahogado humano, y ningún estudio ha mostrado alteraciones que guíen el tratamiento.' },
+      { prueba: 'Glucemia y tóxicos', utilidad: 'Si la conciencia no se recupera con la reanimación o no se sabe por qué se sumergió el paciente: la hipoglucemia o una intoxicación pueden ser la causa del ahogamiento.' },
       { prueba: 'Cultivos de esputo o aspirado y antígenos urinarios', utilidad: 'Solo si tras la reanimación inicial aparece una neumonía, para guiar el antibiótico. Los gérmenes del agua son a menudo atípicos u hongos resistentes a los tratamientos empíricos habituales.' },
       { prueba: 'Temperatura central', utilidad: 'La hipotermia es frecuente porque casi siempre el agua está por debajo de unos 33 grados, y revertirla es prioritario.' },
       { prueba: 'Electrocardiograma', utilidad: 'Tras la reanimación, por la lesión miocárdica hipóxica, y para buscar causas como el QT largo, que se asocia a más ahogamientos.' }
@@ -70,7 +70,7 @@ export const content = {
     {
       nombre: 'Rescate seguro y reanimación en el agua',
       color: '#2f5f7a',
-      definicion: 'Conjunto de decisiones para sacar al ahogado del agua sin añadir victimas y para decidir si se ventila antes de llegar a tierra.',
+      definicion: 'Conjunto de decisiones para sacar al ahogado del agua sin añadir víctimas y para decidir si se ventila antes de llegar a tierra.',
       fisiopatologia: 'Las mismas condiciones que hicieron ahogarse al paciente siguen presentes y ponen en riesgo al rescatador. Dentro del agua no es posible hacer compresiones torácicas eficaces, y el objetivo es revertir la hipoxia cerebral cuanto antes.',
       epidemiologia: 'Hay una alta prevalencia de ahogamientos mortales y no mortales entre personas sin formación que intentan un rescate dentro del agua. En las inundaciones, hasta un 10% de los accidentes de tráfico acaban en ahogamiento en el vehículo.',
       factores_riesgo: ['Rescatador sin formación que entra en el agua', 'Aguas rápidas, oleaje o hielo', 'Vehículo que se hunde', 'Ausencia de dispositivos de flotación'],
@@ -192,8 +192,8 @@ export const content = {
       color: '#3f6b52',
       definicion: 'Decisión de liberar, observar o ingresar al ahogado leve, y medidas que evitan el siguiente ahogamiento.',
       fisiopatologia: 'La lesión pulmonar puede manifestarse en las horas siguientes, pero casi todo deterioro aparece en las primeras 4 a 7 horas.',
-      epidemiologia: 'En un estudio de seguimiento telefónico, ninguno de los pacientes liberados en el lugar o dados de alta tras 1 a 6 horas presento efectos tardíos.',
-      factores_riesgo: ['Estertores, tos intensa o espuma', 'Alteración del estado mental', 'Hipotension', 'Imposibilidad de observar o evacuar'],
+      epidemiologia: 'En un estudio de seguimiento telefónico, ninguno de los pacientes liberados en el lugar o dados de alta tras 1 a 6 horas presentó efectos tardíos.',
+      factores_riesgo: ['Estertores, tos intensa o espuma', 'Alteración del estado mental', 'Hipotensión', 'Imposibilidad de observar o evacuar'],
       clinica: 'Paciente asintomático o con tos leve tras el rescate.',
       criterios_dx: 'No aplica.',
       laboratorio: 'No aplica.',
@@ -245,7 +245,7 @@ export const estigmas = [
   { nombre: 'Tos leve con auscultación normal', descripcion: 'Grado 1 de Szpilman, mortalidad del 0%. Puede liberarse en el lugar o darse de alta tras la observación.' },
   { nombre: 'Estertores con poca espuma', descripcion: 'Grado 2, mortalidad del 0.6%. Es el límite a partir del cual hay que evacuar o ingresar.' },
   { nombre: 'Edema agudo de pulmón', descripcion: 'Grado 3 con pulso radial (5.2%) o grado 4 con hipotensión (19%). Oxígeno, soporte ventilatorio y críticos.' },
-  { nombre: 'Hipotension', descripcion: 'Sistólica menor de 90 o media menor de 60: el segundo gran salto de mortalidad tras la aparición de estertores.' },
+  { nombre: 'Hipotensión', descripcion: 'Sistólica menor de 90 o media menor de 60: el segundo gran salto de mortalidad tras la aparición de estertores.' },
   { nombre: 'Alteración del estado mental', descripcion: 'Contraindica relativamente la ventilación no invasiva por el riesgo de vómito y aspiración, y obliga a buscar la causa de la sumersión.' },
   { nombre: 'Signos de trauma o zambullida', descripcion: 'Solo entonces se considera la inmovilización cervical, y nunca por delante de la vía aérea. La lesión cervical en ahogados es rara (0.5% a 5%).' }
 ];
@@ -274,7 +274,7 @@ export const compGroups = [
   { title: 'Decidir', items: ['Gravedad, pronóstico y cuándo parar', 'Alta, observación y prevención'] }
 ];
 
-export const complicacionesIntro = 'Las dos primeras fichas son el agua y la orilla: rescatar sin añadir victimas y reanimar con la vía aérea por delante, que es lo que distingue al ahogado de la parada cardiaca habitual. Las dos siguientes son el hospital: el pulmón se ventila como un SDRA, y buena parte de lo que se hacia por costumbre (analítica completa, corticoides, antibiótico empírico, Heimlich) no tiene respaldo. Las dos últimas son las decisiones: el pronóstico y cuándo parar, y cuándo puede irse a casa.';
+export const complicacionesIntro = 'Las dos primeras fichas son el agua y la orilla: rescatar sin añadir víctimas y reanimar con la vía aérea por delante, que es lo que distingue al ahogado de la parada cardiaca habitual. Las dos siguientes son el hospital: el pulmón se ventila como un SDRA, y buena parte de lo que se hacia por costumbre (analítica completa, corticoides, antibiótico empírico, Heimlich) no tiene respaldo. Las dos últimas son las decisiones: el pronóstico y cuándo parar, y cuándo puede irse a casa.';
 
 export const categories = [
   { id: 'definicion', label: 'Definición' },
@@ -326,7 +326,7 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">Las distinciones antiguas se creian relevantes para la fisiología, pero los datos de décadas muestran que <strong>no lo son</strong>: la vía final común es la <strong>hipoxemia</strong> y la parada cardiorrespiratoria. Usar la definición estándar, inspirada en el estilo Utstein de la parada cardiaca, hace comparables los datos de clínicos, registros, investigadores y responsables de salud publica. Y su consecuencia práctica: no hay un tratamiento distinto para el agua dulce y para la salada.</div>`
+      <div class="figure-grade-box">Las distinciones antiguas se creían relevantes para la fisiología, pero los datos de décadas muestran que <strong>no lo son</strong>: la vía final común es la <strong>hipoxemia</strong> y la parada cardiorrespiratoria. Usar la definición estándar, inspirada en el estilo Utstein de la parada cardiaca, hace comparables los datos de clínicos, registros, investigadores y responsables de salud publica. Y su consecuencia práctica: no hay un tratamiento distinto para el agua dulce y para la salada.</div>`
   },
   'ahogamiento-szpilman': {
     titulo: 'Grados de gravedad y mortalidad',

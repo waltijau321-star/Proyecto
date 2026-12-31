@@ -44,7 +44,7 @@ export const content = {
     ],
     no_invasivos: [
       { metodo: 'Neumonitis o neumonía (calculadora disponible)', interpretacion: 'Clasifica el cuadro con los rasgos que los distinguen y devuelve la conducta.', cutoff: 'Presenciada, horas, conciencia alterada: neumonitis. No presenciada, días, disfagia: neumonía' },
-      { metodo: 'Antibiótico según el escenario (calculadora disponible)', interpretacion: 'Recoge cuando hace falta antibiótico y cuando la cobertura anaerobia.', cutoff: 'Anaerobios solo si hay absceso, empiema, enfermedad periodontal grave o esputo putrido' },
+      { metodo: 'Antibiótico según el escenario (calculadora disponible)', interpretacion: 'Recoge cuando hace falta antibiótico y cuando la cobertura anaerobia.', cutoff: 'Anaerobios solo si hay absceso, empiema, enfermedad periodontal grave o esputo pútrido' },
       { metodo: 'Riesgo de aspiración en el crítico (calculadora disponible)', interpretacion: 'Suma los factores que la revisión describe en el paciente crítico y propone medidas.', cutoff: 'Decúbito supino, gastroparesia, sonda, sedación y extubación reciente' },
       { metodo: 'Dieta tras la extubación (calculadora disponible)', interpretacion: 'Aplica la pauta que propone Marik tras retirar el tubo.', cutoff: 'Nada por boca 6 horas; después pure y dieta blanda 48 horas' },
       { metodo: 'Videofluoroscopia o endoscopia de la deglución', interpretacion: 'Completan la exploración de la deglución a pie de cama y confirman la aspiración.', cutoff: 'Necesarias para valorar el riesgo; los reflejos no bastan' },
@@ -58,7 +58,7 @@ export const content = {
     ]
   },
   clasificacion: {
-    compensada_descompensada: `La distinción que decide el tratamiento es <strong>neumonitis frente a neumonía</strong>. La neumonitis es una lesión química por contenido gástrico estéril, en el paciente con la conciencia muy alterada, a menudo presenciada, de cualquier edad pero más en jóvenes, que se manifiesta en horas. La neumonía es una infección por secreción orofaríngea colonizada, en el paciente con disfagia o dismotilidad gástrica, habitualmente anciano, casi nunca presenciada, que se manifiesta en días. Otros síndromes de aspiración son la obstrucción de la vía aérea, el absceso pulmonar, la neumonía lipoidea exogena, la fibrosis intersticial crónica y la neumonía por Mycobacterium fortuitum.`,
+    compensada_descompensada: `La distinción que decide el tratamiento es <strong>neumonitis frente a neumonía</strong>. La neumonitis es una lesión química por contenido gástrico estéril, en el paciente con la conciencia muy alterada, a menudo presenciada, de cualquier edad pero más en jóvenes, que se manifiesta en horas. La neumonía es una infección por secreción orofaríngea colonizada, en el paciente con disfagia o dismotilidad gástrica, habitualmente anciano, casi nunca presenciada, que se manifiesta en días. Otros síndromes de aspiración son la obstrucción de la vía aérea, el absceso pulmonar, la neumonía lipoidea exógena, la fibrosis intersticial crónica y la neumonía por Mycobacterium fortuitum.`,
     escalas: [
       { nombre: 'Neumonitis o neumonía (calculadora disponible)', componentes: 'Mecanismo, material, factor predisponente, edad, si fue presenciada, tiempo de evolución y clínica.', formula: 'Comparación de rasgos de la tabla de Marik.', interpretacion: 'La neumonitis no lleva antibiótico de entrada; la neumonía si. Hay solapamiento, y la neumonitis puede sobreinfectarse más tarde.' },
       { nombre: 'Antibiótico según el escenario (calculadora disponible)', componentes: 'Neumonitis de menos o más de 48 horas, colonización gástrica, neumonía comunitaria o de residencia, y datos de anaerobios.', formula: 'Indicaciones de la revisión, con la cobertura anaerobia según la guía ATS/IDSA de 2019.', interpretacion: 'La penicilina y la clindamicina, consideradas clásicamente el estándar, son insuficientes para la mayoría. Lo que suele hacer falta es cobertura frente a gramnegativos.' },
@@ -83,7 +83,7 @@ export const content = {
       complementarios: 'En el intubado, cultivo cuantitativo de vía aérea inferior si se plantea antibiótico.',
       dx_diferencial: 'Neumonía por aspiración, edema pulmonar cardiogénico, SDRA de otra causa, embolia pulmonar.',
       tx_medico: 'Aspirar la vía aérea superior tras una aspiración presenciada. Considerar la intubación si el paciente no puede proteger la vía aérea. Soporte respiratorio como en el SDRA.',
-      tx_farmacologico: 'Antibiótico profiláctico NO recomendado, aunque sea práctica habitual. Tampoco se aconseja empezarlo poco después de la aspiración porque aparezcan fiebre, leucocitosis o infiltrado: selecciona gérmenes resistentes en una neumonitis no complicada. SI es apropiado de entrada si hay obstrucción intestinal u otra condición que coloniza el estómago, y debe considerarse si la neumonitis no se resuelve en 48 horas. Corticoides: no pueden recomendarse; un ensayo mejoro antes la radiografía pero alargo la estancia en críticos, y otro estudio asoció más neumonías por gramnegativos.',
+      tx_farmacologico: 'Antibiótico profiláctico NO recomendado, aunque sea práctica habitual. Tampoco se aconseja empezarlo poco después de la aspiración porque aparezcan fiebre, leucocitosis o infiltrado: selecciona gérmenes resistentes en una neumonitis no complicada. SI es apropiado de entrada si hay obstrucción intestinal u otra condición que coloniza el estómago, y debe considerarse si la neumonitis no se resuelve en 48 horas. Corticoides: no pueden recomendarse; un ensayo mejoró antes la radiografía pero alargó la estancia en críticos, y otro estudio asoció más neumonías por gramnegativos.',
       tx_intervencionista: 'Intubación si el paciente no protege la vía aérea.',
       criterios_uci: 'Hipoxemia que requiere ventilación o evolución a SDRA.',
       criterios_tips: 'No aplica.',
@@ -115,13 +115,13 @@ export const content = {
       seguimiento_hospitalario: 'Vigilar la cavitación y el absceso, más frecuentes si el tratamiento se retrasa.',
       seguimiento_ambulatorio: 'Prevención de nuevos episodios: deglución, dieta, higiene oral.',
       pronostico: 'Es la causa de muerte más frecuente en la disfagia neurológica y, a largo plazo, en los pacientes alimentados por gastrostomía.',
-      algoritmo: ['Sospechar en todo paciente de riesgo con infiltrado declive', 'No exigir que la aspiración se haya visto', 'Antibiótico con cobertura de gramnegativos', 'Sin anaerobios de rutina', 'Anaerobios si absceso, empiema, periodontitis o esputo putrido', 'Valorar la deglución']
+      algoritmo: ['Sospechar en todo paciente de riesgo con infiltrado declive', 'No exigir que la aspiración se haya visto', 'Antibiótico con cobertura de gramnegativos', 'Sin anaerobios de rutina', 'Anaerobios si absceso, empiema, periodontitis o esputo pútrido', 'Valorar la deglución']
     },
     {
       nombre: 'Gérmenes: lo que muestran los estudios modernos',
       color: '#5a4a8c',
       definicion: 'Espectro bacteriano real de la neumonía por aspiración y de la neumonitis sobreinfectada, que difiere del que se enseñaba clásicamente.',
-      fisiopatologia: 'Los estudios de los años setenta, con muestras transtraqueales tomadas tarde y en pacientes con complicaciones (abscesos, neumonía necrotizante, empiema), a menudo alcohólicos con esputo putrido, encontraron sobre todo anaerobios. Pero esas muestras podian estar contaminadas por flora orofaríngea. Con el cepillo protegido y cultivo cuantitativo en los años noventa, el panorama fue otro.',
+      fisiopatologia: 'Los estudios de los años setenta, con muestras transtraqueales tomadas tarde y en pacientes con complicaciones (abscesos, neumonía necrotizante, empiema), a menudo alcohólicos con esputo pútrido, encontraron sobre todo anaerobios. Pero esas muestras podían estar contaminadas por flora orofaríngea. Con el cepillo protegido y cultivo cuantitativo en los años noventa, el panorama fue otro.',
       epidemiologia: 'En 52 pacientes de críticos con neumonía por aspiración, solo 19 tuvieron patógenos en cantidad significativa, y NINGUNO anaerobios. En otro estudio de 25 aspiraciones gástricas, 12 tuvieron patógenos, 8 de ellos con factores de colonización gástrica, y tampoco hubo anaerobios patógenos.',
       factores_riesgo: ['Antiácidos, antagonistas H2 o inhibidores de la bomba de protones', 'Nutrición enteral', 'Gastroparesia u obstrucción de intestino delgado', 'Mala higiene oral en el anciano', 'Origen hospitalario'],
       clinica: 'No aplica.',
@@ -180,7 +180,7 @@ export const content = {
       dx_diferencial: 'No aplica.',
       tx_medico: 'Dieta blanda y estrategias compensadoras: bocados pequeños, barbilla hacia abajo, cabeza girada y degluciones repetidas. Higiene oral intensiva. Sonda si sigue aspirando el pure pese a esas estrategias.',
       tx_farmacologico: 'No aplica.',
-      tx_intervencionista: 'La gastrostomía no ha demostrado ser superior a la sonda nasogástrica para prevenir la aspiración tras un ictus: aporta mejor la nutrición, pero la incidencia de neumonía fue similar, y también con sondas pospilóricas. Se prefiere para el largo plazo por la comodidad. No es para quien recuperara la deglución en pocas semanas.',
+      tx_intervencionista: 'La gastrostomía no ha demostrado ser superior a la sonda nasogástrica para prevenir la aspiración tras un ictus: aporta mejor la nutrición, pero la incidencia de neumonía fue similar, y también con sondas pospilóricas. Se prefiere para el largo plazo por la comodidad. No es para quien recuperará la deglución en pocas semanas.',
       criterios_uci: 'No aplica.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
@@ -195,15 +195,15 @@ export const content = {
       definicion: 'Necrosis y cavitación del parénquima como complicación de la neumonía por aspiración no tratada o que no responde, junto con la neumonía necrotizante y el empiema.',
       fisiopatologia: 'El organismo intenta contener la infección y el parénquima se necrosa. Sin tratamiento, la neumonía por aspiración tiene más tendencia a cavitar y formar abscesos.',
       epidemiologia: 'El antibiótico sistémico, tratamiento de referencia, tiene un éxito del 63% al 67%; hasta un 37% de los abscesos no responden y pueden necesitar otras intervenciones.',
-      factores_riesgo: ['Obstrucción endobronquial por tumor o cuerpo extraño', 'Absceso mayor de 6 cm', 'Antibiótico inadecuado o demasiado corto', 'Gérmenes inusuales: micobacterias, hongos', 'Inmunosupresion'],
-      clinica: 'Fiebre persistente, esputo putrido, pérdida de peso y mal estado general pese al antibiótico.',
+      factores_riesgo: ['Obstrucción endobronquial por tumor o cuerpo extraño', 'Absceso mayor de 6 cm', 'Antibiótico inadecuado o demasiado corto', 'Gérmenes inusuales: micobacterias, hongos', 'Inmunosupresión'],
+      clinica: 'Fiebre persistente, esputo pútrido, pérdida de peso y mal estado general pese al antibiótico.',
       criterios_dx: 'Cavidad con nivel hidroaereo en la imagen.',
       laboratorio: 'Cultivos, incluidos de micobacterias y hongos si no responde.',
       imagen: 'Tomografía para localizarlo, medirlo y ver su relación con los bronquios.',
       complementarios: 'Broncoscopia si se sospecha obstrucción o para drenaje endoscópico.',
       dx_diferencial: 'Neoplasia cavitada, vasculitis, tuberculosis, empiema con fístula.',
       tx_medico: 'Antibiótico sistémico prolongado como primer paso.',
-      tx_farmacologico: 'Aquí SI está indicada la cobertura anaerobia, como en la neumonía necrotizante, la enfermedad periodontal grave y el esputo putrido.',
+      tx_farmacologico: 'Aquí SI está indicada la cobertura anaerobia, como en la neumonía necrotizante, la enfermedad periodontal grave y el esputo pútrido.',
       tx_intervencionista: 'Si fracasa el antibiótico: drenaje percutáneo con tubo transtorácico o drenaje endoscópico con catéter, y como último recurso la resección. Ambos drenajes son seguros; el endoscópico tiene menos complicaciones y mortalidad con un éxito similar. La elección depende de la localización y de que haya un bronquio que lleve al absceso. Drenar sin demora puede acortar la estancia.',
       criterios_uci: 'Sepsis, hemoptisis o fístula broncopleural.',
       criterios_tips: 'No aplica.',
@@ -248,7 +248,7 @@ export const estigmas = [
   { nombre: 'Esputo espumoso o sanguinolento en horas', descripcion: 'Neumonitis grave con edema pulmonar, que puede evolucionar rápido a SDRA.' },
   { nombre: 'Desaturación inexplicada', descripcion: 'Puede ser la única manifestación de una aspiración silente. Obliga a una radiografía.' },
   { nombre: 'Tos o voz húmeda con la ingesta', descripcion: 'Signo de disfagia. Su ausencia no descarta la aspiración silente, frecuente en el ictus.' },
-  { nombre: 'Esputo putrido y mala dentadura', descripcion: 'Junto con el alcoholismo, los datos que hacen pensar en anaerobios y obligan a cubrirlos.' },
+  { nombre: 'Esputo pútrido y mala dentadura', descripcion: 'Junto con el alcoholismo, los datos que hacen pensar en anaerobios y obligan a cubrirlos.' },
   { nombre: 'Crepitantes en las bases o en la espalda', descripcion: 'La localización depende de la postura: bases si aspiro sentado, segmentos posteriores si aspiro tumbado.' }
 ];
 
@@ -347,7 +347,7 @@ export const figuras = {
             <tr><td class="figure-org">Neumonitis con obstrucción intestinal o antiácidos</td><td>Antibiótico empírico de entrada: el estómago está colonizado</td></tr>
             <tr><td class="figure-org">Neumonía comunitaria por aspiración</td><td>Cobertura de neumococo, S. aureus, H. influenzae y enterobacterias</td></tr>
             <tr><td class="figure-org">Neumonía de residencia u hospitalaria</td><td>Cobertura de gramnegativos, incluida Pseudomonas, según el antibiograma local</td></tr>
-            <tr><td class="figure-org">Absceso, empiema, neumonía necrotizante, periodontitis grave o esputo putrido</td><td><span class="figure-tag fail">Cubrir anaerobios</span></td></tr>
+            <tr><td class="figure-org">Absceso, empiema, neumonía necrotizante, periodontitis grave o esputo pútrido</td><td><span class="figure-tag fail">Cubrir anaerobios</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -363,7 +363,7 @@ export const figuras = {
           <tbody>
             <tr><td class="figure-org">Antibiótico profiláctico tras una aspiración presenciada</td><td>No recomendado: selecciona resistencias en una lesión química</td></tr>
             <tr><td class="figure-org">Corticoides en la neumonitis</td><td>No recomendados: más estancia en críticos y más neumonías por gramnegativos</td></tr>
-            <tr><td class="figure-org">Cubrir anaerobios en toda aspiración</td><td>Solo con absceso, empiema, periodontitis grave o esputo putrido</td></tr>
+            <tr><td class="figure-org">Cubrir anaerobios en toda aspiración</td><td>Solo con absceso, empiema, periodontitis grave o esputo pútrido</td></tr>
             <tr><td class="figure-org">Valorar el riesgo con los reflejos tusígeno y nauseoso</td><td>No fiables: hace falta una valoración formal de la deglución</td></tr>
             <tr><td class="figure-org">La gastrostomía evita la aspiración</td><td>No es superior a la sonda nasogástrica; ninguna protege de las secreciones</td></tr>
             <tr><td class="figure-org">Si nadie la vio, no hubo aspiración</td><td>La neumonía por aspiración casi nunca se presencia</td></tr>

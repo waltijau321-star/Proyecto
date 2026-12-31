@@ -42,7 +42,7 @@ export const calculators = [
         { value: '', label: 'No medidos' },
         { value: 'pos', label: 'Positivos' },
         { value: 'neg', label: 'Negativos' } ], row: 'r2' },
-      { type: 'note', text: 'Rangos usados: TSH de 0.4 a 4.0 mUI/L y T4 libre de 0.8 a 1.8 ng/dL en el adulto no gestante, y T3 libre de 2.3 a 4.2 pg/mL. En el embarazo el límite inferior de TSH baja (0.1 en el primer trimestre por el efecto de la gonadotropina coriónica) y el superior se toma en torno a 4.0; el umbral clásico de 2.5 mUI/L quedo obsoleto con la guía de la ATA de 2017. ESTOS RANGOS DEPENDEN DEL LABORATORIO: usa siempre los del tuyo, y en el embarazo los específicos del trimestre si existen. La T3 no sirve para diagnosticar hipotiroidismo, solo para caracterizar la tirotoxicosis y el síndrome del enfermo eutiroideo.' }
+      { type: 'note', text: 'Rangos usados: TSH de 0.4 a 4.0 mUI/L y T4 libre de 0.8 a 1.8 ng/dL en el adulto no gestante, y T3 libre de 2.3 a 4.2 pg/mL. En el embarazo el límite inferior de TSH baja (0.1 en el primer trimestre por el efecto de la gonadotropina coriónica) y el superior se toma en torno a 4.0; el umbral clásico de 2.5 mUI/L quedó obsoleto con la guía de la ATA de 2017. ESTOS RANGOS DEPENDEN DEL LABORATORIO: usa siempre los del tuyo, y en el embarazo los específicos del trimestre si existen. La T3 no sirve para diagnosticar hipotiroidismo, solo para caracterizar la tirotoxicosis y el síndrome del enfermo eutiroideo.' }
     ],
     compute(v) {
       if (!v.contexto || v.tsh == null || v.t4l == null) return null;
@@ -139,7 +139,7 @@ export const calculators = [
         const sub = Math.max(25, Math.round(v.peso * 1.0 / 12.5) * 12.5);
         inicio = `${Math.min(sub, 75)} microgramos al día (orientativo: 25 a 75 microgramos, alrededor de 1 microgramo por kilo)`;
         titulacion = 'Recontrolar TSH a las 6 a 8 semanas. Rara vez hace falta llegar a la dosis plena de sustitución.';
-        objetivo = 'TSH dentro del rango normal. Si se trato por síntomas, reevaluar a los 3 a 6 meses y RETIRAR el fármaco si no han mejorado.';
+        objetivo = 'TSH dentro del rango normal. Si se trató por síntomas, reevaluar a los 3 a 6 meses y RETIRAR el fármaco si no han mejorado.';
       } else if (e === 'central') {
         inicio = `${plena} microgramos al día, ajustando según edad y cardiopatía igual que en el primario`;
         titulacion = 'Medir T4 libre antes de la toma diaria y ajustar hasta situarla en la mitad alta del rango.';

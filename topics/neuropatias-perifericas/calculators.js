@@ -74,7 +74,7 @@ export const calculators = [
       s += `<strong style="color:#3f6b52;">POLINEUROPATÍA DISTAL SIMÉTRICA</strong>, el patrón más frecuente y dependiente de la longitud del axón. Diferencial: diabetes y prediabetes, alcohol, déficit de vitamina B12, uremia, hipotiroidismo, fármacos y tóxicos, paraproteinemia y las formas hereditarias. `;
       s += 'Estudio: glucemia con SOBRECARGA ORAL, vitamina B12 con ácido metilmalónico e inmunofijación en suero. Y revisar la lista completa de fármacos y tóxicos, incluido el óxido nitroso inhalado en pacientes jóvenes.';
       if (r.fibraFina) {
-        s += '<br><strong style="color:#6b4a8c;">Con predominio de dolor quemante y fuerza y reflejos normales, hay que pensar en NEUROPATÍA DE FIBRA FINA.</strong> El electroneurograma explora la fibra gruesa y por eso saldra NORMAL, lo que no descarta nada. La confirmación es la biopsia cutánea con densidad de fibras intraepidérmicas, y la causa más frecuente que se pasa por alto es la PREDIABETES, que solo aparece con sobrecarga oral de glucosa.';
+        s += '<br><strong style="color:#6b4a8c;">Con predominio de dolor quemante y fuerza y reflejos normales, hay que pensar en NEUROPATÍA DE FIBRA FINA.</strong> El electroneurograma explora la fibra gruesa y por eso saldrá NORMAL, lo que no descarta nada. La confirmación es la biopsia cutánea con densidad de fibras intraepidérmicas, y la causa más frecuente que se pasa por alto es la PREDIABETES, que solo aparece con sobrecarga oral de glucosa.';
       }
       if (r.cavos) {
         s += '<br><strong style="color:#8a6a1f;">Pies cavos, dedos en martillo o antecedente familiar</strong>: la deformidad indica que el proceso lleva años, desde el desarrollo. Apunta a una NEUROPATÍA HEREDITARIA, y pedir el estudio genético dirigido ahorra un estudio etiológico largo e inútil.';
@@ -132,7 +132,7 @@ export const calculators = [
       if (r.dirigido.length) {
         s += `<br><strong style="color:#8a6a1f;">Ampliaciones que sugieren las pistas presentes:</strong><br>${r.dirigido.map(x => '&nbsp;· ' + x).join('<br>')}`;
       } else if (r.completo) {
-        s += '<br>Sin pistas que orienten hacia una ampliación concreta. Si el estudio completo resulta negativo, una parte de las polineuropatías se queda como criptogénica, y esa es una conclusión legitima siempre que el núcleo del estudio se haya hecho.';
+        s += '<br>Sin pistas que orienten hacia una ampliación concreta. Si el estudio completo resulta negativo, una parte de las polineuropatías se queda como criptogénica, y esa es una conclusión legítima siempre que el núcleo del estudio se haya hecho.';
       }
       return s;
     },
@@ -162,9 +162,9 @@ export const calculators = [
         { v: '6', t: 'VI · Parálisis total' }
       ] },
       { name: 'horas', id: 'np-hb-ho', type: 'number', step: '1', label: 'Horas desde el inicio', placeholder: 'ej. 30', row: 'r1' },
-      { name: 'vesiculas', id: 'np-hb-ve', type: 'checkbox', label: 'Vesículas en el pabellon auricular o en el conducto', row: 'r2' },
+      { name: 'vesiculas', id: 'np-hb-ve', type: 'checkbox', label: 'Vesículas en el pabellón auricular o en el conducto', row: 'r2' },
       { name: 'bilateral', id: 'np-hb-bi', type: 'checkbox', label: 'Es bilateral, recurrente o hay otros pares craneales afectados', row: 'r2' },
-      { name: 'lenta', id: 'np-hb-le', type: 'checkbox', label: 'Se instauro de forma progresiva en más de 3 semanas' },
+      { name: 'lenta', id: 'np-hb-le', type: 'checkbox', label: 'Se instauró de forma progresiva en más de 3 semanas' },
       { type: 'note', text: 'La escala de House-Brackmann va de I (normal) a VI (parálisis total). Lo que decide el manejo inmediato no es tanto el grado como dos cosas: si la frente está afectada, que separa lo periférico de lo central, y si el ojo cierra, que determina el riesgo de úlcera corneal.' }
     ],
     compute(v) {
@@ -187,12 +187,12 @@ export const calculators = [
       if (r.dentro72) s += `con ${r.horas} horas de evolución se está DENTRO de la ventana de 72 horas. Corticoide oral cuanto antes, que es la intervención con mejor respaldo y la que más mejora la probabilidad de recuperación completa.`;
       else s += `con ${r.horas} horas ya se ha superado la ventana óptima de 72 horas, donde el beneficio está mejor demostrado. Aun así, en la práctica se suele pautar si el paciente consulta poco después, valorando el balance individual. Lo que no cambia es el resto del manejo.`;
       s += '<br><strong>2. Protección ocular: </strong>';
-      if (!r.cierraOjo) s += '<strong style="color:#8c3a34;">el ojo NO cierra por completo en este grado, y ahí está la única secuela realmente grave del cuadro.</strong> Lágrimas artificiales frecuentes durante el día, pomada lubricante y OCLUSIÓN del ojo por la noche, más gafas de sol en el exterior. Sin cierre palpebral, la cornea se deseca y se úlcera. Es lo que más se olvida al alta.';
+      if (!r.cierraOjo) s += '<strong style="color:#8c3a34;">el ojo NO cierra por completo en este grado, y ahí está la única secuela realmente grave del cuadro.</strong> Lágrimas artificiales frecuentes durante el día, pomada lubricante y OCLUSIÓN del ojo por la noche, más gafas de sol en el exterior. Sin cierre palpebral, la córnea se deseca y se ulcera. Es lo que más se olvida al alta.';
       else s += 'el ojo cierra en este grado, pero conviene pautar lágrimas artificiales igualmente y advertir al paciente de que consulte si nota sequedad, dolor o enrojecimiento ocular.';
       if (r.vesiculas) {
         s += '<br><strong style="color:#8c3a34;">3. Hay VESÍCULAS: es un síndrome de RAMSAY HUNT</strong>, por reactivación del virus varicela-zóster en el ganglio geniculado. Recupera peor que la parálisis de Bell, y aquí el ANTIVIRAL si está claramente indicado junto con el corticoide. Explorar también la audición y el equilibrio, porque puede asociar afectación del octavo par.';
       } else {
-        s += '<br><strong>3.</strong> Sin vesículas en el pabellon ni en el conducto. Conviene mirar el conducto con otoscopio y no solo el pabellon, porque las vesículas pueden estar solo dentro y cambian el tratamiento.';
+        s += '<br><strong>3.</strong> Sin vesículas en el pabellón ni en el conducto. Conviene mirar el conducto con otoscopio y no solo el pabellón, porque las vesículas pueden estar solo dentro y cambian el tratamiento.';
       }
       if (r.atipica) {
         s += '<br><strong style="color:#8c3a34;">Y hay datos que hacen que esto NO se comporte como una parálisis de Bell';

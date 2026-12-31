@@ -93,7 +93,7 @@ const prevenirHtml = `
     </div>
     <div style="display:grid;grid-template-columns:104px 1fr;gap:6px;align-items:stretch;">
       <div style="background:#8c3a3422;border:1px solid #8c3a34;border-radius:7px;padding:5px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:#8c3a34;">RETIRAR</div>
-      <div style="border:1px solid var(--line);border-radius:7px;padding:5px 9px;color:var(--ink-dim);">Bloqueantes neuromusculares solo con indicación y el menor tiempo posible. Corticoides a la dosis mínima necesaria. Evitar la <strong style="color:var(--ink);">HIPERGLUCEMIA</strong> mantenida, pero sin perseguir un control estricto, que aumento la mortalidad en un ensayo amplio.</div>
+      <div style="border:1px solid var(--line);border-radius:7px;padding:5px 9px;color:var(--ink-dim);">Bloqueantes neuromusculares solo con indicación y el menor tiempo posible. Corticoides a la dosis mínima necesaria. Evitar la <strong style="color:var(--ink);">HIPERGLUCEMIA</strong> mantenida, pero sin perseguir un control estricto, que aumentó la mortalidad en un ensayo amplio.</div>
     </div>
   </div>
   <div style="padding:5px 9px;border:1px solid #6b2e6b;border-radius:8px;background:#6b2e6b10;color:var(--ink-dim);">
@@ -116,7 +116,7 @@ ${figBlock('Figura 2', 'Las tres formas y el mecanismo que comparten', tiposHtml
 ${figBlock('Figura 3', 'Lo único que funciona: movilizar, despertar, retirar', prevenirHtml)}
 
 <p style="margin:18px 0 6px;"><strong style="color:var(--accent-fg);">Lo que no hay que hacer.</strong></p>
-<p style="margin:0 0 12px;">No atribuir la debilidad a "estar flojo por el ingreso" sin explorarla. No intentar puntuar la fuerza en un paciente que no obedece órdenes, porque la escala no es aplicable. No dar por buena una debilidad <strong>asimétrica</strong>, con nivel sensitivo, con afectación de esfínteres o con oftalmoparesia, porque eso no es debilidad adquirida. No olvidar las causas tratables que la imitan: hipofosfatemia, hipopotasemia, déficit de tiamina, fármacos y una miastenia o un Guillain-Barré no diagnosticados. No mantener la sedación profunda por inercia. No prolongar el bloqueo neuromuscular más de lo indicado. No perseguir un control glucémico <strong>estricto</strong>, que aumento la mortalidad. No esperar a que el paciente este extubado para empezar a movilizarlo. No atribuir un fracaso del destete solo al pulmón sin pensar en el <strong>diafragma</strong>. Y no dar el alta de críticos como si el problema hubiera terminado.</p>`;
+<p style="margin:0 0 12px;">No atribuir la debilidad a "estar flojo por el ingreso" sin explorarla. No intentar puntuar la fuerza en un paciente que no obedece órdenes, porque la escala no es aplicable. No dar por buena una debilidad <strong>asimétrica</strong>, con nivel sensitivo, con afectación de esfínteres o con oftalmoparesia, porque eso no es debilidad adquirida. No olvidar las causas tratables que la imitan: hipofosfatemia, hipopotasemia, déficit de tiamina, fármacos y una miastenia o un Guillain-Barré no diagnosticados. No mantener la sedación profunda por inercia. No prolongar el bloqueo neuromuscular más de lo indicado. No perseguir un control glucémico <strong>estricto</strong>, que aumentó la mortalidad. No esperar a que el paciente este extubado para empezar a movilizarlo. No atribuir un fracaso del destete solo al pulmón sin pensar en el <strong>diafragma</strong>. Y no dar el alta de críticos como si el problema hubiera terminado.</p>`;
 
 // Definición, comprobada en la fuente el 22 dic 2026: Vanhorebeek 2020 ("no plausible etiology other than the critical illness and its treatments"; generalizada y simétrica) y fuente 6. Sin cubrir: que sea la complicación neurológica más frecuente.
 export const definicionCite = [6, 17];
@@ -221,7 +221,7 @@ export const content = {
       laboratorio: 'Creatina cinasa, iones completos con fósforo y magnesio, función renal y hepática, glucemia y función tiroidea. Todo dirigido más a descartar otras causas que a confirmar cuál de las dos formas es.',
       imagen: 'Ecografía muscular, que muestra reducción del grosor y aumento de la ecogenicidad por sustitución fibroadiposa. Útil para seguir la evolución más que para el diagnóstico inicial.',
       complementarios: 'ELECTRONEUROGRAMA con amplitudes reducidas y velocidades conservadas en la neuropatía axonal, y ELECTROMIOGRAMA con potenciales de unidad motora pequeños y breves en la miopatía. La estimulación muscular directa ayuda a separarlas cuando el paciente no colabora.',
-      dx_diferencial: 'Entre ambas, y frente a las entidades que imitan el cuadro. Un dato practico: si el estudio muestra bloqueos de conducción o desmielinización, NO es una polineuropatía del paciente crítico y hay que pensar en un síndrome de Guillain-Barré.',
+      dx_diferencial: 'Entre ambas, y frente a las entidades que imitan el cuadro. Un dato práctico: si el estudio muestra bloqueos de conducción o desmielinización, NO es una polineuropatía del paciente crítico y hay que pensar en un síndrome de Guillain-Barré.',
       tx_medico: 'El mismo para las dos: rehabilitación precoz, retirada de factores modificables y soporte. La distinción no cambia el tratamiento, solo el pronóstico que se comunica.',
       tx_farmacologico: 'Ninguno específico.',
       tx_intervencionista: 'No aplica.',
@@ -271,7 +271,7 @@ export const content = {
       complementarios: 'Protocolo de sedación con objetivo definido y evaluado en cada turno. Protocolo de movilización precoz con niveles de actividad. Y medición de si ambos se cumplen, porque el fallo habitual no es no tenerlos sino no aplicarlos.',
       dx_diferencial: 'No aplica.',
       tx_medico: 'MOVILIZACIÓN PRECOZ, desde el primer o segundo día e incluso en el paciente ventilado, que es la medida con más respaldo. SEDACIÓN LIGERA con objetivo definido e interrupción diaria. Prevención y tratamiento del delirium. Nutrición adecuada, ni escasa ni excesiva.',
-      tx_farmacologico: 'Bloqueantes neuromusculares solo con indicación clara y el menor tiempo posible. Corticoides a la dosis mínima. Evitar la hiperglucemia mantenida, pero SIN control estricto, que aumento la mortalidad en un ensayo amplio. Ningún fármaco previene la debilidad.',
+      tx_farmacologico: 'Bloqueantes neuromusculares solo con indicación clara y el menor tiempo posible. Corticoides a la dosis mínima. Evitar la hiperglucemia mantenida, pero SIN control estricto, que aumentó la mortalidad en un ensayo amplio. Ningún fármaco previene la debilidad.',
       tx_intervencionista: 'Estimulación eléctrica neuromuscular como complemento en el paciente que no puede colaborar, con evidencia heterogénea.',
       criterios_uci: 'No aplica.',
       criterios_tips: 'No aplica.',

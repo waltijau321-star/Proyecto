@@ -128,7 +128,7 @@ export const calculators = [
         s += `<strong>IGRA ${r.positiva ? 'POSITIVO' : 'NEGATIVO'}</strong> en un paciente ${nombreGrupo}. El IGRA no se afecta por la vacuna BCG ni por micobacterias ambientales, y se resuelve con una sola extracción. `;
       } else {
         s += `<strong>Induración de ${r.mm} mm frente a un umbral de ${r.umbral} mm: ${r.positiva ? 'POSITIVA' : 'NEGATIVA'}</strong> para este paciente, ${nombreGrupo}. `;
-        if (!r.positiva && r.mm > 0 && r.grupo !== 'g5') s += `Si el mismo resultado se diera en un paciente con VIH o en un contacto reciente, ese umbral bajaria a 5 mm y la lectura sería la contraria. `;
+        if (!r.positiva && r.mm > 0 && r.grupo !== 'g5') s += `Si el mismo resultado se diera en un paciente con VIH o en un contacto reciente, ese umbral bajaría a 5 mm y la lectura sería la contraria. `;
       }
       if (r.positiva) {
         s += '<br><strong style="color:#8c3a34;">Y ahora lo que no se puede saltar: DESCARTAR ENFERMEDAD ACTIVA</strong> con anamnesis de síntomas, exploración y RADIOGRAFÍA DE TÓRAX, con estudio microbiológico de esputo ante cualquier duda. Tratar como latente a alguien que en realidad tiene enfermedad activa equivale a darle monoterapia, que es la forma más rápida de fabricar una resistencia.';
@@ -187,7 +187,7 @@ export const calculators = [
         s += 'Las elevaciones leves y asintomáticas de las primeras semanas suelen normalizarse solas, y suspender el tratamiento ante cualquier cifra alterada prolonga la enfermedad sin beneficio.';
       }
       if (r.fallo) {
-        s += `<br><strong style="color:#8c3a34;">ALARMA: INR de ${r.inr}, por encima de 1.5.</strong> Con hepatotoxicidad, la alteración de la coagulación indica fallo de la función de síntesis y no solo citolisis. Suspender todos los hepatotóxicos, ingresar, valorar encefalopatía y contactar con una unidad con programa de trasplante hepático.`;
+        s += `<br><strong style="color:#8c3a34;">ALARMA: INR de ${r.inr}, por encima de 1.5.</strong> Con hepatotoxicidad, la alteración de la coagulación indica fallo de la función de síntesis y no solo citólisis. Suspender todos los hepatotóxicos, ingresar, valorar encefalopatía y contactar con una unidad con programa de trasplante hepático.`;
       }
       if (r.hepatopatia) s += '<br><span style="opacity:.8;">En hepatopatía crónica o consumo activo de alcohol, los controles deben ser más frecuentes y el umbral de actuación más bajo, porque la reserva funcional es menor y la interpretación de las cifras basales es distinta.</span>';
       s += '<br><span style="opacity:.75;">Antes de atribuir el cuadro al tratamiento: descartar hepatitis vírica aguda, otros fármacos hepatotóxicos, alcohol y obstrucción biliar.</span>';

@@ -79,8 +79,8 @@ export const calculators = [
     incompleteMsg: 'Responde las cuatro preguntas.',
     fields: [
       { type: 'note', text: 'Es retrospectivo y no necesita diario, lo que lo hace cómodo para la consulta. Mide CONTROL, es decir, si el tratamiento está funcionando.' },
-      { name: 'q1', id: 'ur-c1', type: 'select', numeric: true, label: 'En las últimas 4 semanas, ¿cuántos síntomas físicos ha tenido (picor, habones, hinchazón)?', options: UCT_OPC('Muchisimos', 'Muchos', 'Algunos', 'Pocos', 'Ninguno') },
-      { name: 'q2', id: 'ur-c2', type: 'select', numeric: true, label: '¿Cuánto ha afectado a su calidad de vida?', options: UCT_OPC('Muchisimo', 'Mucho', 'Algo', 'Poco', 'Nada') },
+      { name: 'q1', id: 'ur-c1', type: 'select', numeric: true, label: 'En las últimas 4 semanas, ¿cuántos síntomas físicos ha tenido (picor, habones, hinchazón)?', options: UCT_OPC('Muchísimos', 'Muchos', 'Algunos', 'Pocos', 'Ninguno') },
+      { name: 'q2', id: 'ur-c2', type: 'select', numeric: true, label: '¿Cuánto ha afectado a su calidad de vida?', options: UCT_OPC('Muchísimo', 'Mucho', 'Algo', 'Poco', 'Nada') },
       { name: 'q3', id: 'ur-c3', type: 'select', numeric: true, label: '¿Con qué frecuencia el tratamiento no ha sido suficiente?', options: UCT_OPC('Muy a menudo', 'A menudo', 'A veces', 'Rara vez', 'Nunca') },
       { name: 'q4', id: 'ur-c4', type: 'select', numeric: true, label: 'En conjunto, ¿cómo de controlada ha estado su urticaria?', options: UCT_OPC('Nada controlada', 'Poco', 'Moderadamente', 'Bastante', 'Muy controlada') }
     ],

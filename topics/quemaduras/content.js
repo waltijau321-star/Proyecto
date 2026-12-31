@@ -12,7 +12,7 @@ export const meta = {
   accentDim: '#b8734f'
 };
 
-export const definicionText = `<p style="margin:0 0 14px;">La quemadura es una destrucción tisular por transferencia de energía: calor de líquidos, sólidos o llama, que son la mayoría, pero también fricción, frío, radiación, químicos o electricidad. Cada causa se comporta distinto: la llama produce una quemadura profunda inmediata, la escaldadura parece más superficial al principio, los alcalis producen necrosis colicuativa y los ácidos necrosis por coagulación, y la <strong>electricidad</strong> puede destruir tejido profundo bajo una piel casi intacta. La OMS estima <strong>11 millones de quemaduras al año y 180.000 muertes</strong>, el 90% en países de ingresos bajos y medios.</p>
+export const definicionText = `<p style="margin:0 0 14px;">La quemadura es una destrucción tisular por transferencia de energía: calor de líquidos, sólidos o llama, que son la mayoría, pero también fricción, frío, radiación, químicos o electricidad. Cada causa se comporta distinto: la llama produce una quemadura profunda inmediata, la escaldadura parece más superficial al principio, los álcalis producen necrosis colicuativa y los ácidos necrosis por coagulación, y la <strong>electricidad</strong> puede destruir tejido profundo bajo una piel casi intacta. La OMS estima <strong>11 millones de quemaduras al año y 180.000 muertes</strong>, el 90% en países de ingresos bajos y medios.</p>
 <p style="margin:0 0 14px;">Lo que hace única a la quemadura grave es la <strong>respuesta del organismo</strong>: un choque distributivo por fuga capilar masiva en las primeras 48 horas y, después, un estado <strong>hipermetabólico</strong> que puede durar hasta <strong>36 meses</strong>, con catabolismo, resistencia a la insulina, infecciones y fallo de órganos. Por eso los objetivos han cambiado: ya no basta con sobrevivir, y la comunidad del trauma ha adoptado el lema de <strong>ninguna muerte, ninguna cicatriz, ningún dolor</strong>.</p>
 <p style="margin:0 0 14px;">Para el clínico que recibe al paciente hay tres decisiones que no pueden esperar: la <strong>vía aérea</strong> (inhalación de humo y monóxido de carbono), el <strong>volumen</strong> de líquidos, que se calcula por el peso y la superficie quemada y se ajusta a la diuresis, y el <strong>traslado</strong> a un centro de quemados. Las tres dependen de estimar bien la extensión y la profundidad, algo en lo que, según el Primer, fallan con frecuencia incluso los expertos.</p>`;
 
@@ -35,12 +35,12 @@ export const content = {
       { prueba: 'Carboxihemoglobina en gasometría', utilidad: 'Diagnóstica la intoxicación por monóxido de carbono. Un nivel mayor del 10% en un paciente de un incendio sugiere inhalación. Puede ser normal al llegar si ya recibió oxígeno, y la pulsioximetría no la detecta. La PaO2 tampoco la predice.' },
       { prueba: 'Gasometría y lactato', utilidad: 'Basal en toda quemadura con sospecha de inhalación. Una acidosis persistente sin otra causa sistémica orienta a intoxicación por cianuro.' },
       { prueba: 'Hemograma, electrolitos y coagulación', utilidad: 'El Primer los incluye en la analítica inicial de toda quemadura de 15% de superficie o más, junto con la gasometría.' },
-      { prueba: 'Creatincinasa y mioglobina en orina', utilidad: 'En la quemadura eléctrica, por la rabdomiólisis. Si la orina es rojo oscura, se asume que hay hemocromogenos sin esperar al laboratorio.' },
+      { prueba: 'Creatincinasa y mioglobina en orina', utilidad: 'En la quemadura eléctrica, por la rabdomiólisis. Si la orina es rojo oscura, se asume que hay hemocromógenos sin esperar al laboratorio.' },
       { prueba: 'Glucemia', utilidad: 'La hiperglucemia con resistencia a la insulina forma parte de la respuesta hipermetabólica y de los criterios de sepsis de la American Burn Association.' },
       { prueba: 'Cribado de microorganismos multirresistentes', utilidad: 'Al ingreso, para orientar el antibiótico si aparece una infección.' }
     ],
     no_invasivos: [
-      { metodo: 'Regla de los nueves (calculadora disponible)', interpretacion: 'Estima la superficie quemada en el adulto con regiones de 9% o multiplos. La palma de la mano del paciente, con los dedos, es aproximadamente un 1%.', cutoff: 'Solo cuentan las de espesor parcial o total, no las superficiales' },
+      { metodo: 'Regla de los nueves (calculadora disponible)', interpretacion: 'Estima la superficie quemada en el adulto con regiones de 9% o múltiplos. La palma de la mano del paciente, con los dedos, es aproximadamente un 1%.', cutoff: 'Solo cuentan las de espesor parcial o total, no las superficiales' },
       { metodo: 'Volumen de reanimación (calculadora disponible)', interpretacion: 'Fórmula de Parkland ajustada según el ATLS, con la regla de los dieces para comparar.', cutoff: '2 mL/kg por % de superficie en el adulto; diuresis 0.5 mL/kg/h' },
       { metodo: 'Puntuación de Baux (calculadora disponible)', interpretacion: 'Suma la edad y el porcentaje de superficie quemada, y la versión modificada añade la lesión por inhalación.', cutoff: 'A mayor puntuación, mayor mortalidad prevista' },
       { metodo: 'Criterios de traslado (calculadora disponible)', interpretacion: 'Criterios de la American Burn Association que recoge el ATLS para trasladar a un centro de quemados.', cutoff: 'Espesor parcial mayor del 10%, zonas especiales, tercer grado, eléctrica, química, inhalación' },
@@ -62,7 +62,7 @@ export const content = {
       { nombre: 'Puntuación de Baux (calculadora disponible)', componentes: 'Edad y porcentaje de superficie quemada; la versión modificada añade la lesión por inhalación.', formula: 'Baux = edad + % de superficie. Modificada: añade puntos si hay inhalación.', interpretacion: 'La quemadura tiene una relación dosis-respuesta fiable: a mayor superficie, peor resultado. La versión modificada es hoy el predictor más aceptado y se aplica en un amplio rango de edades, niños incluidos.' },
       { nombre: 'Criterios de traslado (calculadora disponible)', componentes: 'Extensión, localización, profundidad, causa, inhalación, comorbilidad, trauma, edad y necesidades sociales.', formula: 'Basta un criterio para plantear el traslado.', interpretacion: 'Como los criterios son amplios, puede consultarse al centro de quemados y acordar otro plan, por ejemplo cuando una quemadura de mano o cara puede curarse bien en el lugar de origen.' },
       { nombre: 'Profundidad de la quemadura', componentes: 'Superficial, espesor parcial superficial, espesor parcial profundo, espesor total y cuarto grado.', formula: 'Valoración clínica: aspecto, ampollas, exudado, sensibilidad y blanqueo.', interpretacion: 'Decide la necesidad de cirugía: las superficiales y de espesor parcial superficial curan sin ella; las de espesor parcial profundo y total la necesitan, salvo las muy pequeñas. No hay técnicas de imagen no invasivas validadas para medirla de forma generalizada.' },
-      { nombre: 'Criterios de sepsis en el quemado', componentes: 'American Burn Association (tres de: temperatura mayor de 39 o menor de 36.5, taquicardia progresiva mayor de 110, taquipnea progresiva, trombocitopenia, hiperglucemia, intolerancia a la nutrición enteral 24 h, más infección), Mann-Salinas y Sepsis-3.', formula: 'Tres definiciones distintas.', interpretacion: 'En un estudio comparativo, Sepsis-3 fue la más exacta de las tres, pero solo acerto en el 85% de los quemados. La sepsis y el fallo multiorgánico son las principales causas de muerte.' }
+      { nombre: 'Criterios de sepsis en el quemado', componentes: 'American Burn Association (tres de: temperatura mayor de 39 o menor de 36.5, taquicardia progresiva mayor de 110, taquipnea progresiva, trombocitopenia, hiperglucemia, intolerancia a la nutrición enteral 24 h, más infección), Mann-Salinas y Sepsis-3.', formula: 'Tres definiciones distintas.', interpretacion: 'En un estudio comparativo, Sepsis-3 fue la más exacta de las tres, pero solo acertó en el 85% de los quemados. La sepsis y el fallo multiorgánico son las principales causas de muerte.' }
     ]
   },
   complicaciones: [
@@ -72,9 +72,9 @@ export const content = {
       definicion: 'Evaluación sistemática del quemado con revisión primaria y secundaria, que estima la extensión y la profundidad de las que dependen los líquidos, el triaje y el pronóstico.',
       fisiopatologia: 'Inmediatamente tras la lesión la herida tiene tres zonas: de coagulación en el centro, con el mayor daño; de estasis o isquemia, con perfusión reducida pero potencialmente recuperable; y de hiperemia en la periferia. La zona de estasis es la que una mala reanimación puede convertir en necrosis.',
       epidemiologia: 'En Estados Unidos, el registro nacional de la American Burn Association de 2019 recoge que la llama causa el 41% de las quemaduras y la escaldadura el 31%; las químicas (3.5%) y eléctricas (3.6%) son mucho menos frecuentes. En menores de 5 años predomina la escaldadura.',
-      factores_riesgo: ['Edades extremas', 'Epilepsia', 'Cocina con fuego abierto y ropa holgada', 'Consumo de alcohol o drogas', 'Violencia domestica'],
+      factores_riesgo: ['Edades extremas', 'Epilepsia', 'Cocina con fuego abierto y ropa holgada', 'Consumo de alcohol o drogas', 'Violencia doméstica'],
       clinica: 'Primero detener el proceso de quemadura: apagar las llamas, retirar ropa y joyas, enfriar con agua y después abrigar para evitar la hipotermia. Revisión primaria ordenada y revisión secundaria completa.',
-      criterios_dx: 'Extensión por la regla de los nueves en el adulto y por Lund y Browder en el niño; profundidad por el aspecto clínico. Las quemaduras superficiales no cuentan para el calculo.',
+      criterios_dx: 'Extensión por la regla de los nueves en el adulto y por Lund y Browder en el niño; profundidad por el aspecto clínico. Las quemaduras superficiales no cuentan para el cálculo.',
       laboratorio: 'En quemaduras de 15% o más: hemograma, electrolitos, coagulación y gasometría.',
       imagen: 'Según el trauma asociado.',
       complementarios: 'Profilaxis antitetánica, porque la quemadura es una herida abierta.',
@@ -96,9 +96,9 @@ export const content = {
       definicion: 'Lesión respiratoria por calor o por los productos de la combustión, con tres componentes: toxicidad sistémica (monóxido de carbono y cianuro), lesión térmica de la vía aérea superior y lesión química de la vía aérea inferior.',
       fisiopatologia: 'La orofaringe enfría la mayoría de los gases antes de que lleguen al pulmón, pero el vapor se enfría peor y puede quemar la vía aérea inferior. Los productos de la combustión producen una neumonitis química, aumentan la permeabilidad capilar y los requerimientos de líquidos, y las células necróticas se desprenden y obstruyen la vía aérea. El monóxido de carbono tiene una afinidad por la hemoglobina 240 veces mayor que el oxígeno.',
       epidemiologia: 'La lesión por inhalación aumenta el riesgo de neumonía asociada a la ventilación, los requerimientos de líquidos y la mortalidad, que en el ATLS se describe como el doble que en otros quemados.',
-      factores_riesgo: ['Incendio en un espacio cerrado', 'Exposición prolongada', 'Quemaduras faciales', 'Hollin en la boca', 'Disminución del nivel de conciencia'],
-      clinica: 'Ronquera, estridor, esputo carbonáceo, disnea, hollin en la orofaringe o en las cuerdas. El monóxido de carbono por debajo del 20% suele ser asintomático; por encima, cefalea y náuseas (20% a 30%), confusión (30% a 40%), coma (40% a 60%) y muerte (más del 60%). El color rojo cereza es raro.',
-      criterios_dx: 'Exposición a un agente combustible y signos de humo por debajo de las cuerdas vocales en la broncoscopia. Las quemaduras faciales y el hollin no bastan por si solos, pero obligan a explorar la faringe posterior.',
+      factores_riesgo: ['Incendio en un espacio cerrado', 'Exposición prolongada', 'Quemaduras faciales', 'Hollín en la boca', 'Disminución del nivel de conciencia'],
+      clinica: 'Ronquera, estridor, esputo carbonáceo, disnea, hollín en la orofaringe o en las cuerdas. El monóxido de carbono por debajo del 20% suele ser asintomático; por encima, cefalea y náuseas (20% a 30%), confusión (30% a 40%), coma (40% a 60%) y muerte (más del 60%). El color rojo cereza es raro.',
+      criterios_dx: 'Exposición a un agente combustible y signos de humo por debajo de las cuerdas vocales en la broncoscopia. Las quemaduras faciales y el hollín no bastan por si solos, pero obligan a explorar la faringe posterior.',
       laboratorio: 'Carboxihemoglobina basal; la pulsioximetría no distingue la oxihemoglobina de la carboxihemoglobina y puede marcar 98% a 100%.',
       imagen: 'Radiografía de tórax basal; la normal no descarta la inhalación.',
       complementarios: 'Broncoscopia para diagnóstico y limpieza de secreciones.',
@@ -144,7 +144,7 @@ export const content = {
       definicion: 'Situaciones especiales en las que la quemadura compromete la circulación o la ventilación, o produce un daño mucho mayor que el visible.',
       fisiopatologia: 'La escara inextensible de una quemadura circunferencial actúa como un torniquete a medida que se forma el edema. En la quemadura eléctrica, la diferente disipación del calor entre tejidos superficiales y profundos permite una piel casi sana sobre una necrosis muscular profunda; la corriente por vasos y nervios produce trombosis y lesión nerviosa, y la rabdomiólisis libera mioglobina.',
       epidemiologia: 'Las eléctricas suponen un 3.6% y las químicas un 3.5% de las quemaduras en el registro estadounidense, pero son criterio de traslado en todos los casos.',
-      factores_riesgo: ['Quemadura circunferencial de extremidad, cuello, tórax o abdomen', 'Alto voltaje (más de 1000 V)', 'Puño cerrado con entrada eléctrica pequeña', 'Alcalis frente a ácidos', 'Contaminación de los rescatadores'],
+      factores_riesgo: ['Quemadura circunferencial de extremidad, cuello, tórax o abdomen', 'Alto voltaje (más de 1000 V)', 'Puño cerrado con entrada eléctrica pequeña', 'Álcalis frente a ácidos', 'Contaminación de los rescatadores'],
       clinica: 'Circunferencial: cianosis, relleno lento, parestesias y dolor profundo distal; en tórax y abdomen, aumento de la presión pico o síndrome compartimental abdominal. Síndrome compartimental: dolor desproporcionado, dolor al estiramiento pasivo, tensión y parestesias. Eléctrica: lesión que es más grave de lo que aparenta, arritmias, orina rojo oscura.',
       criterios_dx: 'Valoración clínica de la circulación distal; Doppler para el pulso.',
       laboratorio: 'Creatincinasa y mioglobina en la eléctrica.',
@@ -181,7 +181,7 @@ export const content = {
       criterios_uci: 'Sepsis, fallo de órgano o necesidad de ventilación prolongada.',
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
-      seguimiento_hospitalario: 'Rehabilitación desde el ingreso: posición de los miembros, ferulas y movilización progresiva incluso en el paciente ventilado; más tiempo de terapia se asoció a menos contracturas.',
+      seguimiento_hospitalario: 'Rehabilitación desde el ingreso: posición de los miembros, férulas y movilización progresiva incluso en el paciente ventilado; más tiempo de terapia se asoció a menos contracturas.',
       seguimiento_ambulatorio: 'El hipermetabolismo y sus consecuencias persisten durante años, y la quemadura afecta la morbilidad y mortalidad durante al menos 5 a 10 años.',
       pronostico: 'Las cicatrices hipertróficas y queloides, el dolor y el prurito afectan la calidad de vida y requieren tratamiento propio.',
       algoritmo: ['Escisión precoz e injerto', 'Antimicrobiano tópico', 'Nutrición precoz', 'Propranolol y oxandrolona contra el catabolismo', 'Prevenir las infecciones hospitalarias', 'Rehabilitación desde el primer día']
@@ -241,7 +241,7 @@ export const compCites = {
 
 export const estigmasTitulo = 'Lo que hay que buscar al recibir al paciente';
 export const estigmas = [
-  { nombre: 'Hollin en la boca o quemaduras faciales', descripcion: 'No indican por si solos inhalación, pero obligan a explorar la faringe posterior: eritema, edema, esfacelos u hollin en las cuerdas.' },
+  { nombre: 'Hollín en la boca o quemaduras faciales', descripcion: 'No indican por si solos inhalación, pero obligan a explorar la faringe posterior: eritema, edema, esfacelos u hollín en las cuerdas.' },
   { nombre: 'Ronquera y estridor', descripcion: 'Signos de obstrucción de la vía aérea. El estridor puede ser tardío e indica intubación inmediata.' },
   { nombre: 'Pulsioximetría normal tras un incendio', descripcion: 'No descarta el monóxido de carbono: el pulsioxímetro no distingue la carboxihemoglobina. Hace falta la gasometría.' },
   { nombre: 'Quemadura seca, blanca e insensible', descripcion: 'Espesor total: paradójicamente casi sin dolor porque destruye las terminaciones nerviosas. Necesita cirugía salvo que sea muy pequeña.' },
@@ -270,7 +270,7 @@ export const escalaCalc = {
 export const compGroups = [
   { title: 'Al recibirlo', items: ['Valoración inicial: extensión y profundidad', 'Inhalación de humo y monóxido de carbono'] },
   { title: 'Las primeras 48 horas', items: ['Reanimación con líquidos y choque por quemadura', 'Quemaduras circunferenciales, eléctricas y químicas'] },
-  { title: 'Despues', items: ['Respuesta hipermetabólica, herida e infección', 'Triaje, traslado y pronóstico'] }
+  { title: 'Después', items: ['Respuesta hipermetabólica, herida e infección', 'Triaje, traslado y pronóstico'] }
 ];
 
 export const complicacionesIntro = 'Las dos primeras fichas son lo que se hace al recibir al quemado: estimar la extensión y la profundidad, de las que depende todo lo demás, y no perder la vía aérea por una inhalación que al principio puede no dar nada. Las dos siguientes son las primeras 48 horas: los líquidos, que se calculan con una fórmula pero se titulan por la diuresis, y las quemaduras que comprometen la circulación o esconden un daño mayor del que se ve. Las dos últimas son lo que viene después: el hipermetabolismo, la herida y la infección, y la decisión de trasladar.';
@@ -296,7 +296,7 @@ export const arbol = {
       { title: 'Parkland', sub: '2 mL/kg/%, diuresis', color: '#8c2e2e', target: 'complicaciones' },
       { title: 'Especiales', sub: 'Circunferencial, eléctrica', color: '#5a4a8c', target: 'complicaciones' }
     ] },
-    { title: 'Despues', sub: 'Herida y traslado', color: '#3f6b52', target: 'complicaciones', leaves: [
+    { title: 'Después', sub: 'Herida y traslado', color: '#3f6b52', target: 'complicaciones', leaves: [
       { title: 'Hipermetabolismo', sub: 'Escisión precoz', color: '#3f6b52', target: 'complicaciones' },
       { title: 'Traslado', sub: 'Criterios y Baux', color: '#8a5a2e', target: 'complicaciones' }
     ] }

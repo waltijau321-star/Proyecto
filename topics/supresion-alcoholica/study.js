@@ -20,7 +20,7 @@ export const quiz = [
   { q:'¿Qué caracteriza a la PAWSS frente a la CIWA-Ar?', options:['Mide la gravedad de los síntomas actuales', 'Sirve también para el paciente en delirium', 'Se usa antes de que aparezcan síntomas', 'Sustituye a los criterios del DSM-5'], correct:2, explanation:'La PAWSS predice el riesgo de abstinencia complicada y puede usarse en pacientes que todavía no tienen síntomas. La CIWA-Ar mide la gravedad de los síntomas presentes.', dificultad:'intermedio' },
   { q:'¿Qué fármacos son de primera línea en la abstinencia alcohólica?', options:['Los antipsicóticos', 'Los agonistas alfa-2', 'Los betabloqueantes', 'Las benzodiacepinas'], correct:3, explanation:'Las benzodiacepinas, por su eficacia para reducir los síntomas y la incidencia de convulsiones y de delirium.', dificultad:'facil' },
   { q:'¿Cuál es el método de dosificación de benzodiacepinas preferido?', options:['Pauta fija descendente para todos', 'Perfusión continua desde el ingreso', 'Dosis única al ingreso y observar', 'Tratamiento guiado por síntomas'], correct:3, explanation:'El tratamiento guiado por síntomas es el método preferido. La pauta fija se reserva para cuando no puede usarse, y aun así se vigilan los síntomas y se añaden dosis si hacen falta.', dificultad:'intermedio' },
-  { q:'¿Qué se recomienda en la abstinencia grave (CIWA-Ar de 19 o más)?', options:['Carga de benzodiacepina', 'Antipsicótico en monoterapia', 'Solo cuidados de soporte', 'Alcohol intravenoso en perfusión'], correct:0, explanation:'La guía recomienda la dosis de carga inicial (front loading) en la abstinencia grave, con diazepam o clordiazepoxido como agentes preferidos.', dificultad:'intermedio' },
+  { q:'¿Qué se recomienda en la abstinencia grave (CIWA-Ar de 19 o más)?', options:['Carga de benzodiacepina', 'Antipsicótico en monoterapia', 'Solo cuidados de soporte', 'Alcohol intravenoso en perfusión'], correct:0, explanation:'La guía recomienda la dosis de carga inicial (front loading) en la abstinencia grave, con diazepam o clordiazepóxido como agentes preferidos.', dificultad:'intermedio' },
   { q:'¿Por qué se prefieren las benzodiacepinas de acción larga?', options:['Porque son más eficaces que las cortas', 'Porque no se metabolizan en el hígado', 'Por las ventajas de su mayor duración', 'Porque no producen sedación excesiva'], correct:2, explanation:'Ningún agente es más eficaz que otro, pero las de acción larga se prefieren por los beneficios clínicos de su duración: cubren mejor el periodo de riesgo y reducen los rebotes.', dificultad:'intermedio' },
   { q:'Si hay hepatopatía significativa, ¿qué benzodiacepina conviene?', options:['La de mayor potencia disponible', 'La de menor metabolismo hepático', 'La de vida media más prolongada', 'Se evita y se usa fenobarbital'], correct:1, explanation:'Si hay signos de hepatopatía significativa, o no se dispone de los resultados, la guía pide usar una benzodiacepina con menor metabolismo hepático.', dificultad:'intermedio' },
   { q:'¿Qué papel tienen los agonistas alfa-2 y los betabloqueantes?', options:['Coadyuvantes para la hiperactividad autonómica', 'Primera línea en la abstinencia moderada', 'Tratamiento de elección de las convulsiones', 'Alternativa a las benzodiacepinas en el delirium'], correct:0, explanation:'Pueden usarse como coadyuvantes de las benzodiacepinas para la hiperactividad autonómica no controlada, pero no deben usarse solos ni para prevenir o tratar convulsiones o delirium.', dificultad:'intermedio' },
@@ -47,8 +47,8 @@ export const quiz = [
   { type:'cascade', vignette:'Mujer de 47 años en urgencias, CIWA-Ar de 24. Temblor intenso y ansiedad extrema, pero orientada y sin alucinaciones. No tiene hepatopatía conocida. Sin convulsiones en este episodio.', steps:[
     { q:'¿Qué gravedad tiene la abstinencia?', options:['Leve', 'Moderada', 'Grave', 'Complicada'], correct:2 },
     { q:'¿Qué estrategia de tratamiento recomienda la guía?', options:['Solo cuidados de soporte', 'Carga inicial de benzodiacepina', 'Gabapentina en monoterapia', 'Clonidina y observación'], correct:1 },
-    { q:'¿Qué fármacos se prefieren para esa carga?', options:['Diazepam o clordiazepoxido', 'Haloperidol o quetiapina', 'Propofol o ketamina', 'Fenitoína o levetiracetam'], correct:0 }
-  ], explanation:'Con 19 puntos o más la abstinencia es grave, y sin convulsiones, delirium ni alucinaciones no es complicada. La guía recomienda la dosis de carga inicial, con diazepam o clordiazepoxido como agentes preferidos, ambos de acción larga.', dificultad:'intermedio' },
+    { q:'¿Qué fármacos se prefieren para esa carga?', options:['Diazepam o clordiazepóxido', 'Haloperidol o quetiapina', 'Propofol o ketamina', 'Fenitoína o levetiracetam'], correct:0 }
+  ], explanation:'Con 19 puntos o más la abstinencia es grave, y sin convulsiones, delirium ni alucinaciones no es complicada. La guía recomienda la dosis de carga inicial, con diazepam o clordiazepóxido como agentes preferidos, ambos de acción larga.', dificultad:'intermedio' },
 
   { type:'cascade', vignette:'Varón de 38 años traído a urgencias tras una convulsión tonicoclónica generalizada. Dejo de beber hace 30 horas. Ya tuvo convulsiones parecidas en abstinencias previas. La exploración neurológica es normal y no hay signos meníngeos.', steps:[
     { q:'¿Qué tratamiento se da de inmediato?', options:['Fenitoína intravenosa', 'Lorazepam intravenoso', 'Propranolol intravenoso', 'Clonidina oral'], correct:1 },
@@ -56,7 +56,7 @@ export const quiz = [
     { q:'¿Dónde y como se vigila después?', options:['Alta con benzodiacepina oral', 'Ingreso vigilado cada 12 h', 'Observación de 2 horas y alta', 'Ingreso solo si repite la crisis'], correct:1 }
   ], explanation:'Benzodiacepina de acción rápida por vía parenteral de inmediato. Con antecedente claro de convulsiones por abstinencia, crisis generalizada, exploración sin focalidad y sin sospecha de meningitis, la neuroimagen puede no ser necesaria. Tras la convulsión, ingreso en un entorno vigilado con reevaluación cada 12 horas durante 6 a 24 horas, atentos al delirium y a los sueros.', dificultad:'intermedio' },
 
-  { type:'cascade', vignette:'Varón de 61 años en el cuarto día de ingreso por una fractura de cadera. Desde esta mañana está desorientado, agitado, ve insectos en la pared, sudoroso y con frecuencia de 128. Su familia cuenta que bebia mucho a diario y que nadie lo pregunto al ingreso.', steps:[
+  { type:'cascade', vignette:'Varón de 61 años en el cuarto día de ingreso por una fractura de cadera. Desde esta mañana está desorientado, agitado, ve insectos en la pared, sudoroso y con frecuencia de 128. Su familia cuenta que bebía mucho a diario y que nadie lo preguntó al ingreso.', steps:[
     { q:'¿Cuál es el diagnóstico más probable?', options:['Alucinosis alcohólica', 'Delirium por supresión', 'Abstinencia leve', 'Demencia con cuerpos de Lewy'], correct:1 },
     { q:'¿Con qué escala se sigue?', options:['La CIWA-Ar', 'La PAWSS', 'La RASS', 'La AUDIT'], correct:2 },
     { q:'¿Qué fármaco es la primera línea?', options:['Haloperidol solo', 'Clonidina oral', 'Dexmedetomidina sola', 'Benzodiacepina intravenosa'], correct:3 }
@@ -87,19 +87,19 @@ export const flashcards = [
   { front:'Lo primero según la guía', back:'Estimar el RIESGO de abstinencia grave o complicada, antes que medir los síntomas.' },
   { front:'Factores de riesgo de complicación', back:'Delirium o convulsiones previos, muchas abstinencias, traumatismo craneal, más de 65 años, consumo prolongado, convulsión actual, hiperactividad autonómica marcada.' },
   { front:'PAWSS', back:'Predice abstinencia complicada en el paciente ingresado, antes de los síntomas. Riesgo alto con 4 puntos o más.' },
-  { front:'Validación de la PAWSS', back:'Identifico CIWA-Ar de 15 o más con sensibilidad del 93.1% y especificidad del 99.5%.' },
+  { front:'Validación de la PAWSS', back:'Identificó CIWA-Ar de 15 o más con sensibilidad del 93.1% y especificidad del 99.5%.' },
   { front:'Cribado al ingreso', back:'Todo paciente que ingresa se criba para el riesgo de abstinencia, con AUDIT o AUDIT-PC.' },
   { front:'Sin historia o riesgo alto', back:'Orientar las decisiones hacia un tratamiento más agresivo, sean cuales sean los síntomas.' },
   { front:'Primera línea', back:'Benzodiacepinas: reducen síntomas, convulsiones y delirium.' },
   { front:'Dosificación preferida', back:'Guiada por SÍNTOMAS. Pauta fija solo si no se puede, y aun así con dosis extra según síntomas.' },
-  { front:'Abstinencia grave', back:'Dosis de CARGA inicial con diazepam o clordiazepoxido.' },
+  { front:'Abstinencia grave', back:'Dosis de CARGA inicial con diazepam o clordiazepóxido.' },
   { front:'Qué benzodiacepina', back:'Ninguna es más eficaz, pero se prefieren las de acción larga. Con hepatopatía, una de menor metabolismo hepático.' },
   { front:'Si no se controla', back:'Primero subir la dosis. Después, reconsiderar el ámbito, cambiar de fármaco o añadir coadyuvante.' },
   { front:'Alfa-2 y betabloqueantes', back:'Solo coadyuvantes para la hiperactividad autonómica. No previenen convulsiones ni delirium.' },
   { front:'Lo que no se usa', back:'Alcohol oral o intravenoso, baclofeno, valproico en monoterapia y magnesio como tratamiento de la abstinencia.' },
   { front:'Fenobarbital', back:'Solo por clínicos experimentados. Alternativa si hay contraindicación y coadyuvante. Parenteral solo en críticos.' },
   { front:'Tras una convulsión', back:'Benzodiacepina rápida parenteral (lorazepam o diazepam). Ingreso vigilado, reevaluar cada 12 h durante 6 a 24 h.' },
-  { front:'Fenitoina', back:'No en las convulsiones por abstinencia salvo epilepsia de base.' },
+  { front:'Fenitoína', back:'No en las convulsiones por abstinencia salvo epilepsia de base.' },
   { front:'Atribuir una convulsión a la abstinencia', back:'Solo con suspensión clara del consumo en las 24 a 48 h previas. Primera crisis o patrón nuevo: EEG y neuroimagen.' },
   { front:'Seguir el delirium', back:'CAM-ICU, RASS, Delirium Detection Score o MINDS. NO la CIWA-Ar.' },
   { front:'Objetivo en el delirium', back:'Somnolencia ligera con benzodiacepina intravenosa. Pueden hacer falta dosis muy altas.' },

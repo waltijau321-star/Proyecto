@@ -57,7 +57,7 @@ export const calculators = [
       if (r.subaguda) {
         s += `<br><strong style="color:#8a6a1f;">Lleva ${r.dias} días de tos, es decir, ya no es tos aguda.</strong> Por encima de 3 semanas es tos SUBAGUDA: la mayoría son postinfecciosas, pero es justo la franja en la que hay que acordarse de la TOS FERINA, sobre todo si convive con lactantes o trabaja con niños.`;
       } else if (!r.indicado) {
-        s += `<br><span style="opacity:.8;">Lleva ${r.dias} días de tos. Recordar que la media de duración es de unas 3 SEMANAS: decirselo al paciente ahora evita la consulta de vuelta a los diez días.</span>`;
+        s += `<br><span style="opacity:.8;">Lleva ${r.dias} días de tos. Recordar que la media de duración es de unas 3 SEMANAS: decírselo al paciente ahora evita la consulta de vuelta a los diez días.</span>`;
       }
       return s;
     },
@@ -108,7 +108,7 @@ export const calculators = [
       if (r.alterados.length) s += `Datos alterados: ${r.alterados.join(', ')}. `;
       if (r.hipoxemia) s += `<br><strong style="color:#8c3a34;">Además hay HIPOXEMIA (saturación del ${r.spo2}%)</strong>, que saca al paciente de la categoría de consulta por tos: hay que valorar oxigenoterapia, gasometría y la necesidad de atención urgente, y pensar también en embolia pulmonar e insuficiencia cardiaca, no solo en neumonía.`;
       if (r.riesgo && !r.alterados.length) s += '<br><strong style="color:#8c5a2e;">El motivo aquí es el grupo de riesgo</strong>, no las constantes: en el anciano, el inmunodeprimido y el paciente con EPOC o insuficiencia cardiaca, la fiebre y la taquipnea pueden faltar y la clínica se solapa, de modo que unas constantes normales no descartan la neumonía igual que en un adulto joven.';
-      else if (r.riesgo) s += '<br>Y además pertenece a un grupo de riesgo, en el que las constantes normales no tranquilizarian igual.';
+      else if (r.riesgo) s += '<br>Y además pertenece a un grupo de riesgo, en el que las constantes normales no tranquilizarían igual.';
       if (r.alarma) s += '<br><strong style="color:#8c3a34;">Hay signos de ALARMA</strong>: obligan a estudiar sea cual sea la duración de la tos, y si la radiografía es normal y la sospecha persiste, a continuar con tomografía. El cambio del patrón de tos en un fumador es la presentación más fácil de pasar por alto del cáncer de pulmón.';
       s += '<br><span style="opacity:.75;">Si la radiografía confirma neumonía, se maneja como tal: evaluación de la gravedad y antibiótico según el escenario, que ya es otro tema.</span>';
       return s;
@@ -189,8 +189,8 @@ export const calculators = [
       { name: 'ieca', id: 'ba-tc-ie', type: 'select', label: 'Inhibidor de la enzima convertidora', options: [
         { v: 'no', t: 'No lo toma ni lo ha tomado' },
         { v: 'si', t: 'Lo está tomando' },
-        { v: 'retirado', t: 'Se retiro hace menos de 4 semanas' },
-        { v: 'retirado4', t: 'Se retiro hace más de 4 semanas y la tos sigue' }
+        { v: 'retirado', t: 'Se retiró hace menos de 4 semanas' },
+        { v: 'retirado4', t: 'Se retiró hace más de 4 semanas y la tos sigue' }
       ] },
       { name: 'rx', id: 'ba-tc-rx', type: 'select', label: 'Radiografía de tórax', options: [
         { v: 'nohecha', t: 'No se ha hecho' },
@@ -230,14 +230,14 @@ export const calculators = [
         s += `<br><strong style="color:#3d5a73;">Antes de ningún otro estudio, faltan estos pasos:</strong><br>${r.pasos.map((x, i) => `&nbsp;${i + 1}. ${x}`).join('<br>')}`;
       }
       if (r.esperando) {
-        s += '<br><strong style="color:#8a6a1f;">El inhibidor de la enzima convertidora se retiro hace menos de 4 semanas.</strong> No se puede descartar todavía como causa: la tos puede tardar más de un mes en desaparecer tras la retirada. Esperar antes de seguir estudiando evita pruebas y tratamientos innecesarios.';
+        s += '<br><strong style="color:#8a6a1f;">El inhibidor de la enzima convertidora se retiró hace menos de 4 semanas.</strong> No se puede descartar todavía como causa: la tos puede tardar más de un mes en desaparecer tras la retirada. Esperar antes de seguir estudiando evita pruebas y tratamientos innecesarios.';
       }
       if (r.rxAlterada) {
         s += '<br><strong style="color:#8c3a34;">La radiografía muestra hallazgos.</strong> El estudio se dirige a lo encontrado y no al algoritmo general de la tos crónica: la tos aquí es un síntoma de otra cosa.';
       }
       if (r.listoParaCausas && r.cronica) {
         if (r.tratada) {
-          s += '<br><strong style="color:#8c5a2e;">Ya se han probado las tres causas principales sin éxito.</strong> Antes de etiquetarla de refractaria, dos comprobaciones: que cada tratamiento empírico se mantuvo el TIEMPO SUFICIENTE (varias semanas) y que no se retiro lo que había funcionado en parte, porque las causas coexisten y el efecto es acumulativo. Después: esputo inducido para descartar BRONQUITIS EOSINOFÍLICA no asmática, que se pasa por alto porque las pruebas de asma salen normales. Y si todo es negativo, tos crónica refractaria o inexplicada: TERAPIA DEL HABLA con logopeda y neuromoduladores como la gabapentina, que demostró beneficio en un ensayo controlado, o morfina a dosis bajas.';
+          s += '<br><strong style="color:#8c5a2e;">Ya se han probado las tres causas principales sin éxito.</strong> Antes de etiquetarla de refractaria, dos comprobaciones: que cada tratamiento empírico se mantuvo el TIEMPO SUFICIENTE (varias semanas) y que no se retiró lo que había funcionado en parte, porque las causas coexisten y el efecto es acumulativo. Después: esputo inducido para descartar BRONQUITIS EOSINOFÍLICA no asmática, que se pasa por alto porque las pruebas de asma salen normales. Y si todo es negativo, tos crónica refractaria o inexplicada: TERAPIA DEL HABLA con logopeda y neuromoduladores como la gabapentina, que demostró beneficio en un ensayo controlado, o morfina a dosis bajas.';
         } else {
           s += '<br><strong style="color:#3f6b52;">Los pasos previos están hechos: se puede pasar a las tres causas principales</strong>, que con frecuencia coexisten y se abordan de forma secuencial y acumulativa:';
           s += '<br>&nbsp;1. <strong>SÍNDROME DE TOS DE VÍA AÉREA SUPERIOR</strong>: carraspeo, goteo posnasal, empedrado faríngeo. Antihistamínico y corticoide nasal, y la respuesta confirma el diagnóstico.';

@@ -22,7 +22,7 @@ export const meta = {
 
 export const definicionText = `<p style="margin:0 0 14px;">Usar bien un antimicrobiano es dar <strong>el fármaco correcto, a la dosis correcta, por la vía correcta y durante el tiempo justo</strong>, y no darlo cuando no hace falta. Protege al paciente de hoy y conserva los fármacos para el de mañana.</p>
 <p style="margin:0 0 14px;">La <strong>resistencia</strong> aparece cuando un microorganismo deja de responder al fármaco que lo trataba. En 2021 se asociaron a ella unos 4,71 millones de muertes en el mundo, y 1,14 millones se le atribuyeron de forma directa.</p>
-<p style="margin:0;">Todo el tema cabe en cuatro preguntas: ¿hay una infección bacteriana y cuánto puedo esperar? ¿Qué cultivo tomo antes? ¿Qué cubro y qué no? Y a las <strong>48 a 72 horas</strong>: ¿suspendo, reduzco, paso a vía oral o cambio?</p>`;
+<p style="margin:0;">Todo el tema cabe en cuatro preguntas: ¿hay una infección bacteriana y cuánto puedo esperar? ¿Qué cultivo tomó antes? ¿Qué cubro y qué no? Y a las <strong>48 a 72 horas</strong>: ¿suspendo, reduzco, paso a vía oral o cambio?</p>`;
 export const definicionCite = [1, 9, 13];
 
 export const bibliografia = [

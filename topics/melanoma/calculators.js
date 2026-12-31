@@ -299,7 +299,7 @@ export const calculators = [
         } else {
           principal = 'Ensayo clínico, y si no hay, quimioterapia';
           motivo = 'Sin inmunoterapia y sin mutación de BRAF las opciones aprobadas se agotan: el ensayo clínico es la primera elección. La quimioterapia no aporta beneficio en supervivencia.';
-          if (braf === 'nras') extras.push('En el melanoma con NRAS mutado, binimetinib en monoterapia puede ofrecerse a quien no se beneficio de un anti PD-1 previo (nivel III, grado C), sin beneficio en supervivencia y sin aprobación europea.');
+          if (braf === 'nras') extras.push('En el melanoma con NRAS mutado, binimetinib en monoterapia puede ofrecerse a quien no se benefició de un anti PD-1 previo (nivel III, grado C), sin beneficio en supervivencia y sin aprobación europea.');
         }
       } else if (cerebro === 'asint') {
         principal = 'Nivolumab con ipilimumab, más valoración de radiocirugía estereotáctica';
@@ -317,13 +317,13 @@ export const calculators = [
       } else if (v.toxicidadPreocupa) {
         principal = 'Anti PD-1 en monoterapia: nivolumab o pembrolizumab';
         motivo = 'Cuando la toxicidad preocupa, la monoterapia es una primera línea recomendada con nivel I y grado A: los efectos adversos de grado 3-4 fueron del 16,3% con nivolumab solo frente al 55,0% de la combinación.';
-        extras.push('Existe una pauta alternativa de nivolumab 3 mg/kg con ipilimumab 1 mg/kg de menor toxicidad, pero el ensayo que la evaluo estaba diseñado para seguridad y no para eficacia, de modo que no se recomienda de forma general.');
+        extras.push('Existe una pauta alternativa de nivolumab 3 mg/kg con ipilimumab 1 mg/kg de menor toxicidad, pero el ensayo que la evaluó estaba diseñado para seguridad y no para eficacia, de modo que no se recomienda de forma general.');
         if (v.pdl1 === 'menor1') extras.push('Con PD-L1 menor del 1%, nivolumab con relatlimab es la otra alternativa de menor toxicidad que la combinación con ipilimumab: la mediana de supervivencia libre de progresión fue de 10,1 frente a 4,6 meses con nivolumab solo.');
       } else {
         principal = 'Nivolumab con ipilimumab';
         motivo = 'Es la opción preferida para todos, con mutación de BRAF o sin ella, siempre que se pueda administrar con seguridad los primeros meses (nivel I, grado A). A 10 años de CheckMate 067, la mediana de supervivencia global fue de 71,9 meses con la combinación frente a 36,9 con nivolumab solo.';
         if (dirigidaPosible) extras.push('En DREAMSEQ, empezar por la combinación y reservar dabrafenib-trametinib dio una supervivencia global a 2 años del 71,8% frente al 51,5% de la secuencia inversa: la mitad de los que progresaron con terapia dirigida no llegaron a recibir la inmunoterapia.');
-        if (v.pdl1 === 'menor1') extras.push('Con PD-L1 menor del 1% también cabe nivolumab con relatlimab, que es la única situación en la que la agencia europea lo aprobo.');
+        if (v.pdl1 === 'menor1') extras.push('Con PD-L1 menor del 1% también cabe nivolumab con relatlimab, que es la única situación en la que la agencia europea lo aprobó.');
       }
       if (braf === 'v600k' && dirigidaPosible) extras.push('Aviso del V600K: en adyuvancia NO debe ofrecerse dabrafenib-trametinib por el posible perjuicio sobre la supervivencia global visto en COMBI-AD (nivel II, grado D). Los datos retrospectivos sugieren que el V600K se beneficia más de la inmunoterapia que de la terapia dirigida.');
       if (v.pdl1 === 'nd') extras.push('Conviene informar el PD-L1: no sirve para excluir la respuesta al anti PD-1, pero es lo que condiciona el acceso a nivolumab con relatlimab en Europa.');

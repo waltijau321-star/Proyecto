@@ -169,7 +169,7 @@ export const calculators = [
       if (v.lesionPrimaria === 'noexplorado') {
         escalon = 'Escalón 0: la exploración no está terminada';
         acciones = [
-          'Explorar TODA la piel, incluidas las regiones genital, interdigital, ocular y la del pezon',
+          'Explorar TODA la piel, incluidas las regiones genital, interdigital, ocular y la del pezón',
           'Caracterizar el prurito: generalizado o localizado, cuando empezó, como varia durante el día, que lo intensifica y que lo alivia',
           'Preguntar por viajes recientes, convivientes afectados, trabajo, animales y alérgenos',
           'Preguntar por síntomas sistémicos: fiebre, sudoración nocturna, pérdida de peso, dolor abdominal, mareo, artritis y parestesias'
@@ -189,7 +189,7 @@ export const calculators = [
         acciones = [
           'Suspender el fármaco sospechoso de 4 a 6 SEMANAS y reevaluar',
           'Si el prurito cede, el vínculo causal se refuerza y se cambia el fármaco',
-          'Recordar los cinco mecanismos por los que un fármaco da prurito: alergia, colestasis, xerosis, acumulo de metabolitos en piel o nervios, y fototoxicidad'
+          'Recordar los cinco mecanismos por los que un fármaco da prurito: alergia, colestasis, xerosis, acúmulo de metabolitos en piel o nervios, y fototoxicidad'
         ];
         destino = 'Reacciones cutáneas a fármacos, para el resto del espectro';
         color = C_AMBAR;
@@ -242,7 +242,7 @@ export const calculators = [
       s += '<br><br><strong>Lo que toca ahora</strong><br>' + r.acciones.map(x => '&bull; ' + x).join('<br>');
       s += `<br><br><strong>A donde lleva:</strong> ${r.destino}.`;
       if (r.neuro) s += `<br><br><span style="color:${C_AZUL};"><strong>El mapa sugiere una causa neurológica.</strong> ${r.neuro} El tratamiento del prurito neuropático tiene nombre propio: capsaicina y mentol tópicos, y por vía oral gabapentina, pregabalina, mirtazapina o paroxetina.</span>`;
-      s += '<br><span style="opacity:.75;font-size:12.5px;">La causa psicógena se considera al final y con criterios propios: sin causa somática ni cutánea, más de 6 meses de evolución, relación temporal con hechos psicológicos, variación con el estrés, predominio en reposo y mejoría con psicofarmacos o terapia.</span>';
+      s += '<br><span style="opacity:.75;font-size:12.5px;">La causa psicógena se considera al final y con criterios propios: sin causa somática ni cutánea, más de 6 meses de evolución, relación temporal con hechos psicológicos, variación con el estrés, predominio en reposo y mejoría con psicofármacos o terapia.</span>';
       return s;
     },
     fragment: r => `prurito ${r.cronico ? 'cronico' : 'agudo'} de ${r.sem} semanas; ${r.escalon.toLowerCase()}`
@@ -272,7 +272,7 @@ export const calculators = [
         { value: 'bazex', label: 'Erupción psoriasiforme en orejas, nariz, manos y pies' },
         { value: 'ampollosa-mucositis', label: 'Ampollosa con mucositis exuberante' },
         { value: 'eritrodermia', label: 'Eritrodermia sin causa aparente' },
-        { value: 'vitiligo', label: 'Vitiligo' },
+        { value: 'vitiligo', label: 'Vitíligo' },
         { value: 'lesion-pigmentada', label: 'Lesión pigmentada que cambia' }
       ] },
       { type: 'note', text: 'Este es el índice del módulo. La respuesta no es un diagnóstico: es lo que hay que buscar y el tema de la app donde sigue la historia.' }
@@ -280,7 +280,7 @@ export const calculators = [
     compute(v) {
       const M = {
         acantosis: { buscar: 'Hiperinsulinemia. Y si es de aparición SÚBITA, en persona NO obesa y SIN endocrinopatía, un adenocarcinoma gástrico', frec: 'Puede PRECEDER al diagnóstico de diabetes con hemoglobina glucosilada todavía normal; en la forma paraneoplásica, más del 95% de los tumores son adenocarcinomas', pedir: ['Glucemia y hemoglobina glucosilada', 'Comprobar las tres señales de paraneoplasia: súbita, no obeso, sin endocrinopatía', 'Si las cumple, imagen de abdomen y endoscopia digestiva alta'], destino: 'Diabetes mellitus; y la ficha de signos paraneoplásicos de este módulo si cumple las tres señales', alerta: true },
-        necrobiosis: { buscar: 'Diabetes. Es la necrobiosis lipoídica: empieza como pápulas eritematosas y progresa a una placa pardo-amarillenta con centro atrófico y telangiectasias, simétrica y más frecuente en mujeres', frec: 'Se ÚLCERA en el 35% de los casos, y entonces se sobreinfecta', pedir: ['Glucemia y hemoglobina glucosilada', 'Vigilar la ulceración, que es la complicación esperable'], destino: 'Diabetes mellitus', alerta: false },
+        necrobiosis: { buscar: 'Diabetes. Es la necrobiosis lipoídica: empieza como pápulas eritematosas y progresa a una placa pardo-amarillenta con centro atrófico y telangiectasias, simétrica y más frecuente en mujeres', frec: 'Se ULCERA en el 35% de los casos, y entonces se sobreinfecta', pedir: ['Glucemia y hemoglobina glucosilada', 'Vigilar la ulceración, que es la complicación esperable'], destino: 'Diabetes mellitus', alerta: false },
         'ampollas-pies': { buscar: 'Diabetes. Es la bullosis diabeticorum: ampollas tensas, INDOLORAS, sin inflamación alrededor, de crecimiento rápido y curación en semanas', frec: 'La presenta alrededor del 0,5% de los diabéticos, y puede ser la manifestación inicial de la enfermedad', pedir: ['Glucemia y hemoglobina glucosilada', 'Descartar una ampollosa autoinmune si hay inflamación o dolor, que no son propios de esta'], destino: 'Diabetes mellitus; Ampollosas autoinmunes si el cuadro no encaja', alerta: false },
         'infeccion-repeticion': { buscar: 'Diabetes. Las infecciones cutáneas de repetición son motivo para investigarla: estafilocócicas (foliculitis, abscesos, impétigo), estreptocócicas (ectima, celulitis), candidiasis cutánea, mucosa y periungueal, y dermatofitosis', frec: 'Sin frecuencia única; lo importante es el umbral de sospecha', pedir: ['Glucemia y hemoglobina glucosilada', 'En el diabético descompensado, vigilar la fascitis necrosante y la gangrena de Fournier, de alta mortalidad', 'Ante otalgia con supuración, descartar otitis externa maligna', 'Ante cetoacidosis con sinusitis de secreción serosanguinolenta, pensar en mucormicosis rinocerebral'], destino: 'Diabetes mellitus; Cetoacidosis diabética si hay mucormicosis; Infecciones de piel y partes blandas', alerta: true },
         calcifilaxis: { buscar: 'Calcifilaxis: vasculopatía trombótica por depósito de calcio en la media de las arteriolas. Empieza pareciendo una livedo reticularis y progresa a placas simétricas y EXTREMADAMENTE dolorosas con ulceración y necrosis, en glúteos, abdomen, muslos y piernas', frec: 'El 1 al 4% de los pacientes con enfermedad renal crónica en hemodiálisis e hiperparatiroidismo secundario', pedir: ['Calcio, fósforo y paratohormona: el producto calcio-fósforo por encima de 60 a 70 es el dato', 'Revisar quelantes con calcio, vitamina D y anticoagulación', 'Estudio de trombofilia: proteína C y S, anticuerpos antifosfolipídicos'], destino: 'Lesión renal aguda y Síndrome cardiovascular-renal-metabólico', alerta: true },
@@ -307,7 +307,7 @@ export const calculators = [
         kyrle: 'Dermatosis perforante adquirida', nodoso: 'Eritema nodoso', aftas: 'Úlceras orales de repetición',
         carenciales: 'Signos carenciales', 'xantoma-palmar': 'Xantoma estriado palmar', 'xantoma-plano': 'Xantoma plano difuso',
         hiperpigmentacion: 'Hiperpigmentación difusa', rubor: 'Rubor paroxístico', bazex: 'Síndrome de Bazex',
-        'ampollosa-mucositis': 'Ampollosa con mucositis', eritrodermia: 'Eritrodermia', vitiligo: 'Vitiligo',
+        'ampollosa-mucositis': 'Ampollosa con mucositis', eritrodermia: 'Eritrodermia', vitiligo: 'Vitíligo',
         'lesion-pigmentada': 'Lesión pigmentada que cambia'
       }[v.signo];
       return { etiqueta, buscar: d.buscar, frec: d.frec, pedir: d.pedir, destino: d.destino, alerta: d.alerta };
@@ -346,7 +346,7 @@ export const calculators = [
         { value: 'no', label: 'Aparecieron claramente separadas en el tiempo' },
         { value: 'nosabe', label: 'No hay tumor conocido todavía' }
       ] },
-      { name: 'mejora', id: 'mcs-pn-mej', type: 'checkbox', label: 'La piel mejoro al tratar el tumor, o reaparecio con la recidiva' },
+      { name: 'mejora', id: 'mcs-pn-mej', type: 'checkbox', label: 'La piel mejoró al tratar el tumor, o reapareció con la recidiva' },
       { name: 'subita', id: 'mcs-pn-sub', type: 'checkbox', label: 'Solo para la acantosis: aparición SÚBITA' },
       { name: 'noObeso', id: 'mcs-pn-no', type: 'checkbox', label: 'Solo para la acantosis: paciente NO obeso', row: true },
       { name: 'sinEndo', id: 'mcs-pn-se', type: 'checkbox', label: 'Solo para la acantosis: SIN endocrinopatía que la explique' },
@@ -410,7 +410,7 @@ export const calculators = [
         nivel = 'Sospecha BAJA con los datos que has dado';
         color = C_VERDE;
         conducta = [
-          'Con cronología separada y sin señales de alarma, la asociación es poco creible',
+          'Con cronología separada y sin señales de alarma, la asociación es poco creíble',
           esAcantosis ? 'Lo más probable es hiperinsulinemia: mide glucemia y hemoglobina glucosilada, y recuerda que la acantosis puede preceder al diagnóstico de diabetes con glucosilada normal' : 'Tratar la dermatosis y reevaluar',
           'No hace falta un estudio oncológico amplio solo por este signo'
         ];

@@ -79,7 +79,7 @@ export const calculators = [
     format: r => {
       if (r.invalido) return 'Revisa los valores: edad de 15 a 110 años, índice de masa corporal de 8 a 80 y FEV1 del 1 al 160% del predicho.';
       let s = `<strong>${r.p} de 26 puntos: gravedad ${r.grav}.</strong> `;
-      if (r.grav === 'LEVE') s += '<span style="color:#3f6b52;">Mortalidad y riesgo de ingreso bajos.</span> Seguimiento habitual, con el foco en la fisioterapia respiratoria diaria, el ejercicio, las vacunas y el tratamiento de la causa si se identifico.';
+      if (r.grav === 'LEVE') s += '<span style="color:#3f6b52;">Mortalidad y riesgo de ingreso bajos.</span> Seguimiento habitual, con el foco en la fisioterapia respiratoria diaria, el ejercicio, las vacunas y el tratamiento de la causa si se identificó.';
       else if (r.grav === 'MODERADA') s += '<span style="color:#8a6a1f;">Riesgo intermedio.</span> Conviene revisar de forma activa lo que se puede optimizar: técnica de fisioterapia, adherencia, estado nutricional, causa no tratada y estudio microbiológico actualizado.';
       else s += '<span style="color:#8c3a34;">Riesgo alto de mortalidad, ingresos y exacerbaciones.</span> Seguimiento estrecho en consulta especializada, revisión completa del tratamiento y valoración de escalada terapéutica. En la enfermedad muy avanzada, valorar la remisión a una unidad de trasplante antes de que sea tarde.';
       if (r.det.length) s += `<br><span style="opacity:.75;">Aportan: ${r.det.join(', ')}.</span>`;
@@ -104,14 +104,14 @@ export const calculators = [
         { v: 'difusa', t: 'Difusa o sin predominio claro' },
         { v: 'sup', t: 'Lóbulos superiores' },
         { v: 'inf', t: 'Lóbulos inferiores' },
-        { v: 'medio', t: 'Lóbulo medio y lingula' },
+        { v: 'medio', t: 'Lóbulo medio y língula' },
         { v: 'local', t: 'Una sola zona (localizada)' }
       ] },
       { name: 'joven', id: 'br-et-jo', type: 'checkbox', label: 'Inicio en edad joven, infertilidad masculina, malabsorción o pancreatitis', row: 'r3' },
       { name: 'orl', id: 'br-et-orl', type: 'checkbox', label: 'Otitis media crónica en la infancia, rinosinusitis persistente o situs inversus', row: 'r3' },
       { name: 'reuma', id: 'br-et-re', type: 'checkbox', label: 'Artritis, sequedad de mucosas o enfermedad inflamatoria intestinal', row: 'r4' },
       { name: 'enfisema', id: 'br-et-en', type: 'checkbox', label: 'Enfisema asociado en la tomografía', row: 'r4' },
-      { type: 'note', text: 'Buscar la causa cambia el tratamiento en una proporción importante de los pacientes: una inmunodeficiencia se sustituye, una aspergilosis se trata, una fibrosis quística tiene moduladores del CFTR y una micobacteria contraindica el macrólido en monoterapia. Etiquetar unas bronquiectasias de idiopáticas es una conclusión legitima, pero solo después de haber hecho el estudio mínimo.' }
+      { type: 'note', text: 'Buscar la causa cambia el tratamiento en una proporción importante de los pacientes: una inmunodeficiencia se sustituye, una aspergilosis se trata, una fibrosis quística tiene moduladores del CFTR y una micobacteria contraindica el macrólido en monoterapia. Etiquetar unas bronquiectasias de idiopáticas es una conclusión legítima, pero solo después de haber hecho el estudio mínimo.' }
     ],
     compute(v) {
       const faltan = [];
@@ -124,7 +124,7 @@ export const calculators = [
       if (v.orl) dirigido.push('óxido nítrico nasal y estudio de la función ciliar, por la sospecha de discinesia ciliar primaria');
       if (v.reuma) dirigido.push('factor reumatoide, anticuerpos anti-péptido citrulinado y anticuerpos anti-Ro y anti-La');
       if (v.enfisema) dirigido.push('concentración de alfa-1-antitripsina y fenotipo');
-      if (v.distrib === 'medio') dirigido.push('cultivos SERIADOS para micobacterias no tuberculosas: la afectación de lóbulo medio y lingula es su patrón característico');
+      if (v.distrib === 'medio') dirigido.push('cultivos SERIADOS para micobacterias no tuberculosas: la afectación de lóbulo medio y língula es su patrón característico');
       if (v.distrib === 'inf') dirigido.push('valoración de aspiración y de reflujo gastroesofágico, además de la inmunodeficiencia');
       const broncoscopia = v.distrib === 'local';
       return { faltan, dirigido, broncoscopia, completo: faltan.length === 0, distrib: v.distrib };
@@ -142,7 +142,7 @@ export const calculators = [
       if (r.dirigido.length) {
         s += `<br><strong style="color:#8a6a1f;">Estudio dirigido sugerido por las pistas presentes:</strong><br>${r.dirigido.map(x => '&nbsp;· ' + x).join('<br>')}`;
       } else if (r.completo && !r.broncoscopia) {
-        s += 'Sin pistas que orienten hacia un estudio dirigido concreto. Si tras el estudio completo no aparece la causa, la etiqueta de idiopáticas es legitima, y conviene reevaluarla si el curso clínico cambia.';
+        s += 'Sin pistas que orienten hacia un estudio dirigido concreto. Si tras el estudio completo no aparece la causa, la etiqueta de idiopáticas es legítima, y conviene reevaluarla si el curso clínico cambia.';
       }
       s += '<br><span style="opacity:.75;">Y en paralelo, lo que no depende del estudio: fisioterapia respiratoria diaria, vacunación, ejercicio y valoración nutricional.</span>';
       return s;
@@ -221,8 +221,8 @@ export const calculators = [
       ] },
       { name: 'erradicacion', id: 'br-ps-er', type: 'select', label: 'Intentos previos de erradicación', options: [
         { v: 'ninguno', t: 'Ninguno' },
-        { v: 'fallido', t: 'Se intento y no funciono' },
-        { v: 'exito', t: 'Se intento y los cultivos se negativizaron' }
+        { v: 'fallido', t: 'Se intentó y no funcionó' },
+        { v: 'exito', t: 'Se intentó y los cultivos se negativizaron' }
       ] },
       { name: 'exac', id: 'br-ps-ex', type: 'checkbox', label: '3 o más exacerbaciones en el último año', row: 'r2' },
       { name: 'inhalado', id: 'br-ps-in', type: 'checkbox', label: 'Ya recibe antibiótico inhalado a largo plazo', row: 'r2' },

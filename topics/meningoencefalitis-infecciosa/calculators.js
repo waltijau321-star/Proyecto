@@ -11,7 +11,7 @@ export const calculators = [
   {
     key: 'tc-antes-puncion', title: 'Tomografía antes de la punción lumbar', accent: '#3d5a73',
     subtitle: 'Cuándo hace falta la imagen, y por qué nunca justifica retrasar el antibiótico',
-    incompleteMsg: 'Marca los datos presentes. Si no hay ninguno, la herramienta lo indicara igualmente: pulsa sobre cualquier casilla para calcular.',
+    incompleteMsg: 'Marca los datos presentes. Si no hay ninguno, la herramienta lo indicará igualmente: pulsa sobre cualquier casilla para calcular.',
     fields: [
       { name: 'inmuno', id: 'mn-tc-i', type: 'checkbox', label: 'Inmunodepresión: VIH, trasplante, inmunosupresores o neoplasia en tratamiento', row: 'r1' },
       { name: 'snc', id: 'mn-tc-s', type: 'checkbox', label: 'Enfermedad previa del sistema nervioso central: lesión ocupante, ictus o infección focal', row: 'r1' },
@@ -140,7 +140,7 @@ export const calculators = [
       else s += '<span style="color:#3f6b52;">Sin pleocitosis y con glucosa conservada.</span> Un líquido normal no descarta una infección muy precoz ni una encefalitis, cuyo líquido puede ser casi normal: si la clínica es sugestiva, se mantiene el tratamiento y se repite el estudio.';
 
       if (r.traumatica) {
-        s += `<br><strong style="color:#3d5a73;">Punción traumática con ${r.hem} hematíes.</strong> Corrigiendo por el arrastre, los leucocitos quedarian entre ${Math.round(r.corrMin)} y ${Math.round(r.corrMax)} por mm3. Es una APROXIMACIÓN: si el resultado corregido queda en el límite, manda la clínica y no la aritmética. Que el líquido aclare entre tubos apoya la punción traumática, pero tampoco lo prueba.`;
+        s += `<br><strong style="color:#3d5a73;">Punción traumática con ${r.hem} hematíes.</strong> Corrigiendo por el arrastre, los leucocitos quedarían entre ${Math.round(r.corrMin)} y ${Math.round(r.corrMax)} por mm3. Es una APROXIMACIÓN: si el resultado corregido queda en el límite, manda la clínica y no la aritmética. Que el líquido aclare entre tubos apoya la punción traumática, pero tampoco lo prueba.`;
       }
       if (r.protMuyAltas) s += `<br><span style="opacity:.75;">Proteínas de ${r.proteinas} mg/dL, muy elevadas, lo que encaja sobre todo con causa bacteriana, tuberculosa o fúngica, o con un bloqueo del espacio subaracnoideo.</span>`;
       else if (r.protAltas) s += `<br><span style="opacity:.75;">Proteínas de ${r.proteinas} mg/dL, elevadas.</span>`;

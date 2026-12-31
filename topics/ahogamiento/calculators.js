@@ -101,7 +101,7 @@ export const calculators = [
       { name: 'tosLeve', id: 'aho-a3', type: 'checkbox', label: 'Asintomático o solo tos leve' },
       { name: 'graves', id: 'aho-a4', type: 'checkbox', label: 'Tos intensa, espuma o material espumoso en la vía aérea' },
       { name: 'mental', id: 'aho-a5', type: 'checkbox', label: 'Estado mental normal' },
-      { name: 'hipo', id: 'aho-a6', type: 'checkbox', label: 'Hipotension' },
+      { name: 'hipo', id: 'aho-a6', type: 'checkbox', label: 'Hipotensión' },
       { name: 'horas', id: 'aho-a7', required: false, type: 'number', step: '0.5', label: 'Horas de observación sin deterioro', placeholder: 'ej. 4' }
     ],
     compute(v) {
@@ -124,7 +124,7 @@ export const calculators = [
       } else {
         s = `<strong>Completar la observación de 4 a 6 horas</strong> antes del alta (llevas ${r.h}).`;
       }
-      s += '<br><span style="opacity:.75;">En series pediátricas, todo deterioro apareció en las primeras 4 a 4.5 horas, con un caso a las 7. La radiografía inicial no predice quién empeorara.</span>';
+      s += '<br><span style="opacity:.75;">En series pediátricas, todo deterioro apareció en las primeras 4 a 4.5 horas, con un caso a las 7. La radiografía inicial no predice quién empeorará.</span>';
       return s;
     },
     fragment: r => (r.alarma.length ? (r.ambito === 'lugar' ? 'evacuar' : 'ingresar') : (r.ambito === 'lugar' ? 'liberar u observar en el lugar' : (r.h >= 4 ? 'alta razonable' : 'completar 4 a 6 h de observación')))

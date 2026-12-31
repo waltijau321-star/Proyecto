@@ -38,7 +38,7 @@ export const content = {
     laboratorio: [
       { prueba: 'Triptasa sérica', utilidad: 'Su valor predictivo positivo es alto (93%) pero el negativo es bajo (17%): una triptasa normal NO descarta la anafilaxia, sobre todo en la desencadenada por alimentos, donde se eleva con menos constancia. Se asocia a la gravedad. Conviene extraerla en las primeras 2 horas y repetirla más tarde como basal: un valor agudo que supera el basal en un 20% más 2 ng/mL apoya la activación de mastocitos aunque sea normal. Nunca debe retrasar el tratamiento.' },
       { prueba: 'Histamina, IL-6, IL-10 y receptor 1 del TNF', utilidad: 'Se correlacionan con la hipotensión y con el deterioro tardío en estudios prospectivos de urgencias, lo que apoya que la gravedad inicial está ligada a los síntomas prolongados. Son herramientas de investigación, no de rutina.' },
-      { prueba: 'Factor activador de plaquetas', utilidad: 'En un estudio fue el mediador que mejor se correlaciono con la gravedad: elevado en el 20%, 67% y 100% de las reacciones de grado 1, 2 y 3. Explica en parte por qué los antihistamínicos no bastan. No se mide en la práctica.' },
+      { prueba: 'Factor activador de plaquetas', utilidad: 'En un estudio fue el mediador que mejor se correlacionó con la gravedad: elevado en el 20%, 67% y 100% de las reacciones de grado 1, 2 y 3. Explica en parte por qué los antihistamínicos no bastan. No se mide en la práctica.' },
       { prueba: 'Gasometría y lactato', utilidad: 'En la anafilaxia con compromiso respiratorio o choque, para valorar la oxigenación y la perfusión. Sirven para seguir la respuesta, no para diagnosticar.' },
       { prueba: 'Electrocardiograma y troponina', utilidad: 'En el paciente mayor o con cardiopatía, y tras dosis repetidas o adrenalina intravenosa, porque la adrenalina intravenosa en bolo se asocia a arritmias e infarto.' },
       { prueba: 'Pruebas de alergia diferidas', utilidad: 'No en la fase aguda. El desencadenante inicial sospechado a menudo no se confirma en el estudio posterior: en una serie de Florida solo el 37% de los pacientes identificaba un desencadenante concreto al llegar. De ahí la derivación al alergólogo.' }
@@ -171,7 +171,7 @@ export const content = {
       color: '#3f6b52',
       definicion: 'Recurrencia de la anafilaxia tras la mejoría completa del episodio inicial, entre 1 y 48 horas después según los criterios que recoge la actualización de 2023 (la guía de 2020 admitía hasta 72 o 78 horas), sin nueva exposición al desencadenante.',
       fisiopatologia: 'No se conoce bien. Los mismos mediadores que se asocian a la gravedad inicial (histamina, triptasa, IL-6, IL-10 y receptor 1 del TNF) se asocian al deterioro tardío, lo que sugiere que la intensidad de la reacción inicial está ligada a la prolongación de los síntomas.',
-      epidemiologia: 'Los estudios antiguos, con pacientes graves y sin criterios uniformes, daban hasta un 20%. Los estudios contemporáneos con los criterios actuales situan la bifásica en torno al 4% a 5% (rango 0.18% a 14.7%).',
+      epidemiologia: 'Los estudios antiguos, con pacientes graves y sin criterios uniformes, daban hasta un 20%. Los estudios contemporáneos con los criterios actuales sitúan la bifásica en torno al 4% a 5% (rango 0.18% a 14.7%).',
       factores_riesgo: ['Anafilaxia inicial grave (odds ratio 2.11)', 'Más de una dosis de adrenalina (odds ratio 4.82)', 'Presión de pulso amplia (odds ratio 2.11)', 'Desencadenante desconocido (odds ratio 1.63)', 'Signos cutáneos (odds ratio 2.54)', 'Fármaco como desencadenante en el niño (odds ratio 2.35)'],
       clinica: 'Reaparición de los síntomas tras una mejoría COMPLETA. Hay que distinguirla de la reacción que no responde del todo al tratamiento y persiste o reaparece enseguida.',
       criterios_dx: 'Anafilaxia recurrente tras la resolución completa del episodio inicial, en la ventana de 1 a 48 horas y sin nueva exposición al desencadenante.',
@@ -195,7 +195,7 @@ export const content = {
       color: '#7a4363',
       definicion: 'Conjunto de decisiones sobre la premedicación en situaciones concretas y sobre lo que necesita el paciente al alta para no morir en el siguiente episodio.',
       fisiopatologia: 'La premedicación con antihistamínicos o corticoides puede reducir reacciones de hipersensibilidad en algunos protocolos, pero no impide la anafilaxia de forma fiable. La prevención real del siguiente episodio depende de identificar y evitar el desencadenante y de tener la adrenalina a mano.',
-      epidemiologia: 'La mayoría de las reacciones mortales son impredecibles. Quien muere por alimentos suele tener una reacción alimentaria previa, mientras que quien muere por venenos o fármacos habitualmente no la tiene. En el registro británico, la parada respiratoria predomino en las muertes por alimentos (86%) y el choque en las de fármacos y venenos.',
+      epidemiologia: 'La mayoría de las reacciones mortales son impredecibles. Quien muere por alimentos suele tener una reacción alimentaria previa, mientras que quien muere por venenos o fármacos habitualmente no la tiene. En el registro británico, la parada respiratoria predominó en las muertes por alimentos (86%) y el choque en las de fármacos y venenos.',
       factores_riesgo: ['Desencadenante no identificado', 'Falta de autoinyector o de formación para usarlo', 'Ausencia de seguimiento por alergología', 'Comorbilidad cardiovascular', 'Tratamiento con betabloqueantes'],
       clinica: 'El paciente que se va de alta tras una anafilaxia resuelta.',
       criterios_dx: 'No aplica.',
@@ -223,7 +223,7 @@ export const content = {
       'Antihistamínicos y corticoides solo como tratamiento secundario y nunca antes de la adrenalina.',
       'No contar con ellos para prevenir la reacción bifásica: la guía sugiere no usarlos con ese fin.',
       'Observar a todos hasta la resolución completa, en un entorno capaz de tratar la anafilaxia.',
-      'Prolongar la observación si la reacción fue grave o necesito más de una dosis; valorar también presión de pulso amplia, desencadenante desconocido y fármaco en el niño.',
+      'Prolongar la observación si la reacción fue grave o necesitó más de una dosis; valorar también presión de pulso amplia, desencadenante desconocido y fármaco en el niño.',
       'Hasta 6 horas o ingreso si el riesgo es alto o hay factores de riesgo de anafilaxia mortal.',
       'Antes del alta: educación, autoinyector y derivación al alergólogo.'
     ],
@@ -275,7 +275,7 @@ export const escalaCalc = {
 export const compGroups = [
   { title: 'Reconocer', items: ['Reconocer la anafilaxia: el diagnóstico es clínico'] },
   { title: 'Tratar', items: ['Adrenalina intramuscular: la primera línea', 'Anafilaxia refractaria y choque', 'Antihistamínicos y corticoides: segunda línea'] },
-  { title: 'Despues', items: ['Reacción bifásica y tiempo de observación', 'Premedicación, alta y prevención'] }
+  { title: 'Después', items: ['Reacción bifásica y tiempo de observación', 'Premedicación, alta y prevención'] }
 ];
 
 export const complicacionesIntro = 'La primera ficha es el diagnóstico, que es clínico y más amplio de lo que se cree: puede faltar la piel y puede faltar la hipotensión. Las tres siguientes son el tratamiento, ordenado como debería administrarse: adrenalina intramuscular primero, perfusión si no responde, y antihistamínicos y corticoides solo después y sin atribuirles lo que no hacen. Las dos últimas son lo que la guía de 2020 analiza con más detalle: cuánto tiempo observar y qué se lleva el paciente al alta.';
@@ -301,7 +301,7 @@ export const arbol = {
       { title: 'Intramuscular en muslo', sub: '0.01 mg/kg, max 0.5 mg', color: '#8c2e2e', target: 'complicaciones' },
       { title: 'Refractaria', sub: 'Perfusión, no bolo', color: '#3d5a73', target: 'complicaciones' }
     ] },
-    { title: 'Despues', sub: 'Observar y educar', color: '#3f6b52', target: 'complicaciones', leaves: [
+    { title: 'Después', sub: 'Observar y educar', color: '#3f6b52', target: 'complicaciones', leaves: [
       { title: 'Bifásica', sub: 'Grave o más de una dosis', color: '#3f6b52', target: 'complicaciones' },
       { title: 'Alta', sub: 'Autoinyector y alergólogo', color: '#7a4363', target: 'complicaciones' }
     ] }
@@ -367,6 +367,6 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">Todo paciente queda en observación hasta la <strong>resolución completa</strong>. Sin factores de riesgo graves, el alta tras <strong>1 hora asintomático</strong> puede ser razonable (valor predictivo negativo del 95%). Con un riesgo estimado de bifásica del 17% o más, o con factores de riesgo de anafilaxia mortal (comorbilidad cardiovascular, falta de acceso a adrenalina o a emergencias, escasa capacidad de autocuidado), puede ser apropiado observar <strong>hasta 6 horas o más</strong>, incluido el ingreso. Y conviene recordar el dato que desmonta un habito: la disnea al inicio se asoció a <strong>menos</strong> bifásicas (odds ratio 0.6), con baja confianza.</div>`
+      <div class="figure-grade-box">Todo paciente queda en observación hasta la <strong>resolución completa</strong>. Sin factores de riesgo graves, el alta tras <strong>1 hora asintomático</strong> puede ser razonable (valor predictivo negativo del 95%). Con un riesgo estimado de bifásica del 17% o más, o con factores de riesgo de anafilaxia mortal (comorbilidad cardiovascular, falta de acceso a adrenalina o a emergencias, escasa capacidad de autocuidado), puede ser apropiado observar <strong>hasta 6 horas o más</strong>, incluido el ingreso. Y conviene recordar el dato que desmonta un hábito: la disnea al inicio se asoció a <strong>menos</strong> bifásicas (odds ratio 0.6), con baja confianza.</div>`
   }
 };

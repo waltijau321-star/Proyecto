@@ -117,7 +117,7 @@ export const calculators = [
       { name: 'ldl', id: 'dl-hf-ldl', type: 'number', label: 'cLDL sin tratamiento (mg/dL)', placeholder: 'ej. 260' },
       { name: 'dna', id: 'dl-hf-dna', type: 'select', label: 'Estudio genético', options: [
         { value: '', label: 'Selecciona' },
-        { value: '0', label: 'No realizado o sin variante patogena (0)' },
+        { value: '0', label: 'No realizado o sin variante patógena (0)' },
         { value: '8', label: 'Variante funcional en LDLR, APOB o PCSK9 (8)' } ] },
       { type: 'note', text: 'Puntuación del cLDL: 325 mg/dL o mayor suma 8; 251 a 324 suma 5; 191 a 250 suma 3; 155 a 190 suma 1. Interpretación: mayor de 8 HF cierta; 6 a 8 HF probable; 3 a 5 HF posible; menor de 3 HF improbable.' }
     ],

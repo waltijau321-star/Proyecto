@@ -74,7 +74,7 @@ export const calculators = [
       if (r.invalido) return 'Revisa los valores: presión media de 1 a 120 mmHg, enclavamiento de 0 a 60, gasto cardiaco de 0.5 a 20 L/min, presión auricular derecha de 0 a 40 y saturación venosa del 10 al 100%.';
       let s = `<strong>Resistencia vascular pulmonar de ${r.rvp.toFixed(1)} unidades Wood.</strong> Con presión media de ${r.pap} mmHg y enclavamiento de ${r.pcp} mmHg: <strong>${r.perfil}</strong>. `;
       if (!r.hp) {
-        s += 'Con una presión media de 20 mmHg o menos no hay hipertensión pulmonar según la definición de 2022. Si el paciente tiene disnea de esfuerzo sin explicar, valorar el estudio hemodinámico CON EJERCICIO: una pendiente de presión media frente a gasto cardiaco mayor de 3 mmHg por litro y minuto define la hipertensión pulmonar de esfuerzo, que se recupero en la guía de 2022.';
+        s += 'Con una presión media de 20 mmHg o menos no hay hipertensión pulmonar según la definición de 2022. Si el paciente tiene disnea de esfuerzo sin explicar, valorar el estudio hemodinámico CON EJERCICIO: una pendiente de presión media frente a gasto cardiaco mayor de 3 mmHg por litro y minuto define la hipertensión pulmonar de esfuerzo, que se recuperó en la guía de 2022.';
         return s;
       }
       s += `Corresponde a ${r.grupos}. `;

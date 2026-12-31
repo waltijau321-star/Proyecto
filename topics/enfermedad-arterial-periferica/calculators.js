@@ -61,7 +61,7 @@ export const calculators = [
         { value: '0', label: '0: sin úlcera ni gangrena (solo dolor isquémico de reposo)' },
         { value: '1', label: '1: úlcera pequeña y superficial, sin gangrena' },
         { value: '2', label: '2: úlcera más profunda o gangrena limitada a los dedos' },
-        { value: '3', label: '3: úlcera extensa o gangrena que afecta el antepie o el mediopie' }
+        { value: '3', label: '3: úlcera extensa o gangrena que afecta el antepie o el mediopié' }
       ] },
       { name: 'i', id: 'eap-wifi-i', type: 'select', label: 'Isquemia (Ischemia)', options: [
         { value: '', label: 'Selecciona' },

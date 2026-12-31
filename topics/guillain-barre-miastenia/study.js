@@ -39,7 +39,7 @@ export const quiz = [
   { q: '¿Qué determina la eficacia de la antitoxina botulínica?', options: ['La dosis administrada', 'La vía de administración', 'La precocidad', 'El peso del paciente'], correct: 2, explanation: 'Solo neutraliza la toxina que todavía circula, no la que ya se ha unido a la terminal nerviosa. Por eso se administra ante la sospecha clínica y sin esperar la confirmación de laboratorio, que es lenta.', dificultad: 'dificil' },
 
   { type: 'cascade', dificultad: 'dificil',
-    vignette: 'Varón de 48 años que hace 3 días comenzo con debilidad en las piernas, dos semanas después de un cuadro de diarrea. Hoy no puede subir escaleras y presenta diplejia facial. Los reflejos están abolidos en las cuatro extremidades. La suma de fuerza del Medical Research Council es de 38 sobre 60.',
+    vignette: 'Varón de 48 años que hace 3 días comenzó con debilidad en las piernas, dos semanas después de un cuadro de diarrea. Hoy no puede subir escaleras y presenta diplejia facial. Los reflejos están abolidos en las cuatro extremidades. La suma de fuerza del Medical Research Council es de 38 sobre 60.',
     steps: [
       { q: '¿Qué puntuación EGRIS tiene al ingreso?', options: ['3 puntos', '5 puntos', '7 puntos', '2 puntos'], correct: 1 },
       { q: '¿Qué categoría de riesgo corresponde?', options: ['Riesgo bajo', 'Riesgo intermedio', 'Riesgo ALTO', 'No valorable'], correct: 2 },

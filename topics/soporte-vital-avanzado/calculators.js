@@ -216,8 +216,8 @@ export const calculators = [
         { value: 'universal', label: 'Extrahospitalaria, regla UNIVERSAL' },
         { value: 'intra', label: 'Intrahospitalaria' }
       ] },
-      { name: 'vistaEquipo', id: 'sva-t2', type: 'checkbox', label: 'La parada la presencio el propio equipo de emergencias' },
-      { name: 'vistaTestigo', id: 'sva-t3', type: 'checkbox', label: 'La parada la presencio un testigo' },
+      { name: 'vistaEquipo', id: 'sva-t2', type: 'checkbox', label: 'La parada la presenció el propio equipo de emergencias' },
+      { name: 'vistaTestigo', id: 'sva-t3', type: 'checkbox', label: 'La parada la presenció un testigo' },
       { name: 'rcpTestigo', id: 'sva-t4', type: 'checkbox', label: 'Hubo reanimación por testigos antes de llegar' },
       { name: 'descarga', id: 'sva-t5', type: 'checkbox', label: 'Se ha administrado alguna descarga' },
       { name: 'rosc', id: 'sva-t6', type: 'checkbox', label: 'Se ha recuperado la circulación en algún momento' },

@@ -60,7 +60,7 @@ export const content = {
     compensada_descompensada: `La guía clasifica la abstinencia por <strong>gravedad</strong>, con la CIWA-Ar como ejemplo: <strong>leve</strong> (menos de 10: ansiedad o sudoración, sin temblor), <strong>moderada</strong> (10 a 18: con temblor leve), <strong>grave</strong> (19 o más: ansiedad intensa y temblor moderado o intenso, sin confusión ni alucinaciones) y <strong>complicada</strong>: convulsiones, delirium o alucinaciones de nueva aparición. Pero la clasificación que manda en las decisiones es la del <strong>riesgo</strong>: el paciente que todavía está leve pero tiene antecedentes de delirium o convulsiones, o una PAWSS alta, se trata como si fuera grave.`,
     escalas: [
       { nombre: 'CIWA-Ar (calculadora disponible)', componentes: 'Náuseas y vómitos, temblor, sudoración, ansiedad, agitación, alteraciones táctiles, auditivas y visuales, y cefalea (0 a 7 cada una), y orientación (0 a 4).', formula: 'Suma de 0 a 67.', interpretacion: 'Leve menor de 10, moderada de 10 a 18 y grave de 19 o más. No es una herramienta diagnóstica: otras enfermedades suben la puntuación. En el paciente médico o quirúrgico, una puntuación baja se interpreta con confianza y una alta con cautela. No se usa en el delirium.' },
-      { nombre: 'PAWSS (calculadora disponible)', componentes: 'Pregunta de entrada (consumo en los últimos 30 días o alcoholemia positiva) y diez puntos: intoxicación reciente, tratamiento previo, abstinencias previas, lagunas, convulsiones y delirium previos, mezcla con sedantes u otras sustancias, alcoholemia mayor de 200 e hiperactividad autonómica.', formula: 'Un punto por ítem, de 0 a 10.', interpretacion: 'Con 4 puntos o más, riesgo alto de abstinencia complicada. En su validación prospectiva identifico a quienes llegaron a una CIWA-Ar de 15 o más con una sensibilidad del 93.1% y una especificidad del 99.5%.' },
+      { nombre: 'PAWSS (calculadora disponible)', componentes: 'Pregunta de entrada (consumo en los últimos 30 días o alcoholemia positiva) y diez puntos: intoxicación reciente, tratamiento previo, abstinencias previas, lagunas, convulsiones y delirium previos, mezcla con sedantes u otras sustancias, alcoholemia mayor de 200 e hiperactividad autonómica.', formula: 'Un punto por ítem, de 0 a 10.', interpretacion: 'Con 4 puntos o más, riesgo alto de abstinencia complicada. En su validación prospectiva identificó a quienes llegaron a una CIWA-Ar de 15 o más con una sensibilidad del 93.1% y una especificidad del 99.5%.' },
       { nombre: 'Ámbito de tratamiento (calculadora disponible)', componentes: 'Gravedad actual, intoxicación, antecedentes de abstinencia complicada, comorbilidad, apoyo y capacidad de seguimiento.', formula: 'Criterios de la guía para el alta a manejo ambulatorio desde urgencias.', interpretacion: 'La abstinencia leve, o moderada sin factores que la compliquen, puede manejarse de forma ambulatoria. La complicada (convulsión, delirium, alucinaciones nuevas) se maneja ingresada.' },
       { nombre: 'Tiamina y electrolitos (calculadora disponible)', componentes: 'Estado nutricional, ingreso en críticos, magnesio, fósforo y antecedentes.', formula: 'Pauta de reposición según la guía.', interpretacion: 'Tiamina a todos para prevenir la encefalopatía de Wernicke, preferiblemente intravenosa o intramuscular si hay mala nutrición o abstinencia complicada.' },
       { nombre: 'Calendario de la abstinencia', componentes: 'Síntomas iniciales, convulsiones, alucinaciones y delirium.', formula: 'Horas desde la última toma.', interpretacion: 'Síntomas de 6 a 24 h; convulsiones desde las 8 h, pico a las 24, hasta las 48; alucinaciones de 12 a 24 h; delirium de 72 a 96 h, con una duración de 2 a 3 días. Con poca abstinencia leve y bajo riesgo, pasadas 36 horas es improbable que aparezca un cuadro grave.' },
@@ -106,7 +106,7 @@ export const content = {
       complementarios: 'Escala validada para guiar las dosis y vigilancia de la sedación.',
       dx_diferencial: 'No aplica.',
       tx_medico: 'El tratamiento GUIADO POR SÍNTOMAS es el método de dosificación preferido. La pauta fija descendente se reserva para cuando no se puede usar, y aun así se vigilan los síntomas y se añaden dosis si hacen falta. Con benzodiacepinas de acción corta, una pauta fija con descenso gradual reduce los rebotes.',
-      tx_farmacologico: 'Dosis de CARGA inicial (front loading) en la abstinencia grave, con diazepam o clordiazepoxido como agentes preferidos. Alternativas si hay contraindicación: carbamazepina o gabapentina en la leve o moderada; fenobarbital en manos experimentadas. Coadyuvantes una vez dada una dosis adecuada de benzodiacepina: carbamazepina, gabapentina o valproico (no en hepatopatía ni en mujeres con posibilidad de embarazo). Agonistas alfa-2 y betabloqueantes solo como coadyuvantes para la hiperactividad autonómica persistente.',
+      tx_farmacologico: 'Dosis de CARGA inicial (front loading) en la abstinencia grave, con diazepam o clordiazepóxido como agentes preferidos. Alternativas si hay contraindicación: carbamazepina o gabapentina en la leve o moderada; fenobarbital en manos experimentadas. Coadyuvantes una vez dada una dosis adecuada de benzodiacepina: carbamazepina, gabapentina o valproico (no en hepatopatía ni en mujeres con posibilidad de embarazo). Agonistas alfa-2 y betabloqueantes solo como coadyuvantes para la hiperactividad autonómica persistente.',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'Necesidad de dosis muy altas, sedación excesiva o necesidad de vigilancia estrecha.',
       criterios_tips: 'No aplica.',
@@ -300,7 +300,7 @@ export const arbol = {
       { title: 'Tiamina', sub: 'A todos', color: '#3f6b52', target: 'complicaciones' }
     ] },
     { title: 'Complicada', sub: 'Convulsión o delirium', color: '#7a4363', target: 'complicaciones', leaves: [
-      { title: 'Convulsion', sub: 'Benzodiacepina rápida', color: '#3d5a73', target: 'complicaciones' },
+      { title: 'Convulsión', sub: 'Benzodiacepina rápida', color: '#3d5a73', target: 'complicaciones' },
       { title: 'Delirium', sub: 'Críticos, somnolencia ligera', color: '#7a4363', target: 'complicaciones' }
     ] }
   ]
@@ -345,7 +345,7 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">La CIWA-Ar <strong>no diagnóstica</strong>: otras enfermedades suben la puntuación, y en el paciente médico o quirúrgico una puntuación alta se interpreta con cautela. Tampoco sirve en el <strong>delirium</strong>, porque depende de lo que cuenta el paciente. Para el riesgo antes de los síntomas, la <strong>PAWSS</strong>: con <strong>4 puntos o más</strong>, riesgo alto; en su validación prospectiva identifico a quienes llegaron a una CIWA-Ar de 15 o más con una sensibilidad del 93.1% y una especificidad del 99.5%.</div>`
+      <div class="figure-grade-box">La CIWA-Ar <strong>no diagnóstica</strong>: otras enfermedades suben la puntuación, y en el paciente médico o quirúrgico una puntuación alta se interpreta con cautela. Tampoco sirve en el <strong>delirium</strong>, porque depende de lo que cuenta el paciente. Para el riesgo antes de los síntomas, la <strong>PAWSS</strong>: con <strong>4 puntos o más</strong>, riesgo alto; en su validación prospectiva identificó a quienes llegaron a una CIWA-Ar de 15 o más con una sensibilidad del 93.1% y una especificidad del 99.5%.</div>`
   },
   'supresion-farmacos': {
     titulo: 'Fármacos: que si, que como coadyuvante y que no',
@@ -355,7 +355,7 @@ export const figuras = {
         <table>
           <thead><tr><th>Fármaco</th><th>Lugar según la guía</th></tr></thead>
           <tbody>
-            <tr><td class="figure-org">Benzodiacepinas</td><td><span class="figure-tag fail">Primera línea</span> Guiadas por síntomas; carga con diazepam o clordiazepoxido en la grave; de acción larga preferidas</td></tr>
+            <tr><td class="figure-org">Benzodiacepinas</td><td><span class="figure-tag fail">Primera línea</span> Guiadas por síntomas; carga con diazepam o clordiazepóxido en la grave; de acción larga preferidas</td></tr>
             <tr><td class="figure-org">Carbamazepina, gabapentina</td><td>Alternativas en la leve o moderada si hay contraindicación; coadyuvantes</td></tr>
             <tr><td class="figure-org">Valproico</td><td>Solo coadyuvante; no en hepatopatía, mujeres con posibilidad de embarazo ni en monoterapia</td></tr>
             <tr><td class="figure-org">Fenobarbital</td><td>Alternativa si hay contraindicación y coadyuvante, solo en manos experimentadas; parenteral solo en críticos</td></tr>

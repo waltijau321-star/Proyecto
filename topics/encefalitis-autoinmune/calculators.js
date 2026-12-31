@@ -206,7 +206,7 @@ export const calculators = [
     incompleteMsg: 'Marca las variables presentes. Es una escala de cinco ítems y todos son de si o no.',
     fields: [
       { name: 'uci', id: 'ea-ne-u', type: 'checkbox', label: 'Ingreso en unidad de cuidados intensivos', row: 'r1' },
-      { name: 'sinTx', id: 'ea-ne-t', type: 'checkbox', label: 'No se inicio inmunoterapia en las 4 primeras semanas', row: 'r1' },
+      { name: 'sinTx', id: 'ea-ne-t', type: 'checkbox', label: 'No se inició inmunoterapia en las 4 primeras semanas', row: 'r1' },
       { name: 'sinMejoria', id: 'ea-ne-m', type: 'checkbox', label: 'Ausencia de mejoría clínica en las 4 primeras semanas', row: 'r2' },
       { name: 'rm', id: 'ea-ne-r', type: 'checkbox', label: 'Resonancia craneal alterada', row: 'r2' },
       { name: 'lcr', id: 'ea-ne-l', type: 'checkbox', label: 'Más de 20 leucocitos por mm3 en el líquido cefalorraquídeo' },
@@ -228,7 +228,7 @@ export const calculators = [
       else if (p === 3) banda = 'ALTO';
       else banda = 'MUY ALTO';
       const modificables = [];
-      if (v.sinTx) modificables.push('la inmunoterapia no se inicio en las 4 primeras semanas');
+      if (v.sinTx) modificables.push('la inmunoterapia no se inició en las 4 primeras semanas');
       if (v.sinMejoria) modificables.push('no hubo mejoría en las 4 primeras semanas, lo que es indicación de ESCALAR a segunda línea');
       return { p, banda, presentes, modificables };
     },

@@ -139,7 +139,7 @@ export const calculators = [
         ['reposo', 'más de 5 minutos de reposo sentado'],
         ['estimulantes', 'sin cafeína, ejercicio ni tabaco 30 minutos antes'],
         ['vejiga', 'vejiga vacia'],
-        ['silencio', 'nadie hablo'],
+        ['silencio', 'nadie habló'],
         ['ropa', 'sin ropa bajo el manguito'],
         ['nocamilla', 'en silla y no en la camilla'],
         ['brazo', 'brazo apoyado y manguito a la altura correcta'],
@@ -229,7 +229,7 @@ export const calculators = [
       s += `<br><span style="opacity:.95;">${r.detalle}</span>`;
       if (r.prohibido) s += `<br><br><strong style="color:${C_ROJO};">Combinación prohibida.</strong> <span style="opacity:.95;">Se recomienda EVITAR cualquier combinación de IECA, ARA II e inhibidor directo de la renina en el paciente con enfermedad renal crónica, con o sin diabetes (recomendación 1B, fuerte en contra). Hay que deshacer esa combinación.</span>`;
       if (r.avisoK) s += `<br><br><span style="color:${C_AMBAR};">${r.avisoK}</span>`;
-      s += '<br><br><strong>Ademas</strong><br>' + r.acciones.map(x => '&bull; ' + x).join('<br>');
+      s += '<br><br><strong>Además</strong><br>' + r.acciones.map(x => '&bull; ' + x).join('<br>');
       return s;
     },
     fragment: r => `creatinina +${r.subida}% en ${r.sem} semanas: ${r.conducta.toLowerCase()}`

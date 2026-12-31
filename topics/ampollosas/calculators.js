@@ -69,7 +69,7 @@ export const calculators = [
     subtitle: 'El patrón del depósito es lo que diagnóstica',
     incompleteMsg: 'Elige el patrón observado.',
     fields: [
-      { name: 'sitio', id: 'am-if-s', type: 'select', label: '¿De dónde se tomo la muestra para la inmunofluorescencia directa?', options: [
+      { name: 'sitio', id: 'am-if-s', type: 'select', label: '¿De dónde se tomó la muestra para la inmunofluorescencia directa?', options: [
         { value: '', label: 'Elegir...' },
         { value: 'peri', label: 'Piel PERILESIONAL sana' },
         { value: 'ampolla', label: 'De dentro de la ampolla' },
@@ -83,7 +83,7 @@ export const calculators = [
         { value: 'negativo', label: 'Sin depósito' }
       ] },
       { name: 'vejiga', id: 'am-if-v', type: 'checkbox', label: 'La indirecta se une a epitelio de vejiga de rata' },
-      { name: 'corticoide', id: 'am-if-c', type: 'checkbox', label: 'El paciente llevaba corticoide cuando se tomo la muestra' }
+      { name: 'corticoide', id: 'am-if-c', type: 'checkbox', label: 'El paciente llevaba corticoide cuando se tomó la muestra' }
     ],
     compute(v) {
       if (!v.sitio || !v.patron) return null;
@@ -101,9 +101,9 @@ export const calculators = [
       if (r.dx) s = `<strong>El patrón corresponde a: ${r.dx}.</strong>`;
       else s = '<strong style="color:#8a6a1f;">Sin depósito: no confirma ninguna ampollosa autoinmune.</strong>';
       if (r.malSitio) {
-        s += '<br><strong style="color:#8c3a34;">La muestra se tomo de DENTRO de la ampolla, y eso invalida el resultado.</strong> Ahí el tejido está destruido y los inmunorreactantes degradados, de modo que un negativo no significa nada. Hay que repetir la biopsia de piel PERILESIONAL sana.';
+        s += '<br><strong style="color:#8c3a34;">La muestra se tomó de DENTRO de la ampolla, y eso invalida el resultado.</strong> Ahí el tejido está destruido y los inmunorreactantes degradados, de modo que un negativo no significa nada. Hay que repetir la biopsia de piel PERILESIONAL sana.';
       } else if (r.sinConstar) {
-        s += '<br><span style="color:#8a6a1f;">No consta de donde se tomo.</span> Antes de dar por buena una inmunofluorescencia negativa, conviene comprobarlo: tomarla de dentro de la ampolla es el error técnico que más resultados arruina.';
+        s += '<br><span style="color:#8a6a1f;">No consta de donde se tomó.</span> Antes de dar por buena una inmunofluorescencia negativa, conviene comprobarlo: tomarla de dentro de la ampolla es el error técnico que más resultados arruina.';
       }
       if (r.corticoide) {
         s += '<br><span style="opacity:.85;">El corticoide previo atenúa o negativiza los hallazgos. Un resultado negativo en un paciente ya tratado no descarta la enfermedad.</span>';

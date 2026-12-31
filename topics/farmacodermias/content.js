@@ -36,7 +36,7 @@ export const content = {
     laboratorio: [
       { prueba: 'Hemograma con fórmula', utilidad: 'Busca EOSINOFILIA y linfocitos atípicos, que son los dos marcadores del DRESS y que separan un exantema banal de uno que va a dar la cara en otros órganos. También detecta la leucocitosis con neutrofilia propia de la pustulosis exantemática aguda.' },
       { prueba: 'Función hepática', utilidad: 'Es el órgano más afectado en el DRESS y el que marca su pronóstico. Hay que pedirla ante cualquier exantema con fiebre o eosinofilia, y repetirla, porque la afectación puede aparecer o empeorar DESPUÉS de retirar el fármaco.' },
-      { prueba: 'Función renal, ionograma y bicarbonato', utilidad: 'La urea y el bicarbonato forman parte del SCORTEN, que es la escala pronostica de la necrólisis epidérmica tóxica. Además el DRESS produce nefritis intersticial.' },
+      { prueba: 'Función renal, ionograma y bicarbonato', utilidad: 'La urea y el bicarbonato forman parte del SCORTEN, que es la escala pronóstica de la necrólisis epidérmica tóxica. Además el DRESS produce nefritis intersticial.' },
       { prueba: 'Glucemia', utilidad: 'También entra en el SCORTEN. Y es relevante porque muchos de estos pacientes reciben corticoides.' },
       { prueba: 'Reactantes de fase aguda y hemocultivos', utilidad: 'En la necrólisis epidérmica tóxica la causa principal de muerte es la SEPSIS. Los signos habituales de infección son poco fiables en una piel denudada, de modo que hay que buscarla de forma activa y repetida.' },
       { prueba: 'Serologías virales', utilidad: 'En el DRESS se estudia la reactivación de virus del grupo herpes, en particular el herpesvirus humano 6, que se asocia a los brotes tardíos y a la recaída al bajar el corticoide.' },
@@ -46,7 +46,7 @@ export const content = {
     no_invasivos: [
       { metodo: 'SCORTEN (calculadora disponible)', interpretacion: 'Siete variables al ingreso que estiman la mortalidad de la necrólisis epidérmica tóxica. Incluye la superficie despegada, que además clasifica el cuadro.', cutoff: 'Cada punto sube la mortalidad de forma marcada' },
       { metodo: 'Banderas de gravedad (calculadora disponible)', interpretacion: 'Comprueba de forma ordenada las seis banderas y orienta hacia cuál de las farmacodermias graves encaja mejor.', cutoff: 'Una sola bandera ya cambia el nivel de cuidados' },
-      { metodo: 'Cronología del fármaco (calculadora disponible)', interpretacion: 'Cruza el tipo de reacción con el tiempo transcurrido desde que se inicio cada fármaco, que es el dato más útil para señalar al culpable.', cutoff: 'Cada reacción tiene su ventana de latencia' },
+      { metodo: 'Cronología del fármaco (calculadora disponible)', interpretacion: 'Cruza el tipo de reacción con el tiempo transcurrido desde que se inició cada fármaco, que es el dato más útil para señalar al culpable.', cutoff: 'Cada reacción tiene su ventana de latencia' },
       { metodo: 'Soporte en la eritrodermia (calculadora disponible)', interpretacion: 'Estima las necesidades de reposición y recuerda lo que hay que corregir cuando la piel deja de funcionar como barrera.', cutoff: 'Temperatura, volumen, albúmina y búsqueda de infección' },
       { metodo: 'Algoritmo ALDEN', interpretacion: 'Herramienta específica para atribuir la causalidad de una necrólisis epidérmica a un fármaco concreto: valora latencia, presencia del fármaco el día del inicio, exposición previa, notoriedad del fármaco y causas alternativas.', cutoff: 'La guía latinoamericana lo sugiere ante duda sobre el culpable' },
       { metodo: 'Superficie corporal despegada', interpretacion: 'Se calcula con la regla de los nueves de Wallace o, mejor, con el método de Lund-Browder, que es más preciso. Solo cuenta la piel DESPEGADA o despegable, no el eritema.', cutoff: 'Menos del 10%, del 10 al 30%, o más del 30%' }
@@ -81,7 +81,7 @@ export const content = {
       criterios_dx: 'Clínico, apoyado en la cronología. La ausencia de las seis banderas de gravedad es lo que permite quedarse tranquilo.',
       laboratorio: 'Hemograma y función hepática y renal para comprobar que no hay eosinofilia ni afectación de órganos. Si son normales y no hay banderas, no hace falta más.',
       imagen: 'No se necesita.',
-      complementarios: 'Cronología escrita de todos los fármacos con fechas de inicio, que es lo que después permitira señalar al culpable.',
+      complementarios: 'Cronología escrita de todos los fármacos con fechas de inicio, que es lo que después permitirá señalar al culpable.',
       dx_diferencial: 'Exantema vírico (que puede ser indistinguible, y de hecho a menudo coexisten), exantema por enfermedad de base, sífilis secundaria y las fases iniciales de una farmacodermia grave, que empiezan pareciéndose a esta.',
       tx_medico: 'RETIRAR el fármaco sospechoso. Emolientes, y explicar que la resolución tarda una o dos semanas y que suele haber descamación, para que el paciente no crea que empeora.',
       tx_farmacologico: 'Corticoide tópico y antihistamínico para el prurito, sabiendo que el alivio es parcial. El corticoide sistémico rara vez hace falta.',
@@ -90,7 +90,7 @@ export const content = {
       criterios_tips: 'No aplica.',
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Si el paciente está ingresado, revisar a diario que no aparece ninguna bandera: un exantema aparentemente banal puede ser el primer día de un DRESS o de un Stevens-Johnson.',
-      seguimiento_ambulatorio: 'Documentar el fármaco en la historia y entregar al paciente la información por escrito. Sin ese paso, la reacción se repetira.',
+      seguimiento_ambulatorio: 'Documentar el fármaco en la historia y entregar al paciente la información por escrito. Sin ese paso, la reacción se repetirá.',
       pronostico: 'Excelente. Se resuelve al retirar el fármaco.',
       algoritmo: ['Comprobar las seis banderas de gravedad', 'Cronología escrita de todos los fármacos', 'Hemograma, función hepática y renal', 'Retirar el fármaco sospechoso', 'Corticoide tópico y antihistamínico para el picor', 'Vigilar por si aparece una bandera', 'Documentar la alergia por escrito']
     },
@@ -108,7 +108,7 @@ export const content = {
       complementarios: 'SCORTEN al ingreso y repetido al tercer día. Valoración OFTALMOLÓGICA precoz, porque las secuelas oculares son la complicación crónica más incapacitante y son en buena parte evitables. Valoración ginecológica o urológica según las mucosas afectadas.',
       dx_diferencial: 'Síndrome de la piel escaldada estafilocócica (que afecta a la capa granulosa y RESPETA las mucosas), pénfigo paraneoplásico, enfermedad injerto contra huésped aguda, eritema multiforme mayor y quemadura.',
       tx_medico: 'Lo que salva vidas es el soporte, no el inmunomodulador: RETIRADA INMEDIATA del fármaco, ingreso en una unidad de quemados o de críticos con experiencia, control de temperatura ambiental, reposición de líquidos y electrolitos, soporte nutricional precoz, analgesia adecuada (el dolor es intenso) y curas no adherentes con manipulación mínima. Vigilancia activa de la infección, evitando la profilaxis antibiótica sistémica de rutina.',
-      tx_farmacologico: 'Es el área de mayor incertidumbre. La guía latinoamericana revisa la evidencia sobre inhibidores del factor de necrosis tumoral: un ensayo aleatorizado no ciego de 2018 con 91 pacientes comparo etanercept (25 o 50 mg dos veces por semana) con prednisolona intravenosa (1 a 1.5 mg/kg/día); la mortalidad fue menor con etanercept (8.3% frente a 16.3%) sin alcanzar significación estadística, y el tiempo hasta la reepitelización fue más corto (14 frente a 19 días). Una revisión de 2022 con nueve estudios y 308 pacientes sugirió menor mortalidad con etanercept frente a corticoides sistémicos, con certeza BAJA. La ciclosporina y la inmunoglobulina intravenosa también se han usado, con evidencia igualmente limitada.',
+      tx_farmacologico: 'Es el área de mayor incertidumbre. La guía latinoamericana revisa la evidencia sobre inhibidores del factor de necrosis tumoral: un ensayo aleatorizado no ciego de 2018 con 91 pacientes comparó etanercept (25 o 50 mg dos veces por semana) con prednisolona intravenosa (1 a 1.5 mg/kg/día); la mortalidad fue menor con etanercept (8.3% frente a 16.3%) sin alcanzar significación estadística, y el tiempo hasta la reepitelización fue más corto (14 frente a 19 días). Una revisión de 2022 con nueve estudios y 308 pacientes sugirió menor mortalidad con etanercept frente a corticoides sistémicos, con certeza BAJA. La ciclosporina y la inmunoglobulina intravenosa también se han usado, con evidencia igualmente limitada.',
       tx_intervencionista: 'Cuidados de enfermería especializados en piel, que son determinantes. Desbridamiento según protocolo de la unidad. Cuidado oftalmológico intensivo en la fase aguda para prevenir simblefaron y cicatrices corneales.',
       criterios_uci: 'Prácticamente todos: superficie despegada relevante, inestabilidad, afectación de vía aérea o SCORTEN elevado. El traslado a una unidad de quemados debe ser PRECOZ, no cuando el paciente ya está inestable.',
       criterios_tips: 'No aplica.',
@@ -149,7 +149,7 @@ export const content = {
       fisiopatologia: 'Linfocitos T específicos frente al fármaco producen interleucina 8 y otros factores quimiotácticos, que reclutan neutrófilos de forma masiva hacia la epidermis y forman pústulas SUBCORNEAS estériles. Es el mismo resultado morfológico que en la psoriasis pustulosa, con la que comparte parte de la vía, y de ahí la enorme dificultad para separarlas.',
       epidemiologia: 'Poco frecuente. El desencadenante es un fármaco en la gran mayoría de los casos, típicamente un antibiótico, y la latencia se mide en HORAS o pocos días, no en semanas.',
       factores_riesgo: ['Aminopenicilinas', 'Pristinamicina y otros macrólidos', 'Antagonistas del calcio, sobre todo diltiazem', 'Antipalúdicos', 'Antifúngicos', 'Antecedente personal o familiar de psoriasis, que complica el diferencial'],
-      clinica: 'Aparición brusca de decenas o cientos de pústulas no foliculares de 2 a 3 milimetros sobre una base de eritema y edema, que empieza en pliegues y cara y se generaliza. FIEBRE y leucocitosis con neutrofilia. Al resolverse, en una o dos semanas, deja una descamación característica en collarete.',
+      clinica: 'Aparición brusca de decenas o cientos de pústulas no foliculares de 2 a 3 milímetros sobre una base de eritema y edema, que empieza en pliegues y cara y se generaliza. FIEBRE y leucocitosis con neutrofilia. Al resolverse, en una o dos semanas, deja una descamación característica en collarete.',
       criterios_dx: 'Clínico, apoyado en la biopsia (pústulas subcorneas o intraepidérmicas espongiformes con edema dérmico) y en el cultivo NEGATIVO del contenido pustuloso.',
       laboratorio: 'Leucocitosis con neutrofilia marcada, a veces eosinofilia moderada. Cultivo del pus, que debe ser estéril. Función hepática y renal, porque puede haber afectación sistémica leve.',
       imagen: 'No se necesita salvo sospecha de foco infeccioso.',
@@ -293,7 +293,7 @@ export const compGroups = [
   { title: 'Lo frecuente', items: ['Exantema maculopapular: lo frecuente y benigno'] },
   { title: 'Las graves', items: ['Stevens-Johnson y necrólisis epidérmica tóxica', 'DRESS: la que llega tarde y afecta a órganos', 'Pustulosis exantemática generalizada aguda'] },
   { title: 'La piel como órgano en fallo', items: ['Eritrodermia: cuando la piel deja de ser un órgano'] },
-  { title: 'Despues', items: ['Identificar al culpable y evitar la reexposición'] }
+  { title: 'Después', items: ['Identificar al culpable y evitar la reexposición'] }
 ];
 
 export const complicacionesIntro = 'La primera ficha es lo que se ve casi siempre y no pasa nada, y sirve sobre todo para saber reconocer que NO es. Las tres siguientes son las farmacodermias graves, ordenadas por lo que de verdad las separa en la cabecera del paciente: la latencia y el órgano afectado. La quinta es la eritrodermia, que no es una enfermedad sino un estado en el que la piel deja de funcionar como órgano y en el que el soporte importa más que el diagnóstico las primeras horas. Y la última es la parte que casi nunca se hace bien y que decide si el paciente vuelve a pasar por lo mismo: identificar al culpable y dejarlo escrito.';

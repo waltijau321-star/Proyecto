@@ -14,7 +14,7 @@
 export const calculators = [
   {
     key: 'nodulo-doloroso', title: 'Orientación del nódulo o placa dolorosa', accent: '#9c3a52',
-    subtitle: 'La profundidad y una pregunta: ¿se úlcera?',
+    subtitle: 'La profundidad y una pregunta: ¿se ulcera?',
     incompleteMsg: 'Elige a qué profundidad está la lesión.',
     fields: [
       { name: 'profundidad', id: 'er-nd-prof', type: 'select', label: '¿Dónde está la lesión?', options: [
@@ -25,13 +25,13 @@ export const calculators = [
         { value: 'ulcera', label: 'ÚLCERA de borde elevado y socavado' }
       ] },
       { name: 'simetrico', id: 'er-nd-sim', type: 'checkbox', label: 'Simétrico y en la cara anterior de las piernas' },
-      { name: 'ulcera', id: 'er-nd-ulc', type: 'checkbox', label: 'La lesión se ÚLCERA o deja atrofia o una depresión' },
+      { name: 'ulcera', id: 'er-nd-ulc', type: 'checkbox', label: 'La lesión se ULCERA o deja atrofia o una depresión' },
       { name: 'fiebre', id: 'er-nd-fie', type: 'checkbox', label: 'Fiebre' },
       { name: 'neutrofilia', id: 'er-nd-neu', type: 'checkbox', label: 'Neutrofilia en el hemograma' },
       { name: 'patergia', id: 'er-nd-pat', type: 'checkbox', label: 'Empeoró después de un traumatismo, una cura o una cirugía' },
       { name: 'cultivoNeg', id: 'er-nd-cul', type: 'checkbox', label: 'Cultivos negativos y el antibiótico no ha funcionado' },
       { name: 'acral', id: 'er-nd-acr', type: 'checkbox', label: 'Distribución acral (manos, pies, codos)' },
-      { type: 'note', text: 'El eritema nodoso NO se úlcera y cura sin atrofia ni cicatriz. Si lo hace, hay que replantear el diagnóstico.' }
+      { type: 'note', text: 'El eritema nodoso NO se ulcera y cura sin atrofia ni cicatriz. Si lo hace, hay que replantear el diagnóstico.' }
     ],
     compute(v) {
       if (!v.profundidad) return null;
@@ -67,10 +67,10 @@ export const calculators = [
     format(r) {
       const txt = {
         'eritema-nodoso': '<strong style="color:#9c3a52;">Encaja con ERITEMA NODOSO</strong>, la paniculitis septal sin vasculitis y la más frecuente de todas. Lo que hay que hacer ahora no es tratar la piel: es buscar la causa.',
-        'paniculitis-lobulillar': '<strong style="color:#7a5a3a;">NO encaja con eritema nodoso</strong>, porque este no se úlcera ni deja atrofia. Hay que pensar en una paniculitis LOBULILLAR: lúpica, pancreática, por déficit de alfa-1-antitripsina, facticia, o la histiocítica citofágica, que en realidad es un linfoma T subcutáneo.',
+        'paniculitis-lobulillar': '<strong style="color:#7a5a3a;">NO encaja con eritema nodoso</strong>, porque este no se ulcera ni deja atrofia. Hay que pensar en una paniculitis LOBULILLAR: lúpica, pancreática, por déficit de alfa-1-antitripsina, facticia, o la histiocítica citofágica, que en realidad es un linfoma T subcutáneo.',
         'sweet': '<strong style="color:#8a5a2e;">Encaja con SÍNDROME DE SWEET</strong> si hay fiebre y neutrofilia: es la dermatosis neutrofílica febril aguda, con placas dolorosas en miembros superiores, cara y cuello.',
         'eritema-multiforme': '<strong style="color:#b05a2e;">Encaja con ERITEMA MULTIFORME</strong>. Comprueba que la diana sea PAPULAR y que todas las lesiones hayan salido en las primeras 72 horas: si son máculas y predominan en el tronco, se trata de otra enfermedad.',
-        'pioderma': '<strong style="color:#8c3a34;">Encaja con PIODERMA GANGRENOSO</strong>, sobre todo si el dolor es desproporcionado y la úlcera crecio rápido desde una pápula o pústula estéril.'
+        'pioderma': '<strong style="color:#8c3a34;">Encaja con PIODERMA GANGRENOSO</strong>, sobre todo si el dolor es desproporcionado y la úlcera creció rápido desde una pápula o pústula estéril.'
       }[r.sospecha];
       let s = `<span style="opacity:.85;">Capa afectada: ${r.capa}.</span><br>${txt}`;
       s += `<br><strong>Biopsia:</strong> ${r.biopsia}.`;
@@ -113,7 +113,7 @@ export const calculators = [
       if (v.faringitis) { dirigido.push('El estudio de estreptococo pasa a ser prioritario: el eritema nodoso aparece 2 a 3 semanas después de la faringitis'); pistas.push({ causa: 'Faringitis estreptocócica', frec: '44% de los adultos y 48% de los niños' }); }
       if (v.digestivo) { dirigido.push('Coprocultivo y estudio de huevos y parásitos, y valoración de enfermedad inflamatoria intestinal'); pistas.push({ causa: 'Enteropatía inflamatoria', frec: '1 a 4%' }); }
       if (v.respiratorio || v.adenopatias) { dirigido.push('Radiografía de tórax leída buscando adenopatías hiliares bilaterales; si están, sarcoidosis'); pistas.push({ causa: 'Sarcoidosis', frec: '11 a 25%' }); }
-      if (v.farmaco) { dirigido.push('Revisar y, si se puede, retirar el fármaco sospechoso'); pistas.push({ causa: 'Farmacos', frec: '3 a 10%' }); }
+      if (v.farmaco) { dirigido.push('Revisar y, si se puede, retirar el fármaco sospechoso'); pistas.push({ causa: 'Fármacos', frec: '3 a 10%' }); }
       if (v.embarazo) { dirigido.push('Embarazo como causa posible; si hay coccidioidomicosis, el eritema nodoso es un signo de BUEN pronóstico porque la diseminación es menos probable'); pistas.push({ causa: 'Embarazo', frec: '2 a 5%' }); }
       if (v.riesgoTb) dirigido.push('Tuberculina, radiografía y baciloscopia de esputo. Con tuberculina positiva se recomienda tratamiento antituberculoso, con foco identificado o sin el');
       if (v.viajes) dirigido.push('Valorar micosis sistémica según la zona: histoplasmosis, coccidioidomicosis, blastomicosis, paracoccidioidomicosis');
@@ -130,7 +130,7 @@ export const calculators = [
       s += '<br><br><span style="opacity:.75;font-size:12.5px;">Y el orden del tratamiento: tratar la CAUSA es el paso más importante; antiinflamatorios no esteroideos para el dolor; y corticoide a 1 mg/kg/día solo después de excluir infección, riesgo de diseminación bacteriana o sepsis, y neoplasia.</span>';
       return s;
     },
-    fragment: r => `estudio de eritema nodoso${r.dirigido.length ? ' con ' + r.dirigido.length + ' pruebas dirigidas' : ' basico'}`
+    fragment: r => `estudio de eritema nodoso${r.dirigido.length ? ' con ' + r.dirigido.length + ' pruebas dirigidas' : ' básico'}`
   },
 
   {
@@ -265,7 +265,7 @@ export const calculators = [
         { value: 'necrotico', label: 'Necrótico o con esfacelos' }
       ] },
       { name: 'inicioPustula', id: 'er-pg-pus', type: 'checkbox', label: 'Empezó como una pápula o pústula estéril' },
-      { name: 'rapida', id: 'er-pg-rap', type: 'checkbox', label: 'Crecio rápidamente' },
+      { name: 'rapida', id: 'er-pg-rap', type: 'checkbox', label: 'Creció rápidamente' },
       { name: 'dolorDespro', id: 'er-pg-dol', type: 'checkbox', label: 'Dolor desproporcionado al tamaño' },
       { name: 'patergia', id: 'er-pg-pat', type: 'checkbox', label: 'Empeoró después de un desbridamiento, una cura o una cirugía' },
       { name: 'vascular', id: 'er-pg-vas', type: 'checkbox', label: 'Hay insuficiencia venosa o arteriopatía conocidas' },

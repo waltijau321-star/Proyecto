@@ -48,10 +48,10 @@ export const calculators = [
       const txt = {
         leve: 'Abstinencia LEVE. Si el riesgo de complicación es mínimo, basta con cuidados de soporte o un fármaco (benzodiacepina, carbamazepina o gabapentina). Puede plantearse el manejo ambulatorio.',
         moderada: 'Abstinencia MODERADA. Precisa tratamiento farmacológico: benzodiacepinas de primera línea, carbamazepina o gabapentina como alternativas.',
-        grave: 'Abstinencia GRAVE. Benzodiacepina de primera línea con dosis de CARGA inicial, con diazepam o clordiazepoxido como preferidos. Manejo ingresado.'
+        grave: 'Abstinencia GRAVE. Benzodiacepina de primera línea con dosis de CARGA inicial, con diazepam o clordiazepóxido como preferidos. Manejo ingresado.'
       };
       let s = `<strong>CIWA-Ar: ${r.total} puntos.</strong><br>${txt[r.cat]}`;
-      if (r.recortados) s += '<br><span style="opacity:.85;">Algún apartado estaba fuera de rango y se ajusto (0 a 7, y 0 a 4 en orientación).</span>';
+      if (r.recortados) s += '<br><span style="opacity:.85;">Algún apartado estaba fuera de rango y se ajustó (0 a 7, y 0 a 4 en orientación).</span>';
       s += '<br><span style="opacity:.85;">En el paciente médico o quirúrgico, una puntuación baja se interpreta con confianza y una alta con cautela: fiebre, dolor o ansiedad de otro origen la elevan.</span>';
       s += '<br><span style="opacity:.75;">Reevaluar cada 1 a 4 horas en la moderada o grave; estabilizado (menos de 10 durante 24 h), cada 4 a 8 horas.</span>';
       return s;
@@ -93,7 +93,7 @@ export const calculators = [
         ? `<strong style="color:#8c3a34;">PAWSS: ${r.total} puntos. Riesgo ALTO de abstinencia complicada.</strong><br>Tratamiento preventivo con benzodiacepinas aunque los síntomas todavía sean leves, y vigilancia estrecha.`
         : `<strong>PAWSS: ${r.total} puntos. Riesgo bajo de abstinencia complicada.</strong><br>Vigilar con una escala validada; tratar si aparecen síntomas.`;
       if (r.previaComplicada) s += '<br><span style="opacity:.85;">El antecedente de convulsiones o delirium por abstinencia es uno de los factores de riesgo de más peso que recoge la guía.</span>';
-      s += '<br><span style="opacity:.75;">Umbral de 4 puntos. En su validación prospectiva en pacientes médicos identifico a quienes llegaron a una CIWA-Ar de 15 o más con una sensibilidad del 93.1% y una especificidad del 99.5%.</span>';
+      s += '<br><span style="opacity:.75;">Umbral de 4 puntos. En su validación prospectiva en pacientes médicos identificó a quienes llegaron a una CIWA-Ar de 15 o más con una sensibilidad del 93.1% y una especificidad del 99.5%.</span>';
       return s;
     },
     fragment: r => (!r.aplica ? 'PAWSS no aplicable' : `PAWSS ${r.total}: riesgo ${r.alto ? 'alto' : 'bajo'} de abstinencia complicada`)

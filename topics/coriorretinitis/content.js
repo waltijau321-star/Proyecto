@@ -283,7 +283,7 @@ export const content = {
     {
       nombre: 'Vogt-Koyanagi-Harada', color: '#5a3a7a',
       definicion: 'Ataque inmune contra las células con pigmento: ojo, meninges, oído y piel.',
-      clinica: 'Cefalea, cuello rígido y zumbido; días después, visión borrosa en los dos ojos por líquido bajo la retina. El vitiligo, las canas en mechón y la caída del pelo llegan a los 2 o 3 meses.',
+      clinica: 'Cefalea, cuello rígido y zumbido; días después, visión borrosa en los dos ojos por líquido bajo la retina. El vitíligo, las canas en mechón y la caída del pelo llegan a los 2 o 3 meses.',
       criterios_dx: 'Coroiditis difusa en los dos ojos con líquido bajo la retina, sin cirugía ni golpe penetrante previos y sin otra causa. Los datos de meninges, oído y piel completan el cuadro.',
       laboratorio: 'Serología de sífilis y prueba de tuberculosis. Si se hace punción lumbar por la cefalea, puede haber pleocitosis.',
       dx_diferencial: 'Oftalmía simpática (hay cirugía o herida previa), escleritis posterior, sífilis, linfoma y meningitis infecciosa.',

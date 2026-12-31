@@ -33,7 +33,7 @@ export const calculators = [
         return `<strong>Orienta a NEUMONITIS química</strong> (${r.a} rasgos frente a ${r.b}).<br>Aspirar la vía aérea, intubar si no la protege, soporte respiratorio. <strong>Sin antibiótico profiláctico</strong> ni corticoides; reevaluar a las 48 horas.<br><span style="opacity:.75;">La fiebre, la leucocitosis y el infiltrado de las primeras horas pueden ser solo inflamatorios.</span>`;
       }
       if (r.cuadro === 'neumonia') {
-        return `<strong>Orienta a NEUMONÍA por aspiración</strong> (${r.b} rasgos frente a ${r.a}).<br><strong>Antibiótico indicado</strong>, con cobertura de gramnegativos según el lugar de adquisición; sin anaerobios de rutina salvo absceso, empiema, periodontitis grave o esputo putrido. Valorar la deglución.<br><span style="opacity:.75;">El diagnóstico se infiere: la aspiración casi nunca se presencia.</span>`;
+        return `<strong>Orienta a NEUMONÍA por aspiración</strong> (${r.b} rasgos frente a ${r.a}).<br><strong>Antibiótico indicado</strong>, con cobertura de gramnegativos según el lugar de adquisición; sin anaerobios de rutina salvo absceso, empiema, periodontitis grave o esputo pútrido. Valorar la deglución.<br><span style="opacity:.75;">El diagnóstico se infiere: la aspiración casi nunca se presencia.</span>`;
       }
       return '<strong>Rasgos de ambos cuadros:</strong> se solapan. Trata la lesión química con soporte y reevalúa a las 48 horas; si el cuadro evoluciona como una neumonía, antibiótico.';
     },
@@ -53,7 +53,7 @@ export const calculators = [
         { value: 'residencia', label: 'Neumonía por aspiración en residencia u hospital' }
       ] },
       { name: 'colonizado', id: 'asp-a2', type: 'checkbox', label: 'Obstrucción intestinal, antiácidos o antisecretores, nutrición enteral o gastroparesia' },
-      { name: 'anaerobios', id: 'asp-a3', type: 'checkbox', label: 'Absceso, empiema, neumonía necrotizante, periodontitis grave o esputo putrido' },
+      { name: 'anaerobios', id: 'asp-a3', type: 'checkbox', label: 'Absceso, empiema, neumonía necrotizante, periodontitis grave o esputo pútrido' },
       { name: 'intubado', id: 'asp-a4', type: 'checkbox', label: 'Paciente intubado' }
     ],
     compute(v) {
@@ -77,7 +77,7 @@ export const calculators = [
     format(r) {
       let s = `<strong>${r.decision}</strong>`;
       if (r.espectro) s += `<br>Espectro: ${r.espectro}.`;
-      if (r.anaerobios && !r.sinAb) s += '<br><strong style="color:#8c3a34;">Añadir cobertura anaerobia</strong> (piperacilina-tazobactam o carbapenem, o asociar clindamicina o metronidazol): hay absceso, empiema, necrosis, periodontitis grave o esputo putrido.';
+      if (r.anaerobios && !r.sinAb) s += '<br><strong style="color:#8c3a34;">Añadir cobertura anaerobia</strong> (piperacilina-tazobactam o carbapenem, o asociar clindamicina o metronidazol): hay absceso, empiema, necrosis, periodontitis grave o esputo pútrido.';
       else if (!r.sinAb) s += '<br><span style="opacity:.85;">Sin cobertura anaerobia de rutina: la guía ATS/IDSA de 2019 la reserva a la sospecha de absceso o empiema. Penicilina y clindamicina solas son insuficientes para la mayoría.</span>';
       if (r.anaerobios && r.sinAb) s += '<br><span style="opacity:.85;">Si ya hay absceso o empiema no se trata de una neumonitis de pocas horas: reevalúa el escenario.</span>';
       if (r.intubado) s += '<br><span style="opacity:.85;">En el intubado, cepillo protegido o lavado broncoalveolar con cultivo cuantitativo para dirigir el tratamiento y suspenderlo si es negativo.</span>';

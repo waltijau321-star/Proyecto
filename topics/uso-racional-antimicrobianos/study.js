@@ -51,7 +51,7 @@ export const caseSteps = [
 export const caseSummary = 'Este caso siguió un antibiótico completo: empezar en la primera hora por el choque, cubrir la BLEE por el antecedente, retirar una etiqueta falsa de alergia, drenar el foco, valorar la vía oral a las 60 horas y cerrar en 7 días.';
 
 export const flashcards = [
-  {"front": "Las cuatro preguntas de todo antibiótico", "back": "¿Hay infección bacteriana? ¿Qué cultivo tomo? ¿Qué cubro? ¿Qué hago a las 48 a 72 horas?"},
+  {"front": "Las cuatro preguntas de todo antibiótico", "back": "¿Hay infección bacteriana? ¿Qué cultivo tomó? ¿Qué cubro? ¿Qué hago a las 48 a 72 horas?"},
   {"front": "Choque séptico posible: ¿cuándo se da el antimicrobiano?", "back": "De inmediato, idealmente en la primera hora."},
   {"front": "Sepsis posible, sin choque", "back": "Investigación rápida. Si la duda persiste, antimicrobiano antes de 3 horas."},
   {"front": "Baja probabilidad de infección, sin choque", "back": "Diferir el antibiótico y vigilar de cerca."},

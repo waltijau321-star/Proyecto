@@ -57,7 +57,7 @@ export const calculators = [
       let s = `<strong>Síndrome ${r.tipo}.</strong> `;
       if (r.tipo === 'AGUDO CONTINUO') {
         s += 'La única pregunta relevante es neuritis vestibular o ICTUS de fosa posterior. La exploración que corresponde es el <strong>HINTS ampliado</strong>, más la marcha y la búsqueda de cualquier otra focalidad.';
-        if (!r.nistagmo) s += '<br><strong style="color:#8a6a1f;">Atención: no se ha registrado nistagmo espontáneo.</strong> El HINTS se valido en pacientes con vértigo continuo Y nistagmo. Sin nistagmo no ha sido validado y su resultado no significa nada, de modo que aquí manda el resto de la exploración y el perfil de riesgo vascular.';
+        if (!r.nistagmo) s += '<br><strong style="color:#8a6a1f;">Atención: no se ha registrado nistagmo espontáneo.</strong> El HINTS se validó en pacientes con vértigo continuo Y nistagmo. Sin nistagmo no ha sido validado y su resultado no significa nada, de modo que aquí manda el resto de la exploración y el perfil de riesgo vascular.';
         else s += '<br><span style="color:#3f6b52;">Hay nistagmo espontáneo: el escenario es el adecuado para aplicar el HINTS.</span>';
       } else if (r.tipo === 'EPISÓDICO PROVOCADO') {
         if (r.ortostatico) s += 'Desencadenado por ponerse de pie: lo primero es medir la <strong>TENSIÓN ARTERIAL en decúbito y tras 3 minutos de bipedestación</strong>, y hacer un electrocardiograma. Es la prueba más barata del tema y una de las más rentables.';
@@ -181,7 +181,7 @@ export const calculators = [
       } else if (v.direccion === 'abajo') {
         resultado = 'central';
       } else if (v.maniobra === 'dix' && v.direccion === 'arribaTorsional') {
-        resultado = 'posterior'; canal = 'POSTERIOR'; maniobraTx = 'maniobra de EPLEY del lado que provoco el nistagmo';
+        resultado = 'posterior'; canal = 'POSTERIOR'; maniobraTx = 'maniobra de EPLEY del lado que provocó el nistagmo';
       } else if (v.maniobra === 'roll' && (v.direccion === 'geotropico' || v.direccion === 'apogeotropico')) {
         resultado = 'horizontal'; canal = 'HORIZONTAL';
         maniobraTx = v.direccion === 'geotropico'

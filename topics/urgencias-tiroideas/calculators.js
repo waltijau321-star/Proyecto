@@ -140,7 +140,7 @@ export const calculators = [
       { name: 'hipoxemia', id: 'ut-cm-o2', type: 'checkbox', label: 'Hipoxemia (10)' },
       { name: 'hipercapnia', id: 'ut-cm-co2', type: 'checkbox', label: 'Hipercapnia (10)' },
       { name: 'fgDisminuido', id: 'ut-cm-fg', type: 'checkbox', label: 'Descenso del filtrado glomerular (10)' },
-      { type: 'note', text: 'El coma mixedematoso es un DIAGNÓSTICO CLÍNICO y el tratamiento se inicia con la sospecha. Ojo con dos trampas: la temperatura debe ser CENTRAL, porque los termometros habituales no miden por debajo de 34 a 35 grados; y una TSH poco elevada NO descarta el cuadro, porque puede ser central o estar frenada por dopamina o glucocorticoides. Precipitantes frecuentes: infección (el más habitual, y puede cursar sin fiebre ni leucocitosis), frío, sedantes u opioides, amiodarona, litio, abandono de la levotiroxina, ictus, infarto, hemorragia digestiva y cirugía.' }
+      { type: 'note', text: 'El coma mixedematoso es un DIAGNÓSTICO CLÍNICO y el tratamiento se inicia con la sospecha. Ojo con dos trampas: la temperatura debe ser CENTRAL, porque los termómetros habituales no miden por debajo de 34 a 35 grados; y una TSH poco elevada NO descarta el cuadro, porque puede ser central o estar frenada por dopamina o glucocorticoides. Precipitantes frecuentes: infección (el más habitual, y puede cursar sin fiebre ni leucocitosis), frío, sedantes u opioides, amiodarona, litio, abandono de la levotiroxina, ictus, infarto, hemorragia digestiva y cirugía.' }
     ],
     compute(v) {
       if (v.temp == null || v.fc == null || !v.snc || !v.gi || !v.precip) return null;

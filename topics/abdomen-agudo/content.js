@@ -15,7 +15,7 @@ export const meta = {
 };
 
 export const definicionText = `<p style="margin:0 0 14px;">El dolor abdominal agudo es uno de los motivos de consulta más frecuentes en urgencias: supone entre el <strong>5% y el 10%</strong> de todas las visitas. La mayoría de sus causas son benignas, pero varias son <strong>dependientes del tiempo</strong>, y los procesos que acaban en cirugía se reducen a cuatro mecanismos: <strong>obstrucción, hemorragia, isquemia y perforación</strong>. La necesidad de cirugía general urgente es por sí misma un factor de riesgo independiente de complicaciones y muerte.</p>
-<p style="margin:0 0 14px;">En 1921 Zachary Cope escribió su tratado sobre el diagnóstico precoz del abdomen agudo porque demasiados pacientes sufrian un retraso en el diagnóstico y el tratamiento. Un siglo después, la revisión de Rogers y Kirton de 2024 constata que, pese a la ecografía, la tomografía y la resonancia, <strong>los errores y los retrasos siguen ocurriendo</strong>, y los atribuye a cuatro puntos: la analgesia que se retrasa sin motivo, el uso de la imagen, la consulta quirúrgica tardía y los <strong>sesgos cognitivos</strong>.</p>
+<p style="margin:0 0 14px;">En 1921 Zachary Cope escribió su tratado sobre el diagnóstico precoz del abdomen agudo porque demasiados pacientes sufrían un retraso en el diagnóstico y el tratamiento. Un siglo después, la revisión de Rogers y Kirton de 2024 constata que, pese a la ecografía, la tomografía y la resonancia, <strong>los errores y los retrasos siguen ocurriendo</strong>, y los atribuye a cuatro puntos: la analgesia que se retrasa sin motivo, el uso de la imagen, la consulta quirúrgica tardía y los <strong>sesgos cognitivos</strong>.</p>
 <p style="margin:0 0 14px;">Hoy el primero en ver al paciente casi nunca es un cirujano: es el médico de urgencias, el de atención primaria o el internista. Ese primer clínico decide la analgesia, la imagen y el momento de llamar al cirujano, y de esas tres decisiones depende buena parte del resultado. Este tema está escrito para ese clínico.</p>`;
 
 // Definición, comprobada en la fuente el 22 dic 2026: p. 1 (5 a 10% de las visitas; obstrucción, hemorragia, isquemia, perforación; cirugía urgente como factor de riesgo) y p. 3 ("Most causes of abdominal pain are benign, but several are time-sensitive").
@@ -32,7 +32,7 @@ export const content = {
     clinica: {
       tituloA: 'El abdomen que se deja leer',
       tituloB: 'El abdomen que engaña',
-      compensada: 'Dolor localizado por cuadrantes (epigastrio, hipocondrio derecho o izquierdo, fosas ilíacas) o difuso, con una historia coherente y una exploración que orienta. La historia y la exploración siguen siendo el primer paso, como queria Cope: crean el índice de sospecha que luego la imagen confirma o descarta. Y una regla que Rogers y Kirton subrayan: si los síntomas no son congruentes con el diagnóstico sospechado, hay que reevaluar y considerar otras posibilidades.',
+      compensada: 'Dolor localizado por cuadrantes (epigastrio, hipocondrio derecho o izquierdo, fosas ilíacas) o difuso, con una historia coherente y una exploración que orienta. La historia y la exploración siguen siendo el primer paso, como quería Cope: crean el índice de sospecha que luego la imagen confirma o descarta. Y una regla que Rogers y Kirton subrayan: si los síntomas no son congruentes con el diagnóstico sospechado, hay que reevaluar y considerar otras posibilidades.',
       descompensada: 'El paciente mayor, con historia poco fiable, síntomas vagos, alteración del estado mental, múltiples enfermedades, una exploración difícil y poca reserva fisiológica. El paciente que toma glucocorticoides u otros inmunosupresores, que enmascaran la respuesta inflamatoria. En ellos la exploración puede no reflejar la gravedad, y la tomografía gana valor: el aire libre, los cambios inflamatorios o la isquemia intestinal pueden llevar antes a la laparotomía y al control del foco.'
     },
     laboratorio: [
@@ -52,7 +52,7 @@ export const content = {
       { metodo: 'Triada de Charcot', interpretacion: 'Fiebre, ictericia y dolor. Muy específica de colangitis, pero en series multicéntricas recientes solo la presentaba el 21% al 26% de los pacientes.', cutoff: 'Su ausencia no descarta la colangitis' }
     ],
     imagen: [
-      { modalidad: 'Tomografía con contraste intravenoso', hallazgos: 'Técnica principal en el adulto no gestante en urgencias. Localiza la inflamación, la perforación o la isquemia con alto valor predictivo positivo; en un estudio aumento la certeza diagnóstica, redujo los ingresos un 23.8% y adelanto la cirugía. Sin contraste es aproximadamente un 30% menos exacta. El contraste oral no es un componente estándar.' },
+      { modalidad: 'Tomografía con contraste intravenoso', hallazgos: 'Técnica principal en el adulto no gestante en urgencias. Localiza la inflamación, la perforación o la isquemia con alto valor predictivo positivo; en un estudio aumento la certeza diagnóstica, redujo los ingresos un 23.8% y adelantó la cirugía. Sin contraste es aproximadamente un 30% menos exacta. El contraste oral no es un componente estándar.' },
       { modalidad: 'Radiografía simple de abdomen', hallazgos: 'Poco sensible y poco específica frente a la tomografía. Conserva un papel concreto: ante signos francos de peritonitis puede identificar rápidamente el aire libre y llevar a la cirugía sin demora.' },
       { modalidad: 'Ecografía', hallazgos: 'Preferida para la patología biliar aguda y la apendicitis en la práctica actual, y prueba inicial de elección en la embarazada. Muy dependiente del operador, con una curva de aprendizaje empinada.' },
       { modalidad: 'Resonancia magnética', hallazgos: 'Alternativa a la tomografía, limitada por la disponibilidad. Útil en la mujer que puede estar embarazada y en el dolor pélvico, junto a la ecografía transvaginal.' },
@@ -67,7 +67,7 @@ export const content = {
       { nombre: 'Qué imagen pedir (calculadora disponible)', componentes: 'Embarazo, sospecha biliar o de apendicitis, signos francos de peritonitis y riesgo percibido del contraste.', formula: 'Orden de elección según la revisión de 2024.', interpretacion: 'Tomografía con contraste intravenoso en el adulto no gestante; ecografía primero en la embarazada y en la sospecha biliar; radiografía solo para buscar aire libre ante una peritonitis franca. Retirar el contraste por miedo a la nefropatía tiene un coste diagnóstico.' },
       { nombre: 'Cuándo llamar al cirujano (calculadora disponible)', componentes: 'Peritonitis, inestabilidad, edad avanzada, alteración del estado mental, inmunosupresión o glucocorticoides, y síntomas incongruentes con el diagnóstico de trabajo.', formula: 'Lista de datos que no permiten esperar.', interpretacion: 'La consulta quirúrgica precoz se ha asociado de forma constante a menos complicaciones y muertes, y la consulta con cirujanos presentes en el hospital reduce la mortalidad en los cuadros que requieren cirugía urgente.' },
       { nombre: 'Mecanismo quirúrgico', componentes: 'Obstrucción, hemorragia, isquemia y perforación.', formula: 'Clasificación fisiopatológica.', interpretacion: 'Son los cuatro procesos que llevan a cirugía. Pensar en ellos de forma explícita ayuda a no cerrar el diagnóstico en una causa benigna antes de tiempo.' },
-      { nombre: 'Estrategias de decisión de Croskerry', componentes: 'Reconocimiento de patrones, descartar lo peor, método exhaustivo, hipotetico-deductivo, heurísticas y estudio de los errores.', formula: 'Seis formas de razonar ante la incertidumbre.', interpretacion: 'La de descartar lo peor es la estrategia de seguridad en el abdomen agudo. El reconocimiento de patrones es rápido pero alimenta el sesgo de anclaje.' }
+      { nombre: 'Estrategias de decisión de Croskerry', componentes: 'Reconocimiento de patrones, descartar lo peor, método exhaustivo, hipotético-deductivo, heurísticas y estudio de los errores.', formula: 'Seis formas de razonar ante la incertidumbre.', interpretacion: 'La de descartar lo peor es la estrategia de seguridad en el abdomen agudo. El reconocimiento de patrones es rápido pero alimenta el sesgo de anclaje.' }
     ]
   },
   complicaciones: [
@@ -116,7 +116,7 @@ export const content = {
       criterios_trasplante: 'No aplica.',
       seguimiento_hospitalario: 'Si la imagen no explica el cuadro, la exploración seriada sigue mandando.',
       seguimiento_ambulatorio: 'No aplica.',
-      pronostico: 'La campaña Choosing Wisely del American College of Radiology pide un uso juicioso de los protocolos multifase, con criterios de adecuación integrados en la peticion.',
+      pronostico: 'La campaña Choosing Wisely del American College of Radiology pide un uso juicioso de los protocolos multifase, con criterios de adecuación integrados en la petición.',
       algoritmo: ['Historia y exploración primero', 'Adulto no gestante: tomografía con contraste intravenoso', 'No retirar el contraste sin valorar el coste diagnóstico', 'Embarazada: ecografía primero', 'Peritonitis franca: radiografía para aire libre y cirujano ya', 'No esperar al informe para llamar al cirujano']
     },
     {
@@ -124,7 +124,7 @@ export const content = {
       color: '#5a4a8c',
       definicion: 'Pacientes en los que la presentación del abdomen agudo es atípica y la exploración poco fiable, y en los que el retraso se paga más caro.',
       fisiopatologia: 'La menor reserva fisiológica, la respuesta inflamatoria atenuada (por la edad o por glucocorticoides e inmunosupresores) y la alteración del estado mental hacen que el peritonismo sea menos evidente y que la progresión a enfermedad sistémica y disfunción de órgano sea más rápida.',
-      epidemiologia: 'En 2021 uno de cada seis estadounidenses tenia 65 años o más, y los cuadros que requieren cirugía general urgente son más frecuentes en ellos que en los jóvenes.',
+      epidemiologia: 'En 2021 uno de cada seis estadounidenses tenía 65 años o más, y los cuadros que requieren cirugía general urgente son más frecuentes en ellos que en los jóvenes.',
       factores_riesgo: ['Edad avanzada', 'Alteración del estado mental', 'Glucocorticoides u otros inmunosupresores', 'Múltiples comorbilidades', 'Historia poco fiable o síntomas vagos'],
       clinica: 'Historia poco fiable, síntomas vagos, alteración del estado mental, exploración difícil y poca reserva. La edad de 75 años o más es, por sí misma, uno de los criterios de colangitis moderada en Tokio.',
       criterios_dx: 'No aplica.',
@@ -203,7 +203,7 @@ export const content = {
       laboratorio: 'Leucocitos, proteína C reactiva, bilirrubina, enzimas hepáticas, lipasa, creatinina, INR y plaquetas.',
       imagen: 'Ecografía para la vía biliar. Tomografía si hay dudas o complicaciones.',
       complementarios: 'Graduar la gravedad con los criterios de Tokio, que comparten la definición de grado III por disfunción de órgano.',
-      dx_diferencial: 'La colecistitis da falsos positivos en los criterios de colangitis cuando se incluye el dolor abdominal: por eso Tokio excluyo el dolor de los criterios.',
+      dx_diferencial: 'La colecistitis da falsos positivos en los criterios de colangitis cuando se incluye el dolor abdominal: por eso Tokio excluyó el dolor de los criterios.',
       tx_medico: 'Pancreatitis (AGA 2018): fluidoterapia guiada por objetivos, sin hidroxietil almidón; nutrición oral precoz, en las primeras 24 horas, según tolerancia, mejor que el ayuno; nutrición enteral mejor que parenteral si no puede comer.',
       tx_farmacologico: 'Pancreatitis: la AGA sugiere NO usar antibióticos profilácticos en la pancreatitis grave prevista ni en la necrotizante. Colangitis: antibiótico en todos los grados.',
       tx_intervencionista: 'Colangitis: drenaje biliar precoz o tratamiento de la causa si no responde al tratamiento inicial, en cualquier grado. Pancreatitis biliar sin colangitis: la AGA sugiere no hacer colangiografía retrógrada urgente de rutina, y recomienda la colecistectomía durante el mismo ingreso.',
@@ -338,7 +338,7 @@ export const figuras = {
     html: `
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Técnica</th><th>Cuando</th><th>Limite</th></tr></thead>
+          <thead><tr><th>Técnica</th><th>Cuando</th><th>Límite</th></tr></thead>
           <tbody>
             <tr><td class="figure-org">Tomografía con contraste intravenoso</td><td><span class="figure-tag fail">Principal</span> Adulto no gestante en urgencias</td><td>Sobreuso: 20% no indicadas en un estudio</td></tr>
             <tr><td class="figure-org">Tomografía sin contraste</td><td>Solo si el contraste se descarta tras valorar riesgo y beneficio</td><td>Un 30% menos exacta</td></tr>
@@ -368,6 +368,6 @@ export const figuras = {
           </tbody>
         </table>
       </div>
-      <div class="figure-grade-box">Dos detalles que explican el diseño. El <strong>signo de Murphy</strong> es específico pero solo tuvo un 20.5% de sensibilidad, de modo que su ausencia no descarta la colecistitis. Y el <strong>dolor abdominal</strong> se excluyo de los criterios de colangitis porque al incluirlo la especificidad caia al 66% por los falsos positivos de colecistitis; sin el, la sensibilidad fue del 91.8% y la especificidad del 77.7%. La triada de Charcot completa solo apareció en el 21% al 26% de los pacientes.</div>`
+      <div class="figure-grade-box">Dos detalles que explican el diseño. El <strong>signo de Murphy</strong> es específico pero solo tuvo un 20.5% de sensibilidad, de modo que su ausencia no descarta la colecistitis. Y el <strong>dolor abdominal</strong> se excluyó de los criterios de colangitis porque al incluirlo la especificidad caía al 66% por los falsos positivos de colecistitis; sin el, la sensibilidad fue del 91.8% y la especificidad del 77.7%. La triada de Charcot completa solo apareció en el 21% al 26% de los pacientes.</div>`
   }
 };

@@ -192,11 +192,11 @@ export const content = {
       nombre: 'Cuándo parar: terminar la reanimación',
       color: '#7a4363',
       definicion: 'Decisión de finalizar los esfuerzos de reanimación, basada en reglas validadas que dependen del ámbito y del nivel asistencial de quien reanima.',
-      fisiopatologia: 'No aplica. Es una decisión clínica y etica, apoyada en reglas de predicción.',
+      fisiopatologia: 'No aplica. Es una decisión clínica y ética, apoyada en reglas de predicción.',
       epidemiologia: 'La supervivencia al alta tras parada extrahospitalaria atendida ronda el 10%, mientras que tras parada intrahospitalaria es de alrededor del 24.2%, con buen resultado neurológico en cerca del 85% de los supervivientes. Esa diferencia importa al decidir, porque el contexto cambia la probabilidad.',
       factores_riesgo: ['Parada no presenciada', 'Ausencia de reanimación por testigos', 'Ritmo inicial no desfibrilable', 'Tiempo prolongado hasta la primera descarga', 'Ausencia de recuperación de circulación pese a reanimación adecuada'],
       clinica: 'La guía de 2025 actualiza las reglas de terminación y subraya que hay que aplicar la que corresponde al ÁMBITO y al nivel de los intervinientes: soporte vital básico, soporte vital avanzado o la regla universal. No deben aplicarse en trauma, sobredosis ni parada intrahospitalaria, porque no están validadas en esos pacientes.',
-      criterios_dx: 'Cada regla combina datos como si la parada fue presenciada, si hubo reanimación por testigos, si se administraron descargas y si se recupero la circulación.',
+      criterios_dx: 'Cada regla combina datos como si la parada fue presenciada, si hubo reanimación por testigos, si se administraron descargas y si se recuperó la circulación.',
       laboratorio: 'No hay ningún valor analítico que decida por si solo.',
       imagen: 'La ausencia de actividad cardiaca en la ecografía es un dato de mal pronóstico, pero no una regla de terminación por sí misma.',
       complementarios: 'El dióxido de carbono espirado informa de la calidad de la reanimación y del pronóstico, pero la guía de 2025 advierte de forma EXPRESA que NO debe usarse de forma AISLADA para terminar los esfuerzos de reanimación.',
@@ -223,7 +223,7 @@ export const content = {
       'No administrar calcio, bicarbonato ni magnesio de rutina; si por indicación concreta, como el calcio en una hiperpotasemia conocida.',
       'Repasar las causas reversibles de forma sistemática y en voz alta, que es como se detectan.',
       'Después: cuidados posparada en una unidad de críticos, búsqueda de la causa y valoración de coronariografía.',
-      'Y revisar el caso con el equipo: es donde aparecen los retrasos evitables y donde se cuida a quien reanimo.'
+      'Y revisar el caso con el equipo: es donde aparecen los retrasos evitables y donde se cuida a quien reanimó.'
     ],
     criterios_uci_general: 'Todo paciente que recupera la circulación tras una parada, y toda inestabilidad mantenida que requiera vasopresores, ventilación o monitorización invasiva.',
     criterios_tips_general: 'No aplica en la parada cardiaca.',

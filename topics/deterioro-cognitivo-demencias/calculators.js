@@ -17,7 +17,7 @@ const HACHINSKI_ITEMS = [
   ['fluctuante', 'Curso fluctuante', 2],
   ['nocturna', 'Confusión nocturna', 1],
   ['personalidad', 'Personalidad relativamente conservada', 1],
-  ['depresion', 'Depresion', 1],
+  ['depresion', 'Depresión', 1],
   ['somaticas', 'Quejas somáticas', 1],
   ['labilidad', 'Labilidad emocional', 1],
   ['hta', 'Hipertensión arterial', 1],
@@ -163,7 +163,7 @@ export const calculators = [
     incompleteMsg: 'Marca los ítems presentes. Si no hay ninguno, el resultado también es informativo.',
     fields: [
       ...camposHachinski,
-      { type: 'note', text: 'Es una herramienta clínica ORIENTATIVA de 1975, no un criterio diagnóstico: no sustituye a la neuroimagen ni a los criterios actuales. Su valor practico es recordar que datos apoyan el origen vascular. Los valores intermedios no discriminan y son compatibles con forma MIXTA, que en el paciente mayor es probablemente lo más frecuente.' }
+      { type: 'note', text: 'Es una herramienta clínica ORIENTATIVA de 1975, no un criterio diagnóstico: no sustituye a la neuroimagen ni a los criterios actuales. Su valor práctico es recordar que datos apoyan el origen vascular. Los valores intermedios no discriminan y son compatibles con forma MIXTA, que en el paciente mayor es probablemente lo más frecuente.' }
     ],
     compute(v) {
       let p = 0;

@@ -36,7 +36,7 @@ export const calculators = [
       const margen = alto ? '6 mm o más' : (v.mayor2cm ? '6 mm (por superar los 2 cm)' : '4 mm o más');
       const conducta = alto
         ? [
-            'Margen de 6 mm o más (condicional a favor, opinion de expertos). Las guías europeas piden de 6 a 10 mm',
+            'Margen de 6 mm o más (condicional a favor, opinión de expertos). Las guías europeas piden de 6 a 10 mm',
             'Valorar cirugía de MOHS frente a la exeresis simple (condicional a favor)',
             'Estadificación instrumental BASAL para buscar metástasis extracutáneas (condicional a favor, calidad muy baja)',
             'Imagen también en el SEGUIMIENTO (condicional a favor, calidad muy baja)',
@@ -50,7 +50,7 @@ export const calculators = [
           ];
       const contra = [
         'Ganglio centinela: NO de rutina, tampoco en el de alto riesgo (condicional EN CONTRA, calidad muy baja)',
-        'Linfadenectomía profiláctica: NO (condicional en contra, opinion de expertos)',
+        'Linfadenectomía profiláctica: NO (condicional en contra, opinión de expertos)',
         'Quimiorradioterapia concomitante tras la cirugía: NO como primera opción (condicional en contra)'
       ];
       return { alto, rasgos, margen, conducta, contra, espesor: e, inmunodeprimido: !!v.inmunodeprimido, mayor2cm: !!v.mayor2cm };
@@ -64,7 +64,7 @@ export const calculators = [
       s += `<br><strong>Margen quirúrgico: ${r.margen}.</strong>`;
       s += '<br><br><strong>Lo que corresponde</strong><br>' + r.conducta.map(x => '&bull; ' + x).join('<br>');
       s += '<br><br><strong style="color:#8c3a34;">Lo que NO se hace</strong><br>' + r.contra.map(x => '&bull; ' + x).join('<br>');
-      if (r.inmunodeprimido) s += '<br><br><span style="color:#3d5a73;">Paciente inmunodeprimido: el seguimiento clínico e instrumental puede considerarse opción primaria (condicional a favor, opinion de expertos), por el riesgo de recidiva cutánea y de nuevas neoplasias cutáneas y extracutáneas que genera la inmunosupresión sostenida. Y recuerda la magnitud del problema: el trasplantado de órgano sólido tiene de 65 a 250 veces más riesgo de epidermoide.</span>';
+      if (r.inmunodeprimido) s += '<br><br><span style="color:#3d5a73;">Paciente inmunodeprimido: el seguimiento clínico e instrumental puede considerarse opción primaria (condicional a favor, opinión de expertos), por el riesgo de recidiva cutánea y de nuevas neoplasias cutáneas y extracutáneas que genera la inmunosupresión sostenida. Y recuerda la magnitud del problema: el trasplantado de órgano sólido tiene de 65 a 250 veces más riesgo de epidermoide.</span>';
       if (r.espesor === null) s += '<br><span style="opacity:.75;font-size:12.5px;">No has indicado el espesor. Es el rasgo que las guías europeas consideran suficiente por si solo a partir de 6 mm: conviene buscarlo en el informe.</span>';
       return s;
     },
@@ -84,7 +84,7 @@ export const calculators = [
       { name: 'altoRiesgo', id: 'cc-mq-ar', type: 'checkbox', label: 'Alto riesgo (epidermoide: alguno de los seis rasgos)' },
       { name: 'recurrente', id: 'cc-mq-rec', type: 'checkbox', label: 'Tumor recurrente' },
       { name: 'mayor2cm', id: 'cc-mq-2cm', type: 'checkbox', label: 'Mide más de 2 cm' },
-      { name: 'margenPositivo', id: 'cc-mq-mp', type: 'checkbox', label: 'Ya se opero y los márgenes salieron POSITIVOS' },
+      { name: 'margenPositivo', id: 'cc-mq-mp', type: 'checkbox', label: 'Ya se operó y los márgenes salieron POSITIVOS' },
       { name: 'noOperable', id: 'cc-mq-no', type: 'checkbox', label: 'No abordable con cirugía ni radioterapia con intención curativa razonable' },
       { type: 'note', text: 'Ampliar márgenes no es gratis: más complicaciones, más cicatriz, más dolor y más sangrado.' }
     ],
@@ -93,9 +93,9 @@ export const calculators = [
       const bcc = v.tumor === 'bcc';
       let margen, fuerza;
       if (bcc) { margen = '3 mm o más'; fuerza = 'FUERTE a favor, calidad moderada'; }
-      else if (v.altoRiesgo) { margen = '6 mm o más'; fuerza = 'condicional a favor, opinion de expertos (guías europeas: 6 a 10 mm)'; }
-      else if (v.mayor2cm) { margen = '6 mm'; fuerza = 'condicional a favor, opinion de expertos'; }
-      else { margen = '4 mm o más'; fuerza = 'condicional a favor, opinion de expertos'; }
+      else if (v.altoRiesgo) { margen = '6 mm o más'; fuerza = 'condicional a favor, opinión de expertos (guías europeas: 6 a 10 mm)'; }
+      else if (v.mayor2cm) { margen = '6 mm'; fuerza = 'condicional a favor, opinión de expertos'; }
+      else { margen = '4 mm o más'; fuerza = 'condicional a favor, opinión de expertos'; }
       const notas = [];
       if (v.altoRiesgo || v.recurrente) notas.push(bcc
         ? 'Recurrente o de alto riesgo: puede considerarse la cirugía de MOHS frente a la exeresis estándar (condicional a favor, calidad muy baja)'
@@ -177,7 +177,7 @@ export const calculators = [
       const avisos = [];
       if (!v.biopsiado) avisos.push('BIOPSIAR antes de tratar: el diagnóstico visual aislado tuvo un valor predictivo positivo de solo el 80%, y el error que más importa es confundirlo con una angiomatosis bacilar, que se cura con antibiótico.');
       avisos.push('Mirar la CAVIDAD ORAL: es con frecuencia la primera localización del Kaposi asociado al sida y la que el paciente no se ve.');
-      if (!v.sintomasViscerales) avisos.push('NO pedir TC, broncoscopia ni endoscopia sin síntomas que las sugieran: solo el 15% de 469 pacientes tenia lesiones viscerales al diagnóstico, y es raro que las haya sin lesiones visibles en piel o mucosas.');
+      if (!v.sintomasViscerales) avisos.push('NO pedir TC, broncoscopia ni endoscopia sin síntomas que las sugieran: solo el 15% de 469 pacientes tenía lesiones viscerales al diagnóstico, y es raro que las haya sin lesiones visibles en piel o mucosas.');
       else avisos.push('Hay síntomas respiratorios o digestivos: ahí si procede estudiar el territorio correspondiente, porque es la situación que justifica la endoscopia o la imagen.');
       if (c === 'vih' && v.artReciente) avisos.push('ATENCIÓN a las 12 primeras semanas de antirretroviral: es la ventana del síndrome inflamatorio de reconstitución inmunitaria, en el que el Kaposi empeora o se desenmascara a la vez que la inmunidad se recupera. Su frecuencia va de menos del 10% a casi el 40% según la definición. Empeorar ahí NO significa que el tratamiento haya fracasado.');
       if (v.avanzado) avisos.push('En enfermedad avanzada, la quimioterapia más habitual es la doxorubicina liposomal pegilada o el paclitaxel, aunque rara vez es curativa.');
@@ -219,12 +219,12 @@ export const calculators = [
     compute(v) {
       if (!v.tipo) return null;
       const acciones = [];
-      if (v.tipo === 'tos') acciones.push('Visitas dermatológicas PROGRAMADAS, no a demanda (condicional a favor, opinion de expertos; la guía se refiere sobre todo al receptor de trasplante de órgano sólido)');
-      else acciones.push('Visitas dermatológicas programadas en el inmunodeprimido (condicional a favor, opinion de expertos)');
+      if (v.tipo === 'tos') acciones.push('Visitas dermatológicas PROGRAMADAS, no a demanda (condicional a favor, opinión de expertos; la guía se refiere sobre todo al receptor de trasplante de órgano sólido)');
+      else acciones.push('Visitas dermatológicas programadas en el inmunodeprimido (condicional a favor, opinión de expertos)');
       acciones.push('Explorar TODA la piel, incluida la cavidad oral');
       acciones.push('Fotoprotección de por vida y evitar cabinas de bronceado');
-      if (v.queratosis || v.cancerPrevio) acciones.push('Valorar QUIMIOPREVENCIÓN (condicional a favor, calidad baja): el beneficio se concentro en los retinoides y en el celecoxib; la nicotinamida y los antioxidantes no mostraron efecto significativo en ese análisis');
-      if (v.cancerPrevio) acciones.push('Seguimiento clínico e instrumental si ya hubo un epidermoide (condicional a favor, opinion de expertos), por el riesgo de recidiva y de nuevas neoplasias cutáneas y extracutáneas');
+      if (v.queratosis || v.cancerPrevio) acciones.push('Valorar QUIMIOPREVENCIÓN (condicional a favor, calidad baja): el beneficio se concentró en los retinoides y en el celecoxib; la nicotinamida y los antioxidantes no mostraron efecto significativo en ese análisis');
+      if (v.cancerPrevio) acciones.push('Seguimiento clínico e instrumental si ya hubo un epidermoide (condicional a favor, opinión de expertos), por el riesgo de recidiva y de nuevas neoplasias cutáneas y extracutáneas');
       if (v.braf) acciones.push('Vigilar la aparición de epidermoides ERUPTIVOS: los inhibidores de BRAF los provocan, por potenciar mutaciones preexistentes en áreas fotoexpuestas o por reducir las defensas frente al virus del papiloma humano');
       const urgente = [];
       if (v.lesionNueva) urgente.push('Lesión nueva o cambiante en un inmunodeprimido: umbral BAJO para biopsiar. No esperar a la siguiente revisión.');

@@ -34,13 +34,13 @@ export const calculators = [
         { v: 'cribado', t: 'No: nódulo detectado en un programa de cribado' }
       ] },
       { name: 'densidad', id: 'ncp-fl-den', type: 'select', label: 'Densidad del nódulo', row: 'r1', options: [
-        { v: 'solido', t: 'Solido' },
+        { v: 'solido', t: 'Sólido' },
         { v: 'parcial', t: 'Parcialmente sólido (subsolido con núcleo)' },
         { v: 'vidrio', t: 'Vidrio deslustrado puro' }
       ] },
       { name: 'numero', id: 'ncp-fl-num', type: 'select', label: 'Número de nódulos', row: 'r1', options: [
-        { v: 'unico', t: 'Unico' },
-        { v: 'multiple', t: 'Multiples' }
+        { v: 'unico', t: 'Único' },
+        { v: 'multiple', t: 'Múltiples' }
       ] },
       { name: 'tam', id: 'ncp-fl-tam', type: 'number', step: '0.1', label: 'Diámetro MEDIO del nódulo (mm)', placeholder: 'ej. 7', row: 'r2' },
       { name: 'solido', id: 'ncp-fl-sol', type: 'number', step: '0.1', required: false, label: 'Componente SÓLIDO (mm, solo si es parcialmente sólido)', placeholder: 'ej. 4', row: 'r2' },
@@ -146,7 +146,7 @@ export const calculators = [
         { v: 'act', t: 'Fumador actual' }
       ] },
       { name: 'densidad', id: 'ncp-rn-den', type: 'select', label: 'Densidad', row: 'r2', options: [
-        { v: 'solido', t: 'Solido' },
+        { v: 'solido', t: 'Sólido' },
         { v: 'parcial', t: 'Parcialmente sólido' },
         { v: 'vidrio', t: 'Vidrio deslustrado puro' }
       ] },
@@ -224,8 +224,8 @@ export const calculators = [
         { v: 'nunca', t: 'Nunca ha fumado' }
       ] },
       { name: 'anos', id: 'ncp-cr-ano', type: 'number', step: '1', required: false, label: 'Años desde el abandono (si es exfumador)', placeholder: 'ej. 8', row: 'r2' },
-      { name: 'limita', id: 'ncp-cr-lim', type: 'checkbox', label: 'Enfermedad que limita la esperanza de vida o que impediria una cirugía curativa' },
-      { type: 'note', text: 'Un paquete-año equivale a fumar 20 cigarrillos diarios durante un año. La recomendación del USPSTF de 2021 amplio la población: bajo la edad de inicio de 55 a 50 años y la carga de 30 a 20 paquetes-año, con lo que casi duplico el número de personas elegibles. Los hallazgos del cribado se informan con LUNG-RADS, no con las guías de Fleischner.' }
+      { name: 'limita', id: 'ncp-cr-lim', type: 'checkbox', label: 'Enfermedad que limita la esperanza de vida o que impediría una cirugía curativa' },
+      { type: 'note', text: 'Un paquete-año equivale a fumar 20 cigarrillos diarios durante un año. La recomendación del USPSTF de 2021 amplio la población: bajo la edad de inicio de 55 a 50 años y la carga de 30 a 20 paquetes-año, con lo que casi duplicó el número de personas elegibles. Los hallazgos del cribado se informan con LUNG-RADS, no con las guías de Fleischner.' }
     ],
     compute(v) {
       if (v.edad == null || v.paq == null) return null;
@@ -250,10 +250,10 @@ export const calculators = [
       }
       let s = `<strong style="color:#3f6b52;">CUMPLE los criterios de cribado</strong>: ${r.edad} años, ${r.paq} paquetes-año y ${r.estado === 'act' ? 'fumador actual' : `abandono hace ${r.anos} años`}. Se le ofrece <strong>tomografía de baja dosis ANUAL</strong> dentro de un programa con seguimiento estructurado. `;
       if (r.limita) {
-        s += '<br><strong style="color:#8c3a34;">Pero hay una condición que limita la esperanza de vida o que impediria una cirugía curativa.</strong> En ese caso NO se criba: detectar un cáncer que no se va a poder tratar solo añade pruebas, ansiedad y daño, sin beneficio posible. Es el criterio de exclusión que más se olvida.';
+        s += '<br><strong style="color:#8c3a34;">Pero hay una condición que limita la esperanza de vida o que impediría una cirugía curativa.</strong> En ese caso NO se criba: detectar un cáncer que no se va a poder tratar solo añade pruebas, ansiedad y daño, sin beneficio posible. Es el criterio de exclusión que más se olvida.';
         return s;
       }
-      s += 'La decisión es COMPARTIDA y se documenta: hay que explicar que la mayoría de los hallazgos seran nódulos benignos que obligaran a repetir pruebas, que existe sobrediagnóstico y que la radiación acumulada es baja pero no nula. ';
+      s += 'La decisión es COMPARTIDA y se documenta: hay que explicar que la mayoría de los hallazgos serán nódulos benignos que obligarán a repetir pruebas, que existe sobrediagnóstico y que la radiación acumulada es baja pero no nula. ';
       s += 'Y en cada visita del programa se ofrece <strong>deshabituación tabaquica</strong>, cuyo beneficio se suma al del cribado y no lo sustituye. El cribado se interrumpe al cumplir 15 años sin fumar o cuando aparece una condición que impida un tratamiento curativo.';
       return s;
     },
@@ -269,7 +269,7 @@ export const calculators = [
       { name: 'dlco', id: 'ncp-fp-dlco', type: 'number', step: '1', label: 'DLCO preoperatoria (% del predicho)', placeholder: 'ej. 58', row: 'r1' },
       { name: 'seg', id: 'ncp-fp-seg', type: 'number', step: '1', label: 'Segmentos FUNCIONANTES que se van a resecar', placeholder: 'ej. 5', row: 'r2' },
       { name: 'vo2', id: 'ncp-fp-vo2', type: 'number', step: '0.1', required: false, label: 'Consumo máximo de oxígeno (mL/kg/min, si se ha hecho)', placeholder: 'ej. 16', row: 'r2' },
-      { type: 'note', text: 'Segmentos broncopulmonares: 19 en total. Derecho 10 (superior 3, medio 2, inferior 5); izquierdo 9 (superior 3 más lingula 2, inferior 4). Resta los segmentos ya destruidos o atelectásicos, que no aportan función y por tanto no se pierden al resecar. La DLCO debe medirse SIEMPRE aunque el FEV1 sea normal, porque predice complicaciones de forma independiente y su omisión es uno de los fallos clásicos de esta valoración.' }
+      { type: 'note', text: 'Segmentos broncopulmonares: 19 en total. Derecho 10 (superior 3, medio 2, inferior 5); izquierdo 9 (superior 3 más língula 2, inferior 4). Resta los segmentos ya destruidos o atelectásicos, que no aportan función y por tanto no se pierden al resecar. La DLCO debe medirse SIEMPRE aunque el FEV1 sea normal, porque predice complicaciones de forma independiente y su omisión es uno de los fallos clásicos de esta valoración.' }
     ],
     compute(v) {
       if (v.fev1 == null || v.dlco == null || v.seg == null) return null;

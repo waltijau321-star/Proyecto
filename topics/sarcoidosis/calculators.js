@@ -34,7 +34,7 @@ export const calculators = [
         { v: 'fibrosis', t: 'Fibrosis establecida (retracción, bullas, distorsión)' }
       ] },
       { name: 'sintomas', id: 'sa-sc-si', type: 'checkbox', label: 'El paciente tiene síntomas respiratorios o generales relevantes' },
-      { type: 'note', text: 'Es una escala RADIOLÓGICA y PRONOSTICA, no de gravedad ni de actividad. Los estadios no son fases obligatorias: la enfermedad puede empezar en cualquiera de ellos y no tiene que recorrerlos en orden. Y sobre todo, el estadio no indica por si solo si hay que tratar, decisión que depende de los síntomas, de la función pulmonar y de la afectación de órganos de riesgo.' }
+      { type: 'note', text: 'Es una escala RADIOLÓGICA y PRONÓSTICA, no de gravedad ni de actividad. Los estadios no son fases obligatorias: la enfermedad puede empezar en cualquiera de ellos y no tiene que recorrerlos en orden. Y sobre todo, el estadio no indica por si solo si hay que tratar, decisión que depende de los síntomas, de la función pulmonar y de la afectación de órganos de riesgo.' }
     ],
     compute(v) {
       const ade = v.adenopatias !== 'no';
@@ -107,7 +107,7 @@ export const calculators = [
         case 'sintomas':
           return '<strong style="color:#8a6a1f;">Valorar tratamiento por SÍNTOMAS que limitan la vida del paciente</strong>, con la función pulmonar estable. Antes de empezar, dos comprobaciones: que los síntomas se explican realmente por la sarcoidosis y no por otra cosa, y que se ha valorado la FATIGA por separado, porque es de los síntomas más limitantes, responde mal a los corticoides y mejora más con ejercicio y rehabilitación que con escalar la inmunosupresión.' + cola;
         case 'sin-basal':
-          return '<strong style="color:#3d5a73;">Falta el dato que más ayuda: no hay función pulmonar basal con la que comparar.</strong> Sin órgano de riesgo ni síntomas limitantes, lo que corresponde es obtener AHORA una función pulmonar completa con DLCO y repetirla en unos meses. Esa comparación es la que permitira decidir, y es la razón por la que la función pulmonar forma parte del cribado inicial de todos los pacientes.';
+          return '<strong style="color:#3d5a73;">Falta el dato que más ayuda: no hay función pulmonar basal con la que comparar.</strong> Sin órgano de riesgo ni síntomas limitantes, lo que corresponde es obtener AHORA una función pulmonar completa con DLCO y repetirla en unos meses. Esa comparación es la que permitirá decidir, y es la razón por la que la función pulmonar forma parte del cribado inicial de todos los pacientes.';
         default:
           return '<strong style="color:#3f6b52;">OBSERVAR.</strong> Paciente asintomático o con molestias que no limitan su vida, con función pulmonar conservada y estable y sin afectación de órgano de riesgo. La remisión espontánea es frecuente y los corticoides tienen una toxicidad que no compensa cuando no hay nada que ganar. Control clínico y funcional periódico durante al menos 3 años, que es cuando ocurre la mayoría de las recaídas, y repetir el cribado de órganos si aparece cualquier síntoma nuevo.';
       }
@@ -159,7 +159,7 @@ export const calculators = [
       if (r.patron === 'compatible') {
         s += 'Con la parathormona SUPRIMIDA, el patrón es el típico de la sarcoidosis: producción no regulada de 1,25-dihidroxivitamina D en los macrófagos del granuloma. Conviene confirmarlo midiendo la vitamina D activa, que estará elevada con una 25-hidroxivitamina D baja o normal.';
       } else if (r.patron === 'hiperpara') {
-        s += '<strong style="color:#8c3a34;">Pero la parathormona está ELEVADA</strong>, lo que NO encaja con el mecanismo de la sarcoidosis: apunta a un hiperparatiroidismo primario coincidente, que es una causa frecuente de hipercalcemia y que se trata de otra manera. Los corticoides no lo resolveran.';
+        s += '<strong style="color:#8c3a34;">Pero la parathormona está ELEVADA</strong>, lo que NO encaja con el mecanismo de la sarcoidosis: apunta a un hiperparatiroidismo primario coincidente, que es una causa frecuente de hipercalcemia y que se trata de otra manera. Los corticoides no lo resolverán.';
       } else if (r.patron === 'dudoso') {
         s += 'Con la parathormona en rango normal en presencia de hipercalcemia, el patrón no es concluyente: una parathormona "normal" con calcio alto es inapropiadamente alta y hay que valorar hiperparatiroidismo normocalcémico o de baja expresión. Medir vitamina D activa y repetir.';
       } else {

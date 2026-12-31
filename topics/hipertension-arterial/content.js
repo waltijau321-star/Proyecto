@@ -332,7 +332,7 @@ export const content = {
       criterios_tips: 'No aplica.',
       seguimiento_hospitalario: 'Paso a fármacos orales al estabilizar la PA, estudio de daño de órgano y de causa secundaria (frecuente en este contexto: hiperaldosteronismo, estenosis renal, feocromocitoma) y educación sobre la adherencia.',
       seguimiento_ambulatorio: 'Revisión precoz (1 a 2 semanas) con AMPA, ajuste del tratamiento hacia el objetivo, y vigilancia de la recuperación del daño de órgano (función renal, retinopatía, función ventricular).',
-      pronostico: 'Históricamente grave (la HTA maligna no tratada tenia una supervivencia a 1 año muy baja); con tratamiento moderno la mayoría se recupera, aunque una parte queda con enfermedad renal crónica o secuelas neurológicas. El pronóstico a largo plazo depende del control sostenido posterior.',
+      pronostico: 'Históricamente grave (la HTA maligna no tratada tenía una supervivencia a 1 año muy baja); con tratamiento moderno la mayoría se recupera, aunque una parte queda con enfermedad renal crónica o secuelas neurológicas. El pronóstico a largo plazo depende del control sostenido posterior.',
       algoritmo: ['PA gravemente elevada (mayor de 180/120) con datos de daño agudo de órgano: emergencia hipertensiva', 'Ingreso en cuidados intensivos con línea arterial; identificar el órgano afectado', 'Reducir la PA media un 20 a 25% en la primera hora con fármacos intravenosos titulables (nicardipino, labetalol)', 'Aplicar los objetivos específicos: disección (sistólica menor de 120), ictus (permisivo), hemorragia intracerebral (130-140), eclampsia (menor de 160/110 con magnesio)', 'Pasar a tratamiento oral al estabilizar y estudiar la causa secundaria y el daño de órgano']
     },
     {

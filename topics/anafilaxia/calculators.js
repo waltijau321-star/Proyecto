@@ -136,7 +136,7 @@ export const calculators = [
         { value: 'si', label: 'Resolución completa' }
       ] },
       { name: 'grave', id: 'ana-o2', type: 'checkbox', label: 'La reacción inicial fue grave' },
-      { name: 'variasDosis', id: 'ana-o3', type: 'checkbox', label: 'Necesito más de una dosis de adrenalina' },
+      { name: 'variasDosis', id: 'ana-o3', type: 'checkbox', label: 'Necesitó más de una dosis de adrenalina' },
       { name: 'pulso', id: 'ana-o4', type: 'checkbox', label: 'Presión de pulso amplia' },
       { name: 'desconocido', id: 'ana-o5', type: 'checkbox', label: 'Desencadenante desconocido' },
       { name: 'farmacoNino', id: 'ana-o6', type: 'checkbox', label: 'Niño con un fármaco como desencadenante' },

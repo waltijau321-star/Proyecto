@@ -121,7 +121,7 @@ export const calculators = [
       { name: 'respuesta', id: 'nct-ata-resp', type: 'select', required: false, label: 'Opcional: respuesta al tratamiento en el seguimiento', options: [
         { value: '', label: 'Todavía no evaluable (recién operado)' },
         { value: 'excelente', label: 'Excelente: tiroglobulina indetectable e imagen negativa' },
-        { value: 'indeterminada', label: 'Indeterminada: hallazgos inespecíficos o tiroglobulina limite' },
+        { value: 'indeterminada', label: 'Indeterminada: hallazgos inespecíficos o tiroglobulina límite' },
         { value: 'bioquimica', label: 'Bioquímica incompleta: tiroglobulina elevada sin lesión visible' },
         { value: 'estructural', label: 'Estructural incompleta: enfermedad visible en imagen' } ] },
       { type: 'note', text: 'Esta clasificación predice la RECURRENCIA y se aplica al carcinoma DIFERENCIADO (papilar, folicular y oncocítico). No sirve para el medular, que se sigue con calcitonina y antígeno carcinoembrionario, ni para el anaplásico, que es estadio IV por definición. La estadificación TNM es otra cosa: predice la MORTALIDAD y usa la edad de 55 años como punto de corte. La respuesta al tratamiento reclasifica al paciente con el tiempo y ha desplazado en gran medida al riesgo inicial para decidir el objetivo de TSH y la intensidad del seguimiento.' }

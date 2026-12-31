@@ -224,7 +224,7 @@ export const calculators = [
       { name: 'edad', id: 'ei-gap-edad', type: 'number', step: '1', label: 'Edad (años)', placeholder: 'ej. 68', row: 'r1' },
       { name: 'fvc', id: 'ei-gap-fvc', type: 'number', step: '1', label: 'FVC (% del predicho)', placeholder: 'ej. 62', row: 'r1' },
       { name: 'dlco', id: 'ei-gap-dlco', type: 'number', step: '1', required: false, label: 'DLCO (% del predicho; dejar vacío si no se pudo realizar)', placeholder: 'ej. 44' },
-      { type: 'note', text: 'Puntuación: sexo (mujer 0, hombre 1). Edad (60 o menos 0, de 61 a 65 un punto, más de 65 dos puntos). FVC (más del 75% 0, del 50 al 75% un punto, menos del 50% dos puntos). DLCO (más del 55% 0, del 36 al 55% un punto, 35% o menos dos puntos, no realizable tres puntos). Total de 0 a 8, en tres estadios. Se desarrollo para la fibrosis pulmonar idiopática y después se ha aplicado a otras EPID fibrosantes.' }
+      { type: 'note', text: 'Puntuación: sexo (mujer 0, hombre 1). Edad (60 o menos 0, de 61 a 65 un punto, más de 65 dos puntos). FVC (más del 75% 0, del 50 al 75% un punto, menos del 50% dos puntos). DLCO (más del 55% 0, del 36 al 55% un punto, 35% o menos dos puntos, no realizable tres puntos). Total de 0 a 8, en tres estadios. Se desarrolló para la fibrosis pulmonar idiopática y después se ha aplicado a otras EPID fibrosantes.' }
     ],
     compute(v) {
       if (!v.sexo || v.edad == null || v.fvc == null) return null;

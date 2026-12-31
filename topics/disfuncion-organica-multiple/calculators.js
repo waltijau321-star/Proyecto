@@ -159,7 +159,7 @@ export const calculators = [
       ] },
       { name: 'plq', id: 'do-sf-pl', type: 'number', step: '1', label: 'Plaquetas (x1000/microL)', placeholder: 'ej. 90', row: 'r6' },
       { name: 'trs', id: 'do-sf-t', type: 'checkbox', label: 'Recibe depuración extrarrenal, o cumple criterios para iniciarla' },
-      { type: 'note', text: 'Se usan los PEORES valores de las últimas 24 horas. En el paciente sedado hay que introducir el último Glasgow ANTERIOR a la sedación, y si no se conoce se puntúa 0. Los datos que faltan el primer día se puntúan 0; a partir del segundo, se arrastra el último valor conocido. La conversión de vasoactivos a la escala clásica es una APROXIMACIÓN, porque aquella se construyo alrededor de la dopamina.' }
+      { type: 'note', text: 'Se usan los PEORES valores de las últimas 24 horas. En el paciente sedado hay que introducir el último Glasgow ANTERIOR a la sedación, y si no se conoce se puntúa 0. Los datos que faltan el primer día se puntúan 0; a partir del segundo, se arrastra el último valor conocido. La conversión de vasoactivos a la escala clásica es una APROXIMACIÓN, porque aquella se construyó alrededor de la dopamina.' }
     ],
     compute(v) {
       if (v.gcs == null || v.pafi == null || v.pam == null || v.bili == null || v.creat == null || v.plq == null) return null;
@@ -208,7 +208,7 @@ export const calculators = [
       else s += '<br><span style="opacity:.75;">Con estos datos ambas versiones coinciden dominio a dominio, que es lo habitual en los casos sin soporte avanzado ni vasoactivos.</span>';
       if (r.organos >= 2) s += `<br><strong style="color:#8c3a34;">Hay ${r.organos} sistemas con disfunción relevante (2 puntos o más):</strong> el cuadro encaja con un síndrome de disfunción orgánica múltiple.`;
       s += '<br><span style="opacity:.75;">Con infección sospechada o documentada, un incremento AGUDO de 2 o más puntos sobre el basal define SEPSIS. Si no se conoce disfunción previa, el basal se asume 0.</span>';
-      if (r.delirium) s += '<br><span style="color:#6b4a8c;">El punto del dominio cerebral viene de los fármacos para el delirium, con un Glasgow de 15.</span> Es una de las novedades de SOFA-2: reconoce el delirium como disfunción orgánica, y en la versión clásica ese paciente puntuaria 0.';
+      if (r.delirium) s += '<br><span style="color:#6b4a8c;">El punto del dominio cerebral viene de los fármacos para el delirium, con un Glasgow de 15.</span> Es una de las novedades de SOFA-2: reconoce el delirium como disfunción orgánica, y en la versión clásica ese paciente puntuaría 0.';
       if (r.techoResp) s += '<br><strong style="color:#8a6a1f;">Atención al dominio respiratorio:</strong> el cociente es bajo pero no hay soporte ventilatorio avanzado, y SOFA-2 limita a 2 puntos en ese caso. Si el paciente debería estar recibiendo ese soporte y no lo recibe, la escala está INFRAESTIMANDO su gravedad.';
       if (r.trs) s += '<br><span style="opacity:.75;">La depuración extrarrenal, recibida o indicada, puntúa el máximo del dominio renal en SOFA-2 aunque la creatinina no lo haga.</span>';
       if (r.mecanico) s += '<br><span style="opacity:.75;">El soporte mecánico circulatorio puntúa el máximo del dominio cardiovascular en SOFA-2, un supuesto que la versión de 1996 no contemplaba.</span>';
@@ -356,7 +356,7 @@ export const calculators = [
       if (r.top.length) s += `<br><span style="opacity:.8;">Lo que más pesa: ${r.top.join(', ')}.</span>`;
       if (r.fra) s += '<br><span style="opacity:.75;">Los puntos de la creatinina se han duplicado por tratarse de un fracaso renal agudo, tal como indica la escala original.</span>';
       s += '<br><strong style="color:#8c3a34;">Cómo se interpreta y cómo NO.</strong> La puntuación estima la mortalidad esperada de una POBLACIÓN con esa gravedad y sirve para ajustar por gravedad, comparar unidades y diseñar estudios. No está validada para predecir el desenlace de este paciente, ni para decidir su techo terapéutico, ni para comunicar un pronóstico a la familia.';
-      s += '<br><span style="opacity:.75;">Es una escala de INGRESO: se calcula una sola vez con los peores valores de las primeras 24 horas y no se repite. Para el seguimiento diario, la escala que corresponde es SOFA, cuya TENDENCIA si aporta información pronostica.</span>';
+      s += '<br><span style="opacity:.75;">Es una escala de INGRESO: se calcula una sola vez con los peores valores de las primeras 24 horas y no se repite. Para el seguimiento diario, la escala que corresponde es SOFA, cuya TENDENCIA si aporta información pronóstica.</span>';
       if (r.edad >= 65) s += `<br><span style="opacity:.75;">La edad aporta ${r.pEdad} puntos, que es una parte relevante del total. Conviene tenerlo presente al comparar pacientes de edades muy distintas.</span>`;
       return s;
     },

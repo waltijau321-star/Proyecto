@@ -257,7 +257,7 @@ export const calculators = [
       if (r.unas) {
         s += '<br><strong style="color:#3d5a73;">Hay afectación ungueal,</strong> que es el mejor predictor clínico de artritis psoriásica. Con uña afectada conviene bajar el umbral para derivar aunque el cuestionario no llegue a tres.';
       }
-      s += '<br><span style="opacity:.75;">Si se confirma, la elección del fármaco para la piel debería servir también para la articulación. Ojo: la SOLAPSO advierte de forma expresa que NO formulo la artritis como pregunta clínica propia, de modo que orienta pero no sustituye a una guía reumatológica.</span>';
+      s += '<br><span style="opacity:.75;">Si se confirma, la elección del fármaco para la piel debería servir también para la articulación. Ojo: la SOLAPSO advierte de forma expresa que NO formuló la artritis como pregunta clínica propia, de modo que orienta pero no sustituye a una guía reumatológica.</span>';
       return s;
     },
     fragment: r => `cribado de artritis ${r.n}/5${r.derivar ? ', derivar' : ''}${r.unas ? ', con afectación ungueal' : ''}`

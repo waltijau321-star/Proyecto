@@ -15,7 +15,7 @@
 export const calculators = [
   {
     key: 'gradiente-aa', title: 'Gradiente alveolo-arterial de oxígeno', accent: '#8a3f5c',
-    subtitle: 'Calculo, valor esperado para la edad y mecanismo de la hipoxemia',
+    subtitle: 'Cálculo, valor esperado para la edad y mecanismo de la hipoxemia',
     incompleteMsg: 'Introduce edad, PaO2, PaCO2 y fracción inspirada de oxígeno.',
     fields: [
       { name: 'edad', id: 'ir-aa-edad', type: 'number', step: '1', label: 'Edad (años)', placeholder: 'ej. 62', row: 'r1' },

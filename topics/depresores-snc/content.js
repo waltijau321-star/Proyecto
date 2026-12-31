@@ -180,7 +180,7 @@ export const content = {
       tx_farmacologico: '<strong>Tiamina 100 mg por vía intravenosa o intramuscular al día, de 3 a 5 días</strong>, preferida la vía parenteral si hay desnutrición o malabsorción. La glucosa <strong>no se retrasa</strong> esperando la tiamina: pueden administrarse en cualquier orden o a la vez.',
       criterios_uci: 'Coma con pérdida de reflejos protectores, necesidad de intubación, hipotermia grave o traumatismo asociado.',
       criterios_tips: 'El coma etílico es un diagnóstico de evolución: si el paciente <strong>no mejora en las horas esperadas</strong>, el alcohol no era el único problema. Esa es la regla que evita el subdural que se descubre tarde.',
-      criterios_trasplante: 'El alta exige marcha segura, estado mental propio y un lugar adonde ir. Es también el momento de ofrecer tratamiento del consumo.',
+      criterios_trasplante: 'El alta exige marcha segura, estado mental propio y un lugar adónde ir. Es también el momento de ofrecer tratamiento del consumo.',
       algoritmo: ['Glucosa capilar', 'Explorar la cabeza', 'Posición lateral y vigilancia', 'Tiamina parenteral', 'Revalorar la mejoría esperada', 'Si no mejora, buscar otra causa']
     },
     {

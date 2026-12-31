@@ -61,7 +61,7 @@ export const quiz = [
     { q: '¿Qué hay que indicarle por teléfono?', options: ['Suspender el metimazol y acudir hoy para un hemograma', 'Tomar un antipirético y consultar si no cede en 48 horas', 'Continuar el metimazol y añadir un antibiótico oral', 'Reducir el metimazol a la mitad y controlar la fiebre'], correct: 0 },
     { q: 'El hemograma muestra 200 neutrófilos por microlitro. ¿Qué se hace?', options: ['Ingresar, iniciar antibióticos y suspender de forma definitiva', 'Ingresar y reintroducir el fármaco al recuperar el recuento', 'Tratar de forma ambulatoria con factor estimulante de colonias', 'Cambiar a propiltiouracilo a la mitad de la dosis previa'], correct: 0 },
     { q: '¿Cómo se controla después su hipertiroidismo?', options: ['Con propiltiouracilo a dosis bajas y vigilancia estrecha', 'Con betabloqueante en monoterapia de forma indefinida', 'Con carbimazol, que carece de reactividad cruzada', 'Con yodo radiactivo o cirugía como tratamiento definitivo'], correct: 3 }
-  ], explanation: 'La fiebre con odinofagia en un paciente con tionamida es agranulocitosis mientras no se demuestre lo contrario, y el retraso diagnóstico es lo que la hace mortal. Existe reactividad cruzada entre tionamidas (el carbimazol es un profarmaco del metimazol), de modo que tras el episodio quedan contraindicadas de por vida.', dificultad: 'intermedio' },
+  ], explanation: 'La fiebre con odinofagia en un paciente con tionamida es agranulocitosis mientras no se demuestre lo contrario, y el retraso diagnóstico es lo que la hace mortal. Existe reactividad cruzada entre tionamidas (el carbimazol es un profármaco del metimazol), de modo que tras el episodio quedan contraindicadas de por vida.', dificultad: 'intermedio' },
 
   { type: 'cascade', vignette: 'Varón de 68 años que acude por fibrilación auricular de nueva aparición detectada en una revisión. Refiere pérdida de 7 kg en seis meses y cansancio, sin nerviosismo ni temblor. TSH menor de 0.01 mUI/L con T3 alta y T4 libre en el límite alto. La ecografía muestra múltiples nódulos.', steps: [
     { q: '¿Cuál es la causa más probable del cuadro?', options: ['Una enfermedad de Graves de inicio tardío', 'Un bocio multinodular tóxico', 'Una tiroiditis silente en fase tirotóxica', 'Una tirotoxicosis facticia por automedicación'], correct: 1 },
@@ -79,7 +79,7 @@ export const quiz = [
 export const flashcards = [
   { front: 'Tirotoxicosis frente a hipertiroidismo', back: 'Tirotoxicosis es el síndrome por exceso hormonal; hipertiroidismo es la causa en la que la glándula FABRICA de más.' },
   { front: 'Causa más frecuente de hipertiroidismo', back: 'La enfermedad de Graves: 60 al 80% de las tirotoxicosis.' },
-  { front: 'Mecanismo de la enfermedad de Graves', back: 'Anticuerpos que ACTIVAN el receptor de TSH, sin la retroalimentación que frenaria a la TSH.' },
+  { front: 'Mecanismo de la enfermedad de Graves', back: 'Anticuerpos que ACTIVAN el receptor de TSH, sin la retroalimentación que frenaría a la TSH.' },
   { front: 'Prueba que ordena el diagnóstico diferencial', back: 'La captación de yodo radiactivo con gammagrafía.' },
   { front: 'Causas con captación ALTA', back: 'Graves (difusa), bocio multinodular tóxico (parcheada) y adenoma tóxico (foco único).' },
   { front: 'Causas con captación BAJA', back: 'Tiroiditis destructivas, sobrecarga de yodo, tirotoxicosis facticia y estruma ovárico.' },

@@ -288,7 +288,7 @@ export const content = {
     {
       nombre: 'FOD del viajero',
       color: '#3b6b7a',
-      definicion: 'Fiebre persistente tras un viaje, sobre todo a países de economía emergente, adonde se dirige la mayor parte del turismo internacional.',
+      definicion: 'Fiebre persistente tras un viaje, sobre todo a países de economía emergente, adónde se dirige la mayor parte del turismo internacional.',
       epidemiologia: 'De 82 825 viajeros occidentales atendidos entre 1996 y 2011, 4,4% tuvo una enfermedad aguda: malaria 76,9%, fiebre entérica 18,1% y leptospirosis 2,4%. Mediana de 16 días del viaje a la consulta; fiebre en 91%; muertes 0,4%. La malaria por falciparum se contrajo sobre todo en África occidental, la fiebre entérica en el subcontinente indio y la leptospirosis en el sudeste asiático.',
       clinica: 'Las que más cumplen la definición de FOD en el viajero son la malaria, la hepatitis A, la fiebre tifoidea y el VIH agudo; muchas causas exóticas (leptospirosis, esquistosomiasis, cisticercosis) se quedan cortas en duración. También hay causas no infecciosas, como la trombosis venosa profunda y la tromboembolia pulmonar.',
       tx_medico: 'Reconocer primero las infecciones que amenazan la vida o que se transmiten: fiebres hemorrágicas virales, leptospirosis, rickettsiosis (tifus), sarampión, fiebre entérica, tuberculosis, influenza, coronavirus graves y bacterias resistentes. Muchas se previenen con vacunas, pero solo 19,7% de los viajeros con una enfermedad prevenible por vacuna había consultado antes de viajar.',

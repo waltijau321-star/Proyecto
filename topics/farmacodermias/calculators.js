@@ -126,9 +126,9 @@ export const calculators = [
         { value: 'sjs', label: 'Stevens-Johnson o necrólisis epidérmica' },
         { value: 'dress', label: 'DRESS' }
       ] },
-      { name: 'dias', id: 'fd-d', type: 'number', step: '1', label: 'Días desde que se inicio ESTE fármaco', placeholder: 'ej. 21' },
+      { name: 'dias', id: 'fd-d', type: 'number', step: '1', label: 'Días desde que se inició ESTE fármaco', placeholder: 'ej. 21' },
       { name: 'previa', id: 'fd-p', type: 'checkbox', label: 'Ya había tomado este fármaco antes' },
-      { type: 'note', text: 'Con exposición previa la latencia se acorta, porque los linfocitos de memoria ya están. Por eso una reacción muy rápida en alguien que ya tomo el fármaco no descarta el mecanismo inmunitario.' }
+      { type: 'note', text: 'Con exposición previa la latencia se acorta, porque los linfocitos de memoria ya están. Por eso una reacción muy rápida en alguien que ya tomó el fármaco no descarta el mecanismo inmunitario.' }
     ],
     compute(v) {
       if (!v.tipo || v.dias === null) return null;
@@ -146,7 +146,7 @@ export const calculators = [
     },
     format(r) {
       if (r.invalido) return 'Los días desde el inicio tienen que ser un número razonable. Revisa el valor.';
-      let s = `<strong>Ventana esperada para esta reacción: ${r.ventana}. Este fármaco lleva ${r.dias} dia${r.dias === 1 ? '' : 's'}.</strong>`;
+      let s = `<strong>Ventana esperada para esta reacción: ${r.ventana}. Este fármaco lleva ${r.dias} día${r.dias === 1 ? '' : 's'}.</strong>`;
       if (r.dentro) {
         s += '<br><strong style="color:#8c3a34;">Encaja en la ventana:</strong> es un sospechoso serio. Si hay varios fármacos dentro de la ventana, el algoritmo ALDEN ayuda a ordenarlos por su notoriedad como causa conocida.';
       } else if (r.pronto) {

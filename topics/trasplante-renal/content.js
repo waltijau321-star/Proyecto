@@ -376,7 +376,7 @@ export const estigmasTitulo = 'Lo que te dicen en consulta';
 export const estigmas = [
   { s: '«Me dieron claritromicina y ahora me tiemblan las manos»', p: 'Tacrolimus alto', desc: 'Suspender el macrólido, medir nivel y creatinina hoy.' },
   { s: '«Me siento bien, solo salió la creatinina un poco alta»', p: 'Rechazo o virus BK', desc: 'Se estudia hoy, aunque no duela.' },
-  { s: '«Desde la semana pasada casi no orino»', p: 'Obstrucción, trombosis o rechazo', desc: 'Doppler hoy mismo.' },
+  { s: '«Desde la semana pasada casi no orinó»', p: 'Obstrucción, trombosis o rechazo', desc: 'Doppler hoy mismo.' },
   { s: '«Tengo diarrea y febrícula, y terminé una pastilla hace un mes»', p: 'Citomegalovirus al acabar la profilaxis', desc: 'PCR en plasma y biometría.' },
   { s: '«Tomo hierba de San Juan para el ánimo»', p: 'Tacrolimus bajo y riesgo de rechazo', desc: 'Suspenderla, medir el nivel y tratar la depresión.' },
   { s: '«Me salió una costra en la oreja que no sana»', p: 'Cáncer de piel', desc: 'Dermatología y biopsia.' }

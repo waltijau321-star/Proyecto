@@ -451,7 +451,7 @@ export const arbol = {
       { title: 'Con inflamación', sub: 'AA', color: '#8a6a2e', target: 'complicaciones' }
     ] },
     { title: 'Quiero decidir', sub: 'Cinco cuentas', color: '#3d5a73', target: 'clasificacion', leaves: [
-      { title: '¿Sangro hoy?', sub: 'Hierro', color: '#3d5a73', target: 'clasificacion' },
+      { title: '¿Sangró hoy?', sub: 'Hierro', color: '#3d5a73', target: 'clasificacion' },
       { title: 'Dosis y meta', sub: 'Cobre', color: '#3d5a73', target: 'clasificacion' }
     ] }
   ]

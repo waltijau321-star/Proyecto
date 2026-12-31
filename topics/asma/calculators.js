@@ -70,7 +70,7 @@ export const calculators = [
     subtitle: 'Cinco preguntas autoadministradas sobre las últimas 4 semanas',
     incompleteMsg: 'Responde las cinco preguntas.',
     fields: [
-      { name: 'p1', id: 'asma-act-1', type: 'select', label: '1. En las últimas 4 semanas, cuánto tiempo le impidio su asma hacer todo lo que queria en el trabajo, los estudios o la casa?', options: [
+      { name: 'p1', id: 'asma-act-1', type: 'select', label: '1. En las últimas 4 semanas, cuánto tiempo le impidió su asma hacer todo lo que quería en el trabajo, los estudios o la casa?', options: [
         { value: '', label: 'Selecciona' },
         { value: '1', label: 'Siempre (1)' },
         { value: '2', label: 'Casi siempre (2)' },
@@ -98,7 +98,7 @@ export const calculators = [
         { value: '3', label: 'De 2 a 3 veces por semana (3)' },
         { value: '4', label: 'Una vez por semana o menos (4)' },
         { value: '5', label: 'Nunca (5)' } ] },
-      { name: 'p5', id: 'asma-act-5', type: 'select', label: '5. Como calificaria el control de su asma en las últimas 4 semanas?', options: [
+      { name: 'p5', id: 'asma-act-5', type: 'select', label: '5. Como calificaría el control de su asma en las últimas 4 semanas?', options: [
         { value: '', label: 'Selecciona' },
         { value: '1', label: 'Nada controlada (1)' },
         { value: '2', label: 'Mal controlada (2)' },

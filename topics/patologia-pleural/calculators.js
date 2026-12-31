@@ -19,12 +19,12 @@ export const calculators = [
       { name: 'protSuero', id: 'pp-li-ps', type: 'number', step: '0.1', label: 'Proteínas en SUERO (g/dL)', placeholder: 'ej. 6.4', row: 'r1' },
       { name: 'ldhLiq', id: 'pp-li-ll', type: 'number', step: '1', label: 'Lactato deshidrogenasa en LÍQUIDO (U/L)', placeholder: 'ej. 320', row: 'r2' },
       { name: 'ldhSuero', id: 'pp-li-ls', type: 'number', step: '1', label: 'Lactato deshidrogenasa en SUERO (U/L)', placeholder: 'ej. 210', row: 'r2' },
-      { name: 'ldhLsn', id: 'pp-li-lsn', type: 'number', step: '1', label: 'Limite ALTO de la normalidad de la lactato deshidrogenasa sérica en tu laboratorio (U/L)', placeholder: 'ej. 250' },
+      { name: 'ldhLsn', id: 'pp-li-lsn', type: 'number', step: '1', label: 'Límite ALTO de la normalidad de la lactato deshidrogenasa sérica en tu laboratorio (U/L)', placeholder: 'ej. 250' },
       { type: 'note', text: 'Los tres criterios de Light son cocientes entre el líquido y el suero, de modo que la muestra de suero tiene que extraerse a la vez: sin ella no se puede aplicar la regla y hay que repetir la punción. El límite alto de la normalidad varia entre laboratorios, y por eso se pide aquí en lugar de asumir un valor fijo.' },
       { name: 'albLiq', id: 'pp-li-al', type: 'number', step: '0.1', required: false, label: 'Albúmina en LÍQUIDO (g/dL, opcional)', placeholder: 'ej. 2.1', row: 'r3' },
       { name: 'albSuero', id: 'pp-li-as', type: 'number', step: '0.1', required: false, label: 'Albúmina en SUERO (g/dL, opcional)', placeholder: 'ej. 3.6', row: 'r3' },
       { name: 'diureticos', id: 'pp-li-diu', type: 'checkbox', label: 'El paciente está tomando diuréticos y la clínica sugiere insuficiencia cardiaca' },
-      { type: 'note', text: 'Los gradientes solo se usan como RESCATE: cuando los criterios de Light dicen exudado pero todo el cuadro apunta a un trasudado, típicamente en la insuficiencia cardiaca tratada con diuréticos, que concentran las proteínas del líquido. Un gradiente de albúmina mayor de 1.2 g/dL o de proteínas mayor de 3.1 g/dL reclasifica el derrame como trasudado. No se usan al revés: no sirven para convertir en exudado un derrame que Light clasifico como trasudado.' }
+      { type: 'note', text: 'Los gradientes solo se usan como RESCATE: cuando los criterios de Light dicen exudado pero todo el cuadro apunta a un trasudado, típicamente en la insuficiencia cardiaca tratada con diuréticos, que concentran las proteínas del líquido. Un gradiente de albúmina mayor de 1.2 g/dL o de proteínas mayor de 3.1 g/dL reclasifica el derrame como trasudado. No se usan al revés: no sirven para convertir en exudado un derrame que Light clasificó como trasudado.' }
     ],
     compute(v) {
       if (v.protLiq == null || v.protSuero == null || v.ldhLiq == null || v.ldhSuero == null || v.ldhLsn == null) return null;
@@ -203,7 +203,7 @@ export const calculators = [
       { type: 'note', text: 'Contexto para la prevención de recurrencias.' },
       { name: 'segundoIpsi', id: 'pp-nx-2i', type: 'checkbox', label: 'Segundo episodio del mismo lado, o primero del lado contrario' },
       { name: 'profesion', id: 'pp-nx-pro', type: 'checkbox', label: 'Profesión de riesgo: buceador, piloto o militar' },
-      { type: 'note', text: 'El cambio principal de la guía de 2023 es que el TAMAÑO deja de ser el criterio: el manejo conservador puede considerarse en el neumotórax espontáneo primario poco sintomático con independencia de su tamaño, porque el ensayo que lo comparo con el drenaje mostró resultados no inferiores y muchas menos complicaciones. Todas las opciones se comentan con el paciente, priorizando la menos invasiva.' }
+      { type: 'note', text: 'El cambio principal de la guía de 2023 es que el TAMAÑO deja de ser el criterio: el manejo conservador puede considerarse en el neumotórax espontáneo primario poco sintomático con independencia de su tamaño, porque el ensayo que lo comparó con el drenaje mostró resultados no inferiores y muchas menos complicaciones. Todas las opciones se comentan con el paciente, priorizando la menos invasiva.' }
     ],
     compute(v) {
       if (!v.tipo || !v.sintomas) return null;

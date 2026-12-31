@@ -67,7 +67,7 @@ export const calculators = [
       poemItem('exuda', 'ec-p3', '¿Cuántos días le ha SUPURADO o exudado la piel?'),
       poemItem('fisuras', 'ec-p4', '¿Cuántos días ha tenido GRIETAS o fisuras?'),
       poemItem('descama', 'ec-p5', '¿Cuántos días se le ha DESCAMADO la piel?'),
-      poemItem('seca', 'ec-p6', '¿Cuántos días ha notado la piel SECA o aspera?'),
+      poemItem('seca', 'ec-p6', '¿Cuántos días ha notado la piel SECA o áspera?'),
       poemItem('sangra', 'ec-p7', '¿Cuántos días le ha SANGRADO la piel?')
     ],
     compute(v) {

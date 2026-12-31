@@ -34,7 +34,7 @@ export const calculators = [
         { value: '', label: 'Selecciona' },
         { value: 'ninguna', label: 'Ninguna' },
         { value: 'mayor', label: 'De cadera o de vértebra' },
-        { value: 'otra', label: 'De otra localización (muñeca, humero, pelvis)' },
+        { value: 'otra', label: 'De otra localización (muñeca, húmero, pelvis)' },
         { value: 'reciente', label: 'De cadera o vértebra en los últimos 24 meses, o fracturas múltiples' } ] },
       { name: 'fraxCadera', id: 'os-dx-fxc', type: 'number', step: '0.1', required: false, label: 'Opcional: FRAX de cadera a 10 años (%)', placeholder: 'de la herramienta oficial', row: 'r1' },
       { name: 'fraxMayor', id: 'os-dx-fxm', type: 'number', step: '0.1', required: false, label: 'Opcional: FRAX de fractura mayor a 10 años (%)', placeholder: 'de la herramienta oficial', row: 'r1' },
@@ -90,7 +90,7 @@ export const calculators = [
       } else {
         s += ' Sin indicación de tratamiento farmacológico por la densitometría. Medidas generales y repetir el cribado según el riesgo.';
       }
-      if (!r.trata) s += ' Recuerda que una fractura de cadera o de vértebra por fragilidad diagnosticaria osteoporosis aunque la densitometría fuera normal.';
+      if (!r.trata) s += ' Recuerda que una fractura de cadera o de vértebra por fragilidad diagnosticaría osteoporosis aunque la densitometría fuera normal.';
       s += ' En todos: descartar causas secundarias y corregir el déficit de vitamina D antes de iniciar un antirresortivo potente.';
       return s;
     },
@@ -111,7 +111,7 @@ export const calculators = [
         { value: 'ninguna', label: 'Ninguna en particular' },
         { value: 'antirresortivo', label: 'Va a iniciar o recibe un antirresortivo potente' },
         { value: 'glucocorticoides', label: 'Tratamiento con glucocorticoides' } ] },
-      { type: 'note', text: 'Regla práctica para estimar la ingesta: unos 300 mg de calcio basales de la dieta general, más unos 300 mg por cada ración de lacteo al día (un vaso de leche, un yogur o una porción de queso). Se prefiere cubrir el requerimiento con la DIETA: los suplementos por encima de lo necesario no aportan beneficio adicional y se han asociado a litiasis renal. Si hace falta suplementar, repartir en tomas de 500 a 600 mg como máximo, porque por encima de esa cantidad la absorción cae. Vitamina D: 800 a 1000 UI al día, con objetivo de 25-hidroxivitamina D de 30 ng/mL o más.' }
+      { type: 'note', text: 'Regla práctica para estimar la ingesta: unos 300 mg de calcio basales de la dieta general, más unos 300 mg por cada ración de lácteo al día (un vaso de leche, un yogur o una porción de queso). Se prefiere cubrir el requerimiento con la DIETA: los suplementos por encima de lo necesario no aportan beneficio adicional y se han asociado a litiasis renal. Si hace falta suplementar, repartir en tomas de 500 a 600 mg como máximo, porque por encima de esa cantidad la absorción cae. Vitamina D: 800 a 1000 UI al día, con objetivo de 25-hidroxivitamina D de 30 ng/mL o más.' }
     ],
     compute(v) {
       if (v.edad == null || !v.sexo || v.ingesta == null) return null;

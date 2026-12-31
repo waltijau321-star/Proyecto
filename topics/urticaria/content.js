@@ -95,7 +95,7 @@ export const content = {
       nombre: 'Urticaria crónica espontánea',
       color: '#8c3a34',
       definicion: 'Habones, angioedema o ambos durante seis semanas o más, sin desencadenante externo identificable que los reproduzca.',
-      fisiopatologia: 'El mastocito se activa sin estímulo externo. En una parte importante de los pacientes hay un mecanismo AUTOINMUNITARIO: autoanticuerpos que activan al mastocito directamente (contra el receptor de la inmunoglobulina E) o autoanticuerpos de tipo inmunoglobulina E dirigidos contra autoantigenos. Esa doble vía explica por qué el omalizumab, que baja la inmunoglobulina E libre y desensibiliza al mastocito, funciona en muchos de ellos, y por qué en otros hace falta un inmunosupresor.',
+      fisiopatologia: 'El mastocito se activa sin estímulo externo. En una parte importante de los pacientes hay un mecanismo AUTOINMUNITARIO: autoanticuerpos que activan al mastocito directamente (contra el receptor de la inmunoglobulina E) o autoanticuerpos de tipo inmunoglobulina E dirigidos contra autoantígenos. Esa doble vía explica por qué el omalizumab, que baja la inmunoglobulina E libre y desensibiliza al mastocito, funciona en muchos de ellos, y por qué en otros hace falta un inmunosupresor.',
       epidemiologia: 'Mucho menos frecuente que la aguda, pero mucho más incapacitante: dura años, altera el sueño y el rendimiento, y tiene un impacto en la calidad de vida comparable al de una cardiopatía isquémica. Predomina en mujeres de edad media.',
       factores_riesgo: ['Sexo femenino', 'Enfermedad tiroidea autoinmune', 'Otras enfermedades autoinmunes', 'Estrés psicológico, que la agrava aunque no la cause', 'Antiinflamatorios no esteroideos, que agravan hasta un tercio de los casos'],
       clinica: 'Brotes de habones casi diarios, con o sin angioedema, que empeoran por la tarde y por la noche y alteran el sueño. El paciente suele llegar convencido de que es alergia a algo y con una lista larga de alimentos retirados sin beneficio.',
@@ -310,7 +310,7 @@ export const arbol = {
   branches: [
     { title: 'Aguda', sub: 'Menos de 6 semanas &middot; no se estudia', color: '#3f6b52', target: 'complicaciones' },
     { title: 'Crónica', sub: '6 semanas o más', color: '#8c3a34', target: 'complicaciones', leaves: [
-      { title: 'Espontanea', sub: 'Sin desencadenante &middot; estudio corto', color: '#8c3a34', target: 'complicaciones' },
+      { title: 'Espontánea', sub: 'Sin desencadenante &middot; estudio corto', color: '#8c3a34', target: 'complicaciones' },
       { title: 'Inducible', sub: 'Estímulo fijo &middot; prueba de provocación', color: '#3d5a73', target: 'complicaciones' }
     ] },
     { title: 'Angioedema', sub: '¿Hay habones?', color: '#5a4a8c', target: 'complicaciones', leaves: [
