@@ -8,7 +8,7 @@ import {
   signOut, sendPasswordResetEmail
 } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js';
 import { auth, firebaseReady } from './firebase-config.js';
-import { flushPendingWrites, syncSet, clearLocalData } from './cloud-sync.js';
+import { flushPendingWrites, hayPendientes, syncSet, clearLocalData } from './cloud-sync.js';
 
 let authGateActive = true;
 let mode = 'login'; // 'login' | 'signup'
@@ -444,6 +444,8 @@ export async function signOutUser() {
     flushPendingWrites().catch(() => {}),
     new Promise(resolve => setTimeout(resolve, 3000))
   ]);
+  // Lo que no llegó a la nube solo existe aquí, y clearLocalData lo borra.
+  if (hayPendientes() && !window.confirm('Parte de tu avance todavía no llega a la nube. Si cierras sesión ahora, se borra de este dispositivo y se pierde. Revisa tu conexión e inténtalo de nuevo.\n\n¿Cerrar sesión de todos modos?')) return;
   await signOut(auth);
   clearLocalData();
 }

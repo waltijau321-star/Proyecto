@@ -57,6 +57,75 @@ async function run() {
     assertEqual(syncGet('rm:test-obj', {}), { a: 1, b: 2 });
   });
 
+  // El módulo real con Firestore sustituido: la escritura se rechaza, no contesta o se acepta a
+  // voluntad, sin tocar la base de producción. Solo se acortan los tiempos.
+  {
+    const base = new URL('./engine/', location.href).href;
+    let fuente = await (await fetch('./engine/cloud-sync.js')).text();
+    fuente = fuente
+      .replace(/import \{[^}]*\} from 'https:[^']*firebase-firestore\.js';/,
+        'const { doc, getDoc, getDocs, collection, setDoc, serverTimestamp } = window.__firestoreFalso;')
+      .replace(/import \{ db, firebaseReady \}[^\n]*/, 'const db = {}, firebaseReady = true;')
+      .replace("'./aviso-guardado.js'", `'${base}aviso-guardado.js'`)
+      .replace(/(DEBOUNCE_MS|MAX_WAIT_MS|REINTENTO_MS) = \d+/g, '$1 = 20')
+      .replace('SIN_RESPUESTA_MS = 60000', 'SIN_RESPUESTA_MS = 1000');
+    let modo = 'rechaza', soltar = null;
+    const enviados = [];
+    window.__firestoreFalso = {
+      doc: () => ({}), collection: () => ({}), getDocs: async () => ({ docs: [] }), serverTimestamp: () => 0,
+      getDoc: async () => ({ exists: () => true, data: () => ({ email: '', createdAt: 1 }) }),
+      setDoc: (_, datos) => {
+        enviados.push(JSON.parse(JSON.stringify(datos)));
+        if (modo === 'rechaza') return Promise.reject(new Error('invalid-argument'));
+        if (modo === 'calla') return new Promise(r => { soltar = r; });
+        return Promise.resolve();
+      }
+    };
+    const previo = ['rm:local-owner-uid', 'rm:sync-pending'].map(k => [k, localStorage.getItem(k)]);
+    localStorage.setItem('rm:local-owner-uid', 'prueba');
+    localStorage.removeItem('rm:sync-pending');
+    const url = URL.createObjectURL(new Blob([fuente], { type: 'text/javascript' }));
+    const m = await import(url);
+    const pausa = ms => new Promise(r => setTimeout(r, ms));
+    const aviso = () => !!document.getElementById('aviso-guardado');
+    await m.initCloudSync({ uid: 'prueba', email: '' });
+    m.syncSet('rm:test-guardado', 1);
+    await m.flushPendingWrites();
+    const trasUno = aviso();
+    await m.flushPendingWrites();
+    const trasDos = aviso(), pendienteTrasDos = m.hayPendientes();
+    modo = 'acepta';
+    await m.flushPendingWrites();
+    const trasGuardar = aviso(), pendienteTrasGuardar = m.hayPendientes();
+    modo = 'calla';
+    m.syncSet('rm:test-guardado', 2);
+    const enVuelo = m.flushPendingWrites();
+    await pausa(1200);
+    const sinRespuesta = aviso();
+    modo = 'acepta';
+    m.syncSet('rm:test-guardado', 3);
+    soltar(); await enVuelo;
+    const reescrita = m.hayPendientes();
+    await m.flushPendingWrites();
+    const ultimoEnviado = enviados[enviados.length - 1]['rm:test-guardado'], alFinal = m.hayPendientes();
+    await m.initCloudSync(null);
+    URL.revokeObjectURL(url);
+    localStorage.removeItem('rm:test-guardado');
+    previo.forEach(([k, v]) => { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); });
+
+    test('guardado: un rechazo aislado no avisa, dos seguidos sí', () => {
+      assertEqual([trasUno, trasDos, pendienteTrasDos], [false, true, true]);
+    });
+    test('guardado: al lograr guardar, el aviso se quita y no queda nada pendiente', () => {
+      assertEqual([trasGuardar, pendienteTrasGuardar], [false, false]);
+    });
+    // Con la pestaña oculta la espera se vuelve a contar a propósito, así que ahí no se exige.
+    if (!document.hidden) test('guardado: si el servidor no contesta, también avisa', () => assert(sinRespuesta));
+    test('guardado: lo escrito mientras viajaba una versión vieja sigue pendiente y se envía', () => {
+      assertEqual([reescrita, ultimoEnviado, alFinal], [true, 3, false]);
+    });
+  }
+
   test('merge: quiz-progress toma el máximo de correctas e incorrectas por tema', () => {
     const local = { sepsis: { correct: 5, incorrect: 2 } };
     const cloud = { sepsis: { correct: 3, incorrect: 4 } };

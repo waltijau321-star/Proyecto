@@ -18,6 +18,7 @@
 
 import { doc, getDoc, getDocs, collection, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js';
 import { db, firebaseReady } from './firebase-config.js';
+import { mostrarAvisoGuardado, quitarAvisoGuardado } from './aviso-guardado.js';
 
 const DEBOUNCE_MS = 2000;
 const MAX_WAIT_MS = 10000;
@@ -25,6 +26,12 @@ const MAX_WAIT_MS = 10000;
 // falla) hasta mucho después, y el arranque de una PWA no puede quedarse colgado esperándola:
 // si se agota, se sigue con lo local y se reintenta en el próximo arranque.
 const BOOT_SYNC_MS = 2500;
+// Avisar de que no se guarda. Firestore falla de dos maneras: rechaza la escritura (documento
+// demasiado grande, permiso), o la reintenta por dentro sin contestar nunca (cuota agotada). La
+// primera avisa al segundo rechazo seguido; la segunda, tras SIN_RESPUESTA_MS.
+const REINTENTO_MS = 15000;
+const REINTENTO_LARGO = 300000;
+const SIN_RESPUESTA_MS = 60000;
 
 const OWNER_KEY = 'rm:local-owner-uid';     // de quién es el estado local de este navegador
 const PENDING_KEY = 'rm:sync-pending';      // claves escritas que todavía no llegaron a la nube
@@ -37,6 +44,10 @@ let mirror = {};              // espejo en memoria de todas las claves conocidas
 let dirtyKeys = new Set();
 let debounceTimer = null;
 let maxWaitTimer = null;
+let fallos = 0;               // rechazos seguidos
+let reintentoTimer = null;
+let vigiaTimer = null;
+const version = new Map();    // cuántas veces se ha escrito cada clave en esta sesión
 
 function isControlKey(k) {
   return k === OWNER_KEY || k === PENDING_KEY || k.startsWith('rm:cloud-synced:');
@@ -181,6 +192,7 @@ export function syncSet(key, value) {
   rawLocalSet(key, value);
   if (!currentUser || !firebaseReady) return;
   dirtyKeys.add(key);
+  version.set(key, (version.get(key) || 0) + 1);
   persistPending();
   scheduleFlush();
 }
@@ -189,6 +201,32 @@ function scheduleFlush() {
   if (debounceTimer) clearTimeout(debounceTimer);
   debounceTimer = setTimeout(flushPendingWrites, DEBOUNCE_MS);
   if (!maxWaitTimer) maxWaitTimer = setTimeout(flushPendingWrites, MAX_WAIT_MS);
+}
+
+// Hay avance que solo existe en este dispositivo. Lo pregunta el cierre de sesión antes de borrar.
+export function hayPendientes() {
+  return [...dirtyKeys, ...readPending()].some(isSyncedKey);
+}
+
+function vigilarRespuesta() {
+  if (vigiaTimer) return;
+  const desde = Date.now();
+  vigiaTimer = setTimeout(() => {
+    vigiaTimer = null;
+    if (!currentUser || !hayPendientes()) return;
+    // Sin red es normal que no conteste, y un teléfono que estuvo dormido dispara tarde este
+    // temporizador antes de reconectar: en esos casos se vuelve a contar en vez de avisar.
+    const dormido = Date.now() - desde > SIN_RESPUESTA_MS * 1.5;
+    if (navigator.onLine === false || document.hidden || dormido) vigilarRespuesta();
+    else mostrarAvisoGuardado(flushPendingWrites);
+  }, SIN_RESPUESTA_MS);
+}
+
+function reiniciarVigilancia() {
+  fallos = 0;
+  if (vigiaTimer) { clearTimeout(vigiaTimer); vigiaTimer = null; }
+  if (reintentoTimer) { clearTimeout(reintentoTimer); reintentoTimer = null; }
+  quitarAvisoGuardado();
 }
 
 export async function flushPendingWrites() {
@@ -217,13 +255,26 @@ export async function flushPendingWrites() {
   payload.updatedAt = serverTimestamp();
   payload.schemaVersion = 1;
 
+  const usuario = currentUser;
+  const enviadas = new Map(keys.map(k => [k, version.get(k)]));
+  vigilarRespuesta();
   try {
     await setDoc(userDocRef, payload, { merge: true });
-    keys.forEach(k => dirtyKeys.delete(k));
+    if (currentUser !== usuario) return; // cambió la sesión mientras viajaba
+    // Lo que se volvió a escribir mientras viajaba sigue pendiente: lo enviado ya es viejo.
+    keys.forEach(k => { if (version.get(k) === enviadas.get(k)) dirtyKeys.delete(k); });
+    reiniciarVigilancia();
   } catch (e) {
+    if (currentUser !== usuario) return;
     // Importante: las claves NO se dan por enviadas. Antes se limpiaban antes del await y el
     // error se tragaba, así que una escritura fallida se perdía para siempre.
     keys.forEach(k => dirtyKeys.add(k));
+    fallos++;
+    if (fallos >= 2) mostrarAvisoGuardado(flushPendingWrites);
+    if (!reintentoTimer) {
+      reintentoTimer = setTimeout(() => { reintentoTimer = null; flushPendingWrites(); },
+        fallos === 1 ? REINTENTO_MS : REINTENTO_LARGO);
+    }
   }
   persistPending();
 }
@@ -252,6 +303,7 @@ export function clearLocalData() {
 /* ---------- Arranque de sesión: siembra o fusión ---------- */
 export async function initCloudSync(user) {
   currentUser = user;
+  reiniciarVigilancia();
   if (!user || !firebaseReady) { userDocRef = null; return; }
 
   userDocRef = doc(db, 'users', user.uid);
