@@ -442,7 +442,7 @@ export async function signOutUser() {
   // navegador, en una tablet compartida, herede el progreso y los datos de paciente del anterior.
   await Promise.race([
     flushPendingWrites().catch(() => {}),
-    new Promise(resolve => setTimeout(resolve, 3000))
+    new Promise(resolve => setTimeout(resolve, 5000))
   ]);
   // Lo que no llegó a la nube solo existe aquí, y clearLocalData lo borra.
   if (hayPendientes() && !window.confirm('Parte de tu avance todavía no llega a la nube. Si cierras sesión ahora, se borra de este dispositivo y se pierde. Revisa tu conexión e inténtalo de nuevo.\n\n¿Cerrar sesión de todos modos?')) return;

@@ -365,6 +365,13 @@ function aplicarVisibilidadPediatria() {
 }
 window.addEventListener('rm:perfil-guardado', aplicarVisibilidadPediatria);
 
+// Llegó avance de otro dispositivo (engine/cloud-sync.js). Solo se repinta Inicio, que es donde se
+// ve; un banco o un examen abiertos no se tocan. Y no con el foco dentro: borraría lo tecleado.
+window.addEventListener('rm:nube-actualizada', () => {
+  const inicio = document.getElementById('sec-inicio');
+  if (inicio && inicio.classList.contains('active') && !inicio.contains(document.activeElement)) mountHomeSection();
+});
+
 /* ---------- Cambio de sesión tras el arranque ----------
    Las secciones montadas una sola vez conservan en el DOM lo que renderizaron con los datos
    del usuario anterior. En VPO eso son datos de un paciente concreto (fármacos y estudios

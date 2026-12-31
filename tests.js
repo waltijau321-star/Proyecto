@@ -66,14 +66,15 @@ async function run() {
       .replace(/import \{[^}]*\} from 'https:[^']*firebase-firestore\.js';/,
         'const { doc, getDoc, getDocs, collection, setDoc, serverTimestamp } = window.__firestoreFalso;')
       .replace(/import \{ db, firebaseReady \}[^\n]*/, 'const db = {}, firebaseReady = true;')
-      .replace("'./aviso-guardado.js'", `'${base}aviso-guardado.js'`)
+      .replace(/from '\.\/([^']+)'/g, `from '${base}$1'`)
       .replace(/(DEBOUNCE_MS|MAX_WAIT_MS|REINTENTO_MS) = \d+/g, '$1 = 20')
       .replace('SIN_RESPUESTA_MS = 60000', 'SIN_RESPUESTA_MS = 1000');
-    let modo = 'rechaza', soltar = null;
+    let modo = 'rechaza', soltar = null, lecturas = 0, alLeer = async () => {};
+    let nube = { email: '', createdAt: 1 };
     const enviados = [];
     window.__firestoreFalso = {
       doc: () => ({}), collection: () => ({}), getDocs: async () => ({ docs: [] }), serverTimestamp: () => 0,
-      getDoc: async () => ({ exists: () => true, data: () => ({ email: '', createdAt: 1 }) }),
+      getDoc: async () => { lecturas++; const d = JSON.parse(JSON.stringify(nube)); await alLeer(); return { exists: () => true, data: () => d }; },
       setDoc: (_, datos) => {
         enviados.push(JSON.parse(JSON.stringify(datos)));
         if (modo === 'rechaza') return Promise.reject(new Error('invalid-argument'));
@@ -108,9 +109,58 @@ async function run() {
     const reescrita = m.hayPendientes();
     await m.flushPendingWrites();
     const ultimoEnviado = enviados[enviados.length - 1]['rm:test-guardado'], alFinal = m.hayPendientes();
+
+    // Dos dispositivos: este se quedó abierto mientras el otro avanzaba.
+    const DIA = 86400000, hoy = Date.now(), K = 'rm:quiz-srs:prueba-dos';
+    const dominada = { box: 5, ease: 1, next: hoy + 4 * DIA };   // contestada aquí hace 10 días
+    const fallada = { box: 1, ease: 0.8, next: hoy - 1000 };     // fallada en el otro hace un momento
+    m.syncSet(K, { p1: dominada });
+    m.syncSet('rm:vpo:paciente-prueba', { edad: 70 });
+    await m.flushPendingWrites();
+    nube = { ...nube, [K]: { p2: { next: hoy + DIA, box: 2 }, p1: fallada }, 'rm:vpo:paciente-prueba': { edad: 30 } };
+    let avisos = 0;
+    const contar = () => { avisos++; };
+    window.addEventListener('rm:nube-actualizada', contar);
+    await m.releerNube();
+    const trasLeer = m.syncGet(K, {}), paciente = m.syncGet('rm:vpo:paciente-prueba', {}), sinReenviar = !m.hayPendientes();
+    await m.releerNube();
+    const avisosTrasDos = avisos;
+    // Lo contestado mientras viaja la lectura no lo borra una nube que aún no lo tiene.
+    alLeer = async () => { m.syncSet(K, { ...m.syncGet(K, {}), p3: { box: 2, ease: 1, next: hoy + DIA } }); };
+    await m.releerNube();
+    alLeer = async () => {};
+    const conNueva = Object.keys(m.syncGet(K, {})).sort(), nuevaPendiente = m.hayPendientes();
+    await m.flushPendingWrites();
+    // Arranque con avance pendiente de una sesión anterior: primero se lee, luego se envía fusionado.
+    await m.initCloudSync(null);
+    localStorage.setItem(K, JSON.stringify({ p1: dominada, p4: fallada }));
+    localStorage.setItem('rm:sync-pending', JSON.stringify([K]));
+    const desde = enviados.length;
+    await m.initCloudSync({ uid: 'prueba', email: '' });
+    await m.flushPendingWrites();
+    const enviadoAlArrancar = enviados.slice(desde).filter(e => e[K]).map(e => e[K]);
+    window.removeEventListener('rm:nube-actualizada', contar);
+
     await m.initCloudSync(null);
     URL.revokeObjectURL(url);
-    localStorage.removeItem('rm:test-guardado');
+    [K, 'rm:vpo:paciente-prueba', 'rm:test-guardado'].forEach(k => localStorage.removeItem(k));
+
+    test('dos dispositivos: al releer entra lo más reciente del otro, sin reenviar nada', () => {
+      assertEqual(trasLeer, { p1: fallada, p2: { box: 2, next: hoy + DIA } });
+      assert(sinReenviar, 'quedó algo por enviar siendo igual a la nube');
+      assertEqual(avisosTrasDos, 1, 'solo avisa cuando algo cambió');
+    });
+    test('dos dispositivos: el paciente que está en pantalla no se cambia al releer', () => {
+      assertEqual(paciente, { edad: 70 });
+    });
+    test('dos dispositivos: lo contestado mientras se leía la nube se conserva y se envía', () => {
+      assertEqual([conNueva, nuevaPendiente], [['p1', 'p2', 'p3'], true]);
+    });
+    test('dos dispositivos: al arrancar, lo pendiente se fusiona antes de enviarse', () => {
+      assert(enviadoAlArrancar.length > 0, 'no se envió');
+      enviadoAlArrancar.forEach(e => assertEqual(e.p1, fallada, 'se envió la versión vieja'));
+      assertEqual(Object.keys(enviadoAlArrancar[0]).sort(), ['p1', 'p2', 'p4']);
+    });
     previo.forEach(([k, v]) => { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); });
 
     test('guardado: un rechazo aislado no avisa, dos seguidos sí', () => {
@@ -132,10 +182,15 @@ async function run() {
     assertEqual(mergeValue('rm:quiz-progress', local, cloud), { sepsis: { correct: 5, incorrect: 4 } });
   });
 
-  test('merge: fichas toma la caja más alta (empate: el next más reciente)', () => {
-    const local = { 0: { box: 3, next: 1000 } };
-    const cloud = { 0: { box: 4, next: 500 } };
-    assertEqual(mergeValue('flashcard-progress:sepsis', local, cloud), { 0: { box: 4, next: 500 } });
+  test('merge: de una misma ficha o pregunta gana la respuesta más reciente, no la caja más alta', () => {
+    const DIA = 86400000, hoy = 1798000000000;
+    const vieja = { box: 5, next: hoy - 10 * DIA + 14 * DIA };           // dominada hace 10 días
+    const fallada = { box: 1, ease: 0.8, next: hoy };                    // fallada hoy
+    assertEqual(mergeValue('flashcard-progress:sepsis', { 0: vieja }, { 0: fallada }), { 0: fallada });
+    assertEqual(mergeValue('rm:quiz-srs:sepsis', { a: fallada }, { a: vieja }), { a: fallada });
+    // La facilidad alarga el intervalo: sin contarla, esta parecería contestada mañana.
+    const facil = { box: 5, ease: 2, next: hoy - DIA + 28 * DIA };       // acertada ayer
+    assertEqual(mergeValue('rm:quiz-srs:sepsis', { a: facil }, { a: fallada }), { a: fallada });
   });
 
   test('merge: los fármacos marcados para la nota de VPO se unen entre dispositivos', () => {
@@ -181,8 +236,9 @@ async function run() {
   // elemento. Como escalar (lo que era antes), practicar en dos dispositivos hacia que el
   // documento de la nube pisara entero el calendario local y se perdiera el avance del dia.
   test('merge: el repaso espaciado del quiz se fusiona por pregunta, no en bloque', () => {
-    const local = { aaa: { box: 4, next: 100 }, bbb: { box: 1, next: 0 } };
-    const nube = { aaa: { box: 2, next: 50 }, ccc: { box: 3, next: 70 } };
+    const D = 86400000;
+    const local = { aaa: { box: 4, next: 109 * D }, bbb: { box: 1, next: 0 } };
+    const nube = { aaa: { box: 2, next: 100 * D }, ccc: { box: 3, next: 70 } };
     const m = mergeValue('rm:quiz-srs:neumonia', local, nube);
     assertEqual(m.aaa.box, 4);
     assertEqual(m.bbb.box, 1);

@@ -8,17 +8,19 @@
 // tema nuevo funciona automáticamente sin tocar este archivo).
 //
 // Tres reglas que sostienen la sincronización entre dispositivos:
-//   1. Se LEE la nube en cada arranque, no solo la primera vez en el dispositivo. Antes, tras la
-//      primera fusión, el dispositivo solo escribía: estudiar en el celular no se veía nunca en
-//      la computadora.
+//   1. Se LEE la nube en cada arranque y al volver a la app, siempre ANTES de escribir. Cada
+//      clave se envía entera, así que un dispositivo que llevaba días abierto pisaba con datos
+//      viejos lo estudiado en otro.
 //   2. Lo que no se alcanzó a enviar (sin red, o una escritura que falló) queda anotado en
-//      localStorage y se reintenta en el siguiente arranque, antes de leer la nube.
+//      localStorage y se reintenta después de fusionarlo con la nube.
 //   3. El navegador recuerda de quién es el estado local. Si entra otra persona, se descarta lo
 //      anterior: en una tablet compartida, el residente nuevo no hereda el progreso del previo.
 
 import { doc, getDoc, getDocs, collection, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js';
 import { db, firebaseReady } from './firebase-config.js';
 import { mostrarAvisoGuardado, quitarAvisoGuardado } from './aviso-guardado.js';
+// Ciclo a propósito (quiz-srs.js importa este archivo): solo se usa dentro de funciones.
+import { SRS_INTERVALS } from './quiz-srs.js';
 
 const DEBOUNCE_MS = 2000;
 const MAX_WAIT_MS = 10000;
@@ -32,6 +34,10 @@ const BOOT_SYNC_MS = 2500;
 const REINTENTO_MS = 15000;
 const REINTENTO_LARGO = 300000;
 const SIN_RESPUESTA_MS = 60000;
+// Volver a leer la nube: al regresar a la app (con esta pausa entre lecturas), y antes de escribir
+// si la última lectura ya es vieja, que cubre la pantalla que se quedó encendida sin ocultarse.
+const PAUSA_LECTURA_MS = 30000;
+const LECTURA_VIEJA_MS = 300000;
 
 const OWNER_KEY = 'rm:local-owner-uid';     // de quién es el estado local de este navegador
 const PENDING_KEY = 'rm:sync-pending';      // claves escritas que todavía no llegaron a la nube
@@ -47,6 +53,8 @@ let maxWaitTimer = null;
 let fallos = 0;               // rechazos seguidos
 let reintentoTimer = null;
 let vigiaTimer = null;
+let ultimaLectura = 0;
+let lecturaEnCurso = null;
 const version = new Map();    // cuántas veces se ha escrito cada clave en esta sesión
 
 function isControlKey(k) {
@@ -89,6 +97,14 @@ function withTimeout(promise, ms) {
   ]).then(v => { if (timer) clearTimeout(timer); return v; });
 }
 
+// Solo el progreso se relee con la app abierta. El paciente de VPO o Pediatría, los protocolos y
+// las pestañas están pintados en pantalla: cambiarlos por debajo dejaría a la vista los datos de
+// un paciente y en memoria los de otro. Esos se fusionan únicamente al arrancar.
+export function esProgreso(key) {
+  return key.startsWith('rm:quiz-srs:') || key.startsWith('flashcard-progress:')
+    || ['rm:quiz-progress', 'rm:dias-estudio', 'rm:exam-history'].includes(key);
+}
+
 /* ---------- Estrategia de fusión por tipo de clave ---------- */
 // Exportada para tests.js: es una función pura, y lo que hay que vigilar es que cada clave nueva
 // que guarde un mapa declare su estrategia. Exportarla no cambia el comportamiento del archivo
@@ -123,6 +139,13 @@ export function strategyFor(key) {
   return 'scalar';
 }
 
+// Cuándo se contestó un elemento. No se guarda, pero se deduce: `next` es esa hora más el intervalo
+// de su caja (por la facilidad, en las preguntas).
+function contestadoEn(e) {
+  if (typeof e.next !== 'number') return 0;
+  return e.next - Math.round((SRS_INTERVALS[e.box] || 0) * (typeof e.ease === 'number' ? e.ease : 1));
+}
+
 export function mergeValue(key, localVal, cloudVal) {
   if (cloudVal === undefined) return localVal;
   if (localVal === undefined || localVal === null) return cloudVal;
@@ -147,8 +170,9 @@ export function mergeValue(key, localVal, cloudVal) {
       const c = (cloudVal && cloudVal[idx]) || null;
       if (!l) { merged[idx] = c; return; }
       if (!c) { merged[idx] = l; return; }
-      if (l.box !== c.box) merged[idx] = l.box > c.box ? l : c;
-      else merged[idx] = (l.next || 0) >= (c.next || 0) ? l : c;
+      // Gana la respuesta más reciente. Hasta el 31 dic 2026 ganaba la caja más alta, y una
+      // pregunta fallada en un dispositivo volvía a darse por dominada desde el otro.
+      merged[idx] = contestadoEn(l) >= contestadoEn(c) ? l : c;
     });
     return merged;
   }
@@ -233,6 +257,14 @@ export async function flushPendingWrites() {
   if (debounceTimer) { clearTimeout(debounceTimer); debounceTimer = null; }
   if (maxWaitTimer) { clearTimeout(maxWaitTimer); maxWaitTimer = null; }
   if (!currentUser || !firebaseReady || !userDocRef) return;
+  // Sin red no se encola nada en Firestore: saldría al reconectar, antes de leer la nube. Las
+  // claves siguen anotadas y las envía el evento 'online'.
+  if (navigator.onLine === false) return;
+  // Con la app oculta no hay tiempo de leer antes: se envía directo.
+  if (!document.hidden && (lecturaEnCurso || Date.now() - ultimaLectura > LECTURA_VIEJA_MS)) {
+    await releerNube();
+    if (!currentUser || !userDocRef) return;
+  }
 
   // Se envían tanto lo sucio de esta sesión como lo que quedó anotado de una sesión anterior.
   const keys = [...new Set([...dirtyKeys, ...readPending()])].filter(isSyncedKey);
@@ -300,9 +332,62 @@ export function clearLocalData() {
   dirtyKeys.clear();
 }
 
+/* ---------- Traer la nube a este dispositivo ---------- */
+// Fusiona campo por campo y deja el resultado en local. Lo que queda distinto de la nube se marca
+// como sucio: lo sube el flush normal, con reintento si falla. `antes` son las versiones de cada
+// clave al empezar a leer: lo escrito mientras viajaba la lectura cuenta como pendiente.
+// `propio`: el estado local ya era de esta cuenta. Entonces un valor suelto sin nada pendiente ya
+// está en la nube, y si allá hay otro es más nuevo, aunque sea "vacío" (un examen ya terminado).
+function integrarNube(cloudDoc, antes, incluir, propio) {
+  const pendientes = new Set([...dirtyKeys, ...readPending()]);
+  let cambioLocal = false;
+  Object.keys(cloudDoc).forEach(k => {
+    if (META_FIELDS.includes(k) || !incluir(k)) return;
+    const localVal = rawLocalGet(k, undefined);
+    const pendiente = pendientes.has(k) || version.get(k) !== antes.get(k);
+    let value;
+    if (propio && localVal !== undefined && strategyFor(k) === 'scalar') value = pendiente ? localVal : cloudDoc[k];
+    else value = mergeValue(k, localVal, cloudDoc[k]);
+    if (stable(value) !== stable(localVal)) cambioLocal = true;
+    mirror[k] = value;
+    rawLocalSet(k, value);
+    if (stable(value) !== stable(cloudDoc[k])) dirtyKeys.add(k);
+  });
+  persistPending();
+  if (hayPendientes()) scheduleFlush();
+  return cambioLocal;
+}
+
+// Firestore devuelve las llaves de un mapa en su propio orden: compararlas tal cual daría por
+// distinto lo que es igual, y cada lectura acabaría en una escritura.
+function stable(v) {
+  return JSON.stringify(v, (_, x) => (x && typeof x === 'object' && !Array.isArray(x))
+    ? Object.fromEntries(Object.keys(x).sort().map(k => [k, x[k]])) : x);
+}
+
+// Devuelve true si se pudo leer. Varias llamadas a la vez comparten la misma lectura.
+export function releerNube() {
+  if (lecturaEnCurso) return lecturaEnCurso;
+  if (!currentUser || !firebaseReady || !userDocRef) return Promise.resolve(false);
+  const usuario = currentUser;
+  const antes = new Map(version);
+  lecturaEnCurso = withTimeout(getDoc(userDocRef).then(s => ({ s })), BOOT_SYNC_MS).then(read => {
+    lecturaEnCurso = null;
+    if (!read || currentUser !== usuario) return false;
+    ultimaLectura = Date.now();
+    if (read.s.exists() && integrarNube(read.s.data(), antes, esProgreso, true)) {
+      window.dispatchEvent(new CustomEvent('rm:nube-actualizada'));
+    }
+    return true;
+  });
+  return lecturaEnCurso;
+}
+
 /* ---------- Arranque de sesión: siembra o fusión ---------- */
 export async function initCloudSync(user) {
   currentUser = user;
+  ultimaLectura = 0;
+  lecturaEnCurso = null;
   reiniciarVigilancia();
   if (!user || !firebaseReady) { userDocRef = null; return; }
 
@@ -314,16 +399,15 @@ export async function initCloudSync(user) {
   if (owner && owner !== user.uid) clearLocalData();
   try { localStorage.removeItem('rm:cloud-synced:' + user.uid); } catch (e) {} // marcador de la versión anterior
 
-  // (2) Primero empujar lo pendiente, para que la fusión de abajo vea ese trabajo y no lo pise
-  // con un valor más viejo de la nube.
-  if (readPending().length) await withTimeout(flushPendingWrites(), BOOT_SYNC_MS);
-
-  // (3) Leer la nube. Se envuelve en un objeto para distinguir "no hay documento" (snap.s
+  // (2) Leer la nube, antes de enviar lo pendiente: así se fusiona en vez de pisarla. Se
+  // envuelve en un objeto para distinguir "no hay documento" (snap.s
   // existe y exists() es false) de "no se pudo leer" (sin red: null). La diferencia importa:
   // tratar un fallo de red como documento inexistente sembraría la nube con lo local y podría
   // pisar el progreso real del usuario.
+  const antes = new Map(version);
   const read = await withTimeout(getDoc(userDocRef).then(s => ({ s })), BOOT_SYNC_MS);
-  if (!read || !read.s) return; // sin red: se opera con lo local y se reintenta al próximo arranque
+  if (!read || !read.s) return; // sin red: se opera con lo local y se reintenta al reconectar
+  ultimaLectura = Date.now();
   const cloudDoc = read.s.exists() ? read.s.data() : null;
 
   if (!cloudDoc) {
@@ -333,7 +417,15 @@ export async function initCloudSync(user) {
     Object.keys(localStorage).forEach(k => {
       if (isSyncedKey(k)) seeded[k] = rawLocalGet(k, null);
     });
-    try { await setDoc(userDocRef, seeded, { merge: true }); } catch (e) {}
+    try {
+      await setDoc(userDocRef, seeded, { merge: true });
+      Object.keys(seeded).forEach(k => { if (version.get(k) === antes.get(k)) dirtyKeys.delete(k); });
+      persistPending();
+    } catch (e) {
+      Object.keys(seeded).filter(isSyncedKey).forEach(k => dirtyKeys.add(k));
+      persistPending();
+      scheduleFlush();
+    }
     try { localStorage.setItem(OWNER_KEY, user.uid); } catch (e) {}
     return;
   }
@@ -347,18 +439,7 @@ export async function initCloudSync(user) {
     setDoc(userDocRef, profilePatch, { merge: true }).catch(() => {});
   }
 
-  // Fusionar campo por campo y dejar el resultado en local. Lo que cambió respecto a la nube se
-  // marca como sucio: lo sube el flush normal, con reintento si falla.
-  let changed = false;
-  Object.keys(cloudDoc).forEach(k => {
-    if (META_FIELDS.includes(k)) return;
-    const localVal = rawLocalGet(k, undefined);
-    const value = mergeValue(k, localVal, cloudDoc[k]);
-    mirror[k] = value;
-    rawLocalSet(k, value);
-    if (JSON.stringify(value) !== JSON.stringify(cloudDoc[k])) { dirtyKeys.add(k); changed = true; }
-  });
-  if (changed) { persistPending(); scheduleFlush(); }
+  integrarNube(cloudDoc, antes, () => true, owner === user.uid);
 
   try { localStorage.setItem(OWNER_KEY, user.uid); } catch (e) {}
 }
@@ -369,10 +450,13 @@ export async function fetchAllUsers() {
   return snap.docs.map(d => ({ uid: d.id, ...d.data() }));
 }
 
-window.addEventListener('visibilitychange', () => { if (document.hidden) flushPendingWrites(); });
+window.addEventListener('visibilitychange', () => {
+  if (document.hidden) flushPendingWrites();
+  else if (Date.now() - ultimaLectura > PAUSA_LECTURA_MS) releerNube();
+});
 // pagehide es el único evento fiable en iOS cuando la pestaña se descarta; beforeunload se deja
 // como respaldo en escritorio. Si ninguno alcanza a entregar la escritura, las claves quedan
 // anotadas en PENDING_KEY y se reintentan en el siguiente arranque.
 window.addEventListener('pagehide', () => { flushPendingWrites(); });
 window.addEventListener('beforeunload', () => { flushPendingWrites(); });
-window.addEventListener('online', () => flushPendingWrites());
+window.addEventListener('online', () => { releerNube().then(() => flushPendingWrites()); });
