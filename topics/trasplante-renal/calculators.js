@@ -35,7 +35,7 @@ const CYP = {
   dilt: () => sube(['Si el objetivo es la presión, preferir amlodipino.', 'Si es indispensable, ajustar con niveles.'], C_AMBAR)
 };
 const RINON = {
-  aine: () => suma('suma daño renal', ['Evitar los AINE en el trasplantado.', 'Dolor: paracetamol. Gota: preferir prednisona corta. La colchicina puede acumularse con ciclosporina o con filtrado bajo.'], C_ROJO),
+  aine: () => suma('suma daño renal', ['Evitar los AINE en el trasplantado.', 'Dolor: paracetamol. Gota: preferir prednisona corta. Evitar la colchicina con ciclosporina o tacrolimus.'], C_ROJO),
   amino: () => suma('suma daño renal', ['Evitar si hay otra opción.', REN]),
   anfo: () => suma('suma daño renal', ['Si es indispensable, preferir la forma lipídica.', REN]),
   tmp: i => suma(i === 'mmf' || i === 'aza' ? 'suma daño a la médula ósea' : 'suma daño renal', ['La dosis de profilaxis se usa de rutina.', 'La dosis alta exige vigilar creatinina, potasio y biometría.'])

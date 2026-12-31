@@ -54,7 +54,9 @@ export const bibliografia = [
   'Mannon RB. Delayed Graft Function: The AKI of Kidney Transplantation. Nephron. 2018;140(2):94-98. doi:10.1159/000491558',
   'Lee SA, Verhoeff R, Hullekes F, Hansrivijit P, de Bruin RWF, Porte RJ, et al. SGLT2 Inhibitors and GLP-1 Receptor Agonists in Kidney Transplantation: A Systematic Review and Meta-Analysis. Transplantation. 2026;110(1):e217-e228. doi:10.1097/TP.0000000000005496',
   'Agrawal A, Ison MG, Danziger-Isakov L. Long-Term Infectious Complications of Kidney Transplantation. Clin J Am Soc Nephrol. 2022;17(2):286-295. doi:10.2215/CJN.15971020',
-  'Kidney Disease: Improving Global Outcomes (KDIGO) Blood Pressure Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in Chronic Kidney Disease. Kidney Int. 2021;99(3S):S1-S87.'
+  'Kidney Disease: Improving Global Outcomes (KDIGO) Blood Pressure Work Group. KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in Chronic Kidney Disease. Kidney Int. 2021;99(3S):S1-S87.',
+  'Vargas-Santos AB, Neogi T. Management of Gout and Hyperuricemia in CKD. Am J Kidney Dis. 2017;70(3):422-439. doi:10.1053/j.ajkd.2017.01.055',
+  'Chartwell RX. Colchicine tablets, film coated: prescribing information. DailyMed, National Library of Medicine. Revised October 2023.'
 ];
 
 export const content = {
@@ -137,7 +139,7 @@ export const content = {
       clinica: '<strong>Tacrolimus:</strong> temblor, creatinina alta, diabetes, caída del cabello. <strong>Micofenolato:</strong> leucopenia. <strong>Sirolimus o everolimus:</strong> úlceras en la boca y lípidos altos. <strong>Prednisona:</strong> glucosa y peso.',
       criterios_dx: 'Leucopenia: revisar micofenolato, valganciclovir y trimetoprima con sulfametoxazol, y buscar citomegalovirus. Hematocrito de más de 51 %: poliglobulia postrasplante.',
       laboratorio: 'Biometría, creatinina, glucosa, lípidos y nivel del fármaco. En la anemia, pedir hierro: su falta es muy frecuente.',
-      tx_farmacologico: 'Poliglobulia: IECA o ARA-II. Gota aguda: prednisona corta; la colchicina exige dosis baja y cuidado con ciclosporina. Evitar AINE. Leucopenia grave: el equipo ajusta fármacos y puede usar factor estimulante.',
+      tx_farmacologico: 'Poliglobulia: IECA o ARA-II. Gota aguda: prednisona corta. Evitar los AINE. Evitar la colchicina con ciclosporina o tacrolimus: puede dañar el músculo. Con ciclosporina y daño renal o hepático está contraindicada. Leucopenia grave: el equipo ajusta fármacos y puede usar factor estimulante.',
       criterios_uci: 'Con tacrolimus: cefalea, crisis convulsiva o alteración visual (encefalopatía posterior), o anemia con plaquetas bajas (microangiopatía).',
       criterios_tips: 'Nunca dar alopurinol o febuxostat junto con azatioprina: puede causar una falla mortal de la médula.',
       algoritmo: ['Lista completa de fármacos', 'Nivel', 'Biometría', '¿Virus?', 'Llamar antes de suspender']
@@ -354,7 +356,10 @@ export const compCites = {
   'A quién referir y cuándo': { definicion: [2], epidemiologia: [15], criterios_dx: [2], tx_medico: [2], dx_diferencial: [2], criterios_tips: [2], criterios_trasplante: [2] },
   'Estudio del candidato': { criterios_dx: [2], laboratorio: [2], imagen: [2], complementarios: [2], tx_medico: [2], criterios_tips: [2] },
   'Esquema y niveles': { definicion: [1, 11], criterios_dx: [1], laboratorio: [1], tx_farmacologico: [1], tx_medico: [1] },
-  'Efectos adversos frecuentes': { clinica: [1, 11], criterios_dx: [11, 20], laboratorio: [11], tx_farmacologico: [1, 11, 20], criterios_uci: [1], criterios_tips: [1] },
+  // [25] Caja 4, trasplantado: "Colchicine should be avoided in combination with cyclosporine and tacrolimus
+  // due to an increased risk of colchicine myotoxicity". [26] apartado 4: contraindicada con inhibidores de
+  // la glucoproteína P (la tabla 1 nombra la ciclosporina) si hay daño renal o hepático.
+  'Efectos adversos frecuentes': { clinica: [1, 11], criterios_dx: [11, 20], laboratorio: [11], tx_farmacologico: [1, 11, 20, 25, 26], criterios_uci: [1], criterios_tips: [1] },
   'Interacciones': { definicion: [17], criterios_dx: [1, 17], laboratorio: [1, 17], tx_farmacologico: [17, 19], epidemiologia: [19], complementarios: [18], dx_diferencial: [1, 17] },
   'Creatinina que sube: abordaje': { criterios_dx: [1, 3], laboratorio: [1, 3], imagen: [9, 10], tx_intervencionista: [1], criterios_tips: [1, 3] },
   'Rechazo agudo': { definicion: [4], epidemiologia: [4], clinica: [4], criterios_dx: [1, 4], laboratorio: [1, 4], tx_farmacologico: [4], tx_medico: [1, 4], criterios_tips: [1] },
