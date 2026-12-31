@@ -42,7 +42,8 @@ export const bibliografia = [
   'Bausson J, Keller N, Von Hunolstein JJ, Sacrez M, Michel B, Gourieux B, et al. Safety and efficacy of colchicine in crystal-induced arthritis flare in 54 patients with severe chronic kidney disease. RMD Open. 2024;10(1):e003872. doi:10.1136/rmdopen-2023-003872',
   'Muanda FT, Blake PG, Weir MA, Ahmadi F, McArthur E, Sontrop JM, et al. Low-dose methotrexate and serious adverse events among older adults with chronic kidney disease. JAMA Netw Open. 2023;6(11):e2345132. doi:10.1001/jamanetworkopen.2023.45132',
   'Stamp LK, Chapman PT, Barclay M, Horne A, Frampton C, Tan P, et al. The effect of kidney function on the urate lowering effect and safety of increasing allopurinol above doses based on creatinine clearance: a post hoc analysis of a randomized controlled trial. Arthritis Res Ther. 2017;19(1):283. doi:10.1186/s13075-017-1491-x',
-  'Aboelezz A, Mahmoud SH. The role of metabolites in acyclovir-induced neurotoxicity and nephrotoxicity. Medicines (Basel). 2026;13(1):6. doi:10.3390/medicines13010006'
+  'Aboelezz A, Mahmoud SH. The role of metabolites in acyclovir-induced neurotoxicity and nephrotoxicity. Medicines (Basel). 2026;13(1):6. doi:10.3390/medicines13010006',
+  'Chartwell RX. Colchicine tablets, film coated: prescribing information. DailyMed, National Library of Medicine. Revised October 2023.'
 ];
 
 export const content = {
@@ -212,7 +213,7 @@ export const content = {
       modalLabels: { criterios_dx: 'Lo que cambia' },
       definicion: 'Tres fármacos con mala fama en el riñón, y no por las mismas razones.',
       criterios_dx: 'Colchicina: con depuración menor de 30, dosis reducida y vigilancia. Alopurinol: empezar bajo, pero subir hasta la meta. Metotrexato semanal: el riesgo grave se duplica con TFG menor de 60.',
-      tx_farmacologico: 'Colchicina en el brote: en una serie con daño renal grave, 3 de cada 4 cursos usaron 0,5 mg al día o menos y ninguno pasó de 1 mg. Alopurinol: 100 mg al día o menos para empezar; con depuración de 60 o menos, subir de 50 en 50 mg cada mes.',
+      tx_farmacologico: 'Colchicina en el brote: en una serie con daño renal grave, 3 de cada 4 cursos usaron 0,5 mg al día o menos y ninguno pasó de 1 mg. Con claritromicina o ciclosporina y daño renal está contraindicada: puede ser mortal. Alopurinol: 100 mg al día o menos para empezar; con depuración de 60 o menos, subir de 50 en 50 mg cada mes.',
       laboratorio: 'Biometría y creatinina antes y después de empezar metotrexato. Ácido úrico cada mes mientras se sube el alopurinol.',
       dx_diferencial: 'Para el brote, un corticoide evita el problema. Los antiinflamatorios no son opción.',
       pronostico: 'Metotrexato: 3,55 % de eventos graves en 90 días frente a 1,73 % con hidroxicloroquina. Con TFG menor de 45, el riesgo casi se triplica.',
@@ -346,7 +347,9 @@ export const compCites = {
   // [2] figura 27 y puntos 4.1.2 a 4.1.4. [1] recomendación 3.7.1 y puntos 3.7.1 y 3.7.2.
   'Diabetes: metformina e inhibidores de SGLT2': { criterios_dx: [1, 2], tx_farmacologico: [1, 2], laboratorio: [2], criterios_tips: [1] },
   // [16] 47 de 62 cursos con 0,5 mg/día o menos. [17] RR 2,05 y 2,79. [18]: subir hasta la meta también con CrCl < 30.
-  'Gota y metotrexato con riñón enfermo': { criterios_dx: [16, 17, 18], tx_farmacologico: [16, 18], laboratorio: [17, 18], dx_diferencial: [1, 16], pronostico: [17], criterios_tips: [18] },
+  // [20] apartado 4: "Patients with renal or hepatic impairment should not be given colchicine tablets in
+  // conjunction with P-gp or strong CYP3A4 inhibitors"; la tabla 1 nombra ciclosporina y claritromicina.
+  'Gota y metotrexato con riñón enfermo': { criterios_dx: [16, 17, 18], tx_farmacologico: [16, 18, 20], laboratorio: [17, 18], dx_diferencial: [1, 16], pronostico: [17], criterios_tips: [18] },
   // [1] tabla 31, 4.1.3, 4.3.2 y 3.6.2 a 3.6.4.
   'Nefrotóxicos y días de enfermedad': { epidemiologia: [1], criterios_dx: [1], tx_medico: [1], laboratorio: [1], criterios_tips: [1], pronostico: [1] },
   // [11] tabla 1 (dosis tras la diálisis). [5]: fluconazol y aciclovir después de la sesión.

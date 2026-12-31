@@ -52,8 +52,11 @@
 //     CPPD"; "Asymptomatic CPPD requires no treatment".
 //
 // LO QUE NO SE ESCRIBE PORQUE NO HAY FUENTE LEÍDA:
-//   - Dosis de colchicina, AINE o glucocorticoide ajustadas a la función renal, e interacciones de
-//     la colchicina: la ACR 2020 no las da.
+//   - Dosis de colchicina, AINE o glucocorticoide ajustadas a la función renal: la ACR 2020 no las da.
+//     Las interacciones de la colchicina salen de su etiqueta [5], apartado 4: "Patients with renal or
+//     hepatic impairment should not be given colchicine tablets in conjunction with P-gp or strong
+//     CYP3A4 inhibitors ... life-threatening and fatal colchicine toxicity has been reported with
+//     colchicine taken in therapeutic doses". Su tabla 1 nombra ciclosporina y claritromicina.
 //   - Cuadro clínico del síndrome de hipersensibilidad al alopurinol: la guía habla de su riesgo y
 //     de cómo prevenirlo, no de cómo se presenta.
 //   - Litiasis úrica como enfermedad propia y nefropatía por urato: la guía no las trata.
@@ -80,7 +83,8 @@ export const bibliografia = [
   'FitzGerald JD, Dalbeth N, Mikuls T, Brignardello-Petersen R, Guyatt G, Abeles AM, et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res (Hoboken). 2020;72(6):744-760. doi:10.1002/acr.24180.',
   'Neogi T, Jansen TL, Dalbeth N, Fransen J, Schumacher HR, Berendsen D, et al. 2015 Gout classification criteria: an American College of Rheumatology/European League Against Rheumatism collaborative initiative. Ann Rheum Dis. 2015;74(10):1789-1798. doi:10.1136/annrheumdis-2015-208237.',
   'Abhishek A, Tedeschi SK, Pascart T, Latourte A, Dalbeth N, Neogi T, et al. The 2023 ACR/EULAR classification criteria for calcium pyrophosphate deposition disease. Ann Rheum Dis. 2023;82(10):1248-1257. doi:10.1136/ard-2023-224575.',
-  'Zhang W, Doherty M, Pascual E, Barskova V, Guerne PA, Jansen TL, et al. EULAR recommendations for calcium pyrophosphate deposition. Part II: management. Ann Rheum Dis. 2011;70(4):571-575. doi:10.1136/ard.2010.139360.'
+  'Zhang W, Doherty M, Pascual E, Barskova V, Guerne PA, Jansen TL, et al. EULAR recommendations for calcium pyrophosphate deposition. Part II: management. Ann Rheum Dis. 2011;70(4):571-575. doi:10.1136/ard.2010.139360.',
+  'Chartwell RX. Colchicine tablets, film coated: prescribing information. DailyMed, National Library of Medicine. Revised October 2023.'
 ];
 
 export const content = {
@@ -178,7 +182,7 @@ export const content = {
       imagen: 'Ecografía de la articulación sintomática: el doble contorno indica depósito de urato (ACR/EULAR 2015).',
       dx_diferencial: 'Artritis séptica y artritis aguda por pirofosfato cálcico, que prefiere la rodilla y la muñeca: la aspiración es la que las separa (ACR/EULAR 2023 de CPPD). La afectación del pie dentro de una poliartritis orienta más a artritis reumatoide (ACR/EULAR 2015).',
       tx_medico: 'Tratar pronto: la colchicina, los AINE y los glucocorticoides funcionan mejor cuanto antes se den. Estrategia de «medicación en el bolsillo» para quien reconoce el inicio del brote. Hielo local como adyuvante (condicional) (ACR 2020).',
-      tx_farmacologico: 'Colchicina oral, AINE o glucocorticoide oral, intraarticular o intramuscular como primera línea, elegidos según el paciente, sin preferencia entre ellos (fuerte). Colchicina a dosis baja, igual de eficaz y con menos efectos adversos: 1,2 mg y 0,6 mg una hora después, siguiendo con antiinflamatorio hasta que el brote ceda (fuerte). Sin vía oral: glucocorticoide intramuscular, intravenoso o intraarticular (fuerte). Inhibidor de la IL-1 si lo anterior no sirve, no se tolera o está contraindicado (condicional) (ACR 2020).',
+      tx_farmacologico: 'Colchicina oral, AINE o glucocorticoide oral, intraarticular o intramuscular como primera línea, elegidos según el paciente, sin preferencia entre ellos (fuerte). Colchicina a dosis baja, igual de eficaz y con menos efectos adversos: 1,2 mg y 0,6 mg una hora después, siguiendo con antiinflamatorio hasta que el brote ceda (fuerte). Sin vía oral: glucocorticoide intramuscular, intravenoso o intraarticular (fuerte). Inhibidor de la IL-1 si lo anterior no sirve, no se tolera o está contraindicado (condicional) (ACR 2020). <strong>Antes de dar colchicina, revisar los demás fármacos:</strong> con claritromicina o ciclosporina y daño renal o hepático está contraindicada, porque puede ser mortal (etiqueta de Estados Unidos, 2023).',
       tx_intervencionista: 'Glucocorticoide intraarticular, de primera línea y útil cuando no hay vía oral (ACR 2020).',
       criterios_tips: 'Si el hipouricemiante está indicado, puede empezarse durante el brote en lugar de esperar a que ceda (condicional): no alarga ni agrava el brote de forma significativa (ACR 2020).',
       pronostico: 'La duración y la dosis del tratamiento se guían por la gravedad del brote. Con 2 brotes o más al año está indicado el hipouricemiante (ACR 2020).',
@@ -238,7 +242,7 @@ export const content = {
       ],
       criterios_dx: 'Los mismos que en cualquier gota: cristales o criterios ACR/EULAR 2015 (ACR/EULAR 2015).',
       laboratorio: 'Uricemia seriada tras cada ajuste para llegar a menos de 6 mg/dl (ACR 2020).',
-      tx_farmacologico: 'Hipouricemiante ya desde el primer brote (condicional). Alopurinol de primera línea también aquí (fuerte), con un inicio más bajo, de 50 mg/día o menos; puede necesitar más de 300 mg/día y el aumento progresivo es seguro. Alopurinol o febuxostat antes que probenecid (fuerte): los uricosúricos no se usan en la enfermedad renal crónica estadio 3 o más (ACR 2020).',
+      tx_farmacologico: 'Hipouricemiante ya desde el primer brote (condicional). Alopurinol de primera línea también aquí (fuerte), con un inicio más bajo, de 50 mg/día o menos; puede necesitar más de 300 mg/día y el aumento progresivo es seguro. Alopurinol o febuxostat antes que probenecid (fuerte): los uricosúricos no se usan en la enfermedad renal crónica estadio 3 o más (ACR 2020). La colchicina está contraindicada si además toma claritromicina o ciclosporina (etiqueta de Estados Unidos, 2023).',
       criterios_tips: 'El beneficio posible de bajar el urato sobre la progresión renal es otro motivo para tratar tras el primer brote, aunque la guía no aborda el efecto de la gota sobre la enfermedad renal (ACR 2020).',
       seguimiento_ambulatorio: 'Ajuste del alopurinol por uricemia: aun con enfermedad renal puede necesitar más de 300 mg/día para llegar a menos de 6 mg/dl (ACR 2020).',
       pronostico: 'Mayor probabilidad de progresión y de tofos que sin enfermedad renal (ACR 2020).'
@@ -328,7 +332,7 @@ export const content = {
       ],
       clinica: 'Brote típico de gota en las primeras semanas o meses del hipouricemiante, o al suspender la profilaxis (ACR 2020).',
       tx_medico: 'Dosis inicial baja y aumento progresivo: los pacientes prefieren pautas más seguras aunque exijan más análisis y más visitas. Ver la propia uricemia refuerza la adherencia (ACR 2020).',
-      tx_farmacologico: 'Profilaxis con colchicina, AINE o prednisona o prednisolona, elegida según el paciente (fuerte), durante 3 a 6 meses y no menos de 3 (fuerte), prolongada si siguen los brotes. Dosis inicial baja: alopurinol a 100 mg/día o menos y febuxostat a 40 mg/día o menos (fuerte) (ACR 2020).',
+      tx_farmacologico: 'Profilaxis con colchicina, AINE o prednisona o prednisolona, elegida según el paciente (fuerte), durante 3 a 6 meses y no menos de 3 (fuerte), prolongada si siguen los brotes. Dosis inicial baja: alopurinol a 100 mg/día o menos y febuxostat a 40 mg/día o menos (fuerte) (ACR 2020). Si toma colchicina, avisar que no agregue claritromicina ni ciclosporina sin revisarlo antes: con daño renal o hepático está contraindicado (etiqueta de Estados Unidos, 2023).',
       criterios_tips: 'Empezar el hipouricemiante durante un brote no lo alarga ni lo agrava de forma significativa según dos ensayos pequeños (ACR 2020).',
       seguimiento_ambulatorio: 'Tras retirar la profilaxis, vigilar los brotes y volver al antiinflamatorio si reaparecen (ACR 2020).',
       pronostico: 'La guía acorta la profilaxis a 3 a 6 meses frente a recomendaciones previas, pero la prolonga si los brotes continúan (ACR 2020).'
@@ -361,7 +365,7 @@ export const compCites = {
   'Crisis aguda de gota': {
     definicion: [2], fisiopatologia: [1, 2], epidemiologia: [2], factores_riesgo: [1], clinica: [2],
     criterios_dx: [2], laboratorio: [2], imagen: [2], dx_diferencial: [3, 2], tx_medico: [1],
-    tx_farmacologico: [1], tx_intervencionista: [1], criterios_tips: [1], pronostico: [1]
+    tx_farmacologico: [1, 5], tx_intervencionista: [1], criterios_tips: [1], pronostico: [1]
   },
   'Gota tofácea y artropatía gotosa': {
     definicion: [2], fisiopatologia: [1], epidemiologia: [1], factores_riesgo: [1], clinica: [2],
@@ -374,7 +378,7 @@ export const compCites = {
   },
   'Gota con enfermedad renal crónica': {
     definicion: [1], fisiopatologia: [1], epidemiologia: [1], factores_riesgo: [1], criterios_dx: [2],
-    laboratorio: [1], tx_farmacologico: [1], criterios_tips: [1], seguimiento_ambulatorio: [1],
+    laboratorio: [1], tx_farmacologico: [1, 5], criterios_tips: [1], seguimiento_ambulatorio: [1],
     pronostico: [1]
   },
   'Gota que no llega al objetivo': {
@@ -392,7 +396,7 @@ export const compCites = {
   },
   'Brotes al iniciar el hipouricemiante': {
     definicion: [1], fisiopatologia: [1], epidemiologia: [1], factores_riesgo: [1], clinica: [1],
-    tx_medico: [1], tx_farmacologico: [1], criterios_tips: [1], seguimiento_ambulatorio: [1],
+    tx_medico: [1], tx_farmacologico: [1, 5], criterios_tips: [1], seguimiento_ambulatorio: [1],
     pronostico: [1]
   }
 };

@@ -342,6 +342,7 @@ export const calculators = [
       const recurrente = v.episodio === 'recurrencia';
       const col = colchicinaPericarditis(v.peso, v.renal);
       pasos.push(`<strong>Colchicina</strong> (I A): 0,5 mg ${col === 'una' ? 'una vez al día' : 'cada 12 h'}${col === 'una' ? (v.peso < 70 ? ', por pesar menos de 70 kg' : ', por la insuficiencia renal grave') : ''}, durante al menos ${recurrente ? '6' : '3'} meses. Sin descenso: se retira la última, tras una remisión estable.`);
+      pasos.push('Antes de dar la colchicina, revisar los demás fármacos: con claritromicina o ciclosporina y daño renal o hepático está contraindicada (etiqueta de Estados Unidos, 2023).');
       if (v.farmaco === 'aspirina' || v.farmaco === 'ibuprofeno' || v.farmaco === 'indometacina') {
         const d = {
           aspirina: ['Aspirina', '750 a 1000 mg cada 8 h', '250 mg'],

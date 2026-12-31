@@ -56,7 +56,8 @@ export const definicionText = `<p style="margin:0 0 14px;">La pericarditis y la 
 // Definición, comprobada en la fuente el 22 dic 2026: p. 8 y 11 (término paraguas y las dos formas mixtas) y p. 48 (miopericarditis sin nueva disfunción).
 export const definicionCite = [1];
 export const bibliografia = [
-  'Schulz-Menger J, Collini V, Gröschel J, Adler Y, Brucato A, Christian V, et al. 2025 ESC Guidelines for the management of myocarditis and pericarditis. Developed by the task force for the management of myocarditis and pericarditis of the European Society of Cardiology (ESC). Eur Heart J. 2025;00:1-90. doi:10.1093/eurheartj/ehaf192.'
+  'Schulz-Menger J, Collini V, Gröschel J, Adler Y, Brucato A, Christian V, et al. 2025 ESC Guidelines for the management of myocarditis and pericarditis. Developed by the task force for the management of myocarditis and pericarditis of the European Society of Cardiology (ESC). Eur Heart J. 2025;00:1-90. doi:10.1093/eurheartj/ehaf192.',
+  'Chartwell RX. Colchicine tablets, film coated: prescribing information. DailyMed, National Library of Medicine. Revised October 2023.'
 ];
 
 export const content = {
@@ -159,7 +160,7 @@ export const content = {
       complementarios: 'ECG de control hasta su normalización.',
       dx_diferencial: 'Si no responde, buscar una causa específica: tuberculosis, cáncer, enfermedad sistémica o miocarditis asociada.',
       tx_medico: 'Restricción del ejercicio hasta la remisión, al menos 1 mes, de forma individualizada (I C). Betabloqueante, o ivabradina si no lo tolera, si persisten los síntomas con frecuencia en reposo de más de 75 lpm pese al antiinflamatorio completo (IIa C). La miopericarditis se trata como una pericarditis.',
-      tx_farmacologico: 'Aspirina 750 a 1000 mg cada 8 h o ibuprofeno 600 a 800 mg cada 8 h durante 1 a 2 semanas, con inhibidor de la bomba de protones (I B), y descenso de 250 o 200 mg cada 1 a 2 semanas. Más colchicina 0,5 mg al día por debajo de 70 kg o con insuficiencia renal grave, y 0,5 mg cada 12 h en los demás, durante al menos 3 meses (I A). Aspirina si hay cardiopatía isquémica o ya toma antiagregantes. Si la aspirina y los AINE están contraindicados o fracasan, o hay una indicación específica (enfermedad sistémica con corticoide, síndrome pospericardiotomía, pericarditis posvacuna, insuficiencia renal grave, anticoagulante oral), prednisona 0,2 a 0,5 mg/kg/día con colchicina (IIa C), nunca como primera opción sin indicación (III C).',
+      tx_farmacologico: 'Aspirina 750 a 1000 mg cada 8 h o ibuprofeno 600 a 800 mg cada 8 h durante 1 a 2 semanas, con inhibidor de la bomba de protones (I B), y descenso de 250 o 200 mg cada 1 a 2 semanas. Más colchicina 0,5 mg al día por debajo de 70 kg o con insuficiencia renal grave, y 0,5 mg cada 12 h en los demás, durante al menos 3 meses (I A). <strong>Antes de darla, revisar los demás fármacos:</strong> con claritromicina o ciclosporina y daño renal o hepático está contraindicada (etiqueta de Estados Unidos, 2023). Aspirina si hay cardiopatía isquémica o ya toma antiagregantes. Si la aspirina y los AINE están contraindicados o fracasan, o hay una indicación específica (enfermedad sistémica con corticoide, síndrome pospericardiotomía, pericarditis posvacuna, insuficiencia renal grave, anticoagulante oral), prednisona 0,2 a 0,5 mg/kg/día con colchicina (IIa C), nunca como primera opción sin indicación (III C).',
       tx_intervencionista: 'No aplica.',
       criterios_uci: 'No aplica.',
       criterios_tips: 'No aplica.',
@@ -594,9 +595,11 @@ export const compCites = {
     criterios_dx: [1], laboratorio: [1], imagen: [1], complementarios: [1], dx_diferencial: [1],
     tx_medico: [1], tx_farmacologico: [1], seguimiento_ambulatorio: [1], pronostico: [1]
   },
+  // [2] apartado 4: "Patients with renal or hepatic impairment should not be given colchicine tablets in
+  // conjunction with P-gp or strong CYP3A4 inhibitors"; la tabla 1 nombra ciclosporina y claritromicina.
   'Pericarditis aguda: tratamiento antiinflamatorio': {
     definicion: [1], fisiopatologia: [1], epidemiologia: [1], factores_riesgo: [1], clinica: [1],
-    criterios_dx: [1], laboratorio: [1], imagen: [1], tx_medico: [1], tx_farmacologico: [1],
+    criterios_dx: [1], laboratorio: [1], imagen: [1], tx_medico: [1], tx_farmacologico: [1, 2],
     seguimiento_ambulatorio: [1], pronostico: [1]
   },
   'Pericarditis incesante y recurrente': {
