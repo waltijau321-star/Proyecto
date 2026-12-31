@@ -29,7 +29,7 @@ const BOOT_SYNC_MS = 2500;
 const OWNER_KEY = 'rm:local-owner-uid';     // de quién es el estado local de este navegador
 const PENDING_KEY = 'rm:sync-pending';      // claves escritas que todavía no llegaron a la nube
 const KEEP_ON_CLEAR = ['rm:remember-user', 'rm:remember-email'];
-const META_FIELDS = ['updatedAt', 'createdAt', 'schemaVersion', 'email'];
+const META_FIELDS = ['updatedAt', 'createdAt', 'schemaVersion', 'email', 'presencia'];
 
 let currentUser = null;
 let userDocRef = null;
@@ -101,11 +101,6 @@ export function strategyFor(key) {
   // defecto el documento de la nube pisaba el mapa local, asi que estudiar en el telefono
   // borraba los dias de la computadora en silencio.
   if (key === 'rm:dias-estudio') return 'bool-map';
-  // Fotos semanales del panel de Admin (engine/admin-fotos.js): un registro por semana, cada uno
-  // con su marca de tiempo `t`. Se unen las semanas de los dos lados y, de una misma semana, gana
-  // la foto más reciente. No vale 'bool-map', que convertiría cada foto en un `true`, ni la
-  // escalar, con la que la nube pisaría la semana recién guardada en este dispositivo.
-  if (key === 'rm:admin-fotos') return 'mapa-reciente';
   // "Tus herramientas" de Inicio (engine/herramientas.js). El conteo de uso es un registro por
   // herramienta con la marca `t` de su ultima apertura: se unen las herramientas de los dos lados
   // y, de una misma, gana el registro de quien la abrio despues. Las sugerencias rechazadas son
@@ -231,6 +226,13 @@ export async function flushPendingWrites() {
     keys.forEach(k => dirtyKeys.add(k));
   }
   persistPending();
+}
+
+// Última conexión (engine/presencia.js). Escritura directa y sin reintento: sin red no se encola,
+// porque al volver la señal diría que la persona estaba ahí a la hora en que se envió.
+export function guardarPresencia(datos) {
+  if (!currentUser || !firebaseReady || !userDocRef || navigator.onLine === false) return;
+  setDoc(userDocRef, { presencia: { ...datos, visto: serverTimestamp() } }, { merge: true }).catch(() => {});
 }
 
 /* ---------- Borrado del estado local (cierre de sesión o cambio de usuario) ---------- */

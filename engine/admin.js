@@ -2,15 +2,13 @@
 // Panel de administración: lista de todos los usuarios registrados (solo visible para
 // los correos en ADMIN_EMAILS). Lee directo de Firestore vía fetchAllUsers(); las reglas
 // de seguridad son las que realmente restringen el acceso, esto solo oculta la sección en la UI.
-import { collection, getDocs, query, orderBy, limit, doc, deleteDoc } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js';
+import { collection, getDocs, query, orderBy, limit, where, onSnapshot, doc, deleteDoc } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js';
 import { ADMIN_EMAILS, db } from './firebase-config.js';
 import { getCurrentUser } from './auth.js';
 import { fetchAllUsers } from './cloud-sync.js';
 import { escHtml as esc } from './texto-seguro.js';
 import { registry } from '../topics/registry.js';
-import { temarioBlocks } from '../topics/temario-index.js';
-import { metasHTML, coberturaTemario, calcularMetricas } from './admin-metas.js';
-import { registrarFotoSemanal, FOTOS_KEY } from './admin-fotos.js';
+import { leerPresencia, haceCuanto, VENTANA_EN_LINEA_MS } from './presencia.js';
 
 export function isAdmin() {
   const user = getCurrentUser();
@@ -165,7 +163,60 @@ function usageStatsHTML(users) {
     </div>`;
 }
 
+/* ---------------- Última vez, último lugar y quién está en línea ----------------
+   Después de la carga inicial solo se escuchan los documentos con actividad reciente, no la
+   colección entera: así el punto verde se enciende solo sin releer a todos los usuarios. Que
+   alguien se apague no llega como cambio (su último latido simplemente envejece), y por eso
+   además se repinta cada 30 segundos. */
+let vigilancia = null;
+export function dejarDeVigilar() {
+  if (!vigilancia) return;
+  vigilancia.cortar();
+  clearInterval(vigilancia.reloj);
+  vigilancia = null;
+}
+
+export function lugarTexto(p) {
+  if (!p.sec) return '–';
+  const seccion = SECTION_LABELS[p.sec] || p.sec;
+  return p.tema ? `${seccion}: ${topicTitle(p.tema)}` : seccion;
+}
+
+function vistoHTML(p, ahora) {
+  return p.enLinea ? '<span class="admin-en-linea">En línea</span>' : esc(haceCuanto(p.cuando, ahora));
+}
+
+function pintarPresencia(root, users) {
+  const ahora = Date.now();
+  let enLinea = 0;
+  users.forEach(u => {
+    const p = leerPresencia(u, ahora);
+    if (p.enLinea) enLinea++;
+    const fila = root.querySelector(`tr[data-uid="${CSS.escape(u.uid)}"]`);
+    if (!fila) return;
+    fila.querySelector('[data-c="visto"]').innerHTML = vistoHTML(p, ahora);
+    fila.querySelector('[data-c="lugar"]').textContent = lugarTexto(p);
+  });
+  const n = root.querySelector('#admin-en-linea-n');
+  if (n) n.textContent = enLinea === 1 ? '1 persona en línea ahora.' : `${enLinea} personas en línea ahora.`;
+}
+
+function vigilarPresencia(root, users) {
+  dejarDeVigilar();
+  const porUid = new Map(users.map(u => [u.uid, u]));
+  const recientes = query(collection(db, 'users'), where('presencia.visto', '>', new Date(Date.now() - VENTANA_EN_LINEA_MS)));
+  const cortar = onSnapshot(recientes, snap => {
+    snap.docChanges().forEach(c => {
+      const u = porUid.get(c.doc.id);
+      if (u && c.type !== 'removed') u.presencia = c.doc.data({ serverTimestamps: 'estimate' }).presencia;
+    });
+    pintarPresencia(root, users);
+  }, () => { /* sin permiso o sin red: quedan los datos de la carga inicial */ });
+  vigilancia = { cortar, reloj: setInterval(() => pintarPresencia(root, users), 30000) };
+}
+
 export async function mountAdmin(root) {
+  dejarDeVigilar();
   root.innerHTML = `<div class="sec-body"><p class="home-subhead-note">Cargando usuarios registrados...</p></div>`;
 
   // Las dos lecturas van en paralelo y con allSettled: un fallo en los reportes no debe dejar sin
@@ -192,21 +243,17 @@ export async function mountAdmin(root) {
   // La cuenta del propio administrador no debe contarse en estadísticas ni en
   // el listado de registros: es la cuenta de prueba/autoría, no un residente real.
   const me = getCurrentUser();
-  // El documento del propio administrador se aparta ANTES de sacarlo de la lista: trae la copia
-  // de la nube de las fotos semanales, recién leída, que es con la que hay que unir antes de
-  // escribir la de esta semana (ver engine/admin-fotos.js).
-  const propio = me ? users.find(u => u.uid === me.uid) : null;
   if (me && me.email) users = users.filter(u => u.email !== me.email);
 
-  users.sort((a, b) => {
-    const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
-    const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
-    return tb - ta;
-  });
+  // Quien entró más recientemente, primero.
+  const ahora = Date.now();
+  users.sort((a, b) => leerPresencia(b, ahora).cuando - leerPresencia(a, ahora).cuando);
 
   const rows = users.map(u => `
-    <tr>
+    <tr data-uid="${esc(u.uid)}">
       <td>${esc(u['rm:profile-firstname'])} ${esc(u['rm:profile-lastname'])}</td>
+      <td data-c="visto"></td>
+      <td data-c="lugar"></td>
       <td>${esc(u.email)}</td>
       <td>${esc(u['rm:profile-hospital'])}</td>
       <td>${esc(u['rm:profile-year'])}</td>
@@ -216,28 +263,8 @@ export async function mountAdmin(root) {
       <td>${formatDate(u.createdAt)}</td>
     </tr>`).join('');
 
-  // La foto se toma con los mismos `users` que pinta el panel, ya sin el administrador, para que
-  // la tabla y las puertas cuenten a la misma gente.
-  const cobertura = coberturaTemario(temarioBlocks);
-  // Preguntas por tema, del registro, para contar quien desbloqueo las fichas sin cargar ningun
-  // banco (ver usoDeFichas en admin-metas.js). Se arma ANTES de la foto porque la foto tambien
-  // lleva esas cifras: sin los bancos, la semana se guardaria sin ellas.
-  const bancos = {};
-  registry.forEach(e => { bancos[e.id] = e.preguntas; });
-  // Si la foto falla, el panel se pinta sin la tabla: guardar la serie nunca debe costar el panel.
-  let fotos = null;
-  try {
-    fotos = registrarFotoSemanal(calcularMetricas(users, Date.now(), bancos), cobertura, propio ? propio[FOTOS_KEY] : undefined);
-  } catch (e) { fotos = null; }
-
   root.innerHTML = `<div class="sec-body">
-    <h2 class="home-subhead">Camino a la meta</h2>
-    <p class="home-subhead-note">Dónde estamos respecto a la meta final: una herramienta que los
-      residentes usan cada semana y que se sostiene con suscripciones. Las puertas se abren en
-      orden; la que está marcada es la única que importa hoy.</p>
-    ${metasHTML(users, cobertura, Date.now(), fotos, bancos)}
-
-    <h2 class="home-subhead" style="margin-top:30px;">Reportes de notas</h2>
+    <h2 class="home-subhead">Reportes de notas</h2>
     ${reportesHTML(reportes, reportesError)}
 
     <h2 class="home-subhead" style="margin-top:30px;">Estadísticas del grupo</h2>
@@ -247,14 +274,17 @@ export async function mountAdmin(root) {
     ${usageStatsHTML(users)}
 
     <h2 class="home-subhead" style="margin-top:30px;">Usuarios registrados</h2>
-    <p class="home-subhead-note">${users.length} cuenta${users.length === 1 ? '' : 's'} creada${users.length === 1 ? '' : 's'} hasta ahora.</p>
+    <p class="home-subhead-note">${users.length} cuenta${users.length === 1 ? '' : 's'} creada${users.length === 1 ? '' : 's'} hasta ahora. <strong id="admin-en-linea-n"></strong></p>
     <div class="admin-table-wrap">
       <table class="admin-table">
         <thead><tr>
-          <th>Nombre</th><th>Correo</th><th>Hospital</th><th>Año</th><th>Pediatría</th><th>País / Estado</th><th>Cómo nos conoció</th><th>Registrado</th>
+          <th>Nombre</th><th>Última vez</th><th>Último lugar</th><th>Correo</th><th>Hospital</th><th>Año</th><th>Pediatría</th><th>País / Estado</th><th>Cómo nos conoció</th><th>Registrado</th>
         </tr></thead>
-        <tbody>${rows || `<tr><td colspan="8">Todavía no hay usuarios registrados.</td></tr>`}</tbody>
+        <tbody>${rows || `<tr><td colspan="10">Todavía no hay usuarios registrados.</td></tr>`}</tbody>
       </table>
     </div>
   </div>`;
+  pintarPresencia(root, users);
+  // Si mientras cargaba se pasó a otra sección, no queda nada escuchando.
+  if (root.closest('.app-section').classList.contains('active')) vigilarPresencia(root, users);
 }

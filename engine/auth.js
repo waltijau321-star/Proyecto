@@ -73,7 +73,7 @@ document.addEventListener('click', (e) => {
 export const RESIDENCY_YEARS = ['MIP (interno de pregrado)', 'R1 (primer año)', 'R2 (segundo año)', 'R3 (tercer año)', 'R4 (cuarto año)', 'Adscrito / otro'];
 const REFERRAL_SOURCES = ['Redes sociales (Instagram, Facebook, X)', 'Recomendación de un colega o profesor', 'Búsqueda en Google', 'Congreso o evento académico', 'Otro'];
 // La portada no anuncia cuantos temas hay construidos (decision del 10 dic 2026): la cobertura
-// es un dato interno y vive en el panel de Admin ("Camino a la meta", admin-metas.js).
+// es un dato interno.
 
 function footerHTML() {
   return `<footer class="home-footer">
@@ -363,7 +363,8 @@ export function termsAndConditionsHTML() {
 
       <h3>5. Analítica de uso</h3>
       <p>MIOsler cuenta qué secciones y funciones usas y cuántas veces: por ejemplo, cuántas veces abres un tema, o cuántas autoevaluaciones empiezas y cuántas terminas. Sirve para saber qué parte de la plataforma se usa de verdad y cuál hay que rehacer.</p>
-      <p>Esos contadores se guardan dentro de tu propia cuenta, en el mismo documento que tu perfil, así que <strong>están asociados a ti y el autor tiene acceso a ellos</strong>. No son anónimos y no son opcionales: forman parte del funcionamiento de la plataforma y los aceptas al crear la cuenta. En cambio, no se envían a ningún tercero (no hay rastreadores, publicidad ni servicios de analítica externos) y no se guarda el contenido de tus respuestas: solo cuántas veces usaste cada cosa.</p>
+      <p>También registra la última vez que usaste la plataforma, la última sección o tema que abriste y si estás en línea. Solo lo ve el autor.</p>
+      <p>Esos datos se guardan dentro de tu propia cuenta, en el mismo documento que tu perfil, así que <strong>están asociados a ti y el autor tiene acceso a ellos</strong>. No son anónimos y no son opcionales: forman parte del funcionamiento de la plataforma y los aceptas al crear la cuenta. En cambio, no se envían a ningún tercero (no hay rastreadores, publicidad ni servicios de analítica externos) y no se guarda el contenido de tus respuestas: solo cuántas veces usaste cada cosa.</p>
 
       <h3>6. Notas del tema (contenido que publicas)</h3>
       <p>Cada tema tiene un panel de notas donde puedes compartir mnemotecnias, enlaces, correcciones y dudas. Al usarlo aceptas lo siguiente:</p>
