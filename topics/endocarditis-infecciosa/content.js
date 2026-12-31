@@ -531,7 +531,7 @@ export const content = {
       'Electrocardiograma: el bloqueo auriculoventricular nuevo es signo de infección localmente no controlada y mueve la cirugía a urgente',
       'Ecocardiograma de seguimiento: tamaño y movilidad de la vegetación, extensión perivalvular, dehiscencia protésica y signos de mala tolerancia hemodinámica',
       'Función renal y niveles de gentamicina: la función renal y la concentración sérica deben monitorizarse una vez por semana (valle por debajo de 1 mg/L y pico de 10 a 12 mg/L una hora tras la inyección)',
-      'Niveles de vancomicina: valle de 10 a 15 mg/L, y de 15 a 20 mg/L si se sube la dosis en la endocarditis estafilocócica; la dosis no debe pasar de 2 g al día sin monitorizar niveles',
+      'Niveles de vancomicina: en el S. aureus resistente a meticilina, área de 24 horas de 400 a 600 mg·h/L en las primeras 48 horas; en estreptococo y enterococo, valle de 10 a 15 mg/L. La dosis no debe pasar de 2 g al día sin monitorizar niveles',
       'Día 10 de tratamiento y 7 días tras la cirugía valvular: los dos puntos que abren la puerta al OPAT o a la vía oral'
     ],
     criterios_uci_general: 'Choque séptico, insuficiencia cardiaca aguda y choque cardiogénico con fallo multiorgánico. Todo paciente con endocarditis que requiera UCI debe discutirse URGENTEMENTE en el Equipo de Endocarditis, y la toma de decisiones debe ser siempre un producto del consenso de ese equipo. La mortalidad hospitalaria en los pacientes críticos con endocarditis fue del 32% en la serie multicéntrica más grande.',

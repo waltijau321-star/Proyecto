@@ -206,7 +206,7 @@ export const calculators = [
         avisos.push('El aminoglucósido ya NO se recomienda en la endocarditis estafilocócica sobre válvula NATIVA: no se ha demostrado beneficio clínico y aumenta la toxicidad renal.');
       } else if (germen === 'estafMR') {
         duracion = prot ? 'al menos 6 semanas' : '4 a 6 semanas';
-        pautas.push('Vancomicina con objetivo de valle de 15 a 20 mg/L, o daptomicina 10 mg/kg al día. En la protésica, con rifampicina al menos 6 semanas y gentamicina 2 semanas.');
+        pautas.push('Vancomicina con un área de 24 horas de 400 a 600 mg·h/L (guiarse por el valle se asocia a más daño renal; con CIM mayor de 1 mg/L, valorar otro antibiótico), o daptomicina 10 mg/kg al día. En la protésica, con rifampicina al menos 6 semanas y gentamicina 2 semanas.');
         avisos.push('La daptomicina debe darse a dosis ALTAS (10 mg/kg) y combinada con un betalactámico o con fosfomicina, para aumentar la actividad y evitar resistencia. La fosfomicina se asocia a más riesgo de insuficiencia cardiaca aguda y fallo renal por su carga de sodio, y la daptomicina a síndromes eosinofílicos hasta en el 15% de los pacientes.');
       } else if (germen === 'enteroNoHlar') {
         duracion = '6 semanas con ceftriaxona, o 2 semanas de gentamicina';

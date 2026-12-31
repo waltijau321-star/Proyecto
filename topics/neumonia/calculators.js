@@ -227,11 +227,12 @@ export const calculators = [
         ? '<strong>Neumonía nosocomial o asociada a la ventilación.</strong> El esquema empírico cubre siempre Staphylococcus aureus y bacilos gramnegativos incluida Pseudomonas, y se construye sobre el <strong>antibiograma de la propia unidad</strong>. '
         : '<strong>Neumonía adquirida en la comunidad.</strong> El esquema base es betalactámico más macrólido, o fluoroquinolona respiratoria, según el lugar de tratamiento. ';
       s += r.sarm
-        ? `<strong style="color:#8c3a34;">Cubrir SARM</strong> (${r.razonesSarm.join('; ')}): vancomicina o linezolid. `
+        ? `<strong style="color:#8c3a34;">Cubrir SARM</strong> (${r.razonesSarm.join('; ')}): vancomicina 15 mg/kg IV cada 12 horas, ajustada con niveles, o linezolid 600 mg cada 12 horas. `
         : '<strong style="color:#3f6b52;">No cubrir SARM.</strong> ';
       s += r.pseudo
-        ? `<strong style="color:#8c3a34;">Cubrir Pseudomonas aeruginosa</strong> (${r.razonesPseudo.join('; ')}): piperacilina-tazobactam, cefepima, ceftazidima o meropenem. `
+        ? `<strong style="color:#8c3a34;">Cubrir Pseudomonas aeruginosa</strong> (${r.razonesPseudo.join('; ')}): piperacilina-tazobactam 4.5 g IV cada 6 horas, cefepima 2 g cada 8, ceftazidima 2 g cada 8 o meropenem 1 g cada 8. `
         : '<strong style="color:#3f6b52;">No cubrir Pseudomonas.</strong> ';
+      if (r.sarm || r.pseudo) s += 'Dosis de adulto con función renal normal; ajustar al riñón. ';
       if (r.doble) s += '<strong>Doble cobertura antipseudomónica empírica</strong> con agentes de familias distintas, hasta conocer el antibiograma. ';
       if (r.sarm || r.pseudo) {
         s += '<strong>Obligatorio al ampliar:</strong> tomar cultivos respiratorios y hemocultivos ANTES de la primera dosis, y <strong>desescalar a las 48 a 72 horas</strong> si el germen no aparece. ';

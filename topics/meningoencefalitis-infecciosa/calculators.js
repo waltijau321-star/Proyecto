@@ -187,14 +187,14 @@ export const calculators = [
       const encefalitis = v.sindrome === 'encefalitico';
       const farmacos = [];
       if (neuroqx) {
-        farmacos.push('vancomicina');
-        farmacos.push('cefepima, ceftazidima o meropenem, con cobertura antipseudomónica');
+        farmacos.push('vancomicina 30 a 45 mg/kg al día IV, repartidos cada 8 a 12 horas');
+        farmacos.push('cefepima, ceftazidima o meropenem, 2 g IV cada 8 horas');
       } else {
-        farmacos.push('vancomicina');
-        farmacos.push('cefalosporina de tercera generación (ceftriaxona o cefotaxima)');
+        farmacos.push('vancomicina 30 a 45 mg/kg al día IV, repartidos cada 8 a 12 horas');
+        farmacos.push('ceftriaxona 2 g IV cada 12 horas');
       }
-      if (listeria) farmacos.push('ampicilina, para cubrir Listeria');
-      if (encefalitis) farmacos.push('aciclovir intravenoso');
+      if (listeria) farmacos.push('ampicilina 2 g IV cada 4 horas, para cubrir Listeria');
+      if (encefalitis) farmacos.push('aciclovir 10 mg/kg IV cada 8 horas');
       const dexa = !neuroqx && !encefalitis;
       return {
         farmacos, listeria, motivos, neuroqx, encefalitis, dexa,
@@ -203,7 +203,7 @@ export const calculators = [
     },
     format: r => {
       if (r.invalido) return 'Revisa la edad: se admite de 0 a 120 años.';
-      let s = `<strong>Cobertura empírica: ${r.farmacos.join(' + ')}.</strong> Todo a dosis de sistema nervioso central, que son más altas que las habituales porque la penetración a través de la barrera es limitada. `;
+      let s = `<strong>Cobertura empírica: ${r.farmacos.join(' + ')}.</strong> Son dosis de sistema nervioso central, de adulto y con función renal normal: hay que ajustarlas al riñón, y la vancomicina, además, con niveles. `;
       if (r.listeria) {
         s += `<br><strong style="color:#8c3a34;">AMPICILINA obligada</strong> por ${r.motivos.join(' y ')}. Las cefalosporinas NO cubren Listeria monocytogenes, y esa omisión es el error más repetido de este apartado: deja al paciente sin tratamiento frente al germen que su perfil hace más probable.`;
       } else {
@@ -211,7 +211,7 @@ export const calculators = [
       }
       if (r.neuroqx) s += '<br><strong style="color:#3d5a73;">Origen neuroquirúrgico o asociado a dispositivo:</strong> la flora cambia a estafilococos y bacilos gramnegativos, incluida Pseudomonas, de ahí la cobertura antipseudomónica. Y hay una parte no farmacológica sin la cual el tratamiento suele fracasar: RETIRAR el dispositivo infectado.';
       if (r.encefalitis) s += '<br><strong style="color:#6b4a8c;">Perfil encefalítico: ACICLOVIR de inmediato</strong>, sin esperar a la prueba molecular ni a la resonancia, porque el pronóstico depende del tiempo hasta la primera dosis. Hidratar bien para evitar la cristalización renal, y NO suspenderlo por una prueba negativa en las primeras 72 horas si la sospecha sigue alta.';
-      if (r.dexa) s += '<br><strong style="color:#3f6b52;">DEXAMETASONA</strong> antes o con la primera dosis de antibiótico, durante 4 días, y se SUSPENDE si el germen no resulta ser neumococo. Fuera de esa ventana ya no aporta: administrada después del antibiótico, no modula la respuesta inflamatoria que causa el daño.';
+      if (r.dexa) s += '<br><strong style="color:#3f6b52;">DEXAMETASONA 10 mg IV cada 6 horas</strong>, antes o con la primera dosis de antibiótico, durante 4 días, y se SUSPENDE si el germen no resulta ser neumococo. Fuera de esa ventana ya no aporta: administrada después del antibiótico, no modula la respuesta inflamatoria que causa el daño.';
       else if (r.neuroqx) s += '<br><span style="opacity:.75;">El beneficio de la dexametasona está demostrado en la meningitis bacteriana adquirida en la comunidad, no en la asociada a neurocirugía o a dispositivo, donde no se recomienda de rutina.</span>';
       else if (r.encefalitis) s += '<br><span style="opacity:.75;">Con perfil encefalítico, la dexametasona no es sistemática: se valora caso a caso, y si no se puede descartar una meningitis bacteriana se sigue el esquema de esta.</span>';
       if (r.alergia) s += '<br><strong style="color:#8a6a1f;">Alergia grave a betalactámicos:</strong> hay alternativas para cada hueco (entre otras, cotrimoxazol o meropenem valorando la reactividad cruzada para Listeria, y moxifloxacino con vancomicina en lugar de la cefalosporina). Consultar con farmacia o infecciosas, PERO sin que esa consulta retrase la primera dosis.';
